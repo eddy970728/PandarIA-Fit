@@ -5866,7 +5866,7 @@ const IDIOMAS={
   es:{hola:'Hola', n:'Español', loc:'es', ds:['D','L','M','X','J','V','S'], lun:['L','M','X','J','V','S','D']},
   en:{hola:'Hello', n:'English', loc:'en-US', ds:['S','M','T','W','T','F','S'], lun:['M','T','W','T','F','S','S']},
   // 1.9.5 · Portugués de Brasil: «você», coma decimal, dd/mm y calendarios que empiezan en domingo (dom:true)
-  pt:{hola:'Olá', n:'Português (Brasil)', loc:'pt-BR', ds:['D','S','T','Q','Q','S','S'], lun:['D','S','T','Q','Q','S','S'], dom:true, beta:true}
+  pt:{hola:'Olá', n:'Português (Brasil)', loc:'pt-BR', ds:['D','S','T','Q','Q','S','S'], lun:['D','S','T','Q','Q','S','S'], dom:true, sug:true}
 };
 const LANG=()=>{ const l=S&&S.settings&&S.settings.lang; return IDIOMAS[l]?l:'es'; };
 const LOC=()=>IDIOMAS[LANG()].loc; window.LOC=LOC; window.LANG=LANG;
@@ -6238,6 +6238,8 @@ const DATOS_MAX=5*1024*1024;
 // cuenta todo lo que la app guarda (datos, copia de antes de actualizar, suscripción…), no solo la clave principal
 function usoDatos(){ let c=0; try{ for (let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); c+=k.length+(localStorage.getItem(k)||'').length; } }catch(e){} return {c, pct:Math.round(c/DATOS_MAX*1000)/10}; }
 function usoDatosHtml(){ const u=usoDatos(), mb=v=>(Math.round(v/1024/1024*100)/100).toLocaleString(LOC());
+  // 1.10: solo aparece si de verdad hace falta (más del 60 % usado); con un uso normal caben muchos años de datos
+  if (u.pct<60) return '';
   return `<div class="srow" style="cursor:default"><span class="si">${I('chart',20)}</span><span class="grow"><span class="b">${tx('Espacio usado','Storage used')}</span><span class="xs mut" style="display:block">${tx(`${mb(u.c)} MB de unos 5 MB · las fotos van aparte`,`${mb(u.c)} MB of about 5 MB · photos are stored separately`,{pt:`${mb(u.c)} MB de uns 5 MB · as fotos ficam à parte`})}</span></span><span class="b" style="color:${u.pct>=70?'var(--bad)':'var(--mut)'}">${String(u.pct).replace('.',EN_LANG()?'.':',')} %</span></div>`; }
 function velocidadHtml(){ if (PF_PERF.boot==null) return ''; return `<div class="xs mut" style="text-align:center;margin-top:6px">${tx(`Abre en ${PF_PERF.boot} ms · última pantalla en ${PF_PERF.ult} ms`,`Opens in ${PF_PERF.boot} ms · last screen in ${PF_PERF.ult} ms`,{pt:`Abre em ${PF_PERF.boot} ms · última tela em ${PF_PERF.ult} ms`})}</div>`; }
 function boot(){
@@ -11165,7 +11167,7 @@ SCREENS.consultaQ=p=>{ const q=CQ.find(x=>x.id===p.id); if (!q) return lhdr('')+
    Un botón pequeño con el icono de la app que se puede arrastrar a cualquier borde. Al tocarlo se abre una
    guía flotante: preguntas de la pantalla en la que estás, temas y un buscador entre las preguntas preparadas.
    Responde con la respuesta corta (el informe completo con Premium). No hay texto libre ni envíos por correo. */
-const BUB_OCULTA=['workout','onboard','intervals','intRun','editor','consulta','consultaSec','consultaQ','premium','updNew','updWhatsNew','photoCmp','wizPandaria','wizGrupo','alimNuevo','retoNuevo','createEx','goalForm','measure','receta','profile'];
+const BUB_OCULTA=['workout','onboard','regreso','intervals','intRun','editor','consulta','consultaSec','consultaQ','premium','updNew','updWhatsNew','photoCmp','wizPandaria','wizGrupo','alimNuevo','retoNuevo','createEx','goalForm','measure','receta','profile'];
 const CQ_CTX={rutinas:['tocaHoy','estado','hoy','valoraRutinas','series','descarga','estanco','musculoAtrasado'],estadoDia:['estado','lineaBase','hoy','dormiSuficiente','cardioODescanso','bajeRendimiento'],explorar:['pesoUsar','calentar','series','seriesDemasiadas','cercaFallo','cardioMusculo'],nutricion:['comerProteina','proteina','calorias','semanaComida','comoPoco','despues','proteinaComida','mito1'],
   agua:['beboSuficiente','cuantaAgua','aguaEntreno','cafeAgua','mito10','mito11'],ayuno:['ayunoHoyEntreno','ayunoAgresivo','planAyuno','romper','ayunasEntreno','ayunoMusculo','mito9'],historial:['mesComoVoy','entrenoSuficiente','musculoOGrasa','noBajo','estanco','pesarme','ritmo','mejorDia'],ajustes:['datos','premium','progresion','recuCalc','habitoTarda','pasosNecesito'],
   exercise:['progresoEj','pesoUsar','estanco','seguroZona','cambiarMaquina','miMolestia','molestia'],session:['pesoCambio','hoy','agujetas','despues','otroEntreno','cercaFallo'],workout:['pesoCambio','hoy','agujetas','cercaFallo','entrenarDolor','cambiarMaquina'],recuMapa:['colores','hoy','agujetas','recuCalc','otroEntreno','duermoPoco'],plan:['dias','descarga','tocaHoy','miHabito','habitoTarda','duracionSesion'],suplementos:['creatina','polvo','cafeina','creatinaMemoria','proteinaComida','mito13'],
@@ -12063,9 +12065,9 @@ function cloudApply(env, fileId){
   if (env.prem && typeof window.pfRestoreAccountLicense==='function') window.pfRestoreAccountLicense(env.prem);
   closeAllLayers(); render();
   toast(tx(`✓ Datos recuperados: ${resumenTxt(cloudResumen())}`,`✓ Data restored: ${resumenTxt(cloudResumen())}`,{pt:`✓ Dados recuperados: ${trS(resumenTxt(cloudResumen()))}`})); }
-async function cloudRestore(info, sinPreguntar){
+async function cloudRestore(info, sinPreguntar, regreso){
   const go=async()=>{ toast(tx('Descargando tu copia…','Downloading your backup…'));
-    try{ const env=await cloudFetchEnvelope(info.id); cloudApply(env, info.id); }
+    try{ const env=await cloudFetchEnvelope(info.id); cloudApply(env, info.id); if (regreso) setTimeout(()=>openLayer('regreso',{paso:'hola'}),700); }
     catch(e){ toast(/formato|JSON/.test(String(e&&e.message)+e)?tx('La copia de Drive está dañada o no es de PandarIA Fit.','The Drive backup is damaged or not from PandarIA Fit.'):(cloudErrTxt(e)||'')); } };
   if (sinPreguntar) return go();
   confirmBox({title:tx('¿Recuperar la copia de Drive?','Restore the Drive backup?'),
@@ -12260,7 +12262,7 @@ SCREENS.onboard = p => {
 function obCommit(){ const p=pkP(); if (['nombre','edad','cuerpo'].includes(p.paso)) readProfileForm(p.pf,'ob'); }
 function obIr(paso){ const p=pkP(); p.paso=paso; if (paso==='analisis') obEmpezarAnalisis(p); if (paso==='premium' && window.pfCargarPlanes) pfCargarPlanes();
   refreshTop(); const b=document.querySelector('#layers .layer:last-child .lbody'); if (b) b.scrollTop=0; }
-A.obNext=()=>{ const p=pkP(); obCommit();
+A.obNext=()=>{ if (LAYERS.length && LAYERS[LAYERS.length-1].t==='regreso') return A.rgNext(); const p=pkP(); obCommit();
   if (['edad','cuerpo'].includes(p.paso)){ const er=perfilErr(p.pf); if (er) return toast(er); }
   if (p.paso==='cuenta' && !p.modo) return;
   if (p.paso==='objetivos' && !p.obj) return toast(tx('Elige tu objetivo principal','Pick your main goal'));
@@ -12274,8 +12276,8 @@ A.obSet=v=>{ const p=pkP(); obCommit(); const [k,val]=String(v).split('|');
 A.obLang=v=>{ if (!IDIOMAS[v]) return; S.settings.lang=v; save(); applyLang(); refreshTop(); avisoBeta(v); };
 /* 1.9.5 · Al elegir un idioma en beta, una sola vez por idioma y ya en ese idioma: cómo avisar al creador si algo suena raro */
 function avisoBeta(k){
-  const L=IDIOMAS[k]; if (!L||!L.beta) return; const V=(S.settings.betaVisto=S.settings.betaVisto||{}); if (V[k]) return; V[k]=Date.now(); save();
-  setTimeout(()=>openModal(`<div class="modal"><h3>${tx('Traducción nueva','New translation',{pt:'Tradução nova'})} <span class="tag">beta</span></h3>
+  const L=IDIOMAS[k]; if (!L||!(L.beta||L.sug)) return; const V=(S.settings.betaVisto=S.settings.betaVisto||{}); if (V[k]) return; V[k]=Date.now(); save();
+  setTimeout(()=>openModal(`<div class="modal"><h3>${tx('Traducción nueva','New translation',{pt:'Tradução nova'})}${L.beta?' <span class="tag">beta</span>':''}</h3>
     <p class="mut" style="line-height:1.5;margin:0 0 12px">${tx('Esta traducción es reciente. Si más adelante ves algo raro o mal traducido, cuéntaselo al creador de cualquiera de estas formas:','This translation is new. If later on you see something odd or badly translated, tell the creator in any of these ways:',{pt:'Esta tradução é recente. Se mais adiante você vir algo estranho ou mal traduzido, conte ao criador de uma destas formas:'})}</p>
     <div class="card" style="margin:0 0 16px;line-height:1.5"><div class="sm">• ${tx('En la app: <b>Ajustes › Idioma de la app › Contacta al creador</b>.','In the app: <b>Settings › App language › Contact the creator</b>.',{pt:'No app: <b>Configurações › Idioma do app › Fale com o criador</b>.'})}</div>
     <div class="sm" style="margin-top:6px">• ${tx('Por correo:','By email:',{pt:'Por e-mail:'})} <b style="user-select:all" translate="no">lunadoggybrustudios@gmail.com</b></div></div>
@@ -12291,7 +12293,54 @@ A.obGoogle=async()=>{ const p=pkP(); if (p.u){ p.modo='google'; return refreshTo
   const r=await cloudSignIn('bienvenida'); if (!r) return;
   p.u=r.u; p.modo='google'; p.info=r.info||null; if (!p.pf.name) p.pf.name=r.u.given||(r.u.name||'').split(' ')[0]||'';
   refreshTop(); setTimeout(()=>{ if (pkP()===p && p.paso==='cuenta') A.obNext(); },400); };
-A.obRestore=()=>{ const p=pkP(); if (p.info) cloudRestore(p.info, true); };
+A.obRestore=()=>{ const p=pkP(); if (p.info) cloudRestore(p.info, true, true); };
+/* 1.10 · Bienvenida de regreso: tras recuperar la copia al reinstalar, unas tarjetas cortas para revisar tus datos,
+   ver Premium si no lo tienes y volver a dar los permisos (al reinstalar el teléfono los olvida). */
+function rgPasos(){ const L=['hola','datos']; if (!(typeof isPremium==='function'&&isPremium())) L.push('premium'); if (PERMISOS_APP.some(x=>x.hay())) L.push('permisos'); L.push('listo'); return L; }
+SCREENS.regreso = p => {
+  const L=rgPasos(); if (!L.includes(p.paso)) p.paso=L[0]; const i=L.indexOf(p.paso), n=L.length, pf=S.profile||{};
+  if (p.obj==null) p.obj=S.settings.objetivo||'salud';
+  const barra=`<div style="height:4px;border-radius:2px;background:var(--line);margin:0 0 26px;overflow:hidden"><div style="height:100%;width:${Math.round((i+1)/n*100)}%;background:var(--ac);border-radius:2px;transition:width .3s"></div></div>`;
+  const titulo=(a,d)=>`<div style="font-size:26px;font-weight:900;line-height:1.15;text-wrap:balance">${a}</div>${d?`<p class="mut" style="line-height:1.5;margin:10px 0 20px">${d}</p>`:''}`;
+  const sig=txt=>`<button class="btn pri big wide" data-a="rgNext">${txt||tx('Siguiente','Next')}</button>`;
+  let b='', foot=sig();
+  if (p.paso==='hola'){
+    const nombre=pf.name?', '+esc(pf.name):'';
+    b=`<div style="text-align:center;padding-top:20px"><div style="color:var(--ac)">${I('spark',56)}</div></div>`+titulo(tx(`¡Hola de nuevo${nombre}!`,`Welcome back${nombre}!`,{pt:`Que bom te ver de novo${nombre}!`}),
+      tx(`Ya tienes todo aquí: ${resumenTxt(cloudResumen())}. Antes de seguir, revisemos un par de cosas rápidas.`,`Everything is here: ${resumenTxt(cloudResumen())}. Before you go on, let's check a couple of quick things.`,{pt:`Já está tudo aqui: ${trS(resumenTxt(cloudResumen()))}. Antes de continuar, vamos revisar algumas coisas rápidas.`}));
+    foot=sig(tx('Empezar','Start',{pt:'Começar'}));
+  } else if (p.paso==='datos'){
+    const ult=(S.measures||[]).filter(m=>m.peso).sort((a,c)=>c.date-a.date)[0], peso=ult?ult.peso:pf.weight;
+    b=titulo(tx('¿Sigues igual?','Still the same?',{pt:'Continua igual?'}),tx('Con tu peso y tu edad PandarIA ajusta tus calorías, tu agua y tus pesos. Cambia lo que ya no sea así.','PandarIA uses your weight and age to adjust your calories, water and weights. Change anything that has changed.',{pt:'Com seu peso e sua idade a PandarIA ajusta suas calorias, sua água e seus pesos. Mude o que não for mais assim.'}))+
+      `<div class="row" style="gap:10px"><div class="field grow"><label>${tx('Peso','Weight')} (${uP()})</label><input id="rg_weight" class="inp" type="number" inputmode="decimal" value="${p.w!=null?esc(p.w):peso?pesoN(peso):''}"></div>
+       <div class="field grow"><label>${tx('Edad','Age')}</label><input id="rg_age" class="inp" type="number" inputmode="numeric" value="${p.e!=null?esc(p.e):pf.age||''}"></div></div>
+       ${ult?`<p class="xs mut" style="margin:-4px 0 16px">${tx(`Último peso anotado: ${fmtDate(ult.date)}.`,`Last weight logged: ${fmtDate(ult.date)}.`,{pt:`Último peso anotado: ${fmtDate(ult.date)}.`})}</p>`:''}
+       <div class="sec" style="margin-top:6px">${tx('Tu objetivo','Your goal',{pt:'Seu objetivo'})}</div>`+
+      OB_OBJ.map(([k,es,en,ic])=>`<button class="opt card" style="margin-bottom:8px;${p.obj===k?'border-color:var(--ac)':''}" data-a="rgObj" data-v="${k}" aria-pressed="${p.obj===k}"><span class="oi">${I(ic,22)}</span><span class="grow"><div class="b">${tx(es,en)}</div></span>${p.obj===k?`<span style="color:var(--ac)">${I('check',22)}</span>`:''}</button>`).join('')+
+      `<p class="xs mut" style="margin:8px 2px 0;line-height:1.5">${tx('Lesiones, días y equipo: Ajustes › Perfil.','Injuries, days and equipment: Settings › Profile.',{pt:'Lesões, dias e equipamento: Configurações › Perfil.'})}</p>`;
+    foot=sig(tx('Guardar y seguir','Save and continue',{pt:'Salvar e continuar'}));
+  } else if (p.paso==='premium'){
+    b=obPremiumHtml(p); foot='';
+  } else if (p.paso==='permisos'){
+    b=titulo(tx('Vuelve a dar los permisos','Grant the permissions again',{pt:'Dê as permissões de novo'}),tx('Al reinstalar la app, el teléfono olvida los permisos. Todos son opcionales: puedes activarlos ahora o más tarde en Ajustes › Avisos y sonido › Permisos.','When the app is reinstalled, the phone forgets its permissions. All are optional: turn them on now or later in Settings › Reminders and sound › Permissions.',{pt:'Ao reinstalar o app, o celular esquece as permissões. Todas são opcionais: ative agora ou depois em Configurações › Avisos e som › Permissões.'}))+permisosHtml();
+  } else {
+    b=`<div style="text-align:center;padding-top:30px"><div style="color:var(--ok)">${I('check',56)}</div></div>`+titulo(tx('¡Todo listo!','All set!',{pt:'Tudo pronto!'}),tx('Sigue donde lo dejaste.','Pick up where you left off.',{pt:'Continue de onde parou.'}));
+    foot=sig(tx('Ir a la app','Go to the app',{pt:'Ir para o app'}));
+  }
+  return `<div class="lbody" style="padding-top:24px">${barra}${b}</div>${foot?`<div class="lfoot">${foot}</div>`:''}`;
+};
+A.rgObj=v=>{ const p=pkP(), w=document.getElementById('rg_weight'), e=document.getElementById('rg_age'); if (w) p.w=w.value; if (e) p.e=e.value; p.obj=v; refreshTop(); };
+A.rgNext=()=>{ const p=pkP(), L=rgPasos();
+  if (p.paso==='datos'){ const d=readProfileForm({}, 'rg'), pf=S.profile=Object.assign({injuries:[]}, S.profile||{});
+    if (d.age!=null){ if (!(d.age>=10&&d.age<=100)) return toast(tx('Revisa tu edad','Check your age',{pt:'Confira sua idade'})); pf.age=d.age; }
+    if (d.weight!=null){ if (!(d.weight>=25&&d.weight<=350)) return toast(tx('Revisa tu peso','Check your weight',{pt:'Confira seu peso'}));
+      const ult=(S.measures||[]).filter(m=>m.peso).sort((a,c)=>c.date-a.date)[0];
+      if (!ult || Math.abs(ult.peso-d.weight)>=0.05){ S.measures=S.measures||[]; S.measures.push({id:uid(),date:Date.now(),peso:d.weight}); } pf.weight=d.weight; }
+    if (p.obj && p.obj!==S.settings.objetivo){ S.settings.objetivo=p.obj; const n=nut(); n.goal=p.obj==='grasa'&&!embarazada()?'bajar':p.obj==='musculo'?'ganar':'mantener'; }
+    save(); }
+  const i=L.indexOf(p.paso); if (i>=L.length-1){ closeLayer(); render(); return; }
+  p.paso=L[i+1]; if (p.paso==='premium' && window.pfCargarPlanes) pfCargarPlanes();
+  refreshTop(); const bd=document.querySelector('#layers .layer:last-child .lbody'); if (bd) bd.scrollTop=0; };
 A.obFresh=()=>{ const p=pkP(); const c=cloudS(); if (c && p.info){ c.conflict={at:p.info.at, modelo:p.info.modelo, r:p.info.r, id:p.info.id}; save(true); }
   p.info=null; obIr('ia'); };
 A.obNotif=async()=>{ if (!window.pfNotif) return; await pfNotif.ask(); refreshTop(); };
@@ -12586,7 +12635,7 @@ function viewAjustes(){
       <div class="seg">${[['n','Normal'],['g','Grande'],['mg','Muy grande']].map(([k,n])=>`<button class="${textoNivel()===k?'on':''}" data-a="setTexto" data-v="${k}">${n}</button>`).join('')}</div></div>
     ${tg('contrast',st.contrast,'eyeoff','Alto contraste')}
     ${Object.entries(IDIOMAS).map(([k,L])=>`<button class="srow" data-a="setLang" data-v="${k}" lang="${k}" translate="no"><span class="si">${LANG()===k?I('check',20):''}</span><span class="grow"><span class="b">${L.n}</span>${L.beta?' <span class="tag">beta</span>':''}</span></button>`).join('')}
-    ${IDIOMAS[LANG()].beta?`<div class="srow" style="display:block"><div class="xs mut" style="line-height:1.4">${tx('Traducción en beta: si algo suena raro, cuéntaselo al creador.','Beta translation: if something sounds odd, tell the creator.')} <button class="link xs" data-a="contacto" data-v="idioma">${tx('Contactar','Contact')}</button></div></div>`:''}
+    ${(IDIOMAS[LANG()].beta||IDIOMAS[LANG()].sug)?`<div class="srow" style="display:block"><div class="xs mut" style="line-height:1.4">${IDIOMAS[LANG()].beta?tx('Traducción en beta: si algo suena raro, cuéntaselo al creador.','Beta translation: if something sounds odd, tell the creator.'):tx('¿Algo suena raro en la traducción? Cuéntaselo al creador.','Does something in the translation sound odd? Tell the creator.',{pt:'Algo soa estranho na tradução? Conte ao criador.'})} <button class="link xs" data-a="contacto" data-v="idioma">${tx('Contactar','Contact')}</button></div></div>`:''}
     <div class="srow" style="display:block"><div class="row" style="margin-bottom:4px"><span class="si">${I('ruler',20)}</span><span class="b grow">${tx('Unidades de medida','Units of measurement')}</span></div>
       ${[['unit',tx('Peso','Weight'),[['kg',tx('Kilos (kg)','Kilograms (kg)')],['lb',tx('Libras (lb)','Pounds (lb)')]]],
          ['uLong',tx('Altura y medidas','Height and measurements'),[['cm',tx('Centímetros','Centimetres')],['in',tx('Pies y pulgadas','Feet and inches')]]],

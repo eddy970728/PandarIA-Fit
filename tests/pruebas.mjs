@@ -1048,6 +1048,12 @@ if (fs.existsSync(COPIA07)) {
   const r = JSON.parse(a.w.eval(`(()=>{ __reset(HOMBRE); const o={}; o.ver=verTxt(); o.and=pfLegal(); window.PF_IOS=true; o.ios=pfLegal(); delete window.PF_IOS; return JSON.stringify(o); })()`));
   const mins = JSON.parse(a.w.eval(`(()=>{ __reset(HOMBRE); const o=[]; for (const [g,m] of [['fuerza',35],['fuerza',45],['musculo',30],['grasa',35]]) { const P=generateProgram({goal:g,days:3,minutes:m,level:3,priorities:[],equip:S.settings.equip}); o.push([g,m,Math.max(...P.map(d=>Math.round(d.items.reduce((a,x)=>a+itemMinutes(x),0))))]); } return JSON.stringify(o); })()`));
   comprobar('1.10: Confía en PandarIA no se pasa más de un 15 % de los minutos elegidos', mins.every(([, m, t]) => t <= m * 1.15), JSON.stringify(mins));
+  const rg = JSON.parse(a.w.eval(`(()=>{ __reset(HOMBRE); window.isPremium=()=>false; S.measures=[{id:'m0',date:Date.now()-30*86400000,peso:80}]; S.settings.objetivo='salud'; save(true);
+    openLayer('regreso',{paso:'hola'}); const o={pasos:rgPasos().join(',')}; o.hola=/Hola de nuevo|Welcome back/.test(document.querySelector('#layers').textContent);
+    A.rgNext(); o.datos=pkP().paso; document.getElementById('rg_weight').value='78'; A.rgObj('grasa'); A.rgNext();
+    o.medidas=S.measures.length; o.peso=S.measures[S.measures.length-1].peso; o.obj=S.settings.objetivo; o.goal=nut().goal; o.tras=pkP().paso;
+    A.obNext(); o.tras2=pkP().paso; while(LAYERS.length && LAYERS[LAYERS.length-1].t==='regreso') A.rgNext(); o.cerrado=!LAYERS.some(l=>l.t==='regreso'); return JSON.stringify(o); })()`));
+  comprobar('1.10: bienvenida de regreso tras recuperar la copia (datos, Premium si no lo tiene, permisos)', rg.hola && rg.datos==='datos' && rg.medidas===2 && Math.abs(rg.peso-78)<0.01 && rg.obj==='grasa' && rg.goal==='bajar' && rg.tras==='premium' && rg.tras2!=='premium' && rg.cerrado && /premium/.test(rg.pasos), JSON.stringify(rg));
   comprobar('1.10: la versión es 1.10 y las pantallas de pago enlazan la privacidad (y en iPhone los términos de uso de Apple)', r.ver === '1.10' && /privacidad\.html/.test(r.and) && !/stdeula/.test(r.and) && /stdeula/.test(r.ios), JSON.stringify(r).slice(0, 300));
   a.cerrar();
   // versión de iPhone: sin Google Play en la bienvenida, botón de Drive con su nombre y esquema de Google en Info.plist
