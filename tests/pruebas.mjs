@@ -1076,6 +1076,14 @@ if (fs.existsSync(COPIA07)) {
       const al=Object.values(ALIM).filter(f=>f.keyPt).length; o.alim=al>100; o.busca=Object.values(ALIM).filter(f=>f.keyPt).every(f=>f.key===f.key0+' '+f.keyPt);
       A.setLang('es'); o.es=trS('Mis rutinas'); o.buscaEs=Object.values(ALIM).some(f=>f.keyPt&&f.key!==f.key0); return JSON.stringify(o); })()`));
     comprobar('1.10.1: el portugués se prepara al elegirlo (no al abrir la app) y funciona igual, buscador de alimentos incluido', r.pt==='Minhas rotinas' && r.lista && r.alim && r.busca && r.es==='Mis rutinas' && !r.buscaEs, JSON.stringify(r)); }
+  // 1.10.1 · bloque 4: tamaño del texto del sistema en iPhone y zoom con dos dedos opcional
+  { const r=JSON.parse(a.w.eval(`(()=>{ __reset(HOMBRE); const o={}; o.android=textoNivel(); window.PF_IOS=true; SYS_TXT=17; o.n=textoNivel(); SYS_TXT=19; o.g=textoNivel(); SYS_TXT=23; o.mg=textoNivel(); applyA11y(); o.zoomBody=document.body.style.zoom;
+      A.setTexto('n'); o.manual=textoNivel(); o.zoomManual=document.body.style.zoom; delete S.settings.texto; S.settings.bigText=false; window.PF_IOS=false; SYS_TXT=null; applyA11y();
+      const vp=document.querySelector('meta[name=viewport]'); o.vp0=vp.content; A.toggleSet('zoom'); o.vp1=vp.content; o.cls=document.documentElement.classList.contains('zoom-on'); A.toggleSet('zoom'); o.vp2=vp.content; return JSON.stringify(o); })()`));
+    comprobar('1.10.1: en iPhone el texto sigue el tamaño del sistema salvo que elijas uno; en Android no se toca (el sistema ya lo agranda)', r.android==='n' && r.n==='n' && r.g==='g' && r.mg==='mg' && r.zoomBody==='1.25' && r.manual==='n' && r.zoomManual==='', JSON.stringify(r));
+    comprobar('1.10.1: zoom con dos dedos opcional (apagado: ventana fija como siempre)', /maximum-scale=1$/.test(r.vp0) && /maximum-scale=5$/.test(r.vp1) && r.cls && r.vp2===r.vp0, JSON.stringify(r));
+    const cfg=JSON.parse(fs.readFileSync(new URL('../capacitor.config.json', import.meta.url),'utf8'));
+    comprobar('1.10.1: Capacitor deja hacer zoom (la app lo limita con la ventana)', cfg.zoomEnabled===true); }
   comprobar('1.10: bienvenida de regreso tras recuperar la copia (datos, Premium si no lo tiene, permisos)', rg.hola && rg.datos==='datos' && rg.medidas===2 && Math.abs(rg.peso-78)<0.01 && rg.obj==='grasa' && rg.goal==='bajar' && rg.tras==='premium' && rg.tras2!=='premium' && rg.cerrado && /premium/.test(rg.pasos), JSON.stringify(rg));
   comprobar('1.10: la versión es 1.10 y las pantallas de pago enlazan la privacidad (y en iPhone los términos de uso de Apple)', r.ver === '1.10' && /privacidad\.html/.test(r.and) && !/stdeula/.test(r.and) && /stdeula/.test(r.ios), JSON.stringify(r).slice(0, 300));
   a.cerrar();

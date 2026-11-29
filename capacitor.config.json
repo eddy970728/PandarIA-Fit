@@ -30,5 +30,6 @@
     "SystemBars": {
       "initialViewportFitValueHint": "cover"
     }
-  }
+  },
+  "zoomEnabled": true
 }

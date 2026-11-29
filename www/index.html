@@ -39,6 +39,8 @@
   color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* 1.10.1 · con el zoom con dos dedos activado, el iPhone no amplía solo al tocar un campo si su letra mide 16 px o más */
+html.zoom-on.native-ios input,html.zoom-on.native-ios textarea,html.zoom-on.native-ios select{font-size:max(16px,1em)}
 /* 1.10.1 · sensación nativa: mantener pulsado un botón o una imagen no abre el menú del navegador (copiar, guardar imagen…) ni selecciona su texto;
    el texto de las pantallas y los campos se siguen pudiendo seleccionar. Los relojes usan cifras del mismo ancho para no «bailar». */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -449,6 +451,19 @@ html.native-ios .btn,html.native-ios .ibtn,html.native-ios .srow,html.native-ios
 html.native-ios .btn:active,html.native-ios .ibtn:active,html.native-ios .srow:active,html.native-ios .chip:active{opacity:.55;transform:none}
 html.native-ios .sinp,html.native-ios .inp{border-radius:10px}
 html.native-ios .sck{border-radius:50%;width:36px}
+
+/* 1.10.1 · letra grande del sistema (Android la aplica sola): botones, pestañas y barra inferior crecen en vez de cortar o pisar el texto (sin «…», regla de la casa) */
+.btn{height:auto;min-height:44px;padding-top:6px;padding-bottom:6px;line-height:1.2}
+.btn.sm{height:auto;min-height:36px;padding-top:4px;padding-bottom:4px}
+.btn.big{height:auto;min-height:52px}
+.seg{flex-wrap:wrap}
+.seg button{height:auto;min-height:38px;padding:4px 6px;line-height:1.15}
+#nav{height:auto;min-height:calc(var(--nav) + var(--safe-b))}
+#nav button{min-width:0;padding:6px 2px}
+#nav .nl{max-width:100%;line-height:1.1;text-align:center;font-size:var(--navfs,inherit)}
+#nav button .pill{flex:0 0 auto}
+button.inp{height:auto;min-height:46px;padding-top:8px;padding-bottom:8px}
+button.inp>span{min-width:0}
 </style>
 </head>
 <body>
@@ -6014,7 +6029,7 @@ function renderNav(){
   const anySugg=premOK() && S.routines.some(r=>!r.archived && (r.sugg||[]).length);
   const tabs=[['rutinas',tx('Rutinas','Routines'),'dumbbell'],['nutricion','Nutrición','leaf'],['historial',tx('Historial','History'),'history'],['ajustes','Ajustes','settings']];
   if (mpVisible()) tabs.splice(2,0,['mipandaria','Mi PandarIA',mpS().unl?'trophy':'lock']); // 1.9.6: quinta pestaña, con candado hasta ganársela
-  $('#nav').innerHTML=tabs.map(([k,n,ic])=>`<button class="${TAB===k?'on':''}" data-a="tab" data-v="${k}"><span class="pill">${I(ic,22)}</span>${n}${k==='rutinas'&&anySugg?'<span class="dot"></span>':''}</button>`).join('');
+  $('#nav').innerHTML=tabs.map(([k,n,ic])=>`<button class="${TAB===k?'on':''}" data-a="tab" data-v="${k}"><span class="pill">${I(ic,22)}</span><span class="nl">${n}</span>${k==='rutinas'&&anySugg?'<span class="dot"></span>':''}</button>`).join('');
 }
 function renderMini(){
   const m=$('#mini');
@@ -6194,7 +6209,16 @@ A.openRoutine=id=>openLayer('routine',{id,key:id});
 A.setThemeMode=v=>{ S.settings.theme=v; applyTheme(); save(); render.keep=true; render(); };
 A.setOscuroAuto=v=>{ S.settings.oscuroAuto=v; applyTheme(); save(); render.keep=true; render(); };
 // 1.2 · Tamaño del texto: Normal, Grande y Muy grande (antes solo «Texto grande»)
-const textoNivel=()=>S.settings.texto||(S.settings.bigText?'g':'n');
+// 1.10.1 · iPhone: si no eliges tamaño, el texto sigue el «Tamaño del texto» del sistema (Dynamic Type), que el visor web no aplica solo.
+// En Android no hace falta: el propio sistema ya agranda el texto de la app (si se hiciera aquí, crecería dos veces).
+let SYS_TXT=null;
+const esIOS=()=>!!(window.PF_IOS||(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='ios'));
+function sysNivel(){ if (!esIOS()) return 'n';
+  if (SYS_TXT==null){ try{ const e=document.createElement('span'); e.style.cssText='font:-apple-system-body;position:absolute;visibility:hidden;pointer-events:none'; e.textContent='x'; document.body.appendChild(e); SYS_TXT=parseFloat(getComputedStyle(e).fontSize)||17; e.remove(); }catch(_){ SYS_TXT=17; } }
+  return SYS_TXT>=21?'mg':SYS_TXT>=19?'g':'n'; } // 17 px es el tamaño estándar del iPhone; 19 y 21 o más, los dos siguientes
+const textoAuto=()=>!S.settings.texto&&!S.settings.bigText&&esIOS();
+document.addEventListener('visibilitychange',()=>{ if (document.hidden||!S||!textoAuto()) return; const a=sysNivel(); SYS_TXT=null; if (sysNivel()!==a){ applyA11y(); render.keep=true; render(); } });
+const textoNivel=()=>S.settings.texto||(S.settings.bigText?'g':sysNivel());
 A.setTexto=v=>{ S.settings.texto=v; S.settings.bigText=v!=='n'; applyA11y(); save(); render.keep=true; render(); };
 A.toggleSet=k=>{ const s=S.settings; if(k==='theme'){ s.theme=s.theme==='dark'?'light':'dark'; applyTheme(); } else if(['checkin','period','report','tips','awake','rirAuto','burbuja'].includes(k)) s[k]=s[k]===false; else s[k]=!s[k]; applyA11y(); if(k==='voice'&&s.voice) speak('Avisos por voz activados'); save(); render.keep=true; render(); };
 A.setLevel=v=>{ S.settings.level=v; save(); render.keep=true; render(); toast('Dificultad: '+LEVEL_NAMES[LEVELS[v]]); };
@@ -7681,7 +7705,7 @@ SCREENS.cardio = p => {
   let b=`<div class="sec">${tx('Actividad','Activity')}</div><div class="chips">${libre.map(chip).join('')}</div>`;
   if (maq.length) b+=`<div class="xs mut" style="margin:12px 2px 6px">${tx('Máquinas de tu equipamiento','Machines in your equipment')}</div><div class="chips">${maq.map(chip).join('')}</div>`;
   b+=`<div class="sec">${tx('Tiempo','Time')}</div><div class="card"><div class="chips" style="margin-bottom:10px">${quick.map(m=>`<button class="chip ${c.min===m?'on':''}" data-a="cardioMin" data-v="${m}" aria-pressed="${c.min===m}">${m} min</button>`).join('')}</div>
-    <div class="row"><span class="grow">${tx('Minutos','Minutes')}</span><button class="stb" style="flex:0 0 44px" data-a="cardioNum" data-v="-5" aria-label="${tx('Quitar 5 minutos','Remove 5 minutes')}">−</button><b style="min-width:70px;text-align:center">${c.min} min</b><button class="stb" style="flex:0 0 44px" data-a="cardioNum" data-v="5" aria-label="${tx('Añadir 5 minutos','Add 5 minutes')}">+</button></div></div>`;
+    <div class="row" style="flex-wrap:wrap;row-gap:8px"><span class="grow">${tx('Minutos','Minutes')}</span><span class="row" style="gap:12px;flex:0 0 auto"><button class="stb" style="flex:0 0 44px" data-a="cardioNum" data-v="-5" aria-label="${tx('Quitar 5 minutos','Remove 5 minutes')}">−</button><b style="min-width:70px;text-align:center;white-space:nowrap">${c.min} min</b><button class="stb" style="flex:0 0 44px" data-a="cardioNum" data-v="5" aria-label="${tx('Añadir 5 minutos','Add 5 minutes')}">+</button></span></div></div>`;
   b+=`<div class="sec">${tx('Intensidad','Intensity')}</div><div class="card" style="padding:4px 14px">${Object.entries(CARDIO_INT).map(([k,v],i)=>`<button class="row wide" style="padding:12px 0;min-height:48px;text-align:left;background:none;color:inherit;${i?'border-top:1px solid var(--line)':''}" data-a="cardioInt" data-v="${k}" aria-pressed="${c.int===k}"><span style="color:${c.int===k?'var(--act)':'var(--mut)'}">${c.int===k?I('check',18):'<span style="display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor"></span>'}</span><span class="grow"><b>${tx(v.n,v.en)}</b><br><span class="sm mut">${tx(v.d,v.den)}</span></span></button>`).join('')}</div>`;
   const rh=rutinaHoyPendiente(), pierna=rh&&rh.items.filter(it=>{ const e=getEx(it.exId); return e&&e.prim.some(m=>['cuadriceps','isquios','gluteos'].includes(m)); }).length>=2;
   if (pierna && premOK()){ const mejor=['bici_estatica','bici_reclinada','eliptica','arc_trainer','ergometro_brazos'].filter(id=>acts.some(a=>a.id===id)).map(cardioActN);
@@ -12625,7 +12649,13 @@ function cloudBoot(){
 }
 
 /* ---------- Accesibilidad ---------- */
-function applyA11y(){ document.body.style.zoom = ({n:'',g:'1.12',mg:'1.25'})[textoNivel()]||''; document.documentElement.dataset.contrast = S.settings.contrast?'high':''; }
+function applyA11y(){ document.body.style.zoom = ({n:'',g:'1.12',mg:'1.25'})[textoNivel()]||''; document.documentElement.dataset.contrast = S.settings.contrast?'high':'';
+  // 1.10.1 · zoom con dos dedos (opcional): se abre el límite de la ventana; con él apagado todo queda como siempre
+  const z=!!S.settings.zoom, vp=document.querySelector('meta[name=viewport]'); document.documentElement.classList.toggle('zoom-on',z);
+  if (vp){ const c='width=device-width, initial-scale=1, viewport-fit=cover, '+(z?'maximum-scale=5':'maximum-scale=1'); if (vp.content!==c) vp.content=c; }
+  // 1.10.1 · con la letra del sistema muy grande (Android), los nombres de la barra inferior crecen como mucho un 10 % para que quepan enteros
+  try{ const e=document.createElement('span'); e.style.cssText='font-size:100px;position:absolute;visibility:hidden'; document.body.appendChild(e); const f=parseFloat(getComputedStyle(e).fontSize)/100; e.remove();
+    const R=document.documentElement.style; if (f>1.1) R.setProperty('--navfs',(12*1.1/f).toFixed(2)+'px'); else R.removeProperty('--navfs'); }catch(_){} }
 
 /* ---------- Explorar: secciones nuevas ---------- */
 EXPLORE.push(
@@ -12711,8 +12741,9 @@ function viewAjustes(){
       ${st.theme==='system'?`<div class="xs mut" style="margin:10px 0 6px">De noche usa</div><div class="seg">${[['dark','Oscuro gris'],['oled','Negro puro']].map(([k,n])=>`<button class="${(st.oscuroAuto||'dark')===k?'on':''}" data-a="setOscuroAuto" data-v="${k}">${n}</button>`).join('')}</div>`:''}
       <div class="xs mut" style="margin-top:8px;line-height:1.4">Oscuro gris se ve mejor en pantallas LCD. Negro puro ahorra batería en pantallas OLED (AMOLED).</div></div>
     <div class="srow" style="display:block"><div class="row" style="margin-bottom:10px"><span class="si">${I('info',20)}</span><span class="b grow">Tamaño del texto</span></div>
-      <div class="seg">${[['n','Normal'],['g','Grande'],['mg','Muy grande']].map(([k,n])=>`<button class="${textoNivel()===k?'on':''}" data-a="setTexto" data-v="${k}">${n}</button>`).join('')}</div></div>
+      <div class="seg">${[['n','Normal'],['g','Grande'],['mg','Muy grande']].map(([k,n])=>`<button class="${textoNivel()===k?'on':''}" data-a="setTexto" data-v="${k}">${n}</button>`).join('')}</div>${textoAuto()?`<div class="xs mut" style="margin-top:8px">${tx('Sigue el tamaño del texto de tu iPhone hasta que elijas uno.','Follows your iPhone text size until you pick one.',{pt:'Segue o tamanho do texto do seu iPhone até você escolher um.'})}</div>`:''}</div>
     ${tg('contrast',st.contrast,'eyeoff','Alto contraste')}
+    ${tg('zoom',st.zoom,'search',tx('Zoom con dos dedos','Pinch to zoom',{pt:'Zoom com dois dedos'}),tx('Amplía cualquier pantalla separando dos dedos','Enlarge any screen by spreading two fingers',{pt:'Amplie qualquer tela afastando dois dedos'}))}
     ${Object.entries(IDIOMAS).map(([k,L])=>`<button class="srow" data-a="setLang" data-v="${k}" lang="${k}" translate="no"><span class="si">${LANG()===k?I('check',20):''}</span><span class="grow"><span class="b">${L.n}</span>${L.beta?' <span class="tag">beta</span>':''}</span></button>`).join('')}
     ${(IDIOMAS[LANG()].beta||IDIOMAS[LANG()].sug)?`<div class="srow" style="display:block"><div class="xs mut" style="line-height:1.4">${IDIOMAS[LANG()].beta?tx('Traducción en beta: si algo suena raro, cuéntaselo al creador.','Beta translation: if something sounds odd, tell the creator.'):tx('¿Algo suena raro en la traducción? Cuéntaselo al creador.','Does something in the translation sound odd? Tell the creator.',{pt:'Algo soa estranho na tradução? Conte ao criador.'})} <button class="link xs" data-a="contacto" data-v="idioma">${tx('Contactar','Contact')}</button></div></div>`:''}
     <div class="srow" style="display:block"><div class="row" style="margin-bottom:4px"><span class="si">${I('ruler',20)}</span><span class="b grow">${tx('Unidades de medida','Units of measurement')}</span></div>
@@ -12757,7 +12788,7 @@ const AJ_GRUPOS=[
   {id:'avisos',ic:'bell',t:'Avisos y sonido',en:'Reminders and sound',d:'Notificaciones, sonido, vibración y voz',den:'Notifications, sound, vibration and voice',
    parts:[{keys:['nfMenu'],rest:['Notificaciones','Recordatorios'],whole:true},{html:()=>`<div class="card" style="padding:0 12px;margin-top:12px"><button class="srow" style="width:100%" data-a="verPermisos"><span class="si">${I('lock',20)}</span><span class="grow"><span class="b">${tx('Permisos','Permissions')}</span><br><span class="xs mut">${tx('Qué usa la app y para qué; actívalos o revísalos','What the app uses and why; turn them on or review them')}</span></span>${I('right',18)}</button></div>`},{sec:'Durante el entreno',keys:['toggleSet:sound','toggleSet:vibrate','toggleSet:voice','toggleSet:uiSound']}]},
   {id:'pantalla',ic:'moon',t:'Pantalla',en:'Display',d:'Tema, interfaz, tamaño del texto y animaciones',den:'Theme, interface, text size and animations',
-   parts:[{keys:['setUi','setThemeMode','setTexto','toggleSet:contrast','toggleSet:anim']},{sec:'Durante el entreno',keys:['toggleSet:bigRest','toggleSet:awake'],rest:['Apariencia y accesibilidad','Durante el entreno']},{html:()=>`<div class="card" style="padding:0 12px;margin-top:12px"><button class="srow" style="width:100%" data-a="mpMostrar"><span class="si">${I('trophy',20)}</span><span class="grow" style="text-align:left"><div class="b">Mi PandarIA</div><div class="xs mut">${S.settings.mpOff?tx('Oculta · toca para mostrarla en la barra','Hidden · tap to show it in the bar',{pt:'Oculta · toque para mostrá-la na barra'}):tx('Visible · toca para ocultarla','Visible · tap to hide it',{pt:'Visível · toque para ocultá-la'})}</div></span></button></div>`}]},
+   parts:[{keys:['setUi','setThemeMode','setTexto','toggleSet:contrast','toggleSet:zoom','toggleSet:anim']},{sec:'Durante el entreno',keys:['toggleSet:bigRest','toggleSet:awake'],rest:['Apariencia y accesibilidad','Durante el entreno']},{html:()=>`<div class="card" style="padding:0 12px;margin-top:12px"><button class="srow" style="width:100%" data-a="mpMostrar"><span class="si">${I('trophy',20)}</span><span class="grow" style="text-align:left"><div class="b">Mi PandarIA</div><div class="xs mut">${S.settings.mpOff?tx('Oculta · toca para mostrarla en la barra','Hidden · tap to show it in the bar',{pt:'Oculta · toque para mostrá-la na barra'}):tx('Visible · toca para ocultarla','Visible · tap to hide it',{pt:'Visível · toque para ocultá-la'})}</div></span></button></div>`}]},
   {id:'salud',ic:'heart',t:'Salud',en:'Health',d:'Health Connect',den:'Health Connect',parts:[{keys:[],rest:['Salud'],whole:true}]},
   {id:'idioma',ic:'compass',t:'Idioma de la app',en:'App language',d:'Idioma y unidades de medida',den:'Language and units of measurement',parts:[{keys:[...Object.keys(IDIOMAS).map(k=>'setLang:'+k),'contacto','setUnidad']}]},
   {id:'acerca',ic:'info',t:'Acerca de',en:'About',d:'Ciencia, historial de cambios, créditos y versión',den:'Science, change history, credits and version',
