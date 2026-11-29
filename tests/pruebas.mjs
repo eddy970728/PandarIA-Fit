@@ -1084,6 +1084,12 @@ if (fs.existsSync(COPIA07)) {
     comprobar('1.10.1: zoom con dos dedos opcional (apagado: ventana fija como siempre)', /maximum-scale=1$/.test(r.vp0) && /maximum-scale=5$/.test(r.vp1) && r.cls && r.vp2===r.vp0, JSON.stringify(r));
     const cfg=JSON.parse(fs.readFileSync(new URL('../capacitor.config.json', import.meta.url),'utf8'));
     comprobar('1.10.1: Capacitor deja hacer zoom (la app lo limita con la ventana)', cfg.zoomEnabled===true); }
+  // 1.10.1 · Drive en Android: ya no pide volver a entrar cada cierto tiempo
+  { const { execFileSync: ef } = await import('node:child_process'); let R=[];
+    try{ R=JSON.parse(ef(process.execPath,[new URL('./drive-android.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:120000})); }catch(e){ R=[]; }
+    const k=n=>R.find(x=>x.nombre.startsWith(n))||{};
+    comprobar('1.10.1: Drive en Android renueva el acceso sin cerrar la sesión cuando el ID de Google caduca (1 h)', k('token caducado').out==='A2' && k('token caducado').sigueDentro && k('al abrir').out==='A2', JSON.stringify(R).slice(0,300));
+    comprobar('1.10.1: Drive en Android sin red no pierde la sesión; sin sesión pide entrar', /network/.test(k('sin red').out) && k('sin red').sigueDentro && k('nunca').out===null, JSON.stringify(R).slice(0,300)); }
   comprobar('1.10: bienvenida de regreso tras recuperar la copia (datos, Premium si no lo tiene, permisos)', rg.hola && rg.datos==='datos' && rg.medidas===2 && Math.abs(rg.peso-78)<0.01 && rg.obj==='grasa' && rg.goal==='bajar' && rg.tras==='premium' && rg.tras2!=='premium' && rg.cerrado && /premium/.test(rg.pasos), JSON.stringify(rg));
   comprobar('1.10: la versión es 1.10 y las pantallas de pago enlazan la privacidad (y en iPhone los términos de uso de Apple)', r.ver === '1.10' && /privacidad\.html/.test(r.and) && !/stdeula/.test(r.and) && /stdeula/.test(r.ios), JSON.stringify(r).slice(0, 300));
   a.cerrar();

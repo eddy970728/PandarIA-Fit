@@ -41,6 +41,7 @@
     },
     async token(force){
       if (!force && tok && Date.now() - tokAt < 45 * 60000) return tok;
+      if (!IOS) return tokAndroid();
       try{
         await slReady();
         if (force || !tok) { try{ await SL.refresh({provider: 'google', options: {scopes: [DRIVE_SCOPE]}}); }catch(e){} }
@@ -54,6 +55,22 @@
     },
     async signOut(){ tok = null; try{ await slReady(); await SL.logout({provider: 'google'}); }catch(e){} }
   };
+  // 1.10.1 · Android pedía volver a entrar en Google cada cierto tiempo: el plugin, al pedirle el token con el ID de Google
+  // ya caducado (dura 1 hora), cierra la sesión. Ahora primero se renueva en silencio (refresh no hace nada si todo sigue vigente)
+  // y solo después se pide el token. Si la renovación falla por la red, la sesión se conserva y se reintenta más tarde.
+  async function tokAndroid(){
+    await slReady();
+    let fuera = false, ok = false;
+    for (let i = 0; i < 2 && !ok && !fuera; i++){
+      try{ await SL.refresh({provider: 'google', options: {scopes: [DRIVE_SCOPE]}}); ok = true; }
+      catch(e){ const m = String((e && e.message) || e); if (/not logged in|no credential/i.test(m)) fuera = true; else await new Promise(r => setTimeout(r, 1500)); }
+    }
+    if (fuera){ tok = null; return null; }            // de verdad no hay sesión: hay que volver a entrar
+    if (!ok) throw new Error('network');             // fallo pasajero: no se toca la sesión
+    const a = await SL.getAuthorizationCode({provider: 'google'}).catch(() => null);
+    if (a && a.accessToken){ tok = a.accessToken; tokAt = Date.now(); return tok; }
+    tok = null; return null;
+  }
 
   /* ---------- 1. Datos a prueba de borrados ---------- */
   // Si el WebView perdió sus datos pero existe la copia nativa, la recupera y recarga.
