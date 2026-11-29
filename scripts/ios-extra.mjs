@@ -81,4 +81,59 @@ if (!pbx2.includes('CODE_SIGN_ENTITLEMENTS')) {
   pbx2 = pbx2.replace(/INFOPLIST_FILE = App\/Info.plist;/g, 'INFOPLIST_FILE = App/Info.plist;\n\t\t\t\tCODE_SIGN_ENTITLEMENTS = App/App.entitlements;\n\t\t\t\tDEVELOPMENT_TEAM = B7QA53SPD9;\n\t\t\t\tCODE_SIGN_STYLE = Automatic;');
   writeFileSync(PBX, pbx2);
 }
+// 1.11 · Música de PandarIA
+// - sigue sonando con el iPhone bloqueado (modo de fondo «audio»)
+// - plugin propio «PandaAudio» para saber si ya suena otra música (Spotify…) y no pisarla.
+//   Se registra desde una subclase del controlador de Capacitor (método documentado por Capacitor para código nativo propio).
+//   Si algo falla al añadirlo al proyecto, se deja como estaba: la app funciona igual y solo no sabrá si suena otra música.
+{ let p2 = readFileSync(PL, 'utf8');
+  if (!p2.includes('<key>UIBackgroundModes</key>')) { const f2 = p2.lastIndexOf('</dict>'); p2 = p2.slice(0, f2) + '\t<key>UIBackgroundModes</key>\n\t<array>\n\t\t<string>audio</string>\n\t</array>\n' + p2.slice(f2); writeFileSync(PL, p2); }
+  else if (!/<key>UIBackgroundModes<\/key>\s*<array>[\s\S]*?<string>audio<\/string>/.test(p2)) p2 = p2.replace(/(<key>UIBackgroundModes<\/key>\s*<array>)/, '$1\n\t\t<string>audio</string>'), writeFileSync(PL, p2);
+  const SW = 'ios/App/App/PandaAudio.swift', SB = 'ios/App/App/Base.lproj/Main.storyboard';
+  writeFileSync(SW, `import Foundation
+import AVFoundation
+import Capacitor
+
+/// PandarIA Fit · ¿otra app está reproduciendo audio? (para no cortar la música del usuario)
+@objc(PandaAudioPlugin)
+public class PandaAudioPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "PandaAudioPlugin"
+    public let jsName = "PandaAudio"
+    public let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "otraMusica", returnType: CAPPluginReturnPromise)]
+    @objc func otraMusica(_ call: CAPPluginCall) {
+        let s = AVAudioSession.sharedInstance()
+        call.resolve(["activa": s.isOtherAudioPlaying || s.secondaryAudioShouldBeSilencedHint])
+    }
+}
+
+/// Controlador principal: el de Capacitor más el plugin propio
+class PandaViewController: CAPBridgeViewController {
+    override open func capacitorDidLoad() {
+        bridge?.registerPluginInstance(PandaAudioPlugin())
+    }
+}
+`);
+  let ok = false; const sb0 = existsSync(SB) ? readFileSync(SB, 'utf8') : '';
+  try {
+    if (!/customClass="CAPBridgeViewController" customModule="Capacitor"/.test(sb0)) throw new Error('Main.storyboard no tiene el controlador de Capacitor esperado');
+    const { execFileSync } = await import('node:child_process');
+    const rb = s => execFileSync('ruby', ['-e', s], { stdio: 'inherit' });
+    try { execFileSync('ruby', ['-e', "require 'xcodeproj'"], { stdio: 'pipe' }); }
+    catch (e) { console.log('Instalando xcodeproj para Ruby…'); execFileSync('gem', ['install', 'xcodeproj', '--no-document', '--user-install'], { stdio: 'inherit' }); }
+    rb(`Gem.paths = { 'GEM_PATH' => [Gem.user_dir, *Gem.path].join(':') }
+require 'xcodeproj'
+p = Xcodeproj::Project.open('ios/App/App.xcodeproj')
+t = p.targets.find { |x| x.name == 'App' } or raise 'sin target App'
+g = p.main_group.find_subpath('App', false) or raise 'sin grupo App'
+unless g.files.any? { |f| f.path == 'PandaAudio.swift' }
+  ref = g.new_reference('PandaAudio.swift')
+  t.add_file_references([ref])
+end
+p.save`);
+    writeFileSync(SB, sb0.replace('customClass="CAPBridgeViewController" customModule="Capacitor"', 'customClass="PandaViewController" customModule="App" customModuleProvider="target"'));
+    ok = true;
+  } catch (e) { console.log('AVISO (música): no se pudo añadir PandaAudio al proyecto: ' + e.message + ' · la app funciona igual sin detectar otra música'); }
+  if (!ok) { try { (await import('node:fs')).unlinkSync(SW); } catch (e) {} if (sb0) writeFileSync(SB, sb0); }
+  else console.log('Música: modo de fondo «audio» y plugin PandaAudio añadidos');
+}
 console.log('Proyecto iOS listo: permisos, Archivos, enlaces, iOS 15.5 y HealthKit');

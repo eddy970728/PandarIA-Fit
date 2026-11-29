@@ -1,0 +1,199 @@
+{
+ "temporada": "t0",
+ "canciones": [
+  {
+   "id": "t0-gym-gym-beast-mode",
+   "t": "Gym Beast Mode",
+   "g": "gym",
+   "f": "musica/t0/gym/gym-beast-mode.m4a",
+   "d": 166,
+   "kb": 2024,
+   "suno": "7690befd-0979-43e9-9372-f217774f7be7",
+   "creada": "2026-11-29T21:29:36Z",
+   "fade": true
+  },
+  {
+   "id": "t0-gym-heavy-lifting-focus",
+   "t": "Heavy Lifting Focus",
+   "g": "gym",
+   "f": "musica/t0/gym/heavy-lifting-focus.m4a",
+   "d": 182,
+   "kb": 2200,
+   "suno": "aea8ebd2-f9a1-4bb1-b1af-e1ce0f5e9b66",
+   "creada": "2026-11-29T21:26:44Z",
+   "fade": true
+  },
+  {
+   "id": "t0-gym-heavy-lifting-phonk",
+   "t": "Heavy Lifting Phonk",
+   "g": "gym",
+   "f": "musica/t0/gym/heavy-lifting-phonk.m4a",
+   "d": 161,
+   "kb": 1970,
+   "suno": "1fc0c205-c9cc-4c98-ad4e-302befd3ade2",
+   "creada": "2026-11-29T21:27:27Z",
+   "fade": true
+  },
+  {
+   "id": "t0-gym-last-set",
+   "t": "Last Set",
+   "g": "gym",
+   "f": "musica/t0/gym/last-set.m4a",
+   "d": 169,
+   "kb": 2094,
+   "suno": "01e36430-da51-41b4-9547-7696283e968f",
+   "creada": "2026-11-29T21:30:10Z",
+   "fade": true
+  },
+  {
+   "id": "t0-gym-maximum-effort",
+   "t": "Maximum Effort",
+   "g": "gym",
+   "f": "musica/t0/gym/maximum-effort.m4a",
+   "d": 248,
+   "kb": 2989,
+   "suno": "cdd0319f-4ed4-4177-8893-1aa9003a21c0",
+   "creada": "2026-11-29T21:28:20Z",
+   "fade": true
+  },
+  {
+   "id": "t0-gym-musculacao-no-verao",
+   "t": "Musculação no Verão",
+   "g": "gym",
+   "f": "musica/t0/gym/musculacao-no-verao.m4a",
+   "d": 122,
+   "kb": 1504,
+   "suno": "f89fdd04-755c-4279-8c9a-3a783446ca92",
+   "creada": "2026-11-29T21:27:54Z",
+   "fade": true
+  },
+  {
+   "id": "t0-gym-neon-highway-drive",
+   "t": "Neon Highway Drive",
+   "g": "gym",
+   "f": "musica/t0/gym/neon-highway-drive.m4a",
+   "d": 191,
+   "kb": 2296,
+   "suno": "292e472b-47ed-450a-a552-fbf890fd4c07",
+   "creada": "2026-11-29T21:30:43Z",
+   "fade": true
+  },
+  {
+   "id": "t0-gym-stadium-anthem",
+   "t": "Stadium Anthem",
+   "g": "gym",
+   "f": "musica/t0/gym/stadium-anthem.m4a",
+   "d": 194,
+   "kb": 2347,
+   "suno": "80f6c717-2203-49a2-a2b9-348ae5aff6fc",
+   "creada": "2026-11-29T21:28:58Z",
+   "fade": true
+  },
+  {
+   "id": "t0-gym-summer-sun-drive",
+   "t": "Summer Sun Drive",
+   "g": "gym",
+   "f": "musica/t0/gym/summer-sun-drive.m4a",
+   "d": 196,
+   "kb": 2401,
+   "suno": "8e1a666e-0086-44b4-8d79-7818627dfd9c",
+   "creada": "2026-11-29T21:31:18Z",
+   "fade": true
+  },
+  {
+   "id": "t0-hiit-blazing-summer-gym",
+   "t": "Blazing Summer Gym",
+   "g": "hiit",
+   "f": "musica/t0/hiit/blazing-summer-gym.m4a",
+   "d": 153,
+   "kb": 1851,
+   "suno": "f1b4087b-9201-4ad7-b736-b464349dc9b4",
+   "creada": "2026-11-29T21:25:37Z",
+   "fade": true
+  },
+  {
+   "id": "t0-hiit-calor-del-atardecer",
+   "t": "Calor del Atardecer",
+   "g": "hiit",
+   "f": "musica/t0/hiit/calor-del-atardecer.m4a",
+   "d": 134,
+   "kb": 1625,
+   "suno": "11b7fcc4-a175-4364-8dd2-a861ce2ec2ec",
+   "creada": "2026-11-29T21:26:04Z",
+   "fade": true
+  },
+  {
+   "id": "t0-hiit-last-rep-push",
+   "t": "Last Rep Push",
+   "g": "hiit",
+   "f": "musica/t0/hiit/last-rep-push.m4a",
+   "d": 140,
+   "kb": 1685,
+   "suno": "99f27d08-27e9-4394-923a-791dfee68f7d",
+   "creada": "2026-11-29T21:24:46Z",
+   "fade": true
+  },
+  {
+   "id": "t0-hiit-sprint-under-the-sun",
+   "t": "Sprint Under the Sun",
+   "g": "hiit",
+   "f": "musica/t0/hiit/sprint-under-the-sun.m4a",
+   "d": 167,
+   "kb": 2006,
+   "suno": "d9a27a43-537d-4d23-a0d3-85989005d9b6",
+   "creada": "2026-11-29T21:25:13Z",
+   "fade": true
+  },
+  {
+   "id": "t0-yoga-early-morning-at-the-temple",
+   "t": "Early Morning at the Temple",
+   "g": "yoga",
+   "f": "musica/t0/yoga/early-morning-at-the-temple.m4a",
+   "d": 213,
+   "kb": 2542,
+   "suno": "6d536019-7949-46c9-bcfa-7ac82e459ca1",
+   "creada": "2026-11-29T21:21:56Z"
+  },
+  {
+   "id": "t0-yoga-evening-raga-meditation",
+   "t": "Evening Raga Meditation",
+   "g": "yoga",
+   "f": "musica/t0/yoga/evening-raga-meditation.m4a",
+   "d": 229,
+   "kb": 2739,
+   "suno": "e7199482-9669-4ffa-b87b-7619f5db3ca8",
+   "creada": "2026-11-29T21:22:50Z"
+  },
+  {
+   "id": "t0-yoga-quiet-summer-morning",
+   "t": "Quiet Summer Morning",
+   "g": "yoga",
+   "f": "musica/t0/yoga/quiet-summer-morning.m4a",
+   "d": 218,
+   "kb": 2607,
+   "suno": "68322c22-6406-406e-bc23-df948f699086",
+   "creada": "2026-11-29T21:24:15Z"
+  },
+  {
+   "id": "t0-yoga-sunrise-flow",
+   "t": "Sunrise Flow",
+   "g": "yoga",
+   "f": "musica/t0/yoga/sunrise-flow.m4a",
+   "d": 210,
+   "kb": 2542,
+   "suno": "dd8f3dd0-66f1-4bb5-8e82-8ebeb893400c",
+   "creada": "2026-11-29T21:23:43Z",
+   "fade": true
+  },
+  {
+   "id": "t0-yoga-warm-sunset-sands",
+   "t": "Warm Sunset Sands",
+   "g": "yoga",
+   "f": "musica/t0/yoga/warm-sunset-sands.m4a",
+   "d": 219,
+   "kb": 2610,
+   "suno": "fd0ee198-f6f1-488a-b16b-131eb9cbf68a",
+   "creada": "2026-11-29T21:23:14Z"
+  }
+ ]
+}

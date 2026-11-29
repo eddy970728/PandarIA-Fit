@@ -149,12 +149,13 @@
   }
   speak = function(text){
     if (!S.settings.voice || !TTS || !text) return; text = typeof spkTr === 'function' ? spkTr(text) : text;
-    (async () => {
+    (async () => { try{ await hablar(); } finally { if (typeof musDuck === 'function') musDuck(false); } })();
+    async function hablar(){
       const k = LANG();
       if (!ttsLang || ttsLang.k !== k) ttsLang = {k, l: await pickLang()};
       if (!ttsLang.l){ ttsLang = null; return ttsHelp(); }
       for (let i = 0; i < 3; i++){
-        try{ await TTS.speak({text:String(text), lang:ttsLang.l, rate:1.0, pitch:1.0, volume:1.0}); return; }
+        try{ if (typeof musDuck === 'function') musDuck(true); await TTS.speak({text:String(text), lang:ttsLang.l, rate:1.0, pitch:1.0, volume:1.0}); return; }
         catch(e){
           const m = String(e && (e.message || e));
           if (/language/i.test(m)){ ttsLang = null; return ttsHelp(); }
@@ -164,7 +165,7 @@
       }
       // 1.6: si la voz nativa falla tres veces (en iPhone pasa tras una interrupción del audio), se usa la voz del navegador
       try{ if (window.speechSynthesis){ const u = new SpeechSynthesisUtterance(String(text)); u.lang = ttsLang.l || (LANG() === 'es' ? 'es-ES' : LOC()); speechSynthesis.cancel(); speechSynthesis.speak(u); } }catch(e){}
-    })();
+    }
   };
 
   /* ---------- 4. Pantalla siempre encendida ---------- */

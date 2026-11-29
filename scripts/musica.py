@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Prepara la música de una temporada para la app (se ejecuta a mano, no en GitHub).
+Uso: python3 scripts/musica.py "<carpeta con Gym/ Hiit/ Yoga/>" t0
+- AAC 96 kbps estéreo 44,1 kHz (bien en auriculares, altavoz del móvil y altavoces portátiles)
+- mismo volumen percibido (-16 LUFS, pico real -1,5 dB) en dos pasadas
+- recorta silencios al principio y al final (no los de en medio: son parte de la canción)
+- si la canción termina fuerte, desvanecido de 3 s
+- escribe www/musica/<temporada>/<grupo>/<nombre>.m4a y www/musica/<temporada>/lista.json (con el ID de Suno y la fecha de creación como prueba)
+"""
+import sys, os, re, json, subprocess, unicodedata, glob
+src, temp = sys.argv[1], sys.argv[2]
+RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+OUT = os.path.join(RAIZ, 'www', 'musica', temp)
+GR = {'gym': 'gym', 'hiit': 'hiit', 'yoga': 'yoga'}
+MAS18 = set()                    # títulos con letra +18 (solo mayores de 18 y solo si el usuario los activa)
+EXCLUIR = {'The Book of Chaos'}  # decisión de Eddy (29 nov 2026): no entra en la app
+def run(a): return subprocess.run(a, capture_output=True, text=True)
+def slug(s): s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode(); return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+def dur(f): return float(run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).stdout.strip())
+def tags(f):
+    o = run(['ffprobe', '-v', 'error', '-show_entries', 'format_tags', '-of', 'json', f]).stdout
+    t = json.loads(o).get('format', {}).get('tags', {}); c = t.get('comment', '')
+    m1 = re.search(r'id=([0-9a-f-]{36})', c); m2 = re.search(r'created=([0-9T:\-Z]+)', c)
+    return (m1.group(1) if m1 else None, m2.group(1) if m2 else None, bool(re.search(r'\[Verse|\[Chorus', t.get('lyrics-eng', '') or '')))
+lista = []
+for carpeta in sorted(os.listdir(src)):
+    g = GR.get(carpeta.lower())
+    if not g: continue
+    os.makedirs(os.path.join(OUT, g), exist_ok=True)
+    for f in sorted(glob.glob(os.path.join(src, carpeta, '*.mp3'))):
+        titulo = os.path.splitext(os.path.basename(f))[0]; nombre = slug(titulo); dst = os.path.join(OUT, g, nombre + '.m4a')
+        if titulo in EXCLUIR: continue
+        recorte = 'silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.1,areverse,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.3,areverse'
+        # ¿termina fuerte? nivel de los últimos 3 s frente al de toda la canción
+        cuerpo = float(re.search(r'mean_volume: (-?[0-9.]+)', run(['ffmpeg', '-i', f, '-af', 'volumedetect', '-f', 'null', '-']).stderr).group(1))
+        final = float(re.search(r'mean_volume: (-?[0-9.]+)', run(['ffmpeg', '-sseof', '-4', '-i', f, '-af', 'areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse,volumedetect', '-f', 'null', '-']).stderr).group(1))
+        fuerte = final - cuerpo > -8
+        # pasada 1: medir
+        m = run(['ffmpeg', '-i', f, '-af', recorte + ',loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-']).stderr
+        j = json.loads(m[m.rfind('{'):m.rfind('}') + 1])
+        ln = f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+        af = recorte + ',' + ln
+        # pasada 2: escribir (el desvanecido se calcula sobre la duración ya recortada)
+        tmp = dst + '.wav.tmp.wav'
+        run(['ffmpeg', '-y', '-i', f, '-af', af, '-ar', '44100', tmp])
+        d2 = dur(tmp); af2 = f'afade=t=out:st={d2 - 3:.2f}:d=3' if fuerte else 'anull'
+        r = run(['ffmpeg', '-y', '-i', tmp, '-map_metadata', '-1', '-af', af2, '-c:a', 'aac', '-b:a', '96k', '-ar', '44100', '-movflags', '+faststart', dst])
+        os.remove(tmp)
+        if r.returncode: print('ERROR', f, r.stderr[-400:]); sys.exit(1)
+        sid, creada, letra = tags(f)
+        e = {'id': f'{temp}-{g}-{nombre}', 't': titulo, 'g': g, 'f': f'musica/{temp}/{g}/{nombre}.m4a', 'd': round(dur(dst)), 'kb': os.path.getsize(dst) // 1024, 'suno': sid, 'creada': creada}
+        if titulo in MAS18 or letra: e['letra'] = True
+        if titulo in MAS18: e['mas18'] = True
+        if fuerte: e['fade'] = True
+        lista.append(e); print(f"{g:4s} {titulo:32s} {e['d']:4d}s {e['kb']:5d} KB {'fade' if fuerte else ''} {'LETRA' if e.get('letra') else ''}")
+json.dump({'temporada': temp, 'canciones': lista}, open(os.path.join(OUT, 'lista.json'), 'w'), ensure_ascii=False, indent=1)
+print('TOTAL', sum(x['kb'] for x in lista), 'KB ·', len(lista), 'canciones')
+# catálogo dentro de la app (sin los datos de Suno, que quedan en lista.json como prueba)
+idx = os.path.join(RAIZ, 'www', 'index.html'); h = open(idx, encoding='utf8').read()
+cat = [{k: v for k, v in e.items() if k in ('id', 't', 'g', 'f', 'd', 'letra', 'mas18')} for e in lista]
+bloque = '/*MUS_INI · generado por scripts/musica.py: no editar a mano */\nconst MUSICA=' + json.dumps({'temporada': temp, 'canciones': cat}, ensure_ascii=False) + ';\n/*MUS_FIN*/'
+if '/*MUS_INI' not in h: print('AVISO: index.html aún no tiene el bloque MUS_INI; no se actualizó el catálogo'); sys.exit(0)
+h = re.sub(r'/\*MUS_INI.*?/\*MUS_FIN\*/', lambda m: bloque, h, flags=re.S); open(idx, 'w', encoding='utf8').write(h); print('catálogo actualizado en index.html')

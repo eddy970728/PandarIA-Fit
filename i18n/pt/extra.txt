@@ -443,3 +443,6 @@ Mes siguiente|Próximo mês
 Más cómoda de usar: botones más fáciles de tocar, mejor contraste en modo claro y textos que crecen con la letra grande del teléfono|Mais fácil de usar: botões mais fáceis de tocar, melhor contraste no modo claro e textos que crescem com a letra grande do celular
 En iPhone el texto sigue el tamaño que elegiste en los Ajustes del iPhone, y hay zoom con dos dedos en Ajustes › Pantalla|No iPhone o texto segue o tamanho que você escolheu nos Ajustes do iPhone, e há zoom com dois dedos em Configurações › Tela
 La copia en Google Drive ya no pide volver a iniciar sesión cada cierto tiempo|O backup no Google Drive não pede mais para entrar de novo de tempos em tempos
+# 1.11 · música
+Música|Música
+Canciones de PandarIA durante los entrenos|Músicas do PandarIA durante os treinos
