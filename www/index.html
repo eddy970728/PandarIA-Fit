@@ -39,6 +39,12 @@
   color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* 1.10.1 · sensación nativa: mantener pulsado un botón o una imagen no abre el menú del navegador (copiar, guardar imagen…) ni selecciona su texto;
+   el texto de las pantallas y los campos se siguen pudiendo seleccionar. Los relojes usan cifras del mismo ancho para no «bailar». */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,img,svg,#nav,.chip,.seg,[data-a]:not(input):not(textarea):not(select){-webkit-touch-callout:none}
+button,#nav,.chip,.seg,[role=button]{-webkit-user-select:none;user-select:none}
+.tick-clock,.tick-fast,.tick-int,#tbt,#rbt,#ovt,#intv,.clock{font-variant-numeric:tabular-nums}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 input,select,textarea{font:inherit;color:var(--tx)}
@@ -6075,8 +6081,18 @@ function a11yFix(root){ try{ (root||document).querySelectorAll('button:not([aria
     const sig=/(^|\|)-1$/.test(el.dataset.v||'')?0:/(^|\|)1$/.test(el.dataset.v||'')&&L.length>2?2:0;
     el.setAttribute('aria-label',tx(L[sig],L[sig+1])); });
   (root||document).querySelectorAll('button svg:not([aria-hidden])').forEach(v=>v.setAttribute('aria-hidden','true')); }catch(e){} }
+// 1.10.1 · teclado: cada campo dice «Siguiente» si hay otro después en la misma pantalla y «Listo» si es el último; los buscadores, «Buscar»
+function campos(scope){ return [...scope.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=hidden]):not([disabled]):not([readonly])')].filter(x=>x.offsetParent!==null||x.getClientRects().length); }
+const esBuscador=el=>el.type==='search'||/buscar|search|pesquis/i.test(el.placeholder||'')||/Q$/.test(el.dataset.in||'');
+function tecladoFix(){ try{ document.querySelectorAll('#view,#layers .layer:last-child,#modals .scrim:last-child').forEach(sc=>{ const L=campos(sc);
+    L.forEach((el,i)=>{ const v=esBuscador(el)?'search':i<L.length-1?'next':'done'; if (el.getAttribute('enterkeyhint')!==v) el.setAttribute('enterkeyhint',v); }); }); }catch(e){} }
+document.addEventListener('keydown',e=>{ if (e.key!=='Enter'||e.isComposing||e.defaultPrevented) return; const el=e.target;
+  if (!el||el.tagName!=='INPUT'||/^(checkbox|radio|file|range|button|submit)$/.test(el.type)) return;
+  const sc=el.closest('.scrim,.layer,#view'); if (!sc) return; e.preventDefault();
+  const L=esBuscador(el)?[]:campos(sc), i=L.indexOf(el);
+  if (i>=0 && i<L.length-1){ const nx=L[i+1]; nx.focus(); try{ if (nx.type!=='number' && nx.select) nx.select(); }catch(_){} } else el.blur(); });
 // se llama desde startAnims(), que corre tras cada render, capa o ventana
-var a11yPend=false; function a11ySoon(){ if (a11yPend) return; a11yPend=true; setTimeout(()=>{ a11yPend=false; a11yFix(); },60); }
+var a11yPend=false; function a11ySoon(){ if (a11yPend) return; a11yPend=true; setTimeout(()=>{ a11yPend=false; a11yFix(); tecladoFix(); },60); }
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]'); if(!el) return;
   const f=A[el.dataset.a]; if (f){ e.preventDefault(); f(el.dataset.v, el, e); }
