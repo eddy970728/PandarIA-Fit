@@ -1053,6 +1053,16 @@ if (fs.existsSync(COPIA07)) {
     A.rgNext(); o.datos=pkP().paso; document.getElementById('rg_weight').value='78'; A.rgObj('grasa'); A.rgNext();
     o.medidas=S.measures.length; o.peso=S.measures[S.measures.length-1].peso; o.obj=S.settings.objetivo; o.goal=nut().goal; o.tras=pkP().paso;
     A.obNext(); o.tras2=pkP().paso; while(LAYERS.length && LAYERS[LAYERS.length-1].t==='regreso') A.rgNext(); o.cerrado=!LAYERS.some(l=>l.t==='regreso'); return JSON.stringify(o); })()`));
+  // 1.10.1 · pulido visual (bloque 1)
+  { const css=[...a.w.document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+    comprobar('1.10.1: zonas táctiles ampliadas (segmentos, botones pequeños, calendario, controles de animación)', /\.seg button::before\{[^}]*top:-3px/.test(css) && /\.btn\.sm::before/.test(css) && /\.cal \.d::before/.test(css) && /\.exctl \.exb::before/.test(css) && /button\.ibtn:not\(\[data-a=edMove\]\)::after\{inset:auto;/.test(css));
+    comprobar('1.10.1: modo claro con colores de texto oscurecidos (acento, verde, azul, dorado, macros)', /--act:#b34b00/.test(css) && /--goldt:#8c6400/.test(css) && /--mcG:#8d6407/.test(css) && !/(?<![-\w])color:var\(--ac\)/.test(css));
+    comprobar('1.10.1: el panda se aparta al desplazar', /#pfBub\.peek\{/.test(css));
+    const src=fs.readFileSync(new URL('../www/index.html', import.meta.url),'utf8');
+    comprobar('1.10.1: sin texto con color de acento sin token de texto', !/(?<![-\w])color:var\(--(ac|ok|blue|gold)\)/.test(src) && !/(?<![-\w])color:#(3ecf8e|4da3ff|a77bff)/.test(src));
+    comprobar('1.10.1: aviso del mes perfecto con el nombre del mes delante', src.includes('`🗓️ ¡${mn} perfecto!`'));
+    const ar=JSON.parse(a.w.eval(`(()=>{ const sinNombre=[]; ['rutinas','nutricion','historial','ajustes'].forEach(tb=>{ A.tab(tb); a11yFix(); document.querySelectorAll('#view button').forEach(b=>{ const n=(b.getAttribute('aria-label')||b.textContent||'').trim(); if(!n && !b.querySelector('img[alt]:not([alt=""])')) sinNombre.push(tb+':'+(b.dataset.a||'?')); }); }); A.tab('rutinas'); return JSON.stringify(sinNombre); })()`));
+    comprobar('1.10.1: todos los botones de las pestañas tienen nombre para el lector de pantalla', !ar.length, ar.join(', ')); }
   comprobar('1.10: bienvenida de regreso tras recuperar la copia (datos, Premium si no lo tiene, permisos)', rg.hola && rg.datos==='datos' && rg.medidas===2 && Math.abs(rg.peso-78)<0.01 && rg.obj==='grasa' && rg.goal==='bajar' && rg.tras==='premium' && rg.tras2!=='premium' && rg.cerrado && /premium/.test(rg.pasos), JSON.stringify(rg));
   comprobar('1.10: la versión es 1.10 y las pantallas de pago enlazan la privacidad (y en iPhone los términos de uso de Apple)', r.ver === '1.10' && /privacidad\.html/.test(r.and) && !/stdeula/.test(r.and) && /stdeula/.test(r.ios), JSON.stringify(r).slice(0, 300));
   a.cerrar();
