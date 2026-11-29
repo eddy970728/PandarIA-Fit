@@ -104,7 +104,7 @@ Sua assinatura
 Status
 Ativa no Google Play
 Gerenciar assinatura
-Seja <span style="color:var(--ac)">Premium</span>
+Seja <span style="color:var(--act)">Premium</span>
 O PandarIA Fit é grátis e sempre vai ser. Você pode treinar, registrar suas refeições e salvar seus dados sem pagar nada.
 Mas se decidir ser Premium, você terá um <b>coach de IA</b> que guia sua saúde e suas metas: uma mistura de personal trainer, orientador nutricional e aquele gymbro que insiste e grita para você fazer mais uma série.
 Grátis frente ao Premium

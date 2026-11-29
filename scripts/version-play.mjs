@@ -17,6 +17,11 @@ h = h.slice(0, a) + "const updOn=()=>false; function updPending(){ return null; 
 h = h.split('\n').filter(l => !l.startsWith('Se descarga el archivo PandarIA-Fit.apk')).join('\n');
 // 1.9.5: y su traducción al portugués (PT_DATA, pares ["español","portugués"])
 h = h.replace(/\["Se descarga el archivo PandarIA-Fit\.apk(?:[^"\\]|\\.)*","(?:[^"\\]|\\.)*"\],?/g, '');
+// 1.10.1: desde esta versión los textos en portugués van como cadena JSON (PT_TXT): se decodifica, se quita el par y se vuelve a codificar
+{ const m = h.match(/\nconst PT_TXT=("(?:[^"\\]|\\.)*");\n/);
+  if (m) { const pares = JSON.parse(JSON.parse(m[1])).filter(([es]) => !es.startsWith('Se descarga el archivo PandarIA-Fit.apk'));
+    const nuevo = '\nconst PT_TXT=' + JSON.stringify(JSON.stringify(pares).replace(/<\//g, '<\\/')) + ';\n';
+    h = h.slice(0, m.index) + nuevo + h.slice(m.index + m[0].length); } }
 // La política de seguridad (CSP) de la versión de Play no permite conectar con GitHub.
 if (!h.includes("connect-src 'self' https://www.googleapis.com https://api.github.com;")) fallo('política de seguridad (CSP)');
 h = h.replace("connect-src 'self' https://www.googleapis.com https://api.github.com;", "connect-src 'self' https://www.googleapis.com;");

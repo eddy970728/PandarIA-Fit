@@ -1071,6 +1071,11 @@ if (fs.existsSync(COPIA07)) {
     comprobar('1.10.1: teclado con «Siguiente» entre campos, «Listo» al final y «Buscar» en buscadores', /^(next,)+done$/.test(r.hints) && r.salto && r.cierra && r.busca==='search', JSON.stringify(r));
     const css=[...a.w.document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
     comprobar('1.10.1: sin menú del navegador al mantener pulsado y relojes con cifras fijas', /-webkit-touch-callout:none/.test(css) && /\.tick-clock,[^{]*\{font-variant-numeric:tabular-nums\}/.test(css)); }
+  // 1.10.1 · bloque 3: el portugués solo se prepara si hace falta
+  { const r=JSON.parse(a.w.eval(`(()=>{ __reset(HOMBRE); const o={antes:PT_DATA===null&&PT_MAP===null}; A.setLang('pt'); o.pt=trS('Mis rutinas'); o.lista=Array.isArray(PT_DATA)&&PT_DATA.length>5000;
+      const al=Object.values(ALIM).filter(f=>f.keyPt).length; o.alim=al>100; o.busca=Object.values(ALIM).filter(f=>f.keyPt).every(f=>f.key===f.key0+' '+f.keyPt);
+      A.setLang('es'); o.es=trS('Mis rutinas'); o.buscaEs=Object.values(ALIM).some(f=>f.keyPt&&f.key!==f.key0); return JSON.stringify(o); })()`));
+    comprobar('1.10.1: el portugués se prepara al elegirlo (no al abrir la app) y funciona igual, buscador de alimentos incluido', r.pt==='Minhas rotinas' && r.lista && r.alim && r.busca && r.es==='Mis rutinas' && !r.buscaEs, JSON.stringify(r)); }
   comprobar('1.10: bienvenida de regreso tras recuperar la copia (datos, Premium si no lo tiene, permisos)', rg.hola && rg.datos==='datos' && rg.medidas===2 && Math.abs(rg.peso-78)<0.01 && rg.obj==='grasa' && rg.goal==='bajar' && rg.tras==='premium' && rg.tras2!=='premium' && rg.cerrado && /premium/.test(rg.pasos), JSON.stringify(rg));
   comprobar('1.10: la versión es 1.10 y las pantallas de pago enlazan la privacidad (y en iPhone los términos de uso de Apple)', r.ver === '1.10' && /privacidad\.html/.test(r.and) && !/stdeula/.test(r.and) && /stdeula/.test(r.ios), JSON.stringify(r).slice(0, 300));
   a.cerrar();

@@ -10,8 +10,11 @@ const extra=fs.existsSync(path.join(D,'extra.txt'))?fs.readFileSync(path.join(D,
 extra.forEach(x=>{ if(!vistos.has(x[0])){ vistos.add(x[0]); pares.push(x); } });
 const datos=JSON.stringify(pares).replace(/<\//g,'<\\/');
 const rx=fs.readFileSync(path.join(D,'pt-rx.js'),'utf8').trim();
+// 1.10.1: los textos van como una cadena JSON y solo se convierten en lista si la app está en portugués
+// (una cadena se lee mucho más rápido al abrir la app que una lista de 5000 pares que casi nadie usa)
 const bloque=`/*PT_INI · generado por i18n/pt/construir.mjs: no editar a mano */
-const PT_DATA=${datos};
+const PT_TXT=${JSON.stringify(datos)};
+let PT_DATA=null; const ptDatos=()=>PT_DATA||(PT_DATA=JSON.parse(PT_TXT));
 ${rx}
 /*PT_FIN*/`;
 let h=fs.readFileSync(ROOT,'utf8');
