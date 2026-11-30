@@ -1098,19 +1098,39 @@ if (fs.existsSync(COPIA07)) {
     const r=JSON.parse(a.w.eval(`(()=>{ __reset(HOMBRE); const o={}; HTMLMediaElement.prototype.play=function(){ this.__p=true; this.dispatchEvent(new Event('play')); return Promise.resolve(); }; HTMLMediaElement.prototype.pause=function(){ if (this.__p) this.dispatchEvent(new Event('pause')); this.__p=false; };
       o.cat=MUSICA.canciones.length; o.grupos=['gym','hiit','yoga'].map(g=>musLista(g).length).join('/');
       const ids=['yoga_saludo','yoga_perro','yoga_nino','yoga_cobra']; const ry={id:'ry',name:'Flujo suave',items:ids.map((e,i)=>({uid:'u'+i,exId:e,sets:[]}))};
-      o.yoga=musEstiloRutina(ry); o.hiit=musEstiloRutina({name:'Tabata exprés',items:ry.items}); o.gym=musEstiloRutina(S.routines[0]);
-      musCfg(); o.def=JSON.stringify(S.settings.musica); o.pregunta=musPregunta(S.routines[0]); o.preguntaYoga=musPregunta(ry);
+      o.yoga=musEstiloRutina(ry); const RG={id:'rg',name:'Pierna',items:[{uid:'g1',exId:'sentadilla',sets:[{t:'n',reps:8,kg:60}]},{uid:'g2',exId:'press_banca',sets:[{t:'n',reps:8,kg:50}]}]}; o.hiit=musEstiloRutina({name:'Tabata exprés',items:RG.items}); o.gym=musEstiloRutina(RG);
+      musCfg(); o.def=JSON.stringify(S.settings.musica); o.pregunta=musPregunta(RG); o.preguntaYoga=musPregunta(ry);
       return JSON.stringify(o); })()`));
     comprobar('1.11: catálogo (9 gym, 4 HIIT, 5 yoga) y estilo de cada rutina (posturas → yoga, tabata → HIIT, pesas → gym)', r.cat===18 && r.grupos==='9/4/5' && r.yoga==='yoga' && r.hiit==='hiit' && r.gym==='gym', JSON.stringify(r));
     comprobar('1.11: por defecto automática; solo las rutinas de gym preguntan', r.def==='{"modo":"auto","gym":null,"mas18":false}' && r.pregunta===true && r.preguntaYoga===false, JSON.stringify(r));
     const r2=JSON.parse(await a.w.eval(`(async()=>{ const o={}; MUS.g='yoga'; musPlay('yoga'); o.suena=MUS.a.__p===true && MUS.a.src.includes('musica/t0/yoga/');
       musDuck(true); o.baja=MUS.a.volume; musDuck(false); o.sube=MUS.a.volume; const a1=MUS.act; musSiguiente(); o.sig=MUS.act!==a1 && musCancion(MUS.act).g==='yoga';
-      musParar(); o.parada=!MUS.on && !MUS.act; A.musModo('nunca'); o.nunca=musCfg().modo; A.musModo('auto'); A.musGym('si'); o.gymSi=musCfg().gym===true; o.sinPregunta=!musPregunta(S.routines[0]); A.musGym('preg');
+      musParar(); o.parada=!MUS.on && !MUS.act; A.musModo('nunca'); o.nunca=musCfg().modo; A.musModo('auto'); A.musGym('si'); o.gymSi=musCfg().gym===true; o.sinPregunta=!musPregunta({id:'rg',name:'Pierna',items:[{exId:'sentadilla',sets:[]}]}); A.musGym('preg');
+      musParar(); MUS.g='gym'; musPlay('gym'); const L=MUS.lista.slice(), vistos=[MUS.act]; for (let i=0;i<L.length;i++){ MUS.a.dispatchEvent(new Event('ended')); vistos.push(MUS.act); }
+      o.listaCompleta=L.length===musLista('gym').length && new Set(L).size===L.length && vistos.slice(0,L.length).join()===L.join() && vistos[L.length]===L[0];
+      const ordenes=new Set(); for (let k=0;k<6;k++){ musParar(); musPlay('gym'); ordenes.add(MUS.lista.join()); } o.alAzar=ordenes.size>1; musParar();
       const w0=window.PF_WEB; window.PF_WEB=true; o.web=!musDisponible(); window.PF_WEB=w0; return JSON.stringify(o); })()`));
     comprobar('1.11: reproduce, baja con la voz del entrenador, pasa a la siguiente del mismo estilo y se apaga al terminar', r2.suena && r2.baja===0.3 && r2.sube===1 && r2.sig && r2.parada, JSON.stringify(r2));
+    comprobar('1.11: la lista se baraja al empezar, se recorre entera en orden y tras la última vuelve a la primera', r2.listaCompleta && r2.alAzar, JSON.stringify(r2));
     comprobar('1.11: ajustes de música (nunca, gym con música recordado) y sin música en la versión web', r2.nunca==='nunca' && r2.gymSi && r2.sinPregunta && r2.web, JSON.stringify(r2));
     const ax=fs.readFileSync(new URL('../scripts/android-extra.mjs', import.meta.url),'utf8'), ix=fs.readFileSync(new URL('../scripts/ios-extra.mjs', import.meta.url),'utf8'), nj=fs.readFileSync(new URL('../www/native.js', import.meta.url),'utf8');
     comprobar('1.11: nativo listo (Android sabe si suena otra música; iPhone: música con pantalla bloqueada y PandaAudio; la voz baja la música)', ax.includes('isMusicActive') && ix.includes('<string>audio</string>') && ix.includes('PandaAudioPlugin') && ix.includes('customModuleProvider="target"') && /musDuck\(true\)/.test(nj) && /musDuck\(false\)/.test(nj)); }
+  // 1.11 · tipo de rutina y clase guiada
+  { const r=JSON.parse(a.w.eval(`(()=>{ __reset(HOMBRE); const o={}; const mk=(ids,extra)=>Object.assign({id:uid(),name:'X',items:ids.map((e,i)=>({uid:'u'+i,exId:e,rest:10,sets:[{t:'n',time:30},{t:'n',time:30}]}))},extra||{});
+      o.yoga=tipoRutina(mk(['yoga_saludo','yoga_perro','yoga_nino'])); o.pil=tipoRutina(mk(['pil_hundred','pil_roll_up','pil_puente'])); o.mov=tipoRutina(mk(['est_isquios','gato_vaca','rot_toracica']));
+      o.yogaCircuito=tipoRutina(mk(['yoga_saludo','yoga_perro'],{name:'Yoga en circuito'})); const RG={id:'rg',name:'Pierna',items:[{uid:'g1',exId:'sentadilla',sets:[{t:'n',reps:8,kg:60}]},{uid:'g2',exId:'press_banca',sets:[{t:'n',reps:8,kg:50}]}]}; o.manual=tipoRutina(mk(['sentadilla'],{tipo:'pilates'})); o.fuerza=tipoRutina(RG);
+      o.musica=[musEstiloRutina(mk(['pil_hundred'])),musEstiloRutina(RG)].join('/');
+      const c=mk(['yoga_saludo','yoga_perro','yoga_nino']); c.items.forEach(it=>it.superset='g1'); c.items[2].sets[1].rest=0;
+      S.active={routineId:c.id,name:'C',start:Date.now(),items:c.items.map(it=>activeItemFrom(it,c)),rest:null,rec:{},intensity:6};
+      o.orden=guiPasos(S.active).map(p=>p.ex.replace('yoga_','')+p.vuelta).join(',');
+      const v=[]; const sp=speak; speak=t=>v.push(t); GUI=guiNuevo(); guiIr('pose',30); guiAvanzar(true); guiAvanzar(); guiAvanzar(true); guiAvanzar(); guiAvanzar(true); guiAvanzar(); guiAvanzar(true); speak=sp;
+      o.descSaludo=v.filter(x=>x.includes(guiDesc('yoga_saludo'))).length; o.nombreSaludo=v.filter(x=>x.startsWith(getEx('yoga_saludo').n)).length; o.hechas=S.active.items.reduce((n,it)=>n+it.sets.filter(s=>s.done).length,0);
+      GUI=null; S.active=null; save(true);
+      o.voz=Object.keys(GUI_VOZ).filter(id=>!getEx(id)).join(','); o.cubre=['yoga','estiramiento','movilidad','pilates'].every(pt=>Object.values(EX).filter(e=>e.pat===pt).every(e=>GUI_VOZ[e.id]));
+      return JSON.stringify(o); })()`));
+    comprobar('1.11: tipo de rutina (yoga, pilates, movilidad, manual, fuerza) y música según el tipo', r.yoga==='yoga' && r.pil==='pilates' && r.mov==='movilidad' && r.yogaCircuito==='yoga' && r.manual==='pilates' && r.fuerza==='fuerza' && r.musica==='yoga/gym', JSON.stringify(r));
+    comprobar('1.11: clase guiada por vueltas en circuito; la voz explica cada postura solo la primera vez', r.orden==='saludo1,perro1,nino1,saludo2,perro2,nino2' && r.descSaludo===1 && r.nombreSaludo===2 && r.hechas>=4, JSON.stringify(r));
+    comprobar('1.11: todas las posturas de yoga, pilates, estiramientos y movilidad tienen su explicación hablada', r.cubre && !r.voz, JSON.stringify(r)); }
   comprobar('1.10: bienvenida de regreso tras recuperar la copia (datos, Premium si no lo tiene, permisos)', rg.hola && rg.datos==='datos' && rg.medidas===2 && Math.abs(rg.peso-78)<0.01 && rg.obj==='grasa' && rg.goal==='bajar' && rg.tras==='premium' && rg.tras2!=='premium' && rg.cerrado && /premium/.test(rg.pasos), JSON.stringify(rg));
   comprobar('1.10: la versión es 1.10 y las pantallas de pago enlazan la privacidad (y en iPhone los términos de uso de Apple)', r.ver === '1.10' && /privacidad\.html/.test(r.and) && !/stdeula/.test(r.and) && /stdeula/.test(r.ios), JSON.stringify(r).slice(0, 300));
   a.cerrar();

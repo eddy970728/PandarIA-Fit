@@ -490,6 +490,16 @@ button.inp>span{min-width:0}
 :root[data-theme=light] #pfMusWin .mw-play{color:#fff}
 #pfMusWin .mw-seg{flex:1 1 170px;margin:0}
 .mw-tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad);vertical-align:2px}
+
+/* 1.11 · clase guiada (yoga, pilates, movilidad) */
+.intrun.guiado{gap:14px;justify-content:space-between;padding-top:calc(64px + var(--safe-t))}
+.guiado .gui-pose{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.guiado .gui-anim{width:min(34vw,140px)!important;max-width:min(34vw,140px)!important;background:rgba(255,255,255,.12)}
+.guiado .gui-n{font-size:clamp(20px,6.2vw,28px);line-height:1.2;overflow-wrap:anywhere}
+.guiado .ring{width:min(44vw,190px)}
+.guiado .rt{font-size:min(12vw,48px)}
+.guiado .gui-desc{text-align:center;max-width:420px;line-height:1.45;opacity:.92;min-height:3em}
+.guiado .ovb.pri{color:#3a2591}
 </style>
 </head>
 <body>
@@ -6392,6 +6402,7 @@ SCREENS.routine = p => {
   let b=`<div style="margin-bottom:14px"><div style="font-size:24px;font-weight:800;line-height:1.2">${esc(r.name)}</div>
     <div class="row xs" style="gap:6px;margin-top:10px;flex-wrap:wrap">
       ${!premOK()?`<span class="tag" data-a="pfGo" data-v="pandaria" style="cursor:pointer">PandarIA · Premium 🔒</span>`:r.pandaria?`<span class="tag ac">${I('spark',12)} PandarIA activada</span>`:`<span class="tag">PandarIA desactivada</span>`}
+      ${tipoRutina(r)!=='fuerza'?`<span class="tag">${esc(rtTipoN(tipoRutina(r)))}</span>`:''}
       ${pIA(r)&&r.goal?`<span class="tag">${esc(GOALS[r.goal]?GOALS[r.goal].n:'')}</span>`:''}
       <span class="tag">~${routineMinutes(r)} min</span><span class="tag">${plural(r.completions||0,'vez','veces')}</span>
       ${r.lastDone?`<span class="tag">Última: ${ago(r.lastDone).toLowerCase()}</span>`:''}</div></div>`;
@@ -6548,6 +6559,7 @@ SCREENS.editor = p => {
   let b=`<div class="field"><label>Nombre de la rutina</label><input class="inp" value="${esc(r.name)}" data-in="edName" maxlength="60"></div>
   ${premOK()?`<button class="srow card" style="padding:14px;margin-bottom:12px" data-a="edTogP"><span class="si">${I('spark',20)}</span><span class="grow"><div class="b">PandarIA ${r.pandaria?'activada':'desactivada'}</div><div class="xs mut">${r.pandaria?'Sugiere pesos y repeticiones y propone mejoras con tu progreso.':'No sugerirá cambios; verás lo que hiciste la última vez.'}</div></span><span class="toggle ${r.pandaria?'on':''}"></span></button>`:`<button class="srow card" style="padding:14px;margin-bottom:12px" data-a="pfGo" data-v="pandaria"><span class="si">${I('spark',20)}</span><span class="grow"><div class="b">PandarIA · Premium 🔒</div><div class="xs mut">Con Premium, PandarIA sugiere pesos y repeticiones y ajusta tu rutina con tu progreso. Gratis ves lo que hiciste la última vez.</div></span><span class="toggle"></span></button>`}`;
   const metChips=`<div class="field"><label>Métodos especiales</label><div class="chips"><button class="chip ${!METODOS[r.method]?'on':''}" data-a="edMethod" data-v="none">Ninguno</button>${Object.keys(METODOS).map(k=>`<button class="chip ${r.method===k?'on':''}" data-a="edMethod" data-v="${k}">${esc(metName(k))}</button>`).join('')}</div></div>${metodoCard(r,metodoEstado(p))}`;
+  b+=edTipoHtml(r);
   if (pIA(r)) b+=`<div class="field"><label>Objetivo de la rutina</label><div class="chips">${Object.entries(GOALS).map(([k,g])=>`<button class="chip ${r.goal===k?'on':''}" data-a="edGoal" data-v="${k}">${g.n}</button>`).join('')}</div></div>`;
   b+=metChips;
   b+=`<div class="sec">${tx('Ejercicios','Exercises')} (${r.items.length})</div>`;
@@ -7059,7 +7071,7 @@ SCREENS.workout = () => {
   b+=`<button class="btn wide" style="margin:18px 0 12px" data-a="wkAddEx">${I('plus',20)} Añadir ejercicios</button>
     <button class="btn ok big" data-a="wkFinish">${I('check',22)} Terminar rutina</button>
     <button class="btn ghost wide" style="margin-top:8px;color:var(--bad)" data-a="wkDiscard">Descartar entreno</button>`;
-  return `<div class="wk-top"><button class="ibtn" data-a="wkMin">${I('down',26)}</button><button class="ibtn soft" data-a="wkTimer">${I('timer',22)}</button><span class="musslot"></span>
+  return `<div class="wk-top"><button class="ibtn" data-a="wkMin">${I('down',26)}</button><button class="ibtn soft" data-a="wkTimer">${I('timer',22)}</button><span class="musslot"></span>${esGuiada(findR(a.routineId)||{name:a.name,items:a.items})?`<button class="ibtn soft" data-a="guiAbrir" aria-label="${tx('Volver a la clase guiada','Back to the guided class',{pt:'Voltar à aula guiada'})}">${I('play',20)}</button>`:''}
     <span class="clock tick-clock">${fmtTime((Date.now()-a.start)/1000)}</span><button class="link" style="padding:0 6px;font-size:15px" data-a="wkFinish">TERMINAR</button></div>
     <div class="lbody" style="padding-top:8px">${b}</div>`;
 };
@@ -11248,7 +11260,7 @@ SCREENS.consultaQ=p=>{ const q=CQ.find(x=>x.id===p.id); if (!q) return lhdr('')+
    Un botón pequeño con el icono de la app que se puede arrastrar a cualquier borde. Al tocarlo se abre una
    guía flotante: preguntas de la pantalla en la que estás, temas y un buscador entre las preguntas preparadas.
    Responde con la respuesta corta (el informe completo con Premium). No hay texto libre ni envíos por correo. */
-const BUB_OCULTA=['workout','onboard','regreso','intervals','intRun','editor','consulta','consultaSec','consultaQ','premium','updNew','updWhatsNew','photoCmp','wizPandaria','wizGrupo','alimNuevo','retoNuevo','createEx','goalForm','measure','receta','profile'];
+const BUB_OCULTA=['guiado','workout','onboard','regreso','intervals','intRun','editor','consulta','consultaSec','consultaQ','premium','updNew','updWhatsNew','photoCmp','wizPandaria','wizGrupo','alimNuevo','retoNuevo','createEx','goalForm','measure','receta','profile'];
 const CQ_CTX={rutinas:['tocaHoy','estado','hoy','valoraRutinas','series','descarga','estanco','musculoAtrasado'],estadoDia:['estado','lineaBase','hoy','dormiSuficiente','cardioODescanso','bajeRendimiento'],explorar:['pesoUsar','calentar','series','seriesDemasiadas','cercaFallo','cardioMusculo'],nutricion:['comerProteina','proteina','calorias','semanaComida','comoPoco','despues','proteinaComida','mito1'],
   agua:['beboSuficiente','cuantaAgua','aguaEntreno','cafeAgua','mito10','mito11'],ayuno:['ayunoHoyEntreno','ayunoAgresivo','planAyuno','romper','ayunasEntreno','ayunoMusculo','mito9'],historial:['mesComoVoy','entrenoSuficiente','musculoOGrasa','noBajo','estanco','pesarme','ritmo','mejorDia'],ajustes:['datos','premium','progresion','recuCalc','habitoTarda','pasosNecesito'],
   exercise:['progresoEj','pesoUsar','estanco','seguroZona','cambiarMaquina','miMolestia','molestia'],session:['pesoCambio','hoy','agujetas','despues','otroEntreno','cercaFallo'],workout:['pesoCambio','hoy','agujetas','cercaFallo','entrenarDolor','cambiarMaquina'],recuMapa:['colores','hoy','agujetas','recuCalc','otroEntreno','duermoPoco'],plan:['dias','descarga','tocaHoy','miHabito','habitoTarda','duracionSesion'],suplementos:['creatina','polvo','cafeina','creatinaMemoria','proteinaComida','mito13'],
@@ -11589,7 +11601,7 @@ function bubArrastre(b){ let st=null;
 /*MUS_INI · generado por scripts/musica.py: no editar a mano */
 const MUSICA={"temporada": "t0", "canciones": [{"id": "t0-gym-gym-beast-mode", "t": "Gym Beast Mode", "g": "gym", "f": "musica/t0/gym/gym-beast-mode.m4a", "d": 166}, {"id": "t0-gym-heavy-lifting-focus", "t": "Heavy Lifting Focus", "g": "gym", "f": "musica/t0/gym/heavy-lifting-focus.m4a", "d": 182}, {"id": "t0-gym-heavy-lifting-phonk", "t": "Heavy Lifting Phonk", "g": "gym", "f": "musica/t0/gym/heavy-lifting-phonk.m4a", "d": 161}, {"id": "t0-gym-last-set", "t": "Last Set", "g": "gym", "f": "musica/t0/gym/last-set.m4a", "d": 169}, {"id": "t0-gym-maximum-effort", "t": "Maximum Effort", "g": "gym", "f": "musica/t0/gym/maximum-effort.m4a", "d": 248}, {"id": "t0-gym-musculacao-no-verao", "t": "Musculação no Verão", "g": "gym", "f": "musica/t0/gym/musculacao-no-verao.m4a", "d": 122}, {"id": "t0-gym-neon-highway-drive", "t": "Neon Highway Drive", "g": "gym", "f": "musica/t0/gym/neon-highway-drive.m4a", "d": 191}, {"id": "t0-gym-stadium-anthem", "t": "Stadium Anthem", "g": "gym", "f": "musica/t0/gym/stadium-anthem.m4a", "d": 194}, {"id": "t0-gym-summer-sun-drive", "t": "Summer Sun Drive", "g": "gym", "f": "musica/t0/gym/summer-sun-drive.m4a", "d": 196}, {"id": "t0-hiit-blazing-summer-gym", "t": "Blazing Summer Gym", "g": "hiit", "f": "musica/t0/hiit/blazing-summer-gym.m4a", "d": 153}, {"id": "t0-hiit-calor-del-atardecer", "t": "Calor del Atardecer", "g": "hiit", "f": "musica/t0/hiit/calor-del-atardecer.m4a", "d": 134}, {"id": "t0-hiit-last-rep-push", "t": "Last Rep Push", "g": "hiit", "f": "musica/t0/hiit/last-rep-push.m4a", "d": 140}, {"id": "t0-hiit-sprint-under-the-sun", "t": "Sprint Under the Sun", "g": "hiit", "f": "musica/t0/hiit/sprint-under-the-sun.m4a", "d": 167}, {"id": "t0-yoga-early-morning-at-the-temple", "t": "Early Morning at the Temple", "g": "yoga", "f": "musica/t0/yoga/early-morning-at-the-temple.m4a", "d": 213}, {"id": "t0-yoga-evening-raga-meditation", "t": "Evening Raga Meditation", "g": "yoga", "f": "musica/t0/yoga/evening-raga-meditation.m4a", "d": 229}, {"id": "t0-yoga-quiet-summer-morning", "t": "Quiet Summer Morning", "g": "yoga", "f": "musica/t0/yoga/quiet-summer-morning.m4a", "d": 218}, {"id": "t0-yoga-sunrise-flow", "t": "Sunrise Flow", "g": "yoga", "f": "musica/t0/yoga/sunrise-flow.m4a", "d": 210}, {"id": "t0-yoga-warm-sunset-sands", "t": "Warm Sunset Sands", "g": "yoga", "f": "musica/t0/yoga/warm-sunset-sands.m4a", "d": 219}]};
 /*MUS_FIN*/
-const MUS={a:null,g:'gym',cola:[],act:null,on:false,otra:false,ses:null,win:false,duck:false,prev:null};
+const MUS={a:null,g:'gym',lista:[],idx:-1,listaG:null,act:null,on:false,otra:false,ses:null,win:false,duck:false,prev:null};
 const MUS_G=[['gym','Gym'],['hiit','HIIT'],['yoga','Yoga']];
 function musCfg(){ const s=S.settings; if (!s.musica||typeof s.musica!=='object') s.musica={modo:'auto',gym:null,mas18:false}; return s.musica; }
 const musAdulto=()=>(+((S.profile||{}).age)||0)>=18;
@@ -11613,19 +11625,20 @@ function musAudio(){ if (MUS.a) return MUS.a; const a=new Audio(); a.preload='au
   a.addEventListener('ended',()=>musSiguiente(true)); a.addEventListener('play',()=>{ MUS.on=true; musSync(); }); a.addEventListener('pause',()=>{ MUS.on=false; musSync(); });
   a.addEventListener('error',()=>{ if (MUS.on) setTimeout(()=>musSiguiente(true),400); });
   MUS.a=a; return a; }
+// lista del entreno: se baraja una vez al empezar (o al cambiar de estilo) y se recorre en orden; tras la última vuelve a la primera
 function musBarajar(g){ const L=musLista(g).map(x=>x.id); for (let i=L.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [L[i],L[j]]=[L[j],L[i]]; }
-  if (L.length>1 && L[0]===MUS.prev) L.push(L.shift()); return L; }
+  if (L.length>1 && L[0]===MUS.prev) L.push(L.shift()); MUS.lista=L; MUS.idx=-1; MUS.listaG=g; return L; }
+function musProxima(){ if (!MUS.lista.length || MUS.listaG!==MUS.g) musBarajar(MUS.g); if (!MUS.lista.length) return null; MUS.idx=(MUS.idx+1)%MUS.lista.length; return MUS.lista[MUS.idx]; }
 function musCancion(id){ return MUSICA.canciones.find(x=>x.id===id)||null; }
 function musPoner(id){ const c=musCancion(id); if (!c) return; const a=musAudio(); MUS.act=id; MUS.prev=id; a.src=c.f; a.volume=MUS.duck?0.3:1;
   try{ const p=a.play(); if (p&&p.catch) p.catch(()=>{ MUS.on=false; musSync(); }); }catch(e){}
   musMeta(c); musSync(); }
 function musPlay(g){ if (!musDisponible()) return; if (g) MUS.g=g; MUS.otra=false;
   if (MUS.act && musCancion(MUS.act) && musCancion(MUS.act).g===MUS.g && MUS.a && MUS.a.src){ try{ const p=MUS.a.play(); if (p&&p.catch) p.catch(()=>{}); }catch(e){} return; }
-  if (!MUS.cola.length || MUS.colaG!==MUS.g){ MUS.cola=musBarajar(MUS.g); MUS.colaG=MUS.g; }
-  const id=MUS.cola.shift(); if (id) musPoner(id); }
+  const id=musProxima(); if (id) musPoner(id); }
 function musPausa(){ if (MUS.a) try{ MUS.a.pause(); }catch(e){} MUS.on=false; musSync(); }
-function musSiguiente(auto){ if (!MUS.cola.length || MUS.colaG!==MUS.g){ MUS.cola=musBarajar(MUS.g); MUS.colaG=MUS.g; } const id=MUS.cola.shift(); if (id) musPoner(id); if (!auto) vibrate(10); }
-function musParar(){ if (MUS.a){ try{ MUS.a.pause(); MUS.a.removeAttribute('src'); MUS.a.load(); }catch(e){} } MUS.on=false; MUS.act=null; MUS.win=false; MUS.cola=[]; musSync(); }
+function musSiguiente(auto){ const id=musProxima(); if (id) musPoner(id); if (!auto) vibrate(10); }
+function musParar(){ if (MUS.a){ try{ MUS.a.pause(); MUS.a.removeAttribute('src'); MUS.a.load(); }catch(e){} } MUS.on=false; MUS.act=null; MUS.win=false; MUS.lista=[]; MUS.idx=-1; musSync(); }
 // la voz del entrenador baja la música mientras habla (en iPhone el propio sistema la baja: el volumen de la web no se puede cambiar allí)
 function musDuck(on){ MUS.duck=!!on; const a=MUS.a; if (!a||!MUS.on) return; try{ a.volume=on?0.3:1; }catch(e){} }
 // pantalla bloqueada: nombre de la canción y botones (donde el sistema lo permite)
@@ -11633,7 +11646,7 @@ function musMeta(c){ try{ if (!('mediaSession' in navigator)||!window.MediaMetad
   navigator.mediaSession.metadata=new MediaMetadata({title:c.t, artist:'PandarIA Fit', album:tx('Música de PandarIA','PandarIA music',{pt:'Música do PandarIA'})});
   navigator.mediaSession.setActionHandler('play',()=>musPlay()); navigator.mediaSession.setActionHandler('pause',()=>musPausa()); navigator.mediaSession.setActionHandler('nexttrack',()=>musSiguiente()); }catch(e){} }
 // al empezar un entreno: según el estilo y lo que eligió el usuario
-async function musEmpezar(){ const c=musCfg(), g=musEstiloActual(); MUS.g=g; MUS.cola=[]; MUS.win=false;
+async function musEmpezar(){ const c=musCfg(), g=musEstiloActual(); MUS.g=g; MUS.lista=[]; MUS.idx=-1; MUS.win=false;
   if (c.modo==='nunca') return musSync();
   const quiere = c.modo==='siempre' || g!=='gym' || c.gym===true;
   if (!quiere) return musSync();
@@ -11684,7 +11697,7 @@ function musVentana(ver, r){ let w=document.getElementById('pfMusWin');
 document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-mus-a]'); if (!t) { const w=document.getElementById('pfMusWin'); if (MUS.win && w && !w.hidden && !w.contains(e.target) && !(e.target.closest&&e.target.closest('#pfMus'))){ MUS.win=false; musSync(); } return; }
   e.preventDefault(); e.stopPropagation(); const a=t.dataset.musA;
   if (a==='cerrar') MUS.win=false; else if (a==='pausa') musPausa(); else if (a==='play') musPlay(); else if (a==='sig') musSiguiente();
-  else if (a==='g'){ const g=t.dataset.musV; if (g!==MUS.g){ MUS.g=g; MUS.cola=[]; MUS.act=null; musPlay(g); } }
+  else if (a==='g'){ const g=t.dataset.musV; if (g!==MUS.g){ MUS.g=g; MUS.lista=[]; MUS.act=null; musPlay(g); } }
   musSync(); },true);
 // Ajustes › Música
 function musAjustesHtml(){ const c=musCfg(), ad=musAdulto(), ex=MUSICA.canciones.filter(x=>x.mas18);
@@ -11700,11 +11713,11 @@ function musAjustesHtml(){ const c=musCfg(), ad=musAdulto(), ex=MUSICA.canciones
     <button class="ibtn" style="width:auto;padding:0 4px" data-a="musMas18" role="switch" aria-checked="${!!c.mas18}" aria-label="${tx('Incluir canción +18','Include 18+ song',{pt:'Incluir música +18'})}"><span class="toggle ${c.mas18?'on':''}"></span></button></div></div>`;
   const T=x=>`${Math.floor(x.d/60)}:${String(x.d%60).padStart(2,'0')}`;
   h+=`<div class="card" style="padding:4px 14px">${MUS_G.map(([g,n])=>{ const L=musLista(g); return `<div class="xs mut b" style="letter-spacing:1px;margin:12px 0 4px">${n.toUpperCase()} · ${L.length}</div>`+L.map(x=>`<div class="row" style="gap:10px;padding:7px 0;border-top:1px solid var(--line)"><span class="grow sm">${esc(x.t)}</span><span class="xs mut" style="font-variant-numeric:tabular-nums">${T(x)}</span><button class="ibtn soft" data-a="musProbar" data-v="${x.id}" aria-label="${tx('Escuchar','Listen',{pt:'Ouvir'})} ${esc(x.t)}">${I(MUS.on&&MUS.act===x.id?'pause':'play',18)}</button></div>`).join(''); }).join('')}
-    <div class="xs mut" style="margin:10px 0 12px">${tx('Temporada','Season',{pt:'Temporada'})} ${esc(String(MUSICA.temporada).replace(/^t/,''))} · ${tx('canciones creadas con Suno para PandarIA Fit','songs made with Suno for PandarIA Fit',{pt:'músicas criadas com Suno para o PandarIA Fit'})}</div></div>`;
+    <div class="xs mut" style="margin:10px 0 12px">${tx('Temporada','Season',{pt:'Temporada'})} ${esc(String(MUSICA.temporada).replace(/^t/,''))} · ${tx('canciones originales de PandarIA Fit','original PandarIA Fit songs',{pt:'músicas originais do PandarIA Fit'})}</div></div>`;
   return h; }
 A.musModo=v=>{ musCfg().modo=v; if (v==='nunca') musParar(); save(); refreshTop(); };
 A.musGym=v=>{ musCfg().gym=v==='si'?true:v==='no'?false:null; save(); refreshTop(); };
-A.musMas18=()=>{ if (!musAdulto()) return; const c=musCfg(); c.mas18=!c.mas18; MUS.cola=[]; save(); refreshTop(); };
+A.musMas18=()=>{ if (!musAdulto()) return; const c=musCfg(); c.mas18=!c.mas18; MUS.lista=[]; save(); refreshTop(); };
 A.musProbar=id=>{ const c=musCancion(id); if (!c) return; if (MUS.on && MUS.act===id){ musPausa(); } else { MUS.g=c.g; musPoner(id); } setTimeout(refreshTop,60); };
 // fuera de un entreno, la canción de prueba de Ajustes se apaga al salir de Ajustes
 { const cl=closeLayer; closeLayer=function(){ const r=cl.apply(this,arguments); try{ if (!musSesion() && MUS.on && !LAYERS.some(l=>l.t==='ajGrupo')) musPausa(); }catch(e){} return r; }; }
@@ -11715,6 +11728,168 @@ addEventListener('resize',()=>musSync());
 // las pantallas entran deslizándose: se recoloca al terminar la animación y, por si acaso, cada segundo mientras está visible
 document.addEventListener('animationend',()=>musSync(),true); document.addEventListener('transitionend',e=>{ if (e.target&&e.target.classList&&e.target.classList.contains('layer')) musSync(); },true);
 setInterval(()=>{ const b=document.getElementById('pfMus'); if (b&&!b.hidden) musSync(); },1000);
+// 1.11 · Modo guiado: cómo se hace cada postura, para decirlo en voz alta la primera vez que aparece (es · en · pt)
+const GUI_VOZ={
+ mov_articular:['Haz círculos lentos con el cuello, los hombros, la cadera, las rodillas y los tobillos. Respira tranquilo.','Make slow circles with your neck, shoulders, hips, knees and ankles. Breathe calmly.','Faça círculos lentos com pescoço, ombros, quadril, joelhos e tornozelos. Respire com calma.'],
+ circulos_brazos:['Brazos estirados a los lados. Empieza con círculos pequeños y hazlos cada vez más grandes; luego cambia de sentido.','Arms out to the sides. Start with small circles and make them bigger; then switch direction.','Braços esticados para os lados. Comece com círculos pequenos e aumente; depois troque o sentido.'],
+ gato_vaca:['En cuatro apoyos. Al inhalar, hunde la espalda y mira al frente; al exhalar, redondea la espalda y mete la barbilla.','On hands and knees. Inhale, drop your belly and look forward; exhale, round your back and tuck your chin.','De quatro apoios. Inspire afundando as costas e olhando à frente; expire arredondando as costas e trazendo o queixo.'],
+ rot_toracica:['En cuatro apoyos, una mano detrás de la cabeza. Gira el pecho y lleva el codo hacia el techo, despacio, siguiendo con la mirada.','On hands and knees, one hand behind your head. Rotate your chest and bring the elbow up to the ceiling slowly, following it with your eyes.','De quatro apoios, uma mão atrás da cabeça. Gire o peito levando o cotovelo ao teto devagar, acompanhando com o olhar.'],
+ cadera_9090:['Sentado, las dos piernas dobladas en ángulo recto. Gira las rodillas de un lado a otro sin ayudarte de las manos.','Sit with both legs bent at right angles. Rotate your knees from side to side without using your hands.','Sentado, as duas pernas dobradas em ângulo reto. Gire os joelhos de um lado para o outro sem usar as mãos.'],
+ est_isquios:['Pierna estirada delante. Con la espalda recta, inclínate desde la cadera hasta notar la parte de atrás del muslo. Sin rebotes.','Leg straight in front. With a straight back, hinge from the hips until you feel the back of the thigh. No bouncing.','Perna esticada à frente. Com as costas retas, incline-se a partir do quadril até sentir a parte de trás da coxa. Sem balançar.'],
+ est_cuadriceps:['De pie, lleva el talón hacia el glúteo y sujeta el pie. Rodillas juntas y cadera un poco adelante.','Standing, bring your heel to your glute and hold your foot. Knees together, hips slightly forward.','Em pé, leve o calcanhar ao glúteo e segure o pé. Joelhos juntos e quadril um pouco à frente.'],
+ est_pecho:['Apoya el antebrazo en la pared a la altura del hombro y gira el cuerpo hacia el otro lado hasta notar el pecho.','Place your forearm on the wall at shoulder height and turn your body away until you feel your chest.','Apoie o antebraço na parede na altura do ombro e gire o corpo para o outro lado até sentir o peito.'],
+ est_hombro:['Cruza un brazo por delante del pecho y acércalo con la otra mano, sin subir el hombro.','Bring one arm across your chest and pull it in with the other hand, without lifting the shoulder.','Cruze um braço na frente do peito e puxe com a outra mão, sem subir o ombro.'],
+ est_triceps:['Lleva una mano a la espalda por detrás de la cabeza y empuja el codo suavemente con la otra mano.','Reach one hand down your back behind your head and gently push the elbow with the other hand.','Leve uma mão às costas por trás da cabeça e empurre o cotovelo suavemente com a outra mão.'],
+ est_flexor_cadera:['Una rodilla en el suelo atrás y el otro pie delante. Aprieta el glúteo y lleva la cadera hacia delante.','One knee down behind you, the other foot in front. Squeeze your glute and move your hips forward.','Um joelho no chão atrás e o outro pé à frente. Contraia o glúteo e leve o quadril para a frente.'],
+ est_gluteo:['Tumbado o sentado, cruza un tobillo sobre la rodilla contraria y acerca la pierna hacia ti.','Lying or seated, cross one ankle over the opposite knee and pull the leg toward you.','Deitado ou sentado, cruze um tornozelo sobre o joelho oposto e puxe a perna em sua direção.'],
+ est_gemelos:['Manos en la pared, una pierna atrás estirada con el talón pegado al suelo. Inclínate hacia la pared.','Hands on the wall, one leg straight behind you with the heel down. Lean toward the wall.','Mãos na parede, uma perna esticada atrás com o calcanhar no chão. Incline-se para a parede.'],
+ est_dorsal:['Agárrate a algo a la altura de la cintura y lleva la cadera hacia atrás, con los brazos estirados.','Hold onto something at waist height and push your hips back with straight arms.','Segure algo na altura da cintura e leve o quadril para trás, com os braços esticados.'],
+ yoga_saludo:['Encadena las posturas con la respiración: inhala y sube los brazos; exhala y baja hacia el suelo con la espalda larga.','Link each pose to your breath: inhale and raise your arms; exhale and fold down with a long spine.','Encadeie as posturas com a respiração: inspire e suba os braços; expire e desça ao chão com a coluna longa.'],
+ yoga_perro:['Manos y pies en el suelo, cadera hacia arriba formando una V invertida. Empuja el suelo y lleva los talones hacia abajo.','Hands and feet on the floor, hips up in an upside-down V. Press the floor away and reach your heels down.','Mãos e pés no chão, quadril para cima formando um V invertido. Empurre o chão e leve os calcanhares para baixo.'],
+ yoga_nino:['De rodillas, lleva los glúteos a los talones y estira los brazos al frente. Relaja la frente en el suelo y respira.','Kneeling, sit back on your heels and stretch your arms forward. Rest your forehead down and breathe.','Ajoelhado, leve os glúteos aos calcanhares e estique os braços à frente. Relaxe a testa no chão e respire.'],
+ yoga_cobra:['Boca abajo, manos bajo los hombros. Al inhalar, eleva el pecho con los codos cerca del cuerpo y los hombros lejos de las orejas.','Lying face down, hands under your shoulders. Inhale and lift your chest, elbows close to your body, shoulders away from your ears.','De bruços, mãos sob os ombros. Inspire e eleve o peito, cotovelos perto do corpo e ombros longe das orelhas.'],
+ yoga_guerrero1:['Un pie delante con la rodilla doblada sobre el tobillo y el otro atrás. Cadera al frente y brazos arriba.','One foot forward with the knee bent over the ankle, the other back. Hips facing forward, arms up.','Um pé à frente com o joelho dobrado sobre o tornozelo e o outro atrás. Quadril para a frente e braços para cima.'],
+ yoga_guerrero2:['Piernas abiertas, la rodilla delantera doblada. Brazos estirados a los lados y mirada por encima de la mano de delante.','Wide stance, front knee bent. Arms stretched out to the sides, gaze over your front hand.','Pernas afastadas, joelho da frente dobrado. Braços esticados para os lados e olhar por cima da mão da frente.'],
+ yoga_triangulo:['Piernas estiradas y abiertas. Baja una mano hacia la pierna de delante, sube la otra al techo y abre el pecho.','Legs wide and straight. Reach one hand down toward your front leg, the other up to the ceiling, and open your chest.','Pernas esticadas e afastadas. Desça uma mão em direção à perna da frente, suba a outra ao teto e abra o peito.'],
+ yoga_arbol:['Apoya un pie en la pantorrilla o el muslo, nunca en la rodilla. Manos juntas al pecho y mirada fija en un punto.','Place one foot on your calf or thigh, never on the knee. Hands together at your chest, gaze on one point.','Apoie um pé na panturrilha ou na coxa, nunca no joelho. Mãos juntas no peito e olhar fixo em um ponto.'],
+ yoga_silla:['Pies juntos, dobla las rodillas como si te sentaras en una silla imaginaria y sube los brazos. Peso en los talones.','Feet together, bend your knees as if sitting in an imaginary chair and raise your arms. Weight in your heels.','Pés juntos, dobre os joelhos como se fosse sentar em uma cadeira imaginária e suba os braços. Peso nos calcanhares.'],
+ yoga_puente:['Tumbado boca arriba, rodillas dobladas. Con los hombros apoyados, eleva la cadera y respira.','Lying on your back, knees bent. With your shoulders down, lift your hips and breathe.','Deitado de barriga para cima, joelhos dobrados. Com os ombros apoiados, eleve o quadril e respire.'],
+ yoga_paloma:['Una pierna doblada delante y la otra estirada atrás. Cadera cuadrada al frente; si puedes, baja el pecho hacia la pierna.','One leg bent in front, the other straight behind. Hips square forward; if you can, lower your chest toward the leg.','Uma perna dobrada à frente e a outra esticada atrás. Quadril alinhado à frente; se puder, desça o peito em direção à perna.'],
+ yoga_pinza:['Sentado con las piernas estiradas. Alarga la espalda al inhalar y, al exhalar, inclínate hacia los pies sin redondearte.','Seated with legs straight. Lengthen your spine as you inhale; as you exhale, fold toward your feet without rounding.','Sentado com as pernas esticadas. Alongue a coluna ao inspirar e, ao expirar, incline-se em direção aos pés sem arredondar.'],
+ yoga_torsion:['Boca arriba, lleva las rodillas hacia un lado con los hombros en el suelo. Mira hacia el lado contrario.','On your back, drop your knees to one side, keeping your shoulders down. Look the other way.','De barriga para cima, leve os joelhos para um lado com os ombros no chão. Olhe para o lado oposto.'],
+ yoga_barco:['Sentado, inclínate un poco atrás y eleva las piernas. Espalda recta y brazos al frente.','Seated, lean back slightly and lift your legs. Straight back, arms forward.','Sentado, incline-se um pouco para trás e eleve as pernas. Costas retas e braços à frente.'],
+ yoga_cuervo:['En cuclillas, manos en el suelo y rodillas sobre los tríceps. Lleva el peso hacia delante hasta despegar los pies. Mirada al frente.','Squatting, hands on the floor and knees on your triceps. Shift your weight forward until your feet lift. Look ahead.','De cócoras, mãos no chão e joelhos sobre os tríceps. Leve o peso para a frente até tirar os pés do chão. Olhar à frente.'],
+ pil_hundred:['Boca arriba, cabeza y piernas elevadas. Bombea los brazos: cinco tiempos inhalando y cinco exhalando.','On your back, head and legs lifted. Pump your arms: five counts breathing in, five breathing out.','De barriga para cima, cabeça e pernas elevadas. Bombeie os braços: cinco tempos inspirando e cinco expirando.'],
+ pil_roll_up:['Tumbado con los brazos arriba. Sube despacio enrollando la espalda vértebra a vértebra y baja de la misma forma.','Lying with arms overhead. Roll up slowly, one vertebra at a time, and roll back down the same way.','Deitado com os braços para cima. Suba devagar enrolando a coluna vértebra por vértebra e desça da mesma forma.'],
+ pil_circulos:['Boca arriba, una pierna hacia el techo. Dibuja círculos pequeños con la pelvis quieta.','On your back, one leg up to the ceiling. Draw small circles keeping your pelvis still.','De barriga para cima, uma perna para o teto. Desenhe círculos pequenos com a pelve parada.'],
+ pil_tijeras:['Boca arriba con la cabeza elevada. Alterna las piernas estiradas como unas tijeras, con la zona lumbar estable.','On your back, head lifted. Alternate straight legs like scissors, keeping your lower back steady.','De barriga para cima com a cabeça elevada. Alterne as pernas esticadas como uma tesoura, com a lombar estável.'],
+ pil_puente:['Boca arriba, rodillas dobladas. Sube la cadera vértebra a vértebra y baja despacio de la misma forma.','On your back, knees bent. Lift your hips one vertebra at a time and lower slowly the same way.','De barriga para cima, joelhos dobrados. Suba o quadril vértebra por vértebra e desça devagar da mesma forma.'],
+ pil_natacion:['Boca abajo, brazos y piernas estirados y elevados. Alterna brazo y pierna contrarios en movimientos cortos y rápidos.','Face down, arms and legs long and lifted. Alternate opposite arm and leg in short, quick flutters.','De bruços, braços e pernas esticados e elevados. Alterne braço e perna opostos em movimentos curtos e rápidos.'],
+ pil_sierra:['Sentado con las piernas abiertas y los brazos en cruz. Gira el tronco y lleva la mano hacia el pie contrario.','Seated with legs wide and arms out. Twist your torso and reach your hand toward the opposite foot.','Sentado com as pernas afastadas e os braços abertos. Gire o tronco e leve a mão ao pé oposto.'],
+ pil_una_pierna:['Boca arriba con la cabeza elevada. Lleva una rodilla al pecho y estira la otra pierna; cambia de pierna con control.','On your back, head lifted. Pull one knee to your chest and stretch the other leg; switch with control.','De barriga para cima com a cabeça elevada. Leve um joelho ao peito e estique a outra perna; troque com controle.'],
+ pil_patada_lateral:['Tumbado de lado con el cuerpo alineado. Lleva la pierna de arriba adelante y atrás a la altura de la cadera.','Lying on your side, body in a line. Swing the top leg forward and back at hip height.','Deitado de lado com o corpo alinhado. Leve a perna de cima para a frente e para trás na altura do quadril.'],
+ pil_rodar:['Sentado, abraza las rodillas formando una bola. Rueda hacia atrás sobre la espalda y vuelve sin perder la forma.','Seated, hug your knees into a ball. Roll back on your spine and return without losing the shape.','Sentado, abrace os joelhos formando uma bola. Role para trás sobre as costas e volte sem perder a forma.'],
+ pil_teaser:['Equilíbrate sobre los isquiones con las piernas y el tronco formando una V. Brazos al frente y espalda larga.','Balance on your sit bones with legs and torso forming a V. Arms forward, long spine.','Equilibre-se sobre os ísquios com pernas e tronco formando um V. Braços à frente e coluna longa.'],
+ kb_halo:['Sujeta la kettlebell por los cuernos y rodéate la cabeza despacio, cerca del cuerpo. Cambia de sentido.','Hold the kettlebell by the horns and circle it slowly around your head, close to your body. Switch direction.','Segure a kettlebell pelas alças e circule a cabeça devagar, perto do corpo. Troque o sentido.']
+};
+/* ============ 1.11 · Tipo de rutina y modo guiado (yoga, pilates, movilidad) ============
+   - Cada rutina puede tener un tipo (en el editor): Automático (lo deduce la app por sus ejercicios), Fuerza, HIIT, Yoga, Pilates o Movilidad.
+     La música, el modo guiado y PandarIA lo usan para saber de qué va la rutina.
+   - Las rutinas de yoga, pilates y movilidad se hacen en pantalla completa, como una clase: postura a postura con temporizador,
+     la voz dice el nombre y explica cómo se hace la primera vez que aparece cada postura (después, solo el nombre),
+     y avisa de la siguiente a mitad del descanso (o al final de la postura si no hay descanso). Respeta los descansos y las
+     series que puso el usuario; las posturas agrupadas en circuito se hacen por vueltas. Se guarda como un entreno normal. */
+const RT_TIPOS=[['auto','Automático','Automatic','Automático'],['fuerza','Fuerza','Strength','Força'],['hiit','HIIT','HIIT','HIIT'],['yoga','Yoga','Yoga','Yoga'],['pilates','Pilates','Pilates','Pilates'],['movilidad','Movilidad','Mobility','Mobilidade']];
+const rtTipoN=k=>{ const t=RT_TIPOS.find(x=>x[0]===k); return t?tx(t[1],t[2],{pt:t[3]}):k; };
+const GUI_PATS={yoga:'yoga',pilates:'pilates',estiramiento:'movilidad',movilidad:'movilidad'};
+function tipoRutina(r){ if (!r) return 'fuerza'; if (r.tipo && r.tipo!=='auto' && RT_TIPOS.some(x=>x[0]===r.tipo)) return r.tipo;
+  const n=String(r.name||'');
+  const pats=(r.items||[]).filter(it=>!it.warm&&!it.cool).map(it=>(getEx(it.exId)||{}).pat||''); if (!pats.length) return /hiit|tabata|interval|emom|amrap/i.test(n)?'hiit':'fuerza';
+  const cuenta={yoga:0,pilates:0,movilidad:0}; pats.forEach(p=>{ const g=GUI_PATS[p]; if (g) cuenta[g]++; });
+  const suaves=cuenta.yoga+cuenta.pilates+cuenta.movilidad;
+  if (suaves/pats.length>=0.6 || /\byoga|pilates|movilidad|mobility|stretch|estiramiento/i.test(n)){
+    if (/pilates/i.test(n)) return 'pilates'; if (/\byoga/i.test(n)) return 'yoga';
+    return cuenta.pilates>cuenta.yoga&&cuenta.pilates>=cuenta.movilidad?'pilates':cuenta.yoga>=cuenta.movilidad&&cuenta.yoga>0?'yoga':'movilidad'; }
+  if (/hiit|tabata|interval|circuit|emom|amrap/i.test(n) || pats.filter(p=>p==='cardio').length/pats.length>=0.5) return 'hiit';
+  return 'fuerza'; }
+const esGuiada=r=>['yoga','pilates','movilidad'].includes(tipoRutina(r));
+// la música usa el tipo: yoga/pilates/movilidad → yoga · HIIT → HIIT · el resto → gym
+musEstiloRutina=function(r){ const t=tipoRutina(r); return t==='hiit'?'hiit':esGuiada(r)?'yoga':'gym'; };
+
+/* ---------- pasos de la clase ---------- */
+function guiPasos(a){ const P=[], items=a.items; let i=0;
+  const dur=(ex,s)=>ex.mode==='t'?Math.max(5,+(s.time??s.st??s.tt)||30):Math.max(10,(+(s.reps??s.sr??s.tr)||10)*4);
+  const reps=(ex,s)=>ex.mode==='t'?null:(+(s.reps??s.sr??s.tr)||10);
+  const descanso=(it,s)=>Math.max(0,+(s.rest??it.rest??0)||0);
+  while (i<items.length){ const g=items[i].superset; let grupo=[items[i]];
+    if (g){ let j=i+1; while (j<items.length && items[j].superset===g){ grupo.push(items[j]); j++; } }
+    const vueltas=Math.max(...grupo.map(it=>it.sets.length));
+    for (let v=0; v<vueltas; v++) grupo.forEach(it=>{ const s=it.sets[v]; if (!s) return; const ex=getEx(it.exId); if (!ex) return;
+      P.push({uid:it.uid, si:v, ex:it.exId, dur:dur(ex,s), reps:reps(ex,s), rest:descanso(it,s), vuelta:grupo.length>1||it.sets.length>1?v+1:0, vueltas:grupo.length>1||it.sets.length>1?vueltas:0}); });
+    i+=grupo.length; }
+  if (P.length) P[P.length-1].rest=0; return P; }
+let GUI=null; // {pasos,k,fase:'prep'|'pose'|'rest',t0,dur,paused,dichos:[],aviso:false,lastSec}
+function guiNuevo(){ const a=S.active; if (!a) return null; const pasos=guiPasos(a); const k=pasos.findIndex(p=>{ const it=a.items.find(x=>x.uid===p.uid); return it&&it.sets[p.si]&&!it.sets[p.si].done; });
+  return {pasos, k:Math.max(0,k), fase:'prep', t0:Date.now(), dur:8, paused:null, dichos:[], aviso:false, lastSec:null}; }
+const guiPaso=()=>GUI&&GUI.pasos[GUI.k];
+const guiPostura=()=>{ const a=S.active; return !!a && tipoRutina(findR(a.routineId)||{name:a.name,items:a.items})==='yoga'; }; // yoga habla de «posturas»; pilates y movilidad, de «ejercicios»
+const guiLeft=()=>{ if (!GUI) return 0; const now=GUI.paused||Date.now(); return Math.max(0,GUI.dur-(now-GUI.t0)/1000); };
+const guiTitulo=()=>{ const r=S.active&&findR(S.active.routineId); return rtTipoN(tipoRutina(r||{name:S.active&&S.active.name,items:S.active?S.active.items:[]})).toUpperCase(); };
+function guiDesc(id){ const v=GUI_VOZ[id]; if (!v) return (getEx(id)||{}).tip||''; return tx(v[0],v[1],{pt:v[2]}); }
+function guiHablar(){ const p=guiPaso(); if (!p) return; const ex=getEx(p.ex);
+  if (GUI.fase==='prep'){ const r=S.active; speak(tx(`Empezamos ${r.name}. Primera postura: ${ex.n}.`,`Let's begin ${r.name}. First pose: ${ex.n}.`,{pt:`Vamos começar ${r.name}. Primeira postura: ${ex.n}.`})); return; }
+  if (GUI.fase==='pose'){ const primera=!GUI.dichos.includes(p.ex); GUI.dichos.push(p.ex);
+    const rp=p.reps?tx(` ${p.reps} repeticiones.`,` ${p.reps} reps.`,{pt:` ${p.reps} repetições.`}):'';
+    speak(primera?`${ex.n}.${rp} ${guiDesc(p.ex)}`:`${ex.n}.${rp}`); shortBeep(1); vibrate([120]); return; }
+  if (GUI.fase==='rest'){ speak(tx('Descansa','Rest',{pt:'Descanse'})); vibrate([60,50,60]); } }
+function guiIr(fase, dur){ GUI.fase=fase; GUI.t0=Date.now(); GUI.dur=dur; GUI.paused=null; GUI.aviso=false; GUI.lastSec=null; S.active.guiado={k:GUI.k,fase,t0:GUI.t0,dur,dichos:GUI.dichos}; save(); guiHablar(); refreshTop(); }
+function guiMarcar(segs){ const p=guiPaso(); if (!p) return; const it=S.active.items.find(x=>x.uid===p.uid), s=it&&it.sets[p.si]; if (!s) return; const ex=getEx(p.ex);
+  if (ex.mode==='t') s.time=Math.max(1,Math.round(segs)); else { s.reps=s.reps??p.reps; if (ex.mode==='p') s.kg=s.kg??s.sk??0; }
+  s.done=true; save(); }
+function guiAvanzar(hecho){ const p=guiPaso(); if (!p) return;
+  if (GUI.fase==='prep') return guiIr('pose',p.dur);
+  if (GUI.fase==='pose'){ const el=(GUI.paused||Date.now())-GUI.t0; if (hecho || el>=3000) guiMarcar(Math.min(p.dur,el/1000));
+    if (GUI.k>=GUI.pasos.length-1) return guiFin();
+    if (p.rest>=5) return guiIr('rest',p.rest);
+    GUI.k++; return guiIr('pose',guiPaso().dur); }
+  if (GUI.fase==='rest'){ GUI.k++; return guiIr('pose',guiPaso().dur); } }
+function guiFin(){ speak(tx('Clase terminada. Buen trabajo.','Class complete. Great work.',{pt:'Aula concluída. Bom trabalho.'})); beep(); vibrate([300,100,300]);
+  GUI=null; if (S.active) delete S.active.guiado; save(); closeLayer(); setTimeout(()=>A.wkFinish(),350); }
+function guiTick(){ if (!GUI||GUI.paused||!S.active) return; const p=guiPaso(); if (!p) return;
+  const left=guiLeft(), sec=Math.ceil(left);
+  const t=document.getElementById('gt'); if (t) t.textContent=fmtTime(sec);
+  const arc=document.getElementById('garc'); if (arc) arc.setAttribute('stroke-dashoffset',(326.7*(1-left/GUI.dur)).toFixed(1));
+  if (sec!==GUI.lastSec){ GUI.lastSec=sec;
+    const sig=GUI.pasos[GUI.k+1];
+    // aviso de la siguiente postura: a mitad del descanso; si no hay descanso, 5 s antes de acabar la postura (si dura lo bastante)
+    if (!GUI.aviso && sig && ((GUI.fase==='rest' && left<=GUI.dur/2) || (GUI.fase==='pose' && p.rest<5 && GUI.dur>=15 && sec<=6))){ GUI.aviso=true; speak(guiPostura()?tx(`Siguiente postura: ${getEx(sig.ex).n}`,`Next pose: ${getEx(sig.ex).n}`,{pt:`Próxima postura: ${getEx(sig.ex).n}`}):tx(`Siguiente ejercicio: ${getEx(sig.ex).n}`,`Next exercise: ${getEx(sig.ex).n}`,{pt:`Próximo exercício: ${getEx(sig.ex).n}`})); }
+    if (sec<=3 && sec>0 && GUI.fase!=='prep') shortBeep(); }
+  if (left<=0) guiAvanzar(false); }
+setInterval(guiTick,200);
+SCREENS.guiado=()=>{
+  if (!S.active) return lhdr(tx('Clase guiada','Guided class',{pt:'Aula guiada'}))+`<div class="empty">${tx('Sin entreno en curso','No workout in progress',{pt:'Sem treino em andamento'})}</div>`;
+  if (!GUI){ const g=S.active.guiado; GUI=guiNuevo(); if (g && GUI && g.k<GUI.pasos.length){ GUI.k=g.k; GUI.dichos=g.dichos||[]; } }
+  const p=guiPaso(); if (!p) return lhdr(tx('Clase guiada','Guided class',{pt:'Aula guiada'}))+`<div class="empty">${tx('Esta rutina no tiene posturas','This routine has no poses',{pt:'Esta rotina não tem posturas'})}</div>`;
+  const ex=getEx(p.ex), sig=GUI.pasos[GUI.k+1], exS=sig?getEx(sig.ex):null, f=GUI.fase;
+  const n=GUI.pasos.length, idx=GUI.k+1;
+  const lbl=f==='prep'?tx('Prepárate','Get ready',{pt:'Prepare-se'}):f==='rest'?tx('Descansa','Rest',{pt:'Descanse'}):guiPostura()?tx(`Postura ${idx} de ${n}`,`Pose ${idx} of ${n}`,{pt:`Postura ${idx} de ${n}`}):tx(`Ejercicio ${idx} de ${n}`,`Exercise ${idx} of ${n}`,{pt:`Exercício ${idx} de ${n}`});
+  const vuelta=p.vueltas>1?tx(`Vuelta ${p.vuelta} de ${p.vueltas}`,`Round ${p.vuelta} of ${p.vueltas}`,{pt:`Volta ${p.vuelta} de ${p.vueltas}`}):'';
+  const ver=f==='rest'?exS:ex, verP=f==='rest'?sig:p;
+  const bg=f==='pose'?'linear-gradient(170deg,#6b4bd8,#3a2591)':f==='rest'?'linear-gradient(170deg,#1e7a8c,#124a57)':'linear-gradient(170deg,#d99511,#9a6a05)';
+  return `<div class="intrun guiado" style="background:${bg}">
+    <div class="ovtop"><span class="row" style="gap:4px"><button class="ibtn" style="color:#fff" data-a="guiSalir" aria-label="${tx('Salir de la clase guiada','Leave guided class',{pt:'Sair da aula guiada'})}">${I('x',26)}</button><span class="musslot"></span></span><span class="b" style="letter-spacing:1.5px">${guiTitulo()}</span><span class="clock tick-clock" style="color:#fff">${fmtTime((Date.now()-S.active.start)/1000)}</span></div>
+    <div style="text-align:center"><div class="b" style="font-size:15px;letter-spacing:2px;text-transform:uppercase;opacity:.9">${lbl}</div>${vuelta?`<div class="sm" style="opacity:.8;margin-top:2px">${vuelta}</div>`:''}</div>
+    <div class="gui-pose">${ver?exAnim(ver,'ovanim gui-anim'):''}<div class="b gui-n">${ver?esc(ver.n):''}</div>${verP&&verP.reps?`<div class="sm" style="opacity:.9">${tx(`${verP.reps} repeticiones`,`${verP.reps} reps`,{pt:`${verP.reps} repetições`})}</div>`:''}</div>
+    <div class="ring gui-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="8"/><circle id="garc" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" transform="rotate(-90 60 60)"/></svg><div class="rt" id="gt">${fmtTime(Math.ceil(guiLeft()))}</div></div>
+    <div class="gui-desc sm">${ver?esc(guiDesc(ver.id)):''}</div>
+    ${f!=='rest'&&exS?`<div class="xs" style="text-align:center;opacity:.8">${tx('Siguiente','Next',{pt:'Próxima'})}: <b>${esc(exS.n)}</b></div>`:''}
+    <div class="row" style="gap:10px;justify-content:center">
+      ${f==='rest'?`<button class="btn ovb" style="min-width:0;padding:0 12px" data-a="guiAdj" data-v="15">+15 s</button>`:''}
+      <button class="btn ovb" data-a="guiPausa">${GUI.paused?I('play',20)+' '+tx('Seguir','Resume',{pt:'Continuar'}):'❚❚ '+tx('Pausa','Pause',{pt:'Pausar'})}</button>
+      ${f==='pose'&&p.reps?`<button class="btn ovb pri" data-a="guiHecho">${tx('Hecho','Done',{pt:'Feito'})}</button>`:`<button class="btn ovb" data-a="guiSaltar">${tx('Saltar','Skip',{pt:'Pular'})} ⏭</button>`}
+    </div></div>`;
+};
+A.guiPausa=()=>{ if (!GUI) return; if (GUI.paused){ GUI.t0+=Date.now()-GUI.paused; GUI.paused=null; } else GUI.paused=Date.now(); refreshTop(); };
+A.guiSaltar=()=>{ if (!GUI) return; vibrate(15); if (GUI.fase==='pose'){ const p=guiPaso(); if (GUI.k>=GUI.pasos.length-1) return guiFin(); GUI.k++; return guiIr('pose',guiPaso().dur); } guiAvanzar(false); };
+A.guiHecho=()=>{ if (!GUI) return; vibrate(20); guiAvanzar(true); };
+A.guiAdj=v=>{ if (!GUI||GUI.fase!=='rest') return; GUI.dur+= +v; GUI.aviso=GUI.aviso&&guiLeft()<=GUI.dur/2; refreshTop(); };
+A.guiSalir=()=>confirmBox({title:tx('¿Salir de la clase guiada?','Leave the guided class?',{pt:'Sair da aula guiada?'}),
+  text:tx('Puedes seguir con la lista de ejercicios o terminar ya y guardar lo que hiciste.','You can continue with the exercise list or finish now and save what you did.',{pt:'Você pode continuar com a lista de exercícios ou terminar agora e salvar o que fez.'}),
+  okText:tx('Terminar y guardar','Finish and save',{pt:'Terminar e salvar'}), ok:()=>{ const g=GUI; GUI=null; if (S.active) delete S.active.guiado; save(); closeLayer(); setTimeout(()=>A.wkFinish(),300); },
+  noText:tx('Ver la lista de ejercicios','See the exercise list',{pt:'Ver a lista de exercícios'}), no:()=>{ GUI=null; if (S.active) S.active.guiadoFuera=true; save(); closeLayer(); }});
+A.guiAbrir=()=>{ if (!S.active) return; delete S.active.guiadoFuera; GUI=null; openLayer('guiado',{}); keepAwake(); };
+// al abrir el entreno de una rutina guiada, la clase se abre sola encima (si no la cerró el usuario)
+{ const ol=openLayer; openLayer=function(t,p){ const r=ol.apply(this,arguments); try{ if (t==='workout' && S.active && !S.active.guiadoFuera && !LAYERS.some(l=>l.t==='guiado')){ const rt=findR(S.active.routineId)||{name:S.active.name,items:S.active.items}; if (esGuiada(rt)){ let n=0; const abrir=()=>{ if (!S.active || S.active.guiadoFuera || LAYERS.some(l=>l.t==='guiado')) return;
+      // espera a que se cierre la ventana del check-in (su «atrás» del historial cerraría la clase recién abierta)
+      if (MODALS.length || !LAYERS.length || LAYERS[LAYERS.length-1].t!=='workout'){ if (n++<20) setTimeout(abrir,150); return; }
+      GUI=null; openLayer('guiado',{}); }; setTimeout(abrir,450); } } }catch(e){} return r; }; }
+// el entreno de verdad se apaga: la clase también
+{ const fw=finishWorkout; finishWorkout=function(){ GUI=null; return fw.apply(this,arguments); }; }
+A.edTipo=v=>{ edP().draft.tipo=v; edDirty(); refreshTop(); };
+function edTipoHtml(r){ const auto=tipoRutina(Object.assign({},r,{tipo:'auto'}));
+  return `<div class="field"><label>${tx('Tipo de rutina','Routine type',{pt:'Tipo de rotina'})}</label><div class="chips">${RT_TIPOS.map(([k])=>`<button class="chip ${(r.tipo||'auto')===k?'on':''}" data-a="edTipo" data-v="${k}">${k==='auto'?`${rtTipoN('auto')} · ${rtTipoN(auto)}`:rtTipoN(k)}</button>`).join('')}</div>
+    <div class="xs mut" style="margin-top:6px;line-height:1.4">${tx('Yoga, pilates y movilidad se hacen como clase guiada por voz. El tipo también elige la música.','Yoga, pilates and mobility run as a voice-guided class. The type also picks the music.',{pt:'Yoga, pilates e mobilidade viram uma aula guiada por voz. O tipo também escolhe a música.'})}</div></div>`; }
+
 
 { const r1=renderLayers; renderLayers=function(){ const o=r1.apply(this,arguments); try{ bubSync(); }catch(e){} return o; }; }
 { const r2=renderModals; renderModals=function(){ const o=r2.apply(this,arguments); try{ bubSync(); }catch(e){} return o; }; }

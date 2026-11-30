@@ -9,7 +9,7 @@ import { abrirApp, rng, RAROS } from './app.mjs';
 import fs from 'node:fs';
 
 const DIAS = +process.argv[2] || 730, REAB = +process.env.REAB || 45;
-const [DESDE, HASTA] = (process.argv[3] || '0-119').split('-').map(Number);
+const [DESDE, HASTA] = (process.argv[3] || '0-127').split('-').map(Number);
 const T0 = process.env.INICIO ? Date.parse(process.env.INICIO + "T07:00:00Z") : Date.UTC(2026, 2, 2, 7, 0, 0), H = 3600000, D = 24 * H;
 const CULPA = /\bvago\b|\bfloj[oa]\b|fracas|deber[ií]as avergonz|sin excusas|no tienes excusa|\bgord[oa]\b|\blazy\b|you failed|no excuses|\bpregui[cç]os/i;
 const BLOQ = /^(wipeData|cloud|exportFile|exportCSV|exportCopy|importData|importCode|updDownload|kbUrl|obGoogle|ciGoogle|alScan|mPhoto|retoCompartir|shareSession|shareRoutine|copyCode|openPremium|pfRegalo|buy|restore|setLang|ciLogin|mpLogin|logout)/;
@@ -48,7 +48,10 @@ for (let i = 0; i < 120; i++) {
   if (r() < 0.15) ev(200 + Math.floor(r() * 300), 'animo', p.animo ? null : 'bajo');
   P.push(p);
 }
-const desc = p => `Q${String(p.i).padStart(3, '0')} ${p.edad}${p.sexo} ${p.peso}kg/${p.alto} ${p.meta}${p.les.length ? ' [' + p.les + ']' : ''}${p.ayuno ? ' ayuno' + p.ayuno : ''}${p.embarazo ? ' embarazo' : ''}${p.diabetes ? ' diabetes' : ''}${p.animo ? ' ánimo' : ''}${p.sueno ? ' sueño' : ''} ${p.constancia} ${p.equipo}${p.us ? ' US' : ''} ${p.premium ? 'Pre' : 'Grat'} ${p.lang}${p.mini ? ' mini' : ''}`;
+// 1.11: 8 personas que hacen yoga, pilates o movilidad (clase guiada por voz), solas o mezclado con gym
+const ESTILOS = ['yoga', 'pilates', 'movilidad', 'mixto', 'yoga', 'pilates', 'mixto', 'yoga'];
+for (let k = 0; k < 8; k++) { const base = P[(k * 13 + 7) % 120]; P.push(Object.assign({}, base, { i: 120 + k, estilo: ESTILOS[k], meta: k % 3 ? 'salud' : base.meta, premium: k % 2 === 0, cardio: false, doble: false, eventos: Object.assign({}, base.eventos) })); }
+const desc = p => `Q${String(p.i).padStart(3, '0')}${p.estilo ? ' ' + p.estilo.toUpperCase() : ''} ${p.edad}${p.sexo} ${p.peso}kg/${p.alto} ${p.meta}${p.les.length ? ' [' + p.les + ']' : ''}${p.ayuno ? ' ayuno' + p.ayuno : ''}${p.embarazo ? ' embarazo' : ''}${p.diabetes ? ' diabetes' : ''}${p.animo ? ' ánimo' : ''}${p.sueno ? ' sueño' : ''} ${p.constancia} ${p.equipo}${p.us ? ' US' : ''} ${p.premium ? 'Pre' : 'Grat'} ${p.lang}${p.mini ? ' mini' : ''}`;
 
 const EQ = { gym: 'EQUIP_GYM', casa: "['pc','est']", mancuernas: "['pc','est','man','ban','bnd','bici']", parque: "['pc','est','dom','par','barra_paralelas']" };
 
@@ -76,7 +79,12 @@ for (const p of P.filter(p => p.i >= DESDE && p.i <= HASTA)) {
   const rutinas = () => {
     limpiar();
     a.ev(`S.routines.forEach(r=>r.archived=true); S.plan=null; save(true);`);
-    if (st.premium) {
+    if (p.estilo) {
+      const TPL = { yoga: ['yoga|0', 'yoga|1', 'movilidad|0'], pilates: ['pilates|0', 'pilates|1', 'yoga|0'], movilidad: ['movilidad|0', 'movilidad|1', 'yoga|0'], mixto: [st.equipo === 'gym' ? 'gym|3' : 'casa|0', 'yoga|0', 'pilates|0'] }[p.estilo];
+      for (const t of TPL) { limpiar(); a.tocar('openTpl', t); a.tocar('tplAdd'); }
+      // una rutina propia con el tipo elegido a mano en el editor (como haría un usuario)
+      a.ev(`(()=>{ const r=S.routines.filter(r=>!r.archived).slice(-1)[0]; if (r && ${p.i % 2 === 0}) r.tipo='${p.estilo === 'mixto' ? 'pilates' : p.estilo}'; S.plan={days:[1,3,5],order:S.routines.filter(r=>!r.archived).map(r=>r.id)}; save(true); })()`);
+    } else if (st.premium) {
       a.ev(`openLayer('wizPandaria',{step:0,goal:'${st.meta}',days:${p.doble ? 5 : p.edad > 65 ? 2 : 3 + Math.floor(r() * 2)},minutes:${p.edad > 60 ? 35 : [30, 45, 60][Math.floor(r() * 3)]},level:'${p.forma === 'sedentario' ? 'principiante' : p.forma === 'activo' ? 'intermedio' : 'avanzado'}',priorities:[],program:null}); refreshTop();`);
       for (let k = 0; k < 4; k++) a.tocar('wpStep', '1');
       if (process.env.DBGW) console.log('WIZPRE', dia0(), a.ev(`JSON.stringify({L:LAYERS.map(l=>l.t), prem:isPremium(), btn:[...document.querySelectorAll('#layers .layer:last-child [data-a]')].map(b=>b.dataset.a+':'+(b.dataset.v||'')).slice(-12), txt:(document.querySelector('#layers .layer:last-child')||{textContent:''}).textContent.replace(/\\s+/g,' ').slice(0,700)})`));
@@ -159,9 +167,33 @@ for (const p of P.filter(p => p.i >= DESDE && p.i <= HASTA)) {
               if (emp) { emp.click(); a.avanzar(200); } else break;
             }
             if (!a.ev(`!!S.active`)) { limpiar(); continue; }
-            const sets = JSON.parse(a.ev(`JSON.stringify(S.active.items.flatMap(it=>it.sets.map((s,i)=>({u:it.uid,i,m:getEx(it.exId).mode,kg:s.kg??s.sk??s.tk,reps:s.reps??s.sr??s.tr}))))`));
+            // 1.11: rutinas de yoga, pilates o movilidad → clase guiada en pantalla completa (se deja correr el reloj, con pausas, saltos y «Hecho»)
+            a.avanzar(800); const guiada = a.ev(`LAYERS.some(l=>l.t==='guiado')`);
+            if (guiada) {
+              a.ev(`window.__voz=[]; if (!window.__spk){ window.__spk=1; const s0=speak; speak=function(t){ (window.__voz=window.__voz||[]).push(String(t)); }; }`);
+              let n = 0;
+              while (n++ < 600 && a.ev(`!!(S.active && LAYERS.some(l=>l.t==='guiado'))`)) {
+                const x = r();
+                if (x < 0.02) { a.tocar('guiPausa'); a.avanzar(15000); a.tocar('guiPausa'); }
+                else if (x < 0.05) a.tocar('guiSaltar');
+                else if (x < 0.07) a.tocar('guiAdj', '15');
+                else if (x < 0.6 && a.ev(`!!document.querySelector('[data-a=guiHecho]')`)) a.tocar('guiHecho');
+                a.avanzar(4000);
+              }
+              const g = JSON.parse(a.ev(`JSON.stringify({sigue:LAYERS.some(l=>l.t==='guiado'), voz:window.__voz||[], ex:S.active?[...new Set(S.active.items.map(i=>i.exId))]:[], hechas:S.active?S.active.items.reduce((n,it)=>n+it.sets.filter(s=>s.done).length,0):0,
+                kg:S.active?S.active.items.filter(it=>['yoga','estiramiento','movilidad','pilates'].includes(getEx(it.exId).pat)).flatMap(it=>it.sets.filter(s=>s.done&&+s.kg>0).map(s=>it.exId+':'+s.kg)):[],
+                desc:Object.fromEntries((S.active?[...new Set(S.active.items.map(i=>i.exId))]:[]).filter(id=>GUI_VOZ[id]).map(id=>[id,(window.__voz||[]).filter(v=>v.includes(guiDesc(id))).length]))})`));
+              if (g.sigue) f.errores.add(`clase guiada que no termina sola (día ${dia})`);
+              if (!g.hechas) f.datos.add(`clase guiada sin ninguna postura guardada (día ${dia})`);
+              if (g.kg.length) f.ciencia.add('kilos sugeridos en posturas de yoga/pilates: ' + g.kg.slice(0, 3).join(', '));
+              const dos = Object.entries(g.desc).filter(([, n]) => n > 1).map(([id]) => id); if (dos.length) f.datos.add('la voz explicó dos veces la misma postura en una clase: ' + dos.join(', '));
+              const nunca = Object.entries(g.desc).filter(([, n]) => n === 0).length; (f.lento.guiada = f.lento.guiada || []).push([dia, g.hechas, g.voz.length, nunca]);
+              if (!g.voz.some(v => /Siguiente|Next|Próxim/.test(v)) && g.hechas > 2) f.datos.add(`clase guiada sin aviso de la siguiente postura (día ${dia})`);
+              erroresDe('clase guiada');
+            }
+            const sets = guiada ? [] : JSON.parse(a.ev(`JSON.stringify(S.active.items.flatMap(it=>it.sets.map((s,i)=>({u:it.uid,i,m:getEx(it.exId).mode,kg:s.kg??s.sk??s.tk,reps:s.reps??s.sr??s.tr}))))`));
             const ui = intentos % (+process.env.UICADA || 3) === 1; // 1 de cada 3 entrenos serie a serie en pantalla; el resto se marcan y se terminan
-            if (!ui) a.ev(`S.active.items.forEach(it=>it.sets.forEach(s=>{ if (Math.random()<0.95){ if (s.kg==null&&s.sk!=null) s.kg=s.sk; if (s.reps==null&&s.sr!=null) s.reps=s.sr; if (s.time==null&&s.st!=null) s.time=s.st; s.done=true; } }))`);
+            if (!ui && !guiada) a.ev(`S.active.items.forEach(it=>it.sets.forEach(s=>{ if (Math.random()<0.95){ if (s.kg==null&&s.sk!=null) s.kg=s.sk; if (s.reps==null&&s.sr!=null) s.reps=s.sr; if (s.time==null&&s.st!=null) s.time=s.st; s.done=true; } }))`);
             for (const s of ui ? sets : []) {
               if (r() < 0.05) continue;
               const kg = p.datosRaros && r() < 0.03 ? [0, 999, -5][Math.floor(r() * 3)] : s.kg;

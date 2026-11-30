@@ -35,6 +35,10 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}
       w.open = () => null;
       if (IOS) { w.PF_IOS = true; w.Capacitor = { getPlatform: () => 'ios', isNativePlatform: () => false, Plugins: {} }; } // en el móvil abre la tienda; jsdom no lo implementa
       w.__T = t0;
+      // 1.11: jsdom no reproduce audio; el reproductor de música de la app recibe un audio de mentira que avisa de play/pausa
+      w.HTMLMediaElement.prototype.play = function () { this.__p = true; this.dispatchEvent(new w.Event('play')); return Promise.resolve(); };
+      w.HTMLMediaElement.prototype.pause = function () { if (this.__p) this.dispatchEvent(new w.Event('pause')); this.__p = false; };
+      w.HTMLMediaElement.prototype.load = function () {};
       const RD = w.Date;
       class FD extends RD { constructor(...a) { if (a.length === 0) super(w.__T); else super(...a); } static now() { return w.__T; } }
       w.Date = FD;
