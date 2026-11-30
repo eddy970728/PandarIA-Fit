@@ -46,8 +46,9 @@
     const base = os.find(x => !x.offerId) || os[0], oferta = IOS ? null : os.find(x => x.offerId);
     return {plan: pl, price: base.price, priceString: base.priceString, offerToken: (oferta || base).offerToken, trial: !!oferta || !!base.introductoryPrice};
   }
+  let prodT = 0;
   async function loadProducts(intento){
-    if (!NP) return;
+    if (!NP) return; prodT = Date.now();
     try{
       const r = await npCall(() => NP.getProducts({productIdentifiers: IOS ? Object.values(IOS_IDS) : [SUB_ID], productType:'subs'}));
       const L = r.products || [], out = {};
@@ -196,6 +197,8 @@
   };
   // Opciones de compra (en Premium y en «Hazte Premium»)
   function compraBloque(){ let b = '';
+      // 1.11: si los precios no llegaron (p. ej. la tienda tardó al abrir la app), se vuelven a pedir al entrar en Premium
+      if (NP && PRODS && !Object.keys(PRODS).length && Date.now() - prodT > 8000) setTimeout(() => loadProducts(1), 0);
       b += `<div class="sec">${tx('Suscripción','Subscription')}</div><div class="card">`;
       if (!NP) b += `<p class="sm mut" style="margin:0;line-height:1.5">${tx('La suscripción se compra en la app instalada desde Google Play.','The subscription is bought in the app installed from Google Play.')}</p>`;
       else if (!PRODS) b += `<p class="sm mut" style="margin:0">${tx('Cargando precios…','Loading prices…')}</p>`;
