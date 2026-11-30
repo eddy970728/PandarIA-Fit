@@ -11724,10 +11724,12 @@ A.musProbar=id=>{ const c=musCancion(id); if (!c) return; if (MUS.on && MUS.act=
 { const rl=renderLayers; renderLayers=function(){ const o=rl.apply(this,arguments); musSync(); return o; }; }
 { const rt=refreshTop; refreshTop=function(){ const o=rt.apply(this,arguments); musSync(); return o; }; }
 { const r0=render; render=function(){ const o=r0.apply(this,arguments); musSync(); return o; }; }
+// al cerrarse un aviso encima de los intervalos (que no redibujan la pantalla) el panda vuelve a aparecer
+{ const rm=renderModals; renderModals=function(){ const o=rm.apply(this,arguments); musSync(); return o; }; }
 addEventListener('resize',()=>musSync());
 // las pantallas entran deslizándose: se recoloca al terminar la animación y, por si acaso, cada segundo mientras está visible
 document.addEventListener('animationend',()=>musSync(),true); document.addEventListener('transitionend',e=>{ if (e.target&&e.target.classList&&e.target.classList.contains('layer')) musSync(); },true);
-setInterval(()=>{ const b=document.getElementById('pfMus'); if (b&&!b.hidden) musSync(); },1000);
+setInterval(()=>{ const b=document.getElementById('pfMus'); if ((b&&!b.hidden)||musSesion()||MUS.ses) musSync(); },1000);
 // 1.11 · Modo guiado: cómo se hace cada postura, para decirlo en voz alta la primera vez que aparece (es · en · pt)
 const GUI_VOZ={
  mov_articular:['Haz círculos lentos con el cuello, los hombros, la cadera, las rodillas y los tobillos. Respira tranquilo.','Make slow circles with your neck, shoulders, hips, knees and ankles. Breathe calmly.','Faça círculos lentos com pescoço, ombros, quadril, joelhos e tornozelos. Respire com calma.'],
