@@ -1937,9 +1937,10 @@ function wkAjuste(routine){ const w=WK_AJUSTE; if (w && routine && (!w.rid||w.ri
 function prevText(exId, idx, mode){
   const h=exHistory(exId,1)[0]; if (!h) return '';
   const s=h.sets[Math.min(idx,h.sets.length-1)]; if (!s) return '';
-  if (mode==='p') return `${fmtKg(s.kg)} × ${s.reps}`;
-  if (mode==='t') return fmtTime(s.time);
-  return `${s.reps} reps`;
+  // 1.11: una serie guardada sin el dato (p. ej. cambió el tipo de ejercicio) no muestra «null»
+  if (mode==='p') return s.reps==null&&s.kg==null?'':`${fmtKg(s.kg)} × ${s.reps??'—'}`;
+  if (mode==='t') return s.time==null?'':fmtTime(s.time);
+  return s.reps==null?'':`${s.reps} reps`;
 }
 
 /* ---------- Alternativas ---------- */
@@ -2263,7 +2264,7 @@ function reviewExercise(r, it){
   if (last>=first*1.02 || kgUp){
     const sets=setsFromSuggest(r,it);
     const w=sets.find(s=>s.t!=='c')||sets[0];
-    const val = ex.mode==='p'?`${fmtKg(w.kg)} × ${w.reps}`: ex.mode==='t'?fmtTime(w.time):`${w.reps} reps`;
+    const val = ex.mode==='p'?`${fmtKg(w.kg)} × ${w.reps??'—'}`: ex.mode==='t'?fmtTime(w.time):`${w.reps??'—'} reps`;
     return {progress:true,uid:it.uid,sets,line:`${name} ${val}`};
   }
   if (last<first && tired(h[0].chk)) return null; // vino cansado: no se cuenta en contra
@@ -11853,7 +11854,7 @@ function guiHablar(){ const p=guiPaso(); if (!p) return; const ex=getEx(p.ex);
   if (GUI.fase==='rest'){ speak(tx('Descansa','Rest',{pt:'Descanse'})); vibrate([60,50,60]); } }
 function guiIr(fase, dur){ GUI.fase=fase; GUI.t0=Date.now(); GUI.dur=dur; GUI.paused=null; GUI.aviso=false; GUI.lastSec=null; S.active.guiado={k:GUI.k,fase,t0:GUI.t0,dur,dichos:GUI.dichos}; save(); guiHablar(); refreshTop(); }
 function guiMarcar(segs){ const p=guiPaso(); if (!p) return; const it=S.active.items.find(x=>x.uid===p.uid), s=it&&it.sets[p.si]; if (!s) return; const ex=getEx(p.ex);
-  if (ex.mode==='t') s.time=Math.max(1,Math.round(segs)); else { s.reps=s.reps??p.reps; if (ex.mode==='p') s.kg=s.kg??s.sk??0; }
+  if (ex.mode==='t') s.time=Math.max(1,Math.round(segs)); else { s.reps=s.reps??p.reps??s.sr??s.tr??10; if (ex.mode==='p') s.kg=s.kg??s.sk??0; }
   s.done=true; save(); }
 function guiAvanzar(hecho){ const p=guiPaso(); if (!p) return;
   if (GUI.fase==='prep') return guiIr('pose',p.dur);
