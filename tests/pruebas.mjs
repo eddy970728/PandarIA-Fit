@@ -1126,13 +1126,19 @@ if (fs.existsSync(COPIA07)) {
       const v=[]; const sp=speak; speak=t=>v.push(t); GUI=guiNuevo(); guiIr('pose',30); guiAvanzar(true); guiAvanzar(); guiAvanzar(true); guiAvanzar(); guiAvanzar(true); guiAvanzar(); guiAvanzar(true); speak=sp;
       o.descSaludo=v.filter(x=>x.includes(guiDesc('yoga_saludo'))).length; o.nombreSaludo=v.filter(x=>x.startsWith(getEx('yoga_saludo').n)).length; o.hechas=S.active.items.reduce((n,it)=>n+it.sets.filter(s=>s.done).length,0);
       GUI=null; S.active=null; save(true);
+      const ry={id:'ryy',name:'Yoga',pandaria:true,items:[{uid:'y1',exId:'yoga_perro',rest:10,sets:[{t:'n',time:60}]}]}; S.routines.push(ry);
+      const ses=d=>({id:uid(),routineId:'ryy',routineName:'Yoga',start:Date.now()-d*864e5,end:Date.now()-d*864e5+1800e3,intensity:6,items:[{exId:'yoga_perro',uid:'y1',sets:[{t:'n',time:20,done:true}]}],prs:[]});
+      S.sessions.push(ses(2)); o.sugCorta=suggestSet(ry,ry.items[0],0).time; S.sessions.length=0; S.sessions.push(ses(30)); o.sugPausa=suggestSet(ry,ry.items[0],0).time; S.sessions.length=0;
+      S.sessions.push(Object.assign(ses(2),{items:[{exId:'yoga_perro',uid:'y1',sets:[{t:'n',time:90,done:true}]}]})); o.sugLarga=suggestSet(ry,ry.items[0],0).time; S.sessions.length=0;
+      S.active={routineId:ry.id,name:'Yoga',start:Date.now(),items:ry.items.map(it=>activeItemFrom(it,ry)),rest:null,rec:{},intensity:6}; GUI=guiNuevo(); guiIr('pose',60); GUI.t0=Date.now()-10000; guiAvanzar(false); o.saltoCorto=S.active.items[0].sets[0].done; GUI=null; S.active=null; save(true);
       o.voz=Object.keys(GUI_VOZ).filter(id=>!getEx(id)).join(','); o.cubre=['yoga','estiramiento','movilidad','pilates'].every(pt=>Object.values(EX).filter(e=>e.pat===pt).every(e=>GUI_VOZ[e.id]));
       return JSON.stringify(o); })()`));
     comprobar('1.11: tipo de rutina (yoga, pilates, movilidad, manual, fuerza) y música según el tipo', r.yoga==='yoga' && r.pil==='pilates' && r.mov==='movilidad' && r.yogaCircuito==='yoga' && r.manual==='pilates' && r.fuerza==='fuerza' && r.musica==='yoga/gym', JSON.stringify(r));
     comprobar('1.11: clase guiada por vueltas en circuito; la voz explica cada postura solo la primera vez', r.orden==='saludo1,perro1,nino1,saludo2,perro2,nino2' && r.descSaludo===1 && r.nombreSaludo===2 && r.hechas>=4, JSON.stringify(r));
+    comprobar('1.11: en posturas el tiempo de la rutina no baja por una vuelta corta ni se acumula tras pausas; saltar antes de la mitad no cuenta', r.sugCorta===60 && r.sugPausa===51 && r.sugLarga===90 && r.saltoCorto===false, JSON.stringify(r));
     comprobar('1.11: todas las posturas de yoga, pilates, estiramientos y movilidad tienen su explicación hablada', r.cubre && !r.voz, JSON.stringify(r)); }
   comprobar('1.10: bienvenida de regreso tras recuperar la copia (datos, Premium si no lo tiene, permisos)', rg.hola && rg.datos==='datos' && rg.medidas===2 && Math.abs(rg.peso-78)<0.01 && rg.obj==='grasa' && rg.goal==='bajar' && rg.tras==='premium' && rg.tras2!=='premium' && rg.cerrado && /premium/.test(rg.pasos), JSON.stringify(rg));
-  comprobar('1.10: la versión es 1.10 y las pantallas de pago enlazan la privacidad (y en iPhone los términos de uso de Apple)', r.ver === '1.10' && /privacidad\.html/.test(r.and) && !/stdeula/.test(r.and) && /stdeula/.test(r.ios), JSON.stringify(r).slice(0, 300));
+  comprobar('1.10: la versión es 1.11 y las pantallas de pago enlazan la privacidad (y en iPhone los términos de uso de Apple)', r.ver === '1.11' && /privacidad\.html/.test(r.and) && !/stdeula/.test(r.and) && /stdeula/.test(r.ios), JSON.stringify(r).slice(0, 300));
   a.cerrar();
   // versión de iPhone: sin Google Play en la bienvenida, botón de Drive con su nombre y esquema de Google en Info.plist
   const { execFileSync } = await import('node:child_process'); const os = await import('node:os'); const path = await import('node:path'); const fs2 = await import('node:fs');

@@ -1918,6 +1918,10 @@ function suggestSet(routine, item, idx){
     const AJr=wkAjuste(routine); if (AJr && !deloadActive()){ res.reps=Math.max(range[0],Math.round(reps*AJr.f)); res.why=AJr.why; }
   } else {
     let t=+ref.time||+set.time||30;
+    // 1.11: en posturas (yoga, movilidad, estiramientos, pilates) el tiempo lo marca la rutina: una vuelta corta o una pausa larga
+    // no lo van bajando sesión tras sesión; si sostuviste más que lo planeado, se respeta
+    const postura=['movilidad','estiramiento','yoga','pilates'].includes(ex.pat)||item.warm||item.cool;
+    if (postura && +set.time>0) t=Math.max(+set.time,+ref.time||0);
     if (last.intensity<9 && !['cardio','movilidad','estiramiento','yoga'].includes(ex.pat) && !item.warm && !item.cool) t+=5;
     if (days>=14) t=Math.round(t*0.85);
     res.time=t; res.why= t>(+ref.time||0)?'Un poco más que la última vez':'';
@@ -11851,7 +11855,7 @@ function guiMarcar(segs){ const p=guiPaso(); if (!p) return; const it=S.active.i
   s.done=true; save(); }
 function guiAvanzar(hecho){ const p=guiPaso(); if (!p) return;
   if (GUI.fase==='prep') return guiIr('pose',p.dur);
-  if (GUI.fase==='pose'){ const el=(GUI.paused||Date.now())-GUI.t0; if (hecho || el>=3000) guiMarcar(Math.min(p.dur,el/1000));
+  if (GUI.fase==='pose'){ const el=(GUI.paused||Date.now())-GUI.t0; if (hecho || el>=Math.max(3000,p.dur*500)) guiMarcar(Math.min(p.dur,el/1000)); // saltar antes de la mitad: esa serie no cuenta
     if (GUI.k>=GUI.pasos.length-1) return guiFin();
     if (p.rest>=5) return guiIr('rest',p.rest);
     GUI.k++; return guiIr('pose',guiPaso().dur); }
