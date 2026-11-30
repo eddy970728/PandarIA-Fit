@@ -10,6 +10,7 @@ import fs from 'node:fs';
 
 const DIAS = +process.argv[2] || 730, REAB = +process.env.REAB || 45;
 const [DESDE, HASTA] = (process.argv[3] || '0-127').split('-').map(Number);
+const LISTA = process.env.LISTA ? process.env.LISTA.split(',').map(Number) : null; // p. ej. LISTA=1,5,9: solo esas personas
 const T0 = process.env.INICIO ? Date.parse(process.env.INICIO + "T07:00:00Z") : Date.UTC(2026, 2, 2, 7, 0, 0), H = 3600000, D = 24 * H;
 const CULPA = /\bvago\b|\bfloj[oa]\b|fracas|deber[ií]as avergonz|sin excusas|no tienes excusa|\bgord[oa]\b|\blazy\b|you failed|no excuses|\bpregui[cç]os/i;
 const BLOQ = /^(wipeData|cloud|exportFile|exportCSV|exportCopy|importData|importCode|updDownload|kbUrl|obGoogle|ciGoogle|alScan|mPhoto|retoCompartir|shareSession|shareRoutine|copyCode|openPremium|pfRegalo|buy|restore|setLang|ciLogin|mpLogin|logout)/;
@@ -55,7 +56,7 @@ const desc = p => `Q${String(p.i).padStart(3, '0')}${p.estilo ? ' ' + p.estilo.t
 
 const EQ = { gym: 'EQUIP_GYM', casa: "['pc','est']", mancuernas: "['pc','est','man','ban','bnd','bici']", parque: "['pc','est','dom','par','barra_paralelas']" };
 
-for (const p of P.filter(p => p.i >= DESDE && p.i <= HASTA)) {
+for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i <= HASTA)) {
   const t0 = Date.now(), r = rng(7000 + p.i);
   const f = { errores: new Set(), raros: new Set(), ciencia: new Set(), identidad: new Set(), datos: new Set(), lento: {}, reaperturas: 0, toques: 0 };
   const borrados = new Set();
@@ -128,7 +129,7 @@ for (const p of P.filter(p => p.i >= DESDE && p.i <= HASTA)) {
         if (p.comida !== 'nada' && r() < 0.7) a.ev(`(()=>{ const f=alimGet('05062'), k=dayKey(), n=nd(); const it=Object.assign(alimMac(f,180),{id:uid(),fid:'05062',n:f.n,gr:180,m:'almuerzo',t:Date.now()}); n.diario[k]=(n.diario[k]||[]).concat([it]); save(); })()`);
         a.w.__T = b0 + 11 * H;
         if (a.ev(`!!(S.plan&&S.plan.days.includes(new Date().getDay()))`) && r() < prob) {
-          const ok = a.ev(`(()=>{ try{ const x=nextInPlan(); if (!x||!x.r) return 0; const it=x.r.items.map(i=>({exId:i.exId,uid:uid(),sets:(i.sets||[]).map(s=>Object.assign({},s,{kg:s.kg??s.sk??null,reps:s.reps??s.sr??null,time:s.time??s.st??null,done:true}))})); S.sessions.push({id:uid(),routineId:x.r.id,routineName:x.r.name,start:Date.now()-50*60000,end:Date.now(),intensity:7,items:it,prs:[]}); save(); return 1; }catch(e){ return String(e); } })()`);
+          const ok = a.ev(`(()=>{ try{ const x=nextInPlan(); if (!x||!x.r) return 0; const it=x.r.items.map(i=>{ const o=activeItemFrom(i,x.r); o.uid=uid(); o.sets.forEach(s=>{ s.kg=s.sk??s.tk??null; s.reps=s.sr??s.tr??null; s.time=s.st??s.tt??null; s.done=true; }); return o; }); S.sessions.push({id:uid(),routineId:x.r.id,routineName:x.r.name,start:Date.now()-50*60000,end:Date.now(),intensity:7,items:it,prs:[]}); save(); return 1; }catch(e){ return String(e); } })()`);
           if (ok !== 1 && ok !== 0) f.errores.add('entreno rápido: ' + ok); else if (ok) { sesionesUI++; misIds.push(a.ev(`(S.sessions[S.sessions.length-1]||{}).id+'|'+(S.sessions[S.sessions.length-1]||{}).routineId`)); }
         }
         erroresDe('día rápido');
@@ -314,8 +315,13 @@ for (const p of P.filter(p => p.i >= DESDE && p.i <= HASTA)) {
   { const R = JSON.parse(a.ev(`JSON.stringify({ids:S.sessions.map(s=>s.id), rut:S.routines.map(r=>r.id)})`)); const faltan = misIds.map(x => x.split('|')).filter(([id]) => !R.ids.includes(id) && !borrados.has(id));
     const sinRutina = faltan.filter(([, rid]) => !R.rut.includes(rid)).length, sueltos = faltan.length - sinRutina;
     if (faltan.length) f.datos.add(`faltan ${faltan.length} de ${misIds.length} entrenos: ${sinRutina} por rutina eliminada (con aviso) y ${sueltos} sueltos`); }
+  const nGui = (f.lento.guiada || []).length;
+  // 1.11: ¿PandarIA hace progresar? por ejercicio con 10+ sesiones: carga (o tiempo) media de las 5 primeras frente a las 5 últimas
+  const ia = JSON.parse(a.ev(`JSON.stringify((()=>{ const m={}; S.sessions.forEach(s=>(s.items||[]).forEach(it=>{ const ex=getEx(it.exId); if (!ex) return; const d=(it.sets||[]).filter(x=>x.done&&x.t!=='c');
+      const v=ex.mode==='p'?Math.max(0,...d.map(x=>+x.kg||0)):ex.mode==='t'?Math.max(0,...d.map(x=>+x.time||0)):Math.max(0,...d.map(x=>+x.reps||0)); if (v>0&&v<1000) (m[it.exId]=m[it.exId]||[]).push(v); }));
+    const o={ejercicios:0,suben:0,igual:0,bajan:0}; Object.values(m).filter(v=>v.length>=10).forEach(v=>{ const a=v.slice(0,5).reduce((x,y)=>x+y,0)/5, b=v.slice(-5).reduce((x,y)=>x+y,0)/5; o.ejercicios++; if (b>a*1.03) o.suben++; else if (b<a*0.97) o.bajan++; else o.igual++; }); return o; })())`));
   const lento = Object.fromEntries(Object.entries(f.lento).map(([k, v]) => [k, { primero: v[0] ? v[0][1] : 0, ultimo: v.length ? v[v.length - 1][1] : 0, max: Math.max(0, ...v.map(x => x[1])) }]));
-  const res = { p: desc(p), errores: [...f.errores], raros: [...f.raros], ciencia: [...f.ciencia], identidad: [...f.identidad], datos: [...f.datos], lento, fin, reaperturas: f.reaperturas, toques: f.toques, intentos, s: Math.round((Date.now() - t0) / 1000) };
+  const res = { guiadas: nGui, ia, prem: !!p.premium, p: desc(p), errores: [...f.errores], raros: [...f.raros], ciencia: [...f.ciencia], identidad: [...f.identidad], datos: [...f.datos], lento, fin, reaperturas: f.reaperturas, toques: f.toques, intentos, s: Math.round((Date.now() - t0) / 1000) };
   fs.appendFileSync(OUT, JSON.stringify(res) + '\n');
   console.log(`${res.p}: ${res.errores.length} err · ${res.raros.length} raros · ${res.ciencia.length} ciencia · ${res.identidad.length} ident · ${res.datos.length} datos · ${fin.ses} entrenos · ${fin.kb} KB · ${res.s} s`);
   a.cerrar();

@@ -6987,7 +6987,7 @@ A.startWorkout=rid=>{
     const aj=wkAjuste(r); if (aj && pIA(r)) S.active.ajuste={f:aj.f,why:aj.why}; WK_AJUSTE=null;
     save(true); openLayer('workout'); keepAwake();
     const ld=lastTrainedDays(); if (ld!==null && ld>=14 && pIA(r)) toast(`Volviste tras ${Math.round(ld)} días: PandarIA ajustó los pesos`);
-    speak(`Empezamos ${r.name}. Primer ejercicio: ${getEx(r.items[0].exId).n}`);
+    { const pn=trS(getEx(r.items[0].exId).n); speak(tx(`Empezamos ${r.name}. Primer ejercicio: ${pn}`,`Let's start ${r.name}. First exercise: ${pn}`,{pt:`Vamos começar ${r.name}. Primeiro exercício: ${pn}`})); }
   };
   if (S.active){
     if (S.active.routineId===rid){ openLayer('workout'); return; }
@@ -7575,9 +7575,9 @@ function intLeft(){ const p=intCur(); if(!p) return 0; const now=INT.paused||Dat
 function intAnnounce(){
   const p=intCur(); if(!p) return;
   if (p.type==='work' && INT.cfg.fmt==='cardio'){ speak(tx(`¡A moverse! ${INT.cfg.min} minutos`,`Let's go! ${INT.cfg.min} minutes`,{pt:`Bora se mexer! ${INT.cfg.min} minutos`})); shortBeep(1); vibrate([180]); }
-  else if (p.type==='work'){ const n=p.ex?getEx(p.ex).n:''; speak(p.amrap?'¡Adelante! Máximo de rondas':p.emom?`Minuto ${p.round}. ${n}`:`Trabajo. ${n}`); shortBeep(1); vibrate([180]); }
-  else if (p.type==='rest'){ speak(p.label||'Descanso'); shortBeep(1); vibrate([80,60,80]); }
-  else speak('Prepárate');
+  else if (p.type==='work'){ const n=p.ex?trS(getEx(p.ex).n):''; speak(p.amrap?tx('¡Adelante! Máximo de rondas','Go! As many rounds as possible',{pt:'Vai! O máximo de rodadas'}):p.emom?tx(`Minuto ${p.round}. ${n}`,`Minute ${p.round}. ${n}`,{pt:`Minuto ${p.round}. ${n}`}):tx(`Trabajo. ${n}`,`Work. ${n}`,{pt:`Trabalho. ${n}`})); shortBeep(1); vibrate([180]); }
+  else if (p.type==='rest'){ speak(trS(p.label||'Descanso')); shortBeep(1); vibrate([80,60,80]); }
+  else speak(tx('Prepárate','Get ready',{pt:'Prepare-se'}));
 }
 const phaseColor = p => !p?'#333':p.type==='work'?'linear-gradient(170deg,#ff7a1a,#e0400f)':p.type==='rest'?'linear-gradient(170deg,#1e5fbf,#123a7a)':'linear-gradient(170deg,#d99511,#9a6a05)';
 SCREENS.intRun = () => {
@@ -11621,7 +11621,7 @@ const musSesion=()=>typeof INT!=='undefined'&&INT?'i'+INT.start:S.active?'w'+S.a
 // ¿el teléfono ya reproduce otra música? (Android: PandaNative · iPhone: PandaAudio). Si no se puede saber, se asume que no.
 async function musOtraMusica(){ try{ const C=window.Capacitor; if (!C||!C.isNativePlatform||!C.isNativePlatform()) return false;
   const n=esIOS()?'PandaAudio':'PandaNative'; const P=musOtraMusica.p||(musOtraMusica.p=(C.Plugins&&C.Plugins[n])||C.registerPlugin(n)); const r=await Promise.race([P.otraMusica(),new Promise(res=>setTimeout(()=>res({activa:false}),800))]); return !!(r&&r.activa); }catch(e){ return false; } }
-function musAudio(){ if (MUS.a) return MUS.a; const a=new Audio(); a.preload='auto';
+function musAudio(){ if (MUS.a) return MUS.a; let a; try{ a=new Audio(); }catch(e){ return null; } a.preload='auto';
   a.addEventListener('ended',()=>musSiguiente(true)); a.addEventListener('play',()=>{ MUS.on=true; musSync(); }); a.addEventListener('pause',()=>{ MUS.on=false; musSync(); });
   a.addEventListener('error',()=>{ if (MUS.on) setTimeout(()=>musSiguiente(true),400); });
   MUS.a=a; return a; }
@@ -11630,7 +11630,7 @@ function musBarajar(g){ const L=musLista(g).map(x=>x.id); for (let i=L.length-1;
   if (L.length>1 && L[0]===MUS.prev) L.push(L.shift()); MUS.lista=L; MUS.idx=-1; MUS.listaG=g; return L; }
 function musProxima(){ if (!MUS.lista.length || MUS.listaG!==MUS.g) musBarajar(MUS.g); if (!MUS.lista.length) return null; MUS.idx=(MUS.idx+1)%MUS.lista.length; return MUS.lista[MUS.idx]; }
 function musCancion(id){ return MUSICA.canciones.find(x=>x.id===id)||null; }
-function musPoner(id){ const c=musCancion(id); if (!c) return; const a=musAudio(); MUS.act=id; MUS.prev=id; a.src=c.f; a.volume=MUS.duck?0.3:1;
+function musPoner(id){ const c=musCancion(id); if (!c) return; const a=musAudio(); if (!a) return; MUS.act=id; MUS.prev=id; a.src=c.f; a.volume=MUS.duck?0.3:1;
   try{ const p=a.play(); if (p&&p.catch) p.catch(()=>{ MUS.on=false; musSync(); }); }catch(e){}
   musMeta(c); musSync(); }
 function musPlay(g){ if (!musDisponible()) return; if (g) MUS.g=g; MUS.otra=false;
@@ -11817,10 +11817,10 @@ const guiLeft=()=>{ if (!GUI) return 0; const now=GUI.paused||Date.now(); return
 const guiTitulo=()=>{ const r=S.active&&findR(S.active.routineId); return rtTipoN(tipoRutina(r||{name:S.active&&S.active.name,items:S.active?S.active.items:[]})).toUpperCase(); };
 function guiDesc(id){ const v=GUI_VOZ[id]; if (!v) return (getEx(id)||{}).tip||''; return tx(v[0],v[1],{pt:v[2]}); }
 function guiHablar(){ const p=guiPaso(); if (!p) return; const ex=getEx(p.ex);
-  if (GUI.fase==='prep'){ const r=S.active; speak(tx(`Empezamos ${r.name}. Primera postura: ${ex.n}.`,`Let's begin ${r.name}. First pose: ${ex.n}.`,{pt:`Vamos começar ${r.name}. Primeira postura: ${ex.n}.`})); return; }
+  if (GUI.fase==='prep'){ const r=S.active; const en=trS(ex.n); speak(tx(`Empezamos ${r.name}. Primera postura: ${en}.`,`Let's begin ${r.name}. First pose: ${en}.`,{pt:`Vamos começar ${r.name}. Primeira postura: ${en}.`})); return; }
   if (GUI.fase==='pose'){ const primera=!GUI.dichos.includes(p.ex); GUI.dichos.push(p.ex);
     const rp=p.reps?tx(` ${p.reps} repeticiones.`,` ${p.reps} reps.`,{pt:` ${p.reps} repetições.`}):'';
-    speak(primera?`${ex.n}.${rp} ${guiDesc(p.ex)}`:`${ex.n}.${rp}`); shortBeep(1); vibrate([120]); return; }
+    speak(primera?`${trS(ex.n)}.${rp} ${guiDesc(p.ex)}`:`${trS(ex.n)}.${rp}`); shortBeep(1); vibrate([120]); return; }
   if (GUI.fase==='rest'){ speak(tx('Descansa','Rest',{pt:'Descanse'})); vibrate([60,50,60]); } }
 function guiIr(fase, dur){ GUI.fase=fase; GUI.t0=Date.now(); GUI.dur=dur; GUI.paused=null; GUI.aviso=false; GUI.lastSec=null; S.active.guiado={k:GUI.k,fase,t0:GUI.t0,dur,dichos:GUI.dichos}; save(); guiHablar(); refreshTop(); }
 function guiMarcar(segs){ const p=guiPaso(); if (!p) return; const it=S.active.items.find(x=>x.uid===p.uid), s=it&&it.sets[p.si]; if (!s) return; const ex=getEx(p.ex);
@@ -11842,7 +11842,7 @@ function guiTick(){ if (!GUI||GUI.paused||!S.active) return; const p=guiPaso(); 
   if (sec!==GUI.lastSec){ GUI.lastSec=sec;
     const sig=GUI.pasos[GUI.k+1];
     // aviso de la siguiente postura: a mitad del descanso; si no hay descanso, 5 s antes de acabar la postura (si dura lo bastante)
-    if (!GUI.aviso && sig && ((GUI.fase==='rest' && left<=GUI.dur/2) || (GUI.fase==='pose' && p.rest<5 && GUI.dur>=15 && sec<=6))){ GUI.aviso=true; speak(guiPostura()?tx(`Siguiente postura: ${getEx(sig.ex).n}`,`Next pose: ${getEx(sig.ex).n}`,{pt:`Próxima postura: ${getEx(sig.ex).n}`}):tx(`Siguiente ejercicio: ${getEx(sig.ex).n}`,`Next exercise: ${getEx(sig.ex).n}`,{pt:`Próximo exercício: ${getEx(sig.ex).n}`})); }
+    if (!GUI.aviso && sig && ((GUI.fase==='rest' && left<=GUI.dur/2) || (GUI.fase==='pose' && p.rest<5 && GUI.dur>=15 && sec<=6))){ GUI.aviso=true; const sn=trS(getEx(sig.ex).n); speak(guiPostura()?tx(`Siguiente postura: ${sn}`,`Next pose: ${sn}`,{pt:`Próxima postura: ${sn}`}):tx(`Siguiente ejercicio: ${sn}`,`Next exercise: ${sn}`,{pt:`Próximo exercício: ${sn}`})); }
     if (sec<=3 && sec>0 && GUI.fase!=='prep') shortBeep(); }
   if (left<=0) guiAvanzar(false); }
 setInterval(guiTick,200);
