@@ -365,6 +365,17 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 
 .intrun{position:absolute;inset:0;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:calc(60px + var(--safe-t)) 20px calc(24px + var(--safe-b));transition:background .4s}
 .intrun .ovb.pri{color:#c2410c}
+/* 1.11: móvil girado (poca altura): el aro a la izquierda y el resto a la derecha, sin que nada se corte */
+@media (orientation:landscape) and (max-height:560px){
+  .intrun,.intrun.guiado,#restov{display:grid;grid-template-columns:auto minmax(0,360px);grid-auto-rows:min-content;column-gap:28px;row-gap:12px;align-content:center;justify-content:center;align-items:center;justify-items:center;padding:calc(58px + var(--safe-t)) 16px calc(10px + var(--safe-b))}
+  .intrun>.ring,#restov>.ring{grid-column:1;grid-row:1 / span 6;width:min(58vh,240px)}
+  .intrun>:not(.ring):not(.ovtop),#restov>:not(.ring):not(.ovtop){grid-column:2;min-width:0;max-width:100%}
+  .intrun .rt,#restov .rt{font-size:min(13vh,56px)}
+  .intrun .ovnext,#restov .ovnext{padding:8px;gap:10px}
+  .intrun .ovanim,#restov .ovanim{width:60px;max-width:60px}
+  .intrun .row,#restov .row{flex-wrap:wrap}
+  .intrun .gui-desc{max-height:30vh;overflow:auto}
+}
 
 #nav button{font-size:12px}
 #nav button .pill{width:50px}
@@ -500,6 +511,16 @@ button.inp>span{min-width:0}
 .guiado .rt{font-size:min(12vw,48px)}
 .guiado .gui-desc{text-align:center;max-width:420px;line-height:1.45;opacity:.92;min-height:3em}
 .guiado .ovb.pri{color:#3a2591}
+@media (orientation:landscape) and (max-height:560px){
+  .intrun.guiado{justify-content:center;row-gap:8px;padding:calc(58px + var(--safe-t)) 16px calc(8px + var(--safe-b))}
+  .guiado .ring{width:min(52vh,200px)}
+  .guiado .rt{font-size:min(12vh,48px)}
+  .guiado .gui-pose{flex-direction:row;gap:12px;text-align:left}
+  .guiado .gui-anim{width:64px!important;max-width:64px!important}
+  .guiado .gui-n{font-size:22px}
+  .guiado .gui-desc{min-height:0;max-height:26vh;overflow:auto;font-size:13px}
+  .guiado .ovb{height:44px}
+}
 </style>
 </head>
 <body>
@@ -11282,8 +11303,8 @@ function bubVisible(){ if (S.settings.burbuja===false || !S.settings.onboarded) 
   if (top&&top.t==='routine'&&typeof musPregunta==='function'){ const r=findR(top.p.id); if (r&&musPregunta(r)) return false; }
   return !(top&&BUB_OCULTA.includes(top.t)); }
 function bubPos(b){ const P=S.settings.bubPos||{l:0,y:.62}; const H=innerHeight, W=Math.min(innerWidth,9999);
-  const y=Math.max(70,Math.min(H-150,P.y*H)), k=y+'|'+P.l; if (b.dataset.pos===k) return; b.dataset.pos=k; // 1.10.1: sin tocar el estilo si no cambió (cada pantalla lo llamaba)
-  b.style.top=y+'px'; b.style.left=P.l?'6px':''; b.style.right=P.l?'':'6px'; b.classList.toggle('izq',!!P.l); void W; }
+  const y=Math.max(70,Math.min(H-150,P.y*H)), k=y+'|'+P.l+'|'+innerWidth; if (b.dataset.pos===k) return; b.dataset.pos=k; // 1.10.1: sin tocar el estilo si no cambió (cada pantalla lo llamaba)
+  const ap=document.getElementById('app'), m=ap?Math.max(0,Math.round(ap.getBoundingClientRect().left)):0; b.style.top=y+'px'; b.style.left=P.l?(m+6)+'px':''; b.style.right=P.l?'':(m+6)+'px'; b.classList.toggle('izq',!!P.l); void W; }
 function bubSync(){ let b=document.getElementById('pfBub');
   if (!b){ b=document.createElement('button'); b.id='pfBub'; b.setAttribute('aria-label',tx('Guía de PandarIA (experimental)','PandarIA guide (experimental)'));
     b.innerHTML=`<img src="${GUIA_IC}" alt=""><i class="pdot"></i>`; document.body.appendChild(b); bubArrastre(b); }
