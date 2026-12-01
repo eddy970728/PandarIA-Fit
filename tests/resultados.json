@@ -1499,31 +1499,31 @@
      "sticky": ""
     },
     {
-     "exId": "frog_pumps",
+     "exId": "zancadas_pc",
      "sets": [
       {
        "t": "n",
-       "reps": 10,
+       "reps": 6,
        "kg": null,
        "time": null
       },
       {
        "t": "n",
-       "reps": 10,
+       "reps": 6,
        "kg": null,
        "time": null
       }
      ],
      "rest": 90,
      "range": [
-      10,
-      15
+      6,
+      12
      ],
      "note": "",
      "sticky": ""
     },
     {
-     "exId": "puente_gluteo",
+     "exId": "frog_pumps",
      "sets": [
       {
        "t": "n",
@@ -1941,7 +1941,7 @@
      "sticky": ""
     },
     {
-     "exId": "crunch_inverso",
+     "exId": "elev_piernas",
      "sets": [
       {
        "t": "n",
@@ -1965,23 +1965,26 @@
      "sticky": ""
     },
     {
-     "exId": "plancha",
+     "exId": "plancha_toques",
      "sets": [
       {
        "t": "n",
-       "reps": null,
+       "reps": 10,
        "kg": null,
-       "time": 40
+       "time": null
       },
       {
        "t": "n",
-       "reps": null,
+       "reps": 10,
        "kg": null,
-       "time": 40
+       "time": null
       }
      ],
      "rest": 90,
-     "range": null,
+     "range": [
+      10,
+      15
+     ],
      "note": "",
      "sticky": ""
     },
@@ -3142,31 +3145,31 @@
      "sticky": ""
     },
     {
-     "exId": "frog_pumps",
+     "exId": "zancadas_pc",
      "sets": [
       {
        "t": "n",
-       "reps": 14,
+       "reps": 10,
        "kg": null,
        "time": null
       },
       {
        "t": "n",
-       "reps": 14,
+       "reps": 10,
        "kg": null,
        "time": null
       }
      ],
      "rest": 45,
      "range": [
-      14,
-      18
+      10,
+      15
      ],
      "note": "",
      "sticky": ""
     },
     {
-     "exId": "puente_gluteo",
+     "exId": "frog_pumps",
      "sets": [
       {
        "t": "n",
@@ -3358,7 +3361,7 @@
      "sticky": ""
     },
     {
-     "exId": "skipping",
+     "exId": "marcha_sitio",
      "sets": [
       {
        "t": "n",
