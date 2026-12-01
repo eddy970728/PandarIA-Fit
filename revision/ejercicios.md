@@ -104,3 +104,38 @@ Dos resultados guardados de las pruebas cambiaron por esto: `plan_musculo_3d` y 
 
 - **Elevación lateral tumbado:** el consejo dice banco inclinado (ExRx) y la animación usa banco plano. Las dos variantes son válidas, así que no se cambió.
 - **Arrancada con kettlebell:** su ficha sigue mostrando los pasos generales de bisagra de cadera. Se revisará con la cargada en el lote de glúteos.
+
+## Lote 3 · Dorsales y trapecio (48 ejercicios) · 1 dic 2026 · rama `revision-ejercicios`
+
+**Resultado:** 33 correctos y 15 corregidos. De los corregidos, 1 necesita además que Eddy mire la animación. Las pruebas pasan sin cambios en las rutinas automáticas.
+
+### Qué se corrigió
+
+| Ejercicio | Qué cambió | Fuentes |
+|---|---|---|
+| Encogimientos (mancuerna, barra, máquina, Smith y polea) | La ficha mostraba los pasos de «elevaciones», cuyo primer error común es «subir los hombros hacia las orejas»: justo lo que se hace en un encogimiento. Ahora tienen pasos propios: subir recto, aguantar un segundo, sin girar los hombros. | [ExRx](https://exrx.net/WeightExercises/TrapeziusUpper/DBShrug) · [Michigan State University](https://www.canr.msu.edu/videos/shrugs) · [Bodybuilding.com](https://bodybuilding.com/exercises/dumbbell-shrug) |
+| Remo isométrico con toalla (`remo_toalla`) | El consejo decía «pisa una toalla y tira hacia arriba». Eso es un tirón vertical que trabaja sobre todo el trapecio, no un remo, y no coincidía con la animación, que tira de un poste. Ahora: toalla alrededor de un poste firme, tirar hacia ti juntando las escápulas y aguantar. Pasos propios. | [StrengthLog](https://www.strengthlog.com/towel-row/) · [Fitwill](https://fitwill.app/exercise/3164/bodyweight-standing-row-with-towel) |
+| Estiramiento de dorsal (`est_dorsal`) | El consejo («agárrate a algo y lleva la cadera atrás») describía otro estiramiento que el de la animación (brazos arriba e inclinación lateral). Las dos variantes son válidas; el consejo ahora coincide con la animación. | [Physitrack](https://us.physitrack.com/home-exercise-video/standing-overhead-lat-stretch) · [ExRx](https://exrx.net/Stretches/LatissimusDorsi/Overhead) |
+| Encogimiento escapular en dominada (`encog_escapular`) | El consejo estaba bien, pero la ficha decía «postura erguida… eleva…». Ahora tiene pasos propios: colgado, bajar los hombros sin doblar los codos. | [Legion](https://legionathletics.com/scapular-pull-ups/) · [Catalyst Athletics](https://catalystathletics.com/exercise/918/Scap-Pull-Up/) |
+| Pullover en polea alta (`pullover_polea`) | La ficha mostraba los pasos del jalón («codos hacia las costillas»), pero aquí los brazos van casi rectos. Pasos propios. | [ExRx](https://exrx.net/WeightExercises/LatissimusDorsi/CBBentoverPullover) · [Bodybuilding.com](https://www.bodybuilding.com/exercises/straight-arm-pulldown) |
+| Pullover en máquina (`pullover_maq`) | La ficha mostraba los pasos de las **aperturas de pecho** («cierra como abrazando un árbol»). Pasos propios: eje de la máquina a la altura del hombro, codos en las almohadillas y empujar con los codos. | [ExRx](https://exrx.net/WeightExercises/LatissimusDorsi/LVPullover) · [Catalyst Athletics](https://catalystathletics.com/exercise/907/Straight-Arm-Pulldown/) |
+| Cuello en máquina (`cuello_maq`) | El consejo estaba bien; la ficha decía «postura erguida… eleva…». Pasos propios para las 4 direcciones, con poco peso. | [Life Fitness](https://lifefitness.com/en-us/catalog/strength-training/plate-loaded/4-way-neck) · [ExRx](https://exrx.net/WeightExercises/Sternocleidomastoid/LVLateralNeckFlexionH) |
+| Remo renegado (`remo_renegado`) | El consejo estaba bien. Pasos propios: plancha con pies abiertos, remar hacia la cadera sin girarla. **Animación para revisar** (ver abajo). | [BarBend](https://barbend.com/renegade-row/) · [PureGym](https://www.puregym.com/exercises/back/rows/renegade-row/) |
+| Jalón a una mano, remo Kroc y remo Meadows | Se añade **bíceps** como secundario, como en el resto de jalones y remos. | [ACE](https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/191/pull-ups/) · [NASM](https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked) |
+
+### Correctos sin cambios (33)
+
+| Ejercicio | Qué se comprobó | Fuentes |
+|---|---|---|
+| Dominadas (prona, supina, neutra, asistidas con banda o máquina y negativas) | Agarre de cada variante, barbilla sobre la barra, bajar hasta estirar | [ACE](https://www.acefitness.org/education-and-resources/professional/prosource/february-2016/5799/ace-technique-series-chin-ups) · [NASM](https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked) |
+| Muscle-up | Tirón explosivo y paso de los codos sobre la barra | [MasterClass](https://www.masterclass.com/articles/muscle-up-exercise) · [Nike](https://www.nike.com/a/pull-ups-for-a-powerful-upper-body) |
+| Jalones (al pecho, cerrado, supino, neutro, banda, máquina y unilateral en máquina) | Barra a la parte alta del pecho, sin echarse atrás | [ACE](https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/191/pull-ups/) · [Nautilus](https://www.manualslib.com/manual/109497/Nautilus-S912.html?page=19) |
+| Remo con barra, Pendlay, Seal, en T y en Smith | Torso inclinado con espalda neutra; Pendlay desde el suelo cada repetición; Seal tumbado | [Breaking Muscle](https://breakingmuscle.com/pendlay-row/) · [BarBend](https://barbend.com/pendlay-row/) · [NASM](https://blog.nasm.org/three-awesome-row-exercise-variations) |
+| Remo con mancuerna, kettlebell, polea (a dos y a una mano), banda y con pecho apoyado | Codo hacia la cadera, juntar escápulas, pecho apoyado sin despegarse | [ExRx](https://exrx.net/WeightExercises/BackGeneral/LVSeatedLowRow) · [Garage Gym Reviews](https://www.garagegymreviews.com/bent-over-row-variations) |
+| Remo en máquina, remo alto y bajo en máquina, remo en T apoyado | Pecho en la almohadilla, tirar con los codos | [ExRx](https://exrx.net/WeightExercises/BackGeneral/LVWideGripSeatedRow) · [ExRx](https://exrx.net/WeightExercises/BackGeneral/LVSeatedLowRow) |
+| Remo invertido, bajo una mesa y en TRX | Cuerpo recto, pecho a la barra; cuanto más horizontal, más difícil | [ExRx](https://exrx.net/WeightExercises/BackGeneral/STInvertedRow) · [Healthline](https://www.healthline.com/health/fitness/australian-pull-up.html) |
+| Rotación torácica | En cuadrupedia, abrir el brazo hacia el techo | [Healthline](https://www.healthline.com/health/lat-stretches) · [Peloton](https://www.onepeloton.com/blog/lat-stretches) |
+
+### Para que Eddy lo mire en vídeo
+
+1. **Remo renegado:** usa la animación de la plancha con toques de hombro (sin mancuernas y sin remo). La ficha y los pasos ya están bien; hacerle una animación propia queda pendiente, junto con la de las flexiones hindúes.
