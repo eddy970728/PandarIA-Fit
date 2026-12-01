@@ -57,7 +57,7 @@ Con 150 rutinas por caso:
 | Caso | Días con un movimiento repetido | Cardio de relleno por día |
 |---|---|---|
 | Casa, músculo, nivel 1 | 39 % → 0 % | 0,12 → 0 |
-| Casa, quema de grasa, nivel 1 | 45 % → 6 % | sin cambio (es parte del objetivo) |
+| Casa, quema de grasa, nivel 1 | 45 % → 6 % | 1,11 → 1,16 (aquí el cardio es parte del objetivo) |
 | Gimnasio, todos | sin cambio | sin cambio |
 
 Dos resultados guardados de las pruebas cambiaron por esto: `plan_musculo_3d` y `plan_grasa_2d`. En el día B, frog pumps + zancadas reemplazan a frog pumps + puente de glúteo. En el día C, elevación de piernas + plancha con toques reemplazan a crunch inverso + plancha. Se actualizaron en la rama y Eddy tiene que aprobarlos.
