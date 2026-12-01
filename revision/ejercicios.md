@@ -61,3 +61,46 @@ Con 150 rutinas por caso:
 | Gimnasio, todos | sin cambio | sin cambio |
 
 Dos resultados guardados de las pruebas cambiaron por esto: `plan_musculo_3d` y `plan_grasa_2d`. En el día B, frog pumps + zancadas reemplazan a frog pumps + puente de glúteo. En el día C, elevación de piernas + plancha con toques reemplazan a crunch inverso + plancha. Se actualizaron en la rama y Eddy tiene que aprobarlos.
+
+## Lote 2 · Hombros (42 ejercicios) · 30 nov 2026 · rama `revision-ejercicios`
+
+**Resultado:** 25 correctos y 17 corregidos. Las animaciones de los 42 se revisaron en capturas y corresponden al movimiento. Ninguno queda pendiente de vídeo. Las pruebas pasan sin cambios en las rutinas automáticas.
+
+### Qué se corrigió
+
+| Ejercicio | Qué cambió | Fuentes |
+|---|---|---|
+| Paso de oso (`bear_crawl`) | El consejo decía rodillas «a un palmo del suelo» (unos 20 cm); las fuentes dicen 2 a 5 cm. Ahora: «a unos centímetros del suelo, espalda plana y cadera baja». Pasos propios (antes mostraba los de cardio: «calienta 3 a 5 minutos…»). | [ACE](https://www.acefitness.org/about-ace/press-room/in-the-news/8226/how-to-do-the-bear-crawl-exercise-to-boost-strength-and-coordination-shape/) · [Livestrong](https://www.livestrong.com/article/13770599-bear-crawl-exercise/) |
+| Remo al mentón (`remo_menton`) | Faltaba el tope para cuidar el hombro: subir hasta que los codos lleguen a la altura de los hombros, no más. | [Healthline](https://www.healthline.com/health/fitness-exercise/upright-row) · [Les Mills](https://www.lesmills.com/br/articles/upright-rows) |
+| Press de hombros en máquina (`press_hombro_maq`) | Decía agarres «a la altura de las orejas»; ACE indica a la altura de los hombros o un poco más arriba. | [ACE](https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/186/seated-shoulder-press) · [UWO](https://uwo.ca/campusrec/orientation/equipment_guides/shoulders.html) |
+| Arrancada con kettlebell (`kb_snatch`) | Estaba como ejercicio de hombro. Las fuentes coinciden en que la fuerza sale de glúteos e isquios. Ahora: principal glúteos, secundarios hombros e isquios (igual que la cargada). El consejo añade que la fuerza sale de la cadera. **Pasa al lote de glúteos.** | [Onnit](https://onnit.com/academy/kettlebell-snatch) · [Peloton](https://www.onepeloton.com/blog/kettlebell-snatch) |
+| Rotación externa tumbado (`rot_externa_man`) | «Codo sobre la cadera» era confuso. Ahora: codo a 90° pegado al costado. Pasos propios de rotación (antes los de elevaciones: «postura erguida…»). | [Merck Manual](https://www.merckmanuals.com/home/multimedia/video/v13975363) · [MIT](https://web.mit.edu/21W785/F97/weights/menu/schedule/purpose/rc.html) |
+| Rotación externa e interna en polea | Pasos propios de rotación: codo pegado con una toalla, girar solo el antebrazo, poco peso. | [Merck Manual](https://www.msdmanuals.com/professional/multimedia/video/side-lying-shoulder-external-rotation) · [AAOS](https://www.orthoinfo.org/recovery/rotator-cuff-and-shoulder-conditioning-program) |
+| Flexiones pica (`pike_pushup`) | La ficha mostraba los pasos del press de pie («baja a la altura de la barbilla»). Ahora: V invertida, la cabeza baja por delante de las manos y los codos atrás a unos 45°. | [NASM](https://www.nasm.org/resource-center/exercise-library/pike-push-up) · [Coach](https://www.coachweb.com/fitness/shoulder-exercises/pike-push-up) |
+| Flexiones en parada de manos (`handstand_pushup`) | Pasos propios: bajar hasta que la cabeza casi toque el suelo, codos atrás. | [NASM](https://www.nasm.org/resource-center/exercise-library/pike-push-up) · [Antranik](https://antranik.org/pike-pushups/) |
+| Pino contra la pared (`pino_pared`) | Pasos propios: es una postura que se mantiene, no un empuje. | [Liftosaur](https://www.liftosaur.com/exercises/bodyweight-pike-pushup) · [Coach](https://www.coachweb.com/fitness/shoulder-exercises/pike-push-up) |
+| Separación de banda (`pull_apart`) | La ficha mostraba los pasos del remo («tira llevando los codos atrás»). Aquí los brazos van rectos. Pasos propios. | [Muscle & Strength](https://www.muscleandstrength.com/exercises/band-pull-apart) · [Hinge Health](https://www.hingehealth.com/gb/en/resources/articles/band-pull-aparts/) |
+| Pájaros (`pajaros`) | La ficha decía «postura erguida», pero se hacen con el torso inclinado. Pasos propios. | [MasterClass](https://www.masterclass.com/articles/reverse-fly-guide) · [Garage Gym Reviews](https://www.garagegymreviews.com/reverse-fly-exercise) |
+| Y-T-W boca abajo y Y en banco inclinado (`ytw`, `y_inclinado`) | «Postura erguida» no corresponde: se hacen boca abajo. Pasos propios. | [ACE](https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/249/prone-scapular-shoulder-stabilization-series) · [Fitwill](https://fitwill.app/exercise/8546/lying-prone-y-to-t-to-w/) |
+| Elevación lateral tumbado (`lateral_tumbado`) | Pasos propios, con el error típico: girar el brazo en vez de separarlo del cuerpo. | [ExRx](https://exrx.net/WeightExercises/DeltoidLateral/DBInclineLateralRaise) · [NFPT](https://nfpt.com/?p=4434) |
+| Press cubano (`press_cubano`) | Pasos propios de sus tres fases: remo al mentón, giro y press. | [StrengthLog](https://www.strengthlog.com/cuban-press/) · [Motra](https://www.motra.com/exercises/dumbbellCubanPress) |
+| Levantamiento turco (`kb_turkish`) | La ficha mostraba pasos genéricos de core. Ahora tiene los pasos del levantamiento: codo, mano, cadera, rodilla, de pie. | [ACE](https://www.acefitness.org/prosourcearticle/5686/ace-technique-series-turkish-get-up) · [NSCA](https://www.nsca.com/education/articles/kinetic-select/turkish-get-up/) |
+
+### Correctos sin cambios (25)
+
+| Ejercicio | Qué se comprobó | Fuentes |
+|---|---|---|
+| Press militar, con mancuernas, Arnold, Smith, con discos, push press y Z press | Trayectoria, giro de palmas en el Arnold, impulso de piernas en el push press, piernas estiradas en el Z press | [Catalyst Athletics](https://catalystathletics.com/exercise/914/Z-Press) · [Garage Gym Reviews](https://www.garagegymreviews.com/z-press) · [PureGym](https://puregym.com/exercises/arms-and-shoulders/shoulder-press/z-press) |
+| Press con kettlebell y press landmine | Pesa apoyada en el antebrazo; el landmine empuja arriba y adelante | [Rep Fitness](https://repfitness.com/blogs/training/how-to-landmine-press) · [PureGym](https://www.puregym.com/exercises/arms-and-shoulders/shoulder-press/single-arm-landmine-press/) |
+| Elevaciones laterales (mancuerna, polea, banda y máquina) | Hasta la altura de los hombros, codos algo flexionados | [ACE](https://www.acefitness.org/acefit/exercise-library-details/8/26/) · [UWO](https://uwo.ca/campusrec/orientation/equipment_guides/shoulders.html) |
+| Elevaciones frontales (mancuerna, polea y disco) | Hasta los ojos o justo por encima de la horizontal | [ExRx](https://exrx.net/weightexercises/deltoidanterior/DBFrontRaise) · [Wikipedia](https://Www.Wikipedia.org/wiki/Front_raise) |
+| Face pull (polea y banda) | Cuerda hacia la cara, codos altos, separando las manos | [NASM](https://nasm.org/exercise-library/face-pull) · [NSCA](https://www.nsca.com/education/articles/kinetic-select/face-pull-machine) |
+| Deltoide posterior en máquina y pájaros en polea | Pecho contra el respaldo; brazos que se abren a la altura de los hombros | [ExRx](https://exrx.net/WeightExercises/DeltoidPosterior/LVRearLateralRaise) · [Muscle & Strength](https://www.muscleandstrength.com/exercises/machine-reverse-fly) |
+| Remo al mentón en polea | Agarre amplio y codos no más altos que los hombros | [Healthline](https://www.healthline.com/health/fitness-exercise/upright-row) · [PureGym](https://puregym.com/exercises/arms-and-shoulders/upright-rows) |
+| Círculos de brazos, halo con kettlebell y estiramiento cruzado | Movilidad suave; brazo cruzado sin subir el hombro | [AAOS](https://orthoinfo.aaos.org/link/ce5a7057057c4693a636d4c344a32b87.aspx) · [Healthwise](https://www.healthlinkbc.ca/healthwise/stretches-ease-shoulder-aches-and-fatigue) |
+| Cuervo (yoga) | Rodillas sobre la parte de atrás de los brazos, mirada al frente | [Yoga International](https://yogainternational.com/article/view/crow-pose-kakasana-and-crane-pose-bakasana) · [Outside](https://www.outsideonline.com/health/training-performance/how-do-crow-pose-yoga?scope=anon) |
+
+### Notas
+
+- **Elevación lateral tumbado:** el consejo dice banco inclinado (ExRx) y la animación usa banco plano. Las dos variantes son válidas, así que no se cambió.
+- **Arrancada con kettlebell:** su ficha sigue mostrando los pasos generales de bisagra de cadera. Se revisará con la cargada en el lote de glúteos.
