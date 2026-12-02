@@ -1098,6 +1098,10 @@ if (fs.existsSync(COPIA07)) {
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./idiomas-recorrido.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:400000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('1.12: recorrido de idiomas: pestañas y pantallas sin errores y sin español en inglés ni portugués', /✓ Todo correcto/.test(out), out.split('\n').slice(0,10).join(' | ').slice(0,700)); }
+  // 1.12 · ESPEN 2022: desde los 65 y sin obesidad, bajar de peso se permite con aviso y propuesta de mantenimiento
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./mayores-deficit.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:200000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('1.12: mayores de 65 sin obesidad: aviso ESPEN al elegir bajar de peso, se respeta la decisión y Nutrición propone mantenimiento (es/en/pt)', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
   // 1.11 · música de PandarIA
   { const L=JSON.parse(fs.readFileSync(new URL('../www/musica/t0/lista.json', import.meta.url),'utf8')).canciones;
     const faltan=L.filter(x=>!fs.existsSync(new URL('../www/'+x.f, import.meta.url))).map(x=>x.f);
