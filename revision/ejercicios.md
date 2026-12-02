@@ -166,3 +166,26 @@ Curl con barra, con mancuernas, martillo, concentrado, en polea, predicador (má
 
 - `tests/ejercicios-revision.mjs` (entra en `tests/pruebas.mjs`): abre las 396 fichas en español, inglés y portugués; exige músculos y patrones válidos, que cada técnica propia apunte a un ejercicio y una técnica que existen, y que cada consejo y cada paso tenga su **traducción exacta**. Hace falta así porque la app, si no encuentra la frase exacta, pone la más parecida, que puede ser la de otro paso. Comprobado con una frase inventada: la prueba la detecta.
 - Al pasarla a todo lo anterior apareció un fallo viejo: el nombre «Sentadilla» no tenía traducción exacta al inglés (28 ejercicios). Corregido.
+
+## Lote 5 · Cuádriceps (49 ejercicios) · 2 dic 2026 · rama `revision-ejercicios`
+
+**Resultado:** 32 correctos y 17 corregidos. Los consejos estaban bien en casi todos; el fallo repetido era que la ficha mostraba los pasos generales de sentadilla, zancada o cardio en ejercicios que se hacen de otra forma. Las 14 animaciones de los corregidos se revisaron en capturas y coinciden con los pasos nuevos. Las rutinas automáticas no cambian (pruebas y evaluación estadística iguales).
+
+### Qué se corrigió
+
+| Ejercicio | Qué cambió | Fuentes |
+|---|---|---|
+| Prensa de piernas, vertical, sentada y a una pierna | Mostraban los pasos de la sentadilla de pie («lleva la cadera atrás… pecho alto»). Pasos propios: espalda y cadera apoyadas, bajar hasta unos 90°, no bloquear las rodillas. El consejo de la prensa ahora lo dice todo. | [NASM](https://www.nasm.org/resource-center/exercise-library/leg-press), [ACE](https://www.acefitness.org/resources/everyone/exercise-library/154/half-kneeling-hip-flexor-stretch/), [Mayo Clinic](https://www.mayoclinic.org/health/leg-press/MM00745) |
+| Sentadilla isométrica en pared (`sentadilla_pared`) | La ficha decía «baja… sube», pero se aguanta quieto. Pasos propios: pies a un paso de la pared, rodillas a 90° encima de los tobillos. Se añade glúteos como secundario. | [MasterClass](https://www.masterclass.com/articles/leg-press-exercise-guide), [ePress Ontario](https://ecampusontario.pressbooks.pub/humanmovement/?p=1351) |
+| Sentadilla con salto (`sentadilla_salto`) y Zancadas con salto (`zancada_salto`) | Faltaban el salto y la caída. Pasos propios con la caída suave y las rodillas dobladas. | [NASM](https://blog.nasm.org/fitness/developing-power-in-everyday-athletes-with-plyometrics) |
+| Sentadilla pistol (`sentadilla_pistol`) | Los pasos decían «pies al ancho de hombros», y es a una pierna. Pasos propios. | Técnica estándar de sentadilla a una pierna |
+| Thrusters (`thrusters`) y Wall ball (`wall_ball`) | Los pasos solo hablaban de la sentadilla, sin el empuje ni el lanzamiento. Pasos propios: el impulso de las piernas lanza las pesas o el balón. | [CrossFit](https://crossfit.com/220920) |
+| Subida al cajón, sin y con mancuernas (`step_up`, `step_up_man`) | Mostraban los pasos de la zancada («baja la rodilla trasera hacia el suelo»). Pasos propios: todo el pie en el cajón y sin impulsarse con el de abajo. | [Seneca College](https://senecasting.prestosports.com/fitness_wellness/newnham/programming/FitEnoughChallenge/BoxJump) |
+| Saltos al cajón (`box_jump`) | Mostraban los pasos generales de cardio («calienta 3 a 5 minutos»). Pasos propios: caer suave en el cajón y bajar caminando. | [Seneca College](https://senecasting.prestosports.com/fitness_wellness/newnham/programming/FitEnoughChallenge/BoxJump), [Universidad de Sussex](https://www.sussex.ac.uk/sport/documents/arm-drive-and-double-foot.pdf) |
+| Sentadilla sissy (`sentadilla_sissy`) | Mostraba los pasos de la sentadilla normal («lleva la cadera atrás»), justo lo contrario: aquí la cadera no se dobla. Pasos y consejo propios: en puntas, rodillas adelante y cuerpo atrás en línea recta. | [Legion](https://legionathletics.com/sissy-squat), [Muscle & Strength](https://www.muscleandstrength.com/exercises/sissy-squat.html) |
+| Nórdico inverso (`nordico_inverso`) | Mostraba los pasos de la máquina de extensión («ajusta la máquina»). Pasos propios: de rodillas, inclinarse atrás en bloque sin doblar la cadera. | [Stronger By Science](https://www.strongerbyscience.com/reverse-nordic-curls/), [Livestrong](https://livestrong.com/article/13772542-reverse-nordic-curl) |
+| Empuje y arrastre de trineo (`trineo_empuje`, `trineo_arrastre`) | Mostraban los pasos generales de cardio. Pasos propios: brazos firmes, cuerpo inclinado y pasos cortos sobre la parte delantera del pie; en el arrastre, caminar hacia atrás con las rodillas dobladas. | [Bodybuilding.com](https://www.bodybuilding.com/exercises/sled-push), [Rep Fitness](https://repfitness.com/blogs/training/sled-push-technique) |
+
+### Correctos sin cambios (32)
+
+Sentadilla con barra, frontal, goblet (mancuerna y kettlebell), con peso corporal, sentarse y levantarse, hack, con banda, en Smith, frontal en Smith, péndulo, en V, con cinturón, landmine y Zercher; extensión de cuádriceps (máquina, a una pierna y en polea); zancadas (con mancuernas, sin peso, en Smith, caminando con barra y con mancuernas); sentadilla búlgara (con mancuernas, sin peso y en Smith); peso muerto con barra hexagonal; estiramientos de cuádriceps y de flexor de cadera; y las posturas de yoga Guerrero I, Guerrero II y Silla.
