@@ -7841,7 +7841,7 @@ SCREENS.cardio = p => {
   b+=`<div class="sec">${tx('Intensidad','Intensity')}</div><div class="card" style="padding:4px 14px">${Object.entries(CARDIO_INT).map(([k,v],i)=>`<button class="row wide" style="padding:12px 0;min-height:48px;text-align:left;background:none;color:inherit;${i?'border-top:1px solid var(--line)':''}" data-a="cardioInt" data-v="${k}" aria-pressed="${c.int===k}"><span style="color:${c.int===k?'var(--act)':'var(--mut)'}">${c.int===k?I('check',18):'<span style="display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor"></span>'}</span><span class="grow"><b>${tx(v.n,v.en)}</b><br><span class="sm mut">${tx(v.d,v.den)}</span></span></button>`).join('')}</div>`;
   const rh=rutinaHoyPendiente(), pierna=rh&&rh.items.filter(it=>{ const e=getEx(it.exId); return e&&e.prim.some(m=>['cuadriceps','isquios','gluteos'].includes(m)); }).length>=2;
   if (pierna && premOK()){ const mejor=['bici_estatica','bici_reclinada','eliptica','arc_trainer','ergometro_brazos'].filter(id=>acts.some(a=>a.id===id)).map(cardioActN);
-    b+=`<div class="banner"><span class="ic">🦵</span><div class="grow sm" style="line-height:1.45"><b>${tx(`Hoy toca pierna (${esc(rh.name)})`,`Leg day today (${esc(rh.name)})`,{pt:`Hoje é dia de perna (${esc(rh.name)})`})}</b><br>${tx('Haz 10 a 15 minutos suaves ahora como calentamiento y el cardio largo al final.','Do 10 to 15 easy minutes now as a warm-up and the long cardio at the end.',{pt:'Faça 10 a 15 minutos leves agora como aquecimento e o cardio longo no final.'})}${mejor.length?' '+tx(`Cansan menos las piernas: ${mejor.join(', ')}.`,`Easier on the legs: ${mejor.join(', ')}.`,{pt:`Cansam menos as pernas: ${mejor.join(', ')}.`}):''}${kbLink('cardio.pierna',tx('Por qué','Why',{pt:'Por quê'}))}<div style="margin-top:8px"><button class="btn sm pri" data-a="cardioLuego" data-v="${rh.id}">${tx('Primero la rutina, el cardio al final','Routine first, cardio at the end',{pt:'Primeiro a rotina, o cardio no final'})}</button></div></div></div>`; }
+    b+=`<div class="banner"><span class="ic">🦵</span><div class="grow sm" style="line-height:1.45"><b>${tx(`Hoy toca pierna (${esc(rh.name)})`,`Leg day today (${esc(rh.name)})`,{pt:`Hoje é dia de perna (${esc(rh.name)})`})}</b><br>${(([a,b])=>tx(`Haz ${a} a ${b} minutos suaves ahora como calentamiento y el cardio largo al final.`,`Do ${a} to ${b} easy minutes now as a warm-up and the long cardio at the end.`,{pt:`Faça ${a} a ${b} minutos leves agora como aquecimento e o cardio longo no final.`}))(kb('cardio.pierna').suave)}${mejor.length?' '+tx(`Cansan menos las piernas: ${mejor.join(', ')}.`,`Easier on the legs: ${mejor.join(', ')}.`,{pt:`Cansam menos as pernas: ${mejor.join(', ')}.`}):''}${kbLink('cardio.pierna',tx('Por qué','Why',{pt:'Por quê'}))}<div style="margin-top:8px"><button class="btn sm pri" data-a="cardioLuego" data-v="${rh.id}">${tx('Primero la rutina, el cardio al final','Routine first, cardio at the end',{pt:'Primeiro a rotina, o cardio no final'})}</button></div></div></div>`; }
   const pg=cardioProgresion(c.act); if (pg && premOK()) b+=`<div class="banner blue"><span class="ic">${I('up',20)}</span><div class="grow sm" style="line-height:1.45">${pg.subir?tx(`Tus dos últimos cardios de esta actividad fueron de ${pg.min} min: prueba ${pg.min+kb('cardio.progresion').sube}.`,`Your last two cardio sessions of this activity were ${pg.min} min: try ${pg.min+kb('cardio.progresion').sube}.`,{pt:`Seus dois últimos cardios desta atividade foram de ${pg.min} min: experimente ${pg.min+kb('cardio.progresion').sube}.`}):tx(`Ya llegas a ${pg.min} min: el siguiente paso es subir la intensidad.`,`You already reach ${pg.min} min: the next step is raising the intensity.`,{pt:`Você já chega a ${pg.min} min: o próximo passo é subir a intensidade.`})}${kbLink('cardio.progresion',tx('Por qué','Why',{pt:'Por quê'}))}</div></div>`;
   const ses={start:0,end:c.min*60000,intensity:CARDIO_INT[c.int].v}, kc=gastoSesion(ses);
   b+=`<div class="xs mut" style="margin:10px 4px 0;line-height:1.45">${tx('Hacer cardio y pesas el mismo día no te quita músculo.','Doing cardio and weights on the same day does not cost you muscle.',{pt:'Fazer cardio e musculação no mesmo dia não tira seu músculo.'})}${kbLink('cardio.compatible',tx('Por qué','Why',{pt:'Por quê'}))}</div>`;
@@ -8125,8 +8125,8 @@ SCREENS.measure = p => {
     <div class="row" style="gap:10px">${f('cintura','Cintura',uL())}${f('pecho','Pecho',uL())}</div>
     <div class="row" style="gap:10px">${f('brazo','Brazo',uL())}${f('cadera','Cadera',uL())}</div>
     <div class="row" style="gap:10px">${f('muslo','Muslo',uL())}<div style="flex:1"></div></div>
-    <div class="field"><label>Foto de progreso (opcional)</label>
-    ${p.foto?`<img src="${p.foto}" class="photo" style="max-height:260px;object-fit:cover"><button class="link sm" style="margin-top:8px" data-a="mPhotoDel">Quitar foto</button>`:`<button class="btn wide" data-a="mPhoto">${I('camera',20)} Añadir foto</button>`}
+    <div class="field"><label>${tx('Foto de progreso (opcional)','Progress photo (optional)',{pt:'Foto de progresso (opcional)'})}</label>
+    ${p.foto?`<img src="${p.foto}" class="photo" style="max-height:260px;object-fit:cover"><button class="link sm" style="margin-top:8px" data-a="mPhotoDel">${tx('Quitar foto','Remove photo',{pt:'Remover foto'})}</button>`:`<button class="btn wide" data-a="mPhoto">${I('camera',20)} ${tx('Añadir foto','Add photo',{pt:'Adicionar foto'})}</button>`}
     <input type="file" id="mfile" accept="image/*" class="hide" data-ch="mFile"></div>
     <p class="xs mut">Consejo: mídete siempre a la misma hora, en ayunas y en las mismas condiciones.</p></div>
     <div class="lfoot"><button class="btn pri big" data-a="mSave">Guardar</button></div>`;
@@ -8487,7 +8487,7 @@ function horaHabitual(){
   const med=m[Math.floor(m.length/2)], av=Math.max(6*60,med-30), hh=x=>`${String(Math.floor(x/60)).padStart(2,'0')}:${String(Math.round(x%60)).padStart(2,'0')}`;
   return {hora:hh(med), aviso:hh(av)};
 }
-A.recuMapa=()=>{ if (!premOK()) return pfPay('pandaria'); openLayer('recuMapa',{}); };
+A.recuMapa=()=>{ if (!premOK()) return window.pfPay&&pfPay('pandaria'); openLayer('recuMapa',{}); };
 SCREENS.recuMapa=()=>{
   const R0=recMusculos(), ms=Object.entries(R0).filter(([,o])=>o.pct<1).sort((a,b)=>a[1].pct-b[1].pct);
   const color=p=>p<0.5?'var(--bad)':p<0.85?'var(--gold)':'var(--ok)';
@@ -8582,7 +8582,7 @@ SCREENS.goalForm = p => {
   ${p.type==='fuerza'?`<div class="field"><label>Ejercicio</label><select id="g_ex" class="inp">${(trained.length?trained:['press_banca','sentadilla','peso_muerto','press_militar']).map(id=>`<option value="${id}" ${p.exId===id?'selected':''}>${esc(getEx(id).n)}</option>`).join('')}</select></div>`:''}
   <div class="field"><label>Objetivo (${metaU(p.type)})</label><input id="g_t" class="inp" type="number" inputmode="decimal" placeholder="Ej.: ${Math.round(metaN(p.type,p.type==='fuerza'?80:p.type==='peso'?72:80))}"></div>
   <div class="field"><label>Fecha límite</label><input id="g_d" class="inp" type="date" value="${d}"></div>
-  <p class="xs mut">Una meta realista para fuerza es subir entre 2 y 5 % por mes; para bajar de peso, entre 0,5 y 1 % del peso por semana.</p></div>
+  <p class="xs mut">${tx('Una meta realista para fuerza es subir entre 2 y 5 % por mes; para bajar de peso, entre 0,5 y 1 % del peso por semana.','A realistic strength goal is to go up 2 to 5 % a month; to lose weight, 0.5 to 1 % of your body weight a week.',{pt:'Uma meta realista para força é subir entre 2 e 5 % por mês; para perder peso, entre 0,5 e 1 % do peso por semana.'})}</p></div>
   <div class="lfoot"><button class="btn pri big" data-a="goalSave">Crear meta</button></div>`;
 };
 A.goalType=v=>{ pkP().type=v; refreshTop(); };
@@ -8696,7 +8696,7 @@ function informeAvisos(r,i){ const L=[], KV=kb('volumen.hipertrofia');
     L.push(['carga.rir',tx(`En las últimas 2 semanas te sobraron 5 repeticiones o más en todas las series que anotaste. ${q[0].toUpperCase()+q.slice(1)}, apunta a dejar entre ${lo} y ${hi}: sube el peso o haz más repeticiones.`,`In the last 2 weeks you had 5 or more reps left in every set you logged. ${q[0].toUpperCase()+q.slice(1)}, aim to leave between ${lo} and ${hi}: add weight or do more reps.`,{pt:`Nas últimas 2 semanas sobraram 5 repetições ou mais em todas as séries que você anotou. ${q[0].toUpperCase()+q.slice(1)}, procure deixar entre ${lo} e ${hi}: aumente o peso ou faça mais repetições.`})]); } }
   const I2=[];
   if (i===0){ const wk=weekKey(Date.now()), nf=fuerzaSemana(wk);
-    if (S.sessions.length>=3 && nf<kb('salud.fuerza_minima').sesiones) I2.push(['salud.fuerza_minima',tx(`Llevas ${nf} ${nf===1?'sesión':'sesiones'} de fuerza esta semana. Con 2 a la semana (unos 30 a 60 minutos) ya se asocia con mejor salud.`,`You have ${nf} strength session${nf===1?'':'s'} this week. 2 a week (about 30 to 60 minutes) is already associated with better health.`,{pt:`Você tem ${nf} ${nf===1?'sessão':'sessões'} de força nesta semana. Com 2 por semana (uns 30 a 60 minutos) já se associa a melhor saúde.`})]);
+    if (S.sessions.length>=3 && nf<kb('salud.fuerza_minima').sesiones) I2.push(['salud.fuerza_minima',tx(`Llevas ${nf} ${nf===1?'sesión':'sesiones'} de fuerza esta semana. Con ${kb('salud.fuerza_minima').sesiones} a la semana (unos ${kb('salud.fuerza_minima').min[0]} a ${kb('salud.fuerza_minima').min[1]} minutos) ya se asocia con mejor salud.`,`You have ${nf} strength session${nf===1?'':'s'} this week. ${kb('salud.fuerza_minima').sesiones} a week (about ${kb('salud.fuerza_minima').min[0]} to ${kb('salud.fuerza_minima').min[1]} minutes) is already associated with better health.`,{pt:`Você tem ${nf} ${nf===1?'sessão':'sessões'} de força nesta semana. Com ${kb('salud.fuerza_minima').sesiones} por semana (uns ${kb('salud.fuerza_minima').min[0]} a ${kb('salud.fuerza_minima').min[1]} minutos) já se associa a melhor saúde.`})]);
     const hizoCardio=S.sessions.some(s=>(esCardioLibre(s)||s.routineId==='__int')&&Date.now()-s.end<28*DAY);
     if (hizoCardio){ const cm=cardioSemana(wk), KC=kb('cardio.semana'); I2.push(['cardio.semana',tx(`Cardio esta semana: ${cm} de ${KC.min} minutos recomendados por la OMS (los intensos cuentan doble).`,`Cardio this week: ${cm} of the ${KC.min} minutes recommended by the WHO (vigorous ones count double).`,{pt:`Cardio nesta semana: ${cm} dos ${KC.min} minutos recomendados pela OMS (os intensos contam em dobro).`})]); }
     const vp=volumenProgreso(); if (vp) L.push(['volumen.progreso',tx(`Subiste tus series un ${vp.sube} % en 4 semanas, sin récords y con poca energía: mantén o baja un poco el volumen.`,`You raised your sets ${vp.sube} % in 4 weeks, with no records and low energy: keep or lower your volume a little.`,{pt:`Você subiu suas séries ${vp.sube} % em 4 semanas, sem recordes e com pouca energia: mantenha ou baixe um pouco o volume.`})]);
@@ -10019,7 +10019,7 @@ function alList(p){
 SCREENS.alimBuscar=p=>{
   const ml=(MEALS.find(x=>x[0]===p.m)||[0,'Comida'])[1];
   const tabs=[['todo','Buscar'],['recientes','Recientes'],['favoritos','Favoritos'],['propios','Mis alimentos'],['comidas','Comidas guardadas']];
-  return lhdr(p.receta?'Añadir ingrediente':'Añadir a '+ml.toLowerCase())+`<div class="lbody" style="padding-top:12px">
+  return lhdr(p.receta?'Añadir ingrediente':p.m&&MEALS.some(x=>x[0]===p.m)?'Añadir a '+ml.toLowerCase():tx('Añadir alimento','Add food',{pt:'Adicionar alimento'}))+`<div class="lbody" style="padding-top:12px">
     <div class="row" style="gap:8px"><div class="search grow">${I('search',20)}<input class="inp" placeholder="Buscar: palta, frijoles, pan…" value="${esc(p.q)}" data-in="alQ"></div><button class="ibtn" style="flex:0 0 auto;background:var(--card2)" data-a="alScan" aria-label="${tx('Escanear código de barras','Scan barcode')}">${I('camera',22)}</button></div>
     ${p.receta?'':`<div class="chips scroll" style="margin-top:12px">${MEALS.map(([m,l])=>`<button class="chip ${p.m===m?'on':''}" data-a="alMeal" data-v="${m}">${l}</button>`).join('')}</div>`}
     <div class="chips scroll" style="margin-top:8px">${tabs.filter(t=>!(p.receta&&t[0]==='comidas')).map(([k,l])=>`<button class="chip ${p.tab===k&&!p.q?'on':''}" data-a="alTab" data-v="${k}">${l}</button>`).join('')}</div>
@@ -10662,7 +10662,7 @@ function periodoDatos(tipo){
     kg:Math.round(ss.reduce((a,s)=>a+(s.vol||0),0)), records:ss.reduce((a,s)=>a+(s.prs||[]).length,0), racha:rach,
     top:top?getEx(top).n:null, ayunos:retoValor('ayunos',d0,d1), agua:retoValor('agua',d0,d1)};
 }
-A.periodo=t=>{ if (!premOK()) return pfPay('history'); openLayer('periodo',{t}); };
+A.periodo=t=>{ if (!premOK()) return window.pfPay&&pfPay('history'); openLayer('periodo',{t}); };
 SCREENS.periodo=p=>{ const D=periodoDatos(p.t);
   const st=[[D.entrenos,tx('Entrenos','Workouts')],[D.horas+' h',tx('Entrenando','Training')],[D.kg?fmtNum(Math.round(toUnit(D.kg)/100)/10)+' t':'—',tx('Levantado','Lifted')],[D.records,tx('Récords','Records')],[D.racha,tx('Semanas seguidas (máx.)','Weeks in a row (max)')],[D.dias,tx('Días entrenados','Days trained')]];
   let b=`<div class="stats" style="flex-wrap:wrap">${st.map(([v,l])=>`<div class="stat" style="min-width:45%"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('')}</div>`;
@@ -12187,7 +12187,7 @@ A.openSup=()=>openLayer('suplementos',{});
 A.nutMas=()=>sheet(tx('Más para tu alimentación','More for your diet'),[
   {icon:'pill',label:tx('Suplementos con evidencia','Evidence-based supplements'),fn:()=>A.openSup()},
   {icon:'leaf',label:tx('Ejemplos de menú','Sample menus')+(prem()?'':' 🔒'),fn:()=>A.openMenu()}]);
-const SALUD_ITEMS=[['embarazo','Estoy embarazada o en lactancia','I am pregnant or breastfeeding'],['presion','Tengo la presión alta','I have high blood pressure'],['rinon','Tengo una enfermedad del riñón','I have kidney disease'],['corazon','Tengo una enfermedad del corazón o arritmias','I have heart disease or arrhythmias'],['medicacion','Tomo medicación de forma habitual','I take regular medication']];
+const SALUD_ITEMS=[['embarazo','Estoy embarazada o en lactancia','I am pregnant or breastfeeding','Estou grávida ou amamentando'],['presion','Tengo la presión alta','I have high blood pressure','Tenho pressão alta'],['rinon','Tengo una enfermedad del riñón','I have kidney disease','Tenho uma doença renal'],['corazon','Tengo una enfermedad del corazón o arritmias','I have heart disease or arrhythmias','Tenho uma doença cardíaca ou arritmias'],['medicacion','Tomo medicación de forma habitual','I take regular medication','Tomo medicação regularmente']];
 A.supSalud=k=>{ const s=nutSalud(); s[k]=!s[k]; save(); refreshTop(); };
 SCREENS.suplementos=()=>{
   const p=S.profile||{}, sl=nutSalud(), w=bodyWeight(), menor=p.age && p.age<kb('sup.prudencia').edad;
@@ -12196,7 +12196,7 @@ SCREENS.suplementos=()=>{
   const card=(id,title,body,warns)=>`<div class="card" style="margin-bottom:10px"><div class="row" style="gap:8px;margin-bottom:8px"><b class="grow">${title}</b>${kbEvTag(KB[id].ev)}</div><div class="sm" style="line-height:1.5">${body}</div>${warns.filter(Boolean).map(warn).join('')}<button class="link xs" style="margin-top:8px" data-a="kbOpen" data-v="${id}">${tx('Ver fuente y detalles','See source and details')}</button></div>`;
   let b=`<p class="sm mut" style="margin-top:0;line-height:1.5">${tx('Solo información con su fuente: PandarIA no vende suplementos ni recomienda marcas. La base sigue siendo entrenar, comer bien y dormir.','Information with its source only: PandarIA does not sell supplements or recommend brands. The foundation is still training, eating well and sleeping.')}</p>`;
   if (menor) b+=warn(tx('Eres menor de edad: PandarIA no da dosis de suplementos para ti. Lo que necesitas para crecer y entrenar llega con la comida; si estás pensando en tomar algo, habla antes con tu médico.','You are under 18: PandarIA does not give supplement doses for you. What you need to grow and train comes from food; if you are thinking of taking something, talk to your doctor first.'));
-  b+=`<div class="sec">${tx('Sobre tu salud','About your health')}</div><div class="card" style="padding:4px 12px"><div class="xs mut" style="padding:8px 0 2px;line-height:1.4">${tx('Marca lo que corresponda para ver avisos personalizados. Se queda en tu teléfono.','Tick what applies to see personalised warnings. It stays on your phone.')}</div>${SALUD_ITEMS.map(([k,l,le])=>`<button class="srow" data-a="supSalud" data-v="${k}"><span class="check ${sl[k]?'on':''}">${sl[k]?I('check',16):''}</span><span class="grow sm">${tx(l,le)}</span></button>`).join('')}</div>`;
+  b+=`<div class="sec">${tx('Sobre tu salud','About your health')}</div><div class="card" style="padding:4px 12px"><div class="xs mut" style="padding:8px 0 2px;line-height:1.4">${tx('Marca lo que corresponda para ver avisos personalizados. Se queda en tu teléfono.','Tick what applies to see personalised warnings. It stays on your phone.')}</div>${SALUD_ITEMS.map(([k,l,le,lp])=>`<button class="srow" data-a="supSalud" data-v="${k}"><span class="check ${sl[k]?'on':''}">${sl[k]?I('check',16):''}</span><span class="grow sm">${tx(l,le,{pt:lp})}</span></button>`).join('')}</div>`;
   if (!menor){
     const fMin=w?Math.round(w*F.mgkg[0]/10)*10:null, fMax=w?Math.round(Math.min(w*F.mgkg[1],F.maxToma*2)/10)*10:null;
     b+=`<div class="sec">${tx('Lo que tiene más pruebas','What has the most evidence')}</div>`;
@@ -17717,6 +17717,9 @@ Cada lado|Each side
 Elige|Choose
 Buscar|Search`;
 const EN_RX = [
+  // Autores de las fuentes: «Tanaka, Monahan y Seals» → «Tanaka, Monahan and Seals»; «Bell y col.» → «Bell et al.»
+  [/^((?:[A-ZÀ-Ý][\wÀ-ÿ'’-]+(?: [A-ZÀ-Ý][\wÀ-ÿ'’.-]+)*,? )+)y ([A-ZÀ-Ý][\wÀ-ÿ'’-]+)/, '$1and $2'],
+  [/ y col\.$/, ' et al.'],
   [/^Hace (\d+) días$/,'$1 days ago'],[/^Hace (\d+) sem\.$/,'$1 wk ago'],[/(\d+) ejercicios?/g,(m,n)=>`${n} exercise${n==='1'?'':'s'}`],
   [/(\d+) veces/g,'$1 times'],[/(\d+) vez\b/g,'$1 time'],[/(\d+) entrenos?/g,(m,n)=>`${n} workout${n==='1'?'':'s'}`],[/(\d) días/g,'$1 days'],
   [/^Serie (\d+) de (\d+)/,'Set $1 of $2'],[/Ronda (\d+) de (\d+)/,'Round $1 of $2'],[/Minuto (\d+) de (\d+)/,'Minute $1 of $2'],[/AÑADIR SERIE/,'ADD SET'],
