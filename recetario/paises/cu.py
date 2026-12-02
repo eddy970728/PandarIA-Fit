@@ -216,9 +216,6 @@ INGREDIENTES_PAIS = {'CU': ['09447','09446','09277','09278','09175','09139','093
                             '36405','36407','16015','16033','10011','10061','07029','01022','18029','09143','18959','14037','14210','19334','01095','01214']}
 
 PENDIENTES = {'CU': [
-  'Naranja agria: no está en la base (se usa naranja + limón).',
-  'Bijol o achiote: no está en la base (se usa cúrcuma para el color).',
   'Malanga hervida y puré de malanga: la base tiene malanga cruda; sirve para recetas, falta su versión cocida.',
-  'Tasajo: la base tiene carne seca salada genérica; conviene revisar si coincide con el tasajo cubano antes de usarlo.',
   'Guarapo (jugo de caña), mojito y daiquirí: faltan caña de azúcar y hierbabuena fresca como bebida.',
   'Pastelitos de carne y tostones rellenos: pendientes para la próxima tanda.']}

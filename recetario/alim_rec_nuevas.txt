@@ -12,6 +12,53 @@ BR111|Salpicão de pollo|salpicão,salpicón de pollo|preparado|8|05083:400,1112
 BR112|Vinagrete|molho vinagrete,salsa vinagreta brasileña|condimento|8|11529:300,11282:100,11333:80,11291:20,04053:30,02053:30,02047:4|1 porción:70
 BR113|Beijinho|beijinho de coco,branquinho|dulce|20|01095:395,12108:60,01001:15|1 porción:24
 BR114|Pão de queijo casero|pan de queso,pão de queijo mineiro|cereal|20|20068:250,01077:120,04060:60,01123:100,01032:120,02047:5|1 porción:33
+BR115|Arroz branco brasileño|arroz soltinho,arroz com alho|cereal|6|20044:400,04044:20,11215:8,11282:30,02047:6,14411:800|1 porción:211
+BR116|Feijão temperado|feijão caseiro,feijão carioca temperado|preparado|6|BR02:800,10860:50,11282:60,11215:10,04044:15,02004:1,02047:5|1 porción:157
+BR117|Bife acebolado|bife con cebolla|preparado|4|23592:600,11282:300,04044:20,11215:8,02047:5|1 porción:233
+BR118|Frango assado com batatas|pollo asado con papas brasileño|preparado|6|05009:1000,11674:800,09152:40,11215:20,04044:40,02028:3,02047:10|1 porción:319
+BR119|Picadinho de carne|picadinho|preparado|5|23602:600,11367:300,11125:150,11282:100,11529:200,11215:8,04044:20,02047:5|1 porción:277
+BR120|Carne de panela|carne de olla brasileña|preparado|6|13370:900,11367:500,11125:200,11282:150,11529:200,11215:10,04044:20,02047:6|1 porción:331
+BR121|Galinhada|arroz con gallina,galinhada goiana|preparado|6|05098:600,20044:400,11282:100,11215:10,11821:80,02043:3,11297:10,04044:30,02047:6,14411:900|1 porción:356
+BR122|Arroz de forno|arroz al horno brasileño|preparado|6|20045:600,05083:300,07029:100,11308:100,11172:100,06931:200,01026:150,01032:30|1 porción:263
+BR123|Macarronada de domingo|macarrão com molho de carne|preparado|6|20121:900,23572:400,11282:100,11215:8,06931:500,01032:40,04044:20,02047:5|1 porción:329
+BR124|Panqueca de carne|panquecas de carne moída|preparado|6|20081:150,01077:400,01123:100,23575:400,11282:100,06931:400,01026:150,04044:15,02047:5|1 porción:287
+BR125|Bolinho de arroz|bolinhos de arroz|preparado|8|20045:400,01123:100,20081:80,01032:40,11297:10,04060:60,02047:3|1 porción:87
+BR126|Pastel de feira de carne|pastel de feira|preparado|10|20081:400,04060:40,14411:180,14037:15,02047:6,23575:300,11282:80,04044:10,04060:80|1 porción:111
+BR127|Esfiha de carne|esfirra,esfiha aberta|preparado|16|20081:500,14411:250,18376:10,04044:50,02047:8,23572:400,11282:100,11529:150,09152:20,02063:5|1 porción:93
+BR128|Kibe frito|quibe,kibbe|preparado|16|20013:250,23557:500,11282:100,02063:10,02047:8,04060:80|1 porción:59
+BR129|Empadão de frango|pastel de pollo brasileño|preparado|10|20081:400,01001:200,01123:50,05083:500,11282:100,11529:150,11172:100,09195:40,01017:100,02047:6|1 porción:165
+BR130|Cuscuz paulista|cuscuz paulista com sardinha|preparado|8|20022:300,15089:250,11282:100,11529:200,11308:100,01129:100,09195:40,04053:40,06194:500,02047:4|1 porción:204
+BR131|Tapioca de queijo|tapioca recheada,beiju de queijo|preparado|2|20068:100,01026:80,02047:1|1 porción:90
+BR132|Cuscuz com ovo|cuscuz nordestino com ovo|preparado|1|BR06:150,01128:50,01001:5|1 porción:205
+BR133|Mandioca frita|aipim frito,macaxeira frita|preparado|4|BR07:600,04060:50,02047:4|1 porción:164
+BR134|Caldo verde|sopa portuguesa de couve|preparado|6|11367:600,07019:150,11233:200,11282:100,11215:8,04053:20,02047:6,14411:1200|1 porción:381
+BR135|Sopa de feijão|caldo de feijão|preparado|6|BR02:700,10860:50,11282:80,11215:8,20120:80,02047:5,14411:700|1 porción:270
+BR136|Canja de galinha|canja,sopa de pollo con arroz|preparado|6|05098:500,20044:150,11367:200,11125:120,11282:80,11215:8,11291:15,02047:6,14411:2000|1 porción:513
+BR137|Peixe frito com limão|pescado frito brasileño|preparado|4|15034:600,09152:30,11215:8,20027:40,04060:50,02047:6|1 porción:184
+BR139|Camarão na moranga|camarón en calabaza|preparado|6|11485:1500,15270:500,01017:200,11282:100,11529:150,11215:8,04053:20,02047:6|1 porción:414
+BR140|Salada de maionese|maionese de batata|preparado|6|11367:600,11125:200,11308:100,01129:100,04025:150,11291:10,02047:4|1 porción:194
+BR141|Couve refogada|couve à mineira|preparado|4|11233:400,11215:10,04044:20,02047:3|1 porción:108
+BR142|Misto quente|sándwich mixto caliente|preparado|1|18967:56,07029:30,01026:30,01001:8|1 porción:124
+BR143|Bauru|sanduíche bauru|preparado|1|18029:100,13420:80,01026:50,11529:50,11937:15|1 porción:295
+BR144|X-salada|x-burguer salada|preparado|1|18350:80,23572:120,01042:20,11253:15,11529:40,04025:15,11172:20|1 porción:310
+BR145|Cachorro-quente brasileño|pancho brasileño,hot dog brasileño|preparado|4|28313:200,07022:200,11531:200,11282:60,11821:60,11172:60,11403:60,04025:40|1 porción:220
+BR146|Quindim|quindins|dulce|12|01125:200,19335:250,12108:100,01001:20|1 porción:48
+BR147|Bolo de fubá|torta de harina de maíz|dulce|12|20022:200,20081:100,01123:150,19335:200,04060:120,01077:240,18369:12,02002:2|1 porción:85
+BR148|Bolo de chocolate caseiro|torta de chocolate brasileña|dulce|12|20081:250,19165:60,19335:250,01123:150,04060:120,01077:240,18369:12,01095:395,01001:15|1 porción:124
+BR149|Bolo de milho|torta de choclo|dulce|12|11172:400,01123:150,19335:200,04060:100,01077:200,20022:100,18369:12|1 porción:97
+BR150|Curau de milho|curau,crema de choclo|dulce|6|11167:600,01077:500,19335:120,02010:2|1 porción:204
+BR151|Pamonha doce|pamonha|dulce|8|11167:900,19335:150,01077:150,01001:30,02047:2|1 porción:154
+BR152|Mousse de maracujá|mousse de maracuyá|dulce|8|01095:395,01053:300,09231:200|1 porción:112
+BR153|Paçoca de amendoim|paçoca rolha|dulce|20|16090:300,19335:150,20022:50,02047:2|1 porción:25
+BR154|Pé de moleque|pé-de-moleque|dulce|16|16087:300,19334:300,18372:2|1 porción:38
+BR155|Romeu e Julieta|queso con dulce de guayaba|dulce|4|09139:200,19335:100,01228:160|1 porción:115
+BR156|Doce de banana|dulce de banana|dulce|8|09040:800,19335:250,02010:2,02011:1|1 porción:132
+BR157|Arroz doce|arroz con leche brasileño|dulce|8|20044:200,01077:1000,01095:200,02010:2|1 porción:175
+BR158|Cocada|cocadas|dulce|16|12108:300,01095:395,01001:15|1 porción:44
+BR159|Vitamina de abacate|batido de aguacate|bebida|2|09037:200,01077:400,19335:30|1 porción:315
+BR160|Limonada suíça|limonada suiza|bebida|4|09159:300,01095:100,19335:40,14411:800|1 porción:310
+BR161|Frango à passarinho|pollo frito en trocitos|preparado|4|05103:600,11215:15,09152:30,20027:40,04060:60,02047:6|1 porción:188
+BR162|Strogonoff de carne|estrogonofe de carne|preparado|5|23601:600,01053:200,11935:60,02046:15,11260:150,11282:100,01001:20,02047:5|1 porción:230
 CU01|Congrí|moros y cristianos,arroz moro,arroz congrí|preparado|6|20044:400,16015:400,10860:60,11282:100,11333:80,11215:10,02014:2,02004:1,04053:20,02047:6,14411:800|1 porción:313
 CU02|Frijoles negros dormidos|potaje de frijoles negros,frijoles negros cubanos|preparado|6|16015:800,11282:100,11333:80,11215:10,04053:30,02014:2,02027:1,02053:15,19335:10,02047:6,14411:300|1 porción:226
 CU03|Arroz con pollo a la chorrera|arroz con pollo cubano,arroz amarillo con pollo|preparado|6|20044:400,05098:500,11531:200,11282:100,11333:80,11305:100,14003:150,02043:2,04053:30,02047:6,14411:900|1 porción:411
@@ -32,6 +79,54 @@ CU17|Masas de cerdo fritas|masitas de cerdo,masas de puerco|preparado|4|10061:80
 CU18|Boniatillo|dulce de boniato,boniatillo cubano|dulce|8|11508:600,19335:250,01125:40,02010:2|1 porción:112
 CU19|Papa rellena|papas rellenas,papa rellena cubana|preparado|8|11934:600,23575:250,01123:50,18079:60,04060:60|1 porción:128
 CU20|Ajiaco criollo|ajiaco cubano|preparado|8|23602:300,10061:200,11168:300,11519:300,11602:300,09277:300,11134:300,11485:300,11282:100,11531:150,02047:8|1 porción:320
+CU21|Tostones|chatinos,patacones|preparado|4|09277:500,04060:50,02047:5|1 porción:139
+CU22|Plátanos maduros fritos|maduros fritos,tajadas|preparado|4|09277:500,04060:40|1 porción:135
+CU23|Mariquitas|chicharritas,mariquitas de plátano|snack|4|09277:400,04060:50,02047:4|1 porción:114
+CU24|Fufú de plátano|fufú,machuquillo|preparado|4|09277:600,10860:60,11215:10,04053:20,02047:5|1 porción:174
+CU25|Arroz blanco a la cubana|arroz blanco cubano|cereal|6|20044:400,04053:20,11215:5,02047:6,14411:800|1 porción:205
+CU26|Congrí oriental|arroz con frijoles colorados|preparado|6|20044:400,16033:400,10860:60,11282:100,11333:80,11215:10,02014:2,04053:20,02047:6,14411:800|1 porción:313
+CU27|Potaje de frijoles colorados|frijoles colorados|preparado|6|16033:700,11367:200,11485:200,07019:60,11282:100,11333:60,11215:8,04053:15,02047:6,14411:400|1 porción:292
+CU28|Potaje de chícharos|sopa de chícharos|preparado|6|16086:700,11367:200,11485:200,10860:50,11282:100,11333:60,11215:8,02014:1,02047:6,14411:500|1 porción:304
+CU29|Potaje de lentejas cubano|lentejas a la cubana|preparado|6|16070:700,11367:200,11485:150,07019:60,11282:100,11333:60,11531:100,04053:15,02047:6,14411:400|1 porción:298
+CU30|Arroz con maíz|arroz con maíz tierno|preparado|6|20044:400,11168:300,10860:50,11282:100,11333:60,11531:100,02043:1,04053:20,02047:6,14411:800|1 porción:306
+CU31|Arroz frito cubano|arroz frito estilo cubano|preparado|4|20045:600,07029:100,10061:100,15271:100,01132:100,11291:30,16123:30,04060:30|1 porción:272
+CU32|Arroz imperial|arroz imperial cubano|preparado|8|20044:400,05083:400,11282:100,11333:80,11531:150,02043:1,04025:150,01022:150,14003:150,02047:6,14411:700|1 porción:286
+CU33|Pollo asado con mojo|pollo asado cubano|preparado|6|05009:1000,09206:150,09152:60,11215:30,11282:100,02014:2,02027:1,02047:10|1 porción:226
+CU34|Pollo frito cubano|pollo frito a la criolla|preparado|4|05094:800,09152:40,11215:20,20081:60,04060:60,02047:8|1 porción:247
+CU35|Fricasé de cerdo|cerdo en fricasé|preparado|5|10061:600,11367:300,11531:200,11282:100,11333:60,09195:30,09298:20,14096:80,04053:15,02047:5|1 porción:282
+CU36|Bistec de cerdo|bistec de puerco|preparado|4|10038:600,09206:40,09152:20,11215:15,11282:150,04053:20,02047:5|1 porción:212
+CU37|Chuletas de cerdo fritas|chuletas fritas|preparado|4|10038:600,11215:15,09152:20,04060:30,02047:5|1 porción:168
+CU38|Carne con papas|carne de res con papas|preparado|6|23602:600,11367:500,11531:200,11282:100,11333:80,11215:10,14096:80,04053:20,02047:6|1 porción:266
+CU39|Boliche mechado|boliche relleno,boliche|preparado|8|13420:1200,07019:150,11282:150,11333:100,09206:100,09152:50,11215:20,04053:30,02047:10|1 porción:226
+CU40|Hígado a la italiana|hígado a la italiana cubano|preparado|4|13327:500,11282:250,11333:80,14096:80,04053:30,02047:4|1 porción:236
+CU41|Pescado en escabeche|escabeche de pescado|preparado|6|15102:800,20081:50,04053:120,02053:120,11282:250,11821:100,02004:1,02047:8|1 porción:242
+CU42|Pescado frito|pargo frito,pescado frito entero|preparado|4|15102:600,20081:40,04060:50,09152:30,11215:10,02047:6|1 porción:184
+CU43|Enchilado de camarones|camarones enchilados|preparado|4|15270:600,11531:300,11282:100,11333:80,11215:10,14106:100,04053:30,06631:5,02047:5|1 porción:308
+CU44|Langosta enchilada|enchilado de langosta|preparado|4|15148:600,11531:300,11282:100,11333:80,11215:10,14106:100,04053:30,02047:5|1 porción:306
+CU45|Bacalao a la vizcaína|bacalao a la vizcaína cubano|preparado|6|15018:400,11367:400,11531:300,11282:150,11821:100,09195:40,04053:40,02047:2|1 porción:239
+CU46|Tortilla de plátano maduro|tortilla de maduro|preparado|3|09447:200,01123:250,04053:10,02047:3|1 porción:154
+CU47|Revoltillo de huevo con tomate|revoltillo|preparado|2|01123:200,11529:120,11282:40,04053:10,02047:2|1 porción:186
+CU48|Croquetas de pollo|croquetas de ave|preparado|18|20081:60,01001:60,01077:500,05083:200,01123:50,18079:80,04060:60,02047:3|1 porción:56
+CU49|Pan con lechón|sándwich de lechón|preparado|1|18029:100,10011:100,11282:30,04053:10,09206:10,11215:3|1 porción:253
+CU50|Pan con bistec|sándwich de bistec|preparado|1|18029:100,23592:100,11282:40,11403:40,04053:10,02047:2|1 porción:292
+CU51|Medianoche|sándwich medianoche|preparado|1|18355:90,10061:50,07029:40,01022:30,11937:10,02046:6,01001:6|1 porción:232
+CU52|Frita cubana|frita,hamburguesa cubana|preparado|4|23572:300,10220:150,11282:60,02028:3,02047:5,18350:240,11403:120,11935:40|1 porción:230
+CU53|Tamales en hoja|tamal cubano en hoja|preparado|8|11167:900,10061:250,10860:60,11282:100,11333:80,11215:10,11531:100,04053:30,02047:8|1 porción:192
+CU54|Ensalada mixta cubana|ensalada de lechuga tomate y pepino|preparado|4|11253:150,11529:250,11205:150,11282:40,04053:20,02053:15,02047:3|1 porción:157
+CU55|Ensalada fría|ensalada fría cubana|preparado|8|20121:400,05083:300,07029:100,09270:200,11308:100,04025:200,01022:100,02047:3|1 porción:175
+CU56|Ensalada de col|ensalada de repollo cubana|preparado|4|11109:400,11529:150,04053:20,02053:15,02047:3|1 porción:147
+CU57|Yuca frita|yuca frita cubana|preparado|4|BR07:600,04060:50,02047:4|1 porción:164
+CU58|Frituras de malanga|buñuelos de malanga,frituras|preparado|6|11519:500,01123:50,11215:5,11297:5,04060:60,02047:4|1 porción:104
+CU59|Puré de malanga|malanga en puré|preparado|4|11519:600,01001:30,01077:100,02047:4|1 porción:184
+CU60|Boniato frito|boniato frito en ruedas|preparado|4|11507:600,04060:50,02047:4|1 porción:164
+CU61|Cascos de guayaba con queso|guayaba en almíbar con queso|dulce|6|09139:600,19335:300,01017:180|1 porción:180
+CU62|Natilla|natilla cubana|dulce|6|01077:1000,01125:120,19335:180,20027:40,02010:2|1 porción:224
+CU63|Buñuelos de yuca en almíbar|buñuelos cubanos|dulce|8|BR07:500,11507:200,01123:50,20081:60,04060:60,19335:250,02002:1,02010:1|1 porción:140
+CU64|Torticas de Morón|galletas de manteca cubanas|dulce|20|20081:300,01001:150,19335:120,09150:20,02047:1|1 porción:30
+CU65|Panetela borracha|panetela emborrachada|dulce|10|18133:500,19335:250,14037:60,02010:1|1 porción:81
+CU66|Coquitos|coquitos acaramelados|dulce|16|12108:250,19334:200,01125:40,02010:1|1 porción:31
+CU67|Champola de guanábana|batido de guanábana|bebida|2|09315:250,01077:300,19335:30|1 porción:290
+CU68|Café con leche cubano|café con leche,café con pan|bebida|1|14210:40,01077:200,19335:15,18029:60,01001:10|1 porción:325
 ES01|Salmorejo|salmorejo cordobés|preparado|6|11529:1000,18069:200,04053:100,11215:5,02047:6,01129:100|1 porción:235
 ES02|Gambas al ajillo|camarones al ajillo,langostinos al ajillo|preparado|4|15270:400,04053:80,11215:25,11979:5,11297:5,02047:3|1 porción:130
 ES03|Cocido madrileño|cocido,puchero madrileño|preparado|8|16057:500,23602:300,05098:300,07019:100,07005:80,10860:80,11367:400,11124:200,11109:300,02047:8|1 porción:284
@@ -48,6 +143,53 @@ ES13|Sopa de ajo|sopa castellana|preparado|4|18069:150,11215:30,04053:40,02028:5
 ES14|Albóndigas en salsa|albóndigas caseras,albóndigas con tomate|preparado|6|23572:500,10220:200,01123:50,18079:50,11282:150,11215:10,11531:300,14106:100,04053:60,20081:30,02047:8|1 porción:243
 ES15|Empanada gallega de atún|empanada gallega,empanada de bonito|preparado|10|20081:500,14411:250,04053:80,18376:10,02047:8,15119:300,11282:300,11821:200,11531:200,01129:100|1 porción:195
 ES16|Sangría|sangría española|bebida|6|14096:750,14121:300,09200:200,09003:150,19335:60|1 porción:243
+ES17|Garbanzos con espinacas|espinacas con garbanzos|preparado|4|16057:500,11457:300,18069:40,11215:10,04053:40,02028:4,02014:2,02053:10,02047:5|1 porción:228
+ES18|Potaje de vigilia|potaje de garbanzos con bacalao|preparado|6|16057:600,11457:250,15018:200,01129:100,11282:80,11215:8,04053:30,02028:4,02047:2,14411:600|1 porción:312
+ES19|Judías verdes con patatas|judías con patatas|preparado|4|11052:500,11367:500,04053:30,11215:10,02028:2,02047:5|1 porción:262
+ES20|Menestra de verduras|menestra navarra|preparado|4|11052:200,11304:150,11007:200,11135:200,11124:150,11011:150,11282:80,04053:40,02047:4|1 porción:294
+ES21|Escalivada|escalibada|preparado|4|11209:500,11821:400,11282:300,04053:50,02047:4|1 porción:314
+ES22|Ensalada mixta española|ensalada mixta|preparado|4|11252:200,11529:300,11282:60,15121:160,01129:100,09195:40,11124:80,04053:40,02053:20,02047:3|1 porción:251
+ES23|Ensalada campera|ensalada de patata|preparado|4|11367:600,11529:200,11333:100,11282:60,15121:120,01129:100,09195:40,04053:40,02053:15,02047:4|1 porción:320
+ES24|Pipirrana|pipirrana jiennense|preparado|4|11529:500,11333:150,11282:80,11205:150,15121:120,01129:100,04053:50,02053:20,02047:4|1 porción:294
+ES25|Ajoblanco|ajo blanco malagueño|preparado|4|12061:150,18069:100,11215:8,04053:80,02053:20,02047:5,14411:700,09132:100|1 porción:291
+ES26|Tortilla francesa|omelette|preparado|1|01123:120,04053:5,02047:1|1 porción:126
+ES27|Huevos a la flamenca|huevos flamencos|preparado|4|01123:400,11531:400,11282:100,11305:120,07019:100,11011:100,11821:80,04053:30,02047:4|1 porción:334
+ES28|Revuelto de setas|revuelto de champiñones|preparado|2|11260:300,01123:200,11215:8,04053:20,11297:5,02047:3|1 porción:268
+ES29|Patatas a la riojana|patatas con chorizo|preparado|4|11352:800,07019:150,11282:100,11821:80,11215:8,04053:30,02028:5,02004:1,02047:5,14411:800|1 porción:495
+ES30|Patatas a lo pobre|patatas panaderas|preparado|4|11352:800,11282:200,11333:150,04053:80,11215:8,02047:5|1 porción:311
+ES31|Patatas alioli|patatas con alioli|preparado|4|11367:600,04025:100,11215:8,11297:5,02047:3|1 porción:179
+ES32|Pollo en pepitoria|pepitoria|preparado|4|05098:800,12061:50,01129:100,11282:150,14106:150,04053:40,06194:300,02047:6|1 porción:399
+ES33|Pollo al chilindrón|chilindrón|preparado|4|05098:800,11821:300,11282:150,11531:300,11215:10,14106:100,04053:40,02047:6|1 porción:426
+ES34|Conejo al ajillo|conejo al ajillo español|preparado|4|17178:800,11215:30,04053:60,14106:150,02042:1,02047:6|1 porción:262
+ES35|Cordero asado|cordero lechal asado|preparado|6|17014:1000,11215:20,04053:40,14106:150,02047:10,02036:2|1 porción:204
+ES36|Callos a la madrileña|callos|preparado|6|23640:800,07019:150,07005:100,10860:60,11282:100,11215:10,02028:6,20081:15,04053:30,02047:6|1 porción:213
+ES37|Lomo de cerdo adobado|lomo adobado|preparado|4|10060:600,02028:6,11215:10,02027:2,04053:30,02053:15,02047:5|1 porción:167
+ES38|San Jacobos|san jacobo|preparado|4|07029:200,01042:160,01123:100,20081:30,18079:100,04060:60|1 porción:162
+ES39|Bacalao al pil pil|pil pil|preparado|4|15018:400,04053:200,11215:20,11979:5|1 porción:156
+ES40|Merluza a la romana|merluza rebozada|preparado|4|15016:600,20081:60,01123:100,04060:60,09150:40,02047:4|1 porción:216
+ES41|Mejillones a la marinera|mejillones en salsa|preparado|4|15165:600,11282:100,11215:8,11531:150,14106:100,02028:2,04053:30|1 porción:248
+ES42|Almejas a la marinera|almejas en salsa verde|preparado|4|15159:400,11282:80,11215:8,20081:10,14106:100,11297:10,04053:30|1 porción:160
+ES43|Arroz al horno|arròs al forn|preparado|6|20044:400,10089:300,07005:150,16057:200,11367:200,11529:150,04053:40,02028:3,06194:900,02047:5|1 porción:391
+ES44|Arroz caldoso de marisco|arroz meloso de marisco|preparado|4|20044:300,15270:300,15175:200,15165:200,11531:200,11282:80,11215:8,04053:40,02028:3,14411:1500,02047:6|1 porción:709
+ES45|Caldo gallego|caldo de grelos|preparado|6|16050:400,11352:400,11233:300,10860:100,07019:100,02047:6,14411:2000|1 porción:551
+ES46|Fabes con almejas|fabada con almejas|preparado|5|16050:500,15159:300,11282:80,11215:8,04053:40,14106:100,11297:10,02047:4|1 porción:208
+ES47|Marmitako|marmitako de bonito|preparado|4|15127:500,11352:700,11821:150,11333:100,11282:150,11531:150,04053:40,02047:6,14411:1000|1 porción:699
+ES48|Empanadillas de atún|empanadillas|preparado|12|18334:300,15121:200,11531:150,01129:100,11282:60,04060:60|1 porción:72
+ES49|Bocadillo de calamares|bocata de calamares|preparado|1|18029:120,15175:120,20081:20,01123:15,04060:20,09150:10|1 porción:305
+ES50|Bocadillo de tortilla|bocata de tortilla|preparado|1|18029:120,11367:100,01123:60,11282:20,04053:15,02047:1|1 porción:316
+ES51|Arroz con leche asturiano|arroz con leche|dulce|8|20044:150,01077:1200,19335:150,01001:20,02010:2,09150:10|1 porción:192
+ES52|Natillas caseras|natillas|dulce|6|01077:1000,01125:120,19335:150,20027:30,02010:2,18213:60|1 porción:227
+ES53|Flan de huevo|flan casero|dulce|6|01077:500,01123:250,19335:150,02010:1|1 porción:150
+ES54|Leche frita|leche frita|dulce|12|01077:1000,20027:100,19335:180,01125:60,02010:2,20081:60,01123:100,04060:80|1 porción:132
+ES55|Tarta de Santiago|tarta de almendra gallega|dulce|10|12061:250,19335:250,01123:250,09150:10,02010:1,19336:20|1 porción:78
+ES56|Rosquillas de anís|rosquillas fritas|dulce|20|20081:450,01123:150,19335:150,04053:80,01077:100,18369:12,02002:3,04060:80,19336:30|1 porción:53
+ES57|Magdalenas|magdalenas caseras|dulce|12|01123:150,19335:150,04060:150,01077:100,20081:200,18369:10,09150:10|1 porción:64
+ES58|Bizcocho de yogur|bizcocho de yogur|dulce|10|01120:125,19335:250,04060:100,01123:150,20081:270,18369:12|1 porción:91
+ES59|Chocolate a la taza|chocolate con churros|bebida|4|01077:800,19080:150,20027:20,19335:40|1 porción:252
+ES60|Pestiños|pestiños andaluces|dulce|20|20081:400,04053:120,14106:120,02002:4,09150:10,19296:150,04060:80|1 porción:44
+ES61|Tinto de verano|tinto de verano|bebida|4|14096:400,14144:400,09150:40|1 porción:210
+ES62|Leche merengada|leche merengada|bebida|6|01077:1000,19335:150,01124:120,02010:2,09150:10|1 porción:214
+ES63|Lubina a la espalda|lubina a la bilbaína|preparado|2|15092:400,04053:40,11215:10,11979:3,02053:10,11297:5,02047:3|1 porción:236
 MX01|Tacos de bistec|tacos de res,tacos de carne asada|preparado|4|18363:120,23592:240,11282:40,11165:6,09159:20,06164:60|1 porción:122
 MX02|Frijoles de la olla|frijoles de olla,frijoles pintos|preparado|6|16043:800,11282:80,11215:8,02047:6,14411:200|1 porción:182
 MX03|Arroz rojo mexicano|arroz a la mexicana,arroz rojo|preparado|6|20044:300,11529:200,11282:60,11215:8,04060:30,06194:600,11305:80,11124:80,02047:4|1 porción:227
@@ -65,6 +207,54 @@ MX14|Flautas de pollo|tacos dorados de pollo,flautas|preparado|4|18363:240,05083
 MX15|Ceviche de pescado|ceviche,ceviche mexicano|preparado|4|15034:500,09152:60,11529:200,11282:80,11165:15,11977:10,09037:100,02047:5|1 porción:242
 MX16|Sopes|sopes de frijol|preparado|4|20017:400,16103:200,01228:80,11253:60,01056:60,06164:100,04060:30|1 porción:232
 MX17|Caldo de res|cocido de res,caldo de res mexicano|preparado|6|23602:500,11168:300,11367:300,11125:200,11477:200,11109:200,06008:1500,02047:6|1 porción:534
+MX18|Tacos de carnitas|carnitas|preparado|6|18363:180,10071:600,04002:60,09206:60,11282:60,11165:10,09159:30,06164:120,02047:8|1 porción:188
+MX19|Tacos de pescado|tacos de pescado estilo Baja|preparado|4|18363:240,15034:400,20081:80,14003:100,04060:60,11109:120,01056:60,09159:30,06164:80,02047:4|1 porción:294
+MX20|Tacos dorados de papa|tacos de papa|preparado|4|18363:240,11367:400,04060:50,11253:60,01056:60,01228:60,06164:120,02047:4|1 porción:248
+MX21|Quesadillas de queso|quesadillas|preparado|4|18363:240,01166:240|1 porción:120
+MX22|Gringas|gringas al pastor|preparado|4|18364:200,10061:320,09266:80,01166:200,11165:6,11282:30,06631:20|1 porción:214
+MX23|Machaca con huevo|machacado con huevo|preparado|3|13023:120,01123:250,11529:120,11282:60,11977:10,04060:15|1 porción:192
+MX24|Burritos de machaca|burrito de machaca|preparado|3|18364:240,13023:120,01123:250,11529:120,11282:60,16103:150,04060:15|1 porción:318
+MX25|Huevos divorciados|huevos divorciados con salsas|preparado|1|01128:100,18363:50,06164:60,11953:60,11977:5,16103:80|1 porción:355
+MX26|Huevos motuleños|motuleños|preparado|1|01128:100,18363:50,16103:80,07029:30,11305:20,01228:20,06164:80,09447:60|1 porción:440
+MX27|Enfrijoladas|enfrijoladas con queso|preparado|4|18363:240,16043:500,11282:40,04060:20,01228:80,01056:60,02047:4|1 porción:236
+MX28|Entomatadas|entomatadas de queso|preparado|4|18363:240,11529:500,11282:60,11215:5,04060:20,01228:100,01056:60,02047:4|1 porción:247
+MX29|Enchiladas suizas|enchiladas suizas de pollo|preparado|4|18363:240,05083:300,11953:400,11977:15,01053:150,01025:150,04060:20,02047:4|1 porción:320
+MX30|Chilaquiles verdes|chilaquiles en salsa verde|preparado|2|19056:120,11953:300,11977:10,11282:30,11165:5,01056:30,01228:30,02047:2|1 porción:264
+MX31|Tostadas de tinga|tostadas de tinga de pollo|preparado|4|18360:120,05083:300,11531:200,11282:150,11979:10,16103:150,11253:60,01056:60,01228:60,04053:15|1 porción:281
+MX32|Torta de milanesa|torta de milanesa de res|preparado|1|18029:120,23592:80,01123:15,18079:20,04060:10,16103:40,09037:40,11529:40,11282:15,01166:30|1 porción:410
+MX33|Torta de jamón|torta de jamón y queso|preparado|1|18029:120,07029:60,01166:30,09037:40,11529:40,04025:15,11977:5|1 porción:310
+MX34|Sopa de fideo|sopa aguada de fideo|preparado|4|20120:120,11529:250,11282:40,11215:5,04060:20,06194:1000,02047:4|1 porción:360
+MX35|Sopa de lentejas mexicana|lentejas guisadas mexicanas|preparado|6|16070:600,11529:200,11282:60,11215:6,09277:150,10860:50,04060:15,02047:6,14411:600|1 porción:281
+MX36|Caldo de pollo con verduras|caldo de pollo mexicano|preparado|6|05009:600,11367:300,11125:200,11477:200,11052:100,20045:150,11165:10,02047:8,14411:2000|1 porción:595
+MX37|Albóndigas en caldillo|albóndigas mexicanas|preparado|6|23572:500,20045:80,01123:50,02063:5,11529:400,11282:60,11215:5,06194:600,11125:150,11367:200,02047:6|1 porción:343
+MX38|Picadillo mexicano|picadillo de res|preparado|6|23572:500,11367:300,11125:150,11305:100,11529:250,11282:60,11215:5,04060:15,02047:6|1 porción:231
+MX39|Bistec a la mexicana|bistec a la mexicana|preparado|4|23592:500,11529:300,11282:100,11977:15,04060:20,02047:5|1 porción:235
+MX40|Pollo en salsa verde|pollo en salsa verde|preparado|4|05098:600,11953:500,11977:20,11282:60,11215:6,11165:10,04060:20,02047:6|1 porción:306
+MX41|Puerco en salsa verde|cerdo en salsa verde|preparado|5|10061:600,11953:500,11977:20,11282:60,11215:6,11165:10,09278:200,04060:20,02047:6|1 porción:284
+MX42|Calabacitas a la mexicana|calabacitas con elote|preparado|4|11477:500,11168:200,11529:150,11282:60,11977:10,01228:60,04060:15,02047:4|1 porción:250
+MX43|Rajas con crema|rajas poblanas con crema|preparado|4|11670:500,11282:150,11168:150,01053:200,01228:60,04060:15,02047:4|1 porción:270
+MX44|Frijoles refritos caseros|refritos|preparado|6|16043:700,04002:40,11282:60,02047:5|1 porción:134
+MX45|Frijoles charros|charros|preparado|6|16043:700,10860:80,07019:80,07022:80,11529:200,11282:80,11977:10,11165:10,02047:4,14411:400|1 porción:274
+MX46|Arroz blanco a la mexicana|arroz blanco con elote|cereal|6|20044:300,04060:30,11282:40,11215:5,11168:100,06194:600,02047:4|1 porción:180
+MX47|Salsa roja asada|salsa roja de molcajete|condimento|10|11529:400,11977:20,11282:60,11215:6,02047:4|1 porción:49
+MX48|Tamales verdes de pollo|tamales de pollo|preparado|16|20017:500,04002:150,18369:5,06194:400,05083:400,11953:300,11977:15,02047:8|1 porción:111
+MX49|Gorditas de queso|gorditas|preparado|4|20017:300,01166:160,04060:30,06164:100,02047:4|1 porción:148
+MX50|Elote asado|elote preparado,elote en palito|preparado|4|11168:600,04025:60,01267:60,09159:20,02031:2|1 porción:186
+MX51|Pescado a la veracruzana|huachinango a la veracruzana|preparado|4|15034:700,11529:500,11282:100,11215:10,09195:60,02054:20,11979:10,04053:40,02004:1,02047:5|1 porción:362
+MX52|Coctel de camarón|cóctel de camarón|preparado|4|15271:400,11935:150,09159:40,11282:60,11165:10,09037:150,11205:100,06631:10,14411:150|1 porción:268
+MX53|Aguachile verde|aguachile de camarón|preparado|4|15270:400,09159:150,11977:20,11165:15,11205:150,11282:60,02047:4|1 porción:200
+MX54|Flan napolitano|flan de queso|dulce|8|01095:395,01214:350,01017:190,01123:250,19335:150,02010:1|1 porción:167
+MX55|Pastel tres leches|tres leches|dulce|12|01123:250,19335:200,20081:200,18369:8,01095:395,01214:350,01053:250,01054:200|1 porción:154
+MX56|Buñuelos con piloncillo|buñuelos mexicanos|dulce|12|20081:400,01001:50,01123:50,14411:150,04060:100,19334:200,02010:2,02002:1|1 porción:79
+MX57|Capirotada|capirotada de cuaresma|dulce|8|18029:400,01001:60,19334:250,01025:150,09298:60,16090:60,02010:3,02011:1|1 porción:123
+MX58|Jericalla|jericallas|dulce|6|01077:750,01123:200,19335:150,02010:2|1 porción:184
+MX59|Agua de horchata casera|horchata|bebida|6|20044:200,01077:500,19335:150,02010:3,14411:1000|1 porción:309
+MX60|Champurrado|atole de chocolate|bebida|6|20017:80,01077:1000,19165:30,19334:120,02010:2,14411:300|1 porción:255
+MX61|Café de olla|café de olla|bebida|4|14209:1000,19334:80,02010:4,02011:1|1 porción:271
+MX62|Agua de limón con chía|agua de limón|bebida|4|09159:120,12006:15,19335:60,14411:1000|1 porción:299
+MX63|Agua de sandía|agua fresca de sandía|bebida|4|09326:600,09159:30,19335:30,14411:500|1 porción:290
+MX64|Atole de maicena|atole de vainilla|bebida|4|01077:800,20027:50,19335:80,02010:2|1 porción:233
+MX65|Sincronizadas|sincronizada de jamón y queso|preparado|2|18364:160,07029:80,01166:80,09037:60|1 porción:190
 US01|Pancakes con jarabe de arce|hotcakes,pancakes americanos,buttermilk pancakes|dulce|4|20081:250,01088:400,01123:100,01001:40,19335:25,18369:10,02047:3,19353:80|1 porción:227
 US02|Desayuno americano de huevos con panceta|bacon and eggs,huevos con tocino|preparado|2|01123:200,01001:10,10860:60,18967:50|1 porción:160
 US03|Chili con carne casero|chili,chili beans|preparado|6|23572:500,16033:400,11531:400,11282:150,11333:100,11215:10,02009:8,02014:4,04060:20,02047:6|1 porción:266
@@ -83,6 +273,53 @@ US15|Avena remojada (overnight oats)|overnight oats,avena de la noche|cereal|1|2
 US16|Pan de banana|banana bread,budín de banana|dulce|10|09040:350,20081:250,19334:150,01123:100,01001:80,18372:5,02047:2|1 porción:94
 US17|Sándwich de mantequilla de maní y mermelada|pb&j,peanut butter and jelly|preparado|1|18967:60,16398:32,19297:20|1 porción:112
 US18|Sándwich de ensalada de atún|tuna sandwich,sándwich de atún|preparado|2|15121:150,04025:30,11143:30,11282:15,18967:100|1 porción:162
+US19|Pollo frito sureño|southern fried chicken|preparado|6|05094:1000,01088:400,20081:200,02028:4,02030:2,02020:3,04060:100,02047:10|1 porción:286
+US20|Pulled pork|cerdo deshebrado barbacoa|preparado|10|10071:1500,06150:200,19334:30,02028:6,02020:4,02047:12,18350:600|1 porción:235
+US21|Guiso de carne americano|beef stew|preparado|6|23602:700,11367:500,11124:250,11282:150,11143:80,06008:800,11546:30,20081:30,04060:20,02047:6|1 porción:428
+US22|Sopa de pollo con fideos casera|chicken noodle soup|preparado|6|05098:400,20310:250,11124:150,11143:100,11282:100,06194:1500,02042:1,02047:4|1 porción:418
+US23|Sopa de tomate|tomato soup|preparado|4|11531:800,11282:100,11215:6,01001:30,01053:100,06194:400,19335:5,02047:4|1 porción:361
+US24|Cornbread casero|pan de maíz americano|cereal|9|20022:150,20081:120,19335:50,18369:12,01088:240,01123:100,01001:60,02047:4|1 porción:82
+US25|Biscuits de buttermilk|bisquets|cereal|8|20081:300,18369:15,02047:5,01145:110,01088:240|1 porción:84
+US26|Sweet potato casserole|budín de boniato con malvaviscos|preparado|8|11508:900,01001:60,19334:80,01123:100,01077:100,02010:2,19116:120|1 porción:170
+US27|Deviled eggs|huevos endiablados|preparado|6|01129:300,04025:60,02046:10,02028:1,02047:2|1 porción:62
+US28|Potato salad americana|ensalada de papa con mostaza|preparado|6|11367:800,04025:150,02046:20,11143:60,11282:40,01129:100,11937:40,02047:4|1 porción:202
+US29|Macaroni salad|ensalada de macarrones|preparado|6|20121:500,04025:150,11143:60,11124:60,11282:40,02053:15,19335:10,02047:3|1 porción:140
+US30|Baked beans|porotos horneados|preparado|8|16050:800,10860:100,11282:100,19304:60,11935:100,02046:20,19334:40,02047:3|1 porción:153
+US31|Sloppy joes|sloppy joe|preparado|6|23572:500,11282:100,11333:80,11935:150,06971:10,02046:10,19334:15,18350:360|1 porción:204
+US32|Philly cheesesteak|sándwich de Filadelfia|preparado|4|23175:500,11282:200,11333:100,01035:160,18029:400,04060:20,02047:4|1 porción:346
+US33|Hot dog americano|hot dog|preparado|4|07022:200,28313:200,02046:20,11935:30,11282:40,11937:40|1 porción:132
+US34|Chicken pot pie|pastel de pollo americano|preparado|8|18334:400,05083:400,11124:120,11308:120,11143:60,11282:100,01001:50,20081:40,06194:400,01077:200,02047:5|1 porción:237
+US35|Tuna casserole|cazuela de atún|preparado|6|20310:400,15121:300,06968:400,11308:120,01009:120,18079:40,02047:2|1 porción:230
+US36|Chicken salad sandwich|sándwich de ensalada de pollo|preparado|4|05083:300,04025:80,11143:50,09132:60,18967:220,11253:40|1 porción:188
+US37|Club sandwich|sándwich club|preparado|1|18967:84,07046:60,10860:20,11253:15,11529:50,04025:15|1 porción:244
+US38|French toast|tostadas francesas|dulce|4|18967:240,01123:150,01077:200,02010:2,01001:20,19353:60|1 porción:168
+US39|Huevos revueltos con hash browns|scrambled eggs and hash browns|preparado|2|01123:200,01001:10,11352:300,04060:20,02047:3|1 porción:266
+US40|Denver omelette|omelet Denver|preparado|1|01123:150,07029:40,11333:30,11282:20,01009:20,01001:8,02047:1|1 porción:269
+US41|Breakfast burrito|burrito de desayuno|preparado|2|18364:140,01123:150,07019:60,11403:100,01009:40,06164:40|1 porción:265
+US42|Waffles caseros|gofres|dulce|4|20081:250,18369:12,19335:25,01123:100,01077:400,01001:80,02047:2,19353:60|1 porción:232
+US43|Muffins de arándanos|blueberry muffins|dulce|12|20081:280,19335:150,18369:12,01123:100,01077:200,04060:100,09050:200,02047:2|1 porción:87
+US44|Galletas con chips de chocolate|chocolate chip cookies|dulce|24|20081:280,01001:170,19334:150,19335:100,01123:100,18372:5,02047:3,19080:250|1 porción:44
+US45|Brownies caseros|brownie|dulce|16|19080:200,01001:150,19335:250,01123:200,20081:100,19165:30,02047:2|1 porción:58
+US46|Apple pie|pastel de manzana americano|dulce|8|18334:500,09004:1000,19335:150,20081:30,02010:3,01001:30,09150:20|1 porción:217
+US47|Cheesecake estilo Nueva York|new york cheesecake|dulce|12|18235:200,01001:80,01017:900,19335:250,01123:250,01056:200,02010:1|1 porción:157
+US48|Pumpkin pie|pastel de calabaza|dulce|8|18334:250,11486:450,01214:350,01123:100,19334:150,02010:3,02025:1,02011:1|1 porción:163
+US49|Banana pudding|pudín de banana|dulce|8|01077:600,19335:120,20027:40,01125:60,02010:1,18213:200,09040:400,01054:200|1 porción:203
+US50|Strawberry shortcake|tarta de frutillas con crema|dulce|8|20081:250,18369:12,19335:80,01145:80,01077:150,09316:500,01054:300|1 porción:172
+US51|Limonada casera|lemonade|bebida|6|09152:240,19335:150,14411:1200|1 porción:265
+US52|Smoothie de frutos rojos|batido de frutos rojos|bebida|2|09318:200,09040:120,01116:200,01077:150,19296:15|1 porción:342
+US53|Espaguetis con albóndigas|spaghetti and meatballs|preparado|6|20121:900,23572:500,18079:60,01123:50,01032:40,11215:6,06931:700,04053:20,02047:6|1 porción:380
+US54|Pollo a la parmesana casero|chicken parmesan|preparado|4|05062:600,01123:50,18079:100,01032:30,04060:50,06931:300,01026:200|1 porción:332
+US55|Fajitas de pollo|chicken fajitas|preparado|4|05062:500,11821:150,11333:150,11282:150,09159:30,02014:2,02028:3,04060:30,18364:320,01056:80,06164:100|1 porción:379
+US56|Nachos con queso|nachos|snack|4|19056:200,06930:200,16103:150,06164:100,11979:20,01056:60|1 porción:182
+US57|Pollo a la barbacoa|bbq chicken|preparado|4|05094:800,06150:150,02047:6|1 porción:239
+US58|Steak con papa al horno|bife con papa asada|preparado|2|23610:400,11674:400,01001:20,01056:40,11291:10,02047:4|1 porción:437
+US59|Salmón con espárragos|salmón a la plancha con espárragos|preparado|2|15237:300,11012:250,04053:15,09150:30,02047:3|1 porción:299
+US60|Cobb salad|ensalada Cobb|preparado|4|11251:300,05064:300,10860:60,01129:100,09037:150,11529:150,01004:60,04135:80|1 porción:300
+US61|Waldorf salad|ensalada Waldorf|preparado|4|09003:300,11143:150,12155:60,09132:100,04025:80,09152:10|1 porción:175
+US62|Avena caliente con manzana y canela|oatmeal|cereal|1|20038:50,01077:250,09003:100,02010:1,19296:10|1 porción:411
+US63|Sándwich de pavo|turkey sandwich|preparado|1|18075:70,07046:80,01042:20,11253:15,11529:40,02046:8|1 porción:233
+US64|Corn chowder|sopa de choclo|preparado|6|11168:600,11367:300,10860:60,11282:100,11143:60,01077:500,01053:100,01001:20,06194:500,02047:4|1 porción:374
+US67|Biscuits and gravy|bisquets con salsa de salchicha|preparado|4|20081:300,18369:15,01145:110,01088:240,10220:250,01077:500,02030:2,02047:5|1 porción:356
 UY01|Asado de tira a la parrilla|asado,tira de asado,costillar|preparado|4|13826:800,02047:8|1 porción:202
 UY02|Vacío a la parrilla|vacío asado,vacío,falda|preparado|4|23654:800,02047:8|1 porción:202
 UY03|Puchero uruguayo|puchero,puchero criollo|preparado|6|23602:600,07019:150,07005:100,11486:400,11168:300,11367:500,11507:300,11125:200,11109:200,02047:6|1 porción:459
@@ -110,6 +347,55 @@ UY24|Chivito al plato|chivito canadiense al plato|preparado|1|23600:150,07029:40
 UY25|Bondiola al pan|sándwich de bondiola,bondiola en pan|preparado|1|10071:120,18350:90,11282:40,04053:5|1 porción:255
 UY26|Zapallitos rellenos|zapallitos rellenos de carne,calabacines rellenos|preparado|4|11477:800,23575:300,11282:100,01032:40,01123:50,18079:30,04053:15,02047:4|1 porción:335
 UY27|Licuado de banana con leche|licuado de banana,batido de banana,banana con leche|bebida|1|01077:250,09040:120,19335:10|1 porción:380
+UY28|Chivito canadiense|chivito con panceta|preparado|1|18350:90,23600:120,07029:30,01026:30,10860:25,01128:50,11253:15,11529:30,04025:15|1 porción:405
+UY29|Milanesa a caballo|milanesa con huevo frito|preparado|1|23592:75,01123:13,18079:20,04060:10,01128:100|1 porción:218
+UY30|Milanesa rellena|milanesa rellena de jamón y queso|preparado|4|23592:400,07029:100,01026:100,01123:100,18079:120,04060:60,02047:4|1 porción:221
+UY31|Hamburguesa casera al pan|hamburguesa completa casera|preparado|4|23572:500,01123:50,11282:60,02047:5,18350:360,01042:80,11253:40,11529:100,04025:40,01128:200|1 porción:359
+UY32|Pancho|panchos,frankfurter|preparado|1|07022:50,28313:50,02046:8,11935:10|1 porción:118
+UY33|Fugazza|fugaza,pizza de cebolla|preparado|8|20081:500,14411:300,18376:10,04053:50,02047:10,11282:500,02027:2|1 porción:172
+UY34|Fugazzeta|fugazzeta rellena|preparado|8|20081:500,14411:300,18376:10,04053:50,02047:10,11282:400,01026:400,02027:2|1 porción:209
+UY35|Tortilla de zapallitos|tortilla de calabacín,tortilla de zapallitos verdes|preparado|4|11477:600,11282:100,01123:250,01032:30,04053:20,02047:4|1 porción:251
+UY36|Tortilla de acelga|tortilla de verdura|preparado|4|11148:400,11282:100,01123:250,01032:30,04053:20,02047:4|1 porción:201
+UY37|Arroz con pollo|arroz con pollo uruguayo,guiso de arroz con pollo|preparado|6|05098:500,20044:400,11282:150,11821:100,11125:120,11305:100,11531:200,04060:30,02028:3,02047:6,14411:1000|1 porción:435
+UY38|Pollo al disco|pollo al disco de arado|preparado|6|05098:800,11282:200,11821:150,11333:100,11367:600,14106:200,04053:40,02028:3,02047:8|1 porción:350
+UY39|Polenta gratinada con queso|polenta con queso,polenta al horno|preparado|5|20022:200,14411:800,01001:30,01022:150,06931:200,02047:5|1 porción:277
+UY40|Ravioles de verdura con tuco|ravioles caseros de acelga y ricota|preparado|6|20081:400,01123:200,02047:6,11148:300,01036:250,01032:60,02025:1,06931:400|1 porción:270
+UY41|Lasaña de carne casera|lasagna,lasaña boloñesa|preparado|8|20120:300,23572:500,11282:150,06931:500,01077:500,01001:40,20081:40,01026:250,01032:50,02047:6|1 porción:292
+UY42|Canelones de verdura|canelones de acelga y ricota|preparado|6|20081:120,01077:800,01123:100,01001:50,11148:500,01036:250,01032:60,11282:100,02025:1,02047:6|1 porción:331
+UY43|Canelones de carne|canelones de carne con salsa blanca|preparado|6|20081:120,01077:800,01123:100,01001:50,23575:400,11282:150,06931:300,01032:60,02025:1,02047:6|1 porción:331
+UY44|Sorrentinos de jamón y queso|sorrentinos|preparado|5|20081:400,01123:200,02047:6,07029:200,01026:200,01036:150,06931:400|1 porción:311
+UY45|Fideos con manteca y queso|fideos con manteca,fideos blancos|preparado|2|20121:400,01001:20,01032:30,02047:2|1 porción:226
+UY46|Estofado de carne con papas|carne a la cacerola,estofado|preparado|6|23602:700,11367:600,11125:200,11282:150,11821:100,11531:300,14096:150,04060:30,02004:1,02047:6|1 porción:373
+UY47|Peceto al horno con papas|peceto al horno,carne al horno con papas|preparado|6|13420:800,11674:800,11282:150,04053:40,02047:8,02036:2|1 porción:300
+UY48|Morrones rellenos|pimientos rellenos|preparado|4|11821:600,23575:300,20045:150,11282:100,06931:150,01032:40,04053:15,02047:4|1 porción:340
+UY49|Berenjenas en escabeche|escabeche de berenjenas|preparado|8|11209:1000,02053:250,04053:150,11215:20,02027:2,02009:2,02047:15|1 porción:180
+UY50|Ensalada de papa y huevo|ensalada de papa,papa con mayonesa|preparado|4|11367:600,01129:150,04025:80,11291:15,02047:4|1 porción:212
+UY51|Ensalada de remolacha y zanahoria|ensalada de remolacha,ensalada de zanahoria y remolacha|preparado|4|11081:400,11124:200,01129:100,04053:20,02053:10,02047:3|1 porción:183
+UY52|Huevos rellenos|huevos rellenos con atún|preparado|6|01129:300,15121:120,04025:80,09195:20,02047:2|1 porción:87
+UY53|Sándwiches de miga de jamón y queso|sándwich de miga,triples|preparado|8|18967:400,07029:200,01042:200,01001:40,04025:40|1 porción:110
+UY54|Bizcochuelo casero|bizcochuelo,torta básica|dulce|10|01123:300,19335:180,20081:180,02010:1|1 porción:66
+UY55|Torta de manzana|budín de manzana,torta de manzanas|dulce|10|09003:500,01123:150,19335:180,20081:220,01001:100,01077:100,18369:12,02010:2|1 porción:126
+UY56|Dulce de leche casero|dulce de leche|lacteo|30|01077:2000,19335:400,18372:2,02010:1|1 porción:80
+UY57|Panqueque de manzana|panqueque de manzana caramelizado|dulce|4|20081:120,01077:250,01123:100,01001:40,09003:400,19335:120,02010:1|1 porción:258
+UY58|Ensalada de frutas|macedonia,ensalada de fruta|preparado|6|09040:240,09003:200,09200:300,09316:200,09252:180,09206:200,19335:30|1 porción:225
+UY59|Churros rellenos de dulce de leche|churros rellenos|dulce|10|20081:200,14411:250,04060:60,19335:30,02047:2,01225:200|1 porción:74
+UY60|Merluza al horno con papas|pescado al horno con papas|preparado|4|15016:600,11674:600,11282:150,11821:100,04053:40,09150:50,02047:6|1 porción:386
+UY61|Corvina a la plancha|corvina a la parrilla|preparado|4|15020:800,04053:20,09150:60,11297:10,02047:5|1 porción:224
+UY62|Filetes de pejerrey fritos|pejerrey frito,pejerreyes a la romana|preparado|4|15100:500,20081:60,01123:100,04060:50,09150:50,02047:4|1 porción:191
+UY63|Mejillones a la provenzal|mejillones al ajo y perejil|preparado|4|15165:600,04053:40,11215:20,11297:20,14106:100,02047:2|1 porción:196
+UY64|Choclo con manteca|choclo hervido,choclo a la parrilla|preparado|4|11168:600,01001:30,02047:3|1 porción:158
+UY65|Boniatos al horno con manteca|boniato asado,camote al horno|preparado|4|11508:800,01001:30,02047:3|1 porción:208
+UY66|Zapallo en almíbar|dulce de zapallo,zapallo en dulce|dulce|8|11485:1000,19335:500,18372:2,02011:1,02010:1|1 porción:188
+UY67|Sopa de fideos|caldo de pollo con fideos|preparado|4|06194:1200,20120:100,05083:150,11125:100,01032:20,02047:4|1 porción:394
+UY68|Sopa de verduras casera|sopa de verdura|preparado|6|11367:300,11125:200,11485:300,11282:100,11246:100,11143:60,11477:200,02047:6,14411:1500|1 porción:461
+UY69|Puré de zapallo|puré de calabaza|preparado|4|11486:700,01001:20,01077:60,02047:3,02025:1|1 porción:196
+UY70|Chorizos a la pomarola|chorizos en salsa,chorizos al tuco|preparado|4|07019:400,11282:150,11821:100,11531:400,14096:100,02047:2|1 porción:288
+UY71|Hígado encebollado|hígado con cebolla|preparado|4|13327:500,11282:300,04060:30,02053:10,02047:4|1 porción:211
+UY72|Pollo a la provenzal|pollo al ajo y perejil|preparado|4|05094:800,11215:20,11297:20,04053:40,14106:100,02047:6|1 porción:246
+UY73|Arroz con atún|arroz con atún y arvejas|preparado|4|20044:300,15121:240,11282:100,11821:80,11308:100,11531:150,04060:20,02047:4,14411:700|1 porción:424
+UY74|Revuelto de zapallitos|revuelto de zapallitos con huevo|preparado|3|11477:500,11282:100,01123:200,04053:15,02047:3|1 porción:273
+UY75|Tarta de ricota|pastel de ricota,torta de ricota|dulce|10|20081:250,01001:100,19335:200,01123:200,01036:500,09150:30,02010:1|1 porción:128
+UY76|Merengues|merenguitos|dulce|20|01124:120,19335:240|1 porción:18
 VE01|Arepa reina pepiada|reina pepiada,arepa de pollo y aguacate|preparado|6|20022:300,14411:400,02047:6,04060:10,05083:300,09037:150,04025:60,11282:30,11165:5|1 porción:210
 VE02|Arepa dominó|dominó,arepa de caraotas con queso|preparado|6|20022:300,14411:400,02047:6,04060:10,16015:300,01228:200|1 porción:203
 VE03|Pabellón criollo|pabellón,plato nacional de Venezuela|preparado|6|20045:600,23602:500,11282:100,11821:80,11215:10,11531:150,04053:20,16015:600,09447:400,02047:8|1 porción:411
@@ -126,3 +412,37 @@ VE13|Quesillo|quesillo venezolano|dulce|8|01095:395,01077:400,01123:250,19335:15
 VE14|Majarete|majarete de coco|dulce|8|12118:800,20027:120,19335:200,02010:2|1 porción:140
 VE15|Papelón con limón|papelón con limón venezolano|bebida|5|19334:120,09152:120,14411:1000|1 porción:248
 VE16|Sancocho de gallina|sancocho,sancocho venezolano|preparado|8|05009:800,11134:400,11602:300,09277:300,11168:300,11485:300,11282:100,11821:80,11165:15,02047:10|1 porción:326
+VE25|Pan de jamón|pan de jamón navideño|cereal|16|20081:500,01077:200,01001:80,19335:60,01123:100,18376:10,02047:8,07029:400,10860:150,09298:100,09195:100|1 porción:107
+VE26|Polvorosa de pollo|pastel de polvorosa|preparado|10|20081:500,01001:200,19335:60,01123:100,05083:500,11282:120,11821:80,11531:150,09195:40,09298:40,02054:15,02047:6|1 porción:181
+VE27|Pastelitos andinos de queso|pastelitos andinos|preparado|12|20081:400,01123:50,19335:20,02047:6,14411:150,01228:300,04060:80|1 porción:84
+VE30|Patacón maracucho|patacón zuliano|preparado|2|09277:400,04060:40,23602:200,01228:80,11253:40,11529:60,04025:30,11935:20|1 porción:435
+VE31|Plátano horneado con queso|plátano asado con queso|preparado|4|09277:600,01228:120,01001:20,19335:15|1 porción:189
+VE32|Pollo guisado|pollo guisado venezolano|preparado|5|05098:800,11282:120,11821:100,11246:60,11215:10,11531:200,19334:10,04053:25,02047:6|1 porción:266
+VE33|Carne guisada|carne guisada venezolana|preparado|5|23602:700,11367:300,11125:150,11282:120,11821:100,11531:200,06971:15,04053:25,02047:6|1 porción:323
+VE34|Pasticho|pasticho venezolano|preparado|8|20120:300,23572:500,11282:150,06931:500,01077:600,01001:40,20081:40,01022:250,01032:50,02025:1,02047:6|1 porción:305
+VE35|Hervido de res|sancocho de res|preparado|8|13370:800,11134:400,11602:300,09277:300,11168:300,11485:300,11124:150,11282:100,11165:15,02047:10,14411:2500|1 porción:647
+VE36|Mondongo venezolano|sopa de mondongo|preparado|8|23640:700,10089:200,16057:200,11367:300,11485:300,11168:200,11124:150,11282:100,11821:80,11165:15,02047:8,14411:2000|1 porción:532
+VE37|Sopa de caraotas|sopa negra|preparado|6|16015:700,11282:100,11821:60,11215:8,02014:1,04053:15,02047:5,14411:700,01228:60|1 porción:275
+VE38|Crema de auyama|crema de calabaza|preparado|4|11485:800,11282:100,11215:6,01001:20,01053:100,06194:600,02047:4|1 porción:408
+VE39|Pisca andina|pizca andina|preparado|4|06194:1000,01077:250,11367:300,01123:200,01228:100,11291:15,11165:10,02047:4|1 porción:470
+VE40|Ensalada de gallina|ensalada de pollo navideña|preparado|8|05083:400,11367:500,11125:200,11308:100,09003:150,04025:150,02047:4|1 porción:188
+VE41|Ensalada rallada|ensalada de repollo y zanahoria|preparado|4|11109:300,11124:150,04025:40,09152:10,02047:3|1 porción:126
+VE42|Guasacaca|guasacaca venezolana|condimento|8|09037:300,11282:60,11821:50,11165:15,11297:10,02053:20,04053:40,02047:4|1 porción:62
+VE43|Golfeados|golfeado|dulce|12|20081:500,01077:200,18376:10,01001:80,01123:50,19334:250,02002:3,01228:200|1 porción:108
+VE44|Bienmesabe|bienmesabe venezolano|dulce|10|12118:400,19335:300,01125:120,18133:300,02010:2|1 porción:112
+VE45|Arroz con coco|arroz con coco venezolano|dulce|8|20044:250,12118:600,19334:200,02010:2,02011:1|1 porción:132
+VE46|Dulce de lechosa|dulce de papaya verde|dulce|10|09226:1000,19334:400,02010:2,02011:2|1 porción:140
+VE47|Marquesa de chocolate|marquesa|dulce|10|18213:300,19080:200,01001:150,19335:100,01123:150,01077:200|1 porción:110
+VE48|Conserva de coco|conservas de coco|dulce|16|12108:300,19334:300,02010:1,02011:1|1 porción:38
+VE49|Chicha venezolana|chicha de arroz|bebida|6|20044:200,01077:500,01095:200,02010:2,14411:800|1 porción:284
+VE50|Batido de lechosa|merengada de lechosa|bebida|2|09226:300,01077:300,19335:20|1 porción:310
+VE51|Jugo de parchita|jugo de maracuyá|bebida|4|09231:200,19335:80,14411:900|1 porción:295
+VE52|Cocada venezolana|bebida de coco|bebida|4|12104:200,12119:500,01095:150|1 porción:212
+VE54|Pernil horneado|pernil navideño|preparado|12|10011:2000,09206:200,11215:30,14096:200,06971:30,19334:50,02047:20|1 porción:211
+VE56|Chupe andino|chupe de pollo|preparado|6|05083:400,11367:500,11168:200,01077:400,01053:100,01228:150,11291:20,06194:1000,02047:5|1 porción:462
+VE57|Torta de plátano|pastel de plátano|dulce|8|09447:600,01123:150,01228:200,19335:80,01001:40,02010:2|1 porción:134
+VE59|Polvorosas|galletas polvorosas|dulce|24|20081:300,04615:150,19335:120,02010:1|1 porción:24
+VE60|Catalinas|catalinas de papelón|dulce|16|20081:400,19334:250,04615:60,18372:5,02010:2,02011:1,02002:2|1 porción:45
+VE61|Besitos de coco|besos de coco|dulce|20|12108:250,19334:150,01123:50,20081:60,01001:30|1 porción:27
+VE62|Arepas dulces andinas|arepas de trigo dulces|cereal|8|20081:400,19334:80,01001:40,01123:50,18369:10,01077:150,02002:2,02047:3|1 porción:92
+VE63|Pollo en coco|pollo al coco oriental|preparado|5|05098:800,12118:400,11282:100,11821:80,11215:10,11531:150,04053:20,02047:6|1 porción:313

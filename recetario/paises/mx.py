@@ -179,9 +179,5 @@ INGREDIENTES_PAIS = {'MX': ['18363','18360','20017','36411','36412','16043','161
                             '36417','36050','36052','21486','11603']}
 
 PENDIENTES = {'MX': [
-  'Pozole: falta maíz pozolero (nixtamalizado) en la base.',
-  'Mole poblano y mole negro: faltan chiles secos (ancho, mulato, pasilla).',
-  'Cochinita pibil: falta achiote y naranja agria.',
-  'Agua de jamaica y tamarindo preparada: falta flor de jamaica; el tamarindo está como fruta.',
   'Chiles en nogada: falta la nuez de Castilla fresca para la salsa.',
   'Tlayudas y tamales oaxaqueños: pendientes para la próxima tanda.']}

@@ -55,8 +55,11 @@ def cargar_app():
 
 
 def cargar_paises():
+    sys.path.insert(0, os.path.join(DIR, 'paises'))
     out = []
     for ruta in sorted(glob.glob(os.path.join(DIR, 'paises', '*.py'))):
+        if os.path.basename(ruta).startswith('_'):
+            continue
         spec = importlib.util.spec_from_file_location(os.path.basename(ruta)[:-3], ruta)
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
@@ -65,13 +68,18 @@ def cargar_paises():
 
 
 def calcular(ing, alim):
-    items = []
+    """Ingredientes «id:g» de la base o «+nombre:g» para uno que aún no está en la base (ingrediente por añadir)."""
+    items, faltan = [], []
     for x in ing.split(','):
-        i, g = x.strip().split(':')
+        x = x.strip()
+        i, g = x.rsplit(':', 1)
+        if i.startswith('+'):
+            faltan.append((i[1:].strip(), float(g)))
+            continue
         if i not in alim:
             raise KeyError(i)
         items.append((i, float(g)))
-    tot = sum(g for _, g in items)
+    tot = sum(g for _, g in items) + sum(g for _, g in faltan)
     v = {m: 0.0 for m in 'kpcgf'}
     na = 0.0
     fl = set()
@@ -81,7 +89,7 @@ def calcular(ing, alim):
             v[m] += (a[m] or 0) * g / 100
         na += (a['na'] or 0) * g / 100
         fl |= set(a['fl'])
-    return items, tot, v, na, fl
+    return items, faltan, tot, v, na, fl
 
 
 def r1(x):
@@ -90,7 +98,7 @@ def r1(x):
 
 def main():
     alim, rec_app = cargar_app()
-    recetas, errores, pend, ingr_extra = [], [], {}, {}
+    recetas, errores, pend, ingr_extra, por_anadir = [], [], {}, {}, {}
     vistos = set()
     for fichero, m in cargar_paises():
         for r in getattr(m, 'RECETAS', []):
@@ -113,23 +121,31 @@ def main():
             for p in r['pais']:
                 if p not in PAISES: errores.append(f"{r['id']}: país desconocido {p}")
             try:
-                items, tot, v, na, fl = calcular(r['ing'], alim)
+                items, faltan, tot, v, na, fl = calcular(r['ing'], alim)
             except KeyError as e:
                 errores.append(f"{r['id']} {r['nombre']}: ingrediente {e} no está en la base")
                 continue
             rac = r['rac']
             fl.discard('A'); fl.discard('V')
-            kcal_check = 4 * v['p'] + 4 * v['c'] + 9 * v['g']
-            r['ingredientes'] = [dict(id=i, nombre=alim[i]['n'], gramos=g, fuente=alim[i]['fuente']) for i, g in items]
+            r['ingredientes'] = [dict(id=i, nombre=alim[i]['n'], gramos=g, fuente=alim[i]['fuente']) for i, g in items] + \
+                                [dict(id=None, nombre=n, gramos=g, fuente='por añadir') for n, g in faltan]
             r['peso_total_g'] = round(tot)
             r['racion_g'] = round(tot / rac)
-            r['macros_racion'] = dict(kcal=round(v['k'] / rac), carbohidratos_g=r1(v['c'] / rac), proteinas_g=r1(v['p'] / rac),
-                                      grasas_g=r1(v['g'] / rac), fibra_g=r1(v['f'] / rac), sodio_mg=round(na / rac))
-            r['macros_100g'] = dict(kcal=round(v['k'] / tot * 100), carbohidratos_g=r1(v['c'] / tot * 100),
-                                    proteinas_g=r1(v['p'] / tot * 100), grasas_g=r1(v['g'] / tot * 100),
-                                    fibra_g=r1(v['f'] / tot * 100), sodio_mg=round(na / tot * 100))
+            for n, g in faltan:
+                por_anadir.setdefault(n, []).append(r['id'])
+            if faltan:
+                r['macros_pendientes'] = 'Faltan en la base: ' + ', '.join(n for n, _ in faltan)
+                r['macros_racion'] = None; r['macros_100g'] = None
+                r['_desvio_kcal'] = 0
+            else:
+                kcal_check = 4 * v['p'] + 4 * v['c'] + 9 * v['g']
+                r['macros_racion'] = dict(kcal=round(v['k'] / rac), carbohidratos_g=r1(v['c'] / rac), proteinas_g=r1(v['p'] / rac),
+                                          grasas_g=r1(v['g'] / rac), fibra_g=r1(v['f'] / rac), sodio_mg=round(na / rac))
+                r['macros_100g'] = dict(kcal=round(v['k'] / tot * 100), carbohidratos_g=r1(v['c'] / tot * 100),
+                                        proteinas_g=r1(v['p'] / tot * 100), grasas_g=r1(v['g'] / tot * 100),
+                                        fibra_g=r1(v['f'] / tot * 100), sodio_mg=round(na / tot * 100))
+                r['_desvio_kcal'] = round(abs(kcal_check - v['k']) / max(v['k'], 1) * 100, 1)
             r['alergenos'] = [ALERG[x] for x in 'LHGMNSPCZ' if x in fl]
-            r['_desvio_kcal'] = round(abs(kcal_check - v['k']) / max(v['k'], 1) * 100, 1)
             recetas.append(r)
         for p, lista in getattr(m, 'PENDIENTES', {}).items():
             pend.setdefault(p, []).extend(lista)
@@ -142,7 +158,7 @@ def main():
         ids = []
         for r in recetas:
             if p in r['pais']:
-                ids += [x['id'] for x in r['ingredientes']]
+                ids += [x['id'] for x in r['ingredientes'] if x['id']]
         ids += ingr_extra.get(p, [])
         faltan = [i for i in ids if i not in alim]
         errores += [f"INGREDIENTES_PAIS {p}: {i} no está en la base" for i in faltan]
@@ -167,7 +183,9 @@ def main():
               'Si una variante usa menos aceite o grasa, se indica en su texto.'),
         paises=PAISES, metodos=METODOS,
         recetas=[{k: v for k, v in r.items() if not k.startswith('_') and k != 'ing'} for r in recetas],
-        ingredientes_por_pais=ingr, pendientes=pend)
+        ingredientes_por_pais=ingr,
+        ingredientes_por_anadir=[dict(nombre=n, recetas=sorted(set(ids))) for n, ids in sorted(por_anadir.items())],
+        pendientes=pend)
     json.dump(salida, open(os.path.join(DIR, 'recetario.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
     # TSV para la hoja editable (una fila por receta)
@@ -177,11 +195,12 @@ def main():
     with open(os.path.join(DIR, 'recetario.tsv'), 'w', encoding='utf8') as f:
         f.write('\t'.join(cab) + '\n')
         for r in recetas:
-            mr, mc = r['macros_racion'], r['macros_100g']
+            vacio = dict(kcal='pendiente', carbohidratos_g='', proteinas_g='', grasas_g='')
+            mr, mc = r['macros_racion'] or vacio, r['macros_100g'] or vacio
             fila = [r['id'], ', '.join(PAISES[p] for p in r['pais']), r['nombre'], ', '.join(r['tipo']), r['rac'], r['racion_g'],
                     mr['kcal'], mr['carbohidratos_g'], mr['proteinas_g'], mr['grasas_g'],
                     mc['kcal'], mc['carbohidratos_g'], mc['proteinas_g'], mc['grasas_g'],
-                    '; '.join(f"{x['nombre']} {x['gramos']:g}" for x in r['ingredientes']),
+                    '; '.join(f"{x['nombre']}{' (por añadir)' if x['fuente'] == 'por añadir' else ''} {x['gramos']:g}" for x in r['ingredientes']),
                     ', '.join(r['alergenos']) or '—',
                     ' '.join(f"{i + 1}) {p}" for i, p in enumerate(r['pasos'])),
                     ' · '.join(f"{METODOS[k]}: {t}" for k, t in r.get('variantes', {}).items()),
@@ -191,14 +210,18 @@ def main():
     # Líneas en formato ALIM_REC_RAW para las recetas nuevas (no se tocan en la app hasta que se apruebe)
     with open(os.path.join(DIR, 'alim_rec_nuevas.txt'), 'w', encoding='utf8') as f:
         for r in recetas:
-            if not r['en_app']:
+            if not r['en_app'] and not r.get('macros_pendientes'):
                 ing = ','.join(f"{x['id']}:{x['gramos']:g}" for x in r['ingredientes'])
                 f.write(f"{r['id']}|{r['nombre']}|{r.get('sin', '')}|{r['cat']}|{r['rac']}|{ing}|{r.get('porcion', '1 porción')}:{r['racion_g']}\n")
 
     from collections import Counter
     c = Counter(p for r in recetas for p in r['pais'])
     print(len(recetas), 'recetas ·', ', '.join(f"{PAISES[p]} {n}" for p, n in c.most_common()))
-    print('pendientes:', sum(len(v) for v in pend.values()))
+    print('pendientes:', sum(len(v) for v in pend.values()), '· con macros pendientes:', sum(1 for r in recetas if r.get('macros_pendientes')), '· ingredientes por añadir:', len(por_anadir))
+    with open(os.path.join(DIR, 'ingredientes_por_anadir.tsv'), 'w', encoding='utf8') as f:
+        f.write('Ingrediente\tRecetas que lo usan\tCantidad de recetas\n')
+        for n, ids in sorted(por_anadir.items(), key=lambda x: -len(set(x[1]))):
+            f.write(f"{n}\t{', '.join(sorted(set(ids)))}\t{len(set(ids))}\n")
 
 
 if __name__ == '__main__':

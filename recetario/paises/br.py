@@ -150,9 +150,4 @@ INGREDIENTES_PAIS = {'BR': ['BR01','BR02','BR03','BR04','BR05','BR06','BR07','16
                             '09176','09226','09231','09139','09001','09144','11278','11233','13023','10089','07019','01017','01095','14209']}
 
 PENDIENTES = {'BR': [
-  'Farofa y feijão tropeiro: falta harina de mandioca tostada en la base.',
-  'Baião de dois: falta feijão-de-corda (poroto caupí) y queso coalho.',
-  'Acarajé y vatapá: faltan aceite de dendê, poroto fradinho y camarón seco.',
-  'Picanha: falta el corte en la base (se podría tomar de la TACO o del USDA).',
-  'Caipirinha: falta cachaça.',
   'Couve a la mineira: el kale de la base sirve como aproximación; pendiente de confirmar con la TACO.']}

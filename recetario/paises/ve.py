@@ -178,8 +178,5 @@ INGREDIENTES_PAIS = {'VE': ['36415','20022','16015','01228','09277','09447','090
                             '05083','23602','19334','01095','12118','12104','36411','09143','18959','14037']}
 
 PENDIENTES = {'VE': [
-  'Harina de maíz precocida (tipo arepa): la base usa harina de maíz USDA con valores parecidos; conviene añadir la precocida.',
   'Queso de mano, queso guayanés y queso llanero duro: no están en la base (se usan mozzarella y queso fresco).',
-  'Onoto (achiote): no está en la base.',
-  'Bollos pelones, pan de jamón y polvorosa: pendientes para la próxima tanda.',
-  'Chicha venezolana: pendiente para la próxima tanda.']}
+  'Pastel de chucho y empanadas de cazón: falta cazón en la base.']}

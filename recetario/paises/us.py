@@ -184,7 +184,5 @@ INGREDIENTES_PAIS = {'US': ['18001','18367','18293','19353','18159','18151','181
 
 PENDIENTES = {'US': [
   'Pavo asado de Acción de Gracias: la base tiene pechuga de pavo; falta pavo entero con piel.',
-  'Brisket y pulled pork ahumados: falta el corte pecho de res cocido largo (se puede revisar con 13370).',
-  'Gumbo y jambalaya: falta salchicha andouille.',
-  'Biscuits and gravy, grits y hush puppies: faltan sémola de maíz cocida y salsa gravy.',
-  'Pecan pie y pumpkin pie: pendientes para la próxima tanda.']}
+  'Brisket ahumado: falta el corte pecho de res ahumado (se puede revisar con 13370).',
+  'Gumbo: falta salchicha andouille y quimbombó en roux; pendiente para la próxima tanda.']}

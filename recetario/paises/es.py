@@ -177,9 +177,5 @@ INGREDIENTES_PAIS = {'ES': ['04053','11529','11215','02028','16057','16050','070
                             '11209','11477','11821','11333','43046']}
 
 PENDIENTES = {'ES': [
-  'Jamón serrano o ibérico y queso manchego: no están en la base.',
-  'Paella valenciana tradicional: falta conejo cocido y garrofón (la base tiene conejo crudo).',
   'Arroz negro y chipirones en su tinta: falta tinta de calamar.',
-  'Pimientos de Padrón: faltan como verdura propia.',
-  'Callos a la madrileña: posible con el mondongo de la base; pendiente para la próxima tanda.',
   'Turrón de Jijona y polvorones: pendientes para la próxima tanda.']}
