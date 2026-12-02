@@ -234,3 +234,30 @@ Pesos muertos (convencional, rumano con barra, con mancuernas y en Smith, sumo, 
 ### Correctos sin cambios (52)
 
 Planchas (normal, lateral, con toques y con peso), crunches (suelo, bicicleta, polea, máquina, declinado, fitball e inverso), elevaciones de piernas y rodillas (tumbado, colgado y en silla romana), pies a la barra, limpiaparabrisas, V-ups, hollow hold, dead bug, bird dog, superman, L-sit, bandera del dragón, ruedas abdominales (rueda y barra), Pallof (polea y banda), leñadores (alto y bajo), rotación landmine, rotación de torso en máquina, inclinación lateral, paseo de maleta, lanzamiento lateral a la pared, extensión lumbar en máquina, gato-vaca, posturas de yoga (niño, cobra, triángulo, torsión supina y barco) y los 9 de pilates (hundred, roll up, círculos, tijeras, natación, sierra, una pierna, rodar y teaser).
+
+## Lote 8 · Cardio, gemelos, antebrazos, abductores, aductores y movilidad (66 ejercicios) · 2 dic 2026 · rama `revision-ejercicios`
+
+**Resultado:** 57 correctos y 9 corregidos. De los corregidos, 1 necesita además que Eddy mire la animación. Con este lote quedan revisados los 396 ejercicios. Las pruebas pasan sin cambios en las rutinas.
+
+### Qué se corrigió
+
+| Ejercicio | Qué cambió | Fuentes |
+|---|---|---|
+| Curl de muñeca (mancuerna y barra) y Extensión de muñeca | Mostraban los pasos del curl de bíceps («codos pegados a los costados… sube contrayendo el bíceps»). Pasos propios: antebrazos apoyados y mover solo la muñeca. | Técnica estándar de curl de muñeca |
+| Rodillo de muñeca (`rodillo_muneca`) | Pasos del curl de bíceps. Pasos propios: enrollar girando una muñeca y luego la otra, y desenrollar despacio sin bajar los brazos (como en la animación). | Técnica estándar del rodillo |
+| Máquina de agarre (`gripper_maq`) | Pasos del curl de bíceps. Pasos propios: cerrar la mano del todo y abrir despacio. | Técnica estándar |
+| Zancada lateral y Sentadilla cosaca | Mostraban los pasos de la zancada hacia delante («da un paso largo… baja la rodilla trasera»). Pasos propios: pies separados, bajar hacia un lado con la otra pierna estirada. **Animación de la zancada lateral para revisar** (ver abajo). | Técnica estándar de sentadilla lateral |
+| Burpees (`burpees`) | Mostraba los pasos generales de cardio. Pasos y consejo propios: manos al suelo, plancha, pies de vuelta y salto. | Técnica estándar del burpee |
+| Elevación de tibial (`tibial`) | Mostraba los pasos de los gemelos («sube en puntas»), justo lo contrario: aquí se suben las puntas de los pies hacia las espinillas con los talones en el suelo. Pasos propios. | Técnica estándar del tibial anterior |
+
+### Correctos sin cambios (57)
+
+Las 26 máquinas y actividades de cardio (cinta, bicis, elíptica, remo, escaladora, stepper, SkiErg, air bike, arc trainer, VersaClimber, ergómetro de brazos, cuerdas de batalla, comba, sprints, skipping, jumping jacks, boxeo de sombra, marcha y caminata), los 10 de gemelos, curl inverso con barra Z, colgarse, pinza de discos, paseos del granjero, sentadilla sumo, abducciones y aducciones (máquina, banda, polea, multicadera, caminata lateral, fire hydrant y elevación lateral), plancha Copenhague, equilibrio a una pierna, movilidad articular, estiramiento de gemelos, Saludo al sol, Árbol y la patada lateral de pilates.
+
+### Para que Eddy lo mire en vídeo
+
+1. **Zancada lateral:** la animación parece una sentadilla con las dos rodillas dobladas a la vez; no se ve bajar hacia un lado con la otra pierna estirada (la sentadilla cosaca sí lo muestra).
+
+### Nota
+
+- **Elevación de tibial** tiene «gemelos» como músculo porque la app no tiene el tibial anterior entre sus músculos. Añadirlo cambiaría los gráficos y el reparto de series; queda como decisión para más adelante.
