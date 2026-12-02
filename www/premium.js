@@ -122,6 +122,8 @@
     try{
       if (dev && await subtle.verify({name:'ECDSA', hash:'SHA-256'}, await key(), sig, enc(`PANDARIA-FIT|v1|${dev}|${exp}`))) return {exp, code: c, kind: 'dev'};
       if (acc && await subtle.verify({name:'ECDSA', hash:'SHA-256'}, await key(), sig, enc(`PANDARIA-FIT|v2|${acc}|${exp}`))) return {exp, code: c, kind: 'acct', acc};
+      // v3 (1.11.1): código para la revisión de Google Play. Vale en cualquier teléfono Android, pero siempre con fecha de fin (nunca permanente)
+      if (exp !== 'P' && await subtle.verify({name:'ECDSA', hash:'SHA-256'}, await key(), sig, enc(`PANDARIA-FIT|v3|review|${exp}`))) return {exp, code: c, kind: 'review'};
       return null;
     }catch(e){ return null; }
   }
