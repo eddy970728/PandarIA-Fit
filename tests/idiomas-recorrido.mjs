@@ -1,0 +1,66 @@
+// 1.12 · Recorrido de idiomas: abre todas las pestañas y pantallas en es/en/pt con un usuario de prueba (plan de PandarIA,
+// 6 entrenos y pesajes) y falla si una pantalla da error o si en inglés o portugués queda un texto en español.
+// Uso: node tests/idiomas-recorrido.mjs
+import { JSDOM, VirtualConsole } from 'jsdom';
+import fs from 'node:fs';
+const W = new URL('../www/', import.meta.url).pathname;
+const html = fs.readFileSync(process.argv[2] || W + 'index.html', 'utf8');
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const errs = []; const vc = new VirtualConsole(); vc.on('jsdomError', e => errs.push(String(e.message || e).slice(0, 220)));
+const dom = new JSDOM(html, {runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w){
+  w.PF_REGION = 'UY'; w.HTMLCanvasElement.prototype.getContext = () => null; w.matchMedia = () => ({matches: false, addEventListener(){}, addListener(){}});
+  w.requestAnimationFrame = () => 0; w.speechSynthesis = {speak(){}, cancel(){}, getVoices: () => []}; }});
+const w = dom.window; await espera(500);
+w.eval(`window.isPremium=()=>true; window.confetti=()=>{}; window.sfx=()=>{};
+S.settings.onboarded=true; S.profile=Object.assign(S.profile||{},{name:'Eddy',age:30,height:178,weight:80,sex:'h',fitness:'activo',injuries:[]});
+S.measures.push({id:'m0',date:Date.now()-30*DAY,peso:81},{id:'m1',date:Date.now()-2*DAY,peso:80});
+const prog=generateProgram({goal:'musculo',days:3,minutes:60,level:LEVELS[1]||1,priorities:[],equip:S.settings.equip});
+prog.forEach(d=>S.routines.push(newRoutine({name:d.name,items:d.items,pandaria:true,goal:'musculo',source:'pandaria'})));
+S.plan={days:[1,3,5],order:S.routines.map(r=>r.id)};
+for(let k=0;k<6;k++){ const r=S.routines[k%S.routines.length]; const end=Date.now()-(1+k*2)*DAY;
+  const items=r.items.map(it=>{const ex=getEx(it.exId); return {exId:it.exId,note:'',sets:it.sets.filter(s=>s.t!=='c').map(s=>ex.mode==='t'?{t:'n',time:30,done:true}:{t:'n',kg:ex.mode==='p'?40+k:null,reps:10,done:true,rir:2})};});
+  const s={id:'s'+k,routineId:r.id,routineName:r.name,start:end-3600000,end,intensity:7,checkin:null,items}; s.vol=sessionVolume(s); s.prs=[]; S.sessions.push(s); }
+save&&save(); render();`);
+await espera(300);
+const NULOS = {en: new Map(), pt: new Map()}; let SITIO = '';
+w.__nulo = (l, t) => { const x = String(t).replace(/\s+/g, ' ').trim(); if (x.length > 3 && /[a-záéíóú]/i.test(x) && !NULOS[l].has(x)) NULOS[l].set(x, SITIO); };
+w.eval(`for (const l of ['en','pt']){ const T=TR[l], f=T.tr; T.tr=t=>{ const r=f(t); if(r==null) window.__nulo(l,t); return r; }; }`);
+const sesId = w.eval('S.sessions[0].id'), rId = w.eval('S.routines[0].id');
+const ES_EN = /[ñ¿¡]|(?<![A-Za-zÀ-ÿ-])(de|del|el|los|las|tu|tus|con|para|una|que|por|más|sin|hoy|semana|días|también|aquí|cómo|qué|entreno|entrenos|ejercicio|ejercicios|comida|agua|ajustes|añadir|quitar|foto)(?![A-Za-zÀ-ÿ-])/i;
+const ES_PT = /[ñ¿¡]|(?<![A-Za-zÀ-ÿ-])(del|los|hoy|aquí|también|ahora|qué|cómo|entreno|entrenos|ejercicio|ejercicios|pesas|añadir|quitar|tus|mañana|pierna|piernas|espalda|hombro|hombros)(?![A-Za-zÀ-ÿ-])/i;
+const textos = root => { const out = []; const it = w.document.createTreeWalker(root, 4); let n; while ((n = it.nextNode())){ const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (t.length > 2 && !/^[\d\s.,:%+\-–—/·×()kgcmlbs]+$/i.test(t)) out.push(t); } return out; };
+const PANT = {exercise: {id: 'sentadilla'}, routine: {id: rId}, session: {id: sesId}, summary: {id: sesId}, workout: null, editor: {id: rId}};
+const hall = {en: new Map(), pt: new Map()}, fallos = [];
+for (const lang of ['es', 'en', 'pt']){
+  w.eval(`A.setLang('${lang}')`); await espera(30);
+  const sitios = [];
+  for (const t of w.eval(`JSON.stringify([...document.querySelectorAll('#nav [data-a="tab"]')].map(b=>b.dataset.v))`) ? JSON.parse(w.eval(`JSON.stringify([...document.querySelectorAll('#nav [data-a="tab"]')].map(b=>b.dataset.v))`)) : []) sitios.push(['tab', t]);
+  for (const s of JSON.parse(w.eval('JSON.stringify(Object.keys(SCREENS))'))) sitios.push(['scr', s]);
+  for (const [tipo, k] of sitios){
+    if (PANT[k] === null) continue;
+    const n0 = errs.length; SITIO = `${tipo}:${k}`;
+    try{
+      w.eval(`MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();`);
+      if (tipo === 'tab') w.eval(`A.tab(${JSON.stringify(k)})`); else w.eval(`openLayer(${JSON.stringify(k)}, ${JSON.stringify(PANT[k] || {})})`);
+    }catch(e){ errs.push(e.message); }
+    await espera(5);
+    if (errs.length > n0) fallos.push(`${lang} ${tipo}:${k} → ${errs.slice(n0).join(' | ').slice(0, 200)}`);
+    if (lang === 'es') continue;
+    const root = tipo === 'tab' ? w.document.querySelector('#view') : w.document.querySelector('#layers .layer:last-child');
+    if (!root) continue;
+    for (const t of textos(root)) if ((lang === 'en' ? ES_EN : ES_PT).test(t)){ const m = hall[lang]; if (!m.has(t)) m.set(t, `${tipo}:${k}`); }
+  }
+}
+// Pantallas que solo se abren con datos de un elemento concreto (en la app siempre los llevan)
+const CON_DATOS = new Set(['editor','wizGrupo','wizPandaria','intervals','contacto','cardio','tpl','plan','alimNuevo','receta','photoCmp','retoNuevo','mpDia']);
+// Textos que se escriben igual en otro idioma o que son nombres propios
+const IGUAL = [/^Español$/, /pão de queijo/, /Y-T-W/, /^(www\.|doi\.org)/];
+const err = fallos.filter(f => !CON_DATOS.has(f.split(' ')[1].split(':')[1]));
+const quedan = {};
+for (const l of ['en','pt']) quedan[l] = [...hall[l]].filter(([t]) => !IGUAL.some(rx => rx.test(t)));
+if (err.length || quedan.en.length || quedan.pt.length){
+  console.log(`✗ ${err.length} pantalla(s) con error, ${quedan.en.length} texto(s) en español en inglés y ${quedan.pt.length} en portugués`);
+  err.forEach(f => console.log('  error', f)); for (const l of ['en','pt']) quedan[l].forEach(([t,d]) => console.log(`  ${l} [${d}] «${(t.match(l==='en'?ES_EN:ES_PT)||[''])[0]}» ${t.slice(0,140)}`));
+  process.exit(1);
+}
+console.log('✓ Todo correcto'); process.exit(0);

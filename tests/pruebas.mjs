@@ -1094,6 +1094,10 @@ if (fs.existsSync(COPIA07)) {
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./ejercicios-revision.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:300000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('1.12: revisión de ejercicios: todas las fichas se abren en es/en/pt, técnicas propias válidas y cada texto con su traducción exacta', /✓ Todo correcto/.test(out), out.split('\n').slice(-8).join(' | ').slice(0,600)); }
+  // 1.12 · recorrido de idiomas: todas las pestañas y pantallas en es/en/pt sin errores ni textos en español en inglés o portugués
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./idiomas-recorrido.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:400000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('1.12: recorrido de idiomas: pestañas y pantallas sin errores y sin español en inglés ni portugués', /✓ Todo correcto/.test(out), out.split('\n').slice(0,10).join(' | ').slice(0,700)); }
   // 1.11 · música de PandarIA
   { const L=JSON.parse(fs.readFileSync(new URL('../www/musica/t0/lista.json', import.meta.url),'utf8')).canciones;
     const faltan=L.filter(x=>!fs.existsSync(new URL('../www/'+x.f, import.meta.url))).map(x=>x.f);
