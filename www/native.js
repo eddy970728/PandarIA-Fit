@@ -1061,7 +1061,7 @@
     if (c && s.on && s.useInPandaria && isPrem() && HD.steps7){
       const f = HD.steps7 >= 12000 ? 1.08 : HD.steps7 >= 9000 ? 1.04 : HD.steps7 < 4000 ? 0.96 : 1;
       if (f !== 1){ c.tdee = Math.round(c.tdee * f); c.kcal = Math.round(c.kcal * f / 10) * 10; c.carbs = Math.max(0, Math.round((c.kcal - c.prot * 4 - c.fat * 9) / 4)); }
-      c.notes.push(`Ajustado con tus pasos de Health Connect (media de ${HD.steps7.toLocaleString(window.LOC?LOC():'es')} al día).`);
+      { const m = HD.steps7.toLocaleString(window.LOC?LOC():'es'); c.notes.push(tx(`Ajustado con tus pasos de Health Connect (media de ${m} al día).`, `Adjusted with your Health Connect steps (average of ${m} a day).`, {pt:`Ajustado com seus passos do Health Connect (média de ${m} por dia).`})); }
     }
     return c;
   };
