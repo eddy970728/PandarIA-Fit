@@ -217,3 +217,20 @@ Pesos muertos (convencional, rumano con barra, con mancuernas y en Smith, sumo, 
 ### Para que Eddy lo mire en vídeo
 
 1. **Puente con talones lejos:** la animación casi no sube la cadera y los pies parecen cerca del cuerpo, como un puente normal. Los pasos ya dicen talones lejos; quizá haga falta una animación propia.
+
+## Lote 7 · Core: abdomen, oblicuos y lumbar (56 ejercicios) · 2 dic 2026 · rama `revision-ejercicios`
+
+**Resultado:** 52 correctos y 4 corregidos. Ninguno necesita vídeo: las animaciones de los 4 coinciden con los pasos nuevos. Los pasos generales de core («activa el abdomen, respira controlado, cuida la zona lumbar») sirven para todos los demás. Las pruebas pasan sin cambios en las rutinas.
+
+### Qué se corrigió
+
+| Ejercicio | Qué cambió | Fuentes |
+|---|---|---|
+| Hiperextensiones (`hiperextensiones`) | Mostraba los pasos del peso muerto («mantén la carga pegada al cuerpo»). Pasos propios: apoyo bajo la cadera, bajar con la espalda recta y subir solo hasta la línea recta. | [Muscle & Strength](https://www.muscleandstrength.com/exercises/weighted-hyperextension), [Fitness Volt](https://fitnessvolt.com/45-degree-hyperextension/) |
+| Escaladores (`mountain_climbers`) | Mostraba los pasos generales de cardio («calienta 3 a 5 minutos»). Pasos propios en plancha alta: rodilla al pecho y cadera baja. | Técnica estándar en plancha alta |
+| Lanzamiento de balón al suelo (`balon_suelo`) | Pasos de cardio. Pasos y consejo propios: balón que no rebote y recogerlo con la espalda recta. | [ACE](https://www.acefitness.org/resources/everyone/exercise-library/182/overhead-slams/), [IDEA](https://www.ideafit.com/?p=2630663) |
+| Giros rusos (`russian_twist`) | El consejo solo decía «pies elevados para más dificultad». Ahora explica la técnica: torso inclinado atrás, espalda recta y girar desde el tronco. | [Greatist](https://www.greatist.com/move/core-exercises-medicine-ball) |
+
+### Correctos sin cambios (52)
+
+Planchas (normal, lateral, con toques y con peso), crunches (suelo, bicicleta, polea, máquina, declinado, fitball e inverso), elevaciones de piernas y rodillas (tumbado, colgado y en silla romana), pies a la barra, limpiaparabrisas, V-ups, hollow hold, dead bug, bird dog, superman, L-sit, bandera del dragón, ruedas abdominales (rueda y barra), Pallof (polea y banda), leñadores (alto y bajo), rotación landmine, rotación de torso en máquina, inclinación lateral, paseo de maleta, lanzamiento lateral a la pared, extensión lumbar en máquina, gato-vaca, posturas de yoga (niño, cobra, triángulo, torsión supina y barco) y los 9 de pilates (hundred, roll up, círculos, tijeras, natación, sierra, una pierna, rodar y teaser).
