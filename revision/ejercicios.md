@@ -189,3 +189,31 @@ Curl con barra, con mancuernas, martillo, concentrado, en polea, predicador (má
 ### Correctos sin cambios (32)
 
 Sentadilla con barra, frontal, goblet (mancuerna y kettlebell), con peso corporal, sentarse y levantarse, hack, con banda, en Smith, frontal en Smith, péndulo, en V, con cinturón, landmine y Zercher; extensión de cuádriceps (máquina, a una pierna y en polea); zancadas (con mancuernas, sin peso, en Smith, caminando con barra y con mancuernas); sentadilla búlgara (con mancuernas, sin peso y en Smith); peso muerto con barra hexagonal; estiramientos de cuádriceps y de flexor de cadera; y las posturas de yoga Guerrero I, Guerrero II y Silla.
+
+## Lote 6 · Glúteos e isquios (53 ejercicios) · 2 dic 2026 · rama `revision-ejercicios`
+
+**Resultado:** 39 correctos y 14 corregidos. De los corregidos, 1 necesita además que Eddy mire la animación. Incluye lo que quedó pendiente del lote 2: la arrancada y la cargada con kettlebell ya tienen sus pasos propios. Las rutinas automáticas no cambian (pruebas y evaluación estadística iguales).
+
+### Qué se corrigió
+
+| Ejercicio | Qué cambió | Fuentes |
+|---|---|---|
+| Swing con kettlebell (`kb_swing`) | Mostraba los pasos del peso muerto («mantén la carga pegada al cuerpo»), pero en el swing la pesa sale hacia delante hasta el pecho. Pasos propios: la cadera lanza la pesa y los brazos van relajados. | [Steve Cotter, IKFF](https://na.eventscloud.com/file_uploads/6026fcde1a7d871a17a689da858a8afa_121-IntroductoryKettlebellsforGeneralFitnessSteveCotter.pdf), [Human Kinetics](https://us.humankinetics.com/blogs/excerpt/classic-kettlebell-lifts) |
+| Cargada con kettlebell (`kb_clean`) | Pasos del peso muerto. Pasos y consejo propios: como un swing, pero la pesa va pegada al cuerpo y se mete la mano para que ruede hasta el antebrazo sin golpear. | [Human Kinetics](https://us.humankinetics.com/blogs/excerpt/classic-kettlebell-lifts), [Garage Gym Reviews](https://www.garagegymreviews.com/kettlebell-clean), [MasterClass](https://www.masterclass.com/articles/kettlebell-clean-exercise-guide) |
+| Arrancada con kettlebell (`kb_snatch`) | Pasos del peso muerto. Pasos propios hasta terminar con el brazo estirado arriba. | [Human Kinetics](https://us.humankinetics.com/blogs/excerpt/classic-kettlebell-lifts) |
+| Curl nórdico y nórdico asistido en máquina (`curl_nordico`, `nordico_maquina`) | Mostraban los pasos de la máquina de curl femoral («cadera fija, lleva los talones al glúteo»). Pasos propios: de rodillas con los tobillos sujetos, cuerpo recto y bajar lo más lento posible. | [NSCA, Exercise Technique Manual](https://uk.humankinetics.com/blogs/excerpt/nordic-hamstring-curl), [Universidad de Calgary](https://ucalgary.ca/shred-injuries/all-sports/soccer/nordic-hamstring-curl-reverse-start) |
+| Glute-ham raise (`glute_ham`) | Igual que el anterior. Pasos propios en el banco GHD. | [NSCA](https://uk.humankinetics.com/blogs/excerpt/nordic-hamstring-curl) |
+| Puente con talones lejos (`puente_isquios`) | Mostraba los pasos del curl femoral en máquina. Pasos propios de puente con los talones lejos. **Animación para revisar** (ver abajo). | Variante estándar del puente para isquios |
+| Patada de glúteo en cuadrupedia (`patada_gluteo`) | Mostraba los pasos del puente («pies firmes… empuja con los talones»). Pasos propios en cuadrupedia: espalda plana y sin arquear para subir más. | [Livestrong](https://livestrong.com/article/545071-donkey-kick-exercises), [Muscle & Strength](https://www.muscleandstrength.com/exercises/glute-kick-back.html) |
+| Patada en polea, en máquina y extensión en multicadera | Pasos del puente. Pasos propios de pie: agarrado a la máquina, llevar la pierna atrás con el glúteo, sin balancear el torso. | [Muscle & Strength](https://www.muscleandstrength.com/exercises/glute-kick-back.html) |
+| Saltos de patinador (`skater`) | Mostraba los pasos generales de cardio. Pasos propios: salto lateral y caída estable sobre una pierna. | Técnica estándar de saltos laterales |
+| Hiperextensión 45° para glúteo (`hiper_gluteo`) | Pasos del puente. Pasos y consejo propios: apoyo justo debajo de la cadera, espalda alta algo redondeada y no pasar de la línea recta. | [Fitwill](https://fitwill.app/exercise/9314/45-degree-hip-extension-glute-focused-version-2/), [Muscle & Strength](https://www.muscleandstrength.com/node/49069) |
+| Hiperextensión inversa (`hiper_inversa`) | Pasos del puente. Pasos propios: tumbado boca abajo y elevar las piernas hasta la línea del cuerpo. | Técnica estándar de la hiperextensión inversa |
+
+### Correctos sin cambios (39)
+
+Pesos muertos (convencional, rumano con barra, con mancuernas y en Smith, sumo, a una pierna, con kettlebell, piernas rígidas y rack pull), buenos días, pull through; curl femoral (tumbado, sentado, de pie, arrodillado, a una pierna, en polea, con toalla y con fitball); puentes de glúteo (normal y a una pierna), hip thrust (barra, mancuerna, máquina, Smith y a una pierna), frog pumps; zancada inversa (sin peso y con barra), sentadilla hack inversa y sentadilla al cajón; movilidad 90/90; estiramientos de isquios y de glúteo; posturas de yoga Perro boca abajo, Puente, Paloma y Pinza; y el puente de hombros de pilates.
+
+### Para que Eddy lo mire en vídeo
+
+1. **Puente con talones lejos:** la animación casi no sube la cadera y los pies parecen cerca del cuerpo, como un puente normal. Los pasos ya dicen talones lejos; quizá haga falta una animación propia.
