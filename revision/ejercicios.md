@@ -139,3 +139,30 @@ Dos resultados guardados de las pruebas cambiaron por esto: `plan_musculo_3d` y 
 ### Para que Eddy lo mire en vídeo
 
 1. **Remo renegado:** usa la animación de la plancha con toques de hombro (sin mancuernas y sin remo). La ficha y los pasos ya están bien; hacerle una animación propia queda pendiente, junto con la de las flexiones hindúes.
+
+## Lote 4 · Bíceps y tríceps (44 ejercicios) · 2 dic 2026 · rama `revision-ejercicios`
+
+**Resultado:** 34 correctos y 10 corregidos. Ninguno necesita que Eddy mire la animación: las 8 animaciones de los ejercicios corregidos coinciden con la técnica nueva. Las rutinas automáticas no cambian (pruebas y evaluación estadística iguales que en main, salvo la mejora del lote 1).
+
+### Qué se corrigió
+
+| Ejercicio | Qué cambió | Fuentes |
+|---|---|---|
+| Press de banca agarre cerrado (`press_cerrado`) y Flexiones diamante (`flexiones_diamante`) | La ficha mostraba los pasos del press de pecho, con «codos a unos 45°» y el error «codos abiertos a 90°». En el agarre cerrado los codos van pegados al cuerpo. Pasos propios. Secundario: se añade hombros (deltoides anterior). | [ACE](https://acefitness.org/resources/everyone/exercise-library/311/close-grip-bench-press), [NASM](https://www.nasm.org/resource-center/exercise-library/close-grip-bench-press) |
+| Curl isométrico con toalla (`curl_toalla`) | La ficha decía «baja lento hasta estirar», pero es un ejercicio de aguantar sin moverse. Pasos propios: pisar la toalla, codos a 90°, tirar y aguantar respirando. | [Fitness Volt](https://fitnessvolt.com/how-to-isometric-biceps-holds/), [BarBend](https://barbend.com/?p=88499) |
+| Curl en polea alta (`curl_polea_alta`) | La ficha decía «codos pegados a los costados», y aquí los brazos van en cruz a la altura de los hombros. Pasos propios. | [MuscleWiki](https://musclewiki.com/de-de/exercises/biceps/cables/2) |
+| Curl arrastre (`curl_arrastre`) | La ficha decía «codos pegados a los costados», y en este curl los codos van hacia atrás mientras la barra roza el cuerpo. Pasos propios. | [Bodybuilding.com](https://www.bodybuilding.com/exercises/detail/view/name/drag-curl) |
+| Fondos en banco o silla (`fondos_banco`) | La ficha mostraba los pasos de la extensión con mancuerna («codos apuntando en una dirección»). Pasos propios y consejo más claro: manos junto a la cadera, codos hacia atrás, hasta unos 90° sin encoger los hombros. | [NASM](https://www.nasm.org/resource-center/exercise-library/bench-dips) |
+| Fondos en paralelas, tríceps (`fondos_triceps`) | Igual que el anterior. Pasos propios con el torso casi vertical y los codos pegados (inclinarse pasa el trabajo al pecho). | [Fitness Volt](https://fitnessvolt.com/chest-dips-vs-triceps-dips/), [BarBend](https://barbend.com/dips/) |
+| Fondos sentado en máquina (`fondos_sentado_maq`) | La ficha mostraba los pasos del press de pecho tumbado. Pasos propios: espalda apoyada, codos hacia atrás, empujar hacia abajo. Secundario: se añade hombros. | [elitefts](https://www.elitefts.com/education/exercise-index/elitefts-triceps-training-techniques-with-dave-tate/), [Western University](https://uwo.ca/campusrec/orientation/equipment_guides/biceps_and_triceps.html) |
+| Press JM (`press_jm`) | El consejo («mezcla de press cerrado y press francés») no decía cómo hacerlo. Ahora: agarre al ancho de hombros, bajar hacia la barbilla adelantando los codos hasta que el antebrazo toque el bíceps. | [elitefts, JM Blakely](https://elitefts.com/blogs/training/how-to-perform-the-jm-press-a-step-by-step-guide-from-the-inventor), [Catalyst Athletics](https://catalystathletics.com/exercise/801/JM-Press/) |
+| Estiramiento de tríceps (`est_triceps`) | «Mano a la espalda» era ambiguo (no decía que el brazo va arriba). Ahora: brazo arriba, codo doblado, la otra mano empuja el codo. | Estiramiento estándar de tríceps por encima de la cabeza |
+
+### Correctos sin cambios (34)
+
+Curl con barra, con mancuernas, martillo, concentrado, en polea, predicador (máquina, barra Z y mancuerna), inclinado, con banda, con barra Z, en máquina, con cuerda, martillo en polea, bayesiano, araña, Zottman, martillo cruzado y con peso corporal; extensión de tríceps en polea, con cuerda, a una mano con agarre inverso, sobre la cabeza (mancuerna y polea), cruzada, con banda, en máquina y con peso corporal; patada (mancuerna y polea); press francés (barra, barra Z y mancuernas) y press Tate ([Catalyst Athletics](https://catalystathletics.com/exercise/909/Tate-Press)).
+
+### Pruebas nuevas
+
+- `tests/ejercicios-revision.mjs` (entra en `tests/pruebas.mjs`): abre las 396 fichas en español, inglés y portugués; exige músculos y patrones válidos, que cada técnica propia apunte a un ejercicio y una técnica que existen, y que cada consejo y cada paso tenga su **traducción exacta**. Hace falta así porque la app, si no encuentra la frase exacta, pone la más parecida, que puede ser la de otro paso. Comprobado con una frase inventada: la prueba la detecta.
+- Al pasarla a todo lo anterior apareció un fallo viejo: el nombre «Sentadilla» no tenía traducción exacta al inglés (28 ejercicios). Corregido.

@@ -1090,6 +1090,10 @@ if (fs.existsSync(COPIA07)) {
     const k=n=>R.find(x=>x.nombre.startsWith(n))||{};
     comprobar('1.10.1: Drive en Android renueva el acceso sin cerrar la sesión cuando el ID de Google caduca (1 h)', k('token caducado').out==='A2' && k('token caducado').sigueDentro && k('al abrir').out==='A2', JSON.stringify(R).slice(0,300));
     comprobar('1.10.1: Drive en Android sin red no pierde la sesión; sin sesión pide entrar', /network/.test(k('sin red').out) && k('sin red').sigueDentro && k('nunca').out===null, JSON.stringify(R).slice(0,300)); }
+  // 1.12 · revisión de ejercicios: todas las fichas en es/en/pt, técnicas propias válidas y traducción exacta de cada texto
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./ejercicios-revision.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:300000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('1.12: revisión de ejercicios: todas las fichas se abren en es/en/pt, técnicas propias válidas y cada texto con su traducción exacta', /✓ Todo correcto/.test(out), out.split('\n').slice(-8).join(' | ').slice(0,600)); }
   // 1.11 · música de PandarIA
   { const L=JSON.parse(fs.readFileSync(new URL('../www/musica/t0/lista.json', import.meta.url),'utf8')).canciones;
     const faltan=L.filter(x=>!fs.existsSync(new URL('../www/'+x.f, import.meta.url))).map(x=>x.f);
