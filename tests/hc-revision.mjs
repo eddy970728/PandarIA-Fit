@@ -84,5 +84,17 @@ if (CODIGO){
   ok('v3: un código alterado no vale', w2.eval('isPremium()') === false);
   ok('v3: sin errores', !errs.length, errs.join(' | '));
 }
+// Con Premium (código v3) y datos de Health Connect, el Estado del día se abre desde el panel y nombra el pulso en reposo y el sueño
+if (CODIGO){
+  const {w, errs} = await app('en', {pasos: 5000, restingHeartRate: [[10, 66], [34, 58], [58, 58], [82, 59], [106, 58]], sleep: [[3, 300], [27, 430]], heartRateVariability: [[9, 50]]});
+  w.eval(`A.pfRegalo()`); await espera(300); w.document.querySelector('#pfcode').value = CODIGO; w.eval('A.pfActivate()'); await espera(800);
+  w.eval('LAYERS.length=0; renderLayers(); A.hcConnect()'); await espera(300); await pulsa(w, '.modal [data-a="cbm"]'); await espera(600);
+  w.eval('A.hcMenu()'); await espera(600);
+  ok('Premium: el panel tiene la fila del Estado del día sin candado', !!w.document.querySelector('#layers .layer:last-child [data-a="estadoVer"]') && !/State of the day 🔒/.test(w.document.querySelector('#layers .layer:last-child').textContent));
+  await pulsa(w, '#layers .layer:last-child [data-a="estadoVer"]'); await espera(400);
+  const t = w.document.querySelector('#layers .layer:last-child').textContent.replace(/\s+/g, ' ');
+  ok('Premium: el Estado del día usa el pulso en reposo y el sueño de Health Connect', /heart rate \d+ bpm above your average/i.test(t) && /you slept 5 h 00/i.test(t), t.slice(0, 220));
+  ok('Premium: sin errores', !errs.length, errs.join(' | '));
+}
 console.log(res.join('\n')); console.log(fallos ? `\n${fallos} fallos` : '\nTodo bien');
 process.exit(fallos ? 1 : 0);
