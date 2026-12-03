@@ -528,6 +528,44 @@ US62|Avena caliente con manzana y canela|oatmeal|cereal|1|20038:50,01077:250,090
 US63|Sándwich de pavo|turkey sandwich|preparado|1|18075:70,07046:80,01042:20,11253:15,11529:40,02046:8|1 porción:233
 US64|Corn chowder|sopa de choclo|preparado|6|11168:600,11367:300,10860:60,11282:100,11143:60,01077:500,01053:100,01001:20,06194:500,02047:4|1 porción:374
 US67|Biscuits and gravy|bisquets con salsa de salchicha|preparado|4|20081:300,18369:15,01145:110,01088:240,10220:250,01077:500,02030:2,02047:5|1 porción:356
+US69|Relleno de pan de maíz para pavo|cornbread stuffing,dressing|preparado|12|18023:400,11291:80,10860:60,09298:150,06194:600,02047:3|1 porción:108
+US70|Panqueques de banana de 2 ingredientes|panqueques de plátano y huevo|dulce|2|09040:120,01123:50,02010:1|1 porción:86
+US71|Tostada de batata|sweet potato toast|preparado|5|11507:400|1 porción:80
+US72|Garbanzos asados crujientes|roasted chickpeas|snack|4|16057:500,04053:26,02047:2,02028:2|1 porción:132
+US73|Batido verde de julio|batido de espinaca, naranja y banana|bebida|4|11457:30,09209:240,01077:240,09040:150,01116:120|1 porción:195
+US74|Ensalada César de kale|kale caesar salad|preparado|4|11233:300,11821:100,04025:60,09152:30,01032:10,02046:15,11215:6,15002:5|1 porción:132
+US75|Ensalada de sandía y tomate|watermelon tomato salad|preparado|4|11529:300,09326:300,02044:10,01026:60,09152:15,04053:13,02047:2|1 porción:175
+US76|Ensalada de repollo confeti|coleslaw de manzana con yogur|preparado|6|09206:15,09003:180,11109:400,11282:60,11821:120,09298:30,04025:15,01118:120,02046:5,02028:1|1 porción:158
+US77|Pasta con salsa de tomate fresco|pasta integral con tomate fresco|preparado|6|20125:1100,11529:1100,04053:39,11215:10,11282:150,19334:25,11546:60,02042:1,02044:8,02027:1,02004:1,02047:3|1 porción:416
+US78|Pasta con champiñones|mushroom pasta|preparado|4|20125:550,01001:28,04053:26,11260:450,11215:18,01032:50,11297:5,02047:3|1 porción:282
+US79|Fideos con salsa de maní|peanut noodles|preparado|4|20125:400,16398:130,16123:45,11215:6,09152:30,19334:12,11216:6,04058:5,11821:100,11124:60,11291:20|1 porción:204
+US81|Pizzas de zucchini|zucchini pizza bites|snack|4|11477:300,02027:1,06931:120,01026:60,04053:5|1 porción:122
+US82|Carne con brócoli casera|beef and broccoli|preparado|4|20027:24,23611:450,16123:60,06008:60,19334:12,11215:10,11216:6,04060:26,11090:350,11282:60,11291:20|1 porción:270
+US83|Pescado al horno con limón, judías verdes y tomate|sheet pan fish|preparado|4|15261:450,11052:225,11529:200,04053:10,11297:8,09150:100,02047:3|1 porción:249
+US84|Verduras crujientes al horno|oven fried vegetables|preparado|4|11011:225,20081:60,01123:100,01077:60,20022:140,02047:5,02028:2|1 porción:148
+US85|Ensalada de arroz, lentejas y pollo con moras|ensalada de arroz integral y pollo|preparado|5|20037:400,16070:200,05062:450,04053:55,11291:60,02053:30,09042:300,11591:70,11081:225,12155:60,02047:3|1 porción:371
+US86|Salteado Tex-Mex de tofu|tofu scramble tex mex|preparado|4|04060:15,16426:400,02009:4,02014:2,02047:2,11477:150,11168:110,11291:40,01025:60,11165:5,06164:120|1 porción:227
+US87|Empanaditas de fruta en tortilla|fruit tortilla pies|dulce|4|18364:160,09003:300,19334:20,09152:15,20027:12,01077:30,19335:8|1 porción:136
+US88|Pimientos rellenos de huevo y verduras|pimientos con huevo al horno|preparado|6|04053:13,11215:5,11282:40,11821:500,11233:70,11260:70,01123:300,01009:60,02047:3|1 porción:177
+US89|Sopa de cosecha de invierno|sopa de calabaza, kale y frijoles|preparado|6|04053:26,11282:150,11215:10,11485:450,11233:340,06194:1300,16050:250,02042:1,01032:20,02047:3|1 porción:425
+US90|Crema de coliflor|sopa crema de coliflor|preparado|4|04053:26,11282:150,11215:10,11135:600,06194:480,01085:360,11297:5,02047:3|1 porción:408
+US91|Pollo con papas y coles de Bruselas en bandeja|sheet pan chicken|preparado|4|11367:450,11098:450,05062:450,04053:40,11215:15,02036:1,02047:3|1 porción:352
+US93|Papas rellenas con carne molida|loaded baked potatoes|preparado|2|11674:500,01001:28,04060:13,11282:20,11215:3,23572:225,02014:2,01009:60,01056:60,11291:10,02047:3|1 porción:462
+US94|Pastel de carne y cebolla|beef and onion pie|preparado|8|04053:13,11282:150,11215:3,13420:450,20081:320,06194:240,06971:30,16123:15,01123:50,01001:225,19335:4,02047:6|1 porción:188
+US95|Medallones de res con salsa de queso azul|steak with blue cheese sauce|preparado|2|23601:450,04060:13,01001:14,20081:8,01077:240,01004:57,10860:30,02047:3|1 porción:408
+US96|Chop suey de res|beef chop suey|preparado|4|23601:450,11109:90,11135:100,11090:90,11282:150,11215:6,11821:100,16123:45,06176:30,04058:13,04060:40,20027:8|1 porción:280
+US97|Costillas de res con salsa Cabernet|beef ribs cabernet|preparado|6|13826:1200,02028:2,19334:8,02047:5,06150:250,14096:120,19296:85|1 porción:278
+US98|Lomo relleno de portobellos|tenderloin relleno|preparado|8|23601:1130,01001:28,11265:340,11215:10,02036:1,02027:1,14106:30,12061:30,11246:100,11282:30,02046:30,04053:26,06971:15,02047:6|1 porción:222
+US99|Bife New York con mantequilla de ajo asado|steak con mantequilla de ajo|preparado|2|23611:600,11215:60,04053:20,02042:1,01001:42,02046:5,06971:5,02047:4|1 porción:368
+US107|Pastel de brisket|brisket pot pie|preparado|6|01001:28,11282:150,11124:120,11215:3,11305:80,13370:450,06008:480,20027:15,18334:300,01123:50,02047:4|1 porción:280
+US111|Ensalada de rúcula, pera y brisket|arugula pear brisket salad|preparado|8|13370:1000,11959:80,09252:350,01004:115,12087:140,19297:60,02047:15,19334:20,02028:14|1 porción:224
+US112|Meatloaf ahumado envuelto en tocino|smoked meatloaf|preparado|8|23572:900,10860:450,11282:100,11333:100,18079:85,01123:100,06150:120,02047:5|1 porción:232
+US113|Costillas de cerdo con barbacoa de manzana|spare ribs bbq|preparado|6|10089:1000,09016:240,02053:75,02047:15,02009:4,19334:30,02014:4,02030:3,11935:240,02046:15,06971:15|1 porción:274
+US115|Chuletero de cerdo ahumado con salsa de arándanos|pork rib chops con arándanos|preparado|6|10038:900,09016:120,02047:15,16123:15,11216:6,02004:1,09050:150,19296:85,09003:180,14037:30|1 porción:250
+US116|Meatloaf de cerdo a la barbacoa|pork meatloaf bbq|preparado|10|18069:300,01077:240,10220:1360,07019:200,02047:15,02027:2,02042:2,11297:15,11282:300,02046:30,06971:15,01123:150,18079:120,11935:240,19334:200,02053:120|1 porción:331
+US117|Bocados de chuleta con maple y piña|pork chop bites maple|preparado|6|10038:450,04053:13,02047:3,19353:320,02028:14,02036:1,09266:400,10860:225|1 porción:238
+US118|Lomito de cerdo a la tabla con salsa de mango|pork tenderloin plank|preparado|6|10060:900,04053:13,02047:6,02042:1,09176:400,09159:30,04058:7|1 porción:226
+US119|Blondies|brownies blancos|dulce|16|01001:170,19334:220,01123:100,20081:190,18369:5,02047:2,19120:150|1 porción:52
 UY01|Asado de tira a la parrilla|asado,tira de asado,costillar|preparado|4|13826:800,02047:8|1 porción:202
 UY02|Vacío a la parrilla|vacío asado,vacío,falda|preparado|4|23654:800,02047:8|1 porción:202
 UY03|Puchero uruguayo|puchero,puchero criollo|preparado|6|23602:600,07019:150,07005:100,11486:400,11168:300,11367:500,11507:300,11125:200,11109:200,02047:6|1 porción:459

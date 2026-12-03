@@ -51832,6 +51832,4961 @@
    ]
   },
   {
+   "id": "US68",
+   "nombre": "Pavo de Acción de Gracias",
+   "sin": "pavo asado,thanksgiving turkey",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Unta el pavo con aceite (o la versión clásica: mantequilla con ajo machacado y sal) y salpimiéntalo.",
+    "Rellena la cavidad con manzanas en trozos y pon apio y cebolla alrededor, dentro de una bolsa de asar.",
+    "Ásalo unas 2 horas y media, tapando con aluminio la última hora.",
+    "Déjalo reposar 20 minutos antes de trincharlo. Con los jugos reducidos se hace la salsa gravy."
+   ],
+   "variantes": {
+    "horno_electrico": "170 °C, 2 horas y media para un pavo de 6 kg.",
+    "horno_gas": "170 °C, unas 3 horas, girando la bandeja.",
+    "parrilla": "Calor indirecto con tapa, unos 11 minutos por libra."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11143",
+     "nombre": "Apio",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "pavo entero asado (carne sin hueso)",
+     "gramos": 3000.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 3535,
+   "racion_g": 295,
+   "macros_pendientes": "Faltan en la base: pavo entero asado (carne sin hueso)",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": []
+  },
+  {
+   "id": "US69",
+   "nombre": "Relleno de pan de maíz para pavo",
+   "sin": "cornbread stuffing,dressing",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "guarnicion"
+   ],
+   "pasos": [
+    "Rehoga la panceta y la cebolleta picadas.",
+    "Agrega el pan de maíz desmenuzado, las pasas y el caldo, y mezcla.",
+    "Hornea aparte en una fuente hasta que se dore por encima."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 30 minutos.",
+    "horno_gas": "180 °C, 35 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18023",
+     "nombre": "Pan de maíz",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06194",
+     "nombre": "Caldo de pollo",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1293,
+   "racion_g": 108,
+   "macros_racion": {
+    "kcal": 180,
+    "carbohidratos_g": 28.8,
+    "proteinas_g": 4.8,
+    "grasas_g": 5.5,
+    "fibra_g": 1.4,
+    "sodio_mg": 594
+   },
+   "macros_100g": {
+    "kcal": 167,
+    "carbohidratos_g": 26.8,
+    "proteinas_g": 4.4,
+    "grasas_g": 5.1,
+    "fibra_g": 1.3,
+    "sodio_mg": 551
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US70",
+   "nombre": "Panqueques de banana de 2 ingredientes",
+   "sin": "panqueques de plátano y huevo",
+   "cat": "dulce",
+   "rac": 2,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Pisa la banana hasta que parezca un pudín y mézclala con el huevo batido (más canela si quieres).",
+    "Cocina 3 cucharadas por panqueque en sartén antiadherente a fuego medio, 1 minuto por lado.",
+    "Para que salgan más gruesos, agrega 2 cucharadas de harina o avena; para más esponjosos, una pizca de polvo de hornear."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén antiadherente a fuego medio.",
+    "anafe": "Plancha a potencia media."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09040",
+     "nombre": "Banana",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 171,
+   "racion_g": 86,
+   "macros_racion": {
+    "kcal": 90,
+    "carbohidratos_g": 14.3,
+    "proteinas_g": 3.8,
+    "grasas_g": 2.6,
+    "fibra_g": 1.8,
+    "sodio_mg": 36
+   },
+   "macros_100g": {
+    "kcal": 106,
+    "carbohidratos_g": 16.7,
+    "proteinas_g": 4.5,
+    "grasas_g": 3.0,
+    "fibra_g": 2.1,
+    "sodio_mg": 42
+   },
+   "alergenos": [
+    "huevo"
+   ]
+  },
+  {
+   "id": "US71",
+   "nombre": "Tostada de batata",
+   "sin": "sweet potato toast",
+   "cat": "preparado",
+   "rac": 5,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Corta la batata a lo largo en rebanadas de 1 cm.",
+    "Hornéalas hasta que estén tiernas sin deshacerse (se guardan 4 días en la heladera).",
+    "Tuéstalas al servir y cubre con lo que quieras: mantequilla de maní y banana, aguacate con limón, ricota con miel. La ficha es solo la batata."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 15 a 20 minutos y luego tostadora.",
+    "freidora_aire": "190 °C, 12 minutos.",
+    "microondas": "No las deja crujientes; mejor horno o tostadora."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11507",
+     "nombre": "Boniato",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 400,
+   "racion_g": 80,
+   "macros_racion": {
+    "kcal": 69,
+    "carbohidratos_g": 16.1,
+    "proteinas_g": 1.3,
+    "grasas_g": 0.1,
+    "fibra_g": 2.4,
+    "sodio_mg": 44
+   },
+   "macros_100g": {
+    "kcal": 86,
+    "carbohidratos_g": 20.1,
+    "proteinas_g": 1.6,
+    "grasas_g": 0.1,
+    "fibra_g": 3.0,
+    "sodio_mg": 55
+   },
+   "alergenos": []
+  },
+  {
+   "id": "US72",
+   "nombre": "Garbanzos asados crujientes",
+   "sin": "roasted chickpeas",
+   "cat": "snack",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack"
+   ],
+   "pasos": [
+    "Enjuaga, escurre y seca muy bien los garbanzos.",
+    "Mézclalos con aceite, sal, pimienta y especias a gusto (ajo, pimentón, chile).",
+    "Ásalos, agitando la bandeja de vez en cuando, hasta que estén crujientes."
+   ],
+   "variantes": {
+    "horno_electrico": "220 °C, 30 minutos.",
+    "horno_gas": "220 °C, 35 minutos.",
+    "freidora_aire": "200 °C, 15 minutos sacudiendo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "16057",
+     "nombre": "Garbanzos cocidos",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 26.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 530,
+   "racion_g": 132,
+   "macros_racion": {
+    "kcal": 264,
+    "carbohidratos_g": 34.5,
+    "proteinas_g": 11.2,
+    "grasas_g": 9.8,
+    "fibra_g": 9.7,
+    "sodio_mg": 203
+   },
+   "macros_100g": {
+    "kcal": 199,
+    "carbohidratos_g": 26.1,
+    "proteinas_g": 8.4,
+    "grasas_g": 7.4,
+    "fibra_g": 7.3,
+    "sodio_mg": 153
+   },
+   "alergenos": []
+  },
+  {
+   "id": "US73",
+   "nombre": "Batido verde de julio",
+   "sin": "batido de espinaca, naranja y banana",
+   "cat": "bebida",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Pon la leche y el yogur en la licuadora y luego el resto: espinaca, jugo de naranja y banana congelada.",
+    "Licúa hasta que quede suave. (La receta original usa concentrado de naranja; aquí, jugo, que es menos dulce.)"
+   ],
+   "variantes": {
+    "sin_coccion": "No lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11457",
+     "nombre": "Espinaca",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09209",
+     "nombre": "Jugo de naranja envasado",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09040",
+     "nombre": "Banana",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01116",
+     "nombre": "Yogur natural entero",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 780,
+   "racion_g": 195,
+   "macros_racion": {
+    "kcal": 119,
+    "carbohidratos_g": 20.0,
+    "proteinas_g": 4.0,
+    "grasas_g": 3.1,
+    "fibra_g": 1.3,
+    "sodio_mg": 47
+   },
+   "macros_100g": {
+    "kcal": 61,
+    "carbohidratos_g": 10.3,
+    "proteinas_g": 2.0,
+    "grasas_g": 1.6,
+    "fibra_g": 0.7,
+    "sodio_mg": 24
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US74",
+   "nombre": "Ensalada César de kale",
+   "sin": "kale caesar salad",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "guarnicion"
+   ],
+   "pasos": [
+    "Bate la mayonesa, el limón, el parmesano, la mostaza, el ajo y la anchoa (opcional).",
+    "Agrega el kale sin tallos y los pimientos y mezcla para cubrir.",
+    "Queda muy bien con garbanzos asados por encima."
+   ],
+   "variantes": {
+    "sin_coccion": "No lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11233",
+     "nombre": "Kale",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15002",
+     "nombre": "Anchoas",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 526,
+   "racion_g": 132,
+   "macros_racion": {
+    "kcal": 166,
+    "carbohidratos_g": 9.8,
+    "proteinas_g": 5.0,
+    "grasas_g": 12.9,
+    "fibra_g": 3.4,
+    "sodio_mg": 257
+   },
+   "macros_100g": {
+    "kcal": 126,
+    "carbohidratos_g": 7.4,
+    "proteinas_g": 3.8,
+    "grasas_g": 9.8,
+    "fibra_g": 2.6,
+    "sodio_mg": 196
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "pescado"
+   ]
+  },
+  {
+   "id": "US75",
+   "nombre": "Ensalada de sandía y tomate",
+   "sin": "watermelon tomato salad",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "guarnicion",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Mezcla los tomates cherry por la mitad con la sandía en cubos.",
+    "Agrega albahaca, mozzarella en cubos, limón y aceite; salpimienta.",
+    "Enfría antes de servir."
+   ],
+   "variantes": {
+    "sin_coccion": "No lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09326",
+     "nombre": "Sandía",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02044",
+     "nombre": "Albahaca",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01026",
+     "nombre": "Queso mozzarella",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 13.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 700,
+   "racion_g": 175,
+   "macros_racion": {
+    "kcal": 111,
+    "carbohidratos_g": 9.2,
+    "proteinas_g": 4.5,
+    "grasas_g": 6.9,
+    "fibra_g": 1.3,
+    "sodio_mg": 293
+   },
+   "macros_100g": {
+    "kcal": 64,
+    "carbohidratos_g": 5.3,
+    "proteinas_g": 2.6,
+    "grasas_g": 3.9,
+    "fibra_g": 0.7,
+    "sodio_mg": 167
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US76",
+   "nombre": "Ensalada de repollo confeti",
+   "sin": "coleslaw de manzana con yogur",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "guarnicion"
+   ],
+   "pasos": [
+    "Mezcla la manzana en cubos con el jugo de naranja.",
+    "Agrega el repollo, la cebolla morada, el pimiento y las pasas.",
+    "Une con un aderezo de mayonesa, yogur, mostaza, pimentón y pimienta, y enfría."
+   ],
+   "variantes": {
+    "sin_coccion": "No lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09206",
+     "nombre": "Jugo de naranja natural",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11109",
+     "nombre": "Repollo",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01118",
+     "nombre": "Yogur natural descremado",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 946,
+   "racion_g": 158,
+   "macros_racion": {
+    "kcal": 88,
+    "carbohidratos_g": 16.1,
+    "proteinas_g": 2.7,
+    "grasas_g": 2.2,
+    "fibra_g": 3.3,
+    "sodio_mg": 55
+   },
+   "macros_100g": {
+    "kcal": 56,
+    "carbohidratos_g": 10.2,
+    "proteinas_g": 1.7,
+    "grasas_g": 1.4,
+    "fibra_g": 2.1,
+    "sodio_mg": 35
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "US77",
+   "nombre": "Pasta con salsa de tomate fresco",
+   "sin": "pasta integral con tomate fresco",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Calienta el aceite con el ajo sin dorarlo, agrega orégano, tomillo, cebolla y laurel.",
+    "Carameliza el azúcar morena en el centro de la sartén y mezcla.",
+    "Suma tomate y pasta de tomate, cocina 5 minutos y luego 15 a fuego lento, tapado.",
+    "Retira el laurel, agrega albahaca y sirve sobre la pasta integral cocida."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén grande a fuego medio y luego bajo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20125",
+     "nombre": "Fideos integrales cocidos",
+     "gramos": 1100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 1100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 39.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 25.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11546",
+     "nombre": "Extracto de tomate",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02044",
+     "nombre": "Albahaca",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2498,
+   "racion_g": 416,
+   "macros_racion": {
+    "kcal": 402,
+    "carbohidratos_g": 71.6,
+    "proteinas_g": 13.6,
+    "grasas_g": 10.1,
+    "fibra_g": 10.4,
+    "sodio_mg": 219
+   },
+   "macros_100g": {
+    "kcal": 97,
+    "carbohidratos_g": 17.2,
+    "proteinas_g": 3.3,
+    "grasas_g": 2.4,
+    "fibra_g": 2.5,
+    "sodio_mg": 53
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "US78",
+   "nombre": "Pasta con champiñones",
+   "sin": "mushroom pasta",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Dora los champiñones con media mantequilla y el aceite, salpimentados, 5 minutos.",
+    "Agrega el ajo, una pizca de chile en hojuelas y el resto de la mantequilla, 1 minuto.",
+    "Suma la pasta, 3/4 de taza de agua de cocción y el queso; mezcla hasta que espese y termina con perejil."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén grande a fuego medio."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20125",
+     "nombre": "Fideos integrales cocidos",
+     "gramos": 550.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 26.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11260",
+     "nombre": "Champiñones",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 18.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1130,
+   "racion_g": 282,
+   "macros_racion": {
+    "kcal": 397,
+    "carbohidratos_g": 48.4,
+    "proteinas_g": 15.7,
+    "grasas_g": 18.4,
+    "fibra_g": 6.6,
+    "sodio_mg": 574
+   },
+   "macros_100g": {
+    "kcal": 141,
+    "carbohidratos_g": 17.1,
+    "proteinas_g": 5.5,
+    "grasas_g": 6.5,
+    "fibra_g": 2.3,
+    "sodio_mg": 203
+   },
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US79",
+   "nombre": "Fideos con salsa de maní",
+   "sin": "peanut noodles",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla la mantequilla de maní con media taza de agua tibia hasta que quede suave.",
+    "Agrega soja, ajo, limón, azúcar morena, jengibre y aceite de sésamo.",
+    "Mezcla con la pasta integral cocida, el pimiento, la zanahoria en tiras y la cebolla de verdeo."
+   ],
+   "variantes": {
+    "cocina_gas": "Solo la pasta.",
+    "sin_coccion": "La salsa no lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20125",
+     "nombre": "Fideos integrales cocidos",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16398",
+     "nombre": "Mantequilla de maní",
+     "gramos": 130.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16123",
+     "nombre": "Salsa de soja",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11216",
+     "nombre": "Jengibre fresco",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04058",
+     "nombre": "Aceite de sésamo",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 814,
+   "racion_g": 204,
+   "macros_racion": {
+    "kcal": 392,
+    "carbohidratos_g": 45.4,
+    "proteinas_g": 14.7,
+    "grasas_g": 19.9,
+    "fibra_g": 6.8,
+    "sodio_mg": 641
+   },
+   "macros_100g": {
+    "kcal": 193,
+    "carbohidratos_g": 22.3,
+    "proteinas_g": 7.2,
+    "grasas_g": 9.8,
+    "fibra_g": 3.3,
+    "sodio_mg": 315
+   },
+   "alergenos": [
+    "gluten",
+    "maní",
+    "soja",
+    "sésamo"
+   ]
+  },
+  {
+   "id": "US80",
+   "nombre": "Barras de cereal y mantequilla de maní",
+   "sin": "barritas caseras de cereal",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack",
+    "merienda"
+   ],
+   "pasos": [
+    "Tritura un poco los cereales y mézclalos con la avena.",
+    "Calienta la mantequilla, la mantequilla de maní y la miel hasta que quede suave.",
+    "Vierte sobre el cereal, presiona en un molde forrado y enfría 30 minutos; corta en 12 barras."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla pequeña a fuego bajo.",
+    "microondas": "45 a 60 segundos y batir.",
+    "horno_electrico": "Para barras más crujientes: 175 °C, 10 a 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16398",
+     "nombre": "Mantequilla de maní",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 125.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "cereal de arroz inflado",
+     "gramos": 45.0,
+     "fuente": "por añadir"
+    },
+    {
+     "id": null,
+     "nombre": "cereal de copos de maíz",
+     "gramos": 25.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 389,
+   "racion_g": 32,
+   "macros_pendientes": "Faltan en la base: cereal de arroz inflado, cereal de copos de maíz",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "gluten",
+    "maní"
+   ]
+  },
+  {
+   "id": "US81",
+   "nombre": "Pizzas de zucchini",
+   "sin": "zucchini pizza bites",
+   "cat": "snack",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack",
+    "merienda"
+   ],
+   "pasos": [
+    "Corta el zucchini en rodajas de medio centímetro, aceítalas y espolvorea condimento italiano.",
+    "Gratínalas 2 minutos por lado.",
+    "Cubre con salsa y mozzarella y gratina 1 o 2 minutos más."
+   ],
+   "variantes": {
+    "horno_electrico": "Grill, 5 a 6 minutos en total.",
+    "freidora_aire": "190 °C, 6 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11477",
+     "nombre": "Zapallito",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06931",
+     "nombre": "Salsa de tomate para pasta",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01026",
+     "nombre": "Queso mozzarella",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 486,
+   "racion_g": 122,
+   "macros_racion": {
+    "kcal": 84,
+    "carbohidratos_g": 5.0,
+    "proteinas_g": 4.7,
+    "grasas_g": 5.3,
+    "fibra_g": 1.4,
+    "sodio_mg": 231
+   },
+   "macros_100g": {
+    "kcal": 70,
+    "carbohidratos_g": 4.2,
+    "proteinas_g": 3.8,
+    "grasas_g": 4.4,
+    "fibra_g": 1.1,
+    "sodio_mg": 190
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US82",
+   "nombre": "Carne con brócoli casera",
+   "sin": "beef and broccoli",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla la carne en tiras finas con 2 cucharadas de maicena y agua.",
+    "Prepara la salsa con la maicena restante, soja, caldo, azúcar morena, ajo y jengibre.",
+    "Saltea la carne y retírala; saltea el brócoli y la cebolla 4 minutos.",
+    "Vuelve la carne, agrega la salsa y cocina 1 minuto hasta que espese. Se sirve con arroz integral."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén grande o wok a fuego medio-alto.",
+    "anafe": "Sartén bien precalentada."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 24.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23611",
+     "nombre": "Bife de chorizo",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16123",
+     "nombre": "Salsa de soja",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11216",
+     "nombre": "Jengibre fresco",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 26.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11090",
+     "nombre": "Brócoli",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1078,
+   "racion_g": 270,
+   "macros_racion": {
+    "kcal": 290,
+    "carbohidratos_g": 17.8,
+    "proteinas_g": 29.2,
+    "grasas_g": 11.6,
+    "fibra_g": 2.9,
+    "sodio_mg": 975
+   },
+   "macros_100g": {
+    "kcal": 108,
+    "carbohidratos_g": 6.6,
+    "proteinas_g": 10.8,
+    "grasas_g": 4.3,
+    "fibra_g": 1.1,
+    "sodio_mg": 362
+   },
+   "alergenos": [
+    "gluten",
+    "soja"
+   ]
+  },
+  {
+   "id": "US83",
+   "nombre": "Pescado al horno con limón, judías verdes y tomate",
+   "sin": "sheet pan fish",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Pon el pescado, las judías verdes y los tomates cherry en una bandeja aceitada.",
+    "Rocía con aceite y salpimienta.",
+    "Hornea en la rejilla baja hasta que el pescado se deshaga con un tenedor; sirve con hierbas y limón."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 15 a 17 minutos.",
+    "horno_gas": "200 °C, 18 minutos.",
+    "freidora_aire": "190 °C, 10 a 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15261",
+     "nombre": "Tilapia",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11052",
+     "nombre": "Chauchas",
+     "gramos": 225.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09150",
+     "nombre": "Limón",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 996,
+   "racion_g": 249,
+   "macros_racion": {
+    "kcal": 165,
+    "carbohidratos_g": 8.3,
+    "proteinas_g": 24.4,
+    "grasas_g": 4.7,
+    "fibra_g": 2.9,
+    "sodio_mg": 357
+   },
+   "macros_100g": {
+    "kcal": 66,
+    "carbohidratos_g": 3.3,
+    "proteinas_g": 9.8,
+    "grasas_g": 1.9,
+    "fibra_g": 1.2,
+    "sodio_mg": 143
+   },
+   "alergenos": [
+    "pescado"
+   ]
+  },
+  {
+   "id": "US84",
+   "nombre": "Verduras crujientes al horno",
+   "sin": "oven fried vegetables",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "guarnicion",
+    "snack"
+   ],
+   "pasos": [
+    "Pasa las verduras (espárragos, judías, brócoli, zanahoria…) por harina, luego por huevo batido con leche y por harina de maíz con sal, pimienta, pimentón y ajo en polvo.",
+    "Ponlas en una bandeja apenas aceitada y hornea hasta que estén doradas y crujientes."
+   ],
+   "variantes": {
+    "horno_electrico": "230 °C, 10 a 15 minutos.",
+    "freidora_aire": "200 °C, 8 a 10 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11011",
+     "nombre": "Espárragos",
+     "gramos": 225.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20022",
+     "nombre": "Harina de maíz",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 592,
+   "racion_g": 148,
+   "macros_racion": {
+    "kcal": 242,
+    "carbohidratos_g": 42.6,
+    "proteinas_g": 9.0,
+    "grasas_g": 3.8,
+    "fibra_g": 3.1,
+    "sodio_mg": 531
+   },
+   "macros_100g": {
+    "kcal": 163,
+    "carbohidratos_g": 28.8,
+    "proteinas_g": 6.0,
+    "grasas_g": 2.5,
+    "fibra_g": 2.1,
+    "sodio_mg": 359
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US85",
+   "nombre": "Ensalada de arroz, lentejas y pollo con moras",
+   "sin": "ensalada de arroz integral y pollo",
+   "cat": "preparado",
+   "rac": 5,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cocina el pollo en tiras en 2 cucharadas de aceite, 10 a 12 minutos.",
+    "Bate el resto del aceite con el vinagre.",
+    "Mezcla el arroz integral, las lentejas, la cebolla de verdeo, la remolacha, las moras y el berro con el aderezo, y cubre con el pollo y nueces."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén a fuego medio."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20037",
+     "nombre": "Arroz integral cocido",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16070",
+     "nombre": "Lentejas cocidas",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "05062",
+     "nombre": "Pechuga de pollo cruda",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09042",
+     "nombre": "Mora",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11591",
+     "nombre": "Berro",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11081",
+     "nombre": "Remolacha cocida",
+     "gramos": 225.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1853,
+   "racion_g": 371,
+   "macros_racion": {
+    "kcal": 481,
+    "carbohidratos_g": 41.5,
+    "proteinas_g": 30.0,
+    "grasas_g": 22.6,
+    "fibra_g": 9.7,
+    "sodio_mg": 321
+   },
+   "macros_100g": {
+    "kcal": 130,
+    "carbohidratos_g": 11.2,
+    "proteinas_g": 8.1,
+    "grasas_g": 6.1,
+    "fibra_g": 2.6,
+    "sodio_mg": 86
+   },
+   "alergenos": [
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US86",
+   "nombre": "Salteado Tex-Mex de tofu",
+   "sin": "tofu scramble tex mex",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Dora el tofu desmenuzado con la mitad del aceite, chile en polvo, comino y sal, 4 a 6 minutos.",
+    "Saltea el calabacín, el maíz y la cebolla de verdeo 3 minutos.",
+    "Une todo, agrega el queso hasta que se derrita y sirve con salsa y cilantro. Se puede hacer con pollo, camarones o frijoles negros."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén grande a fuego medio."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16426",
+     "nombre": "Tofu firme",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11477",
+     "nombre": "Zapallito",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11168",
+     "nombre": "Choclo cocido",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01025",
+     "nombre": "Queso Monterey",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06164",
+     "nombre": "Salsa mexicana",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 908,
+   "racion_g": 227,
+   "macros_racion": {
+    "kcal": 283,
+    "carbohidratos_g": 13.3,
+    "proteinas_g": 23.2,
+    "grasas_g": 17.9,
+    "fibra_g": 4.6,
+    "sodio_mg": 546
+   },
+   "macros_100g": {
+    "kcal": 125,
+    "carbohidratos_g": 5.9,
+    "proteinas_g": 10.2,
+    "grasas_g": 7.9,
+    "fibra_g": 2.0,
+    "sodio_mg": 241
+   },
+   "alergenos": [
+    "leche",
+    "soja"
+   ]
+  },
+  {
+   "id": "US87",
+   "nombre": "Empanaditas de fruta en tortilla",
+   "sin": "fruit tortilla pies",
+   "cat": "dulce",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla la fruta picada con azúcar, limón y maicena.",
+    "Ablanda las tortillas, pon la fruta en una mitad, moja el borde, dobla y sella con un tenedor.",
+    "Pinta con leche, espolvorea azúcar y hornea hasta dorar."
+   ],
+   "variantes": {
+    "horno_electrico": "175 °C, 8 a 12 minutos.",
+    "freidora_aire": "170 °C, 7 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18364",
+     "nombre": "Tortilla de trigo",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 545,
+   "racion_g": 136,
+   "macros_racion": {
+    "kcal": 205,
+    "carbohidratos_g": 40.4,
+    "proteinas_g": 3.8,
+    "grasas_g": 3.6,
+    "fibra_g": 3.2,
+    "sodio_mg": 300
+   },
+   "macros_100g": {
+    "kcal": 150,
+    "carbohidratos_g": 29.6,
+    "proteinas_g": 2.8,
+    "grasas_g": 2.6,
+    "fibra_g": 2.4,
+    "sodio_mg": 220
+   },
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US88",
+   "nombre": "Pimientos rellenos de huevo y verduras",
+   "sin": "pimientos con huevo al horno",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "desayuno",
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Corta los pimientos a lo largo, quita las semillas y ablándalos.",
+    "Saltea el ajo, la cebolla, el kale y las setas.",
+    "Reparte el huevo batido en las mitades, cubre con las verduras y el queso y hornea hasta que el huevo cuaje."
+   ],
+   "variantes": {
+    "horno_electrico": "190 °C, 15 a 20 minutos.",
+    "microondas": "Para ablandar los pimientos: 4 minutos con un poco de agua."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 13.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11233",
+     "nombre": "Kale",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11260",
+     "nombre": "Champiñones",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01009",
+     "nombre": "Queso cheddar",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1061,
+   "racion_g": 177,
+   "macros_racion": {
+    "kcal": 169,
+    "carbohidratos_g": 8.0,
+    "proteinas_g": 10.4,
+    "grasas_g": 10.6,
+    "fibra_g": 2.4,
+    "sodio_mg": 339
+   },
+   "macros_100g": {
+    "kcal": 96,
+    "carbohidratos_g": 4.5,
+    "proteinas_g": 5.9,
+    "grasas_g": 6.0,
+    "fibra_g": 1.4,
+    "sodio_mg": 192
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "US89",
+   "nombre": "Sopa de cosecha de invierno",
+   "sin": "sopa de calabaza, kale y frijoles",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Rehoga la cebolla y el ajo 3 minutos en el aceite.",
+    "Agrega la calabaza y el kale hasta que el kale se marchite.",
+    "Suma el caldo, los frijoles blancos y el tomillo y cocina 12 minutos. Sirve con parmesano."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla pesada a fuego medio.",
+    "olla_presion": "4 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 26.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11485",
+     "nombre": "Zapallo",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11233",
+     "nombre": "Kale",
+     "gramos": 340.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06194",
+     "nombre": "Caldo de pollo",
+     "gramos": 1300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16050",
+     "nombre": "Porotos blancos cocidos",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2550,
+   "racion_g": 425,
+   "macros_racion": {
+    "kcal": 198,
+    "carbohidratos_g": 28.5,
+    "proteinas_g": 9.9,
+    "grasas_g": 6.4,
+    "fibra_g": 6.7,
+    "sodio_mg": 1086
+   },
+   "macros_100g": {
+    "kcal": 47,
+    "carbohidratos_g": 6.7,
+    "proteinas_g": 2.3,
+    "grasas_g": 1.5,
+    "fibra_g": 1.6,
+    "sodio_mg": 256
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US90",
+   "nombre": "Crema de coliflor",
+   "sin": "sopa crema de coliflor",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "cena"
+   ],
+   "pasos": [
+    "Ablanda la cebolla en el aceite 5 minutos y agrega el ajo.",
+    "Suma la coliflor y el caldo y cocina 15 minutos.",
+    "Licúa, vuelve a la olla con la leche y calienta 5 minutos."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego medio.",
+    "olla_presion": "4 minutos.",
+    "microondas": "Para recalentar, 2 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 26.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11135",
+     "nombre": "Coliflor",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06194",
+     "nombre": "Caldo de pollo",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01085",
+     "nombre": "Leche descremada",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1634,
+   "racion_g": 408,
+   "macros_racion": {
+    "kcal": 152,
+    "carbohidratos_g": 16.9,
+    "proteinas_g": 7.2,
+    "grasas_g": 7.3,
+    "fibra_g": 3.7,
+    "sodio_mg": 821
+   },
+   "macros_100g": {
+    "kcal": 37,
+    "carbohidratos_g": 4.1,
+    "proteinas_g": 1.8,
+    "grasas_g": 1.8,
+    "fibra_g": 0.9,
+    "sodio_mg": 201
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US91",
+   "nombre": "Pollo con papas y coles de Bruselas en bandeja",
+   "sin": "sheet pan chicken",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla el aceite con ajo, sal, pimienta y romero.",
+    "Unta el pollo, las papas baby y las coles de Bruselas por la mitad en una bandeja.",
+    "Hornea hasta que el pollo llegue a 74 °C por dentro."
+   ],
+   "variantes": {
+    "horno_electrico": "220 °C, 30 minutos.",
+    "horno_gas": "220 °C, 35 minutos.",
+    "freidora_aire": "200 °C, 20 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11367",
+     "nombre": "Papa hervida",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11098",
+     "nombre": "Repollitos de Bruselas",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "05062",
+     "nombre": "Pechuga de pollo cruda",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02036",
+     "nombre": "Romero seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1409,
+   "racion_g": 352,
+   "macros_racion": {
+    "kcal": 375,
+    "carbohidratos_g": 33.9,
+    "proteinas_g": 31.3,
+    "grasas_g": 13.4,
+    "fibra_g": 6.5,
+    "sodio_mg": 376
+   },
+   "macros_100g": {
+    "kcal": 106,
+    "carbohidratos_g": 9.6,
+    "proteinas_g": 8.9,
+    "grasas_g": 3.8,
+    "fibra_g": 1.8,
+    "sodio_mg": 107
+   },
+   "alergenos": []
+  },
+  {
+   "id": "US92",
+   "nombre": "Carne mongoliana",
+   "sin": "mongolian beef",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cubre la carne en tiras con maicena y dórala 2 minutos por lado en parte del aceite; retírala.",
+    "Dora el ajo y el jengibre, agrega hoisin, soja, azúcar morena y agua y deja espesar 4 a 5 minutos.",
+    "Suma el brócoli tapado 3 minutos, vuelve la carne y espolvorea sésamo. Plato chino-americano; se sirve con arroz."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén antiadherente a fuego medio-alto."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23601",
+     "nombre": "Bife de lomo",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 16.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11216",
+     "nombre": "Jengibre fresco",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16123",
+     "nombre": "Salsa de soja",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11090",
+     "nombre": "Brócoli",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12023",
+     "nombre": "Sésamo",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "salsa hoisin",
+     "gramos": 30.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1040,
+   "racion_g": 260,
+   "macros_pendientes": "Faltan en la base: salsa hoisin",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "gluten",
+    "soja",
+    "sésamo"
+   ]
+  },
+  {
+   "id": "US93",
+   "nombre": "Papas rellenas con carne molida",
+   "sin": "loaded baked potatoes",
+   "cat": "preparado",
+   "rac": 2,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Hornea las papas pinchadas hasta que estén tiernas.",
+    "Dora la cebolla y el ajo, agrega la carne con sal, pimienta y comino y cocínala.",
+    "Abre las papas, úntalas con mantequilla y rellénalas con la carne, queso, crema y cebollín."
+   ],
+   "variantes": {
+    "horno_electrico": "230 °C, 45 minutos.",
+    "microondas": "Papas pinchadas, 8 a 10 minutos.",
+    "freidora_aire": "200 °C, 35 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11674",
+     "nombre": "Papa al horno",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 13.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23572",
+     "nombre": "Carne picada común",
+     "gramos": 225.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01009",
+     "nombre": "Queso cheddar",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01056",
+     "nombre": "Crema ácida",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 924,
+   "racion_g": 462,
+   "macros_racion": {
+    "kcal": 868,
+    "carbohidratos_g": 57.3,
+    "proteinas_g": 33.8,
+    "grasas_g": 56.7,
+    "fibra_g": 5.9,
+    "sodio_mg": 979
+   },
+   "macros_100g": {
+    "kcal": 188,
+    "carbohidratos_g": 12.4,
+    "proteinas_g": 7.3,
+    "grasas_g": 12.3,
+    "fibra_g": 1.3,
+    "sodio_mg": 212
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US94",
+   "nombre": "Pastel de carne y cebolla",
+   "sin": "beef and onion pie",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Fríe la cebolla 5 minutos, agrega el ajo y la carne cocida desmenuzada y dora.",
+    "Espolvorea harina, suma el caldo y las salsas y cocina 10 minutos hasta espesar.",
+    "Haz una masa con harina, mantequilla fría, sal, azúcar y agua; forra el molde, rellena, tapa y pinta con huevo.",
+    "Hornea hasta dorar."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 35 minutos.",
+    "horno_gas": "200 °C, 40 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 13.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "13420",
+     "nombre": "Peceto",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 320.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06194",
+     "nombre": "Caldo de pollo",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06971",
+     "nombre": "Salsa inglesa",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16123",
+     "nombre": "Salsa de soja",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 225.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1506,
+   "racion_g": 188,
+   "macros_racion": {
+    "kcal": 475,
+    "carbohidratos_g": 33.9,
+    "proteinas_g": 22.3,
+    "grasas_g": 27.4,
+    "fibra_g": 1.4,
+    "sodio_mg": 769
+   },
+   "macros_100g": {
+    "kcal": 252,
+    "carbohidratos_g": 18.0,
+    "proteinas_g": 11.8,
+    "grasas_g": 14.6,
+    "fibra_g": 0.8,
+    "sodio_mg": 408
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "soja"
+   ]
+  },
+  {
+   "id": "US95",
+   "nombre": "Medallones de res con salsa de queso azul",
+   "sin": "steak with blue cheese sauce",
+   "cat": "preparado",
+   "rac": 2,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "cena"
+   ],
+   "pasos": [
+    "Salpimienta los medallones a temperatura ambiente y dóralos 3 a 4 minutos por lado; deja reposar tapados.",
+    "En la sartén haz una salsa con mantequilla, harina, leche y queso azul.",
+    "Sirve la carne con la salsa y tocino crujiente picado."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén a fuego medio-alto.",
+    "parrilla": "Medallones a brasa fuerte, salsa aparte."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23601",
+     "nombre": "Bife de lomo",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 13.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01004",
+     "nombre": "Queso azul",
+     "gramos": 57.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 815,
+   "racion_g": 408,
+   "macros_racion": {
+    "kcal": 722,
+    "carbohidratos_g": 9.7,
+    "proteinas_g": 65.4,
+    "grasas_g": 45.4,
+    "fibra_g": 0.1,
+    "sodio_mg": 1460
+   },
+   "macros_100g": {
+    "kcal": 177,
+    "carbohidratos_g": 2.4,
+    "proteinas_g": 16.0,
+    "grasas_g": 11.1,
+    "fibra_g": 0.0,
+    "sodio_mg": 358
+   },
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US96",
+   "nombre": "Chop suey de res",
+   "sin": "beef chop suey",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Dora la carne en cubos y retírala.",
+    "Dora ajo y cebolla, agrega soja, salsa de ostras y una taza de agua.",
+    "Suma repollo, coliflor, brócoli y pimiento, espesa con maicena y vuelve la carne. Plato chino-americano."
+   ],
+   "variantes": {
+    "cocina_gas": "Wok o sartén a fuego medio-alto."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23601",
+     "nombre": "Bife de lomo",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11109",
+     "nombre": "Repollo",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11135",
+     "nombre": "Coliflor",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11090",
+     "nombre": "Brócoli",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16123",
+     "nombre": "Salsa de soja",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06176",
+     "nombre": "Salsa de ostras",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04058",
+     "nombre": "Aceite de sésamo",
+     "gramos": 13.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1122,
+   "racion_g": 280,
+   "macros_racion": {
+    "kcal": 351,
+    "carbohidratos_g": 12.7,
+    "proteinas_g": 28.0,
+    "grasas_g": 21.0,
+    "fibra_g": 3.0,
+    "sodio_mg": 908
+   },
+   "macros_100g": {
+    "kcal": 125,
+    "carbohidratos_g": 4.5,
+    "proteinas_g": 10.0,
+    "grasas_g": 7.5,
+    "fibra_g": 1.1,
+    "sodio_mg": 324
+   },
+   "alergenos": [
+    "gluten",
+    "soja",
+    "mariscos",
+    "sésamo"
+   ]
+  },
+  {
+   "id": "US97",
+   "nombre": "Costillas de res con salsa Cabernet",
+   "sin": "beef ribs cabernet",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Frota las costillas con un rub de pimentón, ajo en polvo, azúcar morena, sal, pimienta y mostaza en polvo; refrigera 4 horas.",
+    "Dóralas a fuego directo y termínalas a fuego indirecto hasta 60 °C por dentro.",
+    "Báñalas con una salsa de barbacoa, vino Cabernet, miel y unas gotas de picante reducida. Gramos de carne cocida."
+   ],
+   "variantes": {
+    "parrilla": "Dos zonas de calor, la forma original.",
+    "horno_electrico": "Tapadas a 160 °C, 2 horas y media; salsa y grill al final."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "13826",
+     "nombre": "Asado de tira",
+     "gramos": 1200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06150",
+     "nombre": "Salsa barbacoa",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14096",
+     "nombre": "Vino tinto",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 85.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1670,
+   "racion_g": 278,
+   "macros_racion": {
+    "kcal": 840,
+    "carbohidratos_g": 30.7,
+    "proteinas_g": 46.0,
+    "grasas_g": 56.5,
+    "fibra_g": 0.5,
+    "sodio_mg": 881
+   },
+   "macros_100g": {
+    "kcal": 302,
+    "carbohidratos_g": 11.0,
+    "proteinas_g": 16.5,
+    "grasas_g": 20.3,
+    "fibra_g": 0.2,
+    "sodio_mg": 316
+   },
+   "alergenos": []
+  },
+  {
+   "id": "US98",
+   "nombre": "Lomo relleno de portobellos",
+   "sin": "tenderloin relleno",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Saltea el puerro y los portobellos en mantequilla hasta que se reduzcan; agrega ajo, hierbas, vino y almendras y enfría.",
+    "Abre el lomo a lo largo, rellénalo y átalo.",
+    "Unta con una mezcla de cebolla, mostaza, aceite, ajo, tomillo y salsa inglesa, y ásalo."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 35 a 45 minutos, hasta 57 °C por dentro.",
+    "parrilla": "Calor indirecto con tapa, 45 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23601",
+     "nombre": "Bife de lomo",
+     "gramos": 1130.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11265",
+     "nombre": "Hongos portobello",
+     "gramos": 340.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02036",
+     "nombre": "Romero seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12061",
+     "nombre": "Almendras",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11246",
+     "nombre": "Puerro",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 26.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06971",
+     "nombre": "Salsa inglesa",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1777,
+   "racion_g": 222,
+   "macros_racion": {
+    "kcal": 320,
+    "carbohidratos_g": 5.9,
+    "proteinas_g": 33.4,
+    "grasas_g": 17.5,
+    "fibra_g": 1.6,
+    "sodio_mg": 459
+   },
+   "macros_100g": {
+    "kcal": 144,
+    "carbohidratos_g": 2.6,
+    "proteinas_g": 15.0,
+    "grasas_g": 7.9,
+    "fibra_g": 0.7,
+    "sodio_mg": 207
+   },
+   "alergenos": [
+    "leche",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US99",
+   "nombre": "Bife New York con mantequilla de ajo asado",
+   "sin": "steak con mantequilla de ajo",
+   "cat": "preparado",
+   "rac": 2,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "cena"
+   ],
+   "pasos": [
+    "Asa las cabezas de ajo envueltas en aluminio con aceite y tomillo y hazlas pasta.",
+    "Mezcla el ajo con mantequilla, mostaza y salsa inglesa.",
+    "Cocina los bifes al punto y sírvelos con la mantequilla por encima."
+   ],
+   "variantes": {
+    "parrilla": "Brasa fuerte, 4 a 5 minutos por lado.",
+    "cocina_gas": "Sartén de hierro muy caliente.",
+    "horno_electrico": "Ajos a 175 °C, 25 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23611",
+     "nombre": "Bife de chorizo",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 42.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06971",
+     "nombre": "Salsa inglesa",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 737,
+   "racion_g": 368,
+   "macros_racion": {
+    "kcal": 682,
+    "carbohidratos_g": 10.9,
+    "proteinas_g": 68.5,
+    "grasas_g": 39.6,
+    "fibra_g": 0.9,
+    "sodio_mg": 1136
+   },
+   "macros_100g": {
+    "kcal": 185,
+    "carbohidratos_g": 3.0,
+    "proteinas_g": 18.6,
+    "grasas_g": 10.7,
+    "fibra_g": 0.2,
+    "sodio_mg": 308
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US100",
+   "nombre": "Asado de tira en salsa de sidra",
+   "sin": "short ribs con salsa de sidra",
+   "cat": "preparado",
+   "rac": 3,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Reduce la sidra con la cebolla a la mitad; agrega kétchup, miel, vinagre, azúcar morena y comino y reduce hasta que tenga cuerpo.",
+    "Asa la tira a dos temperaturas y báñala con la salsa. Gramos de carne cocida."
+   ],
+   "variantes": {
+    "parrilla": "Zona fuerte a 230 °C y zona indirecta.",
+    "horno_electrico": "Grill, 6 minutos por lado."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "13826",
+     "nombre": "Asado de tira",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11935",
+     "nombre": "Ketchup",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 85.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "sidra de manzana",
+     "gramos": 480.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1201,
+   "racion_g": 400,
+   "macros_pendientes": "Faltan en la base: sidra de manzana",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": []
+  },
+  {
+   "id": "US101",
+   "nombre": "Porterhouse con rub de café y barbacoa de tamarindo",
+   "sin": "coffee rub steak",
+   "cat": "preparado",
+   "rac": 2,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "cena"
+   ],
+   "pasos": [
+    "Machaca pimienta, mostaza en grano, pimentón, café, ajo en polvo, sal, azúcar y cayena para el rub y frota la carne.",
+    "Cocina una barbacoa de tamarindo con kétchup, melaza, salsa inglesa, mostaza y medio vaso de agua, 5 minutos.",
+    "Asa la carne y sírvela con la salsa."
+   ],
+   "variantes": {
+    "parrilla": "Dos zonas, fuerte y suave.",
+    "cocina_gas": "Sartén de hierro y luego horno a 200 °C."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23611",
+     "nombre": "Bife de chorizo",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02031",
+     "nombre": "Pimienta de cayena",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 13.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09322",
+     "nombre": "Tamarindo",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11935",
+     "nombre": "Ketchup",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19304",
+     "nombre": "Melaza",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06971",
+     "nombre": "Salsa inglesa",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "café molido",
+     "gramos": 5.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 870,
+   "racion_g": 435,
+   "macros_pendientes": "Faltan en la base: café molido",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": []
+  },
+  {
+   "id": "US102",
+   "nombre": "Tomahawk texano flameado con whiskey",
+   "sin": "tomahawk steak",
+   "cat": "preparado",
+   "rac": 3,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "cena"
+   ],
+   "pasos": [
+    "Frota el tomahawk con el rub de pimientas, chile, sal, azúcar morena, ajo y cebolla en polvo; reposa 10 minutos.",
+    "Ásalo a fuego fuerte y termina a fuego indirecto.",
+    "Al final, flaméalo con el whiskey con mucho cuidado. Lleva alcohol (se evapora casi todo al flamear)."
+   ],
+   "variantes": {
+    "parrilla": "Zona a 260 °C y zona indirecta.",
+    "horno_electrico": "Sellar en sartén y 200 °C, 15 a 20 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23175",
+     "nombre": "Ojo de bife",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "whiskey de Tennessee",
+     "gramos": 45.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1063,
+   "racion_g": 354,
+   "macros_pendientes": "Faltan en la base: whiskey de Tennessee",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": []
+  },
+  {
+   "id": "US103",
+   "nombre": "Pastrami de brisket",
+   "sin": "brisket pastrami",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Deja el brisket con 1 cm de grasa y cúralo en una salmuera de agua, azúcar, sal, sal de curado y especias, 5 o 6 días en la heladera.",
+    "Desálalo en agua 1 o 2 horas y cúbrelo con pimienta negra gruesa, mostaza, cilantro y ajo en polvo.",
+    "Ahúmalo lento hasta que esté tierno y córtalo fino. La ficha cuenta toda la sal: al desalar queda bastante menos."
+   ],
+   "variantes": {
+    "parrilla": "Ahumador a 110 °C, hasta 95 °C por dentro.",
+    "horno_electrico": "Tapado a 140 °C, 5 a 6 horas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "13370",
+     "nombre": "Pecho de vaca",
+     "gramos": 1360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "sal de curado (sal rosa)",
+     "gramos": 10.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1530,
+   "racion_g": 153,
+   "macros_pendientes": "Faltan en la base: sal de curado (sal rosa)",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": []
+  },
+  {
+   "id": "US104",
+   "nombre": "Sándwich de tri tip ahumado",
+   "sin": "tri tip sandwich",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Frota el tri tip con sal, azúcar morena, pimentón, cayena y chile seco.",
+    "Ahúmalo hasta 57 °C por dentro, reposa 30 minutos y córtalo fino.",
+    "Prepara una salsa agridulce estilo Tso con caldo, tomate, soja, hoisin, picante, vinagre, azúcar y maicena.",
+    "Arma en pan baguette con mayonesa y la salsa."
+   ],
+   "variantes": {
+    "parrilla": "Ahumador a 120 °C, 1 a 2 horas.",
+    "horno_electrico": "Sellar y 135 °C, 1 hora."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02031",
+     "nombre": "Pimienta de cayena",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06194",
+     "nombre": "Caldo de pollo",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11546",
+     "nombre": "Extracto de tomate",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16123",
+     "nombre": "Salsa de soja",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 16.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18029",
+     "nombre": "Baguette",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "tri tip (punta de picanha) ahumado",
+     "gramos": 1000.0,
+     "fuente": "por añadir"
+    },
+    {
+     "id": null,
+     "nombre": "salsa hoisin",
+     "gramos": 15.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1653,
+   "racion_g": 207,
+   "macros_pendientes": "Faltan en la base: tri tip (punta de picanha) ahumado, salsa hoisin",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "huevo",
+    "gluten",
+    "soja"
+   ]
+  },
+  {
+   "id": "US105",
+   "nombre": "Picanha ahumada",
+   "sin": "coulotte ahumado",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cubre la picanha entera con el rub de sal, azúcar morena, pimentón, pimienta, mostaza, café y chile.",
+    "Ahúmala hasta 57 °C por dentro y séllala a fuego fuerte al final.",
+    "Reposa y corta en contra de la fibra."
+   ],
+   "variantes": {
+    "parrilla": "Ahumador a 120 °C, 1 a 2 horas.",
+    "horno_electrico": "135 °C, 1 hora y sellar en sartén."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "picanha (tapa de cuadril) asada",
+     "gramos": 1000.0,
+     "fuente": "por añadir"
+    },
+    {
+     "id": null,
+     "nombre": "café molido",
+     "gramos": 5.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1071,
+   "racion_g": 134,
+   "macros_pendientes": "Faltan en la base: picanha (tapa de cuadril) asada, café molido",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": []
+  },
+  {
+   "id": "US106",
+   "nombre": "Short ribs con rub de cacao y salsa de cerveza negra",
+   "sin": "short ribs ahumadas",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Unta las costillas con salsa inglesa y cúbrelas con un rub de pimentón, azúcar morena, canela, tomillo, sal, nuez moscada y pimienta.",
+    "Licúa la salsa de cerveza negra, tomate, cebolla y azúcar y redúcela.",
+    "Ahuma las costillas lento hasta que estén tiernas y báñalas con la salsa. Gramos de carne cocida."
+   ],
+   "variantes": {
+    "parrilla": "Ahumador a 120 °C, 6 a 8 horas.",
+    "horno_electrico": "Tapadas a 150 °C, 4 horas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "13826",
+     "nombre": "Asado de tira",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 25.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06971",
+     "nombre": "Salsa inglesa",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11531",
+     "nombre": "Tomate triturado",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "cerveza negra",
+     "gramos": 120.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 2186,
+   "racion_g": 273,
+   "macros_pendientes": "Faltan en la base: cerveza negra",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": []
+  },
+  {
+   "id": "US107",
+   "nombre": "Pastel de brisket",
+   "sin": "brisket pot pie",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Rehoga cebolla morada, zanahoria y ajo en mantequilla; agrega arvejas y el brisket ahumado desmenuzado.",
+    "Suma el caldo y espesa con maicena.",
+    "Pasa a un molde, tapa con masa, pinta con huevo y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 30 minutos.",
+    "horno_gas": "200 °C, 35 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11305",
+     "nombre": "Arvejas cocidas",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "13370",
+     "nombre": "Pecho de vaca",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18334",
+     "nombre": "Masa de tarta",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1680,
+   "racion_g": 280,
+   "macros_racion": {
+    "kcal": 473,
+    "carbohidratos_g": 33.1,
+    "proteinas_g": 31.3,
+    "grasas_g": 23.1,
+    "fibra_g": 3.0,
+    "sodio_mg": 858
+   },
+   "macros_100g": {
+    "kcal": 169,
+    "carbohidratos_g": 11.8,
+    "proteinas_g": 11.2,
+    "grasas_g": 8.3,
+    "fibra_g": 1.1,
+    "sodio_mg": 307
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US108",
+   "nombre": "Bocados Wellington de vacío",
+   "sin": "flank steak wellington bites",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack",
+    "cena"
+   ],
+   "pasos": [
+    "Saltea los champiñones picados hasta que no tengan agua.",
+    "Corta la carne en 8 trozos, salpimienta y séllalos.",
+    "Envuelve cada trozo con mostaza, prosciutto, champiñones y hojaldre.",
+    "Hornea hasta que el hojaldre esté dorado. Gramos de carne cocida."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 20 a 25 minutos.",
+    "parrilla": "Ahumador a 200 °C, la versión original."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23654",
+     "nombre": "Vacío asado",
+     "gramos": 900.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11260",
+     "nombre": "Champiñones",
+     "gramos": 225.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 26.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "masa de hojaldre",
+     "gramos": 400.0,
+     "fuente": "por añadir"
+    },
+    {
+     "id": null,
+     "nombre": "jamón crudo (prosciutto)",
+     "gramos": 120.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1705,
+   "racion_g": 213,
+   "macros_pendientes": "Faltan en la base: masa de hojaldre, jamón crudo (prosciutto)",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": []
+  },
+  {
+   "id": "US109",
+   "nombre": "Hamburguesa de picanha ahumada",
+   "sin": "smoked burger",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla la carne molida con sal, pimienta y comino y forma las hamburguesas.",
+    "Ásalas a fuego directo con trozos de madera húmeda para ahumar.",
+    "Fríe papa rallada como hash brown y arma en pan pretzel con tocino, cheddar derretido y barbacoa."
+   ],
+   "variantes": {
+    "parrilla": "Brasa con madera húmeda.",
+    "cocina_gas": "Plancha de hierro, sin el ahumado."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01009",
+     "nombre": "Queso cheddar",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06150",
+     "nombre": "Salsa barbacoa",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "picanha (tapa de cuadril) molida",
+     "gramos": 900.0,
+     "fuente": "por añadir"
+    },
+    {
+     "id": null,
+     "nombre": "pan pretzel",
+     "gramos": 600.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 2547,
+   "racion_g": 318,
+   "macros_pendientes": "Faltan en la base: picanha (tapa de cuadril) molida, pan pretzel",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US110",
+   "nombre": "Frijoles texanos con tri tip ahumado",
+   "sin": "texas beans",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Ahúma el tri tip con el rub hasta que esté muy tierno y córtalo en trozos.",
+    "Cocina los frijoles rojos y blancos con ajo, cebolla y barbacoa.",
+    "Mezcla con la carne y cocina 20 minutos más."
+   ],
+   "variantes": {
+    "parrilla": "Ahumador a 120 °C.",
+    "cocina_gas": "Olla a fuego bajo con la carne ya cocida."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "16033",
+     "nombre": "Porotos colorados cocidos",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16050",
+     "nombre": "Porotos blancos cocidos",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06150",
+     "nombre": "Salsa barbacoa",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "tri tip (punta de picanha) ahumado",
+     "gramos": 700.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1934,
+   "racion_g": 242,
+   "macros_pendientes": "Faltan en la base: tri tip (punta de picanha) ahumado",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": []
+  },
+  {
+   "id": "US111",
+   "nombre": "Ensalada de rúcula, pera y brisket",
+   "sin": "arugula pear brisket salad",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Unta las peras en rodajas con mermelada de naranja y caramelízalas en el ahumador u horno.",
+    "Ahúma el brisket con el rub y córtalo en tiras.",
+    "Arma la ensalada con rúcula, peras, gorgonzola, castañas de cajú caramelizadas y la carne."
+   ],
+   "variantes": {
+    "parrilla": "Ahumador a 120 °C para el brisket.",
+    "horno_electrico": "Peras a 175 °C, 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "13370",
+     "nombre": "Pecho de vaca",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11959",
+     "nombre": "Rúcula",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09252",
+     "nombre": "Pera",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01004",
+     "nombre": "Queso azul",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12087",
+     "nombre": "Castañas de cajú",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19297",
+     "nombre": "Mermelada",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1794,
+   "racion_g": 224,
+   "macros_racion": {
+    "kcal": 466,
+    "carbohidratos_g": 21.2,
+    "proteinas_g": 48.6,
+    "grasas_g": 20.9,
+    "fibra_g": 2.8,
+    "sodio_mg": 968
+   },
+   "macros_100g": {
+    "kcal": 208,
+    "carbohidratos_g": 9.4,
+    "proteinas_g": 21.7,
+    "grasas_g": 9.3,
+    "fibra_g": 1.2,
+    "sodio_mg": 432
+   },
+   "alergenos": [
+    "leche",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US112",
+   "nombre": "Meatloaf ahumado envuelto en tocino",
+   "sin": "smoked meatloaf",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla la carne molida con cebolla, pimiento, pan rallado, huevos, barbacoa, sal y pimienta.",
+    "Teje las tiras de tocino sobre aluminio, pon el meatloaf encima y envuélvelo.",
+    "Ahúmalo hasta 71 °C por dentro y báñalo con más barbacoa. La ficha cuenta todo el tocino."
+   ],
+   "variantes": {
+    "parrilla": "Ahumador a 120 °C, 3 horas.",
+    "horno_electrico": "175 °C, 1 hora y cuarto."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23572",
+     "nombre": "Carne picada común",
+     "gramos": 900.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11333",
+     "nombre": "Morrón verde",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 85.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06150",
+     "nombre": "Salsa barbacoa",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1860,
+   "racion_g": 232,
+   "macros_racion": {
+    "kcal": 687,
+    "carbohidratos_g": 16.4,
+    "proteinas_g": 42.8,
+    "grasas_g": 48.7,
+    "fibra_g": 1.0,
+    "sodio_mg": 1800
+   },
+   "macros_100g": {
+    "kcal": 296,
+    "carbohidratos_g": 7.0,
+    "proteinas_g": 18.4,
+    "grasas_g": 21.0,
+    "fibra_g": 0.4,
+    "sodio_mg": 774
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US113",
+   "nombre": "Costillas de cerdo con barbacoa de manzana",
+   "sin": "spare ribs bbq",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Quita la membrana de las costillas y frótalas con el rub de sal, chile, azúcar morena, comino, ajo y pimienta.",
+    "Ahúmalas 3 horas rociando cada 20 minutos con jugo y vinagre de manzana.",
+    "Envuélvelas en aluminio con barbacoa de kétchup, jugo de manzana, vinagre, mostaza, azúcar y salsa inglesa, 1 hora más. Gramos de carne cocida."
+   ],
+   "variantes": {
+    "parrilla": "Ahumador a 120 °C con madera de manzano.",
+    "horno_electrico": "Envueltas a 150 °C, 3 horas, y 10 minutos de grill con salsa."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "10089",
+     "nombre": "Costillas de cerdo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09016",
+     "nombre": "Jugo de manzana",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 75.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11935",
+     "nombre": "Ketchup",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06971",
+     "nombre": "Salsa inglesa",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1641,
+   "racion_g": 274,
+   "macros_racion": {
+    "kcal": 751,
+    "carbohidratos_g": 22.0,
+    "proteinas_g": 49.3,
+    "grasas_g": 50.9,
+    "fibra_g": 0.7,
+    "sodio_mg": 1562
+   },
+   "macros_100g": {
+    "kcal": 275,
+    "carbohidratos_g": 8.0,
+    "proteinas_g": 18.0,
+    "grasas_g": 18.6,
+    "fibra_g": 0.3,
+    "sodio_mg": 571
+   },
+   "alergenos": []
+  },
+  {
+   "id": "US114",
+   "nombre": "Lomo de cerdo con glaseado de durazno",
+   "sin": "pork loin glaze",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Sumerge el lomo en una salmuera fría de agua, azúcar morena, sal, especias y sal de curado 1 o 2 días.",
+    "Ahúmalo 2 horas a temperatura baja y súbela después.",
+    "Pinta cada 15 minutos con un glaseado de jugo de durazno, mostaza, azúcar morena y mantequilla, hasta 71 °C por dentro. La ficha cuenta toda la salmuera: queda menos sal."
+   ],
+   "variantes": {
+    "parrilla": "Ahumador a 120 °C y luego 160 °C.",
+    "horno_electrico": "160 °C, 1 hora y glasear al final."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "10060",
+     "nombre": "Lomo de cerdo",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09251",
+     "nombre": "Néctar de durazno",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "sal de curado (sal rosa)",
+     "gramos": 10.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 813,
+   "racion_g": 203,
+   "macros_pendientes": "Faltan en la base: sal de curado (sal rosa)",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US115",
+   "nombre": "Chuletero de cerdo ahumado con salsa de arándanos",
+   "sin": "pork rib chops con arándanos",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Marina el chuletero 1 hora en jugo de manzana con sal, soja, jengibre, laurel, romero y cáscara de limón (la ficha cuenta solo una parte de la marinada).",
+    "Ahúmalo hasta 65 °C por dentro.",
+    "Hierve arándanos, miel, jugo de manzana, manzana en trocitos y ron oscuro hasta espesar, y sirve con la carne."
+   ],
+   "variantes": {
+    "parrilla": "Ahumador a 120 °C, unas 2 horas.",
+    "horno_electrico": "160 °C, 1 hora."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "10038",
+     "nombre": "Chuleta de cerdo",
+     "gramos": 900.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09016",
+     "nombre": "Jugo de manzana",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16123",
+     "nombre": "Salsa de soja",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11216",
+     "nombre": "Jengibre fresco",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09050",
+     "nombre": "Arándanos",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 85.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14037",
+     "nombre": "Ron",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1502,
+   "racion_g": 250,
+   "macros_racion": {
+    "kcal": 410,
+    "carbohidratos_g": 22.1,
+    "proteinas_g": 39.0,
+    "grasas_g": 16.8,
+    "fibra_g": 1.5,
+    "sodio_mg": 1191
+   },
+   "macros_100g": {
+    "kcal": 164,
+    "carbohidratos_g": 8.8,
+    "proteinas_g": 15.6,
+    "grasas_g": 6.7,
+    "fibra_g": 0.6,
+    "sodio_mg": 476
+   },
+   "alergenos": [
+    "gluten",
+    "soja"
+   ]
+  },
+  {
+   "id": "US116",
+   "nombre": "Meatloaf de cerdo a la barbacoa",
+   "sin": "pork meatloaf bbq",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Remoja el pan en la leche.",
+    "Mezcla la carne de cerdo, la pasta de chorizo, las especias, la cebolla salteada, mostaza, salsa inglesa, huevo y pan.",
+    "Forma el pan de carne y hornéalo 1 hora; píntalo con una barbacoa de kétchup, azúcar morena, vinagre y salsa inglesa y hornea 10 minutos más."
+   ],
+   "variantes": {
+    "horno_electrico": "175 °C, 1 hora y 10 minutos.",
+    "horno_gas": "175 °C, 1 hora y cuarto.",
+    "parrilla": "Ahumador a 160 °C, 1 hora y media."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18069",
+     "nombre": "Pan blanco",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10220",
+     "nombre": "Carne picada de cerdo",
+     "gramos": 1360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07019",
+     "nombre": "Chorizo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06971",
+     "nombre": "Salsa inglesa",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11935",
+     "nombre": "Ketchup",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3309,
+   "racion_g": 331,
+   "macros_racion": {
+    "kcal": 777,
+    "carbohidratos_g": 54.9,
+    "proteinas_g": 47.4,
+    "grasas_g": 40.0,
+    "fibra_g": 2.3,
+    "sodio_mg": 1468
+   },
+   "macros_100g": {
+    "kcal": 235,
+    "carbohidratos_g": 16.6,
+    "proteinas_g": 14.3,
+    "grasas_g": 12.1,
+    "fibra_g": 0.7,
+    "sodio_mg": 444
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US117",
+   "nombre": "Bocados de chuleta con maple y piña",
+   "sin": "pork chop bites maple",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack",
+    "cena"
+   ],
+   "pasos": [
+    "Haz un glaseado con jarabe de arce, ajo, pimentón ahumado, pimienta, sal y romero.",
+    "Sella las chuletas y la piña en rodajas y termínalas a fuego indirecto bañando con el glaseado.",
+    "Corta en cubos, envuelve chuleta y piña con tocino y dora; rocía con más glaseado. La ficha cuenta todo el glaseado."
+   ],
+   "variantes": {
+    "parrilla": "Fuego directo e indirecto.",
+    "horno_electrico": "200 °C, 20 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "10038",
+     "nombre": "Chuleta de cerdo",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 13.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19353",
+     "nombre": "Jarabe de arce",
+     "gramos": 320.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02036",
+     "nombre": "Romero seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09266",
+     "nombre": "Ananá",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 225.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1426,
+   "racion_g": 238,
+   "macros_racion": {
+    "kcal": 561,
+    "carbohidratos_g": 46.4,
+    "proteinas_g": 33.3,
+    "grasas_g": 27.2,
+    "fibra_g": 1.8,
+    "sodio_mg": 1066
+   },
+   "macros_100g": {
+    "kcal": 236,
+    "carbohidratos_g": 19.5,
+    "proteinas_g": 14.0,
+    "grasas_g": 11.4,
+    "fibra_g": 0.8,
+    "sodio_mg": 449
+   },
+   "alergenos": []
+  },
+  {
+   "id": "US118",
+   "nombre": "Lomito de cerdo a la tabla con salsa de mango",
+   "sin": "pork tenderloin plank",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Frota los lomitos con aceite y un rub de curry, tomillo, sal y pimienta.",
+    "Cocínalos sobre una tabla de madera a fuego indirecto hasta 63 °C por dentro.",
+    "Sirve con una salsa de mango, lima, curry, aceite de sésamo y picante procesados, y cilantro."
+   ],
+   "variantes": {
+    "parrilla": "Sobre tabla de cedro remojada, fuego indirecto.",
+    "horno_electrico": "200 °C, 20 a 25 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "10060",
+     "nombre": "Lomo de cerdo",
+     "gramos": 900.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 13.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09176",
+     "nombre": "Mango",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09159",
+     "nombre": "Lima ácida",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04058",
+     "nombre": "Aceite de sésamo",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1357,
+   "racion_g": 226,
+   "macros_racion": {
+    "kcal": 235,
+    "carbohidratos_g": 10.6,
+    "proteinas_g": 31.9,
+    "grasas_g": 6.9,
+    "fibra_g": 1.3,
+    "sodio_mg": 468
+   },
+   "macros_100g": {
+    "kcal": 104,
+    "carbohidratos_g": 4.7,
+    "proteinas_g": 14.1,
+    "grasas_g": 3.1,
+    "fibra_g": 0.6,
+    "sodio_mg": 207
+   },
+   "alergenos": [
+    "sésamo"
+   ]
+  },
+  {
+   "id": "US119",
+   "nombre": "Blondies",
+   "sin": "brownies blancos",
+   "cat": "dulce",
+   "rac": 16,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Derrite la mantequilla y mézclala con el azúcar morena; agrega los huevos y vainilla.",
+    "Suma la harina, el polvo de hornear, la sal y trozos de chocolate.",
+    "Hornea en molde cuadrado; el centro debe quedar húmedo. (Receta casera clásica; el folleto de Dawn solo usa su premezcla.)"
+   ],
+   "variantes": {
+    "horno_electrico": "175 °C, 25 a 30 minutos.",
+    "horno_gas": "175 °C, 30 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 220.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 190.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19120",
+     "nombre": "Chocolate con leche",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 837,
+   "racion_g": 52,
+   "macros_racion": {
+    "kcal": 231,
+    "carbohidratos_g": 28.3,
+    "proteinas_g": 2.8,
+    "grasas_g": 12.1,
+    "fibra_g": 0.6,
+    "sodio_mg": 170
+   },
+   "macros_100g": {
+    "kcal": 441,
+    "carbohidratos_g": 54.0,
+    "proteinas_g": 5.4,
+    "grasas_g": 23.2,
+    "fibra_g": 1.2,
+    "sodio_mg": 325
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
    "id": "UY01",
    "nombre": "Asado de tira a la parrilla",
    "sin": "asado,tira de asado,costillar",
@@ -73542,6 +78497,54 @@
     }
    },
    {
+    "id": "09016",
+    "nombre": "Jugo de manzana",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 46.0,
+     "carbohidratos_g": 11.3,
+     "proteinas_g": 0.1,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "09209",
+    "nombre": "Jugo de naranja envasado",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 49.0,
+     "carbohidratos_g": 11.5,
+     "proteinas_g": 0.7,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "09206",
+    "nombre": "Jugo de naranja natural",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 45.0,
+     "carbohidratos_g": 10.4,
+     "proteinas_g": 0.7,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "09251",
+    "nombre": "Néctar de durazno",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 54.0,
+     "carbohidratos_g": 13.9,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.0
+    }
+   },
+   {
     "id": "14148",
     "nombre": "Refresco cola",
     "categoria": "bebida",
@@ -73554,6 +78557,66 @@
     }
    },
    {
+    "id": "14037",
+    "nombre": "Ron",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 231.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "14106",
+    "nombre": "Vino blanco",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 82.0,
+     "carbohidratos_g": 2.6,
+     "proteinas_g": 0.1,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "14096",
+    "nombre": "Vino tinto",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 85.0,
+     "carbohidratos_g": 2.6,
+     "proteinas_g": 0.1,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "13826",
+    "nombre": "Asado de tira",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 351.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 22.8,
+     "grasas_g": 28.1
+    }
+   },
+   {
+    "id": "23611",
+    "nombre": "Bife de chorizo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 131.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 22.1,
+     "grasas_g": 4.1
+    }
+   },
+   {
     "id": "23610",
     "nombre": "Bife de chorizo a la plancha",
     "categoria": "carne",
@@ -73563,6 +78626,18 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 29.4,
      "grasas_g": 5.8
+    }
+   },
+   {
+    "id": "23601",
+    "nombre": "Bife de lomo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 153.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 22.1,
+     "grasas_g": 6.5
     }
    },
    {
@@ -73626,6 +78701,18 @@
     }
    },
    {
+    "id": "10038",
+    "nombre": "Chuleta de cerdo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 209.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 25.6,
+     "grasas_g": 11.1
+    }
+   },
+   {
     "id": "10089",
     "nombre": "Costillas de cerdo",
     "categoria": "carne",
@@ -73647,6 +78734,18 @@
      "carbohidratos_g": 3.8,
      "proteinas_g": 16.6,
      "grasas_g": 8.6
+    }
+   },
+   {
+    "id": "10060",
+    "nombre": "Lomo de cerdo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 109.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 20.9,
+     "grasas_g": 2.2
     }
    },
    {
@@ -73686,6 +78785,30 @@
     }
    },
    {
+    "id": "13420",
+    "nombre": "Peceto",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 157.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 29.5,
+     "grasas_g": 3.4
+    }
+   },
+   {
+    "id": "13370",
+    "nombre": "Pecho de vaca",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 205.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 33.3,
+     "grasas_g": 7.0
+    }
+   },
+   {
     "id": "07057",
     "nombre": "Pepperoni",
     "categoria": "carne",
@@ -73710,6 +78833,18 @@
     }
    },
    {
+    "id": "23654",
+    "nombre": "Vacío asado",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 186.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 27.9,
+     "grasas_g": 7.4
+    }
+   },
+   {
     "id": "20044",
     "nombre": "Arroz blanco crudo",
     "categoria": "cereal",
@@ -73719,6 +78854,18 @@
      "carbohidratos_g": 80.0,
      "proteinas_g": 7.1,
      "grasas_g": 0.7
+    }
+   },
+   {
+    "id": "20037",
+    "nombre": "Arroz integral cocido",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 123.0,
+     "carbohidratos_g": 25.6,
+     "proteinas_g": 2.7,
+     "grasas_g": 1.0
     }
    },
    {
@@ -73806,6 +78953,18 @@
     }
    },
    {
+    "id": "20125",
+    "nombre": "Fideos integrales cocidos",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 149.0,
+     "carbohidratos_g": 30.1,
+     "proteinas_g": 6.0,
+     "grasas_g": 1.7
+    }
+   },
+   {
     "id": "20120",
     "nombre": "Fideos secos",
     "categoria": "cereal",
@@ -73887,6 +79046,18 @@
      "carbohidratos_g": 48.6,
      "proteinas_g": 6.2,
      "grasas_g": 26.1
+    }
+   },
+   {
+    "id": "18069",
+    "nombre": "Pan blanco",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 266.0,
+     "carbohidratos_g": 49.4,
+     "proteinas_g": 8.8,
+     "grasas_g": 3.3
     }
    },
    {
@@ -74094,6 +79265,18 @@
     }
    },
    {
+    "id": "02004",
+    "nombre": "Hojas de laurel",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 313.0,
+     "carbohidratos_g": 75.0,
+     "proteinas_g": 7.6,
+     "grasas_g": 8.4
+    }
+   },
+   {
     "id": "11935",
     "nombre": "Ketchup",
     "categoria": "condimento",
@@ -74127,6 +79310,18 @@
      "carbohidratos_g": 49.3,
      "proteinas_g": 5.8,
      "grasas_g": 36.3
+    }
+   },
+   {
+    "id": "02027",
+    "nombre": "Orégano",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 265.0,
+     "carbohidratos_g": 68.9,
+     "proteinas_g": 9.0,
+     "grasas_g": 4.3
     }
    },
    {
@@ -74178,6 +79373,18 @@
     }
    },
    {
+    "id": "02036",
+    "nombre": "Romero seco",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 331.0,
+     "carbohidratos_g": 64.1,
+     "proteinas_g": 4.9,
+     "grasas_g": 15.2
+    }
+   },
+   {
     "id": "02047",
     "nombre": "Sal",
     "categoria": "condimento",
@@ -74202,6 +79409,18 @@
     }
    },
    {
+    "id": "06176",
+    "nombre": "Salsa de ostras",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 51.0,
+     "carbohidratos_g": 10.9,
+     "proteinas_g": 1.4,
+     "grasas_g": 0.3
+    }
+   },
+   {
     "id": "06930",
     "nombre": "Salsa de queso",
     "categoria": "condimento",
@@ -74211,6 +79430,18 @@
      "carbohidratos_g": 6.8,
      "proteinas_g": 6.7,
      "grasas_g": 13.3
+    }
+   },
+   {
+    "id": "16123",
+    "nombre": "Salsa de soja",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 53.0,
+     "carbohidratos_g": 4.9,
+     "proteinas_g": 8.1,
+     "grasas_g": 0.6
     }
    },
    {
@@ -74331,6 +79562,18 @@
      "carbohidratos_g": 63.9,
      "proteinas_g": 4.8,
      "grasas_g": 16.3
+    }
+   },
+   {
+    "id": "19120",
+    "nombre": "Chocolate con leche",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 535.0,
+     "carbohidratos_g": 59.4,
+     "proteinas_g": 7.7,
+     "grasas_g": 29.7
     }
    },
    {
@@ -74478,6 +79721,18 @@
     }
    },
    {
+    "id": "09266",
+    "nombre": "Ananá",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 50.0,
+     "carbohidratos_g": 13.1,
+     "proteinas_g": 0.5,
+     "grasas_g": 0.1
+    }
+   },
+   {
     "id": "09078",
     "nombre": "Arándano rojo",
     "categoria": "fruta",
@@ -74562,6 +79817,18 @@
     }
    },
    {
+    "id": "09176",
+    "nombre": "Mango",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 60.0,
+     "carbohidratos_g": 15.0,
+     "proteinas_g": 0.8,
+     "grasas_g": 0.4
+    }
+   },
+   {
     "id": "09003",
     "nombre": "Manzana con piel",
     "categoria": "fruta",
@@ -74586,6 +79853,18 @@
     }
    },
    {
+    "id": "09042",
+    "nombre": "Mora",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 43.0,
+     "carbohidratos_g": 9.6,
+     "proteinas_g": 1.4,
+     "grasas_g": 0.5
+    }
+   },
+   {
     "id": "09037",
     "nombre": "Palta",
     "categoria": "fruta",
@@ -74595,6 +79874,54 @@
      "carbohidratos_g": 8.5,
      "proteinas_g": 2.0,
      "grasas_g": 14.7
+    }
+   },
+   {
+    "id": "09298",
+    "nombre": "Pasas de uva",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 299.0,
+     "carbohidratos_g": 79.2,
+     "proteinas_g": 3.1,
+     "grasas_g": 0.5
+    }
+   },
+   {
+    "id": "09252",
+    "nombre": "Pera",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 57.0,
+     "carbohidratos_g": 15.2,
+     "proteinas_g": 0.4,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "09326",
+    "nombre": "Sandía",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 30.0,
+     "carbohidratos_g": 7.5,
+     "proteinas_g": 0.6,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "09322",
+    "nombre": "Tamarindo",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 239.0,
+     "carbohidratos_g": 62.5,
+     "proteinas_g": 2.8,
+     "grasas_g": 0.6
     }
    },
    {
@@ -74624,6 +79951,18 @@
    {
     "id": "04053",
     "nombre": "Aceite de oliva",
+    "categoria": "grasa",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 884.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 100.0
+    }
+   },
+   {
+    "id": "04058",
+    "nombre": "Aceite de sésamo",
     "categoria": "grasa",
     "fuente": "USDA",
     "por_100g": {
@@ -74715,6 +80054,18 @@
      "carbohidratos_g": 4.6,
      "proteinas_g": 2.4,
      "grasas_g": 19.4
+    }
+   },
+   {
+    "id": "01085",
+    "nombre": "Leche descremada",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 34.0,
+     "carbohidratos_g": 5.0,
+     "proteinas_g": 3.4,
+     "grasas_g": 0.1
     }
    },
    {
@@ -74898,6 +80249,18 @@
     }
    },
    {
+    "id": "01118",
+    "nombre": "Yogur natural descremado",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 56.0,
+     "carbohidratos_g": 7.7,
+     "proteinas_g": 5.7,
+     "grasas_g": 0.2
+    }
+   },
+   {
     "id": "01116",
     "nombre": "Yogur natural entero",
     "categoria": "lacteo",
@@ -74919,6 +80282,30 @@
      "carbohidratos_g": 13.6,
      "proteinas_g": 5.0,
      "grasas_g": 2.0
+    }
+   },
+   {
+    "id": "16057",
+    "nombre": "Garbanzos cocidos",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 164.0,
+     "carbohidratos_g": 27.4,
+     "proteinas_g": 8.9,
+     "grasas_g": 2.6
+    }
+   },
+   {
+    "id": "16070",
+    "nombre": "Lentejas cocidas",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 116.0,
+     "carbohidratos_g": 20.1,
+     "proteinas_g": 9.0,
+     "grasas_g": 0.4
     }
    },
    {
@@ -74958,6 +80345,18 @@
     }
    },
    {
+    "id": "16426",
+    "nombre": "Tofu firme",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 144.0,
+     "carbohidratos_g": 2.8,
+     "proteinas_g": 17.3,
+     "grasas_g": 8.7
+    }
+   },
+   {
     "id": "15159",
     "nombre": "Almejas",
     "categoria": "pescado",
@@ -74967,6 +80366,18 @@
      "carbohidratos_g": 5.1,
      "proteinas_g": 25.6,
      "grasas_g": 1.9
+    }
+   },
+   {
+    "id": "15002",
+    "nombre": "Anchoas",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 210.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 28.9,
+     "grasas_g": 9.7
     }
    },
    {
@@ -75003,6 +80414,18 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 22.1,
      "grasas_g": 12.3
+    }
+   },
+   {
+    "id": "15261",
+    "nombre": "Tilapia",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 96.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 20.1,
+     "grasas_g": 1.7
     }
    },
    {
@@ -75102,6 +80525,30 @@
     }
    },
    {
+    "id": "12061",
+    "nombre": "Almendras",
+    "categoria": "semilla",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 579.0,
+     "carbohidratos_g": 21.6,
+     "proteinas_g": 21.1,
+     "grasas_g": 49.9
+    }
+   },
+   {
+    "id": "12087",
+    "nombre": "Castañas de cajú",
+    "categoria": "semilla",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 553.0,
+     "carbohidratos_g": 30.2,
+     "proteinas_g": 18.2,
+     "grasas_g": 43.9
+    }
+   },
+   {
     "id": "12155",
     "nombre": "Nueces",
     "categoria": "semilla",
@@ -75135,6 +80582,18 @@
      "carbohidratos_g": 42.1,
      "proteinas_g": 16.5,
      "grasas_g": 30.7
+    }
+   },
+   {
+    "id": "12023",
+    "nombre": "Sésamo",
+    "categoria": "semilla",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 573.0,
+     "carbohidratos_g": 23.4,
+     "proteinas_g": 17.7,
+     "grasas_g": 49.7
     }
    },
    {
@@ -75186,6 +80645,18 @@
     }
    },
    {
+    "id": "02044",
+    "nombre": "Albahaca",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 23.0,
+     "carbohidratos_g": 2.6,
+     "proteinas_g": 3.1,
+     "grasas_g": 0.6
+    }
+   },
+   {
     "id": "11143",
     "nombre": "Apio",
     "categoria": "verdura",
@@ -75194,6 +80665,18 @@
      "kcal": 16.0,
      "carbohidratos_g": 3.0,
      "proteinas_g": 0.7,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11305",
+    "nombre": "Arvejas cocidas",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 84.0,
+     "carbohidratos_g": 15.6,
+     "proteinas_g": 5.4,
      "grasas_g": 0.2
     }
    },
@@ -75210,6 +80693,30 @@
     }
    },
    {
+    "id": "11591",
+    "nombre": "Berro",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 11.0,
+     "carbohidratos_g": 1.3,
+     "proteinas_g": 2.3,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11507",
+    "nombre": "Boniato",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 86.0,
+     "carbohidratos_g": 20.1,
+     "proteinas_g": 1.6,
+     "grasas_g": 0.1
+    }
+   },
+   {
     "id": "11508",
     "nombre": "Boniato al horno",
     "categoria": "verdura",
@@ -75219,6 +80726,18 @@
      "carbohidratos_g": 20.7,
      "proteinas_g": 2.0,
      "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11090",
+    "nombre": "Brócoli",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 34.0,
+     "carbohidratos_g": 6.6,
+     "proteinas_g": 2.8,
+     "grasas_g": 0.4
     }
    },
    {
@@ -75246,6 +80765,30 @@
     }
    },
    {
+    "id": "11260",
+    "nombre": "Champiñones",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 22.0,
+     "carbohidratos_g": 3.3,
+     "proteinas_g": 3.1,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "11052",
+    "nombre": "Chauchas",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 31.0,
+     "carbohidratos_g": 7.0,
+     "proteinas_g": 1.8,
+     "grasas_g": 0.2
+    }
+   },
+   {
     "id": "11168",
     "nombre": "Choclo cocido",
     "categoria": "verdura",
@@ -75255,6 +80798,54 @@
      "carbohidratos_g": 21.0,
      "proteinas_g": 3.4,
      "grasas_g": 1.5
+    }
+   },
+   {
+    "id": "11165",
+    "nombre": "Cilantro",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 23.0,
+     "carbohidratos_g": 3.7,
+     "proteinas_g": 2.1,
+     "grasas_g": 0.5
+    }
+   },
+   {
+    "id": "11135",
+    "nombre": "Coliflor",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 25.0,
+     "carbohidratos_g": 5.0,
+     "proteinas_g": 1.9,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "11457",
+    "nombre": "Espinaca",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 23.0,
+     "carbohidratos_g": 3.6,
+     "proteinas_g": 2.9,
+     "grasas_g": 0.4
+    }
+   },
+   {
+    "id": "11011",
+    "nombre": "Espárragos",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 20.0,
+     "carbohidratos_g": 3.9,
+     "proteinas_g": 2.2,
+     "grasas_g": 0.1
     }
    },
    {
@@ -75279,6 +80870,42 @@
      "carbohidratos_g": 18.9,
      "proteinas_g": 4.3,
      "grasas_g": 0.5
+    }
+   },
+   {
+    "id": "11265",
+    "nombre": "Hongos portobello",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 22.0,
+     "carbohidratos_g": 3.9,
+     "proteinas_g": 2.1,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "11216",
+    "nombre": "Jengibre fresco",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 80.0,
+     "carbohidratos_g": 17.8,
+     "proteinas_g": 1.8,
+     "grasas_g": 0.8
+    }
+   },
+   {
+    "id": "11233",
+    "nombre": "Kale",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 49.0,
+     "carbohidratos_g": 8.8,
+     "proteinas_g": 4.3,
+     "grasas_g": 0.9
     }
    },
    {
@@ -75402,6 +81029,54 @@
     }
    },
    {
+    "id": "11297",
+    "nombre": "Perejil",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 36.0,
+     "carbohidratos_g": 6.3,
+     "proteinas_g": 3.0,
+     "grasas_g": 0.8
+    }
+   },
+   {
+    "id": "11246",
+    "nombre": "Puerro",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 61.0,
+     "carbohidratos_g": 14.2,
+     "proteinas_g": 1.5,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "11081",
+    "nombre": "Remolacha cocida",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 44.0,
+     "carbohidratos_g": 10.0,
+     "proteinas_g": 1.7,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11098",
+    "nombre": "Repollitos de Bruselas",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 43.0,
+     "carbohidratos_g": 8.9,
+     "proteinas_g": 3.4,
+     "grasas_g": 0.3
+    }
+   },
+   {
     "id": "11109",
     "nombre": "Repollo",
     "categoria": "verdura",
@@ -75411,6 +81086,18 @@
      "carbohidratos_g": 5.8,
      "proteinas_g": 1.3,
      "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11959",
+    "nombre": "Rúcula",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 25.0,
+     "carbohidratos_g": 3.6,
+     "proteinas_g": 2.6,
+     "grasas_g": 0.7
     }
    },
    {
@@ -75459,6 +81146,30 @@
      "carbohidratos_g": 8.2,
      "proteinas_g": 0.8,
      "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11477",
+    "nombre": "Zapallito",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 17.0,
+     "carbohidratos_g": 3.1,
+     "proteinas_g": 1.2,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "11485",
+    "nombre": "Zapallo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 45.0,
+     "carbohidratos_g": 11.7,
+     "proteinas_g": 1.0,
+     "grasas_g": 0.1
     }
    },
    {
@@ -79801,6 +85512,13 @@
    ]
   },
   {
+   "nombre": "café molido",
+   "recetas": [
+    "US101",
+    "US105"
+   ]
+  },
+  {
    "nombre": "camarón seco",
    "recetas": [
     "BR166"
@@ -79810,6 +85528,24 @@
    "nombre": "carne de chivo",
    "recetas": [
     "CU86"
+   ]
+  },
+  {
+   "nombre": "cereal de arroz inflado",
+   "recetas": [
+    "US80"
+   ]
+  },
+  {
+   "nombre": "cereal de copos de maíz",
+   "recetas": [
+    "US80"
+   ]
+  },
+  {
+   "nombre": "cerveza negra",
+   "recetas": [
+    "US106"
    ]
   },
   {
@@ -79898,6 +85634,12 @@
    ]
   },
   {
+   "nombre": "jamón crudo (prosciutto)",
+   "recetas": [
+    "US108"
+   ]
+  },
+  {
    "nombre": "jamón serrano",
    "recetas": [
     "ES64"
@@ -79913,6 +85655,12 @@
    "nombre": "macabí (pescado)",
    "recetas": [
     "CU252"
+   ]
+  },
+  {
+   "nombre": "masa de hojaldre",
+   "recetas": [
+    "US108"
    ]
   },
   {
@@ -79953,15 +85701,34 @@
    ]
   },
   {
+   "nombre": "pan pretzel",
+   "recetas": [
+    "US109"
+   ]
+  },
+  {
    "nombre": "pasta de achiote",
    "recetas": [
     "MX68"
    ]
   },
   {
+   "nombre": "pavo entero asado (carne sin hueso)",
+   "recetas": [
+    "US68"
+   ]
+  },
+  {
    "nombre": "picanha (tapa de cuadril) asada",
    "recetas": [
-    "BR167"
+    "BR167",
+    "US105"
+   ]
+  },
+  {
+   "nombre": "picanha (tapa de cuadril) molida",
+   "recetas": [
+    "US109"
    ]
   },
   {
@@ -79991,9 +85758,29 @@
    ]
   },
   {
+   "nombre": "sal de curado (sal rosa)",
+   "recetas": [
+    "US103",
+    "US114"
+   ]
+  },
+  {
    "nombre": "salchicha andouille",
    "recetas": [
     "US66"
+   ]
+  },
+  {
+   "nombre": "salsa hoisin",
+   "recetas": [
+    "US104",
+    "US92"
+   ]
+  },
+  {
+   "nombre": "sidra de manzana",
+   "recetas": [
+    "US100"
    ]
   },
   {
@@ -80014,6 +85801,19 @@
    "nombre": "tomate verde",
    "recetas": [
     "CU290"
+   ]
+  },
+  {
+   "nombre": "tri tip (punta de picanha) ahumado",
+   "recetas": [
+    "US104",
+    "US110"
+   ]
+  },
+  {
+   "nombre": "whiskey de Tennessee",
+   "recetas": [
+    "US102"
    ]
   }
  ],
