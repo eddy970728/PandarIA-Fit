@@ -228,4 +228,6 @@ COMP = {
      fuente='USDA SR 16056 «Chickpeas (garbanzo beans), mature seeds, raw».'),
  'fécula de papa': dict(cat='cereal', k=333, p=0.1, c=83.1, g=0.1, f=0, az=0, na=8, est=True,
      fuente='Valores típicos de etiqueta de fécula o almidón de papa (harina de sulú).'),
+ 'chicharrón de cerdo': dict(cat='carne', k=544, p=61.3, c=0, g=31.3, f=0, az=0, na=1818, est=True,
+     fuente='USDA FoodData Central «Snacks, pork skins, plain» (cueritos fritos); el chicharrón con carne tiene algo menos de proteína y más grasa.'),
 }
