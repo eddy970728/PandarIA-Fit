@@ -742,3 +742,42 @@ VE60|Catalinas|catalinas de papelón|dulce|16|20081:400,19334:250,04615:60,18372
 VE61|Besitos de coco|besos de coco|dulce|20|12108:250,19334:150,01123:50,20081:60,01001:30|1 porción:27
 VE62|Arepas dulces andinas|arepas de trigo dulces|cereal|8|20081:400,19334:80,01001:40,01123:50,18369:10,01077:150,02002:2,02047:3|1 porción:92
 VE63|Pollo en coco|pollo al coco oriental|preparado|5|05098:800,12118:400,11282:100,11821:80,11215:10,11531:150,04053:20,02047:6|1 porción:313
+VE72|Ensalada de pollo con yogur|ensalada de pollo 4S|preparado|4|05062:200,11352:120,11124:120,11282:40,11821:40,01116:40,04060:15,11246:20,11215:8,02030:1,02047:2|1 porción:152
+VE76|Camarones al ajillo|camarones con ajo y perejil|preparado|4|15270:600,11297:20,11215:8,04060:15,02030:1,02047:2|1 porción:162
+VE77|Ensalada de huevo con vainitas|ensalada de huevo y papa|preparado|4|11352:160,11124:160,01123:120,01116:40,11165:20,11052:20,04060:15,02030:1,02047:2|1 porción:134
+VE78|Atún fresco guisado|ensalada de atún fresco|preparado|4|15127:400,11529:60,09152:40,11282:40,11821:40,11297:20,11291:20,11215:8,04060:15,02047:3|1 porción:162
+VE83|Ensalada de camarones|camarones en limón|preparado|4|15270:400,11282:40,11821:40,09152:40,11297:20,02047:2|1 porción:136
+VE92|Tortilla verde con casabe|tortilla de berro, acelga y espinaca|preparado|4|71930200:160,01123:480,11821:40,11591:40,11147:40,11457:40,11282:20,11291:20,04060:15,02047:3|1 porción:214
+VE93|Pastelitos horneados de ricotta y espinaca|empanadas de ricota y espinaca|preparado|4|20081:400,01036:250,11457:200,04610:140,11282:50,02030:1,02047:3|1 porción:261
+VE101|Crema de ajoporro|crema de puerro|preparado|4|06194:1000,11246:400,01077:250,11282:80,04610:40,20027:20,02030:1,02047:3|1 porción:448
+VE114|Enrollado de res con vegetales|enrollado soberano|preparado|4|13420:700,11124:60,11477:60,11821:40,11246:40,11282:40,11052:40,04060:20,02030:1,02047:3|1 porción:251
+VE115|Serpentina de pollo|rollitos de pollo con vegetales|preparado|4|05062:600,11209:40,11477:40,11124:40,11149:40,11457:40,11147:40,11282:20,11821:20,11215:2,04060:20,02030:1,02047:3|1 porción:226
+VE119|Torticas de vegetales al horno|croquetas de papa y brócoli|preparado|4|11352:500,11090:200,11124:100,01123:80,20022:25,04060:10,04610:10,02047:3|1 porción:232
+VE120|Pescado al ajillo|merluza al ajillo|preparado|4|15015:800,11297:20,11215:8,04060:20,02030:1,02047:3|1 porción:213
+VE121|Pescado en salsa de cebollín|merluza con salsa blanca de cebollín|preparado|4|15015:800,01077:20,20027:10,11291:20,02025:1,04060:20,02030:1,02047:3|1 porción:219
+VE124|Pescado con vegetales|merluza salteada con vegetales|preparado|4|15015:800,11209:40,11124:40,11477:40,11149:40,11282:20,11821:20,11215:8,04060:20,02047:3|1 porción:258
+VE126|Pastel de frijol y papa|pastel de frijol bayo|preparado|4|16043:160,11352:400,04610:20,11297:20,04060:10,02030:1,02047:3|1 porción:154
+VE127|Pastel de vegetales|pasticho de vegetales con huevo|preparado|6|11352:500,11090:400,11135:400,01123:320,11124:200,11477:200,11457:200,11147:200,01032:60,04610:20,11305:75,02047:4|1 porción:430
+VE131|Risotto con espinaca|arroz cremoso con espinaca|preparado|4|06194:500,20044:200,04610:20,11282:20,11457:20,01032:15,01053:15,11215:8,02047:2|1 porción:200
+VE132|Pasta con pesto de maní|tallarines con pesto criollo|preparado|4|02044:400,04060:60,20120:60,16090:40,01032:40,11215:8,02030:1,02047:2|1 porción:153
+VE135|Paella de vegetales|paella vegetariana|preparado|4|20044:280,11477:80,11209:80,11149:80,11124:80,11090:80,11135:80,11282:40,11821:40,11052:40,04060:20,11165:20,11246:20,11291:20,11215:4,02030:1,02047:3|1 porción:242
+VE136|Pollo catedral|salteado de pollo con brócoli y coliflor|preparado|4|05062:800,11090:160,11135:160,11124:120,11282:80,11821:80,11215:4,04060:10,02030:1,02047:3|1 porción:354
+VE137|Pollo en salsa de ajoporro|milanesa de pollo con salsa de puerro|preparado|4|05062:800,11246:80,01077:60,20027:60,11282:20,11215:10,02004:1,02030:1,02047:3|1 porción:259
+VE141|Puré de auyama|puré de calabaza|preparado|4|11482:880,01077:60,04610:40,02047:2|1 porción:246
+VE145|Puré cazador|puré de papa con cebolla|preparado|4|11352:600,01077:120,11282:40,04610:20,02047:3|1 porción:196
+VE150|Yuca con mojito|yuca sancochada con mojo verde|preparado|4|11134:800,11821:60,11282:60,11165:40,11297:20,04060:10,02053:10,11215:8,02047:3|1 porción:253
+VE151|Plátano verde con vegetales|tostones horneados con sofrito|preparado|4|09277:600,11215:10,11333:80,11821:80,11282:110,11297:40,04060:5,02047:3|1 porción:232
+VE152|Vegetales salteados|brócoli, coliflor y zanahoria salteados|preparado|4|11090:200,11135:200,11124:200,11282:80,11821:80,04060:20,11215:4,02053:5,02030:1,02047:2|1 porción:198
+VE153|Picadillo de plátano|ensalada de plátano verde con maíz|preparado|4|11529:200,09277:200,11282:120,11165:120,11172:80,04060:20,02053:20,02030:1,02047:2|1 porción:191
+VE155|Ensalada de aguacate con yogur|ensalada de palta y lechuga|preparado|4|09037:240,11253:240,01116:40,11165:20,02053:10,02047:1|1 porción:138
+VE157|Ensalada de legumbres con espinaca|frijoles con espinaca y acelga|preparado|4|16043:240,11457:200,11147:200,11282:40,04060:20,09152:60,11215:2,11216:2,02030:1,02047:2|1 porción:192
+VE160|Ensalada tropical|ensalada rallada con piña|preparado|4|11482:150,11124:150,11477:150,09266:150,09152:60,04060:20,02046:5,02030:1,02047:1|1 porción:172
+VE161|Ensalada de remolacha a la vinagreta|remolacha con cebolla y limón|preparado|4|11080:280,11282:60,09152:60,11165:20,02047:1|1 porción:105
+VE162|Ensalada verde fresca|pepino, calabacín y hojas con yogur|preparado|4|11205:200,11477:200,11253:100,11147:100,01116:60,11165:20,02030:1,02047:1|1 porción:170
+VE163|Ensalada refrescante|lechuga, pepino, melón y piña|preparado|4|11253:200,11205:160,09181:120,09266:160,02053:20,04060:20,02047:1|1 porción:170
+VE165|Ensalada margariteña|tomate, aguacate y cebolla|preparado|4|11529:320,09037:240,11282:60,11165:20,04060:20,02053:10,02030:1,02047:1|1 porción:168
+VE167|Ensalada Venezuela Nutritiva|ensalada con lechosa y maíz|preparado|4|11253:160,11529:200,09037:80,09226:120,11167:100,11282:80,02053:20,04060:20,02030:1,02047:1|1 porción:196
+VE172|Batido de mango con yogur|mango divina pasión|preparado|4|01116:800,09176:200|1 porción:250
+VE186|Tizana|ensalada líquida de frutas|preparado|8|09266:160,09200:600,09176:110,09206:500,09226:160,09040:200,09152:40,19335:40|1 porción:226
+VE187|Ensalada de frutas|melón, patilla, piña y lechosa|preparado|6|09181:320,09326:320,09266:320,09226:240|1 porción:200
+VE192|Pinchos de frutas|brochetas de fruta|preparado|4|09326:300,09181:300,09266:280,09316:240,09040:400|1 porción:380

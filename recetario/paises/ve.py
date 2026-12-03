@@ -178,5 +178,4 @@ INGREDIENTES_PAIS = {'VE': ['36415','20022','16015','01228','09277','09447','090
                             '05083','23602','19334','01095','12118','12104','36411','09143','18959','14037']}
 
 PENDIENTES = {'VE': [
-  'Queso de mano, queso guayanés y queso llanero duro: no están en la base (se usan mozzarella y queso fresco).',
-  'Pastel de chucho y empanadas de cazón: falta cazón en la base.']}
+  'Queso de mano y queso guayanés: no están en la base (se usan mozzarella y queso fresco); el llanero duro y el cazón están en la base complementaria.']}
