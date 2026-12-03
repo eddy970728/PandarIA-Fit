@@ -112243,6 +112243,840 @@
    "alergenos": [
     "leche"
    ]
+  },
+  {
+   "id": "VE231",
+   "nombre": "Torta de queso criolla",
+   "sin": "torta de queso blanco sin harina",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Engrasa y enharina un molde redondo de 24 cm y enciende el horno.",
+    "Bate las yemas con el azúcar y aparte las claras a punto de nieve.",
+    "Une suavemente las yemas con las claras, agrega el queso rallado y el polvo de hornear.",
+    "Hornea unos 45 minutos, hasta que el palillo salga limpio. (Queso blanco semiduro: se usa el llanero de la base.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 45 minutos (baja a 180 °C si dora rápido).",
+    "horno_gas": "Fuego fuerte y luego moderado."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "queso blanco duro (llanero)",
+     "gramos": 250.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 855,
+   "racion_g": 86,
+   "macros_con_base_complementaria": [
+    "queso blanco duro (llanero)"
+   ],
+   "macros_racion": {
+    "kcal": 210,
+    "carbohidratos_g": 20.9,
+    "proteinas_g": 9.8,
+    "grasas_g": 9.8,
+    "fibra_g": 0.0,
+    "sodio_mg": 110
+   },
+   "macros_100g": {
+    "kcal": 245,
+    "carbohidratos_g": 24.5,
+    "proteinas_g": 11.5,
+    "grasas_g": 11.5,
+    "fibra_g": 0.0,
+    "sodio_mg": 129
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "VE232",
+   "nombre": "Dulce de cabello de ángel",
+   "sin": "hebras de cayote en almíbar",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Corta el cabello de ángel con concha en trozos y sancóchalo hasta ablandar; escúrrelo y quítale semillas y concha.",
+    "Abre las hebras y lávalas varias veces exprimiendo.",
+    "Haz un almíbar liviano con 4 ½ tazas de agua y el azúcar, agrega los clavos y las hebras y cocina a fuego muy suave hasta que esté pasado, sumando almíbar si se seca. (La base no tiene cabello de ángel: se calcula como calabaza, 700 g de hebras de 1 kg de fruta.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego muy suave."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11482",
+     "nombre": "Calabaza tipo anco",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02011",
+     "nombre": "Clavo de olor",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2203,
+   "racion_g": 367,
+   "macros_racion": {
+    "kcal": 1016,
+    "carbohidratos_g": 262.5,
+    "proteinas_g": 1.0,
+    "grasas_g": 0.2,
+    "fibra_g": 1.9,
+    "sodio_mg": 7
+   },
+   "macros_100g": {
+    "kcal": 277,
+    "carbohidratos_g": 71.5,
+    "proteinas_g": 0.3,
+    "grasas_g": 0.0,
+    "fibra_g": 0.5,
+    "sodio_mg": 2
+   },
+   "alergenos": []
+  },
+  {
+   "id": "VE233",
+   "nombre": "Spaghetti a la nonna",
+   "sin": "spaghetti con anchoas, aceitunas y alcaparras",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "VE",
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Machaca el ajo y pica fino la cebolla, el céleri y la zanahoria; sofríelos a fuego lento hasta que marchiten.",
+    "Agrega las anchoas picadas, los tomates sin piel ni semillas, las alcaparras y las aceitunas; sofríe unos minutos y suma el vino.",
+    "Al evaporar, agrega pimienta roja y cocina 15 minutos a fuego lento.",
+    "Sirve con los spaghetti al dente y parmesano rallado. (Parmesano supuesto: 30 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén grande a fuego lento y olla con agua para la pasta."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15002",
+     "nombre": "Anchoas",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09195",
+     "nombre": "Aceitunas verdes",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02054",
+     "nombre": "Alcaparras",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20120",
+     "nombre": "Fideos secos",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11143",
+     "nombre": "Apio",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1706,
+   "racion_g": 284,
+   "macros_racion": {
+    "kcal": 659,
+    "carbohidratos_g": 83.0,
+    "proteinas_g": 20.5,
+    "grasas_g": 25.6,
+    "fibra_g": 5.5,
+    "sodio_mg": 1064
+   },
+   "macros_100g": {
+    "kcal": 232,
+    "carbohidratos_g": 29.2,
+    "proteinas_g": 7.2,
+    "grasas_g": 9.0,
+    "fibra_g": 1.9,
+    "sodio_mg": 374
+   },
+   "alergenos": [
+    "leche",
+    "gluten",
+    "pescado"
+   ]
+  },
+  {
+   "id": "VE234",
+   "nombre": "Pappa al pomodoro",
+   "sin": "sopa de tomate y pan de la isla de Elba",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "VE",
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Sofríe el ajo en el aceite de oliva sin quemarlo y suma los tomates en trocitos; hierve muy suave.",
+    "Agrega 5 hojas de albahaca deshechas y el consomé y lleva a hervor.",
+    "Baja el fuego, suma el pan del día anterior desmenuzado y cocina 5 minutos removiendo hasta que se ablande.",
+    "Deja reposar tapada al menos 1 hora; recalienta sin hervir y sirve con albahaca y un chorrito de aceite. (Pan supuesto: 200 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande a fuego medio y luego bajo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02044",
+     "nombre": "Albahaca",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 960.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18069",
+     "nombre": "Pan blanco",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2235,
+   "racion_g": 372,
+   "macros_racion": {
+    "kcal": 214,
+    "carbohidratos_g": 23.7,
+    "proteinas_g": 6.3,
+    "grasas_g": 10.9,
+    "fibra_g": 3.0,
+    "sodio_mg": 961
+   },
+   "macros_100g": {
+    "kcal": 57,
+    "carbohidratos_g": 6.3,
+    "proteinas_g": 1.7,
+    "grasas_g": 2.9,
+    "fibra_g": 0.8,
+    "sodio_mg": 258
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "VE235",
+   "nombre": "Sopa de ajos gratinada",
+   "sin": "sopa de ajo con pan y huevo",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "VE",
+    "IT"
+   ],
+   "tipo": [
+    "cena",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Dora los ajos pelados en el aceite en una olla de barro y retíralos.",
+    "En ese aceite fríe las rebanadas finas de pan hasta dorarlas.",
+    "Agrega 6 tazas de caldo de gallina y cocina 5 minutos a fuego lento.",
+    "Extiende el huevo batido sobre la sopa, espolvorea pan rallado y parmesano y gratina en el horno hasta que haga costra. (Pan rallado y parmesano «al gusto» supuestos.)"
+   ],
+   "variantes": {
+    "horno_electrico": "Gratinar a 200 °C, 10 minutos.",
+    "cocina_gas": "Olla de barro a fuego lento."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18069",
+     "nombre": "Pan blanco",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06194",
+     "nombre": "Caldo de pollo",
+     "gramos": 1440.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1980,
+   "racion_g": 330,
+   "macros_racion": {
+    "kcal": 331,
+    "carbohidratos_g": 31.8,
+    "proteinas_g": 9.8,
+    "grasas_g": 18.3,
+    "fibra_g": 1.7,
+    "sodio_mg": 1294
+   },
+   "macros_100g": {
+    "kcal": 100,
+    "carbohidratos_g": 9.6,
+    "proteinas_g": 3.0,
+    "grasas_g": 5.6,
+    "fibra_g": 0.5,
+    "sodio_mg": 392
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "VE236",
+   "nombre": "Torta de maicena",
+   "sin": "bizcocho de fécula de maíz",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Cierne la maicena con el polvo de hornear y la sal.",
+    "Bate la mantequilla con el azúcar hasta que esté blanca y cremosa y agrega los huevos de a uno.",
+    "Incorpora los secos con suavidad y llena el molde enmantecado y enharinado solo hasta la mitad (sube mucho).",
+    "Hornea 40 a 50 minutos a horno moderado, desmolda sobre rejilla y espolvorea azúcar impalpable. (El libro escribe «¼ de taza (150 g)» de azúcar: se toman los 150 g.)"
+   ],
+   "variantes": {
+    "horno_electrico": "175 °C, 40 a 50 minutos.",
+    "horno_gas": "Fuego moderado, 50 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "esencia de vainilla",
+     "gramos": 5.0,
+     "fuente": "base complementaria"
+    }
+   ],
+   "peso_total_g": 642,
+   "racion_g": 80,
+   "macros_con_base_complementaria": [
+    "esencia de vainilla"
+   ],
+   "macros_racion": {
+    "kcal": 322,
+    "carbohidratos_g": 39.7,
+    "proteinas_g": 2.6,
+    "grasas_g": 17.0,
+    "fibra_g": 0.2,
+    "sodio_mg": 277
+   },
+   "macros_100g": {
+    "kcal": 401,
+    "carbohidratos_g": 49.5,
+    "proteinas_g": 3.2,
+    "grasas_g": 21.2,
+    "fibra_g": 0.3,
+    "sodio_mg": 346
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "VE237",
+   "nombre": "Buñuelos de viento",
+   "sin": "pâte à choux frita",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Hierve medio litro de agua con la sal, el azúcar y la mantequilla.",
+    "Echa la harina de una vez y bate fuerte para que no se formen grumos.",
+    "Cuando entibie agrega las yemas y sigue batiendo.",
+    "Fríe cucharaditas de masa en aceite sin que humee hasta que se inflen y doren; escúrrelas y espolvorea azúcar impalpable o rocía almíbar. (Azúcar supuesta: 20 g; se cuenta el aceite absorbido.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Caldero con aceite a fuego medio.",
+    "horno_electrico": "Versión horneada: 200 °C, 20 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01125",
+     "nombre": "Yema de huevo",
+     "gramos": 36.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19336",
+     "nombre": "Azúcar impalpable",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 337,
+   "racion_g": 56,
+   "macros_racion": {
+    "kcal": 284,
+    "carbohidratos_g": 26.0,
+    "proteinas_g": 3.6,
+    "grasas_g": 18.6,
+    "fibra_g": 0.7,
+    "sodio_mg": 122
+   },
+   "macros_100g": {
+    "kcal": 506,
+    "carbohidratos_g": 46.2,
+    "proteinas_g": 6.4,
+    "grasas_g": 33.1,
+    "fibra_g": 1.2,
+    "sodio_mg": 217
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "VE238",
+   "nombre": "Pargo con langostinos al curry",
+   "sin": "filetes de pescado gratinados en crema de curry",
+   "cat": "preparado",
+   "rac": 5,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Pela y desvena los langostinos; asa 3 o 4 enteros para decorar.",
+    "Pon los filetes salpimentados sobre una cama de ruedas de cebolla en una fuente enmantecada, con puntitos de mantequilla y el vino; tapa y hornea suave 10 minutos; reserva el líquido.",
+    "Saltea los langostinos en mantequilla solo hasta que se pongan rojos; en el mismo wok sofríe la cebolla picada hasta transparentar.",
+    "Haz la salsa con el líquido, la crema, la maicena y el curry, cubre filetes y langostinos y termina en el horno."
+   ],
+   "variantes": {
+    "horno_electrico": "160 °C, 10 minutos y luego 180 °C, 15 minutos.",
+    "cocina_gas": "Wok o sartén honda a fuego suave."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15102",
+     "nombre": "Pargo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15270",
+     "nombre": "Camarones",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02015",
+     "nombre": "Curry en polvo",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 5209,
+   "racion_g": 1042,
+   "macros_racion": {
+    "kcal": 1587,
+    "carbohidratos_g": 52.6,
+    "proteinas_g": 100.8,
+    "grasas_g": 105.9,
+    "fibra_g": 7.3,
+    "sodio_mg": 1301
+   },
+   "macros_100g": {
+    "kcal": 152,
+    "carbohidratos_g": 5.1,
+    "proteinas_g": 9.7,
+    "grasas_g": 10.2,
+    "fibra_g": 0.7,
+    "sodio_mg": 125
+   },
+   "alergenos": [
+    "leche",
+    "pescado",
+    "mariscos"
+   ]
+  },
+  {
+   "id": "VE239",
+   "nombre": "Spaghetti con langosta",
+   "sin": "spaghetti al lupicante (Elba)",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "VE",
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Sofríe a fuego bajo en el aceite la cebolla, el ajo, el perejil y un ají picante.",
+    "Agrega el vino, deja evaporar y suma el puré de tomate, sal, pimienta y los medallones de langosta cocida.",
+    "Mezcla con los spaghetti al dente cuidando de no deshacer la langosta. (Receta de la nonna Adua, Rio Marina, Elba.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola mediana y olla con agua para la pasta."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15148",
+     "nombre": "Langosta",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11547",
+     "nombre": "Puré de tomate",
+     "gramos": 680.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20120",
+     "nombre": "Fideos secos",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2138,
+   "racion_g": 356,
+   "macros_racion": {
+    "kcal": 676,
+    "carbohidratos_g": 87.5,
+    "proteinas_g": 31.0,
+    "grasas_g": 20.8,
+    "fibra_g": 5.7,
+    "sodio_mg": 704
+   },
+   "macros_100g": {
+    "kcal": 190,
+    "carbohidratos_g": 24.6,
+    "proteinas_g": 8.7,
+    "grasas_g": 5.8,
+    "fibra_g": 1.6,
+    "sodio_mg": 198
+   },
+   "alergenos": [
+    "gluten",
+    "mariscos"
+   ]
   }
  ],
  "ingredientes_por_pais": {
@@ -125616,6 +126450,18 @@
     }
    },
    {
+    "id": "18079",
+    "nombre": "Pan rallado",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 395.0,
+     "carbohidratos_g": 72.0,
+     "proteinas_g": 13.3,
+     "grasas_g": 5.3
+    }
+   },
+   {
     "id": "02054",
     "nombre": "Alcaparras",
     "categoria": "condimento",
@@ -125685,6 +126531,18 @@
      "carbohidratos_g": 44.2,
      "proteinas_g": 17.8,
      "grasas_g": 22.3
+    }
+   },
+   {
+    "id": "02015",
+    "nombre": "Curry en polvo",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 325.0,
+     "carbohidratos_g": 55.8,
+     "proteinas_g": 14.3,
+     "grasas_g": 14.0
     }
    },
    {
@@ -126657,6 +127515,18 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 17.8,
      "grasas_g": 3.2
+    }
+   },
+   {
+    "id": "15148",
+    "nombre": "Langosta",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 89.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 19.0,
+     "grasas_g": 0.9
     }
    },
    {
@@ -129556,6 +130426,18 @@
     }
    },
    {
+    "id": "15148",
+    "nombre": "Langosta",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 89.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 19.0,
+     "grasas_g": 0.9
+    }
+   },
+   {
     "id": "15015",
     "nombre": "Merluza",
     "categoria": "pescado",
@@ -129588,6 +130470,18 @@
      "kcal": 7.0,
      "carbohidratos_g": 0.0,
      "proteinas_g": 1.1,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "06194",
+    "nombre": "Caldo de pollo",
+    "categoria": "preparado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 6.0,
+     "carbohidratos_g": 0.4,
+     "proteinas_g": 0.6,
      "grasas_g": 0.2
     }
    },
@@ -130674,7 +131568,8 @@
     "VE200",
     "VE208",
     "VE220",
-    "VE223"
+    "VE223",
+    "VE236"
    ],
    "por_100g": {
     "kcal": 288.0,
@@ -131632,6 +132527,7 @@
   {
    "nombre": "queso blanco duro (llanero)",
    "recetas": [
+    "VE231",
     "VE97",
     "VE99"
    ],

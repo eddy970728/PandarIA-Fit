@@ -918,3 +918,10 @@ VE222|Quesillo de piña|fromage à l'ananas|preparado|10|09273:980,01123:500,193
 VE226|Lazos fritos|lacitos de masa con azúcar impalpable|preparado|12|20081:480,19335:50,01001:100,18369:10,01123:100,02047:1,04060:60,19336:20|1 porción:68
 VE227|Duraznos en almíbar|duraznos verdes almibarados|preparado|20|09236:2000,19335:1500|1 porción:175
 VE228|Delicada de guayaba|crema espesa de guayaba|preparado|15|09139:1000,19335:1000|1 porción:133
+VE232|Dulce de cabello de ángel|hebras de cayote en almíbar|preparado|6|11482:700,19335:1500,02011:3|1 porción:367
+VE233|Spaghetti a la nonna|spaghetti con anchoas, aceitunas y alcaparras|preparado|6|15002:100,09195:100,02054:20,11215:6,11282:150,11124:70,04060:110,14106:120,11529:360,20120:600,11143:40,01032:30|1 porción:284
+VE234|Pappa al pomodoro|sopa de tomate y pan de la isla de Elba|preparado|6|04053:55,11215:12,11529:1000,02044:5,06008:960,18069:200,02047:3|1 porción:372
+VE235|Sopa de ajos gratinada|sopa de ajo con pan y huevo|preparado|6|04053:80,11215:50,18069:300,06194:1440,01123:50,18079:20,01032:40|1 porción:330
+VE237|Buñuelos de viento|pâte à choux frita|preparado|6|20081:150,01125:36,01001:50,02047:1,19335:20,04060:60,19336:20|1 porción:56
+VE238|Pargo con langostinos al curry|filetes de pescado gratinados en crema de curry|preparado|5|15102:1000,15270:1000,11282:2000,01053:500,14106:240,01001:400,20027:60,02015:4,02047:5|1 porción:1042
+VE239|Spaghetti con langosta|spaghetti al lupicante (Elba)|preparado|6|15148:500,11282:110,11215:6,14106:120,04060:110,11547:680,20120:600,11297:8,02047:4|1 porción:356
