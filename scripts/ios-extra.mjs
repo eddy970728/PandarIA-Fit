@@ -11,7 +11,7 @@ if (!existsSync(PL)) fallo('no existe ' + PL + ' (¿falta «npx cap add ios»?)'
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const claves = {
-  NSHealthShareUsageDescription: 'PandarIA Fit lee tus pasos, peso, pulso, sueño y variabilidad del pulso para ajustar tu recuperación y tus objetivos. Los datos se quedan en tu iPhone.',
+  NSHealthShareUsageDescription: 'PandarIA Fit lee tus pasos, peso, pulso, sueño, variabilidad del pulso y entrenos para ajustar tu recuperación y tus objetivos y completar tu historial. Los datos se quedan en tu iPhone.',
   NSHealthUpdateUsageDescription: 'PandarIA Fit guarda en Salud tu peso, las calorías de tus entrenos, tus comidas y el agua que bebes, solo si lo activas.',
   NSCameraUsageDescription: 'La cámara se usa para escanear el código de barras de los alimentos y para las fotos de progreso. Nada sale de tu iPhone.',
   NSPhotoLibraryUsageDescription: 'Para elegir fotos de progreso de tu galería. Se guardan solo dentro de la app.',

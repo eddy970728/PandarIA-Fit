@@ -18219,7 +18219,7 @@ function mpCalc(){
   const dias={};
   const hasta=mpHasta();
   for (let k=MP_INI;k<=hasta;k=mpSum(k,1)){
-    const ss=ses[k]||[], norm=ss.filter(s=>!s.mp&&((s.end||0)-(s.start||0))>=10*60000), acts=[...new Set(ss.filter(s=>s.mp&&s.mp.ok).map(s=>s.mp.k))];
+    const ss=ses[k]||[], norm=ss.filter(s=>!s.mp&&!(s.ext&&s.ext.manual)&&((s.end||0)-(s.start||0))>=10*60000), /* 1.12: lo escrito a mano en Salud no da puntos */ acts=[...new Set(ss.filter(s=>s.mp&&s.mp.ok).map(s=>s.mp.k))];
     const plan=mpPlanDia(k), rutina=norm.some(s=>s.routineId&&s.routineId.indexOf('__')!==0);
     const agua=(W[k]||[]).reduce((a,x)=>a+(x.ml||0),0), comidas=(Dd[k]||[]).length;
     const ck=!!(L[k]&&L[k].ck)||(k===hoy&&typeof v3Checkin==='function'&&!!v3Checkin());
@@ -18261,7 +18261,7 @@ function mpRango(total){ if (S&&S.mp){ S.mp.maxTot=Math.max(S.mp.maxTot||0,total
     sigTxt:nivel<4?mpL(MP_RANGOS[r])+' '+MP_ROM[nivel+1]:r<MP_RANGOS.length-1?mpL(MP_RANGOS[r+1])+' I':mpL(MP_RANGOS[r])+' V'}; }
 
 /* ---------- Desbloqueo ---------- */
-function mpProgreso(){ const ent=S.sessions.filter(s=>!s.mp&&((s.end||0)-(s.start||0))>=10*60000).length, n=nut(), set=new Set();
+function mpProgreso(){ const ent=S.sessions.filter(s=>!s.mp&&!(s.ext&&s.ext.manual)&&((s.end||0)-(s.start||0))>=10*60000).length, n=nut(), set=new Set();
   S.sessions.forEach(s=>set.add(dayKey(s.end||s.start))); Object.keys(n.diario||{}).forEach(k=>{ if ((n.diario[k]||[]).length) set.add(k); }); Object.keys(n.waterLog||{}).forEach(k=>{ if ((n.waterLog[k]||[]).length) set.add(k); }); (n.fast.history||[]).forEach(f=>{ if (f.end) set.add(dayKey(f.end)); });
   return {ent:Math.min(3,ent), dias:Math.min(7,set.size)}; }
 function mpAbierta(){ const M=mpS(); if (M.unl) return true; const p=mpProgreso(); if (p.ent>=3||p.dias>=7){ M.unl=dayKey(); M.bienvenida=1; save(); try{ if (typeof window.pfAvisoAhora==='function'&&TAB!=='mipandaria') window.pfAvisoAhora(tx('Ya puedes entrar en Mi PandarIA 🐼','You can now enter Mi PandarIA 🐼',{pt:'Agora você pode entrar no Mi PandarIA 🐼'}),tx('Tu constancia abrió la quinta pestaña: rango, retos y tu Liga contra ti mismo.','Your consistency opened the fifth tab: rank, challenges and your League against yourself.',{pt:'Sua constância abriu a quinta aba: nível, desafios e sua Liga contra você mesmo.'}),'mp'); }catch(e){} return true; } return false; }

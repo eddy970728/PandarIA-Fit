@@ -1110,6 +1110,10 @@ if (fs.existsSync(COPIA07)) {
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./guia-busqueda.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:120000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('1.12: buscar en la guía: el cuadro no sube y baja con cada letra y al borrar no se rehace (es/en/pt)', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
+  // 1.12 · entrenos de Salud en iPhone: entran en Mi historial sin duplicar, sin lo de PandarIA, ni lo corto, ni lo que no terminó
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./salud-entrenos.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:200000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('1.12: entrenos de Salud (iPhone): primera vez con los últimos 30 días, sin duplicados, sin PandarIA ni lo corto, lo manual sin puntos, borrados que no vuelven, Android sin pedir el permiso', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
   // 1.11 · música de PandarIA
   { const L=JSON.parse(fs.readFileSync(new URL('../www/musica/t0/lista.json', import.meta.url),'utf8')).canciones;
     const faltan=L.filter(x=>!fs.existsSync(new URL('../www/'+x.f, import.meta.url))).map(x=>x.f);

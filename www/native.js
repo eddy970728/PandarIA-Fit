@@ -901,8 +901,10 @@
     return {rec, siesta: Math.round(sies.reduce((a, e) => a + e.min, 0))};
   }
   window.PF_suenoFn = {episodiosSueno, nochesSueno, suenoReciente};
-  const HCS = () => (S.settings.hc = Object.assign({on:false, steps:true, weight:true, hr:true, sleep:true, hrv:true, writeWeight:true, writeWorkouts:true, writeFood:false, writeWater:false, useInPandaria:true, lastWeightTs:0}, S.settings.hc || {}));
+  const HCS = () => (S.settings.hc = Object.assign({on:false, steps:true, weight:true, hr:true, sleep:true, hrv:true, writeWeight:true, writeWorkouts:true, writeFood:false, writeWater:false, useInPandaria:true, lastWeightTs:0, wk:true, wkPerm:false, wkDesde:0}, S.settings.hc || {}));
   const HC_READ = ['steps','weight','heartRate','restingHeartRate','sleep','heartRateVariability'], HC_WRITE = ['weight','calories','dietaryEnergyConsumed','dietaryWater'];
+  // 1.12: en iPhone también se leen los entrenos de Salud (Apple Watch, Strava, Mi Fitness…). En Android, más adelante (pide otra declaración en Play)
+  const HC_READ_WK = IOS ? [...HC_READ, 'workouts'] : HC_READ;
   const HD = {available: null, reason: '', steps: null, steps7: null, weight: null, weightAt: 0, hr: null, hrKind: '', sleep: null, hrv: null, lastSync: 0};
   const isPrem = () => typeof isPremium === 'function' ? isPremium() : true;
   async function hcAvail(){ try{ const r = await HC.isAvailable(); HD.available = !!r.available; HD.reason = r.reason || ''; }catch(e){ HD.available = false; } return HD.available; }
@@ -953,8 +955,8 @@
   }
   async function hcPedir(){
     try{
-      await HC.requestAuthorization({read: HC_READ, write: HC_WRITE});
-      const s0 = HCS(); s0.on = true; s0.perm13 = true; s0.writeFood = s0.writeWater = true; save(); await hcSync(true); refreshHc(); toast('Health Connect conectado');
+      await HC.requestAuthorization({read: HC_READ_WK, write: HC_WRITE});
+      const s0 = HCS(); s0.on = true; s0.perm13 = true; if (IOS) s0.wkPerm = true; s0.writeFood = s0.writeWater = true; save(); await hcSync(true); refreshHc(); toast('Health Connect conectado'); if (IOS) wkPrimera();
     }catch(e){
       // 1.6: en iPhone se dice el motivo real. Instalada con AltStore y un Apple ID gratuito, Apple no da el permiso de Salud a la app
       const m = String(e && (e.message || e) || '');
@@ -1008,6 +1010,7 @@
       window.PF_SUENO = HD.sleep != null || HD.siesta ? {last: HD.sleep || 0, siesta: HD.siesta, avg: prev.length ? Math.round(prev.reduce((a, y) => a + y.min, 0) / prev.length) : null, n: prev.length, at: rec ? rec.fin : now} : null;
     }catch(e){}
     relojPend();
+    hcWorkouts(now);
     if (s.hrv) try{
       // 1.9.5.2: 60 días, para comparar la media de 7 días con la línea base
       const r = await HC.readSamples({dataType:'heartRateVariability', startDate: iso(now - 60 * 86400000), endDate: iso(now), limit: 200});
@@ -1043,6 +1046,81 @@
   }
   const relojTras = () => { setTimeout(relojPend, 30000); setTimeout(relojPend, 180000); };
   try{ window.PF_HC_ON = !!(HC && HCS().on); }catch(e){}
+  // ===== 1.12 · Entrenos de Salud (solo iPhone) =====
+  // Los entrenos del Apple Watch u otras apps (Strava, Mi Fitness…) entran en Mi historial como cardio: cuentan para la racha,
+  // los minutos de la semana, la recuperación y Mi PandarIA (salvo los escritos a mano en Salud). No cuentan para récords ni pesos.
+  // Reglas para no añadir nada mal: nada de PandarIA, mínimo 5 min (10 si es «otro»), solo terminados, sin repetir (identificador
+  // de Salud), si dos fuentes graban lo mismo se queda el más largo, y si coincide con un entreno de PandarIA no se duplica.
+  const WK_ACT = {running:'correr', walking:'caminar', hiking:'caminar', cycling:'bici', handCycling:'bici', swimming:'nadar', swimmingPool:'nadar', swimmingOpenWater:'nadar', jumpRope:'comba', boxing:'boxeo', kickboxing:'boxeo', runningTreadmill:'correr_cinta', bikingStationary:'bici_estatica', elliptical:'eliptica', rowing:'remo_ergometro', rowingMachine:'remo_ergometro', stairClimbing:'escaladora', stairs:'escaladora', stairClimbingMachine:'escaladora', stepTraining:'stepper'};
+  const WK_NOM = {traditionalStrengthTraining:['Fuerza','Strength','Força'], strengthTraining:['Fuerza','Strength','Força'], functionalStrengthTraining:['Fuerza funcional','Functional strength','Força funcional'], weightlifting:['Pesas','Weightlifting','Musculação'], coreTraining:['Core','Core','Core'], highIntensityIntervalTraining:['HIIT','HIIT','HIIT'], crossTraining:['Entreno cruzado','Cross training','Treino cruzado'], mixedCardio:['Cardio mixto','Mixed cardio','Cardio misto'], yoga:['Yoga','Yoga','Ioga'], pilates:['Pilates','Pilates','Pilates'], flexibility:['Flexibilidad','Flexibility','Flexibilidade'], dance:['Baile','Dance','Dança'], cardioDance:['Baile','Dance','Dança'], socialDance:['Baile','Dance','Dança'], soccer:['Fútbol','Soccer','Futebol'], basketball:['Básquet','Basketball','Basquete'], tennis:['Tenis','Tennis','Tênis'], volleyball:['Vóley','Volleyball','Vôlei'], martialArts:['Artes marciales','Martial arts','Artes marciais'], climbing:['Escalada','Climbing','Escalada'], other:['Entreno','Workout','Treino']};
+  const WK_FUERA = {transition:1, preparationAndRecovery:1, cooldown:1, mindAndBody:1, meditation:1, guidedBreathing:1};
+  const wkNombre = t => { if (WK_ACT[t] && typeof cardioActN === 'function') return cardioActN(WK_ACT[t]); const n = WK_NOM[t] || WK_NOM.other; return tx(n[0], n[1], {pt:n[2]}); };
+  const wkSolapa = (a, b) => Math.max(0, Math.min(a.fin, b.fin) - Math.max(a.ini, b.ini)) / Math.max(1, Math.min(a.fin - a.ini, b.fin - b.ini));
+  function wkFiltrar(L, now){
+    const out = [];
+    (L || []).forEach(w => { const ini = Date.parse(w.startDate), fin = Date.parse(w.endDate), dur = (fin - ini) / 1000;
+      if (!(fin > ini) || fin > now + 60000) return;
+      if (/pandaria/i.test(w.sourceId || '') || /pandaria/i.test(w.sourceName || '')) return;
+      if (WK_FUERA[w.workoutType]) return;
+      if (dur < (WK_ACT[w.workoutType] || (WK_NOM[w.workoutType] && w.workoutType !== 'other') ? 300 : 600)) return;
+      out.push({w, ini, fin, dur}); });
+    out.sort((a, b) => b.dur - a.dur);
+    const keep = []; out.forEach(c => { if (!keep.some(k => wkSolapa(k, c) > 0.5)) keep.push(c); });
+    return keep.sort((a, b) => a.ini - b.ini);
+  }
+  function wkSesion(c, hrAvg){
+    const w = c.w, act = WK_ACT[w.workoutType] || 'otro', age = +(S.profile || {}).age || 30;
+    const pct = hrAvg ? hrAvg / (220 - age) : null, int = pct == null ? 'moderada' : pct < 0.64 ? 'suave' : pct < 0.77 ? 'moderada' : 'fuerte';
+    const a = typeof cardioAct === 'function' ? cardioAct(act) : {}, work = Math.round(c.dur), md = w.metadata || {};
+    const manual = /^(1|true|yes)$/i.test(String(md.HKWasUserEntered || md.HKMetadataKeyWasUserEntered || ''));
+    const exOk = act !== 'otro' && a.ex && typeof getEx === 'function' && getEx(a.ex);
+    return {id: 'hk-' + (w.platformId || c.ini), routineId: '__cardio', routineName: wkNombre(w.workoutType) + ' · ' + (w.sourceName || 'Salud'), start: c.ini, end: c.fin,
+      intensity: typeof CARDIO_INT !== 'undefined' && CARDIO_INT[int] ? CARDIO_INT[int].v : 6, items: exOk ? [{exId: a.ex, note: '', sets: [{t: 'n', time: work, reps: null, kg: null, done: true}]}] : [], prs: [], vol: 0,
+      cardio: {act, int, work}, ext: {src: 'salud', fuente: w.sourceName || '', tipo: w.workoutType, kcal: w.totalEnergyBurned != null ? Math.round(w.totalEnergyBurned) : null,
+        dist: w.totalDistance != null ? Math.round(w.totalDistance) : null, pid: w.platformId || '', manual, hr: hrAvg ? Math.round(hrAvg) : null}};
+  }
+  // Añade los candidatos a S.sessions (en orden de fecha). Devuelve cuántos entraron.
+  async function wkImportar(cands){
+    const vistos = new Set(S.hkVistos || []); let n = 0;
+    for (const c of cands){
+      const pid = c.w.platformId || String(c.ini); if (vistos.has(pid)) continue; vistos.add(pid);
+      const ya = S.sessions.find(x => x.start && x.end && wkSolapa({ini: x.start, fin: x.end}, c) > 0.5);
+      if (ya){ if (!ya.ext && !ya.hk) ya.hk = {fuente: c.w.sourceName || '', kcal: c.w.totalEnergyBurned != null ? Math.round(c.w.totalEnergyBurned) : null}; continue; }
+      let hr = null;
+      try{ const r = await HC.readSamples({dataType: 'heartRate', startDate: iso(c.ini), endDate: iso(c.fin), limit: 3000}); const v = (r.samples || []).map(x => +x.value).filter(x => x > 30 && x < 230); if (v.length >= 3) hr = v.reduce((a, b) => a + b, 0) / v.length; }catch(e){}
+      const ses = wkSesion(c, hr); let i = S.sessions.length; while (i > 0 && (S.sessions[i - 1].end || 0) > ses.end) i--;
+      S.sessions.splice(i, 0, ses); n++;
+    }
+    S.hkVistos = [...vistos].slice(-1500);
+    return n;
+  }
+  let wkOcupado = false;
+  async function hcWorkouts(now){
+    const s = HCS(); if (!IOS || !HC || !s.on || !s.wk || !s.wkPerm || !s.wkDesde || wkOcupado) return; wkOcupado = true;
+    try{
+      const r = await HC.queryWorkouts({startDate: iso(Math.max(s.wkDesde, now - 14 * 86400000)), endDate: iso(now), limit: 300, ascending: true});
+      const n = await wkImportar(wkFiltrar(r.workouts, now).filter(c => c.ini >= s.wkDesde));
+      if (n){ save(); toast(n === 1 ? tx('Se añadió 1 entreno de Salud a Mi historial','1 workout from Health was added to My history',{pt:'1 treino do Saúde foi adicionado ao Meu histórico'}) : tx(`Se añadieron ${n} entrenos de Salud a Mi historial`,`${n} workouts from Health were added to My history`,{pt:`${n} treinos do Saúde foram adicionados ao Meu histórico`})); render.keep = true; render(); }
+      else save();
+    }catch(e){}
+    wkOcupado = false;
+  }
+  // La primera vez: ofrece los últimos 30 días para que no entre todo el historial sin preguntar
+  async function wkPrimera(){
+    const s = HCS(), now = Date.now(); if (!IOS || !HC || !s.on || !s.wkPerm || s.wkDesde) return;
+    let C = [];
+    try{ const r = await HC.queryWorkouts({startDate: iso(now - 30 * 86400000), endDate: iso(now), limit: 300, ascending: true}); C = wkFiltrar(r.workouts, now); }catch(e){}
+    const vistos = new Set(S.hkVistos || []); C = C.filter(c => !vistos.has(c.w.platformId || String(c.ini)));
+    if (!C.length){ s.wkDesde = now - 30 * 86400000; save(); return; }
+    const fila = c => `<li style="margin:0 0 6px">${esc(wkNombre(c.w.workoutType))} · ${esc(c.w.sourceName || '')} · ${fmtDate(c.ini)} · ${Math.round(c.dur / 60)} min</li>`;
+    confirmBox({title: tx('Tus entrenos de Salud','Your workouts from Health',{pt:'Seus treinos do Saúde'}),
+      text: tx(`Encontramos ${C.length} ${C.length === 1 ? 'entreno' : 'entrenos'} de los últimos 30 días (Apple Watch u otras apps). ¿Los añadimos a Mi historial?`,`We found ${C.length} ${C.length === 1 ? 'workout' : 'workouts'} from the last 30 days (Apple Watch or other apps). Add them to My history?`,{pt:`Encontramos ${C.length} ${C.length === 1 ? 'treino' : 'treinos'} dos últimos 30 dias (Apple Watch ou outros apps). Adicionamos ao Meu histórico?`}) + `<ul class="sm" style="margin:10px 0 0;padding-left:18px;max-height:200px;overflow:auto">${C.slice(-20).map(fila).join('')}</ul>`,
+      okText: tx('Añadirlos','Add them',{pt:'Adicionar'}), ok: async () => { s.wkDesde = now - 30 * 86400000; const n = await wkImportar(C); save(); toast(tx(`Se añadieron ${n} entrenos`,`${n} workouts added`,{pt:`${n} treinos adicionados`})); render.keep = true; render(); },
+      noText: tx('Solo desde hoy','Only from today',{pt:'Só a partir de hoje'}), no: () => { s.wkDesde = now; S.hkVistos = [...new Set([...(S.hkVistos || []), ...C.map(c => c.w.platformId || String(c.ini))])].slice(-1500); save(); }});
+  }
+  // Para quien ya tenía Salud conectada: pide el permiso de entrenos
+  A.hcWkActivar = async () => { const s = HCS(); try{ await HC.requestAuthorization({read: HC_READ_WK, write: HC_WRITE}); s.wkPerm = true; s.wk = true; save(); refreshHc(); wkPrimera(); }catch(e){ toast(tx('Falta el permiso en Salud','Missing permission in Health',{pt:'Falta a permissão no Saúde'})); } };
+  window.PF_wk = {wkFiltrar, wkSesion, wkImportar, wkPrimera, hcWorkouts};
   function refreshHc(){ if (LAYERS.length && LAYERS[LAYERS.length - 1].t === 'hcMenu') refreshTop(); else { render.keep = true; render(); } }
   // Escribir entrenos (calorías activas estimadas) y peso en Health Connect (Premium)
   const _fw = finishWorkout;
@@ -1108,9 +1186,10 @@
         <div class="stats"><div class="stat"><div class="v">${HD.weight ? fmtNum(HD.weight) + ' kg' : '—'}</div><div class="l">Peso${HD.weightAt ? ' · ' + fmtDate(HD.weightAt) : ''}</div></div><div class="stat"><div class="v">${HD.hr ? HD.hr + ' lpm' : '—'}</div><div class="l">Pulso${HD.hrKind ? ' ' + HD.hrKind : ''}</div></div></div>
         <div class="stats"><div class="stat"><div class="v">${HD.sleep != null ? Math.floor(HD.sleep / 60) + ' h ' + String(HD.sleep % 60).padStart(2, '0') : '—'}</div><div class="l">${tx('Sueño anoche','Sleep last night')}</div>${HD.siesta ? `<div class="xs mut">+ ${tx('siesta','nap',{pt:'cochilo'})} ${Math.floor(HD.siesta / 60) ? Math.floor(HD.siesta / 60) + ' h ' + String(HD.siesta % 60).padStart(2, '0') : HD.siesta + ' min'}</div>` : ''}</div><div class="stat"><div class="v">${HD.hrv ? HD.hrv + ' ms' : '—'}</div><div class="l">${tx('Variabilidad del pulso','Heart rate variability')}</div></div></div>
         ${(HD.steps == null || HD.steps7 == null || !HD.weight || !HD.hr || HD.sleep == null || !HD.hrv) ? `<p class="xs mut" style="margin:-2px 4px 10px;line-height:1.45">${tx('«—» quiere decir que Health Connect aún no tiene ese dato. Llega de Samsung Health u otras apps y aparece aquí en cuanto Health Connect lo recibe. El pulso y los pasos de cada entreno se ven en su resumen, en Mi historial.','«—» means Health Connect does not have that data yet. It comes from Samsung Health or other apps and shows up here as soon as Health Connect receives it. The heart rate and steps of each workout are shown in its summary, in My history.',{pt:'«—» quer dizer que o Health Connect ainda não tem esse dado. Ele vem do Samsung Health ou de outros apps e aparece aqui assim que o Health Connect o recebe. O pulso e os passos de cada treino aparecem no resumo dele, no Meu histórico.'})}</p>` : ''}
+        ${IOS && !s.wkPerm ? `<div class="banner blue"><span class="ic">${I('spark',20)}</span><div class="grow sm" style="line-height:1.45">${tx('Nuevo: tus entrenos del Apple Watch u otras apps (Strava, Mi Fitness…) aparecen en Mi historial y cuentan para tu racha y tu recuperación.','New: your workouts from Apple Watch or other apps (Strava, Mi Fitness…) show up in My history and count for your streak and recovery.',{pt:'Novo: seus treinos do Apple Watch ou de outros apps (Strava, Mi Fitness…) aparecem no Meu histórico e contam para sua sequência e sua recuperação.'})}<br><button class="link sm" style="margin-top:8px" data-a="hcWkActivar">${tx('Activar','Turn on',{pt:'Ativar'})}</button></div></div>` : ''}
         ${s.perm13 ? '' : `<div class="banner blue"><span class="ic">${I('spark',20)}</span><div class="grow sm" style="line-height:1.45">${tx('Nuevo: PandarIA puede tener en cuenta tu sueño y la variabilidad del pulso para tu recuperación.','New: PandarIA can take your sleep and heart rate variability into account for your recovery.')}<br><button class="link sm" style="margin-top:8px" data-a="hcPerm13">${tx('Dar permiso','Allow')}</button></div></div>`}
         <button class="btn wide" data-a="hcSyncNow">${I('refresh',18)} Actualizar ahora</button>
-        <div class="sec">Leer de Health Connect</div><div class="card" style="padding:4px 12px">${tg('steps','Pasos',tx('Hoy y media de 7 días, pasos de cada entreno y, con Premium, tus calorías diarias','Today and 7-day average, steps of each workout and, with Premium, your daily calories',{pt:'Hoje e média de 7 dias, passos de cada treino e, com o Premium, suas calorias diárias'}))}${tg('weight','Peso','Se añade solo a Mi historial › Cuerpo')}${tg('hr','Pulso',tx('Pulso medio, máximo y zona en el resumen de cada entreno; en reposo, para tu Estado del día (Premium)','Average and max heart rate and zone in each workout summary; at rest, for your State of the day (Premium)',{pt:'Pulso médio, máximo e zona no resumo de cada treino; em repouso, para o seu Estado do dia (Premium)'}))}${tg('sleep',tx('Sueño','Sleep'),tx('Horas de la última noche; con Premium, cuentan en tu Estado del día','Hours last night; with Premium, they count in your State of the day',{pt:'Horas da última noite; com o Premium, contam no seu Estado do dia'}))}${tg('hrv',tx('Variabilidad del pulso','Heart rate variability'),tx('RMSSD en milisegundos; con Premium, se compara con tu línea base en el Estado del día','RMSSD in milliseconds; with Premium, compared with your baseline in the State of the day',{pt:'RMSSD em milissegundos; com o Premium, comparada com sua linha de base no Estado do dia'}))}</div>
+        <div class="sec">Leer de Health Connect</div><div class="card" style="padding:4px 12px">${tg('steps','Pasos',tx('Hoy y media de 7 días, pasos de cada entreno y, con Premium, tus calorías diarias','Today and 7-day average, steps of each workout and, with Premium, your daily calories',{pt:'Hoje e média de 7 dias, passos de cada treino e, com o Premium, suas calorias diárias'}))}${tg('weight','Peso','Se añade solo a Mi historial › Cuerpo')}${tg('hr','Pulso',tx('Pulso medio, máximo y zona en el resumen de cada entreno; en reposo, para tu Estado del día (Premium)','Average and max heart rate and zone in each workout summary; at rest, for your State of the day (Premium)',{pt:'Pulso médio, máximo e zona no resumo de cada treino; em repouso, para o seu Estado do dia (Premium)'}))}${tg('sleep',tx('Sueño','Sleep'),tx('Horas de la última noche; con Premium, cuentan en tu Estado del día','Hours last night; with Premium, they count in your State of the day',{pt:'Horas da última noite; com o Premium, contam no seu Estado do dia'}))}${tg('hrv',tx('Variabilidad del pulso','Heart rate variability'),tx('RMSSD en milisegundos; con Premium, se compara con tu línea base en el Estado del día','RMSSD in milliseconds; with Premium, compared with your baseline in the State of the day',{pt:'RMSSD em milissegundos; com o Premium, comparada com sua linha de base no Estado do dia'}))}${IOS && s.wkPerm ? tg('wk',tx('Entrenos','Workouts',{pt:'Treinos'}),tx('Los de tu Apple Watch u otras apps entran en Mi historial: cuentan para la racha, tus minutos de la semana y la recuperación','Those from your Apple Watch or other apps go into My history: they count for your streak, your weekly minutes and recovery',{pt:'Os do seu Apple Watch ou de outros apps entram no Meu histórico: contam para a sequência, seus minutos da semana e a recuperação'})) : ''}</div>
         <div class="sec">Guardar en Health Connect</div><div class="card" style="padding:4px 12px">${tg('writeWorkouts','Entrenos','Como calorías activas estimadas por duración e intensidad', true)}${tg('writeWeight','Peso','Cuando registras tu peso en Cuerpo', true)}${tg('writeFood','Comidas','Las calorías de lo que añades hoy a tu diario', true)}${tg('writeWater','Agua','Cada vaso o botella que sumas', true)}</div>
         <div class="xs mut" style="margin:-4px 4px 8px;line-height:1.4">Si quitas algo del diario o del agua, bórralo también en Health Connect: PandarIA solo añade.</div>
         <div class="sec">PandarIA</div><div class="card" style="padding:4px 12px">${tg('useInPandaria','Usar mis pasos en las recomendaciones','Ajusta tus calorías diarias según tu actividad', true)}<button class="srow" data-a="estadoVer"><span class="grow"><div class="b">${tx('Estado del día','State of the day')}${prem ? '' : ' 🔒'}</div><div class="xs mut">${tx('Tu pulso en reposo, tu sueño y tu variabilidad del pulso frente a tu propia media','Your resting heart rate, sleep and heart rate variability against your own average',{pt:'Seu pulso em repouso, seu sono e sua variabilidade do pulso frente à sua própria média'})}</div></span>${I('right',16)}</button></div>
@@ -1125,6 +1204,7 @@
   A.hcPerm13 = () => hcAviso(async () => { try{ await HC.requestAuthorization({read: HC_READ, write: HC_WRITE}); }catch(e){} const s = HCS(); s.perm13 = true; save(); await hcSync(true); refreshHc(); });
   A.hcPrivacyAviso = () => { closeModal(); A.hcPrivacy(); };
   A.hcTog = async k => { const s = HCS(); s[k] = !s[k]; save(); refreshTop();
+    if (k === 'wk' && s.wk) hcWorkouts(Date.now());
     if (s[k] && (k === 'writeFood' || k === 'writeWater')) try{ await HC.requestAuthorization({read: HC_READ, write: HC_WRITE}); }catch(e){ s[k] = false; save(); refreshTop(); toast('Falta el permiso en Health Connect'); } };
   A.hcSyncNow = async () => { toast('Actualizando…'); await hcSync(true); refreshHc(); };
   A.hcSettings = () => { try{ HC.openHealthConnectSettings(); }catch(e){} };
