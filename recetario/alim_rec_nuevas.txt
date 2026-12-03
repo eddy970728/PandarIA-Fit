@@ -415,6 +415,16 @@ IT17|Pici caseros|pasta de harina y agua enrollada a mano|preparado|5|20081:500|
 IT18|Ñoquis de papa a la manteca|gnocchi de papa|preparado|6|11352:1000,20081:300,01001:80,01123:100,02047:4|1 porción:247
 IT19|Lasaña a la boloñesa|lasagna con ragù y bechamel|preparado|8|20081:300,01123:150,04053:5,01077:1030,20081:100,01001:100,02025:1,23562:300,10860:150,11124:50,11143:50,11282:50,11547:300,14096:100,01077:200,04053:41,01032:100,02047:6|1 porción:379
 IT22|Ravioles de espinaca y ricota|ravioli caseros|preparado|4|20081:600,01123:250,11458:360,01036:370,01032:10,01123:100,04060:10,02047:3|1 porción:426
+IT24|Ravioles multicolores de carne y acelga|ravioles caseros verdes y rojos|preparado|5|11147:400,23602:500,11821:225,11282:80,11457:20,20081:500,01123:350,01032:30,18079:30,04060:14,02027:1,02047:4|1 porción:431
+IT25|Risotto de zucchini|risotto con zapallitos|preparado|4|04053:14,11282:110,11477:600,20044:280,01001:40,01032:40,02047:3|1 porción:272
+IT26|Canelones de espinaca y ricota|cannelloni con bechamel|preparado|4|20081:200,01123:125,11457:300,01036:150,11215:3,04053:14,01032:50,01077:150,20081:10,01001:10,02025:1,02047:3|1 porción:254
+IT28|Polenta con espinaca y quesos|polenta con espinaca y ajo dorado|preparado|8|20022:1000,01001:200,11215:25,01032:200,01026:500,11457:500,02047:10|1 porción:304
+IT29|Tomates rellenos de verdura|tomates rellenos de acelga gratinados|preparado|5|11529:750,11147:400,11282:110,11215:3,01123:50,01032:20,01001:15,04053:14,02047:2|1 porción:273
+IT30|Tomates rellenos de carne|tomates rellenos con estofado|preparado|5|11529:750,23602:750,04060:14,11297:4,01123:50,01032:20,18079:30,01001:15,02047:3|1 porción:327
+IT32|Trucha al horno con grapa y romero|trota alla grappa|preparado|2|15241:550,01001:28,02047:2|1 porción:290
+IT33|Corvina al horno con morrones|corvina entera rellena de morrón|preparado|2|15020:550,11821:150,04053:27,02047:2|1 porción:364
+IT34|Stocco a la mammolesa|bacalao seco con repollo y tomate (Calabria)|preparado|4|15015:500,11282:220,11821:150,11215:6,02027:2,02028:7,11529:400,11109:500,04053:27,02047:3|1 porción:454
+IT37|Pollo a la cacciatora|pollo al vino blanco con verduras|preparado|4|05094:700,20081:20,11529:300,14106:200,11143:40,11215:6,11124:140,11282:220,04053:41,02047:4|1 porción:418
 MX01|Tacos de bistec|tacos de res,tacos de carne asada|preparado|4|18363:120,23592:240,11282:40,11165:6,09159:20,06164:60|1 porción:122
 MX02|Frijoles de la olla|frijoles de olla,frijoles pintos|preparado|6|16043:800,11282:80,11215:8,02047:6,14411:200|1 porción:182
 MX03|Arroz rojo mexicano|arroz a la mexicana,arroz rojo|preparado|6|20044:300,11529:200,11282:60,11215:8,04060:30,06194:600,11305:80,11124:80,02047:4|1 porción:227

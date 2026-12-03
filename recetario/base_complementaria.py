@@ -206,4 +206,8 @@ COMP = {
      fuente='USDA SR 16027 «Beans, cranberry (roman), mature seeds, raw» (porotos borlotti).'),
  'hongos porcini secos': dict(cat='verdura', k=296, p=9.58, c=75.37, g=0.99, f=11.5, az=2.21, na=13, est=True,
      fuente='USDA SR 11268 «Mushrooms, shiitake, dried» como aproximación de hongos secos (porcini).'),
+ 'achicoria': dict(cat='verdura', k=23, p=1.7, c=4.7, g=0.3, f=4.0, az=0.7, na=45,
+     fuente='USDA SR 11152 «Chicory greens, raw» (achicoria de hoja).'),
+ 'dulce de membrillo': dict(cat='dulce', k=260, p=0.3, c=64.0, g=0.1, f=1.0, az=60.0, na=10, est=True,
+     fuente='Valor típico de etiqueta de dulce de membrillo de pasta (varía según la marca).'),
 }

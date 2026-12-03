@@ -9,6 +9,7 @@ pasta de curry rojo	US150, US152, US153, US157, US161, US162	6	117.0	20.0	6.7	0.
 linaza	UY140, UY157, UY78, VE67, VE91	5	534.0	28.88	18.29	42.16	27.3	30	publicado	USDA SR 12220 «Seeds, flaxseed».
 jugo de parchita	VE164, VE170, VE171, VE177, VE194	5	51.0	13.6	0.39	0.05	0.2	6	publicado	USDA SR 09232 «Passion-fruit juice, purple, raw» (pulpa colada de parchita o maracuyá).
 bijol (colorante de achiote)	CU69, CU92, CU97, CU98	4	340.0	72.0	7.0	3.0	6.0	10	estimado o calculado	Estimado por sus ingredientes (harina de maíz, comino, achiote y colorantes); la marca no publica valores por 100 g. Se usa en cantidades mínimas.
+cazón	IT31, VE113, VE122, VE81	4	130.0	0.0	20.98	4.51	0	79	publicado	USDA SR 173697 «Fish, shark, mixed species, raw» (el cazón es un tiburón pequeño).
 whiskey de Tennessee	US102, US121, US160, US161	4	231.0	0.0	0.0	0.0	0	1	publicado	USDA SR 14037 «Alcoholic beverage, distilled, 80 proof». Al flambear o reducir se evapora gran parte del alcohol.
 chipotle en adobo	US121, US127, US147, US155	4	74.0	8.8	2.9	2.9	5.9	950	publicado	USDA FoodData Central 536659 (chipotle en adobo, Casa Cárdenas); sodio de la etiqueta de El Mexicano.
 menta	UY167, VE154, VE168, VE182	4	44.0	8.4	3.3	0.7	6.8	30.0	equivale a un alimento de la app	Menta fresca: se usa «Hierbabuena» de la base (misma familia y composición).
@@ -19,12 +20,12 @@ jamón crudo	IT1, IT21, IT23	3	250.0	0.5	26.0	16.0	0	2200	estimado o calculado	V
 cerveza negra	US106, US127, US170	3	36.0	2.71	0.31	0.0	0	8	publicado	Etiqueta de Guinness Draught (por 100 ml). El resto de la energía viene del alcohol.
 queso manchego	US125, US126, US130	3	467.0	0.51	36.5	35.8	0	640	publicado	Consejo Regulador DOP Queso Manchego (curado); sodio de la etiqueta de un manchego curado (sal 1,6 g).
 sardina fresca	VE102, VE129, VE79	3	140.0	0.0	18.1	7.5	0		publicado	Tablas de Composición de Alimentos (Moreiras y col.), ficha del MAPA «Sardina»; grasa de la misma tabla (1996). El sodio no se publica.
-cazón	VE113, VE122, VE81	3	130.0	0.0	20.98	4.51	0	79	publicado	USDA SR 173697 «Fish, shark, mixed species, raw» (el cazón es un tiburón pequeño).
 frijol bayo seco	VE100, VE103, VE140	3	347.0	62.55	21.42	1.23	15.5	12	estimado o calculado	USDA SR 16042 «Beans, pinto, mature seeds, raw» como aproximación del frijol bayo.
 apio criollo (arracacha)	VE106, VE112, VE143	3	80.0	18.9	0.9	0.2	1.8	2	publicado	TACO (UNICAMP) «Mandioquinha, cozida» (arracacha o apio criollo).
 aceite de dendê	BR138, BR166	2	884.0	0.0	0.0	100.0	0	0	publicado	USDA SR «Oil, palm» (aceite de palma).
 harina de mandioca	BR163, BR164	2	365.0	89.2	1.2	0.3	6.5	10	publicado	TACO (UNICAMP) «Farinha de mandioca, torrada».
 picanha (tapa de cuadril) asada	BR167, US105	2	289.0	0.0	26.4	19.5	0	60	publicado	TACO (UNICAMP) «Carne, bovina, picanha, com gordura, grelhada».
+ternera	IT1, IT36	2	107.0	0.0	20.14	2.33	0	91	publicado	USDA SR 17089 «Veal, leg (top round), separable lean only, raw».
 vino oporto	IT1, UY166	2	160.0	13.7	0.1	0.0	0	9	publicado	USDA SR 14057 «Alcoholic beverage, wine, dessert, sweet» (vino dulce tipo oporto; parte de las calorías viene del alcohol).
 sémola de trigo duro	IT20, IT5	2	360.0	72.83	12.68	1.05	3.9	1	publicado	USDA SR 20065 «Semolina, unenriched».
 chile ancho seco	MX66, MX67	2	281.0	51.42	11.86	8.2	21.6	43	publicado	USDA SR 11962 «Peppers, ancho, dried».
@@ -58,10 +59,12 @@ conejo cocido	ES65	1	197.0	0.0	29.06	8.05	0	47	publicado	USDA SR «Game meat, ra
 garrofón cocido	ES65	1	115.0	20.88	7.8	0.38	7.0	2	publicado	USDA SR «Lima beans, large, mature seeds, cooked, boiled» (el garrofón es la judía de Lima).
 azafrán	ES65	1	310.0	65.37	11.43	5.85	3.9	148	publicado	USDA SR 02037 «Spices, saffron».
 pimientos de Padrón	ES66	1	20.0	4.64	0.86	0.17	1.7	3	estimado o calculado	USDA SR 11333 «Peppers, sweet, green, raw» como aproximación (pimiento verde pequeño).
-ternera	IT1	1	107.0	0.0	20.14	2.33	0	91	publicado	USDA SR 17089 «Veal, leg (top round), separable lean only, raw».
 queso pecorino	IT1	1	387.0	3.63	31.8	26.94	0	1200	publicado	USDA SR 01038 «Cheese, romano» (pecorino romano).
 porotos borlotti secos	IT10	1	335.0	60.05	23.03	1.23	24.7	6	publicado	USDA SR 16027 «Beans, cranberry (roman), mature seeds, raw» (porotos borlotti).
 hongos porcini secos	IT23	1	296.0	75.37	9.58	0.99	11.5	13	estimado o calculado	USDA SR 11268 «Mushrooms, shiitake, dried» como aproximación de hongos secos (porcini).
+achicoria	IT27	1	23.0	4.7	1.7	0.3	4.0	45	publicado	USDA SR 11152 «Chicory greens, raw» (achicoria de hoja).
+dulce de membrillo	IT31	1	260.0	64.0	0.3	0.1	1.0	10	estimado o calculado	Valor típico de etiqueta de dulce de membrillo de pasta (varía según la marca).
+palometa	IT35	1	146.0	0.0	17.28	8.02	0	89	estimado o calculado	USDA SR 15016 «Fish, butterfish, raw» (pescado azul de tamaño y grasa similares a la palometa).
 maíz pozolero cocido	MX66	1	72.0	14.26	1.48	0.88	2.5	210	publicado	USDA SR «Hominy, canned, white» (maíz nixtamalizado listo para pozole).
 chile guajillo seco	MX66	1	313.0	51.3	12.1	12.0	24.2	66	estimado o calculado	Estimado: promedio de chile ancho y pasilla secos (USDA); USDA no publica el guajillo.
 chile mulato seco	MX67	1	281.0	51.42	11.86	8.2	21.6	43	estimado o calculado	Se usan los valores del chile ancho seco (USDA 11962): el mulato también es un poblano seco.

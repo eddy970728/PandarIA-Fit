@@ -41162,6 +41162,1388 @@
    ]
   },
   {
+   "id": "IT24",
+   "nombre": "Ravioles multicolores de carne y acelga",
+   "sin": "ravioles caseros verdes y rojos",
+   "cat": "preparado",
+   "rac": 5,
+   "pais": [
+    "UY",
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Para la masa verde licúa 2 a 4 hojas de espinaca con 2 huevos; para la roja, un morrón rojo con 2 huevos; une cada una con la mitad de la harina.",
+    "Hierve la acelga, escúrrela bien y saltéala con la cebolla y el resto del morrón; agrega un huevo batido hasta que absorba el agua y el queso rallado.",
+    "Mezcla con la carne cocida picada, otro huevo, queso y pan rallado.",
+    "Estira fino, arma en raviolera enharinada con una masa de cada color, separa con ruedita y hierve. Sirve con tuco o manteca y queso. (Queso y pan rallado «a gusto»: se supusieron 30 g de cada uno.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande con agua hirviendo con sal."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11147",
+     "nombre": "Acelga",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23602",
+     "nombre": "Carne para guiso",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 225.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11457",
+     "nombre": "Espinaca",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2154,
+   "racion_g": 431,
+   "macros_racion": {
+    "kcal": 789,
+    "carbohidratos_g": 89.4,
+    "proteinas_g": 58.5,
+    "grasas_g": 20.2,
+    "fibra_g": 5.6,
+    "sodio_mg": 796
+   },
+   "macros_100g": {
+    "kcal": 183,
+    "carbohidratos_g": 20.7,
+    "proteinas_g": 13.6,
+    "grasas_g": 4.7,
+    "fibra_g": 1.3,
+    "sodio_mg": 185
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT25",
+   "nombre": "Risotto de zucchini",
+   "sin": "risotto con zapallitos",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Saltea la cebolla en láminas en aceite de oliva hasta que esté transparente y suma los zucchini en láminas finas.",
+    "Agrega el arroz y revuelve 5 minutos.",
+    "Incorpora 1 litro de caldo de verduras caliente de a poco, revolviendo, unos 14 minutos.",
+    "Termina con 2 cucharadas bien llenas de manteca y parmesano. Se puede perfumar con medio vaso de vino blanco. (Supuestos: 3 a 4 puños de arroz = 280 g; 40 g de parmesano.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén antiadherente u olla ancha a fuego medio, revolviendo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11477",
+     "nombre": "Zapallito",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20044",
+     "nombre": "Arroz blanco crudo",
+     "gramos": 280.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1087,
+   "racion_g": 272,
+   "macros_racion": {
+    "kcal": 437,
+    "carbohidratos_g": 64.6,
+    "proteinas_g": 10.0,
+    "grasas_g": 15.4,
+    "fibra_g": 2.9,
+    "sodio_mg": 552
+   },
+   "macros_100g": {
+    "kcal": 161,
+    "carbohidratos_g": 23.8,
+    "proteinas_g": 3.7,
+    "grasas_g": 5.7,
+    "fibra_g": 1.1,
+    "sodio_mg": 203
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "IT26",
+   "nombre": "Canelones de espinaca y ricota",
+   "sin": "cannelloni con bechamel",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Amasa la harina con 2 huevos hasta que esté suave y deja reposar 1 hora.",
+    "Dora un ajo en aceite, retíralo y cocina la espinaca picada 5 minutos hasta secar; enfría y mezcla con la ricota, medio huevo, sal, pimienta, nuez moscada y el parmesano.",
+    "Estira a 2 mm, corta rectángulos de 9 x 14 cm y blanquéalos 1 minuto.",
+    "Pon unos 100 g de relleno en cada uno, enrolla, cubre con bechamel y parmesano y hornea. (La bechamel no tiene receta en el libro: se calcularon 2 cucharadas por canelón.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 15 minutos y 220 °C, 5 más.",
+    "horno_gas": "Fuego fuerte, 20 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 125.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11457",
+     "nombre": "Espinaca",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01036",
+     "nombre": "Ricota",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1016,
+   "racion_g": 254,
+   "macros_racion": {
+    "kcal": 445,
+    "carbohidratos_g": 48.0,
+    "proteinas_g": 20.6,
+    "grasas_g": 19.0,
+    "fibra_g": 3.1,
+    "sodio_mg": 685
+   },
+   "macros_100g": {
+    "kcal": 175,
+    "carbohidratos_g": 18.9,
+    "proteinas_g": 8.1,
+    "grasas_g": 7.5,
+    "fibra_g": 1.2,
+    "sodio_mg": 270
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT27",
+   "nombre": "Polenta con achicoria y quesos",
+   "sin": "polenta trentina con achicoria",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Pon a hervir 4 litros de agua con sal, la harina de maíz y la achicoria picada fina; cocina 25 minutos revolviendo siempre.",
+    "Agrega el queso tierno en cubitos y revuelve 10 minutos más.",
+    "Vuelca en una fuente, espolvorea el queso duro rallado y pimienta y riega con la manteca derretida con la cebolla dorada."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande de fondo grueso a fuego medio, revolviendo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20022",
+     "nombre": "Harina de maíz",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01026",
+     "nombre": "Queso mozzarella",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "achicoria",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2520,
+   "racion_g": 315,
+   "macros_con_base_complementaria": [
+    "achicoria"
+   ],
+   "macros_racion": {
+    "kcal": 954,
+    "carbohidratos_g": 108.5,
+    "proteinas_g": 31.3,
+    "grasas_g": 43.7,
+    "fibra_g": 7.6,
+    "sodio_mg": 1526
+   },
+   "macros_100g": {
+    "kcal": 303,
+    "carbohidratos_g": 34.4,
+    "proteinas_g": 9.9,
+    "grasas_g": 13.9,
+    "fibra_g": 2.4,
+    "sodio_mg": 484
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "IT28",
+   "nombre": "Polenta con espinaca y quesos",
+   "sin": "polenta con espinaca y ajo dorado",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Pon a hervir 4 litros de agua con sal, la harina de maíz y la espinaca y revuelve al menos 15 minutos.",
+    "Derrite la manteca con el ajo hasta dorarlo y agrégala a la polenta.",
+    "Suma el queso tierno, sirve y espolvorea el queso estacionado rallado."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande de fondo grueso a fuego medio, revolviendo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20022",
+     "nombre": "Harina de maíz",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 25.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01026",
+     "nombre": "Queso mozzarella",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11457",
+     "nombre": "Espinaca",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2435,
+   "racion_g": 304,
+   "macros_racion": {
+    "kcal": 953,
+    "carbohidratos_g": 107.5,
+    "proteinas_g": 32.1,
+    "grasas_g": 43.7,
+    "fibra_g": 6.3,
+    "sodio_mg": 1547
+   },
+   "macros_100g": {
+    "kcal": 313,
+    "carbohidratos_g": 35.3,
+    "proteinas_g": 10.5,
+    "grasas_g": 14.4,
+    "fibra_g": 2.1,
+    "sodio_mg": 508
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "IT29",
+   "nombre": "Tomates rellenos de verdura",
+   "sin": "tomates rellenos de acelga gratinados",
+   "cat": "preparado",
+   "rac": 5,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "guarnicion"
+   ],
+   "pasos": [
+    "Hierve la acelga (o espinaca), escúrrela y saltéala con la cebolla y el ajo en aceite de oliva; une con un huevo batido y queso rallado hasta que no quede líquido.",
+    "Corta la tapa de los tomates y ahuécalos sin romperlos.",
+    "Rellena, pon un copete de manteca y tapa con la parte cortada o salsa blanca.",
+    "Ponlos apretados en una cacerola con un poco de aceite y 3 cm de agua, tapa a fuego hasta que se levante la piel y termina en el horno hasta dorar. (Queso, manteca y aceite supuestos.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola tapada y luego horno.",
+    "horno_electrico": "Terminar a 200 °C, 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11147",
+     "nombre": "Acelga",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1364,
+   "racion_g": 273,
+   "macros_racion": {
+    "kcal": 129,
+    "carbohidratos_g": 11.7,
+    "proteinas_g": 5.5,
+    "grasas_g": 7.8,
+    "fibra_g": 3.5,
+    "sodio_mg": 440
+   },
+   "macros_100g": {
+    "kcal": 47,
+    "carbohidratos_g": 4.3,
+    "proteinas_g": 2.0,
+    "grasas_g": 2.9,
+    "fibra_g": 1.3,
+    "sodio_mg": 161
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "IT30",
+   "nombre": "Tomates rellenos de carne",
+   "sin": "tomates rellenos con estofado",
+   "cat": "preparado",
+   "rac": 5,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Haz un estofado con la carne, déjalo reposar y procésalo.",
+    "Mézclalo con el huevo batido, queso rallado, pan rallado y una cucharada de perejil hasta tener una pasta firme.",
+    "Corta los tomates por la mitad, quítales las semillas, sálalos, rellena, pon un copete de manteca y une las mitades.",
+    "Ponlos ajustados en una cacerola aceitada con agua hasta la mitad, tapa hasta que levante la piel y termina en el horno hasta dorar. (Queso, pan rallado y manteca supuestos.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola tapada y luego horno.",
+    "horno_electrico": "Terminar a 200 °C, 15 a 20 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23602",
+     "nombre": "Carne para guiso",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1636,
+   "racion_g": 327,
+   "macros_racion": {
+    "kcal": 449,
+    "carbohidratos_g": 10.8,
+    "proteinas_g": 56.6,
+    "grasas_g": 19.0,
+    "fibra_g": 2.1,
+    "sodio_mg": 474
+   },
+   "macros_100g": {
+    "kcal": 137,
+    "carbohidratos_g": 3.3,
+    "proteinas_g": 17.3,
+    "grasas_g": 5.8,
+    "fibra_g": 0.6,
+    "sodio_mg": 145
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT31",
+   "nombre": "Rollitos de cazón con membrillo",
+   "sin": "cazón dulce en crema",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY",
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Desala el cazón 2 días cambiando el agua 2 o 3 veces por día; quítale la piel y las espinas y córtalo en tiras de 5 a 6 cm.",
+    "Pisa el membrillo con orégano, pimienta blanca, perejil y las pasas.",
+    "Unta las tiras, enróllalas y átalas.",
+    "Ponlos apretados en una cacerola con un poco de aceite, cubre con la crema, copetes de manteca y pasas, y cocina a fuego mínimo hasta que tomen color caramelo, agregando leche si se secan. Va con polenta."
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola antiadherente a fuego mínimo, vigilando."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "cazón",
+     "gramos": 700.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "dulce de membrillo",
+     "gramos": 250.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1369,
+   "racion_g": 342,
+   "macros_con_base_complementaria": [
+    "cazón",
+    "dulce de membrillo"
+   ],
+   "macros_racion": {
+    "kcal": 799,
+    "carbohidratos_g": 61.7,
+    "proteinas_g": 39.6,
+    "grasas_g": 44.3,
+    "fibra_g": 1.7,
+    "sodio_mg": 245
+   },
+   "macros_100g": {
+    "kcal": 233,
+    "carbohidratos_g": 18.0,
+    "proteinas_g": 11.6,
+    "grasas_g": 12.9,
+    "fibra_g": 0.5,
+    "sodio_mg": 72
+   },
+   "alergenos": [
+    "leche",
+    "pescado"
+   ]
+  },
+  {
+   "id": "IT32",
+   "nombre": "Trucha al horno con grapa y romero",
+   "sin": "trota alla grappa",
+   "cat": "preparado",
+   "rac": 2,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Limpia la trucha abriéndola solo por debajo y sécala con papel.",
+    "Rellena con ramitas de romero, sal, pimienta y un buen chorro de grapa.",
+    "Pon cubitos de manteca encima, sal y otro chorro de grapa.",
+    "Hornea 30 a 40 minutos. Sirve con papas asadas con piel. (El alcohol se evapora en la cocción y no se cuenta.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 30 a 40 minutos.",
+    "parrilla": "En papel aluminio cerrado, brasa media, 30 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15241",
+     "nombre": "Trucha",
+     "gramos": 550.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 580,
+   "racion_g": 290,
+   "macros_racion": {
+    "kcal": 562,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 65.6,
+    "grasas_g": 31.7,
+    "fibra_g": 0.0,
+    "sodio_mg": 645
+   },
+   "macros_100g": {
+    "kcal": 194,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 22.6,
+    "grasas_g": 10.9,
+    "fibra_g": 0.0,
+    "sodio_mg": 223
+   },
+   "alergenos": [
+    "leche",
+    "pescado"
+   ]
+  },
+  {
+   "id": "IT33",
+   "nombre": "Corvina al horno con morrones",
+   "sin": "corvina entera rellena de morrón",
+   "cat": "preparado",
+   "rac": 2,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Limpia la corvina abriéndola por debajo y sécala bien.",
+    "Rellénala con morrones y especias, sal y pimienta.",
+    "Ponla sobre ramitas de romero, con cubitos de manteca o aceite de oliva por encima.",
+    "Hornea 30 a 40 minutos. (Se supusieron 150 g de morrón y 2 cucharadas de aceite.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 30 a 40 minutos.",
+    "parrilla": "Abierta, con escamas hacia abajo, brasa media."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15020",
+     "nombre": "Corvina",
+     "gramos": 550.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 729,
+   "racion_g": 364,
+   "macros_racion": {
+    "kcal": 429,
+    "carbohidratos_g": 4.5,
+    "proteinas_g": 49.7,
+    "grasas_g": 22.5,
+    "fibra_g": 1.6,
+    "sodio_mg": 545
+   },
+   "macros_100g": {
+    "kcal": 118,
+    "carbohidratos_g": 1.2,
+    "proteinas_g": 13.6,
+    "grasas_g": 6.2,
+    "fibra_g": 0.4,
+    "sodio_mg": 149
+   },
+   "alergenos": [
+    "pescado"
+   ]
+  },
+  {
+   "id": "IT34",
+   "nombre": "Stocco a la mammolesa",
+   "sin": "bacalao seco con repollo y tomate (Calabria)",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Blanquea el repollo y escúrrelo.",
+    "Saltea en aceite la cebolla, el morrón y el ajo picados; agrega el orégano, el pimentón y el tomate y cocina 15 minutos.",
+    "Suma el repollo 5 a 10 minutos y luego el pescado remojado en trozos; salpimienta y cocina hasta que esté tierno. (El stocco es bacalao secado al aire y remojado: se usa un pescado blanco magro; aceite supuesto: 2 cucharadas.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola a fuego medio-bajo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15015",
+     "nombre": "Merluza",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 220.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11109",
+     "nombre": "Repollo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1815,
+   "racion_g": 454,
+   "macros_racion": {
+    "kcal": 254,
+    "carbohidratos_g": 20.3,
+    "proteinas_g": 26.1,
+    "grasas_g": 8.4,
+    "fibra_g": 6.9,
+    "sodio_mg": 391
+   },
+   "macros_100g": {
+    "kcal": 56,
+    "carbohidratos_g": 4.5,
+    "proteinas_g": 5.8,
+    "grasas_g": 1.8,
+    "fibra_g": 1.5,
+    "sodio_mg": 86
+   },
+   "alergenos": [
+    "pescado"
+   ]
+  },
+  {
+   "id": "IT35",
+   "nombre": "Palometa con repollo y tomate",
+   "sin": "versión uruguaya del stocco",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY",
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Blanquea el repollo y escúrrelo.",
+    "Saltea en aceite la cebolla, el morrón y el ajo; agrega orégano, pimentón y la salsa de tomate 15 minutos.",
+    "Suma el repollo 5 a 10 minutos y luego la palometa en trozos hasta que esté tierna. (Aceite supuesto: 2 cucharadas.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola a fuego medio-bajo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "palometa",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 220.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11547",
+     "nombre": "Puré de tomate",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11109",
+     "nombre": "Repollo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1815,
+   "racion_g": 454,
+   "macros_con_base_complementaria": [
+    "palometa"
+   ],
+   "macros_racion": {
+    "kcal": 354,
+    "carbohidratos_g": 25.4,
+    "proteinas_g": 26.2,
+    "grasas_g": 17.5,
+    "fibra_g": 7.6,
+    "sodio_mg": 458
+   },
+   "macros_100g": {
+    "kcal": 78,
+    "carbohidratos_g": 5.6,
+    "proteinas_g": 5.8,
+    "grasas_g": 3.9,
+    "fibra_g": 1.7,
+    "sodio_mg": 101
+   },
+   "alergenos": [
+    "pescado"
+   ]
+  },
+  {
+   "id": "IT36",
+   "nombre": "Costoletta a la milanesa",
+   "sin": "chuleta de ternera empanada en manteca clarificada",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Quita la grasa visible de las chuletas, limpia el hueso y aplana la carne sin afinarla demasiado.",
+    "Pásalas 2 o 3 veces por huevo batido y pan rallado y presiona el empanado con la hoja de un cuchillo.",
+    "Fríelas 2 o 3 minutos por lado en manteca clarificada espumosa, bañando el hueso.",
+    "Escúrrelas, sala recién ahora y sirve con limón. (De los 300 g de manteca y pan rallado se cuenta lo que queda en la carne.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén grande a fuego medio.",
+    "horno_electrico": "Versión liviana: 200 °C, 20 minutos dando vuelta.",
+    "freidora_aire": "200 °C, 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "ternera",
+     "gramos": 800.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 175.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1228,
+   "racion_g": 307,
+   "macros_con_base_complementaria": [
+    "ternera"
+   ],
+   "macros_racion": {
+    "kcal": 569,
+    "carbohidratos_g": 27.7,
+    "proteinas_g": 51.0,
+    "grasas_g": 27.0,
+    "fibra_g": 1.7,
+    "sodio_mg": 938
+   },
+   "macros_100g": {
+    "kcal": 185,
+    "carbohidratos_g": 9.0,
+    "proteinas_g": 16.6,
+    "grasas_g": 8.8,
+    "fibra_g": 0.6,
+    "sodio_mg": 306
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT37",
+   "nombre": "Pollo a la cacciatora",
+   "sin": "pollo al vino blanco con verduras",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Sofríe 10 minutos en aceite de oliva el apio, las zanahorias y el ajo picados y las cebollas en rodajas, con sal y pimienta.",
+    "Enharina el pollo en trozos y dóralo en la misma sartén 30 minutos.",
+    "Moja con el vino, deja evaporar y suma los tomates pelados y picados con romero.",
+    "Cocina 5 minutos destapado a fuego alto y luego tapado a fuego bajo hasta que esté hecho. (Aceite y harina supuestos.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén honda o cacerola a fuego medio y luego bajo.",
+    "olla_presion": "12 minutos después de dorar."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "05094",
+     "nombre": "Muslo de pollo con piel",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11143",
+     "nombre": "Apio",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 220.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 41.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1671,
+   "racion_g": 418,
+   "macros_racion": {
+    "kcal": 609,
+    "carbohidratos_g": 17.3,
+    "proteinas_g": 43.1,
+    "grasas_g": 36.3,
+    "fibra_g": 3.1,
+    "sodio_mg": 607
+   },
+   "macros_100g": {
+    "kcal": 146,
+    "carbohidratos_g": 4.1,
+    "proteinas_g": 10.3,
+    "grasas_g": 8.7,
+    "fibra_g": 0.8,
+    "sodio_mg": 145
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
    "id": "MX01",
    "nombre": "Tacos de bistec",
    "sin": "tacos de res,tacos de carne asada",
@@ -106990,6 +108372,18 @@
     }
    },
    {
+    "id": "15241",
+    "nombre": "Trucha",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 168.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 23.8,
+     "grasas_g": 7.4
+    }
+   },
+   {
     "id": "06008",
     "nombre": "Caldo de carne",
     "categoria": "preparado",
@@ -121418,6 +122812,18 @@
     }
    },
    {
+    "id": "05094",
+    "nombre": "Muslo de pollo con piel",
+    "categoria": "ave",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 232.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 23.3,
+     "grasas_g": 14.7
+    }
+   },
+   {
     "id": "05711",
     "nombre": "Pechuga de pavo",
     "categoria": "ave",
@@ -121427,6 +122833,18 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 29.5,
      "grasas_g": 2.0
+    }
+   },
+   {
+    "id": "09152",
+    "nombre": "Jugo de limón",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 22.0,
+     "carbohidratos_g": 6.9,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.2
     }
    },
    {
@@ -121451,6 +122869,18 @@
      "carbohidratos_g": 2.6,
      "proteinas_g": 0.1,
      "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "23602",
+    "nombre": "Carne para guiso",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 214.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 34.7,
+     "grasas_g": 7.4
     }
    },
    {
@@ -121523,6 +122953,30 @@
      "carbohidratos_g": 1.4,
      "proteinas_g": 35.7,
      "grasas_g": 43.3
+    }
+   },
+   {
+    "id": "20044",
+    "nombre": "Arroz blanco crudo",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 365.0,
+     "carbohidratos_g": 80.0,
+     "proteinas_g": 7.1,
+     "grasas_g": 0.7
+    }
+   },
+   {
+    "id": "20022",
+    "nombre": "Harina de maíz",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 370.0,
+     "carbohidratos_g": 79.5,
+     "proteinas_g": 7.1,
+     "grasas_g": 1.8
     }
    },
    {
@@ -121658,6 +123112,18 @@
     }
    },
    {
+    "id": "09298",
+    "nombre": "Pasas de uva",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 299.0,
+     "carbohidratos_g": 79.2,
+     "proteinas_g": 3.1,
+     "grasas_g": 0.5
+    }
+   },
+   {
     "id": "04060",
     "nombre": "Aceite de girasol",
     "categoria": "grasa",
@@ -121730,6 +123196,18 @@
     }
    },
    {
+    "id": "01026",
+    "nombre": "Queso mozzarella",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 300.0,
+     "carbohidratos_g": 2.2,
+     "proteinas_g": 22.2,
+     "grasas_g": 22.4
+    }
+   },
+   {
     "id": "01032",
     "nombre": "Queso parmesano",
     "categoria": "lacteo",
@@ -121763,6 +123241,42 @@
      "carbohidratos_g": 57.8,
      "proteinas_g": 22.4,
      "grasas_g": 6.7
+    }
+   },
+   {
+    "id": "15020",
+    "nombre": "Corvina",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 104.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 17.8,
+     "grasas_g": 3.2
+    }
+   },
+   {
+    "id": "15015",
+    "nombre": "Merluza",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 82.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 17.8,
+     "grasas_g": 0.7
+    }
+   },
+   {
+    "id": "15241",
+    "nombre": "Trucha",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 168.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 23.8,
+     "grasas_g": 7.4
     }
    },
    {
@@ -121886,6 +123400,18 @@
     }
    },
    {
+    "id": "11457",
+    "nombre": "Espinaca",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 23.0,
+     "carbohidratos_g": 3.6,
+     "proteinas_g": 2.9,
+     "grasas_g": 0.4
+    }
+   },
+   {
     "id": "11458",
     "nombre": "Espinaca cocida",
     "categoria": "verdura",
@@ -121958,6 +123484,18 @@
     }
    },
    {
+    "id": "11109",
+    "nombre": "Repollo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 25.0,
+     "carbohidratos_g": 5.8,
+     "proteinas_g": 1.3,
+     "grasas_g": 0.1
+    }
+   },
+   {
     "id": "11529",
     "nombre": "Tomate",
     "categoria": "verdura",
@@ -121980,6 +123518,18 @@
      "proteinas_g": 0.9,
      "grasas_g": 0.2
     }
+   },
+   {
+    "id": "11477",
+    "nombre": "Zapallito",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 17.0,
+     "carbohidratos_g": 3.1,
+     "proteinas_g": 1.2,
+     "grasas_g": 0.3
+    }
    }
   ]
  },
@@ -122000,6 +123550,22 @@
    },
    "tipo_dato": "publicado",
    "fuente": "USDA SR «Oil, palm» (aceite de palma)."
+  },
+  {
+   "nombre": "achicoria",
+   "recetas": [
+    "IT27"
+   ],
+   "por_100g": {
+    "kcal": 23.0,
+    "carbohidratos_g": 4.7,
+    "proteinas_g": 1.7,
+    "grasas_g": 0.3,
+    "fibra_g": 4.0,
+    "sodio_mg": 45
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 11152 «Chicory greens, raw» (achicoria de hoja)."
   },
   {
    "nombre": "afrecho de trigo",
@@ -122229,6 +123795,7 @@
   {
    "nombre": "cazón",
    "recetas": [
+    "IT31",
     "VE113",
     "VE122",
     "VE81"
@@ -122441,6 +124008,22 @@
    },
    "tipo_dato": "estimado o calculado",
    "fuente": "Se usa solo para fermentar o infusionar y se descarta: no aporta macros a lo que se toma (el azúcar de la receta se cuenta aparte)."
+  },
+  {
+   "nombre": "dulce de membrillo",
+   "recetas": [
+    "IT31"
+   ],
+   "por_100g": {
+    "kcal": 260.0,
+    "carbohidratos_g": 64.0,
+    "proteinas_g": 0.3,
+    "grasas_g": 0.1,
+    "fibra_g": 1.0,
+    "sodio_mg": 10
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Valor típico de etiqueta de dulce de membrillo de pasta (varía según la marca)."
   },
   {
    "nombre": "empella de cerdo con piel (manteca en rama)",
@@ -123110,6 +124693,22 @@
    "fuente": "USDA SR «Mollusks, oyster, eastern, wild, raw»."
   },
   {
+   "nombre": "palometa",
+   "recetas": [
+    "IT35"
+   ],
+   "por_100g": {
+    "kcal": 146.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 17.28,
+    "grasas_g": 8.02,
+    "fibra_g": 0,
+    "sodio_mg": 89
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "USDA SR 15016 «Fish, butterfish, raw» (pescado azul de tamaño y grasa similares a la palometa)."
+  },
+  {
    "nombre": "pan pretzel",
    "recetas": [
     "US109"
@@ -123656,7 +125255,8 @@
   {
    "nombre": "ternera",
    "recetas": [
-    "IT1"
+    "IT1",
+    "IT36"
    ],
    "por_100g": {
     "kcal": 107.0,
