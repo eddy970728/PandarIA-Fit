@@ -171,4 +171,9 @@ COMP = {
      fuente='USDA SR 02050 «Vanilla extract» (la mayor parte de la energía viene del alcohol; se usa en cantidades mínimas).'),
  'jugo de parchita': dict(cat='bebida', k=51, p=0.39, c=13.6, g=0.05, f=0.2, az=13.4, na=6,
      fuente='USDA SR 09232 «Passion-fruit juice, purple, raw» (pulpa colada de parchita o maracuyá).'),
+ 'hierbas aromáticas frescas': dict(alias='11297', fuente='Mezcla de hierbas frescas (romero, tomillo, orégano, albahaca): se usa «Perejil» de la base como composición equivalente.'),
+ 'merengue seco': dict(cat='dulce', k=390, p=5.1, c=94.3, g=0.1, f=0, az=94.0, na=75, est=True,
+     fuente='Calculado por PandarIA: 1 clara (USDA 01124) por 2 partes de azúcar (USDA 19335), con el agua evaporada al secar.'),
+ 'porotos de manteca secos': dict(cat='legumbre', k=338, p=21.46, c=63.38, g=0.69, f=19.0, az=8.5, na=18,
+     fuente='USDA SR 16071 «Lima beans, large, mature seeds, raw» (porotos de manteca).'),
 }

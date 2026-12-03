@@ -43,32 +43,34 @@ XC42|Macabí (pescado)||pescado|90|18.31|0|1.31|0|0|72|P|100 g:100
 XC43|Masa de hojaldre||cereal|551|7.3|45.1|38.1|1.5|0.7|248|G|100 g:100
 XC44|Maíz pilado seco||cereal|365|9.42|74.26|4.74|7.3|0.64|35||100 g:100
 XC45|Maíz pozolero cocido||cereal|72|1.48|14.26|0.88|2.5||210||100 g:100
-XC46|Naranja agria (jugo)||fruta|35|0.6|9.4|0.1|0.2|5|1||100 g:100
-XC47|Onoto (achiote)||condimento|300|12.3|61|4|18||||100 g:100
-XC48|Ostión fresco||marisco|51|5.71|2.72|1.71|0|0|211|C|100 g:100
-XC49|Pan pretzel||cereal|345|8|69.4|4|1.7|||G|100 g:100
-XC50|Papelón||dulce|352|1|90.8|0.1|0||22||100 g:100
-XC51|Pasta de achiote||condimento|188|5.7|35|2.8||0|2650||100 g:100
-XC52|Pasta de curry rojo||condimento|117|6.7|20|0|6.7|6.7|2333||100 g:100
-XC53|Pavo entero asado (carne sin hueso)||carne|189|28.55|0.06|7.39|0|0|103||100 g:100
-XC54|Picanha (tapa de cuadril) asada||carne|289|26.4|0|19.5|0|0|60||100 g:100
-XC55|Picanha (tapa de cuadril) molida||carne|213|18.8|0|14.7|0|0|38||100 g:100
-XC56|Pimientos de Padrón||verdura|20|0.86|4.64|0.17|1.7|2.4|3||100 g:100
-XC57|Poroto fradinho seco||legumbre|339|20.2|61.2|2.4|23.6||10||100 g:100
-XC58|Proteína vegetal texturizada seca||legumbre|366|51.5|32.4|3.4|17.6|16.2|2|S|100 g:100
-XC59|Queso blanco duro (llanero)||lacteo|300|19|2|24|0|||L|100 g:100
-XC60|Queso coalho||lacteo|373|24.48|0.68|30.28|0||560|L|100 g:100
-XC61|Queso gruyère||lacteo|413|29.81|0.36|32.34|0|0.36|336|L|100 g:100
-XC62|Queso manchego||lacteo|467|36.5|0.51|35.8|0||640|L|100 g:100
-XC63|Quinchoncho cocido||legumbre|121|6.76|23.25|0.38|6.7||5||100 g:100
-XC64|Sal de curado (sal rosa)||condimento|0|0|0|0|0|0|38900||100 g:100
-XC65|Salchicha andouille||carne|254|16.4|3|17.9|0|1.5|780||100 g:100
-XC66|Salsa búfalo||salsa|31|0|6.3|0|0|0|2440||100 g:100
-XC67|Salsa hoisin||salsa|220|3.31|44.08|3.39|2.8|27.26|1615|SG|100 g:100
-XC68|Sardina fresca||pescado|140|18.1|0|7.5|0|0||P|100 g:100
-XC69|Sirope de chocolate||dulce|256|2.6|61.5|0|2.6|51.3|38||100 g:100
-XC70|Tasajo (carne de res salada y seca)||carne|153|31.1|2.8|1.9|0|0|2790||100 g:100
-XC71|Tinta de calamar||condimento|51|6.6|4.4|0.7|0|||C|100 g:100
-XC72|Tomate verde||verdura|23|1.2|5.1|0.2|1.1|4|13||100 g:100
-XC73|Tri tip (punta de picanha) ahumado||carne|211|26|0|11.1|0|0|52||100 g:100
-XC74|Whiskey de Tennessee||bebida|231|0|0|0|0|0|1||100 g:100
+XC46|Merengue seco||dulce|390|5.1|94.3|0.1|0|94|75||100 g:100
+XC47|Naranja agria (jugo)||fruta|35|0.6|9.4|0.1|0.2|5|1||100 g:100
+XC48|Onoto (achiote)||condimento|300|12.3|61|4|18||||100 g:100
+XC49|Ostión fresco||marisco|51|5.71|2.72|1.71|0|0|211|C|100 g:100
+XC50|Pan pretzel||cereal|345|8|69.4|4|1.7|||G|100 g:100
+XC51|Papelón||dulce|352|1|90.8|0.1|0||22||100 g:100
+XC52|Pasta de achiote||condimento|188|5.7|35|2.8||0|2650||100 g:100
+XC53|Pasta de curry rojo||condimento|117|6.7|20|0|6.7|6.7|2333||100 g:100
+XC54|Pavo entero asado (carne sin hueso)||carne|189|28.55|0.06|7.39|0|0|103||100 g:100
+XC55|Picanha (tapa de cuadril) asada||carne|289|26.4|0|19.5|0|0|60||100 g:100
+XC56|Picanha (tapa de cuadril) molida||carne|213|18.8|0|14.7|0|0|38||100 g:100
+XC57|Pimientos de Padrón||verdura|20|0.86|4.64|0.17|1.7|2.4|3||100 g:100
+XC58|Poroto fradinho seco||legumbre|339|20.2|61.2|2.4|23.6||10||100 g:100
+XC59|Porotos de manteca secos||legumbre|338|21.46|63.38|0.69|19|8.5|18||100 g:100
+XC60|Proteína vegetal texturizada seca||legumbre|366|51.5|32.4|3.4|17.6|16.2|2|S|100 g:100
+XC61|Queso blanco duro (llanero)||lacteo|300|19|2|24|0|||L|100 g:100
+XC62|Queso coalho||lacteo|373|24.48|0.68|30.28|0||560|L|100 g:100
+XC63|Queso gruyère||lacteo|413|29.81|0.36|32.34|0|0.36|336|L|100 g:100
+XC64|Queso manchego||lacteo|467|36.5|0.51|35.8|0||640|L|100 g:100
+XC65|Quinchoncho cocido||legumbre|121|6.76|23.25|0.38|6.7||5||100 g:100
+XC66|Sal de curado (sal rosa)||condimento|0|0|0|0|0|0|38900||100 g:100
+XC67|Salchicha andouille||carne|254|16.4|3|17.9|0|1.5|780||100 g:100
+XC68|Salsa búfalo||salsa|31|0|6.3|0|0|0|2440||100 g:100
+XC69|Salsa hoisin||salsa|220|3.31|44.08|3.39|2.8|27.26|1615|SG|100 g:100
+XC70|Sardina fresca||pescado|140|18.1|0|7.5|0|0||P|100 g:100
+XC71|Sirope de chocolate||dulce|256|2.6|61.5|0|2.6|51.3|38||100 g:100
+XC72|Tasajo (carne de res salada y seca)||carne|153|31.1|2.8|1.9|0|0|2790||100 g:100
+XC73|Tinta de calamar||condimento|51|6.6|4.4|0.7|0|||C|100 g:100
+XC74|Tomate verde||verdura|23|1.2|5.1|0.2|1.1|4|13||100 g:100
+XC75|Tri tip (punta de picanha) ahumado||carne|211|26|0|11.1|0|0|52||100 g:100
+XC76|Whiskey de Tennessee||bebida|231|0|0|0|0|0|1||100 g:100

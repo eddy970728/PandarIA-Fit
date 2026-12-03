@@ -9,11 +9,13 @@ jugo de parchita	VE164, VE170, VE171, VE177, VE194	5	51.0	13.6	0.39	0.05	0.2	6	p
 bijol (colorante de achiote)	CU69, CU92, CU97, CU98	4	340.0	72.0	7.0	3.0	6.0	10	estimado o calculado	Estimado por sus ingredientes (harina de maíz, comino, achiote y colorantes); la marca no publica valores por 100 g. Se usa en cantidades mínimas.
 whiskey de Tennessee	US102, US121, US160, US161	4	231.0	0.0	0.0	0.0	0	1	publicado	USDA SR 14037 «Alcoholic beverage, distilled, 80 proof». Al flambear o reducir se evapora gran parte del alcohol.
 chipotle en adobo	US121, US127, US147, US155	4	74.0	8.8	2.9	2.9	5.9	950	publicado	USDA FoodData Central 536659 (chipotle en adobo, Casa Cárdenas); sodio de la etiqueta de El Mexicano.
+esencia de vainilla	UY81, UY85, UY86, VE191	4	288.0	12.65	0.06	0.06	0	9	estimado o calculado	USDA SR 02050 «Vanilla extract» (la mayor parte de la energía viene del alcohol; se usa en cantidades mínimas).
 pepitona	VE110, VE123, VE80, VE82	4	148.0	5.1	25.6	1.9	0.0	1202.0	equivale a un alimento de la app	Molusco bivalvo (Arca zebra): se usa «Almejas» de la base como equivalente.
 tasajo (carne de res salada y seca)	CU244, CU245, CU71	3	153.0	2.8	31.1	1.9	0	2790	publicado	USDA SR «Beef, cured, dried». La ficha cuenta toda la sal: al desalarlo antes de cocinar queda bastante menos sodio.
 proteína vegetal texturizada seca	CU196, CU197, CU93	3	366.0	32.4	51.5	3.4	17.6	2	publicado	USDA FNDDS 41440000 «Textured vegetable protein, dry».
 cerveza negra	US106, US127, US170	3	36.0	2.71	0.31	0.0	0	8	publicado	Etiqueta de Guinness Draught (por 100 ml). El resto de la energía viene del alcohol.
 queso manchego	US125, US126, US130	3	467.0	0.51	36.5	35.8	0	640	publicado	Consejo Regulador DOP Queso Manchego (curado); sodio de la etiqueta de un manchego curado (sal 1,6 g).
+linaza	UY78, VE67, VE91	3	534.0	28.88	18.29	42.16	27.3	30	publicado	USDA SR 12220 «Seeds, flaxseed».
 sardina fresca	VE102, VE129, VE79	3	140.0	0.0	18.1	7.5	0		publicado	Tablas de Composición de Alimentos (Moreiras y col.), ficha del MAPA «Sardina»; grasa de la misma tabla (1996). El sodio no se publica.
 cazón	VE113, VE122, VE81	3	130.0	0.0	20.98	4.51	0	79	publicado	USDA SR 173697 «Fish, shark, mixed species, raw» (el cazón es un tiburón pequeño).
 frijol bayo seco	VE100, VE103, VE140	3	347.0	62.55	21.42	1.23	15.5	12	estimado o calculado	USDA SR 16042 «Beans, pinto, mature seeds, raw» como aproximación del frijol bayo.
@@ -33,7 +35,6 @@ salsa búfalo	US122, US132	2	31.0	6.3	0.0	0.0	0	2440	publicado	Etiqueta de Frank
 queso gruyère	US137, US159	2	413.0	0.36	29.81	32.34	0	336	publicado	USDA SR 171242 «Cheese, gruyere».
 galletas Oreo	US186, US188	2	471.0	73.5	2.9	20.6	1.5	397	publicado	Etiqueta de Oreo (3 galletas, 34 g: 160 kcal, 7 g de grasa, 25 g de carbohidratos, 1 g de proteína, 135 mg de sodio).
 afrecho de trigo	VE67, VE91	2	216.0	64.51	15.55	4.25	42.8	2	publicado	USDA SR 20077 «Wheat bran, crude» (afrecho o salvado de trigo).
-linaza	VE67, VE91	2	534.0	28.88	18.29	42.16	27.3	30	publicado	USDA SR 12220 «Seeds, flaxseed».
 queso blanco duro (llanero)	VE97, VE99	2	300.0	2.0	19.0	24.0	0		publicado	Etiqueta de queso estilo llanero (Goya). El sodio no se publica y en el llanero es alto.
 feijão-de-corda cocido	BR165	1	78.0	13.5	5.1	0.6	7.5	1	publicado	TACO (UNICAMP) «Feijão, fradinho, cozido» (el feijão-de-corda y el fradinho son caupí, Vigna unguiculata).
 queso coalho	BR165	1	373.0	0.68	24.48	30.28	0	560	publicado	IBGE/TACO «Queijo de coalho»; sodio estimado con la media de las etiquetas del producto (Open Food Facts).
@@ -73,6 +74,9 @@ sirope de chocolate	US163	1	256.0	61.5	2.6	0.0	2.6	38	publicado	Etiqueta de Hers
 compota de manzana	US171	1	42.0	11.27	0.17	0.1	1.1	2	publicado	USDA SR 09019 «Applesauce, canned, unsweetened».
 crema de cacao y avellanas	US178	1	539.0	57.5	6.3	30.9		43	publicado	Etiqueta de Nutella (Ferrero), por 100 g.
 galletas María	US191	1	434.0	77.0	7.6	10.0		240	publicado	Etiqueta de galletas María Gullón; sodio con la media de la categoría (sal 0,6 g, Open Food Facts).
+hierbas aromáticas frescas	UY83	1	36.0	6.3	3.0	0.8	3.3	56.0	equivale a un alimento de la app	Mezcla de hierbas frescas (romero, tomillo, orégano, albahaca): se usa «Perejil» de la base como composición equivalente.
+merengue seco	UY93	1	390.0	94.3	5.1	0.1	0	75	estimado o calculado	Calculado por PandarIA: 1 clara (USDA 01124) por 2 partes de azúcar (USDA 19335), con el agua evaporada al secar.
+porotos de manteca secos	UY95	1	338.0	63.38	21.46	0.69	19.0	18	publicado	USDA SR 16071 «Lima beans, large, mature seeds, raw» (porotos de manteca).
 onoto (achiote)	VE58	1	300.0	61.0	12.3	4.0	18.0		estimado o calculado	Estimado según la composición publicada de semillas de achiote (Bixa orellana); se usa en cantidades mínimas.
 maíz pilado seco	VE64	1	365.0	74.26	9.42	4.74	7.3	35	estimado o calculado	USDA SR 20014 «Corn grain, white» como aproximación: el maíz pilado es el grano sin cáscara (un poco menos graso al quitarle el germen).
 tripa 'e perla	VE84	1	148.0	5.1	25.6	1.9	0.0	1202.0	equivale a un alimento de la app	Molusco de la madreperla: se usa «Almejas» de la base como equivalente.
@@ -82,4 +86,3 @@ guacuco	VE108	1	148.0	5.1	25.6	1.9	0.0	1202.0	equivale a un alimento de la app	A
 hojas de amaranto (pira)	VE146	1	23.0	4.02	2.46	0.33		20	publicado	USDA SR 11003 «Amaranth leaves, raw» (pira o bledo).
 merey	VE166	1	553.0	30.2	18.2	43.9	3.3	12.0	equivale a un alimento de la app	En Venezuela «merey» es la castaña de cajú: se usa «Castañas de cajú» de la base.
 agua de coco	VE184	1	19.0	3.71	0.72	0.2	1.1	105	publicado	USDA SR 12119 «Nuts, coconut water».
-esencia de vainilla	VE191	1	288.0	12.65	0.06	0.06	0	9	estimado o calculado	USDA SR 02050 «Vanilla extract» (la mayor parte de la energía viene del alcohol; se usa en cantidades mínimas).
