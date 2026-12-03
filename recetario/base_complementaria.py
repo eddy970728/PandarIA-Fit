@@ -184,4 +184,8 @@ COMP = {
  'tandoori masala': dict(alias='02028', fuente='Mezcla de especias: se usa «Pimentón» de la base (aporte despreciable en las cantidades de uso).'),
  'vino oporto': dict(cat='bebida', k=160, p=0.1, c=13.7, g=0, f=0, az=7.9, na=9,
      fuente='USDA SR 14057 «Alcoholic beverage, wine, dessert, sweet» (vino dulce tipo oporto; parte de las calorías viene del alcohol).'),
+ 'orejones de durazno': dict(cat='fruta', k=239, p=3.61, c=61.33, g=0.76, f=8.2, az=41.74, na=7,
+     fuente='USDA SR 09245 «Peaches, dried, sulfured, uncooked».'),
+ 'fariña (harina de mandioca tostada)': dict(cat='cereal', k=365, p=1.2, c=89.2, g=0.3, f=6.5, az=None, na=10,
+     fuente='TACO (UNICAMP) «Farinha de mandioca, torrada».'),
 }
