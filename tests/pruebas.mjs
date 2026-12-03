@@ -1114,6 +1114,10 @@ if (fs.existsSync(COPIA07)) {
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./salud-entrenos.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:200000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('1.12: entrenos de Salud (iPhone): primera vez con los últimos 30 días, sin duplicados, sin PandarIA ni lo corto, lo manual sin puntos, borrados que no vuelven, Android sin pedir el permiso', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
+  // 1.12 · simulación de 80 usuarios: archivar una rutina que ya se eliminó (dos avisos abiertos) no rompe
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./rutina-archivar.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:120000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('1.12: archivar una rutina ya eliminada (dos avisos abiertos) no da error', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
   // 1.11 · música de PandarIA
   { const L=JSON.parse(fs.readFileSync(new URL('../www/musica/t0/lista.json', import.meta.url),'utf8')).canciones;
     const faltan=L.filter(x=>!fs.existsSync(new URL('../www/'+x.f, import.meta.url))).map(x=>x.f);

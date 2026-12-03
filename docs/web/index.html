@@ -6547,9 +6547,9 @@ A.routineMenu=id=>{ const r=findR(id); sheet(r.name,[
   {icon:'archive',label:'Archivar',fn:()=>archiveRoutine(id)},
   {icon:'trash',label:'Eliminar rutina',danger:true,fn:()=>deleteRoutineAsk(id)}
 ]); };
-function archiveRoutine(id){ const r=findR(id); r.archived=true; save(); closeAllLayers(); toast('Rutina archivada. Su historial se mantiene.'); }
+function archiveRoutine(id){ const r=findR(id); if (!r){ closeAllLayers(); return; } /* 1.12: si ya se eliminó (dos avisos abiertos), no hace nada */ r.archived=true; save(); closeAllLayers(); toast('Rutina archivada. Su historial se mantiene.'); }
 function deleteRoutineAsk(id){
-  const r=findR(id); const n=S.sessions.filter(s=>s.routineId===id).length;
+  const r=findR(id); if (!r) return; const n=S.sessions.filter(s=>s.routineId===id).length;
   confirmBox({title:'¿Eliminar rutina?',text:`Si la eliminas, ${n?`sus ${plural(n,'entreno','entrenos')} desaparecerán`:'su historial desaparecerá'} del historial. <b>¿Prefieres archivarla?</b> Así deja de aparecer en Mis rutinas pero conservas todo.`,
     okText:'Archivar en su lugar', ok:()=>archiveRoutine(id), noText:'Eliminar de todos modos', no:()=>deleteRoutine(id)});
 }
