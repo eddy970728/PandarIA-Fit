@@ -406,6 +406,15 @@ IT7|Masa de pizza casera|pizza italiana para 2 pizzas|preparado|4|20081:500,1837
 IT8|Pizza uruguaya de asadera|pizza con salsa de tomate, ajo y orégano|preparado|12|20081:1000,18376:10,04060:40,11282:110,11529:1000,19335:12,11215:6,02027:2,01032:30,02047:12|1 porción:185
 IT9|Crema de calabaza|sopa crema de calabaza con leche|preparado|4|11482:1000,01077:1030,11282:500,01001:28,01032:22,01053:120,02047:3|1 porción:676
 IT11|Passata de tomate casera|conserva de pulpa de tomate|preparado|10|11529:1000,02047:10,02044:5|1 porción:102
+IT12|Salsa de champiñones y jamón para capeletis|salsa crema con hongos y jamón|preparado|4|01001:100,11260:250,07029:200,01053:300|1 porción:212
+IT13|Pesto de perejil|salsa de perejil y ajo para pasta|preparado|2|11297:60,04053:54,11215:6,01032:10,12155:30,02047:1|1 porción:80
+IT14|Tuco de carne de cocción lenta|salsa de carne picada con vino blanco|preparado|8|11282:450,11143:120,11124:210,23562:1000,10220:100,14106:200,11547:735,11546:30,04053:41,02047:6|1 porción:362
+IT15|Ragù a la boloñesa|ragù boloñés con leche|preparado|4|23562:300,10860:150,11124:50,11143:50,11282:50,11547:300,14096:100,01077:200,04053:41,02047:3|1 porción:311
+IT16|Tuco de carne con panceta ahumada|salsa de carne picada uruguaya|preparado|8|04060:41,11821:150,11282:400,11215:12,11124:100,23562:1000,10860:100,11547:735,02004:1,02027:1,02028:1,02047:6|1 porción:318
+IT17|Pici caseros|pasta de harina y agua enrollada a mano|preparado|5|20081:500|1 porción:100
+IT18|Ñoquis de papa a la manteca|gnocchi de papa|preparado|6|11352:1000,20081:300,01001:80,01123:100,02047:4|1 porción:247
+IT19|Lasaña a la boloñesa|lasagna con ragù y bechamel|preparado|8|20081:300,01123:150,04053:5,01077:1030,20081:100,01001:100,02025:1,23562:300,10860:150,11124:50,11143:50,11282:50,11547:300,14096:100,01077:200,04053:41,01032:100,02047:6|1 porción:379
+IT22|Ravioles de espinaca y ricota|ravioli caseros|preparado|4|20081:600,01123:250,11458:360,01036:370,01032:10,01123:100,04060:10,02047:3|1 porción:426
 MX01|Tacos de bistec|tacos de res,tacos de carne asada|preparado|4|18363:120,23592:240,11282:40,11165:6,09159:20,06164:60|1 porción:122
 MX02|Frijoles de la olla|frijoles de olla,frijoles pintos|preparado|6|16043:800,11282:80,11215:8,02047:6,14411:200|1 porción:182
 MX03|Arroz rojo mexicano|arroz a la mexicana,arroz rojo|preparado|6|20044:300,11529:200,11282:60,11215:8,04060:30,06194:600,11305:80,11124:80,02047:4|1 porción:227

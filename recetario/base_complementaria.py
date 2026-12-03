@@ -204,4 +204,6 @@ COMP = {
      fuente='USDA SR 17089 «Veal, leg (top round), separable lean only, raw».'),
  'porotos borlotti secos': dict(cat='legumbre', k=335, p=23.03, c=60.05, g=1.23, f=24.7, az=None, na=6,
      fuente='USDA SR 16027 «Beans, cranberry (roman), mature seeds, raw» (porotos borlotti).'),
+ 'hongos porcini secos': dict(cat='verdura', k=296, p=9.58, c=75.37, g=0.99, f=11.5, az=2.21, na=13, est=True,
+     fuente='USDA SR 11268 «Mushrooms, shiitake, dried» como aproximación de hongos secos (porcini).'),
 }

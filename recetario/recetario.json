@@ -39930,6 +39930,1238 @@
    "alergenos": []
   },
   {
+   "id": "IT12",
+   "nombre": "Salsa de champiñones y jamón para capeletis",
+   "sin": "salsa crema con hongos y jamón",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "salsa"
+   ],
+   "pasos": [
+    "Derrite la manteca, agrega los champiñones laminados y el jamón en daditos y cocina 5 minutos.",
+    "Suma la crema de leche sin dejar hervir.",
+    "Mezcla con capeletis o pasta recién cocida (rinde para 500 g de pasta). (El libro agrega 1 cucharadita de extracto de carne; aporta muy poco y no se cuenta.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén a fuego medio-bajo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11260",
+     "nombre": "Champiñones",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07029",
+     "nombre": "Jamón cocido",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 850,
+   "racion_g": 212,
+   "macros_racion": {
+    "kcal": 530,
+    "carbohidratos_g": 6.0,
+    "proteinas_g": 12.5,
+    "grasas_g": 51.8,
+    "fibra_g": 1.3,
+    "sodio_mg": 756
+   },
+   "macros_100g": {
+    "kcal": 249,
+    "carbohidratos_g": 2.8,
+    "proteinas_g": 5.9,
+    "grasas_g": 24.4,
+    "fibra_g": 0.6,
+    "sodio_mg": 356
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "IT13",
+   "nombre": "Pesto de perejil",
+   "sin": "salsa de perejil y ajo para pasta",
+   "cat": "preparado",
+   "rac": 2,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "salsa"
+   ],
+   "pasos": [
+    "Pica muy fino el perejil y el ajo y únelos con el aceite (o procesa todo).",
+    "Si quieres, suma parmesano rallado y nueces.",
+    "Sirve sobre pasta seca con huevo duro picado por encima; no va con pasta rellena."
+   ],
+   "variantes": {
+    "sin_coccion": "Sin cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 54.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 161,
+   "racion_g": 80,
+   "macros_racion": {
+    "kcal": 373,
+    "carbohidratos_g": 5.6,
+    "proteinas_g": 4.8,
+    "grasas_g": 38.4,
+    "fibra_g": 2.1,
+    "sodio_mg": 302
+   },
+   "macros_100g": {
+    "kcal": 463,
+    "carbohidratos_g": 7.0,
+    "proteinas_g": 6.0,
+    "grasas_g": 47.7,
+    "fibra_g": 2.6,
+    "sodio_mg": 375
+   },
+   "alergenos": [
+    "leche",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "IT14",
+   "nombre": "Tuco de carne de cocción lenta",
+   "sin": "salsa de carne picada con vino blanco",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "salsa",
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cocina la salsa de tomate con una taza de agua a fuego lento.",
+    "Aparte dora en aceite de oliva la cebolla, el apio y la zanahoria picados chiquitos.",
+    "Suma la carne y la salchicha desmenuzada, salpimienta y cocina hasta que se seque; agrega el vino y el extracto 3 minutos.",
+    "Incorpora de a poco la salsa de tomate y cocina lentamente unas 3 horas. (Aceite supuesto: 3 cucharadas; salchicha de 100 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola a fuego mínimo, 3 horas.",
+    "olla_presion": "45 minutos y luego reducir destapada."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11143",
+     "nombre": "Apio",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 210.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10220",
+     "nombre": "Carne picada de cerdo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11547",
+     "nombre": "Puré de tomate",
+     "gramos": 735.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11546",
+     "nombre": "Extracto de tomate",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 41.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2892,
+   "racion_g": 362,
+   "macros_racion": {
+    "kcal": 397,
+    "carbohidratos_g": 17.8,
+    "proteinas_g": 30.8,
+    "grasas_g": 20.6,
+    "fibra_g": 3.8,
+    "sodio_mg": 444
+   },
+   "macros_100g": {
+    "kcal": 110,
+    "carbohidratos_g": 4.9,
+    "proteinas_g": 8.5,
+    "grasas_g": 5.7,
+    "fibra_g": 1.1,
+    "sodio_mg": 123
+   },
+   "alergenos": []
+  },
+  {
+   "id": "IT15",
+   "nombre": "Ragù a la boloñesa",
+   "sin": "ragù boloñés con leche",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "salsa",
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Derrite la panceta picada fina en una cacerola de 20 cm, suma el aceite y las verduras picadas y deja que se ablanden.",
+    "Agrega la carne picada gruesa, dórala y moja con el vino hasta que evapore.",
+    "Suma el tomate, tapa y cocina a fuego lento unas 2 horas, con caldo si hace falta.",
+    "Agrega la leche para suavizar la acidez y salpimienta. Para pasta seca se le puede sumar media taza de crema (no se cuenta); con tagliatelle, no."
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola tapada a fuego mínimo, 2 horas.",
+    "olla_presion": "40 minutos y luego reducir."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11143",
+     "nombre": "Apio",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11547",
+     "nombre": "Puré de tomate",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14096",
+     "nombre": "Vino tinto",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 41.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1244,
+   "racion_g": 311,
+   "macros_racion": {
+    "kcal": 520,
+    "carbohidratos_g": 13.1,
+    "proteinas_g": 31.5,
+    "grasas_g": 35.8,
+    "fibra_g": 2.2,
+    "sodio_mg": 1225
+   },
+   "macros_100g": {
+    "kcal": 167,
+    "carbohidratos_g": 4.2,
+    "proteinas_g": 10.1,
+    "grasas_g": 11.5,
+    "fibra_g": 0.7,
+    "sodio_mg": 394
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "IT16",
+   "nombre": "Tuco de carne con panceta ahumada",
+   "sin": "salsa de carne picada uruguaya",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "UY",
+    "IT"
+   ],
+   "tipo": [
+    "salsa",
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Rehoga en aceite con una hoja de laurel la cebolla, el morrón, la zanahoria y el ajo.",
+    "Suma la panceta ahumada y dórala; agrega la carne picada hasta que suelte el jugo.",
+    "Sala y agrega la pulpa de tomate con una taza de agua; cocina unos 30 minutos y condimenta con orégano y pimentón.",
+    "Variante: peceto mechado de 1,5 kg dorado y cocinado en la salsa 45 a 50 minutos. (Aceite y panceta supuestos: 3 cucharadas y 100 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola a fuego medio-bajo.",
+    "olla_presion": "15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 41.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11547",
+     "nombre": "Puré de tomate",
+     "gramos": 735.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2547,
+   "racion_g": 318,
+   "macros_racion": {
+    "kcal": 403,
+    "carbohidratos_g": 16.2,
+    "proteinas_g": 31.9,
+    "grasas_g": 23.4,
+    "fibra_g": 3.5,
+    "sodio_mg": 685
+   },
+   "macros_100g": {
+    "kcal": 127,
+    "carbohidratos_g": 5.1,
+    "proteinas_g": 10.0,
+    "grasas_g": 7.3,
+    "fibra_g": 1.1,
+    "sodio_mg": 215
+   },
+   "alergenos": []
+  },
+  {
+   "id": "IT17",
+   "nombre": "Pici caseros",
+   "sin": "pasta de harina y agua enrollada a mano",
+   "cat": "preparado",
+   "rac": 5,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Haz una corona con la harina, agrega 300 g de agua caliente y une suavemente.",
+    "Estira la masa en láminas gruesas, corta tiras y enróllalas entre las palmas.",
+    "Córtalas en piezas de unos 10 cm, irregulares.",
+    "Cocínalas en abundante agua hirviendo con sal. (Ficha solo de la pasta: suma la salsa.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande con agua hirviendo con sal.",
+    "anafe": "Olla tapada para que hierva antes."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 500,
+   "racion_g": 100,
+   "macros_racion": {
+    "kcal": 364,
+    "carbohidratos_g": 76.3,
+    "proteinas_g": 10.3,
+    "grasas_g": 1.0,
+    "fibra_g": 2.7,
+    "sodio_mg": 2
+   },
+   "macros_100g": {
+    "kcal": 364,
+    "carbohidratos_g": 76.3,
+    "proteinas_g": 10.3,
+    "grasas_g": 1.0,
+    "fibra_g": 2.7,
+    "sodio_mg": 2
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT18",
+   "nombre": "Ñoquis de papa a la manteca",
+   "sin": "gnocchi de papa",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Hierve las papas sin sal, hazlas puré con la manteca y la sal y deja enfriar.",
+    "Agrega los huevos (opcional) y une con la menor cantidad posible de harina hasta una masa lisa.",
+    "Forma cilindros del grosor de un dedo, corta trocitos de 2 cm y pásalos por un tenedor.",
+    "Cocina en agua hirviendo con sal 4 o 5 minutos, hasta que floten. Sirve con boloñesa, tuco o cuatro quesos."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande con agua hirviendo con sal.",
+    "anafe": "Olla tapada para que hierva antes."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1484,
+   "racion_g": 247,
+   "macros_racion": {
+    "kcal": 430,
+    "carbohidratos_g": 67.4,
+    "proteinas_g": 10.7,
+    "grasas_g": 13.1,
+    "fibra_g": 4.9,
+    "sodio_mg": 379
+   },
+   "macros_100g": {
+    "kcal": 174,
+    "carbohidratos_g": 27.3,
+    "proteinas_g": 4.3,
+    "grasas_g": 5.3,
+    "fibra_g": 2.0,
+    "sodio_mg": 153
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT19",
+   "nombre": "Lasaña a la boloñesa",
+   "sin": "lasagna con ragù y bechamel",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Amasa la harina con los huevos, reposa 1 hora, estira a 1 mm y corta rectángulos; hiérvelos 3 minutos y pásalos a agua fría con una cucharada de aceite.",
+    "Haz una bechamel: roux de manteca y harina dorado y la leche caliente con sal y nuez moscada, revolviendo hasta espesar.",
+    "Prepara un ragù boloñés (ver receta).",
+    "En un molde engrasado alterna ragù, bechamel y parmesano con capas de masa, 4 o 5 capas, terminando con ragù, bechamel y queso; hornea 30 minutos. (Supuestos: 100 g de manteca para la bechamel y 100 g de parmesano.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 30 minutos.",
+    "horno_gas": "Fuego moderado, 35 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 1030.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11143",
+     "nombre": "Apio",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11547",
+     "nombre": "Puré de tomate",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14096",
+     "nombre": "Vino tinto",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 41.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3033,
+   "racion_g": 379,
+   "macros_racion": {
+    "kcal": 696,
+    "carbohidratos_g": 52.8,
+    "proteinas_g": 30.9,
+    "grasas_g": 38.6,
+    "fibra_g": 2.5,
+    "sodio_mg": 1147
+   },
+   "macros_100g": {
+    "kcal": 184,
+    "carbohidratos_g": 13.9,
+    "proteinas_g": 8.2,
+    "grasas_g": 10.2,
+    "fibra_g": 0.7,
+    "sodio_mg": 303
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT20",
+   "nombre": "Maccheroni al ferretto",
+   "sin": "macarrones calabreses hechos a mano",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla la sémola con los huevos batidos y el agua necesaria hasta una masa ni dura ni blanda.",
+    "Estírala, corta tiras y enróllalas sobre una varilla fina de cantos cuadrados para formar el macarrón hueco.",
+    "Cocínalos en agua hirviendo con sal y sírvelos con salsa de tomate. En Uruguay se hacen con harina blanca y tuco de carne. (Ficha solo de la pasta.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande con agua hirviendo con sal.",
+    "anafe": "Olla tapada para que hierva antes."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "sémola de trigo duro",
+     "gramos": 1000.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1150,
+   "racion_g": 192,
+   "macros_con_base_complementaria": [
+    "sémola de trigo duro"
+   ],
+   "macros_racion": {
+    "kcal": 636,
+    "carbohidratos_g": 121.6,
+    "proteinas_g": 24.3,
+    "grasas_g": 4.1,
+    "fibra_g": 6.5,
+    "sodio_mg": 37
+   },
+   "macros_100g": {
+    "kcal": 332,
+    "carbohidratos_g": 63.4,
+    "proteinas_g": 12.7,
+    "grasas_g": 2.2,
+    "fibra_g": 3.4,
+    "sodio_mg": 19
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT21",
+   "nombre": "Cappelletti en caldo",
+   "sin": "capeletis rellenos de carnes en caldo",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Dora las carnes en trozos en la manteca, enfría y procésalas; suma el jamón y la mortadela, los huevos, sal, pimienta, nuez moscada y el queso.",
+    "Amasa la harina con 3 huevos 15 minutos y estira fino; corta cuadrados de 3 cm.",
+    "Pon relleno en cada uno, dobla en triángulo, une los bordes y forma los capeletis.",
+    "Cocínalos 5 minutos en 2 litros de caldo de carne hirviendo y sirve con parmesano. (El caldo casero colado aporta poco y no se cuenta.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla con el caldo hirviendo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10060",
+     "nombre": "Lomo de cerdo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07008",
+     "nombre": "Mortadela",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "jamón crudo",
+     "gramos": 100.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "05711",
+     "nombre": "Pechuga de pavo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1124,
+   "racion_g": 281,
+   "macros_con_base_complementaria": [
+    "jamón crudo"
+   ],
+   "macros_racion": {
+    "kcal": 758,
+    "carbohidratos_g": 64.5,
+    "proteinas_g": 49.2,
+    "grasas_g": 32.5,
+    "fibra_g": 2.1,
+    "sodio_mg": 1921
+   },
+   "macros_100g": {
+    "kcal": 270,
+    "carbohidratos_g": 23.0,
+    "proteinas_g": 17.5,
+    "grasas_g": 11.6,
+    "fibra_g": 0.7,
+    "sodio_mg": 684
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT22",
+   "nombre": "Ravioles de espinaca y ricota",
+   "sin": "ravioli caseros",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla la harina con los huevos hasta una masa suave, amasa, deja descansar 15 minutos y estira bien fino.",
+    "Saltea la espinaca cocida con la ricota, el queso, sal, pimienta y 2 huevos; enfría.",
+    "Corta círculos de 4 cm, rellena y cierra.",
+    "Hiérvelos hasta que suban y sirve con aceite de oliva y parmesano o con la salsa que prefieras. El relleno debe estar frío al armar."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande con agua hirviendo con sal.",
+    "anafe": "Olla tapada para que hierva antes."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11458",
+     "nombre": "Espinaca cocida",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01036",
+     "nombre": "Ricota",
+     "gramos": 370.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1703,
+   "racion_g": 426,
+   "macros_racion": {
+    "kcal": 885,
+    "carbohidratos_g": 121.6,
+    "proteinas_g": 40.3,
+    "grasas_g": 25.3,
+    "fibra_g": 6.2,
+    "sodio_mg": 604
+   },
+   "macros_100g": {
+    "kcal": 208,
+    "carbohidratos_g": 28.6,
+    "proteinas_g": 9.5,
+    "grasas_g": 5.9,
+    "fibra_g": 1.5,
+    "sodio_mg": 142
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT23",
+   "nombre": "Lasaña con ragù de hongos e higadillos",
+   "sin": "lasagna emiliana",
+   "cat": "preparado",
+   "rac": 5,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Amasa la harina con los huevos, estira, deja secar un poco, corta rectángulos de 5 cm, dales un hervor de a pocos y pásalos a agua fría; sécalos sobre un mantel.",
+    "Dora en aceite la cebolla, el apio, la zanahoria y mejorana; suma la carne y el jamón, una cucharada de harina, el vino, nuez moscada, el extracto, los higadillos cocidos y los hongos hidratados; cocina 2 horas a fuego bajo.",
+    "Haz una salsa blanca con 50 g de manteca, 6 cucharadas de harina y la leche caliente.",
+    "Arma capas de ragù, salsa blanca y parmesano y termina con ragù y trocitos de manteca; gratina. (Aceite supuesto: 2 cucharadas; la trufa del libro es opcional y no se cuenta.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 25 minutos.",
+    "horno_gas": "Fuego fuerte, 30 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "hongos porcini secos",
+     "gramos": 20.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "jamón crudo",
+     "gramos": 50.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11143",
+     "nombre": "Apio",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11546",
+     "nombre": "Extracto de tomate",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14096",
+     "nombre": "Vino tinto",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "05028",
+     "nombre": "Hígado de pollo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 48.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 1030.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3254,
+   "racion_g": 651,
+   "macros_con_base_complementaria": [
+    "hongos porcini secos",
+    "jamón crudo"
+   ],
+   "macros_racion": {
+    "kcal": 1304,
+    "carbohidratos_g": 114.9,
+    "proteinas_g": 53.1,
+    "grasas_g": 66.9,
+    "fibra_g": 6.0,
+    "sodio_mg": 1271
+   },
+   "macros_100g": {
+    "kcal": 200,
+    "carbohidratos_g": 17.7,
+    "proteinas_g": 8.2,
+    "grasas_g": 10.3,
+    "fibra_g": 0.9,
+    "sodio_mg": 195
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
    "id": "MX01",
    "nombre": "Tacos de bistec",
    "sin": "tacos de res,tacos de carne asada",
@@ -106046,6 +107278,18 @@
     }
    },
    {
+    "id": "11260",
+    "nombre": "Champiñones",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 22.0,
+     "carbohidratos_g": 3.3,
+     "proteinas_g": 3.1,
+     "grasas_g": 0.3
+    }
+   },
+   {
     "id": "11261",
     "nombre": "Champiñones cocidos",
     "categoria": "verdura",
@@ -120162,6 +121406,102 @@
   ],
   "IT": [
    {
+    "id": "05028",
+    "nombre": "Hígado de pollo",
+    "categoria": "ave",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 167.0,
+     "carbohidratos_g": 0.9,
+     "proteinas_g": 24.5,
+     "grasas_g": 6.5
+    }
+   },
+   {
+    "id": "05711",
+    "nombre": "Pechuga de pavo",
+    "categoria": "ave",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 136.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 29.5,
+     "grasas_g": 2.0
+    }
+   },
+   {
+    "id": "14106",
+    "nombre": "Vino blanco",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 82.0,
+     "carbohidratos_g": 2.6,
+     "proteinas_g": 0.1,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "14096",
+    "nombre": "Vino tinto",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 85.0,
+     "carbohidratos_g": 2.6,
+     "proteinas_g": 0.1,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "10220",
+    "nombre": "Carne picada de cerdo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 297.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 25.7,
+     "grasas_g": 20.8
+    }
+   },
+   {
+    "id": "23562",
+    "nombre": "Carne picada magra",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 176.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 20.0,
+     "grasas_g": 10.0
+    }
+   },
+   {
+    "id": "07029",
+    "nombre": "Jamón cocido",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 163.0,
+     "carbohidratos_g": 3.8,
+     "proteinas_g": 16.6,
+     "grasas_g": 8.6
+    }
+   },
+   {
+    "id": "10060",
+    "nombre": "Lomo de cerdo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 109.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 20.9,
+     "grasas_g": 2.2
+    }
+   },
+   {
     "id": "07008",
     "nombre": "Mortadela",
     "categoria": "carne",
@@ -120171,6 +121511,18 @@
      "carbohidratos_g": 5.5,
      "proteinas_g": 15.2,
      "grasas_g": 24.6
+    }
+   },
+   {
+    "id": "10860",
+    "nombre": "Panceta",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 548.0,
+     "carbohidratos_g": 1.4,
+     "proteinas_g": 35.7,
+     "grasas_g": 43.3
     }
    },
    {
@@ -120198,6 +121550,18 @@
     }
    },
    {
+    "id": "02004",
+    "nombre": "Hojas de laurel",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 313.0,
+     "carbohidratos_g": 75.0,
+     "proteinas_g": 7.6,
+     "grasas_g": 8.4
+    }
+   },
+   {
     "id": "18376",
     "nombre": "Levadura seca de panadería",
     "categoria": "condimento",
@@ -120210,6 +121574,18 @@
     }
    },
    {
+    "id": "02025",
+    "nombre": "Nuez moscada",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 525.0,
+     "carbohidratos_g": 49.3,
+     "proteinas_g": 5.8,
+     "grasas_g": 36.3
+    }
+   },
+   {
     "id": "02027",
     "nombre": "Orégano",
     "categoria": "condimento",
@@ -120219,6 +121595,18 @@
      "carbohidratos_g": 68.9,
      "proteinas_g": 9.0,
      "grasas_g": 4.3
+    }
+   },
+   {
+    "id": "02028",
+    "nombre": "Pimentón",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 282.0,
+     "carbohidratos_g": 54.0,
+     "proteinas_g": 14.1,
+     "grasas_g": 12.9
     }
    },
    {
@@ -120354,6 +121742,18 @@
     }
    },
    {
+    "id": "01036",
+    "nombre": "Ricota",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 174.0,
+     "carbohidratos_g": 3.0,
+     "proteinas_g": 11.3,
+     "grasas_g": 13.0
+    }
+   },
+   {
     "id": "16157",
     "nombre": "Harina de garbanzo",
     "categoria": "legumbre",
@@ -120363,6 +121763,18 @@
      "carbohidratos_g": 57.8,
      "proteinas_g": 22.4,
      "grasas_g": 6.7
+    }
+   },
+   {
+    "id": "12155",
+    "nombre": "Nueces",
+    "categoria": "semilla",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 654.0,
+     "carbohidratos_g": 13.7,
+     "proteinas_g": 15.2,
+     "grasas_g": 65.2
     }
    },
    {
@@ -120450,6 +121862,18 @@
     }
    },
    {
+    "id": "11260",
+    "nombre": "Champiñones",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 22.0,
+     "carbohidratos_g": 3.3,
+     "proteinas_g": 3.1,
+     "grasas_g": 0.3
+    }
+   },
+   {
     "id": "11135",
     "nombre": "Coliflor",
     "categoria": "verdura",
@@ -120458,6 +121882,18 @@
      "kcal": 25.0,
      "carbohidratos_g": 5.0,
      "proteinas_g": 1.9,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "11458",
+    "nombre": "Espinaca cocida",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 23.0,
+     "carbohidratos_g": 3.8,
+     "proteinas_g": 3.0,
      "grasas_g": 0.3
     }
    },
@@ -120474,6 +121910,18 @@
     }
    },
    {
+    "id": "11821",
+    "nombre": "Morrón rojo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 31.0,
+     "carbohidratos_g": 6.0,
+     "proteinas_g": 1.0,
+     "grasas_g": 0.3
+    }
+   },
+   {
     "id": "11352",
     "nombre": "Papa",
     "categoria": "verdura",
@@ -120483,6 +121931,30 @@
      "carbohidratos_g": 17.5,
      "proteinas_g": 2.0,
      "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11297",
+    "nombre": "Perejil",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 36.0,
+     "carbohidratos_g": 6.3,
+     "proteinas_g": 3.0,
+     "grasas_g": 0.8
+    }
+   },
+   {
+    "id": "11547",
+    "nombre": "Puré de tomate",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 38.0,
+     "carbohidratos_g": 9.0,
+     "proteinas_g": 1.6,
+     "grasas_g": 0.2
     }
    },
    {
@@ -121275,9 +122747,27 @@
    "fuente": "USDA SR 11086 «Beet greens, raw»."
   },
   {
+   "nombre": "hongos porcini secos",
+   "recetas": [
+    "IT23"
+   ],
+   "por_100g": {
+    "kcal": 296.0,
+    "carbohidratos_g": 75.37,
+    "proteinas_g": 9.58,
+    "grasas_g": 0.99,
+    "fibra_g": 11.5,
+    "sodio_mg": 13
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "USDA SR 11268 «Mushrooms, shiitake, dried» como aproximación de hongos secos (porcini)."
+  },
+  {
    "nombre": "jamón crudo",
    "recetas": [
-    "IT1"
+    "IT1",
+    "IT21",
+    "IT23"
    ],
    "por_100g": {
     "kcal": 250.0,
@@ -122115,6 +123605,7 @@
   {
    "nombre": "sémola de trigo duro",
    "recetas": [
+    "IT20",
     "IT5"
    ],
    "por_100g": {
