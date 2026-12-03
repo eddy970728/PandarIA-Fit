@@ -11,6 +11,7 @@ jugo de parchita	VE164, VE170, VE171, VE177, VE194	5	51.0	13.6	0.39	0.05	0.2	6	p
 bijol (colorante de achiote)	CU69, CU92, CU97, CU98	4	340.0	72.0	7.0	3.0	6.0	10	estimado o calculado	Estimado por sus ingredientes (harina de maíz, comino, achiote y colorantes); la marca no publica valores por 100 g. Se usa en cantidades mínimas.
 whiskey de Tennessee	US102, US121, US160, US161	4	231.0	0.0	0.0	0.0	0	1	publicado	USDA SR 14037 «Alcoholic beverage, distilled, 80 proof». Al flambear o reducir se evapora gran parte del alcohol.
 chipotle en adobo	US121, US127, US147, US155	4	74.0	8.8	2.9	2.9	5.9	950	publicado	USDA FoodData Central 536659 (chipotle en adobo, Casa Cárdenas); sodio de la etiqueta de El Mexicano.
+menta	UY167, VE154, VE168, VE182	4	44.0	8.4	3.3	0.7	6.8	30.0	equivale a un alimento de la app	Menta fresca: se usa «Hierbabuena» de la base (misma familia y composición).
 pepitona	VE110, VE123, VE80, VE82	4	148.0	5.1	25.6	1.9	0.0	1202.0	equivale a un alimento de la app	Molusco bivalvo (Arca zebra): se usa «Almejas» de la base como equivalente.
 tasajo (carne de res salada y seca)	CU244, CU245, CU71	3	153.0	2.8	31.1	1.9	0	2790	publicado	USDA SR «Beef, cured, dried». La ficha cuenta toda la sal: al desalarlo antes de cocinar queda bastante menos sodio.
 proteína vegetal texturizada seca	CU196, CU197, CU93	3	366.0	32.4	51.5	3.4	17.6	2	publicado	USDA FNDDS 41440000 «Textured vegetable protein, dry».
@@ -20,7 +21,6 @@ sardina fresca	VE102, VE129, VE79	3	140.0	0.0	18.1	7.5	0		publicado	Tablas de Co
 cazón	VE113, VE122, VE81	3	130.0	0.0	20.98	4.51	0	79	publicado	USDA SR 173697 «Fish, shark, mixed species, raw» (el cazón es un tiburón pequeño).
 frijol bayo seco	VE100, VE103, VE140	3	347.0	62.55	21.42	1.23	15.5	12	estimado o calculado	USDA SR 16042 «Beans, pinto, mature seeds, raw» como aproximación del frijol bayo.
 apio criollo (arracacha)	VE106, VE112, VE143	3	80.0	18.9	0.9	0.2	1.8	2	publicado	TACO (UNICAMP) «Mandioquinha, cozida» (arracacha o apio criollo).
-menta	VE154, VE168, VE182	3	44.0	8.4	3.3	0.7	6.8	30.0	equivale a un alimento de la app	Menta fresca: se usa «Hierbabuena» de la base (misma familia y composición).
 aceite de dendê	BR138, BR166	2	884.0	0.0	0.0	100.0	0	0	publicado	USDA SR «Oil, palm» (aceite de palma).
 harina de mandioca	BR163, BR164	2	365.0	89.2	1.2	0.3	6.5	10	publicado	TACO (UNICAMP) «Farinha de mandioca, torrada».
 picanha (tapa de cuadril) asada	BR167, US105	2	289.0	0.0	26.4	19.5	0	60	publicado	TACO (UNICAMP) «Carne, bovina, picanha, com gordura, grelhada».
@@ -81,6 +81,7 @@ porotos de manteca secos	UY95	1	338.0	63.38	21.46	0.69	19.0	18	publicado	USDA SR
 mijo crudo	UY145	1	378.0	72.85	11.02	4.22	8.5	5	publicado	USDA SR 20031 «Millet, raw».
 tandoori masala	UY155	1	282.0	54.0	14.1	12.9	34.9	68.0	equivale a un alimento de la app	Mezcla de especias: se usa «Pimentón» de la base (aporte despreciable en las cantidades de uso).
 entraña	UY157	1	186.0	0.0	27.9	7.4	0.0	57.0	equivale a un alimento de la app	Entraña (diafragma): se usa «Vacío/falda» de la base como aproximación; la entraña suele tener algo más de grasa.
+vino oporto	UY166	1	160.0	13.7	0.1	0.0	0	9	publicado	USDA SR 14057 «Alcoholic beverage, wine, dessert, sweet» (vino dulce tipo oporto; parte de las calorías viene del alcohol).
 onoto (achiote)	VE58	1	300.0	61.0	12.3	4.0	18.0		estimado o calculado	Estimado según la composición publicada de semillas de achiote (Bixa orellana); se usa en cantidades mínimas.
 maíz pilado seco	VE64	1	365.0	74.26	9.42	4.74	7.3	35	estimado o calculado	USDA SR 20014 «Corn grain, white» como aproximación: el maíz pilado es el grano sin cáscara (un poco menos graso al quitarle el germen).
 tripa 'e perla	VE84	1	148.0	5.1	25.6	1.9	0.0	1202.0	equivale a un alimento de la app	Molusco de la madreperla: se usa «Almejas» de la base como equivalente.

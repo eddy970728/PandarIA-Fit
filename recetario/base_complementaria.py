@@ -182,4 +182,6 @@ COMP = {
      fuente='USDA SR 20031 «Millet, raw».'),
  'entraña': dict(alias='23654', est=True, fuente='Entraña (diafragma): se usa «Vacío/falda» de la base como aproximación; la entraña suele tener algo más de grasa.'),
  'tandoori masala': dict(alias='02028', fuente='Mezcla de especias: se usa «Pimentón» de la base (aporte despreciable en las cantidades de uso).'),
+ 'vino oporto': dict(cat='bebida', k=160, p=0.1, c=13.7, g=0, f=0, az=7.9, na=9,
+     fuente='USDA SR 14057 «Alcoholic beverage, wine, dessert, sweet» (vino dulce tipo oporto; parte de las calorías viene del alcohol).'),
 }

@@ -75,4 +75,5 @@ XC74|Tasajo (carne de res salada y seca)||carne|153|31.1|2.8|1.9|0|0|2790||100 g
 XC75|Tinta de calamar||condimento|51|6.6|4.4|0.7|0|||C|100 g:100
 XC76|Tomate verde||verdura|23|1.2|5.1|0.2|1.1|4|13||100 g:100
 XC77|Tri tip (punta de picanha) ahumado||carne|211|26|0|11.1|0|0|52||100 g:100
-XC78|Whiskey de Tennessee||bebida|231|0|0|0|0|0|1||100 g:100
+XC78|Vino oporto||bebida|160|0.1|13.7|0|0|7.9|9||100 g:100
+XC79|Whiskey de Tennessee||bebida|231|0|0|0|0|0|1||100 g:100
