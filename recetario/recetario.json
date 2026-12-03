@@ -75682,6 +75682,2222 @@
    "alergenos": []
   },
   {
+   "id": "UY107",
+   "nombre": "Mayonesa de zanahoria",
+   "sin": "aderezo de zanahoria sin huevo",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "salsa"
+   ],
+   "pasos": [
+    "Cocina las zanahorias en rodajas con un diente de ajo y el jengibre hasta que estén tiernas; guarda media taza del agua.",
+    "Licúalas con esa agua, el otro ajo, un chorrito de aceite de oliva y pimienta hasta que quede lisa. (Se supuso 1 cucharada de aceite.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla con agua.",
+    "microondas": "Zanahoria tapada con agua 6 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 280.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11216",
+     "nombre": "Jengibre fresco",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 303,
+   "racion_g": 50,
+   "macros_racion": {
+    "kcal": 42,
+    "carbohidratos_g": 5.0,
+    "proteinas_g": 0.5,
+    "grasas_g": 2.4,
+    "fibra_g": 1.4,
+    "sodio_mg": 32
+   },
+   "macros_100g": {
+    "kcal": 83,
+    "carbohidratos_g": 9.9,
+    "proteinas_g": 1.0,
+    "grasas_g": 4.8,
+    "fibra_g": 2.7,
+    "sodio_mg": 64
+   },
+   "alergenos": []
+  },
+  {
+   "id": "UY108",
+   "nombre": "Hummus de porotos negros",
+   "sin": "pasta de porotos negros",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "snack",
+    "salsa"
+   ],
+   "pasos": [
+    "Procesa la mitad de los porotos con el ajo, el limón, el aceite, el comino y la pimienta.",
+    "Agrega el resto y procesa hasta una pasta espesa, con un poco de agua si hace falta."
+   ],
+   "variantes": {
+    "sin_coccion": "Con porotos ya cocidos no lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "16015",
+     "nombre": "Porotos negros cocidos",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 232,
+   "racion_g": 39,
+   "macros_racion": {
+    "kcal": 80,
+    "carbohidratos_g": 7.4,
+    "proteinas_g": 2.6,
+    "grasas_g": 4.7,
+    "fibra_g": 2.6,
+    "sodio_mg": 1
+   },
+   "macros_100g": {
+    "kcal": 207,
+    "carbohidratos_g": 19.2,
+    "proteinas_g": 6.8,
+    "grasas_g": 12.1,
+    "fibra_g": 6.6,
+    "sodio_mg": 2
+   },
+   "alergenos": []
+  },
+  {
+   "id": "UY109",
+   "nombre": "Pan casero",
+   "sin": "pan de harina con levadura",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla la levadura con el azúcar y una taza de agua tibia y espera 10 minutos a que haga burbujas.",
+    "Agrega la sal, el aceite y la harina y amasa hasta que esté elástica; deja leudar al doble.",
+    "Forma 2 panes, hazles tajos, pincela con agua fría y deja leudar media a una hora.",
+    "Hornea a horno moderado-bajo, pincelando con agua a los 15 minutos, 40 minutos en total."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 40 minutos.",
+    "horno_gas": "Fuego medio-bajo, 40 a 45 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 514,
+   "racion_g": 43,
+   "macros_racion": {
+    "kcal": 160,
+    "carbohidratos_g": 31.3,
+    "proteinas_g": 4.5,
+    "grasas_g": 1.6,
+    "fibra_g": 1.3,
+    "sodio_mg": 163
+   },
+   "macros_100g": {
+    "kcal": 374,
+    "carbohidratos_g": 73.0,
+    "proteinas_g": 10.4,
+    "grasas_g": 3.8,
+    "fibra_g": 3.0,
+    "sodio_mg": 380
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "UY110",
+   "nombre": "Tortitas de quinoa y espinaca",
+   "sin": "hamburguesas de quinoa",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cocina la quinoa con 2 tazas y media de agua; cocina la espinaca, escúrrela y pícala.",
+    "Rehoga el ajo y la cebolla en el aceite, agrega la espinaca y la quinoa y apaga.",
+    "Suma los huevos batidos con el perejil y forma tortitas.",
+    "Cocínalas en plancha caliente por ambos lados o al horno en asadera aceitada."
+   ],
+   "variantes": {
+    "cocina_gas": "Plancha a fuego medio.",
+    "horno_electrico": "200 °C, 20 minutos.",
+    "freidora_aire": "190 °C, 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20035",
+     "nombre": "Quinoa cruda",
+     "gramos": 215.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11457",
+     "nombre": "Espinaca",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 694,
+   "racion_g": 174,
+   "macros_racion": {
+    "kcal": 290,
+    "carbohidratos_g": 39.2,
+    "proteinas_g": 13.2,
+    "grasas_g": 9.5,
+    "fibra_g": 5.7,
+    "sodio_mg": 99
+   },
+   "macros_100g": {
+    "kcal": 167,
+    "carbohidratos_g": 22.6,
+    "proteinas_g": 7.6,
+    "grasas_g": 5.5,
+    "fibra_g": 3.3,
+    "sodio_mg": 57
+   },
+   "alergenos": [
+    "huevo"
+   ]
+  },
+  {
+   "id": "UY111",
+   "nombre": "Rollitos de pescado con ricota",
+   "sin": "arrollados de merluza con ricota y perejil",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla la ricota con el perejil (puedes sumar zanahoria rallada o espinaca picada).",
+    "Cubre cada filet con la pasta, enróllalo y ciérralo con un palillo.",
+    "Hornéalos en asadera aceitada a horno moderado hasta que el pescado esté blanco."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 minutos.",
+    "freidora_aire": "180 °C, 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15015",
+     "nombre": "Merluza",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01036",
+     "nombre": "Ricota",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 738,
+   "racion_g": 184,
+   "macros_racion": {
+    "kcal": 206,
+    "carbohidratos_g": 1.0,
+    "proteinas_g": 30.1,
+    "grasas_g": 8.5,
+    "fibra_g": 0.0,
+    "sodio_mg": 107
+   },
+   "macros_100g": {
+    "kcal": 112,
+    "carbohidratos_g": 0.5,
+    "proteinas_g": 16.3,
+    "grasas_g": 4.6,
+    "fibra_g": 0.0,
+    "sodio_mg": 58
+   },
+   "alergenos": [
+    "leche",
+    "pescado"
+   ]
+  },
+  {
+   "id": "UY112",
+   "nombre": "Fainá de zapallitos",
+   "sin": "torta de zapallitos al horno",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "merienda"
+   ],
+   "pasos": [
+    "Bate los huevos con el aceite, la leche, la harina y el polvo de hornear.",
+    "Mezcla con los zapallitos rallados crudos y el queso rallado.",
+    "Vierte en una asadera de 24 cm aceitada y hornea 20 minutos o hasta que el palillo salga limpio. Sirve también con zanahoria, zucchini, brócoli o choclo."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 a 25 minutos.",
+    "horno_gas": "Fuego moderado, 25 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11477",
+     "nombre": "Zapallito",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 320.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 41.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1031,
+   "racion_g": 258,
+   "macros_racion": {
+    "kcal": 273,
+    "carbohidratos_g": 19.6,
+    "proteinas_g": 10.5,
+    "grasas_g": 17.2,
+    "fibra_g": 1.5,
+    "sodio_mg": 252
+   },
+   "macros_100g": {
+    "kcal": 106,
+    "carbohidratos_g": 7.6,
+    "proteinas_g": 4.1,
+    "grasas_g": 6.7,
+    "fibra_g": 0.6,
+    "sodio_mg": 98
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "UY113",
+   "nombre": "Ensopado de carne y verdura",
+   "sin": "guiso de carne con boniato",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Corta la carne en cubitos y rehógala en el aceite.",
+    "Agrega la cebolla picada a fuego lento hasta que esté transparente.",
+    "Suma el tomate, el laurel, el boniato y la papa en cubos y la zanahoria en rodajas.",
+    "Cubre con agua o caldo casero y cocina hasta que las verduras estén tiernas."
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola a fuego lento.",
+    "olla_presion": "Carne 20 minutos y verduras 5 más.",
+    "fogon": "Olla de hierro a fuego bajo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23602",
+     "nombre": "Carne para guiso",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11507",
+     "nombre": "Boniato",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 510.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2015,
+   "racion_g": 504,
+   "macros_racion": {
+    "kcal": 541,
+    "carbohidratos_g": 55.9,
+    "proteinas_g": 49.1,
+    "grasas_g": 13.2,
+    "fibra_g": 8.7,
+    "sodio_mg": 175
+   },
+   "macros_100g": {
+    "kcal": 107,
+    "carbohidratos_g": 11.1,
+    "proteinas_g": 9.7,
+    "grasas_g": 2.6,
+    "fibra_g": 1.7,
+    "sodio_mg": 35
+   },
+   "alergenos": []
+  },
+  {
+   "id": "UY114",
+   "nombre": "Rollitos de berenjena con ricota",
+   "sin": "arrollados de berenjena y vegetales",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Corta las berenjenas en láminas finas, ponles sal gruesa 10 minutos, sécalas y dóralas en sartén o al horno.",
+    "Saltea el ajo y la cebolla, agrega el zucchini y el tomate y mezcla fuera del fuego con la ricota y la albahaca.",
+    "Pon una cucharada de relleno en la punta ancha de cada lámina y enrolla. Se sirven fríos o calientes. (Se supuso 1 cucharada de aceite.)"
+   ],
+   "variantes": {
+    "horno_electrico": "Láminas a 200 °C, 15 minutos.",
+    "cocina_gas": "Sartén antiadherente.",
+    "freidora_aire": "Láminas a 190 °C, 8 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11209",
+     "nombre": "Berenjena",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11477",
+     "nombre": "Zapallito",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01036",
+     "nombre": "Ricota",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02044",
+     "nombre": "Albahaca",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1274,
+   "racion_g": 212,
+   "macros_racion": {
+    "kcal": 121,
+    "carbohidratos_g": 10.6,
+    "proteinas_g": 5.6,
+    "grasas_g": 7.0,
+    "fibra_g": 3.7,
+    "sodio_mg": 35
+   },
+   "macros_100g": {
+    "kcal": 57,
+    "carbohidratos_g": 5.0,
+    "proteinas_g": 2.7,
+    "grasas_g": 3.3,
+    "fibra_g": 1.7,
+    "sodio_mg": 17
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "UY115",
+   "nombre": "Brócoli y coliflor rebozados al horno",
+   "sin": "rebozado de brócoli y coliflor",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "guarnicion",
+    "snack"
+   ],
+   "pasos": [
+    "Hierve las flores de brócoli y coliflor con comino hasta que estén blandas.",
+    "Pásalas por huevo batido con los condimentos y luego por pan rallado.",
+    "Hornéalas en asadera aceitada hasta dorar de ambos lados. Van bien con hummus de porotos negros."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, hasta dorar.",
+    "horno_gas": "Fuego medio, hasta dorar.",
+    "freidora_aire": "190 °C, 12 a 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11090",
+     "nombre": "Brócoli",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11135",
+     "nombre": "Coliflor",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 730,
+   "racion_g": 122,
+   "macros_racion": {
+    "kcal": 62,
+    "carbohidratos_g": 9.7,
+    "proteinas_g": 4.2,
+    "grasas_g": 1.4,
+    "fibra_g": 2.7,
+    "sodio_mg": 80
+   },
+   "macros_100g": {
+    "kcal": 51,
+    "carbohidratos_g": 8.0,
+    "proteinas_g": 3.4,
+    "grasas_g": 1.2,
+    "fibra_g": 2.2,
+    "sodio_mg": 66
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "UY116",
+   "nombre": "Ensalada de tres colores",
+   "sin": "ensalada de pollo, palta y tomate",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cocina la suprema con laurel y orégano, enfríala y córtala.",
+    "Corta la palta y los tomates en cubitos (o cherrys en mitades).",
+    "Mezcla todo con limón y aceite. Puedes cambiar el pollo por queso fresco o ricota."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla o plancha para el pollo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "05062",
+     "nombre": "Pechuga de pollo cruda",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09037",
+     "nombre": "Palta",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 270.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 671,
+   "racion_g": 168,
+   "macros_racion": {
+    "kcal": 173,
+    "carbohidratos_g": 6.9,
+    "proteinas_g": 12.8,
+    "grasas_g": 11.2,
+    "fibra_g": 3.8,
+    "sodio_mg": 29
+   },
+   "macros_100g": {
+    "kcal": 103,
+    "carbohidratos_g": 4.1,
+    "proteinas_g": 7.6,
+    "grasas_g": 6.7,
+    "fibra_g": 2.3,
+    "sodio_mg": 17
+   },
+   "alergenos": []
+  },
+  {
+   "id": "UY117",
+   "nombre": "Pastel tricolor",
+   "sin": "pastel de garbanzos, acelga y calabacín",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Hornea el calabacín pelado en trozos hasta que esté cocido y hazlo puré.",
+    "Procesa los garbanzos y mézclalos con los huevos.",
+    "Saltea la cebolla y el ajo, agrega la acelga cocida y los condimentos.",
+    "En una asadera aceitada pon los garbanzos, luego la acelga y por último el puré; cubre con queso en fetas y hornea hasta dorar."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 25 a 30 minutos.",
+    "horno_gas": "Fuego medio, 30 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11482",
+     "nombre": "Calabaza tipo anco",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11147",
+     "nombre": "Acelga",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16057",
+     "nombre": "Garbanzos cocidos",
+     "gramos": 490.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01026",
+     "nombre": "Queso mozzarella",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1958,
+   "racion_g": 245,
+   "macros_racion": {
+    "kcal": 252,
+    "carbohidratos_g": 29.6,
+    "proteinas_g": 15.0,
+    "grasas_g": 9.2,
+    "fibra_g": 6.9,
+    "sodio_mg": 271
+   },
+   "macros_100g": {
+    "kcal": 103,
+    "carbohidratos_g": 12.1,
+    "proteinas_g": 6.1,
+    "grasas_g": 3.7,
+    "fibra_g": 2.8,
+    "sodio_mg": 111
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "UY118",
+   "nombre": "Croquetas de pescado al horno",
+   "sin": "croquetas de pescado y papa",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla el pescado cocido desmenuzado (1 taza) con el puré de papas, el huevo, el limón y el perejil.",
+    "Forma bolitas, pásalas por huevo y por una mezcla de pan rallado y salvado de avena.",
+    "Hornéalas en asadera aceitada hasta dorar, dándolas vuelta."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, hasta dorar.",
+    "horno_gas": "Fuego medio, hasta dorar.",
+    "freidora_aire": "190 °C, 12 a 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15015",
+     "nombre": "Merluza",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 315.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20033",
+     "nombre": "Salvado de avena",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 654,
+   "racion_g": 164,
+   "macros_racion": {
+    "kcal": 225,
+    "carbohidratos_g": 30.7,
+    "proteinas_g": 14.3,
+    "grasas_g": 6.6,
+    "fibra_g": 3.9,
+    "sodio_mg": 147
+   },
+   "macros_100g": {
+    "kcal": 138,
+    "carbohidratos_g": 18.8,
+    "proteinas_g": 8.8,
+    "grasas_g": 4.0,
+    "fibra_g": 2.4,
+    "sodio_mg": 90
+   },
+   "alergenos": [
+    "huevo",
+    "gluten",
+    "pescado"
+   ]
+  },
+  {
+   "id": "UY119",
+   "nombre": "Bastones de lentejas",
+   "sin": "croquetas de lentejas al horno",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "snack"
+   ],
+   "pasos": [
+    "Cocina las lentejas, cuélalas y hazlas puré.",
+    "Saltea la cebolla, el morrón y el ajo picados en el aceite.",
+    "Mezcla con las lentejas, 2 huevos y el queso rallado (si queda húmedo, agrega pan rallado).",
+    "Forma 8 bastones, pásalos por pan rallado, huevo y pan rallado y hornéalos hasta dorar."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, hasta dorar.",
+    "horno_gas": "Fuego medio, hasta dorar.",
+    "freidora_aire": "190 °C, 12 a 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "16069",
+     "nombre": "Lentejas secas",
+     "gramos": 285.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 75.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 714,
+   "racion_g": 178,
+   "macros_racion": {
+    "kcal": 474,
+    "carbohidratos_g": 68.7,
+    "proteinas_g": 27.4,
+    "grasas_g": 10.4,
+    "fibra_g": 9.6,
+    "sodio_mg": 329
+   },
+   "macros_100g": {
+    "kcal": 265,
+    "carbohidratos_g": 38.5,
+    "proteinas_g": 15.4,
+    "grasas_g": 5.8,
+    "fibra_g": 5.4,
+    "sodio_mg": 184
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "UY120",
+   "nombre": "Zapallo kabutiá relleno",
+   "sin": "calabaza rellena de espinaca y lentejas",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Ahueca medio zapallo kabutiá, condiméntalo y hornéalo en asadera con agua hasta que esté tierno.",
+    "Saltea la espinaca picada con la cebolla y el ajo; fuera del fuego agrega las lentejas cocidas y el huevo.",
+    "Rellena el zapallo, espolvorea queso rallado y gratina."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 45 minutos y 10 de gratinado.",
+    "horno_gas": "Fuego medio, 50 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11482",
+     "nombre": "Calabaza tipo anco",
+     "gramos": 800.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11457",
+     "nombre": "Espinaca",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16070",
+     "nombre": "Lentejas cocidas",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 22.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1890,
+   "racion_g": 315,
+   "macros_racion": {
+    "kcal": 218,
+    "carbohidratos_g": 38.6,
+    "proteinas_g": 13.9,
+    "grasas_g": 2.6,
+    "fibra_g": 11.4,
+    "sodio_mg": 125
+   },
+   "macros_100g": {
+    "kcal": 69,
+    "carbohidratos_g": 12.2,
+    "proteinas_g": 4.4,
+    "grasas_g": 0.8,
+    "fibra_g": 3.6,
+    "sodio_mg": 40
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "UY121",
+   "nombre": "Hamburguesas de carne con avena y manzana",
+   "sin": "hamburguesas caseras al horno",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla la carne picada con la avena, la manzana rallada y el orégano.",
+    "Forma 8 hamburguesas del tamaño de un puño y aplástalas.",
+    "Hornéalas en asadera aceitada a 200 °C, 10 minutos por lado. Sirven también con cerdo, pollo o pescado."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 20 minutos.",
+    "parrilla": "Brasa media, 5 a 6 minutos por lado.",
+    "cocina_gas": "Plancha a fuego medio-alto."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 75.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 943,
+   "racion_g": 236,
+   "macros_racion": {
+    "kcal": 488,
+    "carbohidratos_g": 17.7,
+    "proteinas_g": 41.4,
+    "grasas_g": 27.1,
+    "fibra_g": 2.9,
+    "sodio_mg": 124
+   },
+   "macros_100g": {
+    "kcal": 207,
+    "carbohidratos_g": 7.5,
+    "proteinas_g": 17.6,
+    "grasas_g": 11.5,
+    "fibra_g": 1.2,
+    "sodio_mg": 53
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "UY122",
+   "nombre": "Guiso de lentejas con carne y arroz",
+   "sin": "guiso de lentejas uruguayo",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cocina las lentejas.",
+    "Rehoga la cebolla y el morrón en el aceite, agrega la carne en cubitos y condimenta.",
+    "Suma las lentejas, 4 tazas de caldo casero o agua caliente, la pulpa de tomate y la zanahoria.",
+    "Cuando estén tiernas, agrega el arroz y el zapallo y cocina 10 minutos destapado; deja reposar."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego medio.",
+    "olla_presion": "Carne y lentejas 15 minutos; luego destapada con el arroz."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23602",
+     "nombre": "Carne para guiso",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20044",
+     "nombre": "Arroz blanco crudo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16069",
+     "nombre": "Lentejas secas",
+     "gramos": 190.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11482",
+     "nombre": "Calabaza tipo anco",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 75.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 245.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 41.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1491,
+   "racion_g": 373,
+   "macros_racion": {
+    "kcal": 708,
+    "carbohidratos_g": 70.8,
+    "proteinas_g": 59.1,
+    "grasas_g": 20.6,
+    "fibra_g": 8.1,
+    "sodio_mg": 92
+   },
+   "macros_100g": {
+    "kcal": 190,
+    "carbohidratos_g": 19.0,
+    "proteinas_g": 15.9,
+    "grasas_g": 5.5,
+    "fibra_g": 2.2,
+    "sodio_mg": 25
+   },
+   "alergenos": []
+  },
+  {
+   "id": "UY123",
+   "nombre": "Milanesas de pescado al horno",
+   "sin": "milanesas de merluza con salvado",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Pasa los filetes por pan rallado, huevo batido y una mezcla de pan rallado y salvado de avena.",
+    "Hornéalos en asadera aceitada a horno moderado-fuerte, dándolos vuelta para dorar de ambos lados. (Se cuenta lo que queda pegado del rebozado.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 20 minutos.",
+    "freidora_aire": "200 °C, 10 a 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15015",
+     "nombre": "Merluza",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20033",
+     "nombre": "Salvado de avena",
+     "gramos": 25.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 822,
+   "racion_g": 206,
+   "macros_racion": {
+    "kcal": 303,
+    "carbohidratos_g": 16.9,
+    "proteinas_g": 33.3,
+    "grasas_g": 11.5,
+    "fibra_g": 1.8,
+    "sodio_mg": 245
+   },
+   "macros_100g": {
+    "kcal": 147,
+    "carbohidratos_g": 8.2,
+    "proteinas_g": 16.2,
+    "grasas_g": 5.6,
+    "fibra_g": 0.9,
+    "sodio_mg": 119
+   },
+   "alergenos": [
+    "huevo",
+    "gluten",
+    "pescado"
+   ]
+  },
+  {
+   "id": "UY124",
+   "nombre": "Ñoquis de papa",
+   "sin": "ñoquis caseros",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cocina las papas con cáscara desde agua fría, pélalas, haz puré y enfríalo.",
+    "Mezcla con el huevo batido, la harina, el queso, pimienta y nuez moscada.",
+    "Amasa, forma rollitos, córtalos y pásalos por un tenedor.",
+    "Cocínalos en abundante agua hirviendo hasta que suban."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande con agua hirviendo.",
+    "microondas": "Papas pinchadas 10 a 12 minutos en lugar de hervirlas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 972,
+   "racion_g": 243,
+   "macros_racion": {
+    "kcal": 352,
+    "carbohidratos_g": 69.3,
+    "proteinas_g": 11.2,
+    "grasas_g": 3.2,
+    "fibra_g": 5.1,
+    "sodio_mg": 67
+   },
+   "macros_100g": {
+    "kcal": 145,
+    "carbohidratos_g": 28.5,
+    "proteinas_g": 4.6,
+    "grasas_g": 1.3,
+    "fibra_g": 2.1,
+    "sodio_mg": 28
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "UY125",
+   "nombre": "Palitos helados de frutilla",
+   "sin": "helado de frutilla y naranja",
+   "cat": "preparado",
+   "rac": 2,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Licúa las frutillas con el jugo y la ralladura de media naranja.",
+    "Vierte en moldes y congela.",
+    "Para desmoldar, pasa el molde unos segundos por agua caliente. Sirve con otras frutas."
+   ],
+   "variantes": {
+    "sin_coccion": "Solo freezer."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09316",
+     "nombre": "Frutilla",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09206",
+     "nombre": "Jugo de naranja natural",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 540,
+   "racion_g": 270,
+   "macros_racion": {
+    "kcal": 89,
+    "carbohidratos_g": 21.3,
+    "proteinas_g": 1.9,
+    "grasas_g": 0.8,
+    "fibra_g": 5.0,
+    "sodio_mg": 3
+   },
+   "macros_100g": {
+    "kcal": 33,
+    "carbohidratos_g": 7.9,
+    "proteinas_g": 0.7,
+    "grasas_g": 0.3,
+    "fibra_g": 1.9,
+    "sodio_mg": 1
+   },
+   "alergenos": []
+  },
+  {
+   "id": "UY126",
+   "nombre": "Brownie de porotos negros",
+   "sin": "brownie sin harina",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Procesa los porotos con el aceite, media taza de agua, el huevo y la vainilla.",
+    "Mezcla con el azúcar, la avena, el polvo de hornear, el cacao, la sal y nueces si quieres.",
+    "Hornea en asadera enmantecada a temperatura media hasta que el palillo salga húmedo con migas."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 25 a 30 minutos.",
+    "horno_gas": "Fuego medio, 30 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "16015",
+     "nombre": "Porotos negros cocidos",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "esencia de vainilla",
+     "gramos": 10.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 135.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19165",
+     "nombre": "Cacao en polvo",
+     "gramos": 65.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 591,
+   "racion_g": 74,
+   "macros_con_base_complementaria": [
+    "esencia de vainilla"
+   ],
+   "macros_racion": {
+    "kcal": 268,
+    "carbohidratos_g": 30.7,
+    "proteinas_g": 5.2,
+    "grasas_g": 16.0,
+    "fibra_g": 5.5,
+    "sodio_mg": 126
+   },
+   "macros_100g": {
+    "kcal": 363,
+    "carbohidratos_g": 41.6,
+    "proteinas_g": 7.1,
+    "grasas_g": 21.6,
+    "fibra_g": 7.4,
+    "sodio_mg": 170
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "UY127",
+   "nombre": "Galletas de avena",
+   "sin": "galletitas de avena y limón",
+   "cat": "preparado",
+   "rac": 18,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "merienda",
+    "snack"
+   ],
+   "pasos": [
+    "Bate los huevos agregando el aceite de a poco; suma la vainilla y la ralladura de limón.",
+    "Mezcla el azúcar, la harina, la avena, el polvo de hornear y la sal.",
+    "Une ambas mezclas y pon cucharaditas sobre chapa aceitada.",
+    "Hornea hasta que estén apenas doradas (rinde 3 docenas; ración de 2)."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 10 a 12 minutos.",
+    "freidora_aire": "170 °C, 8 minutos por tanda."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 145.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "esencia de vainilla",
+     "gramos": 30.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 716,
+   "racion_g": 40,
+   "macros_con_base_complementaria": [
+    "esencia de vainilla"
+   ],
+   "macros_racion": {
+    "kcal": 174,
+    "carbohidratos_g": 19.4,
+    "proteinas_g": 2.9,
+    "grasas_g": 9.1,
+    "fibra_g": 0.9,
+    "sodio_mg": 89
+   },
+   "macros_100g": {
+    "kcal": 437,
+    "carbohidratos_g": 48.9,
+    "proteinas_g": 7.3,
+    "grasas_g": 22.8,
+    "fibra_g": 2.2,
+    "sodio_mg": 223
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "UY128",
+   "nombre": "Magdalenas de zanahoria",
+   "sin": "muffins de zanahoria sin huevo",
+   "cat": "preparado",
+   "rac": 25,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Mezcla la harina, el polvo de hornear, la sal y el azúcar.",
+    "Aparte mezcla el aceite, la vainilla y la zanahoria rallada fina.",
+    "Une hasta tener una masa pareja, vierte en moldes individuales y hornea (o en asadera para una torta familiar)."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 a 25 minutos.",
+    "freidora_aire": "160 °C, 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 330.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "esencia de vainilla",
+     "gramos": 5.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 926,
+   "racion_g": 37,
+   "macros_con_base_complementaria": [
+    "esencia de vainilla"
+   ],
+   "macros_racion": {
+    "kcal": 113,
+    "carbohidratos_g": 16.5,
+    "proteinas_g": 1.6,
+    "grasas_g": 4.6,
+    "fibra_g": 0.8,
+    "sodio_mg": 110
+   },
+   "macros_100g": {
+    "kcal": 306,
+    "carbohidratos_g": 44.5,
+    "proteinas_g": 4.3,
+    "grasas_g": 12.3,
+    "fibra_g": 2.1,
+    "sodio_mg": 296
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "UY129",
+   "nombre": "Escones con harina integral",
+   "sin": "scones integrales con aceite",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Mezcla las harinas, el polvo de hornear y una pizca de sal.",
+    "Mezcla el aceite y la leche y agrégalos de a poco hasta una masa tierna, sin amasar.",
+    "Estira a 2 cm, corta círculos de 4 cm y hornea en chapa aceitada hasta que crezcan y doren. Se pueden saborizar con orégano, albahaca, cúrcuma o pimentón."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 12 a 15 minutos.",
+    "horno_gas": "Fuego moderado, 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20080",
+     "nombre": "Harina integral",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 73.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 489,
+   "racion_g": 41,
+   "macros_racion": {
+    "kcal": 134,
+    "carbohidratos_g": 16.0,
+    "proteinas_g": 2.6,
+    "grasas_g": 6.8,
+    "fibra_g": 0.9,
+    "sodio_mg": 171
+   },
+   "macros_100g": {
+    "kcal": 329,
+    "carbohidratos_g": 39.3,
+    "proteinas_g": 6.4,
+    "grasas_g": 16.7,
+    "fibra_g": 2.3,
+    "sodio_mg": 419
+   },
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "UY130",
+   "nombre": "Pan de banana",
+   "sin": "budín de banana con aceite",
+   "cat": "preparado",
+   "rac": 15,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Mezcla la harina, el polvo de hornear, la sal y el azúcar.",
+    "Bate los huevos con el aceite y agrega la banana pisada.",
+    "Une ambas mezclas y vierte en molde de budín aceitado y enharinado.",
+    "Hornea a horno bajo 45 minutos. Ideal para bananas pasadas."
+   ],
+   "variantes": {
+    "horno_electrico": "170 °C, 45 minutos.",
+    "horno_gas": "Fuego bajo, 45 a 50 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09040",
+     "nombre": "Banana",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 73.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 679,
+   "racion_g": 45,
+   "macros_racion": {
+    "kcal": 146,
+    "carbohidratos_g": 21.5,
+    "proteinas_g": 2.6,
+    "grasas_g": 5.7,
+    "fibra_g": 0.7,
+    "sodio_mg": 142
+   },
+   "macros_100g": {
+    "kcal": 323,
+    "carbohidratos_g": 47.4,
+    "proteinas_g": 5.7,
+    "grasas_g": 12.6,
+    "fibra_g": 1.5,
+    "sodio_mg": 313
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "UY131",
+   "nombre": "Torta de naranja",
+   "sin": "torta de naranja con aceite",
+   "cat": "preparado",
+   "rac": 24,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Mezcla la harina, el polvo de hornear y el azúcar.",
+    "Mezcla los huevos, el aceite y el jugo de naranja o mandarina y viértelos sobre los secos.",
+    "Hornea en asadera de 24 cm aceitada y enharinada unos 20 minutos (24 cuadraditos). Para torta de vainilla, cambia el jugo por una taza de leche y una cucharadita de vainilla."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 a 25 minutos.",
+    "horno_gas": "Fuego moderado, 25 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09206",
+     "nombre": "Jugo de naranja natural",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 980,
+   "racion_g": 41,
+   "macros_racion": {
+    "kcal": 125,
+    "carbohidratos_g": 16.9,
+    "proteinas_g": 2.4,
+    "grasas_g": 5.3,
+    "fibra_g": 0.4,
+    "sodio_mg": 98
+   },
+   "macros_100g": {
+    "kcal": 306,
+    "carbohidratos_g": 41.5,
+    "proteinas_g": 5.9,
+    "grasas_g": 13.1,
+    "fibra_g": 1.0,
+    "sodio_mg": 239
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
    "id": "R01",
    "pais": [
     "UY",
@@ -95722,6 +97938,18 @@
     }
    },
    {
+    "id": "05062",
+    "nombre": "Pechuga de pollo cruda",
+    "categoria": "ave",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 120.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 22.5,
+     "grasas_g": 2.6
+    }
+   },
+   {
     "id": "05083",
     "nombre": "Pollo desmenuzado",
     "categoria": "ave",
@@ -95755,6 +97983,18 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 0.0,
      "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "19165",
+    "nombre": "Cacao en polvo",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 228.0,
+     "carbohidratos_g": 57.9,
+     "proteinas_g": 19.6,
+     "grasas_g": 13.7
     }
    },
    {
@@ -96274,6 +98514,18 @@
     }
    },
    {
+    "id": "20080",
+    "nombre": "Harina integral",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 340.0,
+     "carbohidratos_g": 72.0,
+     "proteinas_g": 13.2,
+     "grasas_g": 2.5
+    }
+   },
+   {
     "id": "18334",
     "nombre": "Masa de tarta",
     "categoria": "cereal",
@@ -96358,6 +98610,18 @@
     }
    },
    {
+    "id": "20035",
+    "nombre": "Quinoa cruda",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 368.0,
+     "carbohidratos_g": 64.2,
+     "proteinas_g": 14.1,
+     "grasas_g": 6.1
+    }
+   },
+   {
     "id": "20033",
     "nombre": "Salvado de avena",
     "categoria": "cereal",
@@ -96427,6 +98691,18 @@
      "carbohidratos_g": 65.5,
      "proteinas_g": 6.0,
      "grasas_g": 13.0
+    }
+   },
+   {
+    "id": "02014",
+    "nombre": "Comino",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 375.0,
+     "carbohidratos_g": 44.2,
+     "proteinas_g": 17.8,
+     "grasas_g": 22.3
     }
    },
    {
@@ -96766,6 +99042,18 @@
     }
    },
    {
+    "id": "09037",
+    "nombre": "Palta",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 160.0,
+     "carbohidratos_g": 8.5,
+     "proteinas_g": 2.0,
+     "grasas_g": 14.7
+    }
+   },
+   {
     "id": "09298",
     "nombre": "Pasas de uva",
     "categoria": "fruta",
@@ -97078,6 +99366,18 @@
     }
    },
    {
+    "id": "16057",
+    "nombre": "Garbanzos cocidos",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 164.0,
+     "carbohidratos_g": 27.4,
+     "proteinas_g": 8.9,
+     "grasas_g": 2.6
+    }
+   },
+   {
     "id": "16157",
     "nombre": "Harina de garbanzo",
     "categoria": "legumbre",
@@ -97147,6 +99447,18 @@
      "carbohidratos_g": 25.1,
      "proteinas_g": 9.7,
      "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "16015",
+    "nombre": "Porotos negros cocidos",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 132.0,
+     "carbohidratos_g": 23.7,
+     "proteinas_g": 8.9,
+     "grasas_g": 0.5
     }
    },
    {
@@ -97330,6 +99642,18 @@
     }
    },
    {
+    "id": "02044",
+    "nombre": "Albahaca",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 23.0,
+     "carbohidratos_g": 2.6,
+     "proteinas_g": 3.1,
+     "grasas_g": 0.6
+    }
+   },
+   {
     "id": "11143",
     "nombre": "Apio",
     "categoria": "verdura",
@@ -97414,6 +99738,18 @@
     }
    },
    {
+    "id": "11090",
+    "nombre": "Brócoli",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 34.0,
+     "carbohidratos_g": 6.6,
+     "proteinas_g": 2.8,
+     "grasas_g": 0.4
+    }
+   },
+   {
     "id": "11482",
     "nombre": "Calabaza tipo anco",
     "categoria": "verdura",
@@ -97486,6 +99822,18 @@
     }
    },
    {
+    "id": "11135",
+    "nombre": "Coliflor",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 25.0,
+     "carbohidratos_g": 5.0,
+     "proteinas_g": 1.9,
+     "grasas_g": 0.3
+    }
+   },
+   {
     "id": "11457",
     "nombre": "Espinaca",
     "categoria": "verdura",
@@ -97507,6 +99855,18 @@
      "carbohidratos_g": 3.8,
      "proteinas_g": 3.0,
      "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "11216",
+    "nombre": "Jengibre fresco",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 80.0,
+     "carbohidratos_g": 17.8,
+     "proteinas_g": 1.8,
+     "grasas_g": 0.8
     }
    },
    {
@@ -111907,6 +114267,9 @@
   {
    "nombre": "esencia de vainilla",
    "recetas": [
+    "UY126",
+    "UY127",
+    "UY128",
     "UY81",
     "UY85",
     "UY86",

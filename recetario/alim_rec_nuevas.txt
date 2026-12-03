@@ -715,6 +715,28 @@ UY103|Salpicón de lentejas|ensalada de lentejas, papa y huevo|preparado|6|16070
 UY104|Sopa crema de calabacín|crema de zapallo calabacín con arroz|preparado|4|04060:27,01077:480,11282:80,11482:350,20044:50,02047:3|1 porción:248
 UY105|Sopa crema de zanahoria|crema de zanahoria con leche|preparado|8|11124:560,11352:250,11282:110,20027:40,01077:1000,01032:22,02030:1|1 porción:248
 UY106|Zapallitos rellenos de lentejones|zapallitos rellenos vegetarianos|preparado|3|11477:450,16069:65,20044:25,11282:55,11821:75,02047:2|1 porción:224
+UY107|Mayonesa de zanahoria|aderezo de zanahoria sin huevo|preparado|6|11124:280,11215:6,11216:2,04053:14,02030:1|1 porción:50
+UY108|Hummus de porotos negros|pasta de porotos negros|preparado|6|16015:170,11215:3,09152:30,04060:27,02014:1,02030:1|1 porción:39
+UY109|Pan casero|pan de harina con levadura|preparado|12|20081:480,18376:10,02047:5,19335:5,04060:14|1 porción:43
+UY110|Tortitas de quinoa y espinaca|hamburguesas de quinoa|preparado|4|20035:215,11457:300,11282:55,01123:100,11297:4,11215:6,04060:14|1 porción:174
+UY111|Rollitos de pescado con ricota|arrollados de merluza con ricota y perejil|preparado|4|15015:600,01036:120,04060:14,11297:4|1 porción:184
+UY112|Fainá de zapallitos|torta de zapallitos al horno|preparado|4|11477:450,01123:150,01077:320,20081:60,04060:41,18369:5,01032:5|1 porción:258
+UY113|Ensopado de carne y verdura|guiso de carne con boniato|preparado|4|23602:500,11282:110,11507:500,11352:510,11124:140,11529:240,04060:14,02004:1|1 porción:504
+UY114|Rollitos de berenjena con ricota|arrollados de berenjena y vegetales|preparado|6|11209:500,11215:6,11282:110,11477:200,11529:240,01036:200,02044:4,04060:14|1 porción:212
+UY115|Brócoli y coliflor rebozados al horno|rebozado de brócoli y coliflor|preparado|6|11090:250,11135:400,01123:50,18079:28,02014:1,02030:1|1 porción:122
+UY116|Ensalada de tres colores|ensalada de pollo, palta y tomate|preparado|4|05062:200,09037:170,11529:270,09152:15,04060:14,02004:1,02027:1|1 porción:168
+UY117|Pastel tricolor|pastel de garbanzos, acelga y calabacín|preparado|8|11482:700,11147:300,16057:490,01026:200,01123:150,11282:110,11215:6,02027:1,02028:1|1 porción:245
+UY118|Croquetas de pescado al horno|croquetas de pescado y papa|preparado|4|15015:170,11352:315,18079:55,20033:40,01123:50,04060:14,09152:5,11297:4,02025:1|1 porción:164
+UY119|Bastones de lentejas|croquetas de lentejas al horno|preparado|4|16069:285,18079:110,11282:55,11821:75,01032:15,01123:150,11215:6,04060:14,11297:4|1 porción:178
+UY120|Zapallo kabutiá relleno|calabaza rellena de espinaca y lentejas|preparado|6|11482:800,11457:300,11282:110,11215:6,16070:600,01123:50,01032:22,02042:1,02030:1|1 porción:315
+UY121|Hamburguesas de carne con avena y manzana|hamburguesas caseras al horno|preparado|4|23562:750,20038:90,09003:75,04060:27,02027:1|1 porción:236
+UY122|Guiso de lentejas con carne y arroz|guiso de lentejas uruguayo|preparado|4|23602:500,20044:150,16069:190,11124:70,11482:140,11282:80,11821:75,11529:245,04060:41|1 porción:373
+UY123|Milanesas de pescado al horno|milanesas de merluza con salvado|preparado|4|15015:600,01123:100,18079:70,20033:25,04060:27|1 porción:206
+UY124|Ñoquis de papa|ñoquis caseros|preparado|4|11352:700,20081:200,01228:20,01123:50,02025:1,02030:1|1 porción:243
+UY125|Palitos helados de frutilla|helado de frutilla y naranja|preparado|2|09316:500,09206:40|1 porción:270
+UY129|Escones con harina integral|scones integrales con aceite|preparado|12|20081:180,20080:60,04060:73,18369:15,01077:160,02047:1|1 porción:41
+UY130|Pan de banana|budín de banana con aceite|preparado|15|20081:240,09040:150,01123:100,19335:100,04060:73,18369:15,02047:1|1 porción:45
+UY131|Torta de naranja|torta de naranja con aceite|preparado|24|20081:360,19335:100,01123:150,04060:110,09206:240,18369:20|1 porción:41
 VE01|Arepa reina pepiada|reina pepiada,arepa de pollo y aguacate|preparado|6|20022:300,14411:400,02047:6,04060:10,05083:300,09037:150,04025:60,11282:30,11165:5|1 porción:210
 VE02|Arepa dominó|dominó,arepa de caraotas con queso|preparado|6|20022:300,14411:400,02047:6,04060:10,16015:300,01228:200|1 porción:203
 VE03|Pabellón criollo|pabellón,plato nacional de Venezuela|preparado|6|20045:600,23602:500,11282:100,11821:80,11215:10,11531:150,04053:20,16015:600,09447:400,02047:8|1 porción:411

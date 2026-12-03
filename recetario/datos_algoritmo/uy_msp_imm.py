@@ -1,6 +1,8 @@
 from _d import D
 C = '«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)'
 M = '«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)'
+CU = '«Recetario Cocina Uruguay», programa Cocina Uruguay, Intendencia de Montevideo'
+UN = '«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)'
 ME = '«Meriendas saludables», Ministerio de Salud Pública de Uruguay, Área Programática Nutrición'
 def U(i,tipo,tema,c,f,valor='ok',nota=''):
     return D('UY%03d'%i,tipo,tema,c,f,valor,nota,'UY')
@@ -50,4 +52,20 @@ U(53,'infancia','agua en la escuela','Que los niños tomen agua durante el horar
 U(54,'conservacion','galletitas en frasco','Guarda galletitas, granola y mezclas de frutos secos en frasco de vidrio tapado en lugar seco y fresco.',ME),
 U(55,'cocina','fruta en masas','Al agregar fruta picada a una masa de muffins, pásala antes por la harina para que no se vaya al fondo.',ME),
 U(56,'salud','sobrepeso infantil','En Uruguay 1 de cada 10 niños pequeños y 1 de cada 3 adolescentes tienen sobrepeso u obesidad.',ME,'matizar','Dato del folleto del MSP; para usarlo en la app conviene citar la cifra más reciente.'),
+# Cocina Uruguay (Intendencia de Montevideo)
+U(60,'conservacion','leche en polvo','Para reconstituir leche en polvo: 100 g (10 cucharadas) en 1 litro de agua hervida y enfriada, agregada de a poco revolviendo; si no se usa enseguida, a la heladera, y al calentarla no hacerla hervir.',CU),
+U(61,'cocina','guisos variados','En guisos de verduras y arroz se pueden cambiar las verduras según lo que haya en casa: lo importante es la variedad.',CU),
+U(62,'cocina','legumbres en remojo','Remoja porotos 12 horas y lentejas un rato antes de cocinarlas: se cocinan más rápido y parejo.',CU),
+U(63,'cocina','sustituir verduras','El relleno de espinaca de una polenta o tarta acepta acelga, brócoli, lechuga o puré de zapallo.',CU),
+# Cocinales hoy (UNICEF)
+U(70,'infancia','sin sal en menores de 3','No agregues sal a las comidas de niños menores de 3 años; para el resto de la familia, sala al final y con moderación.',UN,'matizar','Las guías internacionales (OMS, AAP) hablan de no agregar sal antes del año; después, poca. El libro es más estricto, cosa que no perjudica.'),
+U(71,'cocina','hierbas en vez de sal','Usa hierbas y especias para dar sabor y así poner menos sal.',UN),
+U(72,'cocina','comida casera','Cocinar en casa permite saber cuánta sal, azúcar y qué tipo de grasa lleva la comida; ningún producto envasado reemplaza a la comida casera.',UN),
+U(73,'infancia','cocinar en familia','Involucrar a niños y adolescentes en planificar y preparar comidas los motiva a probar alimentos y sabores nuevos.',UN),
+U(74,'cocina','berenjena con sal','Para dorar berenjena en láminas, ponles sal gruesa 10 minutos y sécalas con papel antes de cocinar.',UN),
+U(75,'cocina','rebozado al horno','Milanesas, croquetas y verduras rebozadas pueden hacerse al horno en asadera aceitada, dándolas vuelta; agrega salvado de avena al pan rallado para sumar fibra.',UN),
+U(76,'cocina','bananas pasadas','Las bananas muy maduras sirven para pan de banana o budines.',UN),
+U(77,'cocina','desmoldar helados','Para desmoldar helados caseros, pasa el molde unos segundos por agua caliente.',UN),
+U(78,'cocina','scones tiernos','Para scones tiernos, une los ingredientes sin amasar.',UN),
+U(79,'cocina','legumbres en postres','Los porotos negros procesados sirven de base para brownies con menos harina y más fibra.',UN),
 ]
