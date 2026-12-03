@@ -1,7 +1,7 @@
 {
  "nombre": "Nuevos datos para el algoritmo de PandarIA",
  "nota": "Consejos de cocina y alimentación tomados de los libros fuente del recetario, redactados por PandarIA, con su fuente y una revisión frente a la evidencia actual (ok / matizar / no_usar).",
- "total": 208,
+ "total": 232,
  "datos": [
   {
    "id": "ITU01",
@@ -1232,6 +1232,246 @@
    "valor": "ok",
    "nota": "",
    "pais": "UY"
+  },
+  {
+   "id": "VL01",
+   "tipo": "cocina",
+   "tema": "arepa para rellenar",
+   "consejo": "Una arepa de grosor parejo (alrededor de 1 cm) abomba mejor en la plancha y es más fácil de abrir y rellenar.",
+   "fuente": "«P.A.N. para la arepa», Alimentos Polar Colombia",
+   "valor": "ok",
+   "nota": "",
+   "pais": "CO,VE"
+  },
+  {
+   "id": "VL02",
+   "tipo": "cocina",
+   "tema": "arepa rellena de queso",
+   "consejo": "En la arepa rellena, deja el queso lejos de los bordes para poder sellarla y que no se salga al cocinarla.",
+   "fuente": "«P.A.N. para la arepa», Alimentos Polar Colombia",
+   "valor": "ok",
+   "nota": "",
+   "pais": "CO"
+  },
+  {
+   "id": "VL03",
+   "tipo": "cocina",
+   "tema": "sal en la masa",
+   "consejo": "Si la masa se hace con caldo o con quesos salados (costeño, llanero), ajusta la sal de la masa a ese caldo o queso.",
+   "fuente": "«P.A.N. para la arepa», Alimentos Polar Colombia",
+   "valor": "ok",
+   "nota": "",
+   "pais": "CO"
+  },
+  {
+   "id": "VL04",
+   "tipo": "conservacion",
+   "tema": "arepas hechas",
+   "consejo": "Las arepas ya asadas se guardan en un recipiente cerrado o envueltas en un paño seco y se recalientan al comerlas.",
+   "fuente": "«P.A.N. para la arepa», Alimentos Polar Colombia",
+   "valor": "matizar",
+   "nota": "Si se guardan más de 2 horas, en heladera; fuera de ella solo para el mismo día.",
+   "pais": "CO,VE"
+  },
+  {
+   "id": "VL05",
+   "tipo": "cocina",
+   "tema": "rellenos húmedos",
+   "consejo": "Escurre bien el atún y los rellenos jugosos para que la arepa no se empape.",
+   "fuente": "«P.A.N. para la arepa», Alimentos Polar Colombia",
+   "valor": "ok",
+   "nota": "",
+   "pais": "CO,VE"
+  },
+  {
+   "id": "VL06",
+   "tipo": "cocina",
+   "tema": "hoja de plátano",
+   "consejo": "Asar la arepa o el tamal sobre hoja de plátano le da sabor; sin hoja también se puede, directo en la plancha.",
+   "fuente": "«P.A.N. para la arepa», Alimentos Polar Colombia",
+   "valor": "ok",
+   "nota": "",
+   "pais": "CO"
+  },
+  {
+   "id": "VL07",
+   "tipo": "cocina",
+   "tema": "aprovechar sobras",
+   "consejo": "El «calentado» aprovecha arroz y frijoles del día anterior como relleno: buena forma de no tirar comida.",
+   "fuente": "«P.A.N. para la arepa», Alimentos Polar Colombia",
+   "valor": "matizar",
+   "nota": "Recalentar una sola vez y hasta que humee; el arroz cocido se enfría rápido y se guarda en heladera.",
+   "pais": "CO"
+  },
+  {
+   "id": "VL08",
+   "tipo": "cocina",
+   "tema": "apanados con maíz",
+   "consejo": "Apanar con harina de maíz precocida da una costra crocante y sin gluten.",
+   "fuente": "«P.A.N. para la arepa», Alimentos Polar Colombia",
+   "valor": "matizar",
+   "nota": "El libro dice que absorbe menos aceite: no hay datos independientes que lo prueben; lo que más baja la grasa es hornear o usar freidora de aire.",
+   "pais": "CO"
+  },
+  {
+   "id": "VL09",
+   "tipo": "nutricion",
+   "tema": "maíz y gluten",
+   "consejo": "La arepa y las masas de harina de maíz precocida pura no llevan trigo y sirven para comer sin gluten.",
+   "fuente": "«P.A.N. para la arepa», Alimentos Polar Colombia",
+   "valor": "matizar",
+   "nota": "Para celíacos, solo si el envase dice «sin TACC/sin gluten»: puede haber contaminación cruzada en la fábrica o en la cocina.",
+   "pais": "CO,VE"
+  },
+  {
+   "id": "VL10",
+   "tipo": "nutricion",
+   "tema": "maíz con salvado",
+   "consejo": "Sumar salvado de trigo a una masa de maíz agrega fibra.",
+   "fuente": "«P.A.N. para la arepa», Alimentos Polar Colombia",
+   "valor": "matizar",
+   "nota": "Agrega fibra, pero también gluten: ya no sirve para celíacos.",
+   "pais": "CO"
+  },
+  {
+   "id": "VL11",
+   "tipo": "nutricion",
+   "tema": "plato equilibrado",
+   "consejo": "Las bolitas o «islas» de maíz pueden ocupar el lugar de la papa u otro carbohidrato del plato, no sumarse a él.",
+   "fuente": "«P.A.N. para la arepa», Alimentos Polar Colombia",
+   "valor": "ok",
+   "nota": "",
+   "pais": "CO"
+  },
+  {
+   "id": "VL12",
+   "tipo": "cocina",
+   "tema": "sopa con yemas",
+   "consejo": "Al agregar yemas a una sopa o caldo caliente, bátelas antes con un poco de leche y revuelve el caldo para que no se corten.",
+   "fuente": "«Caminos y fogones de una familia merideña» (Mérida, Venezuela)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VL13",
+   "tipo": "cocina",
+   "tema": "carne guisada",
+   "consejo": "Cocina el «muchacho» (peceto) a fuego lento, controlando que quede blando pero sin deshilacharse al cortarlo.",
+   "fuente": "«Caminos y fogones de una familia merideña» (Mérida, Venezuela)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VL14",
+   "tipo": "cocina",
+   "tema": "guisos",
+   "consejo": "En los guisos largos revisa la cocción y agrega caldo si hace falta para que no se sequen.",
+   "fuente": "«Caminos y fogones de una familia merideña» (Mérida, Venezuela)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VL15",
+   "tipo": "cocina",
+   "tema": "plátano verde",
+   "consejo": "Pela el plátano verde sin cortar la pulpa y pártelo con la mano: el cuchillo lo oscurece.",
+   "fuente": "«Caminos y fogones de una familia merideña» (Mérida, Venezuela)",
+   "valor": "matizar",
+   "nota": "El oscurecimiento es oxidación; también se evita metiéndolo en agua apenas pelado.",
+   "pais": "VE"
+  },
+  {
+   "id": "VL16",
+   "tipo": "cocina",
+   "tema": "tortas al horno",
+   "consejo": "No abras el horno durante la primera media hora de una torta: el cambio de temperatura la baja.",
+   "fuente": "«Caminos y fogones de una familia merideña» (Mérida, Venezuela) y «Memorias del gusto» (recetario familiar venezolano)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VL17",
+   "tipo": "salud",
+   "tema": "agua fría tras comer",
+   "consejo": "La creencia de no tomar agua fría ni jugos después de comer arepa para que no «se infle» el estómago.",
+   "fuente": "«Caminos y fogones de una familia merideña» (Mérida, Venezuela)",
+   "valor": "no_usar",
+   "nota": "No hay evidencia de que el agua fría después de comer cause daño o hinchazón; se guarda como creencia popular.",
+   "pais": "VE"
+  },
+  {
+   "id": "VL18",
+   "tipo": "cocina",
+   "tema": "masa choux",
+   "consejo": "Agrega la harina de una sola vez al líquido hirviendo y bate fuerte para que no haga grumos; las yemas van cuando la masa se entibia.",
+   "fuente": "«Memorias del gusto» (recetario familiar venezolano)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VL19",
+   "tipo": "cocina",
+   "tema": "masa de empanadas",
+   "consejo": "Amasar unos 10 minutos y dejar reposar la masa una hora la vuelve suave y fácil de estirar.",
+   "fuente": "«Memorias del gusto» (recetario familiar venezolano)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VL20",
+   "tipo": "cocina",
+   "tema": "frutos secos en tortas",
+   "consejo": "Pasa las pasas o almendras por harina antes de sumarlas a la masa para que no se vayan al fondo.",
+   "fuente": "«Memorias del gusto» (recetario familiar venezolano)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VL21",
+   "tipo": "cocina",
+   "tema": "arroz con coco",
+   "consejo": "El arroz con coco y el arroz con leche espesan al enfriarse: retíralos del fuego un poco más cremosos de lo que se quieren.",
+   "fuente": "«Memorias del gusto» (recetario familiar venezolano)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VL22",
+   "tipo": "cocina",
+   "tema": "horno",
+   "consejo": "Abrir y cerrar el horno muchas veces alarga la cocción de los asados grandes (como un pernil) y los seca.",
+   "fuente": "«Memorias del gusto» (recetario familiar venezolano)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VL23",
+   "tipo": "cocina",
+   "tema": "jamón casero",
+   "consejo": "Para curar jamón casero elige carne de cerdo joven y no muy grasa, y pincha el cuero sin llegar al hueso para que entre la sal.",
+   "fuente": "«Memorias del gusto» (recetario familiar venezolano)",
+   "valor": "matizar",
+   "nota": "El curado casero tiene riesgo de botulismo y otras bacterias: se necesita sal de cura y control de temperatura; mejor no hacerlo sin método probado.",
+   "pais": "VE"
+  },
+  {
+   "id": "VL24",
+   "tipo": "cocina",
+   "tema": "polenta dulce",
+   "consejo": "Aun en masas dulces, una pizca de sal resalta el sabor.",
+   "fuente": "«Memorias del gusto» (recetario familiar venezolano)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
   },
   {
    "id": "VN001",
