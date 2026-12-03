@@ -82093,6 +82093,775 @@
    ]
   },
   {
+   "id": "UY168",
+   "nombre": "Carbonada criolla en zapallo",
+   "sin": "guiso de carne con durazno servido en zapallo (San José)",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Quita la tapa al zapallo, vacíalo, hazle cortes, úntalo con aceite y rocíalo con la leche y el azúcar; tápalo y hornéalo 1 hora 40 minutos.",
+    "Sella la carne en aceite y retírala; dora la panceta, el ajo, la cebolla, el puerro y el morrón.",
+    "Suma pimentón, sal, pimienta, la carne, el vino, una taza de caldo, los choclos en ruedas, los orejones y la papa en cubos.",
+    "Cuando esté casi listo agrega el arroz, rellena el zapallo y hornea 10 minutos más. (Se cuenta la mitad del zapallo como parte comestible.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 1 hora 40 minutos el zapallo y 10 minutos relleno.",
+    "horno_gas": "Fuego medio.",
+    "olla_presion": "Carne 20 minutos antes de seguir."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11485",
+     "nombre": "Zapallo",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 24.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 245.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23602",
+     "nombre": "Carne para guiso",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11246",
+     "nombre": "Puerro",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14096",
+     "nombre": "Vino tinto",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11167",
+     "nombre": "Choclo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20044",
+     "nombre": "Arroz blanco crudo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "orejones de durazno",
+     "gramos": 40.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 4280,
+   "racion_g": 713,
+   "macros_con_base_complementaria": [
+    "orejones de durazno"
+   ],
+   "macros_racion": {
+    "kcal": 773,
+    "carbohidratos_g": 84.7,
+    "proteinas_g": 44.2,
+    "grasas_g": 29.8,
+    "fibra_g": 10.7,
+    "sodio_mg": 720
+   },
+   "macros_100g": {
+    "kcal": 108,
+    "carbohidratos_g": 11.9,
+    "proteinas_g": 6.2,
+    "grasas_g": 4.2,
+    "fibra_g": 1.5,
+    "sodio_mg": 101
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "UY169",
+   "nombre": "Braseado de carne con porotada y arroz crocante",
+   "sin": "carne a la olla con crema de porotos negros (Cerro Largo)",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Saltea cebolla, zanahoria y apio 5 minutos; dora la carne, suma las verduras y el vino y reduce; agrega caldo, extracto de tomate y hierbas y hornea tapado 3 horas a 150 °C.",
+    "Remoja los porotos desde la víspera y cocínalos 2 a 3 horas con cebolla, ajo, laurel, aceite de oliva, tomate y pimiento; cuela, procesa y termina con aceto.",
+    "Haz un risotto con cebolla, ajo, hinojo, morcilla, arroz, vino y caldo, termina con queso y perejil, enfría y forma tortitas doradas en aceite de oliva.",
+    "Sirve la carne en rodajas con su salsa reducida, la porotada y el arroz. (El escaneo dice «1/5 kg» de porotos: se tomó medio kilo.)"
+   ],
+   "variantes": {
+    "horno_electrico": "Carne tapada a 150 °C, 3 horas.",
+    "olla_presion": "Carne 50 minutos; porotos remojados 25 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 220.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11143",
+     "nombre": "Apio",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "13420",
+     "nombre": "Peceto",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14096",
+     "nombre": "Vino tinto",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11546",
+     "nombre": "Extracto de tomate",
+     "gramos": 16.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "caraotas negras secas",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 54.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11333",
+     "nombre": "Morrón verde",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11957",
+     "nombre": "Hinojo",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07005",
+     "nombre": "Morcilla",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20044",
+     "nombre": "Arroz blanco crudo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14096",
+     "nombre": "Vino tinto",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3520,
+   "racion_g": 440,
+   "macros_con_base_complementaria": [
+    "caraotas negras secas"
+   ],
+   "macros_racion": {
+    "kcal": 818,
+    "carbohidratos_g": 67.2,
+    "proteinas_g": 73.5,
+    "grasas_g": 23.3,
+    "fibra_g": 11.8,
+    "sodio_mg": 235
+   },
+   "macros_100g": {
+    "kcal": 186,
+    "carbohidratos_g": 15.3,
+    "proteinas_g": 16.7,
+    "grasas_g": 5.3,
+    "fibra_g": 2.7,
+    "sodio_mg": 53
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "UY170",
+   "nombre": "Pamplona de ternero",
+   "sin": "arrollado de ternera con tocino a la parrilla (Florida)",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Corta la carne de ternero en trozos de 150 g y 12 cm y marínalos 6 horas en agua con sal, orégano, ajo, ají y pimienta.",
+    "Hazles un corte a lo largo y rellénalos con bastones de tocino (opcional: morrón, queso fresco, aceitunas o ciruelas).",
+    "Envuélvelos con tela de cerdo o cordero remojada media hora en agua tibia.",
+    "Ásalos a fuego medio hasta dorar. (La tela casi se derrite: no se cuenta.)"
+   ],
+   "variantes": {
+    "parrilla": "Brasa media, 40 a 50 minutos girando.",
+    "horno_electrico": "200 °C, 40 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23602",
+     "nombre": "Carne para guiso",
+     "gramos": 900.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02031",
+     "nombre": "Pimienta de cayena",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1114,
+   "racion_g": 186,
+   "macros_racion": {
+    "kcal": 507,
+    "carbohidratos_g": 1.1,
+    "proteinas_g": 64.1,
+    "grasas_g": 25.6,
+    "fibra_g": 0.2,
+    "sodio_mg": 1138
+   },
+   "macros_100g": {
+    "kcal": 273,
+    "carbohidratos_g": 0.6,
+    "proteinas_g": 34.5,
+    "grasas_g": 13.8,
+    "fibra_g": 0.1,
+    "sodio_mg": 613
+   },
+   "alergenos": []
+  },
+  {
+   "id": "UY171",
+   "nombre": "Pincho de patí al horno con hierbas",
+   "sin": "brochetas de bagre (Soriano)",
+   "cat": "preparado",
+   "rac": 1,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Ensarta trozos parejos de patí en varas de laurel o romero y perfuma con limón, sal y pimienta.",
+    "Pon hierbas (tomillo, laurel, salvia) y cáscara de limón en una canoa de papel aluminio, apoya el pincho pintado con mostaza y hornea 25 minutos, girando a mitad.",
+    "En la misma placa asa tomate y una cabeza de ajo. Acompaña con papas, morrones y choclo al vapor."
+   ],
+   "variantes": {
+    "horno_electrico": "180-200 °C, 25 minutos.",
+    "parrilla": "En canoa de aluminio sobre brasa media."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15235",
+     "nombre": "Bagre",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 406,
+   "racion_g": 406,
+   "macros_racion": {
+    "kcal": 410,
+    "carbohidratos_g": 11.0,
+    "proteinas_g": 48.3,
+    "grasas_g": 18.5,
+    "fibra_g": 2.0,
+    "sodio_mg": 749
+   },
+   "macros_100g": {
+    "kcal": 101,
+    "carbohidratos_g": 2.7,
+    "proteinas_g": 11.9,
+    "grasas_g": 4.6,
+    "fibra_g": 0.5,
+    "sodio_mg": 184
+   },
+   "alergenos": [
+    "pescado"
+   ]
+  },
+  {
+   "id": "UY172",
+   "nombre": "Bondiola braseada con verduras",
+   "sin": "bondiola mechada al vino (Canelones)",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mecha la bondiola con una mezcla de panceta, ajo, albahaca, perejil, sal y pimienta y séllala en aceite.",
+    "Haz un sofrito con el chorizo en rodajas y las verduras en cubitos.",
+    "Suma la carne, el vino y la pulpa de tomate, condimenta con pimentón, tomillo y comino y cocina hasta que esté tierna, con fondo claro si hace falta.",
+    "Para servir, pasa la carne por fariña. (Los huesitos de cerdo solo dan sabor y no se cuentan.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola tapada a fuego bajo, 2 horas.",
+    "olla_presion": "50 minutos.",
+    "horno_electrico": "Tapada a 160 °C, 2 horas y media."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "10071",
+     "nombre": "Bondiola",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07019",
+     "nombre": "Chorizo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02044",
+     "nombre": "Albahaca",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11482",
+     "nombre": "Calabaza tipo anco",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11547",
+     "nombre": "Puré de tomate",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11507",
+     "nombre": "Boniato",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "fariña (harina de mandioca tostada)",
+     "gramos": 30.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3178,
+   "racion_g": 530,
+   "macros_con_base_complementaria": [
+    "fariña (harina de mandioca tostada)"
+   ],
+   "macros_racion": {
+    "kcal": 809,
+    "carbohidratos_g": 42.8,
+    "proteinas_g": 47.8,
+    "grasas_g": 46.3,
+    "fibra_g": 6.7,
+    "sodio_mg": 474
+   },
+   "macros_100g": {
+    "kcal": 153,
+    "carbohidratos_g": 8.1,
+    "proteinas_g": 9.0,
+    "grasas_g": 8.7,
+    "fibra_g": 1.3,
+    "sodio_mg": 90
+   },
+   "alergenos": []
+  },
+  {
+   "id": "UY173",
+   "nombre": "Gigot de cordero al vino tannat",
+   "sin": "pierna de cordero a la sartén con crema (Río Negro)",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Dora la pierna de cordero en 4 porciones con aceite de oliva.",
+    "Agrega la cebolla en pluma, el morrón en tiras finas, el ajo con cáscara, tomillo, adobo, sal y pimienta.",
+    "Cuando la carne pase de rosada, suma caldo casero y una copa de tannat y deja evaporar.",
+    "Retira todo y en el fondo de la sartén cocina un chorrito de crema hasta espesar; sirve con risotto de verduras. (Gigot de 1,5 kg con hueso: se cuenta 1 kg de carne; crema supuesta: 50 ml; el caldo concentrado de marca se cambia por caldo casero.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén grande a fuego medio.",
+    "horno_electrico": "Después de dorar, 180 °C, 40 minutos.",
+    "parrilla": "Porciones a la brasa media."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "17014",
+     "nombre": "Cordero",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14096",
+     "nombre": "Vino tinto",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1368,
+   "racion_g": 342,
+   "macros_racion": {
+    "kcal": 627,
+    "carbohidratos_g": 4.8,
+    "proteinas_g": 71.6,
+    "grasas_g": 30.6,
+    "fibra_g": 0.7,
+    "sodio_mg": 564
+   },
+   "macros_100g": {
+    "kcal": 183,
+    "carbohidratos_g": 1.4,
+    "proteinas_g": 20.9,
+    "grasas_g": 8.9,
+    "fibra_g": 0.2,
+    "sodio_mg": 165
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
    "id": "R01",
    "pais": [
     "UY",
@@ -102409,6 +103178,18 @@
     }
    },
    {
+    "id": "17014",
+    "nombre": "Cordero",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 191.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 28.3,
+     "grasas_g": 7.7
+    }
+   },
+   {
     "id": "13327",
     "nombre": "Hígado de vaca cocido",
     "categoria": "carne",
@@ -103861,6 +104642,18 @@
     }
    },
    {
+    "id": "15235",
+    "nombre": "Bagre",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 144.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 18.4,
+     "grasas_g": 7.2
+    }
+   },
+   {
     "id": "15175",
     "nombre": "Calamar",
     "categoria": "pescado",
@@ -104245,6 +105038,18 @@
     }
    },
    {
+    "id": "11167",
+    "nombre": "Choclo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 86.0,
+     "carbohidratos_g": 18.7,
+     "proteinas_g": 3.3,
+     "grasas_g": 1.4
+    }
+   },
+   {
     "id": "11168",
     "nombre": "Choclo cocido",
     "categoria": "verdura",
@@ -104314,6 +105119,30 @@
      "carbohidratos_g": 3.8,
      "proteinas_g": 3.0,
      "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "11546",
+    "nombre": "Extracto de tomate",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 82.0,
+     "carbohidratos_g": 18.9,
+     "proteinas_g": 4.3,
+     "grasas_g": 0.5
+    }
+   },
+   {
+    "id": "11957",
+    "nombre": "Hinojo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 31.0,
+     "carbohidratos_g": 7.3,
+     "proteinas_g": 1.2,
+     "grasas_g": 0.2
     }
    },
    {
@@ -104470,6 +105299,18 @@
      "carbohidratos_g": 16.8,
      "proteinas_g": 1.9,
      "grasas_g": 4.2
+    }
+   },
+   {
+    "id": "11547",
+    "nombre": "Puré de tomate",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 38.0,
+     "carbohidratos_g": 9.0,
+     "proteinas_g": 1.6,
+     "grasas_g": 0.2
     }
    },
    {
@@ -118512,6 +119353,22 @@
    "fuente": "Calculado: camarón cocido (TACO) llevado a la humedad del camarón salado-seco comercial (~48 %, estudio UFF/RBCV) con ~10 % de sal."
   },
   {
+   "nombre": "caraotas negras secas",
+   "recetas": [
+    "UY169"
+   ],
+   "por_100g": {
+    "kcal": 341.0,
+    "carbohidratos_g": 62.36,
+    "proteinas_g": 21.6,
+    "grasas_g": 1.42,
+    "fibra_g": 15.5,
+    "sodio_mg": 5
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 16014 «Beans, black, mature seeds, raw»."
+  },
+  {
    "nombre": "carne de chivo",
    "recetas": [
     "CU86"
@@ -118812,6 +119669,22 @@
    },
    "tipo_dato": "estimado o calculado",
    "fuente": "Calculado con una mezcla cajún típica (30 % pimentón, 25 % sal, 15 % ajo en polvo, 10 % cebolla en polvo, 8 % cayena, 7 % pimienta, 5 % orégano y tomillo) usando la base de la app."
+  },
+  {
+   "nombre": "fariña (harina de mandioca tostada)",
+   "recetas": [
+    "UY172"
+   ],
+   "por_100g": {
+    "kcal": 365.0,
+    "carbohidratos_g": 89.2,
+    "proteinas_g": 1.2,
+    "grasas_g": 0.3,
+    "fibra_g": 6.5,
+    "sodio_mg": 10
+   },
+   "tipo_dato": "publicado",
+   "fuente": "TACO (UNICAMP) «Farinha de mandioca, torrada»."
   },
   {
    "nombre": "feijão-de-corda cocido",
@@ -119327,6 +120200,22 @@
    },
    "tipo_dato": "estimado o calculado",
    "fuente": "Estimado según la composición publicada de semillas de achiote (Bixa orellana); se usa en cantidades mínimas."
+  },
+  {
+   "nombre": "orejones de durazno",
+   "recetas": [
+    "UY168"
+   ],
+   "por_100g": {
+    "kcal": 239.0,
+    "carbohidratos_g": 61.33,
+    "proteinas_g": 3.61,
+    "grasas_g": 0.76,
+    "fibra_g": 8.2,
+    "sodio_mg": 7
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 09245 «Peaches, dried, sulfured, uncooked»."
   },
   {
    "nombre": "ostión fresco",

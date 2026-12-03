@@ -9,71 +9,74 @@ XC08|Cabeza de cerdo (carne cocida)||carne|166|22.45|0.2|10.8|0|0|167||100 g:100
 XC09|Cachaça||bebida|231|0|0|0|0|0|1||100 g:100
 XC10|Café molido||bebida|353|12.2|75.4|0.5|||37||100 g:100
 XC11|Camarón seco||marisco|163|36.6|0|1.9|0|0|3900|C|100 g:100
-XC12|Carne de chivo||carne|109|20.6|0|2.31|0|0|82||100 g:100
-XC13|Cazón||pescado|130|20.98|0|4.51|0|0|79|P|100 g:100
-XC14|Cereal de arroz inflado||cereal|375|7.5|90|0|0|10|500||100 g:100
-XC15|Cerveza negra||bebida|36|0.31|2.71|0|0|0.25|8|G|100 g:100
-XC16|Chile ancho seco||verdura|281|11.86|51.42|8.2|21.6||43||100 g:100
-XC17|Chile guajillo seco||verdura|313|12.1|51.3|12|24.2||66||100 g:100
-XC18|Chile mulato seco||verdura|281|11.86|51.42|8.2|21.6||43||100 g:100
-XC19|Chile pasilla seco||verdura|345|12.35|51.13|15.85|26.8||89||100 g:100
-XC20|Chipotle en adobo||condimento|74|2.9|8.8|2.9|5.9||950||100 g:100
-XC21|Compota de manzana||fruta|42|0.17|11.27|0.1|1.1|9.39|2||100 g:100
-XC22|Conejo cocido||carne|197|29.06|0|8.05|0|0|47||100 g:100
-XC23|Crema de cacao y avellanas||dulce|539|6.3|57.5|30.9||56.3|43|LN|100 g:100
-XC24|Cáscara de piña||fruta|0|0|0|0|0|0|0||100 g:100
-XC25|Empella de cerdo con piel (manteca en rama)||grasa|812|2.92|0|88.69|0|0|11||100 g:100
-XC26|Esencia de vainilla||condimento|288|0.06|12.65|0.06|0|12.65|9||100 g:100
-XC27|Especias cajún||condimento|225|9.9|47.4|6|19.3||9732||100 g:100
-XC28|Feijão-de-corda cocido||legumbre|78|5.1|13.5|0.6|7.5||1||100 g:100
-XC29|Flor de jamaica seca||bebida|0|0|0|0|0|0|0||100 g:100
-XC30|Frijol bayo seco||legumbre|347|21.42|62.55|1.23|15.5|2.11|12||100 g:100
-XC31|Galletas María||dulce|434|7.6|77|10|||240|G|100 g:100
-XC32|Galletas Oreo||dulce|471|2.9|73.5|20.6|1.5|41.2|397|GS|100 g:100
-XC33|Garrofón cocido||legumbre|115|7.8|20.88|0.38|7|2.9|2||100 g:100
-XC34|Harina de mandioca||cereal|365|1.2|89.2|0.3|6.5||10||100 g:100
-XC35|Harina de maíz precocida||cereal|347|6.9|79|1.5|3.9|1.6|7||100 g:100
-XC36|Hojas de amaranto (pira)||verdura|23|2.46|4.02|0.33|||20||100 g:100
-XC37|Hojas de remolacha||verdura|22|2.2|4.33|0.13|3.7|0.5|226||100 g:100
-XC38|Jamón crudo (prosciutto)||carne|241|31|0|13|0|0|1110||100 g:100
-XC39|Jamón serrano||carne|241|31|0|13|0|0|1110||100 g:100
-XC40|Jarabe de maíz||dulce|283|0|76.79|0.2|0||62||100 g:100
-XC41|Jugo de parchita||bebida|51|0.39|13.6|0.05|0.2|13.4|6||100 g:100
-XC42|Linaza||semilla|534|18.29|28.88|42.16|27.3|1.55|30||100 g:100
-XC43|Macabí (pescado)||pescado|90|18.31|0|1.31|0|0|72|P|100 g:100
-XC44|Masa de hojaldre||cereal|551|7.3|45.1|38.1|1.5|0.7|248|G|100 g:100
-XC45|Maíz pilado seco||cereal|365|9.42|74.26|4.74|7.3|0.64|35||100 g:100
-XC46|Maíz pozolero cocido||cereal|72|1.48|14.26|0.88|2.5||210||100 g:100
-XC47|Merengue seco||dulce|390|5.1|94.3|0.1|0|94|75||100 g:100
-XC48|Mijo crudo||cereal|378|11.02|72.85|4.22|8.5||5|G|100 g:100
-XC49|Naranja agria (jugo)||fruta|35|0.6|9.4|0.1|0.2|5|1||100 g:100
-XC50|Onoto (achiote)||condimento|300|12.3|61|4|18||||100 g:100
-XC51|Ostión fresco||marisco|51|5.71|2.72|1.71|0|0|211|C|100 g:100
-XC52|Pan pretzel||cereal|345|8|69.4|4|1.7|||G|100 g:100
-XC53|Papelón||dulce|352|1|90.8|0.1|0||22||100 g:100
-XC54|Pasta de achiote||condimento|188|5.7|35|2.8||0|2650||100 g:100
-XC55|Pasta de curry rojo||condimento|117|6.7|20|0|6.7|6.7|2333||100 g:100
-XC56|Pavo entero asado (carne sin hueso)||carne|189|28.55|0.06|7.39|0|0|103||100 g:100
-XC57|Picanha (tapa de cuadril) asada||carne|289|26.4|0|19.5|0|0|60||100 g:100
-XC58|Picanha (tapa de cuadril) molida||carne|213|18.8|0|14.7|0|0|38||100 g:100
-XC59|Pimientos de Padrón||verdura|20|0.86|4.64|0.17|1.7|2.4|3||100 g:100
-XC60|Poroto fradinho seco||legumbre|339|20.2|61.2|2.4|23.6||10||100 g:100
-XC61|Porotos de manteca secos||legumbre|338|21.46|63.38|0.69|19|8.5|18||100 g:100
-XC62|Proteína vegetal texturizada seca||legumbre|366|51.5|32.4|3.4|17.6|16.2|2|S|100 g:100
-XC63|Queso blanco duro (llanero)||lacteo|300|19|2|24|0|||L|100 g:100
-XC64|Queso coalho||lacteo|373|24.48|0.68|30.28|0||560|L|100 g:100
-XC65|Queso gruyère||lacteo|413|29.81|0.36|32.34|0|0.36|336|L|100 g:100
-XC66|Queso manchego||lacteo|467|36.5|0.51|35.8|0||640|L|100 g:100
-XC67|Quinchoncho cocido||legumbre|121|6.76|23.25|0.38|6.7||5||100 g:100
-XC68|Sal de curado (sal rosa)||condimento|0|0|0|0|0|0|38900||100 g:100
-XC69|Salchicha andouille||carne|254|16.4|3|17.9|0|1.5|780||100 g:100
-XC70|Salsa búfalo||salsa|31|0|6.3|0|0|0|2440||100 g:100
-XC71|Salsa hoisin||salsa|220|3.31|44.08|3.39|2.8|27.26|1615|SG|100 g:100
-XC72|Sardina fresca||pescado|140|18.1|0|7.5|0|0||P|100 g:100
-XC73|Sirope de chocolate||dulce|256|2.6|61.5|0|2.6|51.3|38||100 g:100
-XC74|Tasajo (carne de res salada y seca)||carne|153|31.1|2.8|1.9|0|0|2790||100 g:100
-XC75|Tinta de calamar||condimento|51|6.6|4.4|0.7|0|||C|100 g:100
-XC76|Tomate verde||verdura|23|1.2|5.1|0.2|1.1|4|13||100 g:100
-XC77|Tri tip (punta de picanha) ahumado||carne|211|26|0|11.1|0|0|52||100 g:100
-XC78|Vino oporto||bebida|160|0.1|13.7|0|0|7.9|9||100 g:100
-XC79|Whiskey de Tennessee||bebida|231|0|0|0|0|0|1||100 g:100
+XC12|Caraotas negras secas||legumbre|341|21.6|62.36|1.42|15.5|2.12|5||100 g:100
+XC13|Carne de chivo||carne|109|20.6|0|2.31|0|0|82||100 g:100
+XC14|Cazón||pescado|130|20.98|0|4.51|0|0|79|P|100 g:100
+XC15|Cereal de arroz inflado||cereal|375|7.5|90|0|0|10|500||100 g:100
+XC16|Cerveza negra||bebida|36|0.31|2.71|0|0|0.25|8|G|100 g:100
+XC17|Chile ancho seco||verdura|281|11.86|51.42|8.2|21.6||43||100 g:100
+XC18|Chile guajillo seco||verdura|313|12.1|51.3|12|24.2||66||100 g:100
+XC19|Chile mulato seco||verdura|281|11.86|51.42|8.2|21.6||43||100 g:100
+XC20|Chile pasilla seco||verdura|345|12.35|51.13|15.85|26.8||89||100 g:100
+XC21|Chipotle en adobo||condimento|74|2.9|8.8|2.9|5.9||950||100 g:100
+XC22|Compota de manzana||fruta|42|0.17|11.27|0.1|1.1|9.39|2||100 g:100
+XC23|Conejo cocido||carne|197|29.06|0|8.05|0|0|47||100 g:100
+XC24|Crema de cacao y avellanas||dulce|539|6.3|57.5|30.9||56.3|43|LN|100 g:100
+XC25|Cáscara de piña||fruta|0|0|0|0|0|0|0||100 g:100
+XC26|Empella de cerdo con piel (manteca en rama)||grasa|812|2.92|0|88.69|0|0|11||100 g:100
+XC27|Esencia de vainilla||condimento|288|0.06|12.65|0.06|0|12.65|9||100 g:100
+XC28|Especias cajún||condimento|225|9.9|47.4|6|19.3||9732||100 g:100
+XC29|Fariña (harina de mandioca tostada)||cereal|365|1.2|89.2|0.3|6.5||10||100 g:100
+XC30|Feijão-de-corda cocido||legumbre|78|5.1|13.5|0.6|7.5||1||100 g:100
+XC31|Flor de jamaica seca||bebida|0|0|0|0|0|0|0||100 g:100
+XC32|Frijol bayo seco||legumbre|347|21.42|62.55|1.23|15.5|2.11|12||100 g:100
+XC33|Galletas María||dulce|434|7.6|77|10|||240|G|100 g:100
+XC34|Galletas Oreo||dulce|471|2.9|73.5|20.6|1.5|41.2|397|GS|100 g:100
+XC35|Garrofón cocido||legumbre|115|7.8|20.88|0.38|7|2.9|2||100 g:100
+XC36|Harina de mandioca||cereal|365|1.2|89.2|0.3|6.5||10||100 g:100
+XC37|Harina de maíz precocida||cereal|347|6.9|79|1.5|3.9|1.6|7||100 g:100
+XC38|Hojas de amaranto (pira)||verdura|23|2.46|4.02|0.33|||20||100 g:100
+XC39|Hojas de remolacha||verdura|22|2.2|4.33|0.13|3.7|0.5|226||100 g:100
+XC40|Jamón crudo (prosciutto)||carne|241|31|0|13|0|0|1110||100 g:100
+XC41|Jamón serrano||carne|241|31|0|13|0|0|1110||100 g:100
+XC42|Jarabe de maíz||dulce|283|0|76.79|0.2|0||62||100 g:100
+XC43|Jugo de parchita||bebida|51|0.39|13.6|0.05|0.2|13.4|6||100 g:100
+XC44|Linaza||semilla|534|18.29|28.88|42.16|27.3|1.55|30||100 g:100
+XC45|Macabí (pescado)||pescado|90|18.31|0|1.31|0|0|72|P|100 g:100
+XC46|Masa de hojaldre||cereal|551|7.3|45.1|38.1|1.5|0.7|248|G|100 g:100
+XC47|Maíz pilado seco||cereal|365|9.42|74.26|4.74|7.3|0.64|35||100 g:100
+XC48|Maíz pozolero cocido||cereal|72|1.48|14.26|0.88|2.5||210||100 g:100
+XC49|Merengue seco||dulce|390|5.1|94.3|0.1|0|94|75||100 g:100
+XC50|Mijo crudo||cereal|378|11.02|72.85|4.22|8.5||5|G|100 g:100
+XC51|Naranja agria (jugo)||fruta|35|0.6|9.4|0.1|0.2|5|1||100 g:100
+XC52|Onoto (achiote)||condimento|300|12.3|61|4|18||||100 g:100
+XC53|Orejones de durazno||fruta|239|3.61|61.33|0.76|8.2|41.74|7||100 g:100
+XC54|Ostión fresco||marisco|51|5.71|2.72|1.71|0|0|211|C|100 g:100
+XC55|Pan pretzel||cereal|345|8|69.4|4|1.7|||G|100 g:100
+XC56|Papelón||dulce|352|1|90.8|0.1|0||22||100 g:100
+XC57|Pasta de achiote||condimento|188|5.7|35|2.8||0|2650||100 g:100
+XC58|Pasta de curry rojo||condimento|117|6.7|20|0|6.7|6.7|2333||100 g:100
+XC59|Pavo entero asado (carne sin hueso)||carne|189|28.55|0.06|7.39|0|0|103||100 g:100
+XC60|Picanha (tapa de cuadril) asada||carne|289|26.4|0|19.5|0|0|60||100 g:100
+XC61|Picanha (tapa de cuadril) molida||carne|213|18.8|0|14.7|0|0|38||100 g:100
+XC62|Pimientos de Padrón||verdura|20|0.86|4.64|0.17|1.7|2.4|3||100 g:100
+XC63|Poroto fradinho seco||legumbre|339|20.2|61.2|2.4|23.6||10||100 g:100
+XC64|Porotos de manteca secos||legumbre|338|21.46|63.38|0.69|19|8.5|18||100 g:100
+XC65|Proteína vegetal texturizada seca||legumbre|366|51.5|32.4|3.4|17.6|16.2|2|S|100 g:100
+XC66|Queso blanco duro (llanero)||lacteo|300|19|2|24|0|||L|100 g:100
+XC67|Queso coalho||lacteo|373|24.48|0.68|30.28|0||560|L|100 g:100
+XC68|Queso gruyère||lacteo|413|29.81|0.36|32.34|0|0.36|336|L|100 g:100
+XC69|Queso manchego||lacteo|467|36.5|0.51|35.8|0||640|L|100 g:100
+XC70|Quinchoncho cocido||legumbre|121|6.76|23.25|0.38|6.7||5||100 g:100
+XC71|Sal de curado (sal rosa)||condimento|0|0|0|0|0|0|38900||100 g:100
+XC72|Salchicha andouille||carne|254|16.4|3|17.9|0|1.5|780||100 g:100
+XC73|Salsa búfalo||salsa|31|0|6.3|0|0|0|2440||100 g:100
+XC74|Salsa hoisin||salsa|220|3.31|44.08|3.39|2.8|27.26|1615|SG|100 g:100
+XC75|Sardina fresca||pescado|140|18.1|0|7.5|0|0||P|100 g:100
+XC76|Sirope de chocolate||dulce|256|2.6|61.5|0|2.6|51.3|38||100 g:100
+XC77|Tasajo (carne de res salada y seca)||carne|153|31.1|2.8|1.9|0|0|2790||100 g:100
+XC78|Tinta de calamar||condimento|51|6.6|4.4|0.7|0|||C|100 g:100
+XC79|Tomate verde||verdura|23|1.2|5.1|0.2|1.1|4|13||100 g:100
+XC80|Tri tip (punta de picanha) ahumado||carne|211|26|0|11.1|0|0|52||100 g:100
+XC81|Vino oporto||bebida|160|0.1|13.7|0|0|7.9|9||100 g:100
+XC82|Whiskey de Tennessee||bebida|231|0|0|0|0|0|1||100 g:100
