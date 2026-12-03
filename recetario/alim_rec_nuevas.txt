@@ -437,6 +437,12 @@ IT46|Papas gratinadas al parmesano|gratin de papa con crema y huevo|preparado|6|
 IT47|Papas rösti al horno|tortitas de papa rallada|preparado|3|11352:500,20081:16,04053:14,02047:2|1 porción:177
 IT48|Giardiniera|escabeche de verduras en vinagre|preparado|20|02053:200,19335:50,04060:100,11135:600,11291:300,11205:600,11124:300,11564:300,11821:150,11333:150,11821:150,02047:10|1 porción:146
 IT49|Croquetas de berenjena|polpette di melanzane|preparado|6|11209:2000,11246:100,10860:100,04053:41,01032:150,01123:100,18079:150,11297:4,02047:4|1 porción:442
+IT51|Buñuelos de manzana|frittelle di mele|preparado|4|09004:720,09152:20,01077:245,19335:30,20081:32,04060:80|1 porción:282
+IT52|Manzanas rebozadas con canela|frittelle maceradas con grapa|preparado|4|09004:360,09152:40,19335:32,20081:60,01123:50,01077:120,01001:14,02010:2,04060:50,19336:32|1 porción:190
+IT54|Isla flotante|merengue al baño de María con caramelo|preparado|10|01124:230,18369:5,19335:250,19335:200,02053:15|1 porción:70
+IT60|Torta de ricota sencilla|pastafrola de ricota|preparado|10|20081:240,19335:100,01123:100,01001:100,18369:10,01036:500,19335:100,01123:100|1 porción:125
+IT61|Masa leudada frita|pasta fritta con levadura y grasa|preparado|8|20081:500,04002:60,18376:13,02047:5,04060:80|1 porción:82
+IT62|Tortas fritas|tortas fritas con grasa|preparado|6|20081:240,02047:3,04002:50,04002:30|1 porción:54
 MX01|Tacos de bistec|tacos de res,tacos de carne asada|preparado|4|18363:120,23592:240,11282:40,11165:6,09159:20,06164:60|1 porción:122
 MX02|Frijoles de la olla|frijoles de olla,frijoles pintos|preparado|6|16043:800,11282:80,11215:8,02047:6,14411:200|1 porción:182
 MX03|Arroz rojo mexicano|arroz a la mexicana,arroz rojo|preparado|6|20044:300,11529:200,11282:60,11215:8,04060:30,06194:600,11305:80,11124:80,02047:4|1 porción:227

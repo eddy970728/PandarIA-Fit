@@ -210,4 +210,10 @@ COMP = {
      fuente='USDA SR 11152 «Chicory greens, raw» (achicoria de hoja).'),
  'dulce de membrillo': dict(cat='dulce', k=260, p=0.3, c=64.0, g=0.1, f=1.0, az=60.0, na=10, est=True,
      fuente='Valor típico de etiqueta de dulce de membrillo de pasta (varía según la marca).'),
+ 'vainillas (bizcochos savoiardi)': dict(cat='dulce', k=365, p=10.6, c=59.7, g=9.1, f=1.0, az=30.0, na=147, est=True,
+     fuente='USDA SR 18421 «Cookies, ladyfingers» (vainillas o savoiardi).'),
+ 'amaretti': dict(cat='dulce', k=470, p=7.0, c=77.0, g=14.0, f=2.0, az=60.0, na=50, est=True,
+     fuente='Valores típicos de etiqueta de amaretti (galletas italianas de almendra).'),
+ 'galletitas María': dict(cat='dulce', k=440, p=7.0, c=72.0, g=13.0, f=2.0, az=22.0, na=300, est=True,
+     fuente='Valores típicos de etiqueta de galletitas tipo María.'),
 }
