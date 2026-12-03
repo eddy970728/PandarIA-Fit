@@ -224,4 +224,8 @@ COMP = {
      fuente='USDA SR 20068 «Tapioca, pearl, dry» (almidón de yuca o mandioca).'),
  'carite': dict(cat='pescado', k=105, p=20.28, c=0, g=2.0, f=0, az=0, na=158, fl='P',
      fuente='USDA SR 15050 «Fish, mackerel, king, raw» (carite).'),
+ 'garbanzos secos': dict(cat='legumbre', k=378, p=20.47, c=62.95, g=6.04, f=12.2, az=10.7, na=24,
+     fuente='USDA SR 16056 «Chickpeas (garbanzo beans), mature seeds, raw».'),
+ 'fécula de papa': dict(cat='cereal', k=333, p=0.1, c=83.1, g=0.1, f=0, az=0, na=8, est=True,
+     fuente='Valores típicos de etiqueta de fécula o almidón de papa (harina de sulú).'),
 }

@@ -1,20 +1,21 @@
 Ingrediente	Recetas que lo usan	Cantidad de recetas	kcal/100 g	Carbohidratos/100 g	Proteínas/100 g	Grasas/100 g	Fibra/100 g	Sodio mg/100 g	Tipo de dato	Fuente
-ají dulce	VE102, VE104, VE105, VE106, VE108, VE109, VE110, VE111, VE117, VE122, VE123, VE128, VE138, VE139, VE140, VE146, VE148, VE149, VE199, VE201, VE207, VE209, VE71, VE73, VE75, VE81, VE90, VE91, VE95, VE96, VE98	31	26.0	6.03	0.99	0.3	2.1	4	estimado o calculado	No hay ficha oficial del ají dulce venezolano: se usa pimiento rojo dulce crudo (USDA SR 11821), de composición parecida.
+ají dulce	VE102, VE104, VE105, VE106, VE108, VE109, VE110, VE111, VE117, VE122, VE123, VE128, VE138, VE139, VE140, VE146, VE148, VE149, VE199, VE201, VE207, VE209, VE229, VE71, VE73, VE75, VE81, VE90, VE91, VE95, VE96, VE98	32	26.0	6.03	0.99	0.3	2.1	4	estimado o calculado	No hay ficha oficial del ají dulce venezolano: se usa pimiento rojo dulce crudo (USDA SR 11821), de composición parecida.
 papelón	VE100, VE116, VE133, VE147, VE168, VE169, VE170, VE171, VE173, VE174, VE175, VE176, VE177, VE178, VE179, VE180, VE181, VE182, VE183, VE184, VE185, VE188, VE189, VE190, VE191, VE193, VE195, VE201, VE204	29	352.0	90.8	1.0	0.1	0	22	publicado	TACO (UNICAMP) «Rapadura» (el papelón o panela es el mismo producto).
 harina de maíz precocida	VE130, VE134, VE138, VE17, VE18, VE19, VE20, VE21, VE22, VE23, VE24, VE28, VE29, VE53, VE55, VE65, VE66, VE67, VE68, VE69, VE86, VE95	22	347.0	79.0	6.9	1.5	3.9	7	publicado	Etiqueta de Harina P.A.N. blanca (por 100 g); fibra y sodio de la ficha técnica de harina de maíz precocida.
 queso blanco suave	VE105, VE107, VE113, VE118, VE122, VE125, VE130, VE142, VE144, VE156, VE158, VE159, VE89, VE90, VE94	15	299.0	3.0	18.1	23.8	0.0	751.0	equivale a un alimento de la app	Queso blanco fresco venezolano: se usa «Queso fresco» de la base.
 naranja agria (jugo)	CU205, CU240, CU241, CU251, CU252, CU260, CU267, CU293, CU70, CU80, CU81, CU84, CU86, MX68	14	35.0	9.4	0.6	0.1	0.2	1	estimado o calculado	Estimado: promedio de jugo de naranja (USDA 09206) y jugo de lima (USDA 09160); ninguna tabla oficial publica la naranja agria.
-esencia de vainilla	IT50, IT56, IT59, UY126, UY127, UY128, UY81, UY85, UY86, VE191, VE200, VE208, VE220	13	288.0	12.65	0.06	0.06	0	9	estimado o calculado	USDA SR 02050 «Vanilla extract» (la mayor parte de la energía viene del alcohol; se usa en cantidades mínimas).
+esencia de vainilla	IT50, IT56, IT59, UY126, UY127, UY128, UY81, UY85, UY86, VE191, VE200, VE208, VE220, VE223	14	288.0	12.65	0.06	0.06	0	9	estimado o calculado	USDA SR 02050 «Vanilla extract» (la mayor parte de la energía viene del alcohol; se usa en cantidades mínimas).
 pasta de curry rojo	US150, US152, US153, US157, US161, US162	6	117.0	20.0	6.7	0.0	6.7	2333	publicado	Etiqueta de Thai Kitchen Red Curry Paste (por 15 g: 15–20 kcal, 3 g de carbohidratos, 1 g de proteína, 350 mg de sodio).
+vino oporto	IT1, IT53, UY166, VE209, VE224	5	160.0	13.7	0.1	0.0	0	9	publicado	USDA SR 14057 «Alcoholic beverage, wine, dessert, sweet» (vino dulce tipo oporto; parte de las calorías viene del alcohol).
 linaza	UY140, UY157, UY78, VE67, VE91	5	534.0	28.88	18.29	42.16	27.3	30	publicado	USDA SR 12220 «Seeds, flaxseed».
 jugo de parchita	VE164, VE170, VE171, VE177, VE194	5	51.0	13.6	0.39	0.05	0.2	6	publicado	USDA SR 09232 «Passion-fruit juice, purple, raw» (pulpa colada de parchita o maracuyá).
 bijol (colorante de achiote)	CU69, CU92, CU97, CU98	4	340.0	72.0	7.0	3.0	6.0	10	estimado o calculado	Estimado por sus ingredientes (harina de maíz, comino, achiote y colorantes); la marca no publica valores por 100 g. Se usa en cantidades mínimas.
-vino oporto	IT1, IT53, UY166, VE209	4	160.0	13.7	0.1	0.0	0	9	publicado	USDA SR 14057 «Alcoholic beverage, wine, dessert, sweet» (vino dulce tipo oporto; parte de las calorías viene del alcohol).
 cazón	IT31, VE113, VE122, VE81	4	130.0	0.0	20.98	4.51	0	79	publicado	USDA SR 173697 «Fish, shark, mixed species, raw» (el cazón es un tiburón pequeño).
 whiskey de Tennessee	US102, US121, US160, US161	4	231.0	0.0	0.0	0.0	0	1	publicado	USDA SR 14037 «Alcoholic beverage, distilled, 80 proof». Al flambear o reducir se evapora gran parte del alcohol.
 chipotle en adobo	US121, US127, US147, US155	4	74.0	8.8	2.9	2.9	5.9	950	publicado	USDA FoodData Central 536659 (chipotle en adobo, Casa Cárdenas); sodio de la etiqueta de El Mexicano.
 menta	UY167, VE154, VE168, VE182	4	44.0	8.4	3.3	0.7	6.8	30.0	equivale a un alimento de la app	Menta fresca: se usa «Hierbabuena» de la base (misma familia y composición).
 pepitona	VE110, VE123, VE80, VE82	4	148.0	5.1	25.6	1.9	0.0	1202.0	equivale a un alimento de la app	Molusco bivalvo (Arca zebra): se usa «Almejas» de la base como equivalente.
+apio criollo (arracacha)	VE106, VE112, VE143, VE230	4	80.0	18.9	0.9	0.2	1.8	2	publicado	TACO (UNICAMP) «Mandioquinha, cozida» (arracacha o apio criollo).
 tasajo (carne de res salada y seca)	CU244, CU245, CU71	3	153.0	2.8	31.1	1.9	0	2790	publicado	USDA SR «Beef, cured, dried». La ficha cuenta toda la sal: al desalarlo antes de cocinar queda bastante menos sodio.
 proteína vegetal texturizada seca	CU196, CU197, CU93	3	366.0	32.4	51.5	3.4	17.6	2	publicado	USDA FNDDS 41440000 «Textured vegetable protein, dry».
 ternera	IT1, IT36, VE198	3	107.0	0.0	20.14	2.33	0	91	publicado	USDA SR 17089 «Veal, leg (top round), separable lean only, raw».
@@ -24,7 +25,6 @@ cerveza negra	US106, US127, US170	3	36.0	2.71	0.31	0.0	0	8	publicado	Etiqueta de
 queso manchego	US125, US126, US130	3	467.0	0.51	36.5	35.8	0	640	publicado	Consejo Regulador DOP Queso Manchego (curado); sodio de la etiqueta de un manchego curado (sal 1,6 g).
 sardina fresca	VE102, VE129, VE79	3	140.0	0.0	18.1	7.5	0		publicado	Tablas de Composición de Alimentos (Moreiras y col.), ficha del MAPA «Sardina»; grasa de la misma tabla (1996). El sodio no se publica.
 frijol bayo seco	VE100, VE103, VE140	3	347.0	62.55	21.42	1.23	15.5	12	estimado o calculado	USDA SR 16042 «Beans, pinto, mature seeds, raw» como aproximación del frijol bayo.
-apio criollo (arracacha)	VE106, VE112, VE143	3	80.0	18.9	0.9	0.2	1.8	2	publicado	TACO (UNICAMP) «Mandioquinha, cozida» (arracacha o apio criollo).
 aceite de dendê	BR138, BR166	2	884.0	0.0	0.0	100.0	0	0	publicado	USDA SR «Oil, palm» (aceite de palma).
 harina de mandioca	BR163, BR164	2	365.0	89.2	1.2	0.3	6.5	10	publicado	TACO (UNICAMP) «Farinha de mandioca, torrada».
 picanha (tapa de cuadril) asada	BR167, US105	2	289.0	0.0	26.4	19.5	0	60	publicado	TACO (UNICAMP) «Carne, bovina, picanha, com gordura, grelhada».
@@ -111,3 +111,5 @@ arvejas secas	VE197	1	341.0	60.37	24.55	1.16	25.5	15	publicado	USDA SR 16085 «P
 semillas de mostaza	VE205	1	508.0	28.09	26.08	36.24	12.2	13	publicado	USDA SR 02024 «Spices, mustard seed, ground».
 almidón de yuca	VE210	1	358.0	88.69	0.19	0.02	0.9	1	publicado	USDA SR 20068 «Tapioca, pearl, dry» (almidón de yuca o mandioca).
 carite	VE221	1	105.0	0.0	20.28	2.0	0	158	publicado	USDA SR 15050 «Fish, mackerel, king, raw» (carite).
+fécula de papa	VE223	1	333.0	83.1	0.1	0.1	0	8	estimado o calculado	Valores típicos de etiqueta de fécula o almidón de papa (harina de sulú).
+garbanzos secos	VE225	1	378.0	62.95	20.47	6.04	12.2	24	publicado	USDA SR 16056 «Chickpeas (garbanzo beans), mature seeds, raw».

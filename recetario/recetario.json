@@ -111428,6 +111428,821 @@
     "gluten",
     "pescado"
    ]
+  },
+  {
+   "id": "VE222",
+   "nombre": "Quesillo de piña",
+   "sin": "fromage à l'ananas",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Haz un almíbar espeso con el jugo de piña y el azúcar (reserva un poco para acaramelar) y déjalo enfriar. Si la piña es ácida usa 3 tazas de jugo y 1 de agua.",
+    "Bate los huevos y únelos al almíbar frío.",
+    "Vierte en un molde acaramelado y cocina a baño de María unas 2 horas.",
+    "Enfría y desmolda."
+   ],
+   "variantes": {
+    "horno_electrico": "170 °C a baño de María, 1 hora y media a 2 horas.",
+    "olla_presion": "Molde tapado sobre rejilla con agua, 35 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09273",
+     "nombre": "Jugo de ananá",
+     "gramos": 980.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1980,
+   "racion_g": 198,
+   "macros_racion": {
+    "kcal": 317,
+    "carbohidratos_g": 63.0,
+    "proteinas_g": 6.7,
+    "grasas_g": 4.8,
+    "fibra_g": 0.2,
+    "sodio_mg": 73
+   },
+   "macros_100g": {
+    "kcal": 160,
+    "carbohidratos_g": 31.8,
+    "proteinas_g": 3.4,
+    "grasas_g": 2.4,
+    "fibra_g": 0.1,
+    "sodio_mg": 37
+   },
+   "alergenos": [
+    "huevo"
+   ]
+  },
+  {
+   "id": "VE223",
+   "nombre": "Torta de sulú",
+   "sin": "torta de fécula de papa",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Engrasa y enharina un molde de 8 pulgadas de resorte con papel en el fondo y precalienta el horno.",
+    "Bate el azúcar con la mantequilla hasta que blanquee.",
+    "Agrega en tres partes la fécula alternando con los huevos enteros, y luego el polvo de hornear, la sal, la harina y la vainilla.",
+    "Hornea en la rejilla del medio; cuando suba, baja la temperatura y no abras el horno."
+   ],
+   "variantes": {
+    "horno_electrico": "175 °C y luego 160 °C, 40 a 45 minutos.",
+    "horno_gas": "Fuego moderado y luego bajo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "fécula de papa",
+     "gramos": 250.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 275.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "esencia de vainilla",
+     "gramos": 5.0,
+     "fuente": "base complementaria"
+    }
+   ],
+   "peso_total_g": 1136,
+   "racion_g": 114,
+   "macros_con_base_complementaria": [
+    "esencia de vainilla",
+    "fécula de papa"
+   ],
+   "macros_racion": {
+    "kcal": 438,
+    "carbohidratos_g": 55.0,
+    "proteinas_g": 4.2,
+    "grasas_g": 23.0,
+    "fibra_g": 0.1,
+    "sodio_mg": 136
+   },
+   "macros_100g": {
+    "kcal": 385,
+    "carbohidratos_g": 48.4,
+    "proteinas_g": 3.7,
+    "grasas_g": 20.2,
+    "fibra_g": 0.1,
+    "sodio_mg": 120
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "VE224",
+   "nombre": "Torrejas",
+   "sin": "pan frito en leche y miel",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Corta el pan del día anterior sin corteza en rebanadas de 2 cm, rocíalas con vino dulce y espolvorea canela.",
+    "Hierve la leche con el azúcar y la corteza de limón y deja enfriar.",
+    "Pasa las rebanadas por la leche y luego por huevo batido y fríelas hasta dorar; escúrrelas en rejilla.",
+    "Ponlas en una bandeja y báñalas con miel caliente (o almíbar liviano). Se sirven tibias o frías. (Se cuenta la mitad de la miel y el aceite que absorben.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén con aceite caliente.",
+    "horno_electrico": "Rebanadas rebozadas en bandeja aceitada a 200 °C, 15 minutos.",
+    "freidora_aire": "190 °C, 8 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18069",
+     "nombre": "Pan blanco",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 340.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 245.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "vino oporto",
+     "gramos": 50.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1367,
+   "racion_g": 137,
+   "macros_con_base_complementaria": [
+    "vino oporto"
+   ],
+   "macros_racion": {
+    "kcal": 364,
+    "carbohidratos_g": 59.8,
+    "proteinas_g": 6.5,
+    "grasas_g": 11.4,
+    "fibra_g": 1.5,
+    "sodio_mg": 272
+   },
+   "macros_100g": {
+    "kcal": 266,
+    "carbohidratos_g": 43.8,
+    "proteinas_g": 4.8,
+    "grasas_g": 8.3,
+    "fibra_g": 1.1,
+    "sodio_mg": 199
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "VE225",
+   "nombre": "Cocido de garbanzos",
+   "sin": "cocido caraqueño con chorizo y ahumados",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "VE",
+    "ES"
+   ],
+   "tipo": [
+    "almuerzo"
+   ],
+   "pasos": [
+    "Remoja los garbanzos la noche anterior y cocínalos en agua hasta que estén casi blandos, sin que se deshagan.",
+    "Sofríe el chorizo en rodajas, la rodilla y las chuletas ahumadas, el jamón y el tocino; retíralos.",
+    "En parte de esa grasa sofríe la cebolla, el ajo y el ajoporro y luego los tomates hasta que mermen.",
+    "Une garbanzos, carnes, sofrito, zanahoria, papas, laurel, el consomé y especias y deja mermar a fuego muy bajo. También se hace con caraotas blancas. (Ahumados contados con sus equivalentes frescos de la base: el sodio real es mayor.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande a fuego muy bajo.",
+    "olla_presion": "Garbanzos remojados 25 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "garbanzos secos",
+     "gramos": 1000.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "07019",
+     "nombre": "Chorizo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10011",
+     "nombre": "Pernil de cerdo",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10038",
+     "nombre": "Chuleta de cerdo",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07029",
+     "nombre": "Jamón cocido",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11246",
+     "nombre": "Puerro",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 680.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06194",
+     "nombre": "Caldo de pollo",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 5304,
+   "racion_g": 442,
+   "macros_con_base_complementaria": [
+    "garbanzos secos"
+   ],
+   "macros_racion": {
+    "kcal": 848,
+    "carbohidratos_g": 70.6,
+    "proteinas_g": 61.3,
+    "grasas_g": 35.8,
+    "fibra_g": 13.3,
+    "sodio_mg": 1504
+   },
+   "macros_100g": {
+    "kcal": 192,
+    "carbohidratos_g": 16.0,
+    "proteinas_g": 13.9,
+    "grasas_g": 8.1,
+    "fibra_g": 3.0,
+    "sodio_mg": 340
+   },
+   "alergenos": []
+  },
+  {
+   "id": "VE226",
+   "nombre": "Lazos fritos",
+   "sin": "lacitos de masa con azúcar impalpable",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Mezcla la harina, el azúcar, la mantequilla y el polvo de hornear hasta que parezcan hojuelas de avena.",
+    "Bate los huevos con media taza de agua bien fría y únelos rápido a la harina, sumando agua de a poco hasta una masa muy suave; reposa 1 hora en frío.",
+    "Estira a menos de medio centímetro, corta tiras de 10 cm y forma lazos.",
+    "Fríelos sin que el aceite se queme hasta dorar, escúrrelos y espolvorea azúcar impalpable."
+   ],
+   "variantes": {
+    "cocina_gas": "Caldero con aceite a fuego medio.",
+    "freidora_aire": "Pincelados con mantequilla, 180 °C, 8 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19336",
+     "nombre": "Azúcar impalpable",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 821,
+   "racion_g": 68,
+   "macros_racion": {
+    "kcal": 285,
+    "carbohidratos_g": 36.6,
+    "proteinas_g": 5.2,
+    "grasas_g": 13.0,
+    "fibra_g": 1.1,
+    "sodio_mg": 187
+   },
+   "macros_100g": {
+    "kcal": 416,
+    "carbohidratos_g": 53.6,
+    "proteinas_g": 7.7,
+    "grasas_g": 18.9,
+    "fibra_g": 1.6,
+    "sodio_mg": 273
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "VE227",
+   "nombre": "Duraznos en almíbar",
+   "sin": "duraznos verdes almibarados",
+   "cat": "preparado",
+   "rac": 20,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Pela con cuidado los duraznos bien verdosos sin cortar la pulpa.",
+    "Haz un almíbar con el azúcar y 2 litros de agua en olla de cobre o peltre.",
+    "Agrega los duraznos, deja que vuelva a hervir, baja el fuego y cocina 1 a 1 hora y media espumando.",
+    "Si el almíbar no llegó al punto, saca los duraznos y sigue reduciéndolo."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego lento."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09236",
+     "nombre": "Durazno",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3500,
+   "racion_g": 175,
+   "macros_racion": {
+    "kcal": 329,
+    "carbohidratos_g": 84.5,
+    "proteinas_g": 0.9,
+    "grasas_g": 0.2,
+    "fibra_g": 1.5,
+    "sodio_mg": 1
+   },
+   "macros_100g": {
+    "kcal": 188,
+    "carbohidratos_g": 48.3,
+    "proteinas_g": 0.5,
+    "grasas_g": 0.1,
+    "fibra_g": 0.9,
+    "sodio_mg": 0
+   },
+   "alergenos": []
+  },
+  {
+   "id": "VE228",
+   "nombre": "Delicada de guayaba",
+   "sin": "crema espesa de guayaba",
+   "cat": "preparado",
+   "rac": 15,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Lava y licúa las guayabas con un poco de agua hasta un jugo espeso y cuélalo.",
+    "Hiérvelo con el azúcar en olla de acero o peltre a fuego vivo.",
+    "Baja el fuego y bate con cuchara de madera sin parar hasta que espese y se vea el fondo.",
+    "Enfría y sirve en dulcera."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla de fondo grueso, batiendo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09139",
+     "nombre": "Guayaba",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2000,
+   "racion_g": 133,
+   "macros_racion": {
+    "kcal": 303,
+    "carbohidratos_g": 76.2,
+    "proteinas_g": 1.7,
+    "grasas_g": 0.6,
+    "fibra_g": 3.6,
+    "sodio_mg": 2
+   },
+   "macros_100g": {
+    "kcal": 228,
+    "carbohidratos_g": 57.2,
+    "proteinas_g": 1.3,
+    "grasas_g": 0.5,
+    "fibra_g": 2.7,
+    "sodio_mg": 2
+   },
+   "alergenos": []
+  },
+  {
+   "id": "VE229",
+   "nombre": "Pescado en coco",
+   "sin": "pescado frito en salsa de coco",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Hierve la cabeza, piel y espinas del pescado con medio litro de agua, media cebolla y sal 30 minutos y cuela el caldo.",
+    "Saca la leche de 2 o 3 cocos rallando la pulpa y exprimiéndola con agua hirviendo en un liencillo (o usa leche de coco).",
+    "Enharina las ruedas de pescado y dóralas en aceite; haz un sofrito con cebolla, ajo, ají, tomate y salsa inglesa.",
+    "Une pescado, sofrito, caldo y leche de coco y cocina hasta que espese; termina con perejil. (Se cuentan 1,4 kg de pescado limpio y la parte del aceite y la harina que queda en el plato.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén honda a fuego moderado."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15020",
+     "nombre": "Corvina",
+     "gramos": 1400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 9.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "ají dulce",
+     "gramos": 10.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12118",
+     "nombre": "Leche de coco",
+     "gramos": 720.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3869,
+   "racion_g": 967,
+   "macros_con_base_complementaria": [
+    "ají dulce"
+   ],
+   "macros_racion": {
+    "kcal": 1205,
+    "carbohidratos_g": 39.0,
+    "proteinas_g": 71.4,
+    "grasas_g": 87.9,
+    "fibra_g": 5.8,
+    "sodio_mg": 724
+   },
+   "macros_100g": {
+    "kcal": 125,
+    "carbohidratos_g": 4.0,
+    "proteinas_g": 7.4,
+    "grasas_g": 9.1,
+    "fibra_g": 0.6,
+    "sodio_mg": 75
+   },
+   "alergenos": [
+    "gluten",
+    "pescado"
+   ]
+  },
+  {
+   "id": "VE230",
+   "nombre": "Sopa de apio con queso",
+   "sin": "crema de apio criollo",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "VE"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Raspa y corta los apios y cocínalos en el caldo fuerte de res hasta que ablanden.",
+    "Sácalos, hazlos puré y mézclalos con el caldo.",
+    "Agrega el queso blanco en cubitos, nuez moscada y cilantro picado fino. (El libro admite 2 cubitos de caldo: aquí se usa caldo casero.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego moderado.",
+    "olla_presion": "Apio 6 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "apio criollo (arracacha)",
+     "gramos": 1000.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2761,
+   "racion_g": 460,
+   "macros_con_base_complementaria": [
+    "apio criollo (arracacha)"
+   ],
+   "macros_racion": {
+    "kcal": 277,
+    "carbohidratos_g": 32.9,
+    "proteinas_g": 11.8,
+    "grasas_g": 10.8,
+    "fibra_g": 3.1,
+    "sodio_mg": 1247
+   },
+   "macros_100g": {
+    "kcal": 60,
+    "carbohidratos_g": 7.1,
+    "proteinas_g": 2.6,
+    "grasas_g": 2.4,
+    "fibra_g": 0.7,
+    "sodio_mg": 271
+   },
+   "alergenos": [
+    "leche"
+   ]
   }
  ],
  "ingredientes_por_pais": {
@@ -122903,6 +123718,18 @@
     }
    },
    {
+    "id": "10038",
+    "nombre": "Chuleta de cerdo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 209.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 25.6,
+     "grasas_g": 11.1
+    }
+   },
+   {
     "id": "17178",
     "nombre": "Conejo",
     "categoria": "carne",
@@ -123008,6 +123835,18 @@
      "carbohidratos_g": 1.4,
      "proteinas_g": 35.7,
      "grasas_g": 43.3
+    }
+   },
+   {
+    "id": "10011",
+    "nombre": "Pernil de cerdo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 211.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 29.4,
+     "grasas_g": 9.4
     }
    },
    {
@@ -124357,6 +125196,18 @@
     }
    },
    {
+    "id": "09273",
+    "nombre": "Jugo de ananá",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 53.0,
+     "carbohidratos_g": 12.9,
+     "proteinas_g": 0.4,
+     "grasas_g": 0.1
+    }
+   },
+   {
     "id": "09152",
     "nombre": "Jugo de limón",
     "categoria": "bebida",
@@ -124486,6 +125337,30 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 20.0,
      "grasas_g": 10.0
+    }
+   },
+   {
+    "id": "07019",
+    "nombre": "Chorizo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 455.0,
+     "carbohidratos_g": 1.9,
+     "proteinas_g": 24.1,
+     "grasas_g": 38.3
+    }
+   },
+   {
+    "id": "10038",
+    "nombre": "Chuleta de cerdo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 209.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 25.6,
+     "grasas_g": 11.1
     }
    },
    {
@@ -125005,6 +125880,18 @@
     }
    },
    {
+    "id": "19336",
+    "nombre": "Azúcar impalpable",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 389.0,
+     "carbohidratos_g": 99.8,
+     "proteinas_g": 0.0,
+     "grasas_g": 0.0
+    }
+   },
+   {
     "id": "19334",
     "nombre": "Azúcar morena",
     "categoria": "dulce",
@@ -125077,6 +125964,18 @@
     }
    },
    {
+    "id": "19296",
+    "nombre": "Miel",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 304.0,
+     "carbohidratos_g": 82.4,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.0
+    }
+   },
+   {
     "id": "18959",
     "nombre": "Pastelito de guayaba",
     "categoria": "dulce",
@@ -125134,6 +126033,18 @@
      "carbohidratos_g": 15.2,
      "proteinas_g": 3.3,
      "grasas_g": 33.5
+    }
+   },
+   {
+    "id": "09236",
+    "nombre": "Durazno",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 39.0,
+     "carbohidratos_g": 9.5,
+     "proteinas_g": 0.9,
+     "grasas_g": 0.2
     }
    },
    {
@@ -129244,6 +130155,7 @@
     "VE201",
     "VE207",
     "VE209",
+    "VE229",
     "VE71",
     "VE73",
     "VE75",
@@ -129302,7 +130214,8 @@
    "recetas": [
     "VE106",
     "VE112",
-    "VE143"
+    "VE143",
+    "VE230"
    ],
    "por_100g": {
     "kcal": 80.0,
@@ -129760,7 +130673,8 @@
     "VE191",
     "VE200",
     "VE208",
-    "VE220"
+    "VE220",
+    "VE223"
    ],
    "por_100g": {
     "kcal": 288.0,
@@ -129856,6 +130770,22 @@
    "fuente": "USDA SR 16042 «Beans, pinto, mature seeds, raw» como aproximación del frijol bayo."
   },
   {
+   "nombre": "fécula de papa",
+   "recetas": [
+    "VE223"
+   ],
+   "por_100g": {
+    "kcal": 333.0,
+    "carbohidratos_g": 83.1,
+    "proteinas_g": 0.1,
+    "grasas_g": 0.1,
+    "fibra_g": 0,
+    "sodio_mg": 8
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Valores típicos de etiqueta de fécula o almidón de papa (harina de sulú)."
+  },
+  {
    "nombre": "galletas María",
    "recetas": [
     "US191"
@@ -129903,6 +130833,22 @@
    },
    "tipo_dato": "estimado o calculado",
    "fuente": "Valores típicos de etiqueta de galletitas tipo María."
+  },
+  {
+   "nombre": "garbanzos secos",
+   "recetas": [
+    "VE225"
+   ],
+   "por_100g": {
+    "kcal": 378.0,
+    "carbohidratos_g": 62.95,
+    "proteinas_g": 20.47,
+    "grasas_g": 6.04,
+    "fibra_g": 12.2,
+    "sodio_mg": 24
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 16056 «Chickpeas (garbanzo beans), mature seeds, raw»."
   },
   {
    "nombre": "garrofón cocido",
@@ -131105,7 +132051,8 @@
     "IT1",
     "IT53",
     "UY166",
-    "VE209"
+    "VE209",
+    "VE224"
    ],
    "por_100g": {
     "kcal": 160.0,

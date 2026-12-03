@@ -914,3 +914,7 @@ VE215|Salsa de anchoas y ajo para vegetales|bagna cauda de los Andes|preparado|6
 VE216|Caraotas blancas con salvia|frijoles a la toscana|preparado|6|16050:900,04053:40,11215:10,02047:4|1 porción:159
 VE218|Polenta sencilla|polenta de harina de maíz amarillo|preparado|6|20022:260,02047:5|1 porción:44
 VE219|Huevos chimbos|yemas en almíbar al brandy|preparado|10|01125:36,19335:1300,14037:60|1 porción:140
+VE222|Quesillo de piña|fromage à l'ananas|preparado|10|09273:980,01123:500,19335:500|1 porción:198
+VE226|Lazos fritos|lacitos de masa con azúcar impalpable|preparado|12|20081:480,19335:50,01001:100,18369:10,01123:100,02047:1,04060:60,19336:20|1 porción:68
+VE227|Duraznos en almíbar|duraznos verdes almibarados|preparado|20|09236:2000,19335:1500|1 porción:175
+VE228|Delicada de guayaba|crema espesa de guayaba|preparado|15|09139:1000,19335:1000|1 porción:133
