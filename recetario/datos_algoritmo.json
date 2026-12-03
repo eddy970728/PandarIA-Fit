@@ -1,0 +1,2087 @@
+{
+ "nombre": "Nuevos datos para el algoritmo de PandarIA",
+ "nota": "Consejos de cocina y alimentación tomados de los libros fuente del recetario, redactados por PandarIA, con su fuente y una revisión frente a la evidencia actual (ok / matizar / no_usar).",
+ "total": 208,
+ "datos": [
+  {
+   "id": "ITU01",
+   "tipo": "cocina",
+   "tema": "pan para bruschetta",
+   "consejo": "Para bruschetta usa pan del día anterior con miga firme y calienta antes la asadera.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU02",
+   "tipo": "cocina",
+   "tema": "pasta rellena",
+   "consejo": "El relleno de la pasta fresca debe estar frío al armarla: prepáralo primero.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU03",
+   "tipo": "cocina",
+   "tema": "canelones",
+   "consejo": "No llenes de más los canelones: el relleno que se sale se quema.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU04",
+   "tipo": "cocina",
+   "tema": "risotto",
+   "consejo": "Para risotto usa arroz de grano grande y ovalado (arborio o carnaroli), agrega el caldo caliente de a poco y revuelve con cuchara de madera; está en unos 14 minutos.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU05",
+   "tipo": "cocina",
+   "tema": "peperonata",
+   "consejo": "Pelar los morrones los hace más digeribles y se cocinan más rápido.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU06",
+   "tipo": "cocina",
+   "tema": "minestrone",
+   "consejo": "Para un minestrone cremoso usa poca agua, corta las verduras chicas y cocina lento; licuar un cuarto lo espesa. Es más rico al día siguiente.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU07",
+   "tipo": "cocina",
+   "tema": "ragù",
+   "consejo": "La leche en el ragù suaviza la acidez del tomate.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU08",
+   "tipo": "cocina",
+   "tema": "ñoquis",
+   "consejo": "Para ñoquis livianos usa papas hervidas sin sal y la menor cantidad posible de harina.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU09",
+   "tipo": "cocina",
+   "tema": "masa de pizza",
+   "consejo": "Amasa estirando y doblando la masa sobre sí misma para que tome aire; si tienes tiempo, déjala 24 horas en la heladera.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU10",
+   "tipo": "conservacion",
+   "tema": "passata casera",
+   "consejo": "Al esterilizar frascos de conserva a baño de María pon un paño entre ellos para que no se golpeen; guárdalos en lugar oscuro y fresco con la fecha.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "matizar",
+   "nota": "El tomate es poco ácido para conservar con seguridad: agrega 1 cucharada de jugo de limón o 1/4 cucharadita de ácido cítrico por cada 500 ml (recomendación USDA) para evitar el botulismo.",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU11",
+   "tipo": "cocina",
+   "tema": "tiramisù",
+   "consejo": "Saca el mascarpone de la heladera 5 minutos antes y moja las galletas en el café solo un instante.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU12",
+   "tipo": "higiene",
+   "tema": "huevo crudo en postres",
+   "consejo": "Tiramisù, salame de chocolate y zabaione llevan huevo crudo o poco cocido.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "matizar",
+   "nota": "Usa huevos muy frescos o pasteurizados, sobre todo para embarazadas, niños y mayores.",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU13",
+   "tipo": "cocina",
+   "tema": "pascualina",
+   "consejo": "Espolvorea pan rallado sobre la masa de abajo para que el relleno no la humedezca.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU14",
+   "tipo": "cocina",
+   "tema": "tartas económicas",
+   "consejo": "Si la verdura no alcanza o está cara, agrega arroz hervido o ricota al relleno de la pascualina; sirven también las hojas de remolacha.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU15",
+   "tipo": "cocina",
+   "tema": "berenjenas",
+   "consejo": "Para croquetas de berenjena, hiérvelas con sal y vinagre y escúrrelas con peso encima para quitarles el agua.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU16",
+   "tipo": "cocina",
+   "tema": "pescado al horno",
+   "consejo": "Seca el pescado con papel por dentro y por fuera antes de condimentarlo.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU17",
+   "tipo": "cocina",
+   "tema": "cazón salado",
+   "consejo": "El cazón salado se desala 2 días en agua, cambiándola 2 o 3 veces por día.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU18",
+   "tipo": "cocina",
+   "tema": "costoletta",
+   "consejo": "La milanesa de ternera se sala después de freírla, no antes.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU19",
+   "tipo": "compra",
+   "tema": "aceite de oliva uruguayo",
+   "consejo": "Uruguay produce más de 30 marcas de aceite de oliva de buena calidad.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "ITU20",
+   "tipo": "cocina",
+   "tema": "recortes de masa",
+   "consejo": "Con los recortes de masa de pasta se pueden hacer tallarines o cintas: no se desperdicia nada.",
+   "fuente": "«La cocina italiana en Uruguay», Embajada de Italia en Uruguay (2023)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "IT"
+  },
+  {
+   "id": "UYC01",
+   "tipo": "cocina",
+   "tema": "corte según cocción",
+   "consejo": "Cortes para cocción rápida (parrilla, horno, sartén): lomo, bife angosto y ancho, cuadril, picaña, nalga, vacío. Cortes para cocción lenta y húmeda (guisos, olla): paleta, marucha, chingolo, cogote, garrón, brazuelo.",
+   "fuente": "«Manual de cortes bovinos para abasto», Instituto Nacional de Carnes (INAC, Uruguay)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYC02",
+   "tipo": "cocina",
+   "tema": "punto de la carne",
+   "consejo": "Los cortes tiernos quedan más tiernos con unos 60 °C en el centro; al sacarlos del fuego suben 2 o 3 °C más. Entre 70 y 80 °C las fibras se contraen y la carne se endurece.",
+   "fuente": "«Manual de cortes bovinos para abasto», Instituto Nacional de Carnes (INAC, Uruguay)",
+   "valor": "matizar",
+   "nota": "Por seguridad, las guías (USDA) piden 63 °C con 3 minutos de reposo en cortes enteros y 71 °C en carne picada, que nunca debe quedar jugosa.",
+   "pais": "UY"
+  },
+  {
+   "id": "UYC03",
+   "tipo": "cocina",
+   "tema": "cortes duros",
+   "consejo": "Los cortes con mucho tejido conectivo (garrón, brazuelo, cogote) necesitan cocción lenta por encima de 80 °C en líquido para que el colágeno se vuelva gelatina.",
+   "fuente": "«Manual de cortes bovinos para abasto», Instituto Nacional de Carnes (INAC, Uruguay)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYC04",
+   "tipo": "cocina",
+   "tema": "lomo",
+   "consejo": "El lomo es el corte más tierno, pero se endurece si se hierve o se cocina de más: va a la parrilla, horno o sartén.",
+   "fuente": "«Manual de cortes bovinos para abasto», Instituto Nacional de Carnes (INAC, Uruguay)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYC05",
+   "tipo": "compra",
+   "tema": "terneza por ubicación",
+   "consejo": "La carne es más tierna de abajo hacia arriba y de adelante hacia atrás del animal: lomo, bifes y cuadril son los más tiernos; nalga, paleta y chingolo intermedios; cuadrada, peceto y aguja de segunda menos; garrón y brazuelo los más duros.",
+   "fuente": "«Manual de cortes bovinos para abasto», Instituto Nacional de Carnes (INAC, Uruguay)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYC06",
+   "tipo": "compra",
+   "tema": "elegir carne",
+   "consejo": "Busca carne de color rojo cereza a rojo claro (animal joven), grasa crema o nacarada y fina; en el asado, huesos chicos y redondos (las costillas grandes y chatas son de vaca adulta).",
+   "fuente": "«Manual de cortes bovinos para abasto», Instituto Nacional de Carnes (INAC, Uruguay)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYC07",
+   "tipo": "cocina",
+   "tema": "cortar a contrapelo",
+   "consejo": "Corta la carne en forma transversal a las fibras para que quede más tierna.",
+   "fuente": "«Manual de cortes bovinos para abasto», Instituto Nacional de Carnes (INAC, Uruguay)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYC08",
+   "tipo": "cocina",
+   "tema": "churrasco que no se curve",
+   "consejo": "Haz pequeños cortes poco profundos en la membrana que rodea el bife para que no se encoja ni se curve al cocinarlo; si son profundos, la carne pierde jugos.",
+   "fuente": "«Manual de cortes bovinos para abasto», Instituto Nacional de Carnes (INAC, Uruguay)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYC09",
+   "tipo": "conservacion",
+   "tema": "descongelar carne",
+   "consejo": "Descongelar la carne lentamente en la heladera la deja más tierna que descongelarla directamente en la cocción.",
+   "fuente": "«Manual de cortes bovinos para abasto», Instituto Nacional de Carnes (INAC, Uruguay)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYC10",
+   "tipo": "conservacion",
+   "tema": "carne congelada",
+   "consejo": "La carne congelada rápido y bien conservada no es de menor calidad que la refrigerada.",
+   "fuente": "«Manual de cortes bovinos para abasto», Instituto Nacional de Carnes (INAC, Uruguay)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYC11",
+   "tipo": "cocina",
+   "tema": "tiernizar",
+   "consejo": "La carne se puede tiernizar con marinados o con enzimas de frutas (papaína de la papaya, bromelina del ananá).",
+   "fuente": "«Manual de cortes bovinos para abasto», Instituto Nacional de Carnes (INAC, Uruguay)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYC12",
+   "tipo": "cocina",
+   "tema": "cerdo con fruta",
+   "consejo": "Cubrir chuletas de cerdo con manzana verde rallada al horno y mojarlas con su jugo las mantiene jugosas.",
+   "fuente": "«Las recetas de Ana Durán», folletos con INAC",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYC13",
+   "tipo": "cocina",
+   "tema": "cazuelas calientes",
+   "consejo": "Calienta en el horno las cazuelas de barro antes de servir para que la comida llegue caliente a la mesa.",
+   "fuente": "«Las recetas de Ana Durán», folletos con INAC",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY001",
+   "tipo": "salud",
+   "tema": "comer con atención",
+   "consejo": "Come despacio, sin televisión ni celular y, cuando puedas, acompañado: frente a pantallas se come más y se picotea.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY002",
+   "tipo": "nutricion",
+   "tema": "ultraprocesados",
+   "consejo": "Basa tu alimentación en alimentos naturales o poco procesados y deja los ultraprocesados (snacks, galletitas rellenas, alfajores, nuggets, refrescos) para excepciones.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY003",
+   "tipo": "nutricion",
+   "tema": "desayuno y horarios",
+   "consejo": "Respeta horarios de comida y no te saltees comidas; un desayuno con lácteo, pan y fruta ayuda a no picotear después.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "matizar",
+   "nota": "Saltear el desayuno no es dañino para todos; lo importante es el total del día y evitar el picoteo.",
+   "pais": "UY"
+  },
+  {
+   "id": "UY004",
+   "tipo": "cocina",
+   "tema": "cocinar en casa",
+   "consejo": "Cocinar en casa te deja elegir ingredientes, método de cocción y cuánta sal y azúcar llevan las comidas.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY005",
+   "tipo": "salud",
+   "tema": "publicidad",
+   "consejo": "La publicidad de alimentos busca vender, no informar: no existen alimentos mágicos.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY006",
+   "tipo": "deporte",
+   "tema": "actividad física",
+   "consejo": "Suma al menos 150 minutos de actividad física por semana; vale en tramos de 10 minutos, y conviene pasar menos tiempo sentado.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "matizar",
+   "nota": "La OMS ya no exige tramos mínimos de 10 minutos: cualquier movimiento suma.",
+   "pais": "UY"
+  },
+  {
+   "id": "UY007",
+   "tipo": "nutricion",
+   "tema": "agua",
+   "consejo": "Prefiere siempre el agua; refrescos, jugos artificiales, aguas saborizadas, energizantes y bebidas deportivas aportan azúcar innecesaria.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY008",
+   "tipo": "nutricion",
+   "tema": "refresco diario",
+   "consejo": "Una lata diaria de refresco azucarado puede sumar unos 2,5 kg de peso en un año.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "matizar",
+   "nota": "Es una estimación teórica por calorías; el cuerpo compensa en parte.",
+   "pais": "UY"
+  },
+  {
+   "id": "UY009",
+   "tipo": "nutricion",
+   "tema": "medio plato de verduras",
+   "consejo": "Llena medio plato con verduras en almuerzo y cena y come 3 frutas al día, de muchos colores.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY010",
+   "tipo": "cocina",
+   "tema": "verduras sin fritura",
+   "consejo": "Las verduras van bien crudas, hervidas, al horno, al vapor o a la parrilla; evita freírlas.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY011",
+   "tipo": "nutricion",
+   "tema": "legumbres y saciedad",
+   "consejo": "Las legumbres dan saciedad y ayudan a no tener hambre por más tiempo.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY012",
+   "tipo": "nutricion",
+   "tema": "aceite vs otras grasas",
+   "consejo": "Cocina con aceite en lugar de grasa de vaca, cerdo o manteca, pero en poca cantidad.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY013",
+   "tipo": "nutricion",
+   "tema": "grasas trans",
+   "consejo": "Evita productos con «grasa vegetal hidrogenada» o «aceite vegetal hidrogenado» en los ingredientes: probablemente tienen grasas trans.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY014",
+   "tipo": "cocina",
+   "tema": "métodos de cocción",
+   "consejo": "Prefiere la plancha, el hervido o el vapor antes que la fritura; quita la grasa visible de la carne y la piel del pollo antes de cocinar.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY015",
+   "tipo": "nutricion",
+   "tema": "pan vs bizcochos",
+   "consejo": "Elige pan en lugar de bizcochos, masitas y alfajores, que tienen mucha grasa.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY016",
+   "tipo": "nutricion",
+   "tema": "pescado",
+   "consejo": "Come pescado al menos una vez por semana (fresco, congelado o en lata); sardina, atún, salmón, palometa, lisa y anchoa tienen más omega 3.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY017",
+   "tipo": "salud",
+   "tema": "carnes procesadas",
+   "consejo": "Limita fiambres, embutidos, panchos, hamburguesas y nuggets: su consumo frecuente se asocia a enfermedad cardiovascular y cáncer.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY018",
+   "tipo": "nutricion",
+   "tema": "sal y azúcar",
+   "consejo": "No superes 1 cucharadita de sal y unas 10 cucharaditas de azúcar al día (sumando lo que traen los productos).",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "matizar",
+   "nota": "Coincide con la OMS (menos de 5 g de sal y menos del 10 % de las calorías en azúcares libres). El folleto también dice 2 ½ cucharadas de azúcar, que es lo mismo expresado distinto.",
+   "pais": "UY"
+  },
+  {
+   "id": "UY019",
+   "tipo": "nutricion",
+   "tema": "gusto por la sal",
+   "consejo": "El gusto por lo salado y lo dulce se reeduca: si bajas la sal de a poco, no notas el cambio.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY020",
+   "tipo": "nutricion",
+   "tema": "salsas y sal",
+   "consejo": "Dos cucharadas de mayonesa, kétchup o salsa golf, o una de mostaza, ya son cerca del 10 % de la sal diaria.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY021",
+   "tipo": "compra",
+   "tema": "pan con menos sal",
+   "consejo": "En Uruguay hay panaderías identificadas que hacen pan con menos sodio: búscalas.",
+   "fuente": "«11 claves para una alimentación saludable», Ministerio de Salud Pública de Uruguay (Guía alimentaria para la población uruguaya)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY030",
+   "tipo": "higiene",
+   "tema": "temperaturas seguras",
+   "consejo": "Cocina los alimentos a más de 70 °C en todo su interior, mantén la comida caliente a más de 60 °C y la fría a menos de 5 °C.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY031",
+   "tipo": "higiene",
+   "tema": "2 horas",
+   "consejo": "No dejes alimentos perecederos más de 2 horas a temperatura ambiente; enfría rápido lo que no se va a comer enseguida.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY032",
+   "tipo": "higiene",
+   "tema": "recalentar",
+   "consejo": "Recalienta una sola vez y a más de 70 °C.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY033",
+   "tipo": "conservacion",
+   "tema": "recongelar",
+   "consejo": "El manual dice que los alimentos se congelan una sola vez.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "matizar",
+   "nota": "Lo descongelado en la heladera se puede volver a congelar (pierde calidad); lo descongelado a temperatura ambiente o en agua no.",
+   "pais": "UY"
+  },
+  {
+   "id": "UY034",
+   "tipo": "higiene",
+   "tema": "alimentos de riesgo",
+   "consejo": "Salsas, cremas, mayonesa, rellenos, preparaciones con huevo o leche, carnes, pescados y comidas cocidas que se comen frías son los que más rápido se contaminan: siempre en frío.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY035",
+   "tipo": "higiene",
+   "tema": "enfermo no cocina",
+   "consejo": "Si tienes vómitos, diarrea, fiebre o heridas en las manos, no prepares comida para otros.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY036",
+   "tipo": "higiene",
+   "tema": "lavado de manos",
+   "consejo": "Lávate las manos antes y después de tocar alimentos, después de tocar crudos, ir al baño, tocar dinero, basura o la cara, fumar o comer: hasta el codo, con jabón y cepillando las uñas.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY037",
+   "tipo": "higiene",
+   "tema": "desinfectar verduras",
+   "consejo": "Lava frutas y verduras bajo el chorro y, las que se comen crudas, desinféctalas 5 minutos en agua con hipoclorito (1 cucharadita por litro) y enjuaga.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "matizar",
+   "nota": "Usa lavandina apta para desinfectar agua, sin perfume, y respeta la dilución de la etiqueta.",
+   "pais": "UY"
+  },
+  {
+   "id": "UY038",
+   "tipo": "higiene",
+   "tema": "agua no potable",
+   "consejo": "Para potabilizar agua: 1 gota de hipoclorito por litro y 30 minutos de reposo, o hervirla 3 minutos.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY039",
+   "tipo": "conservacion",
+   "tema": "heladera ordenada",
+   "consejo": "En la heladera guarda carnes, aves, pescados y huevos crudos abajo y tapados para que no goteen sobre lo cocido.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY040",
+   "tipo": "conservacion",
+   "tema": "latas abiertas",
+   "consejo": "No guardes una lata abierta en la heladera: pasa el contenido a un recipiente tapado.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY041",
+   "tipo": "conservacion",
+   "tema": "primero lo viejo",
+   "consejo": "En la alacena pon lo nuevo detrás de lo viejo y revisa las fechas.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY042",
+   "tipo": "higiene",
+   "tema": "tóxicos aparte",
+   "consejo": "Guarda detergentes e insecticidas lejos de los alimentos y nunca uses envases de comida para guardarlos (ni al revés).",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY043",
+   "tipo": "higiene",
+   "tema": "lavar utensilios",
+   "consejo": "Lava utensilios con detergente, enjuaga, desinfecta (agua a 80 °C 1 minuto o hipoclorito 1 cucharada en 5 litros, 5 minutos) y deja secar al aire, sin trapo.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY044",
+   "tipo": "higiene",
+   "tema": "mascotas",
+   "consejo": "No dejes que las mascotas entren a la zona donde preparas comida.",
+   "fuente": "«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)",
+   "valor": "matizar",
+   "nota": "Pensado para comercios; en casa, al menos mantenlas fuera de la mesada.",
+   "pais": "UY"
+  },
+  {
+   "id": "UY050",
+   "tipo": "infancia",
+   "tema": "merienda escolar",
+   "consejo": "La mejor merienda es una fruta de estación; otras buenas opciones son frutos secos sin sal, lácteos sin exceso de azúcar o grasa y preparaciones caseras.",
+   "fuente": "«Meriendas saludables», Ministerio de Salud Pública de Uruguay, Área Programática Nutrición",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY051",
+   "tipo": "cocina",
+   "tema": "repostería con aceite",
+   "consejo": "En tortas, galletitas y scones caseros usa aceite en lugar de manteca o margarina.",
+   "fuente": "«Meriendas saludables», Ministerio de Salud Pública de Uruguay, Área Programática Nutrición",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY052",
+   "tipo": "nutricion",
+   "tema": "pan integral",
+   "consejo": "Para refuerzos y sándwiches, prefiere pan integral.",
+   "fuente": "«Meriendas saludables», Ministerio de Salud Pública de Uruguay, Área Programática Nutrición",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY053",
+   "tipo": "infancia",
+   "tema": "agua en la escuela",
+   "consejo": "Que los niños tomen agua durante el horario escolar, sobre todo con calor o actividad física.",
+   "fuente": "«Meriendas saludables», Ministerio de Salud Pública de Uruguay, Área Programática Nutrición",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY054",
+   "tipo": "conservacion",
+   "tema": "galletitas en frasco",
+   "consejo": "Guarda galletitas, granola y mezclas de frutos secos en frasco de vidrio tapado en lugar seco y fresco.",
+   "fuente": "«Meriendas saludables», Ministerio de Salud Pública de Uruguay, Área Programática Nutrición",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY055",
+   "tipo": "cocina",
+   "tema": "fruta en masas",
+   "consejo": "Al agregar fruta picada a una masa de muffins, pásala antes por la harina para que no se vaya al fondo.",
+   "fuente": "«Meriendas saludables», Ministerio de Salud Pública de Uruguay, Área Programática Nutrición",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY056",
+   "tipo": "salud",
+   "tema": "sobrepeso infantil",
+   "consejo": "En Uruguay 1 de cada 10 niños pequeños y 1 de cada 3 adolescentes tienen sobrepeso u obesidad.",
+   "fuente": "«Meriendas saludables», Ministerio de Salud Pública de Uruguay, Área Programática Nutrición",
+   "valor": "matizar",
+   "nota": "Dato del folleto del MSP; para usarlo en la app conviene citar la cifra más reciente.",
+   "pais": "UY"
+  },
+  {
+   "id": "UY060",
+   "tipo": "conservacion",
+   "tema": "leche en polvo",
+   "consejo": "Para reconstituir leche en polvo: 100 g (10 cucharadas) en 1 litro de agua hervida y enfriada, agregada de a poco revolviendo; si no se usa enseguida, a la heladera, y al calentarla no hacerla hervir.",
+   "fuente": "«Recetario Cocina Uruguay», programa Cocina Uruguay, Intendencia de Montevideo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY061",
+   "tipo": "cocina",
+   "tema": "guisos variados",
+   "consejo": "En guisos de verduras y arroz se pueden cambiar las verduras según lo que haya en casa: lo importante es la variedad.",
+   "fuente": "«Recetario Cocina Uruguay», programa Cocina Uruguay, Intendencia de Montevideo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY062",
+   "tipo": "cocina",
+   "tema": "legumbres en remojo",
+   "consejo": "Remoja porotos 12 horas y lentejas un rato antes de cocinarlas: se cocinan más rápido y parejo.",
+   "fuente": "«Recetario Cocina Uruguay», programa Cocina Uruguay, Intendencia de Montevideo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY063",
+   "tipo": "cocina",
+   "tema": "sustituir verduras",
+   "consejo": "El relleno de espinaca de una polenta o tarta acepta acelga, brócoli, lechuga o puré de zapallo.",
+   "fuente": "«Recetario Cocina Uruguay», programa Cocina Uruguay, Intendencia de Montevideo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY070",
+   "tipo": "infancia",
+   "tema": "sin sal en menores de 3",
+   "consejo": "No agregues sal a las comidas de niños menores de 3 años; para el resto de la familia, sala al final y con moderación.",
+   "fuente": "«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)",
+   "valor": "matizar",
+   "nota": "Las guías internacionales (OMS, AAP) hablan de no agregar sal antes del año; después, poca. El libro es más estricto, cosa que no perjudica.",
+   "pais": "UY"
+  },
+  {
+   "id": "UY071",
+   "tipo": "cocina",
+   "tema": "hierbas en vez de sal",
+   "consejo": "Usa hierbas y especias para dar sabor y así poner menos sal.",
+   "fuente": "«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY072",
+   "tipo": "cocina",
+   "tema": "comida casera",
+   "consejo": "Cocinar en casa permite saber cuánta sal, azúcar y qué tipo de grasa lleva la comida; ningún producto envasado reemplaza a la comida casera.",
+   "fuente": "«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY073",
+   "tipo": "infancia",
+   "tema": "cocinar en familia",
+   "consejo": "Involucrar a niños y adolescentes en planificar y preparar comidas los motiva a probar alimentos y sabores nuevos.",
+   "fuente": "«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY074",
+   "tipo": "cocina",
+   "tema": "berenjena con sal",
+   "consejo": "Para dorar berenjena en láminas, ponles sal gruesa 10 minutos y sécalas con papel antes de cocinar.",
+   "fuente": "«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY075",
+   "tipo": "cocina",
+   "tema": "rebozado al horno",
+   "consejo": "Milanesas, croquetas y verduras rebozadas pueden hacerse al horno en asadera aceitada, dándolas vuelta; agrega salvado de avena al pan rallado para sumar fibra.",
+   "fuente": "«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY076",
+   "tipo": "cocina",
+   "tema": "bananas pasadas",
+   "consejo": "Las bananas muy maduras sirven para pan de banana o budines.",
+   "fuente": "«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY077",
+   "tipo": "cocina",
+   "tema": "desmoldar helados",
+   "consejo": "Para desmoldar helados caseros, pasa el molde unos segundos por agua caliente.",
+   "fuente": "«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY078",
+   "tipo": "cocina",
+   "tema": "scones tiernos",
+   "consejo": "Para scones tiernos, une los ingredientes sin amasar.",
+   "fuente": "«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY079",
+   "tipo": "cocina",
+   "tema": "legumbres en postres",
+   "consejo": "Los porotos negros procesados sirven de base para brownies con menos harina y más fibra.",
+   "fuente": "«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY090",
+   "tipo": "cocina",
+   "tema": "lavar quinoa",
+   "consejo": "Lava la quinoa bajo el chorro hasta que el agua salga transparente (quita el amargor) y cocínala con el doble de agua.",
+   "fuente": "«Libro de recetas del Concurso Nacional de Cocina 2024», Cocina Uruguay, Intendencia de Montevideo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY091",
+   "tipo": "cocina",
+   "tema": "huevo poché",
+   "consejo": "Para pochar huevos: agua apenas hirviendo con un chorro de vinagre, un remolino y el huevo al centro 3 minutos.",
+   "fuente": "«Libro de recetas del Concurso Nacional de Cocina 2024», Cocina Uruguay, Intendencia de Montevideo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY092",
+   "tipo": "cocina",
+   "tema": "berenjena sin fritura",
+   "consejo": "Las berenjenas en fetas quedan tiernas en plancha muy caliente salpicada con gotas de agua, sin freírlas.",
+   "fuente": "«Libro de recetas del Concurso Nacional de Cocina 2024», Cocina Uruguay, Intendencia de Montevideo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY093",
+   "tipo": "cocina",
+   "tema": "sofreír en agua",
+   "consejo": "Para bajar la grasa, la cebolla, el morrón y el puerro se pueden «sofreír» en agua hasta que estén tiernos.",
+   "fuente": "«Libro de recetas del Concurso Nacional de Cocina 2024», Cocina Uruguay, Intendencia de Montevideo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY094",
+   "tipo": "higiene",
+   "tema": "lavar huevos",
+   "consejo": "El libro indica lavar los huevos antes de usarlos.",
+   "fuente": "«Libro de recetas del Concurso Nacional de Cocina 2024», Cocina Uruguay, Intendencia de Montevideo",
+   "valor": "matizar",
+   "nota": "Lávalos justo antes de romperlos, nunca antes de guardarlos (el lavado quita la cutícula protectora).",
+   "pais": "UY"
+  },
+  {
+   "id": "UY095",
+   "tipo": "cocina",
+   "tema": "fondo de la sartén",
+   "consejo": "Después de dorar pollo o carne, cocina las verduras en la misma sartén sin lavarla para aprovechar el sabor.",
+   "fuente": "«Libro de recetas del Concurso Nacional de Cocina 2024», Cocina Uruguay, Intendencia de Montevideo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY096",
+   "tipo": "cocina",
+   "tema": "hojas de remolacha",
+   "consejo": "Las hojas y tallos de la remolacha se aprovechan como la acelga: en tartas, rellenos o salteados.",
+   "fuente": "«Libro de recetas del Concurso Nacional de Cocina 2024», Cocina Uruguay, Intendencia de Montevideo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UY097",
+   "tipo": "infancia",
+   "tema": "legumbres para niños",
+   "consejo": "Las hamburguesas o albóndigas de lentejas son una buena puerta de entrada para que niños que rechazan legumbres las coman.",
+   "fuente": "«Libro de recetas del Concurso Nacional de Cocina 2024», Cocina Uruguay, Intendencia de Montevideo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP01",
+   "tipo": "nutricion",
+   "tema": "pescado 2 veces",
+   "consejo": "Come pescado al menos 2 veces por semana y que una sea pescado graso de mar (guías europeas de prevención cardiovascular).",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP02",
+   "tipo": "nutricion",
+   "tema": "pescados azules",
+   "consejo": "Los pescados azules (sardina, salmón, anchoa, atún, palometa, burriqueta, trucha) son los que más omega 3 EPA y DHA aportan; los blancos (merluza, corvina, abadejo, lenguado, tilapia) aportan poco.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP03",
+   "tipo": "nutricion",
+   "tema": "cantidad semanal de omega 3",
+   "consejo": "Para cubrir el omega 3 marino mínimo de un adulto sano alcanzan por semana unos 50 g de sardina fresca, 100 g de salmón, 150 g de atún fresco o 300 g de palometa; con merluza o tilapia harían falta casi 2 kg. Con factores de riesgo cardiovascular, el doble.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "Tabla de A. González Barnech (2016) basada en FAO/FINUT y FESNAD.",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP04",
+   "tipo": "nutricion",
+   "tema": "requerimientos EPA+DHA",
+   "consejo": "Mínimos diarios de EPA+DHA: 250 mg en adultos sanos, 500 mg o más con factores de riesgo cardiovascular, 300 mg de DHA en embarazo y lactancia y 150 mg de DHA en niños.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP05",
+   "tipo": "nutricion",
+   "tema": "grasa del pescado azul",
+   "consejo": "En los pescados azules come también la grasita bajo la piel que queda al cocinarlos: ahí está el omega 3.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP06",
+   "tipo": "nutricion",
+   "tema": "omega 3 vegetal",
+   "consejo": "El omega 3 de semillas y aceites vegetales (ALA) se convierte poco en EPA y DHA; el pescado los aporta directamente.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP07",
+   "tipo": "salud",
+   "tema": "suplementos vs pescado",
+   "consejo": "No hay evidencia suficiente de que un suplemento de omega 3 dé los mismos beneficios que comer pescado.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP08",
+   "tipo": "nutricion",
+   "tema": "sustituir carne roja",
+   "consejo": "El pescado tiene poca grasa saturada: es un buen reemplazo de carnes rojas y embutidos en la semana.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP09",
+   "tipo": "nutricion",
+   "tema": "pescado congelado",
+   "consejo": "El pescado congelado conserva los nutrientes del fresco; solo pierde algo de textura y agua.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP10",
+   "tipo": "nutricion",
+   "tema": "pescado en lata",
+   "consejo": "El pescado en lata mantiene proteína y grasas del fresco; tiene más sal (compara etiquetas). La sardina en lata con espinas blandas aporta calcio extra. Es mejor opción que fiambres para un sándwich.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP11",
+   "tipo": "salud",
+   "tema": "mercurio",
+   "consejo": "Alterna especies durante la semana; embarazadas y niños: pescados grandes (pez espada, tiburón, caballa, atún grande) como máximo una vez por semana.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "matizar",
+   "nota": "La FDA/EPA es más estricta: en embarazo y niños evitar pez espada, tiburón y caballa real, y preferir especies pequeñas.",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP12",
+   "tipo": "higiene",
+   "tema": "marea roja",
+   "consejo": "Con alerta de marea roja no comas mejillones, almejas ni berberechos: la toxina no se destruye al cocinar y no se ve. El pescado, calamar y camarón sí se pueden comer. En Uruguay, ante síntomas, llamar al CIAT (1722).",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP13",
+   "tipo": "compra",
+   "tema": "pescado fresco entero",
+   "consejo": "Pescado entero fresco: olor suave a mar o algas, cuerpo brillante, piel firme y elástica, ojos saltones, agallas húmedas y panza no hinchada.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP14",
+   "tipo": "compra",
+   "tema": "pescado en cortes",
+   "consejo": "En postas y filetes la carne debe ser firme y clara, sin zonas oscuras junto al espinazo, y la pared de la panza nunca roja u oscura.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP15",
+   "tipo": "conservacion",
+   "tema": "congelar pescado",
+   "consejo": "Congela el pescado fresco (nunca uno ya descongelado) en porciones o filetes planos con separadores, bien envuelto o en recipiente hermético.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP16",
+   "tipo": "conservacion",
+   "tema": "descongelar pescado",
+   "consejo": "Descongela el pescado en la heladera de un día para otro, sobre una rejilla para que escurra; para horno, cazuela o rellenos se puede cocinar directamente congelado.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP17",
+   "tipo": "cocina",
+   "tema": "punto del pescado",
+   "consejo": "El pescado está listo cuando la carne se separa con un tenedor; no lo sobrecocines.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP18",
+   "tipo": "cocina",
+   "tema": "pescado a la parrilla",
+   "consejo": "A la parrilla, el pescado entero va abierto por la panza, con escamas hacia abajo, a unos 20 cm de la brasa y sin darlo vuelta.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP19",
+   "tipo": "higiene",
+   "tema": "pescado crudo",
+   "consejo": "Para comerlo crudo (ceviche, sushi, carpaccio), el pescado debe estar absolutamente fresco.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "matizar",
+   "nota": "Además conviene que haya estado congelado (−20 °C por 24 h o más) para eliminar parásitos como el anisakis; el limón no los mata.",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP20",
+   "tipo": "infancia",
+   "tema": "pescado en niños",
+   "consejo": "Ofrece pescado desde los 6 meses: retrasarlo no previene la alergia y puede aumentarla. Empieza con pescados magros de sabor suave y en porciones sin espinas.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "Coincide con la Guía de alimentación complementaria del MSP (2017).",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP21",
+   "tipo": "infancia",
+   "tema": "aceptación del pescado",
+   "consejo": "Para que los niños acepten el pescado: que lo vean en la mesa familiar, ofrécelo al principio de la comida en porciones chicas y en formatos conocidos (milanesas al horno, croquetas, tortas, empanadas).",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP22",
+   "tipo": "cocina",
+   "tema": "caldo de pescado",
+   "consejo": "Prepara caldo de pescado con cabeza, cola y espinazo y congélalo: sirve de base para salsas y sopas.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP23",
+   "tipo": "cocina",
+   "tema": "pescado según grasa",
+   "consejo": "Si no consigues el pescado de una receta, reemplázalo por otro de grasa parecida (magro: merluza, corvina, lenguado; graso: atún, salmón, lisa).",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP24",
+   "tipo": "cocina",
+   "tema": "perejil",
+   "consejo": "Corta el perejil con tijera en lugar de picarlo para no aplastar la hoja.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "UYP25",
+   "tipo": "compra",
+   "tema": "pangasius",
+   "consejo": "El pangasius importado tiene controles sanitarios y es seguro; si te lo venden con otro nombre es fraude.",
+   "fuente": "«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (Uruguay, 2018)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "UY"
+  },
+  {
+   "id": "VN001",
+   "tipo": "compra",
+   "tema": "lista de compras",
+   "consejo": "Revisa lo que ya tienes en casa y compra solo lo que falta con una lista: ahorra dinero y evita desperdicio.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Recomendaciones de alimentación",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN002",
+   "tipo": "compra",
+   "tema": "frutas y verduras de temporada",
+   "consejo": "Compra frutas y verduras de temporada en ferias o mercados: están más frescas y más baratas.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Recomendaciones de alimentación",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN003",
+   "tipo": "compra",
+   "tema": "fecha de vencimiento",
+   "consejo": "Al comprar, revisa que el producto no esté por vencer, que las frutas no estén pasadas y que los envases no estén rotos ni las latas golpeadas u oxidadas.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Recomendaciones de alimentación",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN004",
+   "tipo": "higiene",
+   "tema": "lavado de vegetales",
+   "consejo": "Lava bien frutas, verduras y tubérculos, sobre todo los que se comen crudos.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Recomendaciones de alimentación",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN005",
+   "tipo": "conservacion",
+   "tema": "congelar verduras",
+   "consejo": "Las verduras y tubérculos se pueden pelar, cortar y congelar: ahorra tiempo y evita que se echen a perder.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Recomendaciones de alimentación",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN006",
+   "tipo": "conservacion",
+   "tema": "almacenamiento",
+   "consejo": "Guarda cada alimento donde corresponde (alacena, heladera o freezer) y bien tapado; así se pierde menos.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Recomendaciones de alimentación",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN007",
+   "tipo": "higiene",
+   "tema": "lavado de manos",
+   "consejo": "Lávate las manos con agua y jabón antes de cocinar y cada vez que cambies de tarea.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Al cocinar los alimentos",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN008",
+   "tipo": "higiene",
+   "tema": "contaminación cruzada",
+   "consejo": "No cortes alimentos cocidos en la misma tabla o plato donde cortaste alimentos crudos sin lavarlos antes (contaminación cruzada).",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Al cocinar los alimentos",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN009",
+   "tipo": "higiene",
+   "tema": "recalentar",
+   "consejo": "Recalienta solo la porción que vas a comer y una sola vez; recalentar varias veces favorece la contaminación.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Al cocinar los alimentos",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN010",
+   "tipo": "conservacion",
+   "tema": "restos y compost",
+   "consejo": "Las cáscaras, la borra de café y los restos de comida sirven para hacer compost para la huerta.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Recomendaciones de alimentación",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN011",
+   "tipo": "nutricion",
+   "tema": "maíz pilado",
+   "consejo": "La arepa de maíz pilado (molido en casa) tiene más fibra que la de harina precocida.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Arepa de maíz pilao",
+   "valor": "matizar",
+   "nota": "Es más fibra que la harina precocida, pero el pilado quita parte de la cáscara: la diferencia es moderada.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN012",
+   "tipo": "cocina",
+   "tema": "arepa",
+   "consejo": "Asa las arepas en budare o plancha con poco aceite en lugar de freírlas: la harina de maíz ya es muy energética y la fritura suma muchas calorías.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Arepas modernas",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN013",
+   "tipo": "infancia",
+   "tema": "arepas de colores",
+   "consejo": "Teñir la masa de arepa con jugo de remolacha, espinaca o zanahoria la hace más atractiva para niños y suma algo de verdura.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Arepas de colores",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN014",
+   "tipo": "salud",
+   "tema": "avena y glucemia",
+   "consejo": "Sumar avena a la masa aporta fibra soluble, que ayuda a moderar la subida de glucosa después de comer; útil para personas con diabetes.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Arepas integrales",
+   "valor": "matizar",
+   "nota": "El beta-glucano de la avena sí mejora la respuesta glucémica, pero 1 cucharada por receta aporta poco: el efecto depende de la cantidad.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN015",
+   "tipo": "nutricion",
+   "tema": "batata",
+   "consejo": "La batata aporta potasio, útil en una dieta para la presión arterial.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Arepas de batata",
+   "valor": "matizar",
+   "nota": "Aporta potasio en cantidad moderada (unos 340 mg/100 g); no reemplaza el tratamiento de la hipertensión.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN016",
+   "tipo": "nutricion",
+   "tema": "harina de maíz enriquecida",
+   "consejo": "La harina de maíz precocida venezolana viene enriquecida por ley con vitamina A, B1, B2 y niacina.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Polenta de pollo",
+   "valor": "matizar",
+   "nota": "Vale para Venezuela; en otros países revisa la etiqueta.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN017",
+   "tipo": "cocina",
+   "tema": "cachapas",
+   "consejo": "Al preparar cachapas no licúes de más el maíz: conserva textura y algo de fibra.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Cachapas",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN018",
+   "tipo": "cocina",
+   "tema": "hojas de maíz",
+   "consejo": "Lava bien las hojas de maíz antes de usarlas para envolver: suelen traer tierra o insectos.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Bollitos",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN019",
+   "tipo": "cocina",
+   "tema": "empanadas",
+   "consejo": "Las empanadas horneadas tienen mucha menos grasa que las fritas.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Empanadas",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN020",
+   "tipo": "infancia",
+   "tema": "verduras escondidas",
+   "consejo": "Mezclar verduras picadas en guisos de carne o pollo ayuda a que los niños las acepten.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Pollo mechado",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN021",
+   "tipo": "nutricion",
+   "tema": "yogur vs mayonesa",
+   "consejo": "Para aderezar, el yogur natural tiene mucha menos grasa que la mayonesa y aporta calcio.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Rellenos",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN022",
+   "tipo": "nutricion",
+   "tema": "aguacate",
+   "consejo": "La grasa del aguacate es mayormente insaturada y ayuda a mantener bajo el colesterol LDL cuando reemplaza grasas saturadas.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Rellenos",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN023",
+   "tipo": "nutricion",
+   "tema": "hierro y vitamina C",
+   "consejo": "Acompaña las carnes, legumbres y granos con fruta cítrica o jugo de cítricos: la vitamina C mejora la absorción del hierro.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Carne mechada, quinchoncho",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN024",
+   "tipo": "salud",
+   "tema": "carne molida",
+   "consejo": "La carne molida es una buena opción de proteína para personas con dificultad para masticar.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Carne molida",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN025",
+   "tipo": "cocina",
+   "tema": "grasa visible",
+   "consejo": "Retira la grasa visible de las carnes (pernil, res) antes de cocinarlas.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Pernil",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN026",
+   "tipo": "nutricion",
+   "tema": "huevo entero",
+   "consejo": "Conviene comer el huevo entero: la clara aporta proteína y la yema vitaminas, minerales y colina.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Perico",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN027",
+   "tipo": "salud",
+   "tema": "carnes rojas",
+   "consejo": "Limita la carne roja a unas 2 veces por semana y quítale la grasa visible.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Migas heroicas",
+   "valor": "matizar",
+   "nota": "Las guías actuales hablan de limitar a unos 350-500 g de carne roja cocida por semana y evitar las procesadas.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN028",
+   "tipo": "cocina",
+   "tema": "piel del pollo",
+   "consejo": "Quita la piel del pollo antes de cocinarlo: ahí está la mayor parte de su grasa saturada.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Serpentina de pollo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN029",
+   "tipo": "nutricion",
+   "tema": "zinc en carne",
+   "consejo": "La carne roja aporta zinc, que participa en el crecimiento y el sistema inmune.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Asado negro",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN030",
+   "tipo": "conservacion",
+   "tema": "congelar carnes",
+   "consejo": "La carne de res y de pollo se conserva hasta unos 3 meses en el freezer bien envuelta.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Pollo en salsa de ajoporro",
+   "valor": "matizar",
+   "nota": "A −18 °C la carne sigue siendo segura más tiempo; los 3 meses son para calidad (en pollo crudo entero hasta 12 meses).",
+   "pais": "VE"
+  },
+  {
+   "id": "VN031",
+   "tipo": "cocina",
+   "tema": "enharinado",
+   "consejo": "Empanizar la carne la protege del calor directo.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Milanesa de res",
+   "valor": "matizar",
+   "nota": "La protección de vitaminas que menciona el libro no está demostrada; además el empanizado suma calorías.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN032",
+   "tipo": "nutricion",
+   "tema": "pescado azul",
+   "consejo": "Come pescado al menos 2 veces por semana, idealmente pescado azul como la sardina, que es barato y rico en omega 3.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Ceviche de sardinas",
+   "valor": "matizar",
+   "nota": "La recomendación de 2 veces por semana es correcta; el libro dice que reduce el riesgo de infarto un 55 %, cifra sin respaldo.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN033",
+   "tipo": "conservacion",
+   "tema": "sardinas congeladas",
+   "consejo": "Las sardinas frescas se pueden congelar; consúmelas antes de unos 60 días.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Sardinas",
+   "valor": "matizar",
+   "nota": "Los pescados grasos pierden calidad antes en el freezer: 2 a 3 meses es lo habitual.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN034",
+   "tipo": "compra",
+   "tema": "pescado fresco",
+   "consejo": "Pescado fresco: escamas firmes, olor a mar, piel brillante y húmeda, ojos saltones y brillantes.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Pescados",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN035",
+   "tipo": "conservacion",
+   "tema": "camarones",
+   "consejo": "Los camarones duran muy poco: guárdalos en el freezer y, una vez cocidos, cómelos enseguida o refrigéralos máximo 3 días.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Camarones",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN036",
+   "tipo": "cocina",
+   "tema": "tripa e perla",
+   "consejo": "Al limpiar la tripa ’e perla quita las membranas oscuras de los bordes, porque pueden caer mal.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Tripa 'e perla",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN037",
+   "tipo": "cocina",
+   "tema": "cocción del pescado",
+   "consejo": "Cocina el pescado a la plancha, al horno o al vapor para no sumarle grasa.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Corbullón de pescado",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN038",
+   "tipo": "nutricion",
+   "tema": "pescado fresco vs lata",
+   "consejo": "Prefiere el pescado fresco a los enlatados.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Pescados",
+   "valor": "matizar",
+   "nota": "El enlatado al natural también es buena opción; lo que conviene vigilar es la sal y el aceite de la conserva.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN039",
+   "tipo": "salud",
+   "tema": "mariscos y colesterol",
+   "consejo": "El libro recomienda comer mariscos solo de vez en cuando por su colesterol.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Mariscos",
+   "valor": "matizar",
+   "nota": "El colesterol de los mariscos influye poco en el de la sangre; las guías actuales no los restringen salvo indicación médica.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN040",
+   "tipo": "infancia",
+   "tema": "pescados en bebés",
+   "consejo": "El libro dice introducir pescados y mariscos en niños recién después de los 2 años.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Mariscos",
+   "valor": "no_usar",
+   "nota": "Desactualizado: las guías actuales (OMS, AAP) indican introducir pescado y otros alérgenos desde los 6 meses, de a uno y bien cocidos.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN041",
+   "tipo": "nutricion",
+   "tema": "mariscos magros",
+   "consejo": "Los mariscos son magros y muy proteicos, útiles para comidas saciantes con pocas calorías.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Salpicón cumanés",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN042",
+   "tipo": "nutricion",
+   "tema": "legumbre + cereal",
+   "consejo": "Legumbres (caraotas, frijoles) combinadas con un cereal (arroz o maíz) dan una proteína completa; no hace falta agregar carne.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Palo a pique, croquetas de frijol",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN043",
+   "tipo": "cocina",
+   "tema": "desgrasar caldos",
+   "consejo": "Deja reposar la sopa o el caldo y retira la capa de grasa de arriba antes de servir.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Hervido de res",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN044",
+   "tipo": "salud",
+   "tema": "caldo de hueso",
+   "consejo": "El libro dice que el caldo de hueso, por su colágeno, ayuda en la artritis.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Hervido",
+   "valor": "no_usar",
+   "nota": "No hay evidencia de que el colágeno del caldo mejore la artritis.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN045",
+   "tipo": "nutricion",
+   "tema": "tubérculos",
+   "consejo": "Comer más tubérculos (ñame, ocumo, yuca, batata) y menos harinas refinadas es una forma sana de obtener energía.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Hervido barcelonés",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN046",
+   "tipo": "nutricion",
+   "tema": "frijoles y hierro",
+   "consejo": "Los frijoles son una de las mejores fuentes de hierro y folato para quien no come carne; aprovéchalos con cítricos.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Minestrone de frijol bayo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN047",
+   "tipo": "salud",
+   "tema": "frijol en el embarazo",
+   "consejo": "Las legumbres aportan folato, importante en el embarazo.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Ensalada solar",
+   "valor": "matizar",
+   "nota": "El folato de los alimentos ayuda, pero en el embarazo se indica además ácido fólico en suplemento.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN048",
+   "tipo": "salud",
+   "tema": "ajoporro y presión",
+   "consejo": "El libro dice que el ajoporro baja la presión arterial.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Sancocho de pescado",
+   "valor": "no_usar",
+   "nota": "Sin evidencia clínica en humanos.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN049",
+   "tipo": "nutricion",
+   "tema": "tubérculos frescos",
+   "consejo": "Elige tubérculos de aspecto fresco: los viejos quedan duros al cocinarlos.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Puré de batata",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN050",
+   "tipo": "cocina",
+   "tema": "cocción de verduras",
+   "consejo": "Cocina las verduras tapadas y con poca agua para no pasarlas y perder menos vitaminas.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Ensalada de remolacha",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN051",
+   "tipo": "cocina",
+   "tema": "berenjena",
+   "consejo": "La berenjena se come siempre cocida.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Dulce berenjón",
+   "valor": "matizar",
+   "nota": "Cruda tiene algo de solanina y es difícil de digerir; cocida no hay problema.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN052",
+   "tipo": "salud",
+   "tema": "berenjena y cáncer",
+   "consejo": "El libro dice que cambiar la pasta por berenjena previene el cáncer y baja el colesterol.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Pasticho de berenjenas",
+   "valor": "no_usar",
+   "nota": "Exagerado: cambiar pasta por berenjena baja las calorías del plato, pero no hay evidencia de esos efectos.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN053",
+   "tipo": "salud",
+   "tema": "ajo y Alzheimer",
+   "consejo": "El libro dice que el ajo reduce el riesgo de Alzheimer.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Pescado al ajillo",
+   "valor": "no_usar",
+   "nota": "Sin evidencia en humanos.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN054",
+   "tipo": "salud",
+   "tema": "espinaca y Alzheimer",
+   "consejo": "El libro dice que el folato de la espinaca reduce el Alzheimer.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Risotto con espinaca",
+   "valor": "no_usar",
+   "nota": "Sin evidencia sólida.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN055",
+   "tipo": "cocina",
+   "tema": "dejar la cáscara",
+   "consejo": "Para sumar fibra, deja la cáscara de la papa (bien lavada).",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Torticas de vegetales",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN056",
+   "tipo": "cocina",
+   "tema": "sofrito",
+   "consejo": "El sofrito de aliños criollos (ají dulce, cebolla, pimentón, ajo) permite usar menos sal.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Todo el libro",
+   "valor": "matizar",
+   "nota": "Es una deducción de PandarIA del enfoque del libro («sal en poca cantidad» en todas las recetas).",
+   "pais": "VE"
+  },
+  {
+   "id": "VN057",
+   "tipo": "cocina",
+   "tema": "albahaca",
+   "consejo": "Puedes conservar albahaca en aceite en la heladera.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Pasta con pesto",
+   "valor": "matizar",
+   "nota": "Hierbas frescas en aceite tienen riesgo de botulismo: guárdalas en la heladera y úsalas en 4 días, o congélalas.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN058",
+   "tipo": "nutricion",
+   "tema": "vitamina C",
+   "consejo": "Además de los cítricos, la guayaba, el brócoli y la coliflor son muy buenas fuentes de vitamina C.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Pollo catedral, jugos",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN059",
+   "tipo": "nutricion",
+   "tema": "fibra remolacha",
+   "consejo": "La remolacha aporta fibra soluble e insoluble.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Ensalada aires de junio",
+   "valor": "matizar",
+   "nota": "Aporta unos 2,8 g de fibra/100 g: es moderada, no alta.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN060",
+   "tipo": "salud",
+   "tema": "depurativo",
+   "consejo": "El libro llama «depurativa» a una ensalada por su potasio.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Ensalada catedral",
+   "valor": "no_usar",
+   "nota": "El concepto de alimentos depurativos no tiene base; el potasio sí es útil en la dieta.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN061",
+   "tipo": "nutricion",
+   "tema": "crudo vs cocido",
+   "consejo": "Come parte de las frutas y verduras crudas: la cocción reduce algunas vitaminas.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Ensalada tropical",
+   "valor": "matizar",
+   "nota": "Algunos nutrientes (licopeno del tomate, betacaroteno) se absorben mejor cocidos; lo ideal es combinar.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN062",
+   "tipo": "nutricion",
+   "tema": "plátano verde",
+   "consejo": "El plátano verde sube la glucosa más lento que el maduro (tiene almidón resistente).",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Plátano verde con vegetales",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN063",
+   "tipo": "nutricion",
+   "tema": "plátano y hierro",
+   "consejo": "El libro dice que el plátano es rico en hierro.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Tambores de plátano",
+   "valor": "no_usar",
+   "nota": "Falso: el plátano tiene poco hierro (unos 0,6 mg/100 g).",
+   "pais": "VE"
+  },
+  {
+   "id": "VN064",
+   "tipo": "deporte",
+   "tema": "carga de carbohidratos",
+   "consejo": "El plátano es una buena fuente de carbohidratos antes de entrenamientos largos.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Plátano al caramelo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN065",
+   "tipo": "nutricion",
+   "tema": "sin gluten",
+   "consejo": "Yuca, plátano, arepa de maíz y casabe no tienen gluten.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Yuca con mojito",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN066",
+   "tipo": "nutricion",
+   "tema": "casabe",
+   "consejo": "El casabe reemplaza bien a la arepa o al pan como acompañante.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Casabe",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN067",
+   "tipo": "nutricion",
+   "tema": "jugos sin azúcar",
+   "consejo": "Los jugos de fruta natural no necesitan azúcar; reduce de a poco el papelón o el azúcar que agregas.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Jugo de auyama",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN068",
+   "tipo": "nutricion",
+   "tema": "papelón es azúcar",
+   "consejo": "El papelón (panela) es azúcar igual que el blanco: úsalo con moderación.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Sensación Los Roques",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN069",
+   "tipo": "nutricion",
+   "tema": "jugos industriales",
+   "consejo": "Evita jugos envasados y refrescos: son una fuente importante de azúcar agregado.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Islas del Caribe",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN070",
+   "tipo": "nutricion",
+   "tema": "jugo recién hecho",
+   "consejo": "Bebe el jugo recién hecho para aprovechar sus vitaminas.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Especial rumba Choroní",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN071",
+   "tipo": "infancia",
+   "tema": "cítricos en bebés",
+   "consejo": "El libro dice dar cítricos a los bebés recién después del año.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Nevada refrescante",
+   "valor": "no_usar",
+   "nota": "No hay base para esa espera; los cítricos se pueden ofrecer desde los 6 meses. Lo que se evita antes del año es el jugo (mejor la fruta entera).",
+   "pais": "VE"
+  },
+  {
+   "id": "VN072",
+   "tipo": "infancia",
+   "tema": "arroz en bebés",
+   "consejo": "El arroz se puede dar desde los 6 meses como complemento de la lactancia.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Arroz guariqueño",
+   "valor": "matizar",
+   "nota": "Sí, pero variando cereales: no usar arroz como único cereal por su contenido de arsénico.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN073",
+   "tipo": "nutricion",
+   "tema": "coco",
+   "consejo": "El coco tiene bastante grasa saturada; cómelo con moderación.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Cocada",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN074",
+   "tipo": "salud",
+   "tema": "infusiones",
+   "consejo": "Las infusiones sin azúcar son una alternativa sin calorías a las bebidas azucaradas.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Infusiones",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN075",
+   "tipo": "salud",
+   "tema": "té verde",
+   "consejo": "El libro dice que el té verde quita la retención de líquidos y la diarrea.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Té verde",
+   "valor": "no_usar",
+   "nota": "Sin evidencia sólida.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN076",
+   "tipo": "salud",
+   "tema": "mastranto",
+   "consejo": "El libro dice que el mastranto elimina parásitos.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Infusión llanos de Guárico",
+   "valor": "no_usar",
+   "nota": "Sin evidencia; los parásitos se tratan con medicación indicada por un médico.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN077",
+   "tipo": "salud",
+   "tema": "flor de Jamaica",
+   "consejo": "La infusión de flor de Jamaica puede ayudar a bajar un poco la presión arterial.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Infusión Venezuela Nutritiva",
+   "valor": "matizar",
+   "nota": "Hay ensayos con efecto pequeño; el libro lo plantea como prevención cardíaca general.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN078",
+   "tipo": "nutricion",
+   "tema": "dulces típicos",
+   "consejo": "Los dulces criollos (dulce de lechosa, jalea de mango) son casi puro azúcar: sírvelos en porciones pequeñas.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Dulce de lechosa",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN079",
+   "tipo": "cocina",
+   "tema": "tortas con verduras",
+   "consejo": "Agrega frutas o verduras (auyama, zanahoria) a tortas y galletas para sumar fibra y humedad.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Torta de auyama",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN080",
+   "tipo": "cocina",
+   "tema": "gelatina sin sabor",
+   "consejo": "Para postres, usa gelatina sin sabor en láminas o polvo en lugar de gelatina saborizada: no tiene azúcar ni colorantes.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Mousse de limón",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN081",
+   "tipo": "infancia",
+   "tema": "cocinar con niños",
+   "consejo": "Cocinar con los niños (pinchos de frutas, ensaladas) ayuda a que acepten frutas y verduras.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Pinchos de frutas",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN082",
+   "tipo": "nutricion",
+   "tema": "porciones del pabellón",
+   "consejo": "Un plato con arroz, caraotas y plátano junta tres fuentes de carbohidratos: cuida el tamaño de la porción.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Pabellón criollo",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN083",
+   "tipo": "nutricion",
+   "tema": "avena en galletas",
+   "consejo": "Las galletas de avena sin azúcar agregado son mejor opción de merienda.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Galletas de avena",
+   "valor": "matizar",
+   "nota": "El libro las recomienda a diabéticos; igual suman carbohidratos y hay que contar la porción.",
+   "pais": "VE"
+  },
+  {
+   "id": "VN084",
+   "tipo": "cocina",
+   "tema": "aprovechar cáscaras",
+   "consejo": "La cáscara de piña sirve para infusiones o chicha, y luego para compost.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Infusión de piña",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VN085",
+   "tipo": "nutricion",
+   "tema": "pepino",
+   "consejo": "El pepino es casi todo agua: suma a la hidratación.",
+   "fuente": "«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición (Venezuela, 2016) · Ensalada sorpresa",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  }
+ ]
+}
