@@ -15,6 +15,15 @@ try{ w.eval(`deleteRoutineAsk('rx'); deleteRoutineAsk('rx'); deleteRoutine('rx')
 await espera(200);
 ok('Archivar una rutina que ya se eliminó no da error', !fallo && !errs.length, fallo || errs.join(' | '));
 ok('La rutina y sus entrenos quedan eliminados', w.eval(`!findR('rx') && !S.sessions.some(s=>s.routineId==='rx')`));
+// Tanda 2: una hoja del editor (descanso de una serie) que se pulsa cuando el editor ya se cerró daba error en edDirty
+let f2 = null;
+try{ w.eval(`MODALS.length=0; renderModals(); LAYERS.length=0; openEditor({id:'e1',name:'E',items:[{uid:'u1',exId:Object.keys(EX)[0],sets:[{t:'n',reps:10,kg:20}],rest:90}]},true); A.edSetRest('u1|0');`);
+  await espera(50);
+  const bs = [...w.document.querySelectorAll('#modals .scrim:last-child [data-a="cbm"]')];
+  w.eval(`LAYERS.length=0; renderLayers();`);
+  if (bs[2]) bs[2].dispatchEvent(new w.MouseEvent('click', {bubbles: true}));
+  await espera(300); }catch(e){ f2 = String(e.message || e); }
+ok('Cambiar el descanso desde una hoja con el editor ya cerrado no da error', !f2 && !errs.length, f2 || errs.join(' | '));
 console.log(res.join('\n'));
 console.log(mal ? `✗ ${mal} fallos` : '✓ Todo correcto');
 process.exit(0);

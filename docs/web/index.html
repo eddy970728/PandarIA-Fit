@@ -6661,8 +6661,9 @@ A.edMethod=v=>{ const p=edP(), d=p.draft; d.method=METODOS[v]?v:null; const prem
 function metodoBanner(r){ const m=r&&METODOS[r.method]; if (!m) return '';
   return `<div class="banner"><span class="ic">${I('layers',20)}</span><div class="grow sm"><b>${esc(metName(r.method))}</b> · ${esc(tx(m.g,m.gen))}</div></div>`; }
 function openEditor(draft,isNew){ openLayer('editor',{draft,isNew,dirty:isNew?false:false,key:draft.id}); }
-function edP(){ return LAYERS[LAYERS.length-1].p; }
-function edDirty(){ edP().dirty=true; }
+// 1.12: el editor puede no estar arriba (una hoja o un aviso que se cierra con retraso, o el editor ya cerrado): se busca la capa del editor
+function edP(){ for (let i=LAYERS.length-1;i>=0;i--) if (LAYERS[i].t==='editor') return LAYERS[i].p; const t=LAYERS[LAYERS.length-1]; return t?t.p:{draft:{items:[]}}; }
+function edDirty(){ const p=edP(); if (p) p.dirty=true; }
 SCREENS.editor = p => {
   const r=p.draft;
   let b=`<div class="field"><label>Nombre de la rutina</label><input class="inp" value="${esc(r.name)}" data-in="edName" maxlength="60"></div>
