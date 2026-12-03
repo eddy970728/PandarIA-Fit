@@ -425,6 +425,18 @@ IT32|Trucha al horno con grapa y romero|trota alla grappa|preparado|2|15241:550,
 IT33|Corvina al horno con morrones|corvina entera rellena de morrón|preparado|2|15020:550,11821:150,04053:27,02047:2|1 porción:364
 IT34|Stocco a la mammolesa|bacalao seco con repollo y tomate (Calabria)|preparado|4|15015:500,11282:220,11821:150,11215:6,02027:2,02028:7,11529:400,11109:500,04053:27,02047:3|1 porción:454
 IT37|Pollo a la cacciatora|pollo al vino blanco con verduras|preparado|4|05094:700,20081:20,11529:300,14106:200,11143:40,11215:6,11124:140,11282:220,04053:41,02047:4|1 porción:418
+IT38|Pollo al horno con verduras y vino blanco|pollo a la cazuela al horno|preparado|4|05062:400,05094:300,11529:270,11282:220,11821:75,11124:70,14106:240,04053:27,02004:1,02047:3|1 porción:402
+IT39|Torta de puerros ligur|torta di porri con papa|preparado|6|20081:250,01123:50,04053:10,11246:600,11352:170,01032:20,04053:27,02047:4|1 porción:188
+IT40|Tarta de puerros y panceta|tarta cremosa de puerro|preparado|8|20081:240,02047:3,01001:110,01123:50,11246:450,10860:100,01001:75,20081:30,01123:100,01077:490,01032:45,01123:25|1 porción:215
+IT41|Torta pascualina ligur|torta pasqualina de acelga y quesillo con huevos enteros|preparado|10|20081:1000,04053:54,11147:1000,11282:55,01036:500,01032:100,01123:200,04053:27,02047:6|1 porción:294
+IT42|Pascualina de espinaca y acelga|pascualina uruguaya con huevos|preparado|8|20081:270,02047:5,04060:92,11457:600,11147:400,11282:200,01032:45,01123:300|1 porción:239
+IT43|Peperonata sencilla|morrones guisados con tomate|preparado|4|11821:150,11333:150,11282:110,11529:240,11215:3,04053:41,02027:1,02047:2|1 porción:174
+IT44|Peperonata de verduras|peperonata con berenjena y zucchini|preparado|6|11821:300,11333:150,11209:250,11529:120,11124:70,11282:110,11477:200,04053:41,02047:3|1 porción:207
+IT45|Papas nuevas salteadas con romero|patate al rosmarino|preparado|3|11352:500,11215:6,01001:15,04053:14,02047:3|1 porción:179
+IT46|Papas gratinadas al parmesano|gratin de papa con crema y huevo|preparado|6|11352:600,01032:100,01053:100,01001:100,01123:100,02047:2|1 porción:167
+IT47|Papas rösti al horno|tortitas de papa rallada|preparado|3|11352:500,20081:16,04053:14,02047:2|1 porción:177
+IT48|Giardiniera|escabeche de verduras en vinagre|preparado|20|02053:200,19335:50,04060:100,11135:600,11291:300,11205:600,11124:300,11564:300,11821:150,11333:150,11821:150,02047:10|1 porción:146
+IT49|Croquetas de berenjena|polpette di melanzane|preparado|6|11209:2000,11246:100,10860:100,04053:41,01032:150,01123:100,18079:150,11297:4,02047:4|1 porción:442
 MX01|Tacos de bistec|tacos de res,tacos de carne asada|preparado|4|18363:120,23592:240,11282:40,11165:6,09159:20,06164:60|1 porción:122
 MX02|Frijoles de la olla|frijoles de olla,frijoles pintos|preparado|6|16043:800,11282:80,11215:8,02047:6,14411:200|1 porción:182
 MX03|Arroz rojo mexicano|arroz a la mexicana,arroz rojo|preparado|6|20044:300,11529:200,11282:60,11215:8,04060:30,06194:600,11305:80,11124:80,02047:4|1 porción:227
