@@ -11400,7 +11400,7 @@ function bubVisible(){ if (S.settings.burbuja===false || !S.settings.onboarded) 
   return !(top&&BUB_OCULTA.includes(top.t)); }
 function bubPos(b){ const P=S.settings.bubPos||{l:0,y:.62}; const H=innerHeight, W=Math.min(innerWidth,9999);
   const y=Math.max(70,Math.min(H-150,P.y*H)), k=y+'|'+P.l+'|'+innerWidth; if (b.dataset.pos===k) return; b.dataset.pos=k; // 1.10.1: sin tocar el estilo si no cambió (cada pantalla lo llamaba)
-  const ap=document.getElementById('app'), m=ap?Math.max(0,Math.round(ap.getBoundingClientRect().left)):0; b.style.top=y+'px'; b.style.left=P.l?(m+6)+'px':''; b.style.right=P.l?'':(m+6)+'px'; b.classList.toggle('izq',!!P.l); void W; }
+  const m=Math.max(0,Math.round((innerWidth-560)/2)); /* margen de la columna de la app (#app mide 560 como máximo), sin leer el diseño, que al girar el móvil aún puede ser el anterior */ b.style.top=y+'px'; b.style.left=P.l?(m+6)+'px':''; b.style.right=P.l?'':(m+6)+'px'; b.classList.toggle('izq',!!P.l); void W; }
 function bubSync(){ let b=document.getElementById('pfBub');
   if (!b){ b=document.createElement('button'); b.id='pfBub'; b.setAttribute('aria-label',tx('Guía de PandarIA (experimental)','PandarIA guide (experimental)'));
     b.innerHTML=`<img src="${GUIA_IC}" alt=""><i class="pdot"></i>`; document.body.appendChild(b); bubArrastre(b); }
