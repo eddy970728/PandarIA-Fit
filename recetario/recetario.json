@@ -10,7 +10,9 @@
   "US": "Estados Unidos",
   "ES": "España",
   "VE": "Venezuela",
-  "AR": "Argentina"
+  "AR": "Argentina",
+  "IT": "Italia",
+  "CO": "Colombia"
  },
  "metodos": {
   "cocina_gas": "Hornalla o fogón a gas",
@@ -38918,6 +38920,1012 @@
     "grasas_g": 7.1,
     "fibra_g": 1.6,
     "sodio_mg": 360
+   },
+   "alergenos": []
+  },
+  {
+   "id": "IT1",
+   "nombre": "Aceitunas ascolanas",
+   "sin": "olive all'ascolana, aceitunas rellenas fritas",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "snack"
+   ],
+   "pasos": [
+    "Dora la carne en trozos con la manteca y el aceite, sala, moja con el Marsala y deja evaporar.",
+    "Fría, procésala fina y mézclala con el pecorino, la mortadela y el jamón crudo picados, el extracto de tomate y las 2 yemas; salpimienta.",
+    "Rellena las aceitunas descarozadas, enharínalas, pásalas por las claras batidas y por pan rallado.",
+    "Fríelas en abundante aceite caliente y escúrrelas. (Se cuenta la mitad de la harina y del pan rallado y el aceite que absorben.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén honda con aceite caliente.",
+    "freidora_aire": "Rociadas con aceite, 190 °C, 10 a 12 minutos.",
+    "horno_electrico": "200 °C, 15 minutos, dando vuelta."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "ternera",
+     "gramos": 250.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "09195",
+     "nombre": "Aceitunas verdes",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "vino oporto",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "queso pecorino",
+     "gramos": 5.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "07008",
+     "nombre": "Mortadela",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "jamón crudo",
+     "gramos": 50.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11546",
+     "nombre": "Extracto de tomate",
+     "gramos": 16.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 943,
+   "racion_g": 157,
+   "macros_con_base_complementaria": [
+    "jamón crudo",
+    "queso pecorino",
+    "ternera",
+    "vino oporto"
+   ],
+   "macros_racion": {
+    "kcal": 396,
+    "carbohidratos_g": 16.1,
+    "proteinas_g": 16.9,
+    "grasas_g": 28.4,
+    "fibra_g": 1.8,
+    "sodio_mg": 953
+   },
+   "macros_100g": {
+    "kcal": 252,
+    "carbohidratos_g": 10.2,
+    "proteinas_g": 10.8,
+    "grasas_g": 18.1,
+    "fibra_g": 1.2,
+    "sodio_mg": 607
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT2",
+   "nombre": "Farinata ligur",
+   "sin": "fainá genovesa de garbanzo",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "snack",
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla la harina de garbanzos con 400 ml de agua de a poco, sin grumos, y deja reposar 3 horas.",
+    "Agrega el aceite de oliva y la sal y vierte en una placa de 32 cm aceitada.",
+    "Hornea hasta que quede dorada y de 5 a 6 mm de alto. Se le puede poner romero, cebolla o queso."
+   ],
+   "variantes": {
+    "horno_electrico": "250 °C, 15 minutos (o 200 °C, 12 minutos más).",
+    "horno_gas": "Fuego máximo, 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "16157",
+     "nombre": "Harina de garbanzo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 37.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 188,
+   "racion_g": 47,
+   "macros_racion": {
+    "kcal": 227,
+    "carbohidratos_g": 21.7,
+    "proteinas_g": 8.4,
+    "grasas_g": 11.8,
+    "fibra_g": 4.1,
+    "sodio_mg": 121
+   },
+   "macros_100g": {
+    "kcal": 483,
+    "carbohidratos_g": 46.1,
+    "proteinas_g": 17.9,
+    "grasas_g": 25.0,
+    "fibra_g": 8.6,
+    "sodio_mg": 258
+   },
+   "alergenos": []
+  },
+  {
+   "id": "IT3",
+   "nombre": "Fainá uruguaya",
+   "sin": "fainá con algo de harina de trigo",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "UY",
+    "IT"
+   ],
+   "tipo": [
+    "snack",
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla las harinas con 3 tazas de agua y deja reposar unas horas; agrega una cucharada y media de aceite.",
+    "Calienta una chapa de 36 cm espolvoreada con sal y 3 cucharadas de aceite y vierte la mezcla.",
+    "Hornea 30 minutos hasta que dore bien. Se le puede agregar panceta, jamón o queso. (Receta según el Manual del Instituto Crandon.)"
+   ],
+   "variantes": {
+    "horno_electrico": "230 °C, 30 minutos.",
+    "horno_gas": "Fuego máximo, 30 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "16157",
+     "nombre": "Harina de garbanzo",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 62.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 339,
+   "racion_g": 42,
+   "macros_racion": {
+    "kcal": 198,
+    "carbohidratos_g": 20.2,
+    "proteinas_g": 7.1,
+    "grasas_g": 9.8,
+    "fibra_g": 3.3,
+    "sodio_mg": 358
+   },
+   "macros_100g": {
+    "kcal": 468,
+    "carbohidratos_g": 47.7,
+    "proteinas_g": 16.8,
+    "grasas_g": 23.1,
+    "fibra_g": 7.9,
+    "sodio_mg": 846
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT4",
+   "nombre": "Focaccia genovesa",
+   "sin": "focaccia con salmuera",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "snack",
+    "merienda",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Haz una masa madre con 100 g de harina, 60 g del agua y la levadura y déjala leudar 1 hora y media a 2 horas.",
+    "Suma el resto de la harina y del agua y la miel, luego el aceite de a poco y al final la sal; leuda al menos 3 horas hasta triplicar.",
+    "Estírala en la placa aceitada, reposa 40 minutos, hunde los dedos y vierte una salmuera de agua, aceite y sal; deja levar 1 hora más.",
+    "Hornea unos 20 minutos, rocía con aceite y termina 5 minutos con grill."
+   ],
+   "variantes": {
+    "horno_electrico": "250 °C, 20 minutos y 5 de grill.",
+    "horno_gas": "Fuego máximo, 25 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 440,
+   "racion_g": 55,
+   "macros_racion": {
+    "kcal": 230,
+    "carbohidratos_g": 34.4,
+    "proteinas_g": 4.8,
+    "grasas_g": 8.0,
+    "fibra_g": 1.4,
+    "sodio_mg": 873
+   },
+   "macros_100g": {
+    "kcal": 419,
+    "carbohidratos_g": 62.5,
+    "proteinas_g": 8.7,
+    "grasas_g": 14.5,
+    "fibra_g": 2.5,
+    "sodio_mg": 1588
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT5",
+   "nombre": "Focaccia de Bari",
+   "sin": "focaccia barese con papa y tomates cherry",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "snack",
+    "merienda",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Hierve la papa y hazla puré; enfría.",
+    "Disuelve la levadura en 350 ml de agua tibia y mezcla con las harinas, el puré, el azúcar y la sal; amasa y deja leudar hasta duplicar.",
+    "Estírala en una fuente aceitada de 25 a 28 cm y cubre con los cherrys en mitades, aceitunas, aceite, sal y orégano.",
+    "Deja crecer 2 horas más y hornea 20 a 30 minutos. (Aceitunas y aceite sin cantidad: se supusieron 50 g y 3 cucharadas.)"
+   ],
+   "variantes": {
+    "horno_electrico": "220 °C, 20 a 30 minutos.",
+    "horno_gas": "Fuego fuerte, 30 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "sémola de trigo duro",
+     "gramos": 200.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09195",
+     "nombre": "Aceitunas verdes",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 906,
+   "racion_g": 113,
+   "macros_con_base_complementaria": [
+    "sémola de trigo duro"
+   ],
+   "macros_racion": {
+    "kcal": 297,
+    "carbohidratos_g": 50.8,
+    "proteinas_g": 7.8,
+    "grasas_g": 6.7,
+    "fibra_g": 3.0,
+    "sodio_mg": 488
+   },
+   "macros_100g": {
+    "kcal": 262,
+    "carbohidratos_g": 44.9,
+    "proteinas_g": 6.9,
+    "grasas_g": 5.9,
+    "fibra_g": 2.6,
+    "sodio_mg": 431
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT6",
+   "nombre": "Focaccia en asadera",
+   "sin": "focaccia de larga fermentación (60 x 40 cm)",
+   "cat": "preparado",
+   "rac": 16,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "snack",
+    "merienda",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Mezcla la levadura con 650 ml de agua tibia, agrega la harina y amasa; suma la sal y luego el aceite.",
+    "Deja reposar 12 horas a unos 22 °C.",
+    "Estírala en una asadera de 60 x 40 cm aceitada y deja reposar 3 horas más.",
+    "Pincela con aceite de oliva, sala, haz hoyos con los dedos y hornea 20 a 25 minutos. Puedes cubrirla con cebolla y romero o aceitunas."
+   ],
+   "variantes": {
+    "horno_electrico": "220 °C, 20 a 25 minutos.",
+    "horno_gas": "Fuego fuerte, 25 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1105,
+   "racion_g": 69,
+   "macros_racion": {
+    "kcal": 267,
+    "carbohidratos_g": 47.8,
+    "proteinas_g": 6.6,
+    "grasas_g": 5.0,
+    "fibra_g": 1.8,
+    "sodio_mg": 728
+   },
+   "macros_100g": {
+    "kcal": 387,
+    "carbohidratos_g": 69.2,
+    "proteinas_g": 9.5,
+    "grasas_g": 7.3,
+    "fibra_g": 2.6,
+    "sodio_mg": 1054
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT7",
+   "nombre": "Masa de pizza casera",
+   "sin": "pizza italiana para 2 pizzas",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Disuelve la levadura en 250 ml de agua templada.",
+    "Mezcla la harina con la sal, agrega el aceite y el agua con levadura y amasa 8 a 10 minutos hasta que no se pegue.",
+    "Deja descansar tapada 45 minutos a 1 hora, amasa con pliegues y divide en 2.",
+    "Estira, hornea a horno máximo 6 a 15 minutos y agrega los ingredientes para terminar. Mejor si reposa 24 horas en la heladera. (Ficha solo de la masa; suma la cubierta que elijas.)"
+   ],
+   "variantes": {
+    "horno_electrico": "Máxima temperatura (250 °C), 6 a 15 minutos.",
+    "horno_gas": "Fuego máximo, 10 a 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 54.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 568,
+   "racion_g": 142,
+   "macros_racion": {
+    "kcal": 579,
+    "carbohidratos_g": 96.0,
+    "proteinas_g": 13.5,
+    "grasas_g": 14.9,
+    "fibra_g": 3.8,
+    "sodio_mg": 779
+   },
+   "macros_100g": {
+    "kcal": 408,
+    "carbohidratos_g": 67.6,
+    "proteinas_g": 9.5,
+    "grasas_g": 10.5,
+    "fibra_g": 2.7,
+    "sodio_mg": 548
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT8",
+   "nombre": "Pizza uruguaya de asadera",
+   "sin": "pizza con salsa de tomate, ajo y orégano",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "UY",
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "merienda"
+   ],
+   "pasos": [
+    "Haz la masa con la harina, la levadura, agua y aceite y déjala leudar al doble o triple, tapada.",
+    "Para la salsa cocida, sofríe la cebolla, agrega 1 kg de tomates pelados y sin semillas, cocina y corrige la acidez con una cucharada de azúcar; sala al final.",
+    "Estira la masa en la asadera aceitada, pon ajo picado y orégano, cubre con salsa y termina con orégano y queso rallado.",
+    "Hornea hasta cocinar. Admite mozzarella, jamón, morrones o anchoas. (Aceite y queso «a gusto»: se supusieron 3 cucharadas y 30 g.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180-200 °C, 20 a 25 minutos.",
+    "horno_gas": "Fuego fuerte, 25 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2222,
+   "racion_g": 185,
+   "macros_racion": {
+    "kcal": 370,
+    "carbohidratos_g": 69.7,
+    "proteinas_g": 10.5,
+    "grasas_g": 5.1,
+    "fibra_g": 3.7,
+    "sodio_mg": 439
+   },
+   "macros_100g": {
+    "kcal": 200,
+    "carbohidratos_g": 37.6,
+    "proteinas_g": 5.7,
+    "grasas_g": 2.8,
+    "fibra_g": 2.0,
+    "sodio_mg": 237
+   },
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "IT9",
+   "nombre": "Crema de calabaza",
+   "sin": "sopa crema de calabaza con leche",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY",
+    "IT"
+   ],
+   "tipo": [
+    "cena",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Cocina la calabaza pelada en trozos en la leche unos 30 minutos y lícuala.",
+    "Cocina la cebolla rallada en la manteca y agrega la calabaza licuada, sal y pimienta; 5 minutos más.",
+    "Fuera del fuego suma el queso rallado y la crema; calienta unos minutos hasta tener una crema suave."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego medio.",
+    "olla_presion": "Calabaza en la leche 8 minutos (cuidado con la espuma)."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11482",
+     "nombre": "Calabaza tipo anco",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 1030.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 22.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2703,
+   "racion_g": 676,
+   "macros_racion": {
+    "kcal": 482,
+    "carbohidratos_g": 51.6,
+    "proteinas_g": 13.8,
+    "grasas_g": 26.7,
+    "fibra_g": 5.9,
+    "sodio_mg": 566
+   },
+   "macros_100g": {
+    "kcal": 71,
+    "carbohidratos_g": 7.6,
+    "proteinas_g": 2.0,
+    "grasas_g": 3.9,
+    "fibra_g": 0.9,
+    "sodio_mg": 84
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "IT10",
+   "nombre": "Minestrone de verduras",
+   "sin": "minestrone con porotos borlotti",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Remoja los porotos al menos 12 horas.",
+    "Corta las verduras del mismo tamaño y fríe la cebolla, la zanahoria y el apio en el aceite.",
+    "Suma el resto de las verduras (menos el tomate) y los porotos, 1 litro y medio de agua salada y hierve hasta cocinar.",
+    "Agrega el tomate al final. Puedes sumar fideos o arroz y licuar un cuarto para espesar. (Supuestos: brócoli de 300 g, 100 g de acelga y 1 tomate.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego medio.",
+    "olla_presion": "Porotos remojados 20 minutos y verduras 5 más."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11143",
+     "nombre": "Apio",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11135",
+     "nombre": "Coliflor",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "porotos borlotti secos",
+     "gramos": 150.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11090",
+     "nombre": "Brócoli",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11147",
+     "nombre": "Acelga",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1228,
+   "racion_g": 205,
+   "macros_con_base_complementaria": [
+    "porotos borlotti secos"
+   ],
+   "macros_racion": {
+    "kcal": 184,
+    "carbohidratos_g": 27.9,
+    "proteinas_g": 9.0,
+    "grasas_g": 5.3,
+    "fibra_g": 9.7,
+    "sodio_mg": 465
+   },
+   "macros_100g": {
+    "kcal": 90,
+    "carbohidratos_g": 13.6,
+    "proteinas_g": 4.4,
+    "grasas_g": 2.6,
+    "fibra_g": 4.8,
+    "sodio_mg": 227
+   },
+   "alergenos": []
+  },
+  {
+   "id": "IT11",
+   "nombre": "Passata de tomate casera",
+   "sin": "conserva de pulpa de tomate",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "IT",
+    "UY"
+   ],
+   "tipo": [
+    "salsa"
+   ],
+   "pasos": [
+    "Escalda los tomates perita en bolsas caladas unos 15 minutos desde el hervor y escúrrelos.",
+    "Procésalos separando la pulpa de la piel y las semillas.",
+    "Agrega 10 g de sal por kilo de pulpa, envasa con una ramita de albahaca y cierra.",
+    "Hierve los frascos tapados a baño de maría cerca de una hora, con un paño entre ellos. (Ficha por kilo de tomate; ración de 100 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande a baño de maría."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02044",
+     "nombre": "Albahaca",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1015,
+   "racion_g": 102,
+   "macros_racion": {
+    "kcal": 18,
+    "carbohidratos_g": 3.9,
+    "proteinas_g": 0.9,
+    "grasas_g": 0.2,
+    "fibra_g": 1.2,
+    "sodio_mg": 393
+   },
+   "macros_100g": {
+    "kcal": 18,
+    "carbohidratos_g": 3.9,
+    "proteinas_g": 0.9,
+    "grasas_g": 0.2,
+    "fibra_g": 1.2,
+    "sodio_mg": 387
    },
    "alergenos": []
   },
@@ -103262,6 +104270,18 @@
     }
    },
    {
+    "id": "07008",
+    "nombre": "Mortadela",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 308.0,
+     "carbohidratos_g": 5.5,
+     "proteinas_g": 15.2,
+     "grasas_g": 24.6
+    }
+   },
+   {
     "id": "23592",
     "nombre": "Nalga a la plancha",
     "categoria": "carne",
@@ -119139,6 +120159,356 @@
      "grasas_g": 0.1
     }
    }
+  ],
+  "IT": [
+   {
+    "id": "07008",
+    "nombre": "Mortadela",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 308.0,
+     "carbohidratos_g": 5.5,
+     "proteinas_g": 15.2,
+     "grasas_g": 24.6
+    }
+   },
+   {
+    "id": "20081",
+    "nombre": "Harina de trigo",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 364.0,
+     "carbohidratos_g": 76.3,
+     "proteinas_g": 10.3,
+     "grasas_g": 1.0
+    }
+   },
+   {
+    "id": "18079",
+    "nombre": "Pan rallado",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 395.0,
+     "carbohidratos_g": 72.0,
+     "proteinas_g": 13.3,
+     "grasas_g": 5.3
+    }
+   },
+   {
+    "id": "18376",
+    "nombre": "Levadura seca de panadería",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 325.0,
+     "carbohidratos_g": 41.2,
+     "proteinas_g": 40.4,
+     "grasas_g": 7.6
+    }
+   },
+   {
+    "id": "02027",
+    "nombre": "Orégano",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 265.0,
+     "carbohidratos_g": 68.9,
+     "proteinas_g": 9.0,
+     "grasas_g": 4.3
+    }
+   },
+   {
+    "id": "02047",
+    "nombre": "Sal",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 0.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "19335",
+    "nombre": "Azúcar",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 387.0,
+     "carbohidratos_g": 100.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "19296",
+    "nombre": "Miel",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 304.0,
+     "carbohidratos_g": 82.4,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "09195",
+    "nombre": "Aceitunas verdes",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 145.0,
+     "carbohidratos_g": 3.8,
+     "proteinas_g": 1.0,
+     "grasas_g": 15.3
+    }
+   },
+   {
+    "id": "04060",
+    "nombre": "Aceite de girasol",
+    "categoria": "grasa",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 884.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 100.0
+    }
+   },
+   {
+    "id": "04053",
+    "nombre": "Aceite de oliva",
+    "categoria": "grasa",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 884.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 100.0
+    }
+   },
+   {
+    "id": "01123",
+    "nombre": "Huevo",
+    "categoria": "huevo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 143.0,
+     "carbohidratos_g": 0.7,
+     "proteinas_g": 12.6,
+     "grasas_g": 9.5
+    }
+   },
+   {
+    "id": "01053",
+    "nombre": "Crema de leche",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 340.0,
+     "carbohidratos_g": 2.7,
+     "proteinas_g": 2.8,
+     "grasas_g": 36.1
+    }
+   },
+   {
+    "id": "01077",
+    "nombre": "Leche entera",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 61.0,
+     "carbohidratos_g": 4.8,
+     "proteinas_g": 3.1,
+     "grasas_g": 3.2
+    }
+   },
+   {
+    "id": "01001",
+    "nombre": "Manteca",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 717.0,
+     "carbohidratos_g": 0.1,
+     "proteinas_g": 0.8,
+     "grasas_g": 81.1
+    }
+   },
+   {
+    "id": "01032",
+    "nombre": "Queso parmesano",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 420.0,
+     "carbohidratos_g": 13.9,
+     "proteinas_g": 28.4,
+     "grasas_g": 27.8
+    }
+   },
+   {
+    "id": "16157",
+    "nombre": "Harina de garbanzo",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 387.0,
+     "carbohidratos_g": 57.8,
+     "proteinas_g": 22.4,
+     "grasas_g": 6.7
+    }
+   },
+   {
+    "id": "11147",
+    "nombre": "Acelga",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 19.0,
+     "carbohidratos_g": 3.7,
+     "proteinas_g": 1.8,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11215",
+    "nombre": "Ajo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 149.0,
+     "carbohidratos_g": 33.1,
+     "proteinas_g": 6.4,
+     "grasas_g": 0.5
+    }
+   },
+   {
+    "id": "02044",
+    "nombre": "Albahaca",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 23.0,
+     "carbohidratos_g": 2.6,
+     "proteinas_g": 3.1,
+     "grasas_g": 0.6
+    }
+   },
+   {
+    "id": "11143",
+    "nombre": "Apio",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 16.0,
+     "carbohidratos_g": 3.0,
+     "proteinas_g": 0.7,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11090",
+    "nombre": "Brócoli",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 34.0,
+     "carbohidratos_g": 6.6,
+     "proteinas_g": 2.8,
+     "grasas_g": 0.4
+    }
+   },
+   {
+    "id": "11482",
+    "nombre": "Calabaza tipo anco",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 40.0,
+     "carbohidratos_g": 10.4,
+     "proteinas_g": 0.8,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11282",
+    "nombre": "Cebolla",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 40.0,
+     "carbohidratos_g": 9.3,
+     "proteinas_g": 1.1,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11135",
+    "nombre": "Coliflor",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 25.0,
+     "carbohidratos_g": 5.0,
+     "proteinas_g": 1.9,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "11546",
+    "nombre": "Extracto de tomate",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 82.0,
+     "carbohidratos_g": 18.9,
+     "proteinas_g": 4.3,
+     "grasas_g": 0.5
+    }
+   },
+   {
+    "id": "11352",
+    "nombre": "Papa",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 77.0,
+     "carbohidratos_g": 17.5,
+     "proteinas_g": 2.0,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11529",
+    "nombre": "Tomate",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 18.0,
+     "carbohidratos_g": 3.9,
+     "proteinas_g": 0.9,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11124",
+    "nombre": "Zanahoria",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 41.0,
+     "carbohidratos_g": 9.6,
+     "proteinas_g": 0.9,
+     "grasas_g": 0.2
+    }
+   }
   ]
  },
  "ingredientes_por_anadir": [
@@ -119905,6 +121275,22 @@
    "fuente": "USDA SR 11086 «Beet greens, raw»."
   },
   {
+   "nombre": "jamón crudo",
+   "recetas": [
+    "IT1"
+   ],
+   "por_100g": {
+    "kcal": 250.0,
+    "carbohidratos_g": 0.5,
+    "proteinas_g": 26.0,
+    "grasas_g": 16.0,
+    "fibra_g": 0,
+    "sodio_mg": 2200
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Valores típicos de etiqueta de jamón crudo/prosciutto (varía según la marca y la curación)."
+  },
+  {
    "nombre": "jamón crudo (prosciutto)",
    "recetas": [
     "US108"
@@ -120430,6 +121816,22 @@
    "fuente": "TACO (UNICAMP) «Feijão, fradinho, cru»."
   },
   {
+   "nombre": "porotos borlotti secos",
+   "recetas": [
+    "IT10"
+   ],
+   "por_100g": {
+    "kcal": 335.0,
+    "carbohidratos_g": 60.05,
+    "proteinas_g": 23.03,
+    "grasas_g": 1.23,
+    "fibra_g": 24.7,
+    "sodio_mg": 6
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 16027 «Beans, cranberry (roman), mature seeds, raw» (porotos borlotti)."
+  },
+  {
    "nombre": "porotos de manteca secos",
    "recetas": [
     "UY95"
@@ -120560,6 +121962,22 @@
    },
    "tipo_dato": "publicado",
    "fuente": "Consejo Regulador DOP Queso Manchego (curado); sodio de la etiqueta de un manchego curado (sal 1,6 g)."
+  },
+  {
+   "nombre": "queso pecorino",
+   "recetas": [
+    "IT1"
+   ],
+   "por_100g": {
+    "kcal": 387.0,
+    "carbohidratos_g": 3.63,
+    "proteinas_g": 31.8,
+    "grasas_g": 26.94,
+    "fibra_g": 0,
+    "sodio_mg": 1200
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 01038 «Cheese, romano» (pecorino romano)."
   },
   {
    "nombre": "quinchoncho cocido",
@@ -120695,6 +122113,22 @@
    "fuente": "Etiqueta de Hershey's Genuine Chocolate Syrup (2 cucharadas, 39 g: 100 kcal, 24 g de carbohidratos, 15 mg de sodio)."
   },
   {
+   "nombre": "sémola de trigo duro",
+   "recetas": [
+    "IT5"
+   ],
+   "por_100g": {
+    "kcal": 360.0,
+    "carbohidratos_g": 72.83,
+    "proteinas_g": 12.68,
+    "grasas_g": 1.05,
+    "fibra_g": 3.9,
+    "sodio_mg": 1
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 20065 «Semolina, unenriched»."
+  },
+  {
    "nombre": "tandoori masala",
    "recetas": [
     "UY155"
@@ -120727,6 +122161,22 @@
    },
    "tipo_dato": "publicado",
    "fuente": "USDA SR «Beef, cured, dried». La ficha cuenta toda la sal: al desalarlo antes de cocinar queda bastante menos sodio."
+  },
+  {
+   "nombre": "ternera",
+   "recetas": [
+    "IT1"
+   ],
+   "por_100g": {
+    "kcal": 107.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 20.14,
+    "grasas_g": 2.33,
+    "fibra_g": 0,
+    "sodio_mg": 91
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 17089 «Veal, leg (top round), separable lean only, raw»."
   },
   {
    "nombre": "tinta de calamar",
@@ -120796,6 +122246,7 @@
   {
    "nombre": "vino oporto",
    "recetas": [
+    "IT1",
     "UY166"
    ],
    "por_100g": {

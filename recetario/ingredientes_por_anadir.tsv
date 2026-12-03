@@ -24,6 +24,7 @@ apio criollo (arracacha)	VE106, VE112, VE143	3	80.0	18.9	0.9	0.2	1.8	2	publicado
 aceite de dendê	BR138, BR166	2	884.0	0.0	0.0	100.0	0	0	publicado	USDA SR «Oil, palm» (aceite de palma).
 harina de mandioca	BR163, BR164	2	365.0	89.2	1.2	0.3	6.5	10	publicado	TACO (UNICAMP) «Farinha de mandioca, torrada».
 picanha (tapa de cuadril) asada	BR167, US105	2	289.0	0.0	26.4	19.5	0	60	publicado	TACO (UNICAMP) «Carne, bovina, picanha, com gordura, grelhada».
+vino oporto	IT1, UY166	2	160.0	13.7	0.1	0.0	0	9	publicado	USDA SR 14057 «Alcoholic beverage, wine, dessert, sweet» (vino dulce tipo oporto; parte de las calorías viene del alcohol).
 chile ancho seco	MX66, MX67	2	281.0	51.42	11.86	8.2	21.6	43	publicado	USDA SR 11962 «Peppers, ancho, dried».
 jarabe de maíz	US145, US65	2	283.0	76.79	0.0	0.2	0	62	publicado	USDA SR 19350 «Syrups, corn, light».
 pavo entero asado (carne sin hueso)	US139, US68	2	189.0	0.06	28.55	7.39	0	103	publicado	USDA SR 171479 «Turkey, whole, meat and skin, cooked, roasted».
@@ -55,6 +56,11 @@ conejo cocido	ES65	1	197.0	0.0	29.06	8.05	0	47	publicado	USDA SR «Game meat, ra
 garrofón cocido	ES65	1	115.0	20.88	7.8	0.38	7.0	2	publicado	USDA SR «Lima beans, large, mature seeds, cooked, boiled» (el garrofón es la judía de Lima).
 azafrán	ES65	1	310.0	65.37	11.43	5.85	3.9	148	publicado	USDA SR 02037 «Spices, saffron».
 pimientos de Padrón	ES66	1	20.0	4.64	0.86	0.17	1.7	3	estimado o calculado	USDA SR 11333 «Peppers, sweet, green, raw» como aproximación (pimiento verde pequeño).
+ternera	IT1	1	107.0	0.0	20.14	2.33	0	91	publicado	USDA SR 17089 «Veal, leg (top round), separable lean only, raw».
+queso pecorino	IT1	1	387.0	3.63	31.8	26.94	0	1200	publicado	USDA SR 01038 «Cheese, romano» (pecorino romano).
+jamón crudo	IT1	1	250.0	0.5	26.0	16.0	0	2200	estimado o calculado	Valores típicos de etiqueta de jamón crudo/prosciutto (varía según la marca y la curación).
+sémola de trigo duro	IT5	1	360.0	72.83	12.68	1.05	3.9	1	publicado	USDA SR 20065 «Semolina, unenriched».
+porotos borlotti secos	IT10	1	335.0	60.05	23.03	1.23	24.7	6	publicado	USDA SR 16027 «Beans, cranberry (roman), mature seeds, raw» (porotos borlotti).
 maíz pozolero cocido	MX66	1	72.0	14.26	1.48	0.88	2.5	210	publicado	USDA SR «Hominy, canned, white» (maíz nixtamalizado listo para pozole).
 chile guajillo seco	MX66	1	313.0	51.3	12.1	12.0	24.2	66	estimado o calculado	Estimado: promedio de chile ancho y pasilla secos (USDA); USDA no publica el guajillo.
 chile mulato seco	MX67	1	281.0	51.42	11.86	8.2	21.6	43	estimado o calculado	Se usan los valores del chile ancho seco (USDA 11962): el mulato también es un poblano seco.
@@ -81,7 +87,6 @@ porotos de manteca secos	UY95	1	338.0	63.38	21.46	0.69	19.0	18	publicado	USDA SR
 mijo crudo	UY145	1	378.0	72.85	11.02	4.22	8.5	5	publicado	USDA SR 20031 «Millet, raw».
 tandoori masala	UY155	1	282.0	54.0	14.1	12.9	34.9	68.0	equivale a un alimento de la app	Mezcla de especias: se usa «Pimentón» de la base (aporte despreciable en las cantidades de uso).
 entraña	UY157	1	186.0	0.0	27.9	7.4	0.0	57.0	equivale a un alimento de la app	Entraña (diafragma): se usa «Vacío/falda» de la base como aproximación; la entraña suele tener algo más de grasa.
-vino oporto	UY166	1	160.0	13.7	0.1	0.0	0	9	publicado	USDA SR 14057 «Alcoholic beverage, wine, dessert, sweet» (vino dulce tipo oporto; parte de las calorías viene del alcohol).
 orejones de durazno	UY168	1	239.0	61.33	3.61	0.76	8.2	7	publicado	USDA SR 09245 «Peaches, dried, sulfured, uncooked».
 caraotas negras secas	UY169	1	341.0	62.36	21.6	1.42	15.5	5	publicado	USDA SR 16014 «Beans, black, mature seeds, raw».
 fariña (harina de mandioca tostada)	UY172	1	365.0	89.2	1.2	0.3	6.5	10	publicado	TACO (UNICAMP) «Farinha de mandioca, torrada».

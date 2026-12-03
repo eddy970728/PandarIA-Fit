@@ -398,6 +398,14 @@ ES60|Pestiños|pestiños andaluces|dulce|20|20081:400,04053:120,14106:120,02002:
 ES61|Tinto de verano|tinto de verano|bebida|4|14096:400,14144:400,09150:40|1 porción:210
 ES62|Leche merengada|leche merengada|bebida|6|01077:1000,19335:150,01124:120,02010:2,09150:10|1 porción:214
 ES63|Lubina a la espalda|lubina a la bilbaína|preparado|2|15092:400,04053:40,11215:10,11979:3,02053:10,11297:5,02047:3|1 porción:236
+IT2|Farinata ligur|fainá genovesa de garbanzo|preparado|4|16157:150,02047:1,04053:37|1 porción:47
+IT3|Fainá uruguaya|fainá con algo de harina de trigo|preparado|8|16157:240,20081:30,02047:7,04060:62|1 porción:42
+IT4|Focaccia genovesa|focaccia con salmuera|preparado|8|20081:350,18376:5,04053:30,19296:7,02047:10,04053:30,02047:8|1 porción:55
+IT6|Focaccia en asadera|focaccia de larga fermentación (60 x 40 cm)|preparado|16|20081:1000,18376:5,04060:30,04053:40,02047:30|1 porción:69
+IT7|Masa de pizza casera|pizza italiana para 2 pizzas|preparado|4|20081:500,18376:6,02047:8,04053:54|1 porción:142
+IT8|Pizza uruguaya de asadera|pizza con salsa de tomate, ajo y orégano|preparado|12|20081:1000,18376:10,04060:40,11282:110,11529:1000,19335:12,11215:6,02027:2,01032:30,02047:12|1 porción:185
+IT9|Crema de calabaza|sopa crema de calabaza con leche|preparado|4|11482:1000,01077:1030,11282:500,01001:28,01032:22,01053:120,02047:3|1 porción:676
+IT11|Passata de tomate casera|conserva de pulpa de tomate|preparado|10|11529:1000,02047:10,02044:5|1 porción:102
 MX01|Tacos de bistec|tacos de res,tacos de carne asada|preparado|4|18363:120,23592:240,11282:40,11165:6,09159:20,06164:60|1 porción:122
 MX02|Frijoles de la olla|frijoles de olla,frijoles pintos|preparado|6|16043:800,11282:80,11215:8,02047:6,14411:200|1 porción:182
 MX03|Arroz rojo mexicano|arroz a la mexicana,arroz rojo|preparado|6|20044:300,11529:200,11282:60,11215:8,04060:30,06194:600,11305:80,11124:80,02047:4|1 porción:227
