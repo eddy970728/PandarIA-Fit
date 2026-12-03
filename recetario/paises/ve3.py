@@ -9,6 +9,8 @@ H = '+harina de maíz precocida'
 BUD = 'cocina_gas=Budare o sartén de hierro a fuego medio, 5 a 6 minutos por lado.|anafe=Plancha a potencia media-alta.|horno_electrico=Dorar en budare y terminar a 200 °C, 15 minutos.|freidora_aire=190 °C, 12 a 15 minutos, girando a mitad.'
 GUISO = 'cocina_gas=Caldero a fuego medio y luego bajo.|anafe=Sartén honda a potencia media.'
 
+FUENTE = '«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición'
+
 RECETAS = [
 # ── Arepas ──
 R('VE64', 'Arepa de maíz pilado', 'arepa de maíz pilao', 'preparado', 4, 'VE', 'desayuno,cena',

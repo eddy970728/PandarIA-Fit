@@ -7,6 +7,8 @@ from _r import R
 H = '+harina de maíz precocida'
 VAPOR = 'cocina_gas=Olla con agua hirviendo o vaporera.|olla_presion=Tamales en olla a presión con rejilla, 40 minutos.'
 
+FUENTE = '«P.A.N. para la arepa», Alimentos Polar Colombia (chef Ana Teresa Sanz Gómez)'
+
 RECETAS = [
 R('CO23', 'Bollo limpio', 'bollo de maíz en hoja (Caribe colombiano)', 'preparado', 8, 'CO', 'desayuno,almuerzo,guarnicion',
   H + ':260,02047:3',

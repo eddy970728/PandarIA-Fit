@@ -4,6 +4,8 @@
 # (polvorosa, sopa de caraotas, torta de plátano, pernil). El hervido de la casa de Monroy no entra (falta el peso de las carnes).
 from _r import R
 
+FUENTE = '«Caminos y fogones de una familia merideña», Julieta Salas de Carbonell (Fundación Empresas Polar, 2009)'
+
 RECETAS = [
 R('VE222', 'Quesillo de piña', 'fromage à l\'ananas', 'preparado', 10, 'VE', 'postre',
   '09273:980,01123:500,19335:500',

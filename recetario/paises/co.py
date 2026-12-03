@@ -10,6 +10,8 @@ from _r import R
 H = '+harina de maíz precocida'
 PLANCHA = 'cocina_gas=Plancha o budare a fuego medio.|anafe=Plancha a potencia media.|horno_electrico=Dorar en plancha y terminar a 200 °C, 10 minutos.|freidora_aire=190 °C, 12 minutos, girando a mitad.'
 
+FUENTE = '«P.A.N. para la arepa», Alimentos Polar Colombia (chef Ana Teresa Sanz Gómez)'
+
 RECETAS = [
 R('CO1', 'Arepa boyacense', 'arepa dulce de queso y panela', 'preparado', 11, 'CO', 'desayuno,merienda',
   '+papelón:200,01123:100,01001:120,01077:245,01228:500,' + H + ':260',

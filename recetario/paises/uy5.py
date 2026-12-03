@@ -9,6 +9,8 @@ from _r import R
 
 HM = 'horno_electrico=180 °C, hasta dorar.|horno_gas=Fuego medio, hasta dorar.|freidora_aire=190 °C, 12 a 15 minutos.'
 
+FUENTE = '«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)'
+
 RECETAS = [
 R('UY107', 'Mayonesa de zanahoria', 'aderezo de zanahoria sin huevo', 'preparado', 6, 'UY', 'salsa',
   '11124:280,11215:6,11216:2,04053:14,02030:1',

@@ -6,6 +6,8 @@ from _r import R
 
 PASTA = 'cocina_gas=Olla grande con agua hirviendo con sal.|anafe=Olla tapada para que hierva antes.'
 
+FUENTE = '«La cocina italiana en Uruguay», Embajada de Italia en Uruguay, cur. Cristina Dalla Vecchia (2023)'
+
 RECETAS = [
 R('IT12', 'Salsa de champiñones y jamón para capeletis', 'salsa crema con hongos y jamón', 'preparado', 4, 'IT,UY', 'salsa',
   '01001:100,11260:250,07029:200,01053:300',

@@ -6,6 +6,8 @@
 # No se incluye la «Lasaña multicolor»: tiene demasiadas cantidades sin definir (queso, aceite) para calcularla bien.
 from _r import R
 
+FUENTE = '«Libro de recetas del Concurso Nacional de Cocina 2024», Cocina Uruguay (IM y TV Ciudad)'
+
 RECETAS = [
 R('UY144', 'Ramen de Abril', 'ramen uruguayo de pollo (Nicolás Suárez)', 'preparado', 6, 'UY', 'almuerzo,cena',
   '20120:250,05062:200,05098:150,11282:220,11821:150,01123:50,02004:1,11215:12,11165:2,02044:2,02014:4,16123:30,04060:14,02030:1',

@@ -6,6 +6,8 @@
 # relleno de pavo, ají de gallina, asado negro mechado sin peso). No se repiten platos que ya estaban (pisca, perico, quesillo).
 from _r import R
 
+FUENTE = '«Caminos y fogones de una familia merideña», J. Salas de Carbonell (Fundación Empresas Polar, 2009) o «Memorias del gusto», N. Suárez y M. Mestas (ULA)'
+
 RECETAS = [
 R('VE196', 'Arepas andinas de trigo', 'arepas de harina de trigo (Mérida)', 'preparado', 8, 'VE', 'desayuno,cena',
   '20081:1000,18369:15,02047:3,19335:15,01123:100,01001:100',

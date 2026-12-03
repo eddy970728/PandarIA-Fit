@@ -7,6 +7,8 @@ from _r import R
 
 NA = '+naranja agria (jugo)'
 SC = '11531:120,11282:60,11333:50,11215:5,04053:10'   # salsa criolla casera aproximada (unos 250 ml)
+FUENTE = '«Elaboraciones representativas de la cocina criolla cubana» (Federación Culinaria de Cuba) o «Comer con identidad», F. Rodríguez Pino y L. Carmona Calaña'
+
 RECETAS = [
 # ── Elaboraciones representativas de la cocina criolla cubana ──
 R('CU218','Casabe','pan de yuca,casabe cubano','cereal',10,'CU','guarnicion',

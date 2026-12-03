@@ -4,6 +4,8 @@
 # filloas de berenjena (faltan las berenjenas) y berenjenas a la parmesana (lista incompleta en el PDF).
 from _r import R
 
+FUENTE = '«La cocina italiana en Uruguay», Embajada de Italia en Uruguay, cur. Cristina Dalla Vecchia (2023)'
+
 RECETAS = [
 R('IT24', 'Ravioles multicolores de carne y acelga', 'ravioles caseros verdes y rojos', 'preparado', 5, 'UY,IT', 'almuerzo,cena',
   '11147:400,23602:500,11821:225,11282:80,11457:20,20081:500,01123:350,01032:30,18079:30,04060:14,02027:1,02047:4',

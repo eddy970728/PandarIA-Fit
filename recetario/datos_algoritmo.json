@@ -1,7 +1,7 @@
 {
  "nombre": "Nuevos datos para el algoritmo de PandarIA",
  "nota": "Consejos de cocina y alimentación tomados de los libros fuente del recetario, redactados por PandarIA, con su fuente y una revisión frente a la evidencia actual (ok / matizar / no_usar).",
- "total": 232,
+ "total": 245,
  "datos": [
   {
    "id": "ITU01",
@@ -1232,6 +1232,136 @@
    "valor": "ok",
    "nota": "",
    "pais": "UY"
+  },
+  {
+   "id": "VB01",
+   "tipo": "compra",
+   "tema": "temporada",
+   "consejo": "Cocina con frutas y verduras de temporada: son más baratas y están en su mejor punto.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VB02",
+   "tipo": "nutricion",
+   "tema": "combinar grupos",
+   "consejo": "Acompaña los granos con tubérculos, verduras y hortalizas en el mismo plato.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VB03",
+   "tipo": "nutricion",
+   "tema": "pescado azul",
+   "consejo": "Incluye sardina: aporta grasas omega-3.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "matizar",
+   "nota": "La guía dice que son «para el cerebro»; el beneficio mejor demostrado es cardiovascular. Enlatada en agua o aceite, vigilando la sal.",
+   "pais": "VE"
+  },
+  {
+   "id": "VB04",
+   "tipo": "nutricion",
+   "tema": "anemia",
+   "consejo": "Vísceras (hígado) y morcilla una vez por semana aportan hierro que se absorbe bien.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "matizar",
+   "nota": "Útil contra la anemia ferropénica, pero el hígado es muy alto en vitamina A: no en embarazo en cantidad, y la morcilla es alta en grasa y sal.",
+   "pais": "VE"
+  },
+  {
+   "id": "VB05",
+   "tipo": "nutricion",
+   "tema": "frutas y verduras",
+   "consejo": "Pon frutas o verduras en todas las comidas.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VB06",
+   "tipo": "compra",
+   "tema": "desperdicio",
+   "consejo": "Aprovecha hojas y cáscaras comestibles en recetas y meriendas para tirar menos comida.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "matizar",
+   "nota": "Lavarlas muy bien; no todas las cáscaras u hojas son comestibles.",
+   "pais": "VE"
+  },
+  {
+   "id": "VB07",
+   "tipo": "compra",
+   "tema": "lista de compras",
+   "consejo": "Planifica el menú de la semana y compra solo lo que está en la lista.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VB08",
+   "tipo": "higiene",
+   "tema": "agua y lavado",
+   "consejo": "Usa agua potable o hervida y lava bien frutas y hortalizas antes de comerlas.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VB09",
+   "tipo": "nutricion",
+   "tema": "hierro",
+   "consejo": "Combinar lentejas con huevo o con alimentos ricos en vitamina C mejora el aprovechamiento del hierro.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "matizar",
+   "nota": "El efecto claro es con vitamina C (cítricos, pimentón, tomate) y con algo de carne o pescado; el huevo aporta hierro pero no mejora la absorción.",
+   "pais": "VE"
+  },
+  {
+   "id": "VB10",
+   "tipo": "nutricion",
+   "tema": "proteína vegetal",
+   "consejo": "Frijoles con arroz o pasta se complementan y dan una proteína de mejor calidad.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VB11",
+   "tipo": "nutricion",
+   "tema": "más proteína",
+   "consejo": "Sumar queso o huevo a una croqueta o sopa aumenta la proteína del plato.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VB12",
+   "tipo": "nutricion",
+   "tema": "más fibra",
+   "consejo": "Sumar espinaca, acelga o calabacín aumenta la fibra y el ácido fólico.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "VB13",
+   "tipo": "nutricion",
+   "tema": "calorías en desnutrición",
+   "consejo": "En personas que necesitan subir de peso, un poco de aceite vegetal o tubérculos (yuca, ocumo, ñame, papa) suben las calorías del plato.",
+   "fuente": "Fundación Bengoa y Farmacia SAAS, guía n.º 15 «Recetas de la abuela»",
+   "valor": "matizar",
+   "nota": "Solo para quien necesita ganar peso (malnutrición, niños con bajo peso). En la población general no es una recomendación.",
+   "pais": "VE"
   },
   {
    "id": "VL01",

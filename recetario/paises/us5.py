@@ -7,6 +7,8 @@ from _r import R
 H='horno_electrico=180 °C, 20 a 22 minutos.|horno_gas=180 °C, 22 a 24 minutos.|freidora_aire=160 °C, 14 a 16 minutos, en tandas.'
 G='horno_electrico=180 °C, unos 12 minutos.|horno_gas=180 °C, 13 minutos.|freidora_aire=160 °C, 9 a 10 minutos, en tandas.'
 
+FUENTE = "«Repostería americana», Alma's Academy"
+
 RECETAS = [
 R('US166','Cupcakes de vainilla','vanilla cupcakes','dulce',12,'US','postre,merienda',
   '04060:92,19334:100,19335:100,01123:150,20081:200,18369:6,01077:120',

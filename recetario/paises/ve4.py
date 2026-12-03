@@ -7,6 +7,8 @@ from _r import R
 
 JUGO = 'sin_coccion=Licuadora; sirve bien frío.'
 
+FUENTE = '«Recetario Venezuela Nutritiva», Instituto Nacional de Nutrición'
+
 RECETAS = [
 R('VE151', 'Plátano verde con vegetales', 'tostones horneados con sofrito', 'preparado', 4, 'VE', 'guarnicion,snack',
   '09277:600,11215:10,11333:80,11821:80,11282:110,11297:40,04060:5,02047:3',

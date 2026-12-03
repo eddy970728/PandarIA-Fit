@@ -6,6 +6,8 @@ from _r import R
 
 FRITO = 'cocina_gas=Sartén con aceite caliente.|freidora_aire=Pinceladas con aceite, 190 °C, 10 a 12 minutos (mucho menos aceite).|horno_electrico=200 °C, 20 minutos.'
 
+FUENTE = '«Caminos y fogones de una familia merideña», Julieta Salas de Carbonell (Fundación Empresas Polar, 2009)'
+
 RECETAS = [
 R('VE209', 'Pastelitos andinos de carne', 'pastelitos merideños de res y cochino', 'preparado', 6, 'VE', 'desayuno,merienda,snack',
   '20081:240,01123:100,02047:6,18369:5,01001:28,04615:26,23562:250,10220:250,11282:110,11215:15,11297:4,11165:4,11821:75,+ají dulce:10,02004:1,+vino oporto:50,09298:40,02054:30,09195:40,04060:60',

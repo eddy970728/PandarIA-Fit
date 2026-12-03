@@ -9,6 +9,8 @@ from _r import R
 
 HORNO = 'horno_electrico=Temperatura de la receta.|horno_gas=Misma temperatura, unos minutos más.'
 
+FUENTE = '«La cocina italiana en Uruguay», Embajada de Italia en Uruguay, cur. Cristina Dalla Vecchia (2023)'
+
 RECETAS = [
 R('IT1', 'Aceitunas ascolanas', 'olive all\'ascolana, aceitunas rellenas fritas', 'preparado', 6, 'IT,UY', 'snack',
   '01001:20,04053:27,+ternera:250,09195:200,+vino oporto:60,+queso pecorino:5,07008:50,+jamón crudo:50,11546:16,01123:110,20081:40,18079:60,04053:55',

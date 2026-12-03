@@ -7,6 +7,8 @@
 # No se usan: el recetario de hamburguesas de IREKS ni el de postres de Dawn, porque son fórmulas industriales con premezclas de marca.
 from _r import R
 
+FUENTE = 'Aldelís (guía de Acción de Gracias), Maryland Farmers Market Cookbook 2019 (WIC/Univ. de Maryland) o «The Meat Book»'
+
 RECETAS = [
 # ── Acción de Gracias (Aldelís) ──
 R('US68','Pavo de Acción de Gracias','pavo asado,thanksgiving turkey','preparado',12,'US','almuerzo,cena',

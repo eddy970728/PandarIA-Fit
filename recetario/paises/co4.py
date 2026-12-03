@@ -7,6 +7,8 @@ from _r import R
 H = '+harina de maíz precocida'
 FRITO = 'cocina_gas=Sartén honda con aceite caliente.|freidora_aire=Pinceladas de aceite, 190 °C, 12 a 15 minutos (menos grasa).|horno_electrico=200 °C, 20 minutos, pinceladas de aceite.'
 
+FUENTE = '«P.A.N. para la arepa», Alimentos Polar Colombia (chef Ana Teresa Sanz Gómez)'
+
 RECETAS = [
 R('CO29', 'Mute santandereano', 'sopa espesa de mote con carnes y callo', 'preparado', 12, 'CO', 'almuerzo',
   '11215:6,11282:160,11124:60,10060:500,23611:700,11352:500,11305:250,11485:500,+maíz pelado (mote):500,11109:150,' + H + ':100,23640:1000,11529:300,11291:100,11165:10,02047:12',

@@ -8,6 +8,8 @@ BASE = H + ':260,04060:14,'
 AREPA = 'Prepara 8 arepas para rellenar (harina precocida, 2 ½ tazas de agua, aceite y sal) y ásalas en la plancha.|'
 PL = 'cocina_gas=Plancha para las arepas y sartén para el relleno.|anafe=Potencia media.|freidora_aire=Arepas a 190 °C, 12 minutos.'
 
+FUENTE = '«P.A.N. para la arepa», Alimentos Polar Colombia (chef Ana Teresa Sanz Gómez)'
+
 RECETAS = [
 R('CO13', 'Arepa con guiso de pollo y queso costeño', 'arepa rellena de pollo guisado', 'preparado', 8, 'CO', 'almuerzo,cena,desayuno',
   BASE + '05062:500,04060:110,01001:14,11282:160,11821:150,11529:270,02014:2,11215:3,11546:32,11165:8,+queso blanco duro (llanero):250,02047:4',

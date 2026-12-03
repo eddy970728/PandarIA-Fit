@@ -5,6 +5,8 @@
 # patita de pollo 80 g sin piel ni hueso, muslo con piel 110 g sin hueso.
 from _r import R
 
+FUENTE = '«Las recetas de Ana Durán», Ana Durán e INAC'
+
 RECETAS = [
 R('UY163', 'Costillitas de cerdo con manzana verde', 'chuletas de cerdo al horno con manzana', 'preparado', 6, 'UY', 'almuerzo,cena',
   '10038:1200,01001:14,09152:30,09004:900,02027:1,02047:4',

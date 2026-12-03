@@ -4,6 +4,8 @@
 # Pescado entero: se cuenta un 55 % de parte comestible.
 from _r import R
 
+FUENTE = '«La cocina italiana en Uruguay», Embajada de Italia en Uruguay, cur. Cristina Dalla Vecchia (2023)'
+
 RECETAS = [
 R('IT29', 'Tomates rellenos de verdura', 'tomates rellenos de acelga gratinados', 'preparado', 5, 'IT,UY', 'almuerzo,cena,guarnicion',
   '11529:750,11147:400,11282:110,11215:3,01123:50,01032:20,01001:15,04053:14,02047:2',

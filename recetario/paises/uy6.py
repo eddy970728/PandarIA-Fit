@@ -5,6 +5,8 @@
 # La «masa de tarta» comprada de la torta gallega se reemplaza por su versión casera con aceite.
 from _r import R
 
+FUENTE = '«A la pesca de un corazón fuerte», Comisión Honoraria para la Salud Cardiovascular (2018)'
+
 RECETAS = [
 R('UY132', 'Pescado entero a la parrilla', 'pescado a la parrilla con chimichurri de ajo', 'preparado', 12, 'UY', 'almuerzo,cena',
   '15020:4500,04060:70,11215:50,11297:30,09152:120,02004:1,02030:1',

@@ -8,6 +8,8 @@ from _r import R
 
 HORNO = 'horno_electrico=180 °C, tiempo de la receta.|horno_gas=180 °C (fuego medio), unos minutos más.'
 
+FUENTE = 'MSP «Meriendas saludables», «Recetas que cuidan tus riñones» o «Recetario Sauce»'
+
 RECETAS = [
 # ── MSP: meriendas saludables ──
 R('UY77', 'Torta cítrica', 'torta de naranja y pomelo', 'preparado', 8, 'UY', 'merienda,postre',

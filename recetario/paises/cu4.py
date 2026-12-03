@@ -2,6 +2,8 @@
 # Solo se toman datos de la fuente; los pasos están redactados por PandarIA.
 from _r import R
 
+FUENTE = '«Cocina cubana: compilación de recetas», Editorial Universitaria, La Habana (2009)'
+
 RECETAS = [
 R('CU108','Salsa criolla','sofrito criollo','condimento',8,'CU','salsa',
   '11529:200,11546:60,11215:6,11282:220,04053:26,11333:150,02004:1,11246:50,06194:120,02047:6',

@@ -7,6 +7,8 @@
 # ni las recetas del índice que no vienen en el archivo (crepes de banana, pan de calabaza, tortas).
 from _r import R
 
+FUENTE = '«Recetario Cocina Uruguay», Intendencia de Montevideo'
+
 RECETAS = [
 R('UY94', 'Albóndigas de verduras', 'albóndigas de zanahoria y espinaca al horno', 'preparado', 6, 'UY', 'almuerzo,cena',
   '11124:280,11457:300,11215:3,01032:22,01123:100,18079:60,20038:45,02027:1,02025:1,02030:1',

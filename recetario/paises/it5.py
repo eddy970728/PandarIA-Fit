@@ -6,6 +6,8 @@ from _r import R
 
 TARTA = 'horno_electrico=180 °C, el tiempo de la receta.|horno_gas=Fuego moderado, unos minutos más.'
 
+FUENTE = '«La cocina italiana en Uruguay», Embajada de Italia en Uruguay, cur. Cristina Dalla Vecchia (2023)'
+
 RECETAS = [
 R('IT38', 'Pollo al horno con verduras y vino blanco', 'pollo a la cazuela al horno', 'preparado', 4, 'IT,UY', 'almuerzo,cena',
   '05062:400,05094:300,11529:270,11282:220,11821:75,11124:70,14106:240,04053:27,02004:1,02047:3',

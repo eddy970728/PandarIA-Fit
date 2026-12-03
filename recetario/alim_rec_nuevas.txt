@@ -813,7 +813,6 @@ UY165|Pollo a la calabresa picantón|pollo al ajo con ají molido|preparado|4|05
 UY170|Pamplona de ternero|arrollado de ternera con tocino a la parrilla (Florida)|preparado|6|23602:900,10860:200,02027:1,11215:6,02031:1,02030:1,02047:5|1 porción:186
 UY171|Pincho de patí al horno con hierbas|brochetas de bagre (Soriano)|preparado|1|15235:250,09152:15,02046:5,11529:120,11215:15,02047:1|1 porción:406
 UY173|Gigot de cordero al vino tannat|pierna de cordero a la sartén con crema (Río Negro)|preparado|4|17014:1000,04053:27,11821:20,11282:110,11215:6,14096:150,01053:50,02042:1,02047:4|1 porción:342
-VE01|Arepa reina pepiada|reina pepiada,arepa de pollo y aguacate|preparado|6|20022:300,14411:400,02047:6,04060:10,05083:300,09037:150,04025:60,11282:30,11165:5|1 porción:210
 VE02|Arepa dominó|dominó,arepa de caraotas con queso|preparado|6|20022:300,14411:400,02047:6,04060:10,16015:300,01228:200|1 porción:203
 VE03|Pabellón criollo|pabellón,plato nacional de Venezuela|preparado|6|20045:600,23602:500,11282:100,11821:80,11215:10,11531:150,04053:20,16015:600,09447:400,02047:8|1 porción:411
 VE04|Carne mechada|carne desmechada venezolana|preparado|5|23602:600,11282:120,11821:100,11333:80,11215:10,11531:200,04053:25,02014:2,02047:5|1 porción:228
@@ -826,7 +825,6 @@ VE10|Perico|huevos pericos,perico venezolano|preparado|3|01123:300,11529:120,112
 VE11|Empanadas venezolanas de carne|empanadas de harina de maíz,empanada de carne molida|preparado|12|20022:500,14411:650,02047:8,19335:10,23575:300,11282:80,11821:60,04060:120|1 porción:144
 VE12|Cachitos de jamón|cachito,cachitos|cereal|16|20081:500,01077:200,01001:80,19335:60,01123:50,18376:10,02047:8,07029:300|1 porción:76
 VE13|Quesillo|quesillo venezolano|dulce|8|01095:395,01077:400,01123:250,19335:150|1 porción:149
-VE14|Majarete|majarete de coco|dulce|8|12118:800,20027:120,19335:200,02010:2|1 porción:140
 VE15|Papelón con limón|papelón con limón venezolano|bebida|5|19334:120,09152:120,14411:1000|1 porción:248
 VE16|Sancocho de gallina|sancocho,sancocho venezolano|preparado|8|05009:800,11134:400,11602:300,09277:300,11168:300,11485:300,11282:100,11821:80,11165:15,02047:10|1 porción:326
 VE25|Pan de jamón|pan de jamón navideño|cereal|16|20081:500,01077:200,01001:80,19335:60,01123:100,18376:10,02047:8,07029:400,10860:150,09298:100,09195:100|1 porción:107
@@ -841,7 +839,7 @@ VE35|Hervido de res|sancocho de res|preparado|8|13370:800,11134:400,11602:300,09
 VE36|Mondongo venezolano|sopa de mondongo|preparado|8|23640:700,10089:200,16057:200,11367:300,11485:300,11168:200,11124:150,11282:100,11821:80,11165:15,02047:8,14411:2000|1 porción:532
 VE37|Sopa de caraotas|sopa negra|preparado|6|16015:700,11282:100,11821:60,11215:8,02014:1,04053:15,02047:5,14411:700,01228:60|1 porción:275
 VE38|Crema de auyama|crema de calabaza|preparado|4|11485:800,11282:100,11215:6,01001:20,01053:100,06194:600,02047:4|1 porción:408
-VE39|Pisca andina|pizca andina|preparado|4|06194:1000,01077:250,11367:300,01123:200,01228:100,11291:15,11165:10,02047:4|1 porción:470
+VE39|Pisca andina|pizca andina|preparado|4|11352:1000,06008:1000,11291:30,11215:9,11165:5,01077:245,01001:28,01228:120,01123:50,02047:4|1 porción:623
 VE40|Ensalada de gallina|ensalada de pollo navideña|preparado|8|05083:400,11367:500,11125:200,11308:100,09003:150,04025:150,02047:4|1 porción:188
 VE41|Ensalada rallada|ensalada de repollo y zanahoria|preparado|4|11109:300,11124:150,04025:40,09152:10,02047:3|1 porción:126
 VE42|Guasacaca|guasacaca venezolana|condimento|8|09037:300,11282:60,11821:50,11165:15,11297:10,02053:20,04053:40,02047:4|1 porción:62
@@ -925,3 +923,12 @@ VE235|Sopa de ajos gratinada|sopa de ajo con pan y huevo|preparado|6|04053:80,11
 VE237|Buñuelos de viento|pâte à choux frita|preparado|6|20081:150,01125:36,01001:50,02047:1,19335:20,04060:60,19336:20|1 porción:56
 VE238|Pargo con langostinos al curry|filetes de pescado gratinados en crema de curry|preparado|5|15102:1000,15270:1000,11282:2000,01053:500,14106:240,01001:400,20027:60,02015:4,02047:5|1 porción:1042
 VE239|Spaghetti con langosta|spaghetti al lupicante (Elba)|preparado|6|15148:500,11282:110,11215:6,14106:120,04060:110,11547:680,20120:600,11297:8,02047:4|1 porción:356
+VE242|Jalea de mango|jalea de mango verde|dulce|20|09176:600,19335:600|1 porción:60
+VE243|Crema de lentejas y batata asada|crema de lentejas|preparado|5|16070:230,11508:120,01053:100,06008:100,04060:5,02014:1,02028:1,02047:2|1 porción:112
+VE249|Ñoquis de batata con salsa de tomate|ñoquis de batata|preparado|4|11507:500,20081:170,04610:20,02047:4,11529:550,06008:50,04060:5,02027:1|1 porción:325
+VE250|Fresco de auyama|batido de auyama con leche|preparado|6|11485:240,01077:960,02010:3,19335:75|1 porción:213
+VE251|Berenjenas rellenas de carne|berenjenas rellenas|preparado|4|11209:600,11333:240,11529:360,11282:150,23562:250,01026:120,19335:8,04053:15,02047:3|1 porción:436
+VE252|Natilla de la abuela|natilla de leche|dulce|10|01077:1030,19335:100,01125:60,20027:32,02010:1|1 porción:122
+VE254|Croquetas de auyama|croquetas de calabaza|preparado|6|11485:550,11291:80,11215:4,01026:150,01123:40,18079:40,04060:40,02047:3|1 porción:151
+VE255|Sopa de garbanzos con espinacas|sopa de garbanzos|preparado|5|04060:28,11529:900,11215:15,11821:60,02047:5,16057:490,11457:120|1 porción:324
+VE256|Plátanos rellenos de carne molida|plátano horneado relleno (zuliano)|preparado|8|09277:800,01001:30,01026:100,11165:8,23562:500,04053:15,11282:80,11215:8,02014:10,02047:5,06931:220,06008:120|1 porción:237

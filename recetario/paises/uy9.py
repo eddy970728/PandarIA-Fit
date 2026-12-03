@@ -8,6 +8,8 @@
 # picanha de cordero, tiburón ahumado, cordero confitado en 2 litros de aceite y quiche (cortado en el escaneo).
 from _r import R
 
+FUENTE = '«Uruguay Cocina. Aromas y sabores de nuestro país», Expo Prado 2012 (Ministerio de Turismo y Deporte)'
+
 RECETAS = [
 R('UY168', 'Carbonada criolla en zapallo', 'guiso de carne con durazno servido en zapallo (San José)', 'preparado', 6, 'UY', 'almuerzo,cena',
   '11485:2000,19335:24,01077:245,04060:55,04060:27,23602:500,10860:100,11215:3,11282:110,11246:90,11821:150,11529:240,14096:120,11352:170,11167:300,20044:100,+orejones de durazno:40,02028:2,02047:4',

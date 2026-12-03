@@ -6,6 +6,8 @@ from _r import R
 
 HORNO = 'horno_electrico=Temperatura de la receta.|horno_gas=Misma temperatura, unos minutos más.'
 
+FUENTE = '«La cocina italiana en Uruguay», Embajada de Italia en Uruguay, cur. Cristina Dalla Vecchia (2023)'
+
 RECETAS = [
 R('IT50', 'Pasta frola', 'pastafrola de membrillo', 'preparado', 12, 'UY,IT', 'merienda,postre',
   '20081:400,19335:200,01123:70,01001:200,+esencia de vainilla:5,02047:5,18369:10,+dulce de membrillo:500',

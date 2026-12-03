@@ -2,6 +2,8 @@
 # Solo se toman datos de la fuente; los pasos están redactados por PandarIA. La vainilla se omite de la ficha (aporte despreciable).
 from _r import R
 
+FUENTE = '«Cocina cubana: compilación de recetas», Editorial Universitaria, La Habana (2009)'
+
 RECETAS = [
 R('CU152','Flan de calabaza','flan de calabaza con leche condensada','dulce',8,'CU','postre',
   '11486:700,01095:395,20027:40,19335:100,02010:1,02047:3,14037:15',

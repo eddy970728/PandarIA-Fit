@@ -8,6 +8,8 @@
 # Solo se toman datos (ingredientes, cantidades, método); los pasos están redactados por PandarIA.
 from _r import R
 
+FUENTE = 'Kiwilimón (recetarios 4 de julio y Thanksgiving) o «Auténtico sabor americano»'
+
 RECETAS = [
 # ── 4 de julio ──
 R('US120','Elotes con mayonesa de tocino','elotitos 4 de julio','preparado',4,'US','snack,guarnicion',

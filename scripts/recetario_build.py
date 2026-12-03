@@ -54,6 +54,9 @@ def cargar_app():
     return alim, rec
 
 
+SIN_FUENTE = 'Por verificar: receta escrita por PandarIA sin fuente citada'
+
+
 def cargar_paises():
     sys.path.insert(0, os.path.join(DIR, 'paises'))
     out = []
@@ -143,6 +146,7 @@ def main():
     for fichero, m in cargar_paises():
         for r in getattr(m, 'RECETAS', []):
             r = dict(r)
+            r.setdefault('fuente', getattr(m, 'FUENTE', '') or SIN_FUENTE)
             if r['id'] in vistos:
                 errores.append(f"{fichero}: id repetido {r['id']}")
                 continue
@@ -239,7 +243,7 @@ def main():
     # TSV para la hoja editable (una fila por receta)
     cab = ['ID', 'País', 'Receta', 'Tipo', 'Raciones', 'Ración (g)', 'kcal/ración', 'Carbohidratos/ración (g)',
            'Proteínas/ración (g)', 'Grasas/ración (g)', 'kcal/100 g', 'Carbohidratos/100 g', 'Proteínas/100 g',
-           'Grasas/100 g', 'Ingredientes (g)', 'Alérgenos', 'Preparación', 'Variantes', 'Ya en la app']
+           'Grasas/100 g', 'Ingredientes (g)', 'Alérgenos', 'Preparación', 'Variantes', 'Ya en la app', 'Fuente de la receta']
     with open(os.path.join(DIR, 'recetario.tsv'), 'w', encoding='utf8') as f:
         f.write('\t'.join(cab) + '\n')
         for r in recetas:
@@ -252,7 +256,7 @@ def main():
                     ', '.join(r['alergenos']) or '—',
                     ' '.join(f"{i + 1}) {p}" for i, p in enumerate(r['pasos'])),
                     ' · '.join(f"{METODOS[k]}: {t}" for k, t in r.get('variantes', {}).items()),
-                    'sí' if r['en_app'] else 'no']
+                    'sí' if r['en_app'] else 'no', r['fuente']]
             f.write('\t'.join(str(x).replace('\t', ' ').replace('\n', ' ') for x in fila) + '\n')
 
     # Líneas en formato ALIM_REC_RAW para las recetas nuevas (no se tocan en la app hasta que se apruebe)

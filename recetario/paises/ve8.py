@@ -5,6 +5,8 @@
 # ni la chicha andina fermentada.
 from _r import R
 
+FUENTE = '«Caminos y fogones de una familia merideña», Julieta Salas de Carbonell (Fundación Empresas Polar, 2009)'
+
 RECETAS = [
 R('VE231', 'Torta de queso criolla', 'torta de queso blanco sin harina', 'preparado', 10, 'VE', 'merienda,postre',
   '+queso blanco duro (llanero):250,19335:200,01123:400,18369:5',
