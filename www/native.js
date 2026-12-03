@@ -879,7 +879,7 @@
       if (x.sleepState){ if (DORM[x.sleepState]) T.push([ini, fin]); return; }
       const st = (x.stages || []).filter(e => DORM[e.stage]);
       if (st.length) st.forEach(e => { const a = Date.parse(e.startDate), b = Date.parse(e.endDate); if (b > a) T.push([a, b]); });
-      else if (!(x.stages || []).length && +x.value >= 10 && +x.value < 960) T.push([ini, fin]);
+      else if (!(x.stages || []).length && +x.value >= 10 && +x.value < 960) T.push([fin - x.value * 60000, fin]); // sesión entera: su duración en minutos
     });
     T.sort((a, b) => a[0] - b[0]);
     const U = [];
@@ -906,9 +906,52 @@
   const HD = {available: null, reason: '', steps: null, steps7: null, weight: null, weightAt: 0, hr: null, hrKind: '', sleep: null, hrv: null, lastSync: 0};
   const isPrem = () => typeof isPremium === 'function' ? isPremium() : true;
   async function hcAvail(){ try{ const r = await HC.isAvailable(); HD.available = !!r.available; HD.reason = r.reason || ''; }catch(e){ HD.available = false; } return HD.available; }
+  // 1.11.1 · Aviso destacado (política de Health Connect de Google Play): antes del diálogo del sistema, cada dato que la app lee
+  // o guarda, dónde se ve y para qué sirve. El permiso solo se pide si la persona pulsa Continuar.
+  function hcAviso(seguir){
+    if (IOS){ seguir(); return; }
+    const li = (t, d) => `<li style="margin:0 0 8px"><b>${t}</b> · ${d}</li>`, sec = t => `<div class="xs b mut" style="letter-spacing:1px;margin:14px 0 6px">${t}</div>`;
+    const lee = [
+      [tx('Pasos','Steps',{pt:'Passos'}),
+        tx('tus pasos de hoy y tu media de 7 días (en Ajustes › Salud › Health Connect y en Mi historial), los pasos de cada entreno en su resumen y, con Premium, el ajuste de tus calorías diarias según lo que te mueves.',
+          'your steps today and your 7-day average (in Settings › Health › Health Connect and in My history), the steps of each workout in its summary and, with Premium, your daily calories adjusted to how much you move.',
+          {pt:'seus passos de hoje e sua média de 7 dias (em Ajustes › Saúde › Health Connect e no Meu histórico), os passos de cada treino no resumo e, com o Premium, o ajuste das suas calorias diárias conforme você se movimenta.'})],
+      [tx('Peso','Weight',{pt:'Peso'}),
+        tx('se añade solo a Mi historial › Cuerpo, para seguir tu peso sin escribirlo y, con Premium, recalcular tus calorías y macros.',
+          'added automatically to My history › Body, so you can track your weight without typing it and, with Premium, recalculate your calories and macros.',
+          {pt:'é adicionado sozinho ao Meu histórico › Corpo, para acompanhar seu peso sem digitá-lo e, com o Premium, recalcular suas calorias e macros.'})],
+      [tx('Frecuencia cardíaca','Heart rate',{pt:'Frequência cardíaca'}),
+        tx('el pulso de tu reloj durante cada entreno: pulso medio y máximo, porcentaje de tu pulso máximo, zona de esfuerzo y calorías de tus sesiones de cardio, en el resumen del entreno.',
+          'your watch heart rate during each workout: average and max heart rate, percentage of your max heart rate, effort zone and calories of your cardio sessions, in the workout summary.',
+          {pt:'o pulso do seu relógio durante cada treino: pulso médio e máximo, porcentagem do seu pulso máximo, zona de esforço e calorias das suas sessões de cardio, no resumo do treino.'})],
+      [tx('Frecuencia cardíaca en reposo','Resting heart rate',{pt:'Frequência cardíaca em repouso'}),
+        tx('se muestra en Ajustes › Salud › Health Connect y, con Premium, tu Estado del día la compara con tu media de las últimas 4 semanas para ajustar la sesión cuando llegas cansado.',
+          'shown in Settings › Health › Health Connect and, with Premium, your State of the day compares it with your average of the last 4 weeks to adjust the session when you are tired.',
+          {pt:'aparece em Ajustes › Saúde › Health Connect e, com o Premium, seu Estado do dia a compara com sua média das últimas 4 semanas para ajustar a sessão quando você chega cansado.'})],
+      [tx('Sueño','Sleep',{pt:'Sono'}),
+        tx('las horas que dormiste anoche; con Premium, las noches cortas cuentan en tu Estado del día y en la intensidad que te sugiere.',
+          'the hours you slept last night; with Premium, short nights count in your State of the day and in the intensity it suggests.',
+          {pt:'as horas que você dormiu ontem à noite; com o Premium, as noites curtas contam no seu Estado do dia e na intensidade que ele sugere.'})],
+      [tx('Variabilidad de la frecuencia cardíaca (RMSSD)','Heart rate variability (RMSSD)',{pt:'Variabilidade da frequência cardíaca (RMSSD)'}),
+        tx('se muestra en milisegundos y, con Premium, tu Estado del día compara tu media de 7 días con tu línea base para tener en cuenta tu recuperación.',
+          'shown in milliseconds and, with Premium, your State of the day compares your 7-day average with your baseline to take your recovery into account.',
+          {pt:'aparece em milissegundos e, com o Premium, seu Estado do dia compara sua média de 7 dias com sua linha de base para levar em conta sua recuperação.'})]
+    ];
+    openModal(`<div class="modal"><h3>${tx('Datos de salud que usará PandarIA Fit','Health data PandarIA Fit will use',{pt:'Dados de saúde que o PandarIA Fit vai usar'})}</h3>
+      <div class="sm" style="line-height:1.5;max-height:58vh;overflow:auto;margin:0 0 16px">
+      <p style="margin:0">${tx('PandarIA Fit lee y guarda estos datos en Health Connect solo con tu permiso. En la siguiente pantalla eliges cuáles compartir y puedes quitarlos cuando quieras.','PandarIA Fit reads and saves these data in Health Connect only with your permission. On the next screen you choose which ones to share, and you can remove them at any time.',{pt:'O PandarIA Fit lê e salva estes dados no Health Connect só com a sua permissão. Na próxima tela você escolhe quais compartilhar e pode removê-los quando quiser.'})}</p>
+      ${sec(tx('LEE','READS',{pt:'LÊ'}))}<ul style="margin:0;padding-left:18px">${lee.map(([t, d]) => li(t, d)).join('')}</ul>
+      ${sec(tx('GUARDA','SAVES',{pt:'SALVA'}))}<p style="margin:0">${tx('Con Premium: las calorías activas estimadas de cada entreno, tu peso cuando lo registras, las calorías de las comidas de tu diario y el agua que añades, para que tu reloj y tus otras apps de salud los vean. Puedes apagar cada uno.','With Premium: the estimated active calories of each workout, your weight when you log it, the calories of the meals in your diary and the water you add, so your watch and your other health apps can see them. You can turn each one off.',{pt:'Com o Premium: as calorias ativas estimadas de cada treino, seu peso quando você o registra, as calorias das refeições do seu diário e a água que você adiciona, para que seu relógio e seus outros apps de saúde os vejam. Você pode desligar cada um.'})}</p>
+      <p class="mut" style="margin:14px 0 0">${tx('Tus datos de salud se quedan en tu teléfono (y en tu copia de Google Drive, si la activas). PandarIA Fit no los envía a sus servidores, no los comparte con nadie y no los usa para publicidad. PandarIA no diagnostica.','Your health data stay on your phone (and in your Google Drive backup, if you turn it on). PandarIA Fit does not send them to its servers, does not share them with anyone and does not use them for advertising. PandarIA does not diagnose.',{pt:'Seus dados de saúde ficam no seu telefone (e na sua cópia do Google Drive, se você ativá-la). O PandarIA Fit não os envia para servidores, não os compartilha com ninguém e não os usa para publicidade. O PandarIA não faz diagnósticos.'})}
+      <button class="link sm" data-a="hcPrivacyAviso">${tx('Política de privacidad','Privacy policy',{pt:'Política de privacidade'})}</button></p></div>
+      <div class="col" style="gap:8px"><button class="btn pri wide" data-a="cbm" data-v="${cb(seguir)}">${tx('Continuar','Continue',{pt:'Continuar'})}</button><button class="btn wide" data-a="closeModal">${tx('Ahora no','Not now',{pt:'Agora não'})}</button></div></div>`, {center:true});
+  }
   async function hcConnect(){
     if (!HC){ toast('Health Connect no está disponible'); return; }
     if (!(await hcAvail())){ confirmBox({title:'Falta Health Connect', text:'Instala <b>Health Connect</b> de Google desde Play Store (en Android 14 o superior ya viene incluido) y vuelve a intentarlo.', okText:'Entendido', ok:() => {}}); return; }
+    hcAviso(hcPedir);
+  }
+  async function hcPedir(){
     try{
       await HC.requestAuthorization({read: HC_READ, write: HC_WRITE});
       const s0 = HCS(); s0.on = true; s0.perm13 = true; s0.writeFood = s0.writeWater = true; save(); await hcSync(true); refreshHc(); toast('Health Connect conectado');
@@ -1050,26 +1093,27 @@
     if (c && s.on && s.useInPandaria && isPrem() && HD.steps7){
       const f = HD.steps7 >= 12000 ? 1.08 : HD.steps7 >= 9000 ? 1.04 : HD.steps7 < 4000 ? 0.96 : 1;
       if (f !== 1){ c.tdee = Math.round(c.tdee * f); c.kcal = Math.round(c.kcal * f / 10) * 10; c.carbs = Math.max(0, Math.round((c.kcal - c.prot * 4 - c.fat * 9) / 4)); }
-      c.notes.push(`Ajustado con tus pasos de Health Connect (media de ${HD.steps7.toLocaleString(window.LOC?LOC():'es')} al día).`);
+      { const m = HD.steps7.toLocaleString(window.LOC?LOC():'es'); c.notes.push(tx(`Ajustado con tus pasos de Health Connect (media de ${m} al día).`, `Adjusted with your Health Connect steps (average of ${m} a day).`, {pt:`Ajustado com seus passos do Health Connect (média de ${m} por dia).`})); }
     }
     return c;
   };
   SCREENS.hcMenu = () => {
     const s = HCS(), prem = isPrem();
     const tg = (k, l, d, premOnly) => { const lock = premOnly && !prem; return `<button class="srow" data-a="${lock ? 'pfPay' : 'hcTog'}" data-v="${k}"><span class="grow"><div class="b">${l}${lock ? ' 🔒' : ''}</div>${d ? `<div class="xs mut">${d}</div>` : ''}</span><span class="toggle ${s[k] && !lock ? 'on' : ''}"></span></button>`; };
-    let b = `<p class="sm mut" style="margin-top:0;line-height:1.5">Conecta PandarIA Fit con Health Connect para leer pasos, peso y pulso de Samsung Health u otras apps, y guardar allí tus entrenos, tu peso, tus comidas y tu agua.</p>`;
+    let b = `<p class="sm mut" style="margin-top:0;line-height:1.5">${tx('Conecta PandarIA Fit con Health Connect para leer tus pasos, tu peso, tu pulso (también en reposo), tu sueño y la variabilidad de tu pulso de Samsung Health u otras apps, y guardar allí tus entrenos, tu peso, tus comidas y tu agua.','Connect PandarIA Fit with Health Connect to read your steps, weight, heart rate (also at rest), sleep and heart rate variability from Samsung Health or other apps, and to save your workouts, weight, meals and water there.',{pt:'Conecte o PandarIA Fit ao Health Connect para ler seus passos, seu peso, seu pulso (também em repouso), seu sono e a variabilidade do seu pulso do Samsung Health ou de outros apps, e salvar lá seus treinos, seu peso, suas refeições e sua água.'})}</p>`;
     if (!s.on) b += `<div class="card" style="text-align:center"><div style="font-size:38px">❤️</div><div class="b" style="margin:6px 0 4px">Health Connect no está conectado</div><div class="xs mut" style="margin-bottom:14px">Tú eliges qué datos compartir. Puedes desconectarlo cuando quieras.</div><button class="btn pri wide" data-a="hcConnect">Conectar Health Connect</button></div>`;
     else {
       const fmtN = n => n == null ? '—' : n.toLocaleString(window.LOC?LOC():'es');
       b += `<div class="stats"><div class="stat"><div class="v">${fmtN(HD.steps)}</div><div class="l">Pasos hoy</div></div><div class="stat"><div class="v">${fmtN(HD.steps7)}</div><div class="l">Media 7 días</div></div></div>
         <div class="stats"><div class="stat"><div class="v">${HD.weight ? fmtNum(HD.weight) + ' kg' : '—'}</div><div class="l">Peso${HD.weightAt ? ' · ' + fmtDate(HD.weightAt) : ''}</div></div><div class="stat"><div class="v">${HD.hr ? HD.hr + ' lpm' : '—'}</div><div class="l">Pulso${HD.hrKind ? ' ' + HD.hrKind : ''}</div></div></div>
         <div class="stats"><div class="stat"><div class="v">${HD.sleep != null ? Math.floor(HD.sleep / 60) + ' h ' + String(HD.sleep % 60).padStart(2, '0') : '—'}</div><div class="l">${tx('Sueño anoche','Sleep last night')}</div>${HD.siesta ? `<div class="xs mut">+ ${tx('siesta','nap',{pt:'cochilo'})} ${Math.floor(HD.siesta / 60) ? Math.floor(HD.siesta / 60) + ' h ' + String(HD.siesta % 60).padStart(2, '0') : HD.siesta + ' min'}</div>` : ''}</div><div class="stat"><div class="v">${HD.hrv ? HD.hrv + ' ms' : '—'}</div><div class="l">${tx('Variabilidad del pulso','Heart rate variability')}</div></div></div>
+        ${(HD.steps == null || HD.steps7 == null || !HD.weight || !HD.hr || HD.sleep == null || !HD.hrv) ? `<p class="xs mut" style="margin:-2px 4px 10px;line-height:1.45">${tx('«—» quiere decir que Health Connect aún no tiene ese dato. Llega de Samsung Health u otras apps y aparece aquí en cuanto Health Connect lo recibe. El pulso y los pasos de cada entreno se ven en su resumen, en Mi historial.','«—» means Health Connect does not have that data yet. It comes from Samsung Health or other apps and shows up here as soon as Health Connect receives it. The heart rate and steps of each workout are shown in its summary, in My history.',{pt:'«—» quer dizer que o Health Connect ainda não tem esse dado. Ele vem do Samsung Health ou de outros apps e aparece aqui assim que o Health Connect o recebe. O pulso e os passos de cada treino aparecem no resumo dele, no Meu histórico.'})}</p>` : ''}
         ${s.perm13 ? '' : `<div class="banner blue"><span class="ic">${I('spark',20)}</span><div class="grow sm" style="line-height:1.45">${tx('Nuevo: PandarIA puede tener en cuenta tu sueño y la variabilidad del pulso para tu recuperación.','New: PandarIA can take your sleep and heart rate variability into account for your recovery.')}<br><button class="link sm" style="margin-top:8px" data-a="hcPerm13">${tx('Dar permiso','Allow')}</button></div></div>`}
         <button class="btn wide" data-a="hcSyncNow">${I('refresh',18)} Actualizar ahora</button>
-        <div class="sec">Leer de Health Connect</div><div class="card" style="padding:4px 12px">${tg('steps','Pasos',tx('Hoy, media de 7 días y en tus entrenos','Today, 7-day average and during workouts'))}${tg('weight','Peso','Se añade solo a Mi historial › Cuerpo')}${tg('hr','Pulso',tx('En reposo y durante tus entrenos','At rest and during your workouts'))}${tg('sleep',tx('Sueño','Sleep'),tx('Horas de la última noche','Hours last night'))}${tg('hrv',tx('Variabilidad del pulso','Heart rate variability'),tx('Una señal más de recuperación','One more recovery signal'))}</div>
+        <div class="sec">Leer de Health Connect</div><div class="card" style="padding:4px 12px">${tg('steps','Pasos',tx('Hoy y media de 7 días, pasos de cada entreno y, con Premium, tus calorías diarias','Today and 7-day average, steps of each workout and, with Premium, your daily calories',{pt:'Hoje e média de 7 dias, passos de cada treino e, com o Premium, suas calorias diárias'}))}${tg('weight','Peso','Se añade solo a Mi historial › Cuerpo')}${tg('hr','Pulso',tx('Pulso medio, máximo y zona en el resumen de cada entreno; en reposo, para tu Estado del día (Premium)','Average and max heart rate and zone in each workout summary; at rest, for your State of the day (Premium)',{pt:'Pulso médio, máximo e zona no resumo de cada treino; em repouso, para o seu Estado do dia (Premium)'}))}${tg('sleep',tx('Sueño','Sleep'),tx('Horas de la última noche; con Premium, cuentan en tu Estado del día','Hours last night; with Premium, they count in your State of the day',{pt:'Horas da última noite; com o Premium, contam no seu Estado do dia'}))}${tg('hrv',tx('Variabilidad del pulso','Heart rate variability'),tx('RMSSD en milisegundos; con Premium, se compara con tu línea base en el Estado del día','RMSSD in milliseconds; with Premium, compared with your baseline in the State of the day',{pt:'RMSSD em milissegundos; com o Premium, comparada com sua linha de base no Estado do dia'}))}</div>
         <div class="sec">Guardar en Health Connect</div><div class="card" style="padding:4px 12px">${tg('writeWorkouts','Entrenos','Como calorías activas estimadas por duración e intensidad', true)}${tg('writeWeight','Peso','Cuando registras tu peso en Cuerpo', true)}${tg('writeFood','Comidas','Las calorías de lo que añades hoy a tu diario', true)}${tg('writeWater','Agua','Cada vaso o botella que sumas', true)}</div>
         <div class="xs mut" style="margin:-4px 4px 8px;line-height:1.4">Si quitas algo del diario o del agua, bórralo también en Health Connect: PandarIA solo añade.</div>
-        <div class="sec">PandarIA</div><div class="card" style="padding:4px 12px">${tg('useInPandaria','Usar mis pasos en las recomendaciones','Ajusta tus calorías diarias según tu actividad', true)}</div>
+        <div class="sec">PandarIA</div><div class="card" style="padding:4px 12px">${tg('useInPandaria','Usar mis pasos en las recomendaciones','Ajusta tus calorías diarias según tu actividad', true)}<button class="srow" data-a="estadoVer"><span class="grow"><div class="b">${tx('Estado del día','State of the day')}${prem ? '' : ' 🔒'}</div><div class="xs mut">${tx('Tu pulso en reposo, tu sueño y tu variabilidad del pulso frente a tu propia media','Your resting heart rate, sleep and heart rate variability against your own average',{pt:'Seu pulso em repouso, seu sono e sua variabilidade do pulso frente à sua própria média'})}</div></span>${I('right',16)}</button></div>
         <div class="row" style="gap:8px;margin-top:14px"><button class="btn grow sm" data-a="hcSettings">Permisos en Health Connect</button><button class="btn grow sm danger" data-a="hcOff">Desconectar</button></div>`;
     }
     b += `<p class="xs mut" style="line-height:1.5;margin-top:16px">Tus datos de salud se quedan en tu teléfono: PandarIA Fit no los envía a ningún servidor. <button class="link xs" data-a="hcPrivacy">Política de privacidad</button></p>`;
@@ -1078,7 +1122,8 @@
   A.hcMenu = () => { openLayer('hcMenu'); if (HCS().on) hcSync(true).then(refreshHc); };
   A.hcConnect = () => hcConnect();
   // 1.3: pide los permisos nuevos (sueño y variabilidad del pulso) a quien ya tenía Health Connect conectado
-  A.hcPerm13 = async () => { try{ await HC.requestAuthorization({read: HC_READ, write: HC_WRITE}); }catch(e){} const s = HCS(); s.perm13 = true; save(); await hcSync(true); refreshHc(); };
+  A.hcPerm13 = () => hcAviso(async () => { try{ await HC.requestAuthorization({read: HC_READ, write: HC_WRITE}); }catch(e){} const s = HCS(); s.perm13 = true; save(); await hcSync(true); refreshHc(); });
+  A.hcPrivacyAviso = () => { closeModal(); A.hcPrivacy(); };
   A.hcTog = async k => { const s = HCS(); s[k] = !s[k]; save(); refreshTop();
     if (s[k] && (k === 'writeFood' || k === 'writeWater')) try{ await HC.requestAuthorization({read: HC_READ, write: HC_WRITE}); }catch(e){ s[k] = false; save(); refreshTop(); toast('Falta el permiso en Health Connect'); } };
   A.hcSyncNow = async () => { toast('Actualizando…'); await hcSync(true); refreshHc(); };
