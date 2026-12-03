@@ -127,6 +127,214 @@ CU65|Panetela borracha|panetela emborrachada|dulce|10|18133:500,19335:250,14037:
 CU66|Coquitos|coquitos acaramelados|dulce|16|12108:250,19334:200,01125:40,02010:1|1 porción:31
 CU67|Champola de guanábana|batido de guanábana|bebida|2|09315:250,01077:300,19335:30|1 porción:290
 CU68|Café con leche cubano|café con leche,café con pan|bebida|1|14210:40,01077:200,19335:15,18029:60,01001:10|1 porción:325
+CU72|Huevos en salsa|huevos duros en salsa criolla|preparado|2|01129:200,11282:60,11333:60,11215:3,11531:120,04053:13,14106:10,11297:5,02047:2|1 porción:236
+CU73|Tortilla de vegetales|tortilla de acelga y espinaca|preparado|2|01123:200,11147:40,11457:30,11367:150,04053:13,02047:2|1 porción:218
+CU74|Tortilla de arroz|tortilla con arroz|preparado|2|01123:200,20045:250,11282:60,11215:10,11531:30,04053:13,02047:2|1 porción:282
+CU75|Tortilla de queso|tortilla cubana de queso|preparado|2|01123:200,01077:60,01001:28,01022:60,02047:3|1 porción:176
+CU76|Huevos fritos con papa y jamón|huevos con papas fritas y jamón|preparado|4|01128:200,11403:300,18069:100,07029:80,04002:26,02047:3|1 porción:177
+CU77|Huevos a la ranchera cubanos|huevos fritos a la ranchera|preparado|2|01123:200,11531:50,11282:100,04002:39,02047:5|1 porción:197
+CU78|Huevos fritos con embutido|huevos con embutido en salsa|preparado|2|01128:200,11531:50,07022:80,04002:39,02047:3|1 porción:186
+CU79|Pollo desmenuzado|pollo desmenuzado en salsa|preparado|4|05098:500,04053:13,14106:120,09152:30,11282:60,11333:60,11215:6,02004:1,11531:120,02047:6|1 porción:229
+CU82|Bistec empanizado|bistec empanado cubano|preparado|4|23592:480,09152:20,01123:50,18079:110,04060:50,02047:4|1 porción:178
+CU83|Lomo de cerdo en salsa|lomo de cerdo a la cubana|preparado|6|10060:900,04053:78,20081:30,11282:200,11215:10,11546:15,14106:60,02004:1,02027:2,02047:6|1 porción:217
+CU85|Picadillo a la campesina|picadillo de res campesino|preparado|6|23572:680,04053:26,11215:10,11282:100,11333:80,11531:120,14106:240,11305:150,09152:20,02047:6|1 porción:239
+CU87|Filetes de pescado en salsa|filetes de pescado guisados|preparado|6|15034:900,20081:8,04053:26,09152:30,11282:120,11215:15,19335:8,02047:5,02025:1|1 porción:186
+CU88|Pescado empanizado|pescado empanado cubano|preparado|6|15034:900,09152:30,01123:100,18079:110,04060:80,02047:5|1 porción:204
+CU89|Pescado crudo|ceviche cubano|preparado|8|15034:1360,02053:240,09152:120,11282:120,04053:100,11215:10,02047:8|1 porción:245
+CU90|Rollitos de pescado con piña|rollitos con piña|preparado|4|15034:500,09266:240,11246:100,11215:6,11216:5,16123:30,04053:26,09152:30,14106:60,11043:60,11147:60,02047:3|1 porción:280
+CU91|Pescado con berenjena al horno|pescado con berenjena|preparado|4|15034:600,11529:300,11367:400,11209:300,11821:150,11282:100,11215:15,14106:15,04053:13,02047:5|1 porción:474
+CU94|Arroz salteado|arroz salteado con vegetales|preparado|8|20045:1800,11052:120,11429:60,11124:60,11168:60,11291:30,11246:30,02027:1,11165:5,11333:60,11143:3,04053:39,11529:300,16123:30,02047:4|1 porción:325
+CU95|Arroz frito vegetariano|arroz frito con vegetales|preparado|8|20045:1800,11291:60,11147:100,11043:200,11333:60,04053:26,16123:45,14106:120,02047:3|1 porción:302
+CU96|Arroz con garbanzo|arroz con garbanzos|preparado|8|20044:900,16057:500,10860:60,07019:80,11282:100,11215:10,11531:50,02028:5,04053:13,02014:1,02047:6,14411:1400|1 porción:391
+CU99|Arroz con vegetales|arroz con verduras cubano|preparado|8|20044:900,06194:1400,11124:80,11367:150,11168:100,11052:120,11282:100,11333:80,11215:10,11531:30,04002:52,02047:6|1 porción:378
+CU100|Atole de arroz|batido de arroz con maní|bebida|4|20044:200,16090:70,19335:60,01077:120,02010:1,02047:1|1 porción:113
+CU101|Espaguetis en salsa|espaguetis con salsa de tomate|preparado|4|20121:1000,11333:80,02028:2,11282:100,02004:1,11297:2,11215:6,02027:1,06931:120,04053:26,01032:40|1 porción:344
+CU102|Espaguetis al pomodoro|espaguetis con tomate fresco|preparado|4|20121:1000,11529:340,04053:26,11282:60,11215:6,11333:60,11546:15,02004:1,01032:50,02047:3|1 porción:390
+CU103|Espaguetis a la carbonara cubanos|carbonara|preparado|4|20121:1000,10860:110,01214:120,01032:40,01001:40,01125:70,02047:3|1 porción:346
+CU104|Espaguetis a la boloñesa cubanos|espaguetis bolognesa|preparado|4|20121:1000,23572:450,11124:120,11143:30,11282:100,11546:90,14096:120,02004:1,11529:300,20081:8,11215:6,04053:26,01032:40,02047:4|1 porción:574
+CU105|Coditos con embutidos|codito con embutido|preparado|4|20121:1000,04053:26,11282:100,11215:6,11531:60,07019:120,07029:110,14106:120,02004:1,02047:4|1 porción:387
+CU106|Macarrones con queso cubanos|macarrón con queso|preparado|4|20121:1000,01022:110,01001:28,18079:110,06194:120,04053:5,02047:3|1 porción:344
+CU107|Macarrones con chorizo|macarrón con chorizo|preparado|4|20121:1000,11282:60,11215:6,11333:60,11821:60,07019:100,01032:40,06931:360,04053:20|1 porción:426
+CU108|Salsa criolla|sofrito criollo|condimento|8|11529:200,11546:60,11215:6,11282:220,04053:26,11333:150,02004:1,11246:50,06194:120,02047:6|1 porción:105
+CU109|Salsa bechamel|bechamel|condimento|6|01001:42,20081:15,01077:360,02047:3,11297:3,02025:1,11282:40|1 porción:77
+CU110|Salsa blanca clara|salsa blanca|condimento|4|01077:240,01001:14,20081:8,02047:3|1 porción:66
+CU111|Salsa de ají|salsa de pimiento|condimento|6|11333:300,01001:42,20081:24,02047:3,19335:3,01077:240|1 porción:102
+CU112|Salsa de berro|salsa de berro con mayonesa|condimento|4|11591:35,11215:6,04025:120,02047:3,09152:5|1 porción:42
+CU113|Salsa alioli casera|alioli|condimento|12|01125:17,11215:18,04053:300,02047:3|1 porción:28
+CU114|Salsa de caramelo|caramelo líquido|dulce|8|19335:200,01214:30|1 porción:29
+CU115|Mayonesa vegetal|mayonesa de papa y zanahoria|condimento|8|11367:150,11124:60,02047:6,04053:110,09152:120|1 porción:56
+CU116|Aliño básico cubano|aderezo básico|condimento|8|04053:110,02053:60,19335:12,02047:3|1 porción:23
+CU117|Ensalada de pepino con yogur|pepinos con aliño de yogur|preparado|4|11205:500,11215:9,02047:5,01116:45|1 porción:140
+CU118|Chayote aliñado|ensalada de chayote|preparado|4|11149:600,09152:15,02027:1,02047:3,04053:15|1 porción:158
+CU119|Mango en almíbar|conserva de mango|dulce|12|09176:990,09152:15,19335:400|1 porción:117
+CU120|Piña en almíbar casera|conserva de piña|dulce|8|09266:330,09152:45,19335:200|1 porción:72
+CU121|Catchup casero|kétchup casero|condimento|20|11531:1000,02047:30,19335:75,02053:120,02011:1,02010:1|1 porción:61
+CU122|Calabaza agridulce|conserva de calabaza agridulce|preparado|8|11485:700,11282:60,11215:6,11821:120,02047:15,02053:60,19335:50,11216:2,02027:1|1 porción:127
+CU123|Pepino encurtido|pepinos en vinagre caseros|preparado|8|11205:800,11215:6,02053:15,11282:60,11333:60,19335:12,02047:3|1 porción:120
+CU124|Cusubé|galletitas de almidón de yuca|dulce|16|20027:250,19335:200,02047:5,02002:2,04002:26,14106:30,01123:50|1 porción:35
+CU125|Croquetas de papa|croquetas de papa con queso amarillo|preparado|12|11367:800,01001:28,01123:100,02047:6,01022:15,02025:1,20081:60,18079:110,04060:80|1 porción:100
+CU126|Croquetas de pescado|croquetas de pescado cubanas|preparado|14|15016:450,11282:100,04002:26,02047:7,09152:5,01123:100,18079:220,01077:360,20081:50,02025:1|1 porción:94
+CU127|Croquetas de pollo y cerdo|croquetas mixtas|preparado|10|05083:120,10061:120,11367:120,20081:60,11282:100,01001:14,01077:120,01123:50,18079:220,04060:70,02047:4|1 porción:100
+CU128|Croquetas de garbanzo|croquetas de vegetales|preparado|16|16057:1000,11215:6,11282:200,11165:5,20081:16,02028:1,02014:1,04060:80,02047:6|1 porción:82
+CU129|Croquetas de zanahoria y cebolla|croquetas de zanahoria|preparado|10|11124:250,11282:200,01022:30,01077:480,20081:32,04060:60,02047:4|1 porción:106
+CU130|Croquetas de espinaca|croquetas de espinaca y papa|preparado|10|11457:450,11367:220,01123:50,18079:220,11215:6,04060:60,02047:3|1 porción:101
+CU131|Croquetas de frijoles|croquetas de frijoles colorados|preparado|12|16033:1000,01123:50,20081:120,11215:6,11282:60,11333:40,04060:70,02047:5|1 porción:113
+CU132|Croquetas de arroz dulces|croquetas de arroz con canela|dulce|8|20045:200,19335:12,01123:150,18079:110,02010:1,04060:50,02047:1|1 porción:66
+CU133|Croquetas de papa, col y zanahoria|croquetas de verduras|preparado|12|11367:450,04053:13,11282:30,11333:30,11531:60,11109:90,14106:15,11124:60,01123:50,18079:110,04060:60,02047:5|1 porción:81
+CU134|Frituras de calabaza|frituras dulces de calabaza|dulce|10|11486:450,01001:14,02047:5,19335:50,20081:32,01123:100,04060:60|1 porción:71
+CU135|Frituras de pescado|frituras de pescado y papa|preparado|10|15016:220,11367:200,01123:100,01129:100,11282:100,11215:6,11333:40,11297:5,04060:60,02047:4|1 porción:84
+CU136|Frituras de maíz tierno|frituras de choclo|preparado|10|11167:400,01001:5,19335:24,02047:3,01123:100,01077:30,04060:60|1 porción:62
+CU137|Frituras de yuca|frituras de yuca con anís|preparado|10|BR07:450,01123:100,19335:12,02002:1,02047:3,04060:60|1 porción:63
+CU138|Frituras de garbanzo|frituras de garbanzos|preparado|8|16057:500,01123:50,20081:8,02047:3,01001:3,04060:50|1 porción:77
+CU139|Empanaditas de harina|empanaditas cubanas|preparado|12|20081:340,01125:50,19335:12,02047:3,01001:56,04002:13,14106:15,05083:150,04060:60|1 porción:58
+CU140|Empanadas de yuca|empanadas de masa de yuca|preparado|8|20081:110,01001:14,BR07:450,01125:17,02047:5,23575:150,04060:50|1 porción:100
+CU141|Maripositas chinas|mariposas chinas fritas|preparado|10|20081:250,01123:50,04053:13,02047:3,14106:15,10220:150,04060:60|1 porción:54
+CU142|Frituras de malanga o ñame|empanadas de malanga|preparado|8|11519:450,01123:50,11215:3,02047:5,02053:5,04060:50|1 porción:70
+CU143|Chiviricos|chiviricos fritos|dulce|12|20081:250,02047:3,19335:12,04053:52,01123:50,14106:30,04060:60,19336:30|1 porción:41
+CU144|Ensalada fría de pescado|plato frío de pescado|preparado|6|20121:300,15016:450,11367:300,09266:80,02053:5,04025:120,01129:150,02047:4|1 porción:235
+CU145|Ensalada fría de coditos|plato frío de codito|preparado|6|20121:300,11937:60,11124:60,11282:60,07029:220,01129:100,04025:120,04053:26,02053:15,09266:80,02047:3|1 porción:174
+CU146|Ensalada fría de papa y vegetales|plato frío de papa|preparado|6|11367:900,11333:80,11282:60,11937:60,11124:120,09266:15,11297:10,11165:10,04025:120,02047:4|1 porción:230
+CU147|Pasta de embutido|pasta para bocaditos de embutido|preparado|8|07022:220,11821:120,04025:60,11937:60|1 porción:58
+CU148|Pasta de pescado o pollo|pasta para bocaditos de pollo|preparado|8|05083:150,06194:120,20027:16,04053:26,09152:5,02047:5,02028:1,11291:10,01129:50|1 porción:48
+CU149|Pasta de perros calientes|pasta de salchicha para bocaditos|preparado|8|07022:150,01129:100,11333:60,11282:60,11291:30,19335:2,02046:8,04025:120,02047:2|1 porción:66
+CU150|Pasta de berenjena|puré de berenjena|preparado|6|11209:600,11215:18,04053:52,02063:2,11282:100,02047:4|1 porción:129
+CU151|Pasta de frijoles para bocaditos|pasta de frijoles colorados|preparado|8|16033:450,11215:18,11821:60,11291:5,11165:3,04053:13,02047:4|1 porción:69
+CU152|Flan de calabaza|flan de calabaza con leche condensada|dulce|8|11486:700,01095:395,20027:40,19335:100,02010:1,02047:3,14037:15|1 porción:157
+CU153|Boniatillo con coco|boniatillo de coco|dulce|8|11508:450,19335:450,01077:240,01125:50,12118:120,02010:1|1 porción:164
+CU154|Boniatillo con naranja|boniatillo de naranja|dulce|8|11508:450,19335:450,09206:80,09150:30,01125:70,01001:5,14106:5,02010:1,02047:1|1 porción:136
+CU155|Dulce de coco quemado|coco quemado|dulce|8|12108:160,19335:300,14106:30,01125:17,02010:1,16090:70|1 porción:72
+CU156|Bombones de zanahoria|bolitas de zanahoria con maní|dulce|16|11124:400,16090:140,19177:14,19296:170,12108:40|1 porción:48
+CU157|Arroz con leche y frutas|arroz con leche con frutas|dulce|6|20044:100,01077:480,09266:150,09176:150,19335:200,02010:1,09150:10|1 porción:182
+CU158|Dulce de frutabomba|dulce de papaya verde|dulce|8|09226:900,19335:400|1 porción:162
+CU159|Dulce de leche cortada|leche cortada|dulce|8|01077:1030,19335:225,01125:35,09150:30,02010:1,02047:1|1 porción:165
+CU160|Panetela de boniato|pudín de boniato|dulce|8|11508:450,19335:450,01125:50,01124:100|1 porción:131
+CU161|Majarete de maíz|majarete cubano|dulce|8|11167:1000,01077:1030,19335:225,02010:1,02002:1|1 porción:282
+CU162|Harina en dulce|harina de maíz dulce|dulce|6|20022:225,02047:5,01077:515,01001:28,19335:150,02010:1,02002:1|1 porción:154
+CU163|Cake esponjoso|panetela esponjosa de limón|dulce|10|01123:300,19335:200,09150:15,20081:125,18369:2,02047:1|1 porción:64
+CU164|Rosquitas|rosquillas cubanas|dulce|12|20081:250,18369:8,02025:1,02010:1,01123:50,01001:14,19335:100,01077:120,04060:60|1 porción:50
+CU165|Torrejas|torrejas cubanas|dulce|8|18069:450,01095:395,14106:30,01125:35,01123:150,04053:60,19335:200,02047:2|1 porción:165
+CU166|Pudín de coco|pudín de coco cubano|dulce|10|12104:400,19335:600,01001:56,01123:300|1 porción:136
+CU167|Casquitos de toronja|cascos de toronja|dulce|8|09112:900,19335:500,02010:1|1 porción:175
+CU168|Dulce de mamey colorado|dulce de mamey|dulce|8|09175:450,19335:400,02010:1|1 porción:106
+CU169|Turrón de boniato|turrón de boniato con maní|dulce|12|11508:500,01125:85,01077:120,19335:600,16090:70,02010:1,02047:1|1 porción:115
+CU170|Confitura de frutabomba|mermelada de papaya|dulce|16|09226:700,19335:400,02010:1,02047:1|1 porción:69
+CU171|Horchata de ajonjolí|leche de sésamo|bebida|4|12023:70,01077:1000,19335:60,02047:1|1 porción:283
+CU172|Pasta de miel con maní|crema de maní con miel|dulce|10|19296:150,16090:150|1 porción:30
+CU173|Caramelos de miel|caramelos caseros de miel|dulce|30|19296:500,09152:30|1 porción:18
+CU174|Helado de frutas sin cocción|helado básico de frutas|dulce|8|09316:450,09206:80,09152:30,19336:300,01214:480|1 porción:168
+CU175|Helado de jugo de frutas|helado de jugo|dulce|8|19335:400,19177:6,09206:240,01214:120|1 porción:96
+CU176|Helado de plátano|helado de banana cubano|dulce|8|19335:400,19177:6,09040:300,01077:480,01214:120|1 porción:163
+CU177|Papa con acelga|papas con acelga|preparado|4|11147:900,11367:450,04053:13,11215:3,02047:3|1 porción:342
+CU178|Torta de papa|torta de papa rallada|preparado|6|11352:900,11282:100,02047:5,01123:50,20081:16,01077:60,04053:30|1 porción:194
+CU179|Boniato criollo|boniato frito criollo|preparado|5|11507:750,04053:40,02047:5,19335:5|1 porción:160
+CU180|Plátano tentación|plátanos en almíbar al vino|dulce|4|09277:600,19335:75,19334:75,14106:60,02010:4,01001:42|1 porción:214
+CU181|Ensalada de acelga, tomate y maíz|ensalada cubana de acelga|preparado|4|11147:200,11529:300,11168:80,11215:9,09152:15,04053:13,02047:5|1 porción:156
+CU182|Ají relleno|pimientos rellenos cubanos|preparado|4|11821:600,20045:100,23575:225,11215:9,11282:60,11531:60,14106:30,02053:15,01123:100,01022:60,18079:60,06194:1000,02047:4|1 porción:581
+CU183|Lechuga rellena|rollitos de lechuga|preparado|2|11253:120,09152:5,01228:30,07022:30,02046:5,01129:100,11124:30,02047:1|1 porción:160
+CU184|Ensalada de aguacate con pepino|aguacate con pepino|preparado|4|09037:400,11205:150,11821:50,11282:40,11297:5,04025:30,02053:15,02047:3|1 porción:173
+CU185|Ensalada de habichuela|ensalada de judías verdes|preparado|4|11052:450,11367:225,01129:100,04025:120,04053:39,02053:15,11529:300,02047:3|1 porción:313
+CU186|Aros de cebolla fritos|cebolla frita|preparado|4|11282:500,01077:120,20081:60,02047:5,04060:60|1 porción:186
+CU187|Cacerola de berenjena|guiso de berenjena|preparado|6|11209:600,11821:400,11282:150,11529:600,11215:30,02053:60,19334:100,02047:5,02004:1,11485:450,06008:1000,04053:13|1 porción:568
+CU188|Berenjenas a la crema|berenjena con crema|preparado|4|11209:750,01001:14,01053:120,11297:5,02047:3|1 porción:223
+CU189|Quimbombó guisado a la criolla|quimbombó a la criolla|preparado|4|11278:450,09277:200,11282:100,11215:9,11333:60,11531:60,07022:220,09152:30,14106:120,02047:4|1 porción:313
+CU190|Quimbombó con pollo y plátano|quimbombó con pollo|preparado|4|11278:450,09277:400,04053:13,05098:225,11282:100,11333:60,11215:6,06931:120,02053:30,06194:120,14106:120,09152:40,02047:4|1 porción:422
+CU191|Ensalada de calabaza y habichuela|calabaza con habichuelas|preparado|4|11052:450,11485:400,11282:100,04053:26,11215:9,09152:40,02047:3|1 porción:257
+CU192|Ensalada de plátano a la menta|plátano fruta con menta|preparado|6|09040:700,09152:15,19296:40,02063:5|1 porción:127
+CU193|Calabaza asada rebozada|calabaza rebozada|preparado|6|11485:900,01077:45,20081:32,01123:100,01001:60,11297:5,02047:5|1 porción:191
+CU194|Espinaca con yogur y rábanos|espinacas con yogur|preparado|4|11457:900,04053:13,02047:3,01116:245,11282:60,11429:60|1 porción:320
+CU195|Hamburguesa vegetariana cubana|tortas de legumbres|preparado|4|16057:200,11282:100,11215:9,11124:60,11297:5,01123:50,18079:40,04053:20,02047:3|1 porción:122
+CU198|Caldo de pollo a la criolla|sopa de pollo criolla|preparado|6|06194:2000,05098:300,11367:450,20120:50,11282:100,11215:3,11529:500,11333:150,11297:5,02047:6|1 porción:594
+CU199|Caldo de ajo|sopa de ajo cubana|preparado|6|06194:1500,11215:80,11282:100,11367:150,11297:5,04053:52,02028:5,18069:60,02047:4|1 porción:326
+CU200|Caldo de plátano verde|sopa de plátano|preparado|4|09277:600,09152:5,06194:1500,18069:60|1 porción:541
+CU201|Caldo de cebolla|sopa de cebolla cubana|preparado|6|11282:450,01001:28,20081:3,06194:1500,02047:3|1 porción:331
+CU202|Caldo de papa|sopa de papa con queso|preparado|6|06194:1500,11367:300,04053:13,11282:15,02027:1,01032:20|1 porción:308
+CU203|Caldo de vegetales|sopa de verduras cubana|preparado|8|06194:2000,11109:220,11367:220,11485:220,11124:150,11282:100,11215:9,11333:60,11529:500,11297:5,11052:110,04002:26,02047:6|1 porción:453
+CU204|Caldo criollo con plátano|sopa criolla con plátano y cerdo|preparado|6|10061:220,11147:300,11282:100,11215:9,09277:400,11529:200,06194:2000,04053:30,09152:20,02047:5|1 porción:547
+CU206|Caldo especial|sopa de res con verduras|preparado|8|23602:220,11124:150,11246:100,11564:100,11367:225,11282:100,11529:200,11333:60,11297:5,02004:1,06008:3000,02047:6|1 porción:521
+CU207|Sopa china cubana|sopa china|preparado|8|05098:225,10061:225,07029:110,15271:110,11282:150,11216:10,11147:40,11291:40,11043:200,02047:6,14411:4000|1 porción:640
+CU208|Sopa de carne|sopa de res con papas y fideos|preparado|8|23602:450,11282:80,11215:9,11333:60,02014:1,02004:1,02047:8,11529:500,11367:300,20120:80,14411:3000|1 porción:561
+CU209|Sopa de pescado cubana|sopa de cabeza de pescado|preparado|6|15034:600,04053:26,11333:60,11215:9,14411:2500,18069:225,11282:100,11529:500,02014:1,02047:6|1 porción:671
+CU210|Guiso criollo|guiso cubano de pollo y cerdo|preparado|8|05098:300,10061:500,11282:150,11215:12,06194:3000,11821:150,11124:250,11485:500,11168:500,11529:450,02047:8|1 porción:728
+CU211|Crema de queso|sopa crema de queso|preparado|6|01001:56,11282:20,20081:32,02047:5,02025:1,01077:720,06194:240,01022:120|1 porción:199
+CU212|Crema de chícharos|crema de arvejas|preparado|4|16086:400,11367:150,11124:120,11282:60,02047:5,06194:480,01001:14,18069:40|1 porción:317
+CU213|Crema de maíz|sopa crema de choclo|preparado|4|11167:600,02047:5,11529:120,11297:10,01001:42,11282:100|1 porción:219
+CU214|Crema de frijol y espinaca|crema de frijoles con espinaca|preparado|8|16015:700,11457:200,11519:300,11821:60,11291:30,11215:12,16090:70,04053:13,02047:6,14411:2000|1 porción:424
+CU215|Crema de zanahoria|crema de zanahoria con yogur|preparado|4|11124:250,11282:100,01001:14,06194:950,02047:5,01116:120|1 porción:360
+CU216|Frijoles negros a la criolla|frijoles negros criollos|preparado|6|16015:1000,11215:9,02004:1,11821:100,11282:100,19335:5,02027:1,02053:15,04053:13,02047:6|1 porción:208
+CU217|Chícharo guajiro|potaje de chícharos guajiro|preparado|6|16086:1000,10860:60,11282:100,11215:6,06194:1000,04002:13,18069:40,09152:15,02047:6|1 porción:373
+CU218|Casabe|pan de yuca,casabe cubano|cereal|10|11134:2000|1 porción:200
+CU219|Salsa agridulce cubana|salsa agridulce con piña|condimento|6|11282:100,01001:30,19335:90,02053:60,20027:10,14106:30,09266:150,02047:2|1 porción:79
+CU220|Salsa Isla Bella|salsa rosada con ron|condimento|4|04025:90,11935:30,14037:10,09206:30,11297:3,02047:1|1 porción:41
+CU221|Bolitas de queso|bolitas de queso fritas|preparado|40|01022:500,20027:200,01123:200,20081:160,18079:160,04060:150|1 porción:34
+CU223|Fajitas de pescado rebozadas|tiras de pescado en tempura cubana|preparado|4|15034:450,09152:30,20081:150,01123:50,14003:150,18369:1,04060:70,02047:4|1 porción:226
+CU224|Elena Ruz|sándwich Elena Ruz|preparado|1|18355:90,05711:90,01017:50,19297:25|1 porción:255
+CU225|Galletica preparada|galleta con jamón y queso|preparado|1|18228:20,07029:30,01022:30,01001:5|1 porción:85
+CU226|Carne fría cubana|rollo de carne fría,carne fría|preparado|12|23572:350,10220:350,07029:175,11215:12,11282:150,01123:300,02046:5,02027:1,02025:1,18079:250,02047:6|1 porción:133
+CU227|Cóctel de mariscos|cóctel de camarones y langosta|preparado|4|15271:400,15148:250,09152:40,04025:130,11935:45,14037:10,09206:30,11253:40|1 porción:236
+CU229|Guacamola cubana|ensalada de aguacate, piña y cebolla|preparado|4|09266:600,09037:300,11282:120,04053:20,02053:15,02047:3|1 porción:264
+CU230|Pudín de pescado|budín de pescado|preparado|8|15034:800,11282:120,18967:80,01077:150,11367:460,01123:250,01001:40,11297:5,02047:6|1 porción:239
+CU231|Empanadillas criollas|empanadillas de carne criollas|preparado|8|23572:230,11215:15,11282:150,11333:100,20081:250,19334:10,18369:3,04002:90,01123:50,04060:45,02047:4|1 porción:118
+CU232|Empanadillas de maíz y yuca|empanadillas criollas de maíz|preparado|8|23572:230,11215:15,11282:150,11333:100,20022:230,BR07:400,14106:45,04060:80,02047:5|1 porción:157
+CU233|Frituras de bacalao|bacalaítos|preparado|10|15018:300,11215:15,11282:120,11529:200,11297:5,20081:100,01123:100,18369:2,04060:70|1 porción:91
+CU234|Harina de maíz con cangrejo|harina con cangrejo|preparado|8|15140:600,04053:60,20022:600,11531:120,11282:60,11333:50,11215:5,04053:10,02047:6,14411:3000|1 porción:564
+CU235|Aporreado de pescado|pescado aporreado|preparado|6|15034:800,04053:50,11333:300,11282:250,11215:30,06931:350,14106:60,02047:5|1 porción:308
+CU236|Bacalao a la cubana|bacalao guisado con papas|preparado|6|15018:700,11367:600,11215:20,11282:200,11333:150,11821:150,11297:5,11529:250,04053:45,02028:2,14106:60,02047:1|1 porción:364
+CU237|Bisté en cazuela|bistec de palomilla en cazuela|preparado|4|23592:1200,04053:100,11531:120,11282:60,11333:50,11215:5,04053:10,11531:120,11282:60,11333:50,11215:5,04053:10,06008:500,14106:60,02047:6|1 porción:589
+CU238|Butifarra del Congo|butifarra del Congo de Catalina|preparado|10|23602:500,10061:500,11215:24,11282:220,19335:35,02014:1,02027:1,02025:1,14106:45,04053:45,02053:30,02028:2,02047:8|1 porción:141
+CU242|Filete de pescado Canciller|pescado relleno de jamón y queso|preparado|4|15034:800,09152:60,07029:140,01022:140,20081:60,01123:150,18079:150,04060:80,02047:4|1 porción:396
+CU243|Fricasé de pato|pato en fricasé|preparado|6|05142:1200,04053:45,11124:200,11531:120,11282:60,11333:50,11215:5,04053:10,11531:120,11282:60,11333:50,11215:5,04053:10,06194:150,02028:2,14096:60,09195:40,02047:6|1 porción:366
+CU246|Pollo con domplín|pollo con dumplings pinero|preparado|6|05098:1000,11215:15,11282:100,02014:1,02027:1,19335:12,20081:250,01077:240,18372:1,11531:240,04053:13,06194:500,02047:6|1 porción:396
+CU247|Albóndigas de maíz tierno|albóndigas de maíz|preparado|4|11167:330,11821:80,11282:100,04053:39,11531:120,01123:50,02047:5,20081:8|1 porción:183
+CU248|Flan de maíz tierno|flan salado de maíz|preparado|6|11167:900,06194:240,01123:150,01001:5,19335:6,02047:6,11935:60|1 porción:228
+CU249|Buñuelos de maíz en almíbar|buñuelos de maíz tierno|dulce|10|11167:660,20081:125,02047:6,19335:200,18369:5,04060:80|1 porción:108
+CU250|Pasta de papa y pescado|pasta para bocaditos de pescado|preparado|8|15016:150,11367:150,04025:120,11282:15,01129:100,02047:2|1 porción:67
+CU253|Pescado en salsa verde cubano|pescado con perejil|preparado|4|15034:450,11215:3,04053:39,11282:100,11297:60,02047:6,02053:30,14106:120|1 porción:202
+CU254|Ruedas de pescado estofado|pescado estofado a presión|preparado|6|15034:900,09152:250,02047:15|1 porción:194
+CU255|Filetes de tilapia en salsa criolla|tilapia frita con salsa|preparado|4|15261:450,09152:20,11215:9,20081:30,04060:30,11531:120,11282:60,11333:50,11215:5,04053:10,02047:4|1 porción:197
+CU256|Filete de pescado semisanté|filete de pescado a la mantequilla|preparado|4|15034:450,01001:56,20081:30,09152:20,02047:4|1 porción:140
+CU257|Arroz con coco rallado|arroz de coco|cereal|6|20044:300,14411:480,12108:120,02047:5|1 porción:151
+CU258|Arroz gitano|arroz con tomate y mantequilla|cereal|8|20044:800,01001:56,11531:240,02047:6,14411:720|1 porción:228
+CU259|Arroz especial con queso|arroz especial|cereal|6|20044:600,11333:30,11282:40,11529:200,01001:42,01032:30,06194:950,02047:4|1 porción:316
+CU261|Chuletas de cerdo a la piña|chuleta con piña|preparado|4|10038:700,09266:400,19335:100,02053:120,14096:240|1 porción:390
+CU262|Albóndigas de mortadela y cerdo|albóndigas en salsa agridulce|preparado|16|07008:1000,10220:1000,18069:500,02047:6,11282:20,01077:300,19335:100,19296:170,02053:45,02046:5|1 porción:197
+CU263|Chuleta sazonada|dados de cerdo salteados|preparado|4|10038:680,02047:8,04053:26,11282:200,11215:40,11333:100,11529:150|1 porción:301
+CU264|Guiso de plátano verde con cerdo|cerdo con plátano verde|preparado|8|10061:900,04002:40,11282:200,11529:1500,11821:120,02028:1,09277:600,11215:6,02014:1,06008:500|1 porción:484
+CU266|Costillas de cerdo al chocolate|costilla al chocolate|preparado|4|10089:600,19904:57,20027:3,09152:30,04053:50,20081:8,01077:240,01123:100,18079:80,02047:4|1 porción:293
+CU268|Pollo a la naranja cubano|pollo con naranja|preparado|4|05094:1000,11282:100,11215:9,02047:10,09206:120,04002:39|1 porción:320
+CU269|Pollo asado en olla de presión|pollo a presión|preparado|4|05094:1000,01001:28,02004:1,11531:15,14106:120,02047:6|1 porción:292
+CU270|Pollo con mayonesa|pollo aplastado con mayonesa|preparado|6|05094:1200,09152:60,02047:8,04025:180,11367:1360,01077:120,04053:13|1 porción:490
+CU271|Pollo grillé|pollo a la plancha con mantequilla|preparado|5|05098:1000,01001:70,02047:15,04053:110,09152:60,11297:5|1 porción:252
+CU272|Pollo agridulce cubano|pollo en salsa agridulce|preparado|5|05098:1000,04053:39,11935:240,19296:125,11282:100,02053:60,11124:100|1 porción:333
+CU273|Huevos en tomate|huevos sobre rodajas de tomate|preparado|1|01001:14,11529:150,01123:100,02047:1|1 porción:265
+CU274|Huevos fritos tapados|huevos fritos con poca grasa|preparado|2|01123:200,04053:5,02047:1|1 porción:103
+CU275|Huevos con leche|huevos escalfados en leche|preparado|2|01077:240,01001:28,02047:3,01123:200,18070:60|1 porción:266
+CU276|Huevos en salsa agridulce|huevos agridulces|preparado|2|19334:50,02053:60,20027:3,02047:3,01123:200|1 porción:158
+CU277|Revoltillo con yogur|revoltillo con yogur y mantequilla|preparado|3|01123:300,02047:5,01116:45,01001:42|1 porción:131
+CU278|Tortilla con mayonesa|tortilla de huevo con mayonesa|preparado|1|01123:100,04025:15,04053:2,02047:1|1 porción:118
+CU279|Tortilla a la lionesa|tortilla de cebolla|preparado|3|01123:300,11282:200,01001:20,02047:3|1 porción:174
+CU280|Tortilla a la provinciana|huevos con tomate al horno|preparado|6|11529:900,04053:78,11215:9,02047:6,02027:1,01123:300|1 porción:216
+CU281|Aguacate con hierbas|aguacate aliñado con albahaca y hierbabuena|preparado|4|09037:400,11215:9,04053:13,02027:1,09152:15,02063:2,02047:3|1 porción:111
+CU282|Ají a la italiana|pimientos en conserva rápida|preparado|4|11333:600,04053:13,11215:9,19335:24,02047:3|1 porción:162
+CU283|Habichuelas sobre lecho de papas|habichuelas gratinadas con papa|preparado|4|11052:250,11367:300,01001:60,11297:5,11291:5,01125:35,01228:60,02047:5|1 porción:180
+CU284|Habichuelas con maíz tierno|ensalada de habichuelas y maíz|preparado|4|11052:250,11168:400,11282:200,09152:20,04053:20,02047:3|1 porción:223
+CU285|Col al ajillo|coles al ajillo|preparado|4|11109:800,11215:9,04053:26,02047:3|1 porción:210
+CU286|Col con piña|ensalada de col y piña|preparado|6|11109:600,09266:600,04025:90|1 porción:215
+CU287|Ensalada de berro|berro con toronja|preparado|4|11591:200,09128:240,04053:20,02047:3|1 porción:116
+CU288|Quimbombó con maíz|quimbombó y maíz salteados|preparado|4|11278:240,11168:400,11979:5,11282:200,09152:30,04053:13,02047:3|1 porción:223
+CU289|Quimbombó habanero|quimbombó a la habanera|preparado|4|11278:240,11529:250,11282:100,04053:26,09152:60,02004:1,11215:9,02047:3|1 porción:172
+CU291|Batido de piña|batido de piña con leche|bebida|2|09266:300,19335:30,01214:120|1 porción:225
+CU292|Refresco de naranja y limón|limonada de naranja|bebida|4|09206:400,09152:100,19335:60,14121:400|1 porción:240
+CU294|Cóctel de melón en melón|melón con jugo de piña|preparado|4|09181:600,09152:5,09273:240,19335:20|1 porción:216
+CU295|Refresco de mango con arroz|mango con arroz|bebida|6|20044:100,09176:900,19335:100,14411:1500|1 porción:433
+CU296|Compota de arroz con frutabomba|batido de papaya y arroz|bebida|6|20044:200,09226:1000,19335:120,14411:1500|1 porción:470
+CU297|Refresco de guayaba con arroz|guayaba con arroz|bebida|6|20044:100,09139:500,19335:100,14411:1500|1 porción:367
+CU299|Bull|bebida de cerveza y refresco|bebida|8|14003:1050,14144:1050,09152:60,19335:40|1 porción:275
+CU300|Mojito cubano|mojito|bebida|1|19335:4,09152:5,02063:2,14037:45,14121:150|1 porción:206
+CU301|Cuba libre|ron con cola|bebida|1|09150:10,14037:45,14148:180|1 porción:235
+CU302|Daiquirí santiaguero|daiquirí|bebida|1|19335:4,09152:15,14037:45|1 porción:64
+CU303|Almíbar básico|almíbar de azúcar|dulce|12|19335:450,14411:240|1 porción:58
+CU304|Helado de limón|granizado de limón con merengue|dulce|8|14411:1000,09152:200,01124:200,19335:200|1 porción:200
+CU305|Crema helada de limón|crema helada|dulce|6|01095:395,09152:240,01124:33|1 porción:111
 ES01|Salmorejo|salmorejo cordobés|preparado|6|11529:1000,18069:200,04053:100,11215:5,02047:6,01129:100|1 porción:235
 ES02|Gambas al ajillo|camarones al ajillo,langostinos al ajillo|preparado|4|15270:400,04053:80,11215:25,11979:5,11297:5,02047:3|1 porción:130
 ES03|Cocido madrileño|cocido,puchero madrileño|preparado|8|16057:500,23602:300,05098:300,07019:100,07005:80,10860:80,11367:400,11124:200,11109:300,02047:8|1 porción:284
