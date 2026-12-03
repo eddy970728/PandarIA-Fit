@@ -216,4 +216,12 @@ COMP = {
      fuente='Valores típicos de etiqueta de amaretti (galletas italianas de almendra).'),
  'galletitas María': dict(cat='dulce', k=440, p=7.0, c=72.0, g=13.0, f=2.0, az=22.0, na=300, est=True,
      fuente='Valores típicos de etiqueta de galletitas tipo María.'),
+ 'arvejas secas': dict(cat='legumbre', k=341, p=24.55, c=60.37, g=1.16, f=25.5, az=8.0, na=15,
+     fuente='USDA SR 16085 «Peas, split, mature seeds, raw» (alverjas secas).'),
+ 'semillas de mostaza': dict(cat='condimento', k=508, p=26.08, c=28.09, g=36.24, f=12.2, az=6.79, na=13,
+     fuente='USDA SR 02024 «Spices, mustard seed, ground».'),
+ 'almidón de yuca': dict(cat='cereal', k=358, p=0.19, c=88.69, g=0.02, f=0.9, az=3.35, na=1,
+     fuente='USDA SR 20068 «Tapioca, pearl, dry» (almidón de yuca o mandioca).'),
+ 'carite': dict(cat='pescado', k=105, p=20.28, c=0, g=2.0, f=0, az=0, na=158, fl='P',
+     fuente='USDA SR 15050 «Fish, mackerel, king, raw» (carite).'),
 }

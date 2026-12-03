@@ -902,3 +902,15 @@ VE172|Batido de mango con yogur|mango divina pasión|preparado|4|01116:800,09176
 VE186|Tizana|ensalada líquida de frutas|preparado|8|09266:160,09200:600,09176:110,09206:500,09226:160,09040:200,09152:40,19335:40|1 porción:226
 VE187|Ensalada de frutas|melón, patilla, piña y lechosa|preparado|6|09181:320,09326:320,09266:320,09226:240|1 porción:200
 VE192|Pinchos de frutas|brochetas de fruta|preparado|4|09326:300,09181:300,09266:280,09316:240,09040:400|1 porción:380
+VE196|Arepas andinas de trigo|arepas de harina de trigo (Mérida)|preparado|8|20081:1000,18369:15,02047:3,19335:15,01123:100,01001:100|1 porción:154
+VE202|Queso horneado merideño|quesillo de leche fresca sin leche condensada|preparado|8|01123:300,01077:490,19335:100,19335:100,02047:1|1 porción:124
+VE203|Dulce de higos|higos verdes en almíbar|preparado|20|09089:1000,19335:1500|1 porción:125
+VE206|Carne en vinha d'alhos|cerdo marinado en vino y ajo (tradición madeirense en Caracas)|preparado|4|10060:600,18069:240,11352:300,11564:300,14106:300,02053:20,11215:30,02004:1,02047:4|1 porción:449
+VE211|Ajiaco andino|ajiaco de pollo con tres papas|preparado|12|11352:3000,05062:2000,11167:1000,11282:440,11246:180,11215:12,11165:20,01053:480,02054:140,09037:600,02047:10|1 porción:657
+VE212|Mantecadas|ponquecitos de manteca de cochino|preparado|24|20081:400,19335:400,20022:50,01123:400,20061:50,04002:200,18369:20,02047:1|1 porción:63
+VE213|Ravioli de cochino|ravioles merideños con salsa de crema|preparado|4|20081:315,01123:200,11457:15,01036:90,10220:90,07029:90,01032:90,11215:6,11282:110,01053:500,01125:36,02025:1,02047:3|1 porción:386
+VE214|Gnocchi con salsa de muchacho|ñoquis merideños con carne guisada|preparado|8|11352:1360,20081:600,01123:100,01001:100,02025:1,01032:100,13420:1000,11282:110,11124:70,11215:12,11143:40,04060:110,02011:1,14096:120,06008:480,11529:1000,02047:6|1 porción:651
+VE215|Salsa de anchoas y ajo para vegetales|bagna cauda de los Andes|preparado|6|04053:165,01145:84,15002:48,11215:30,18069:240|1 porción:94
+VE216|Caraotas blancas con salvia|frijoles a la toscana|preparado|6|16050:900,04053:40,11215:10,02047:4|1 porción:159
+VE218|Polenta sencilla|polenta de harina de maíz amarillo|preparado|6|20022:260,02047:5|1 porción:44
+VE219|Huevos chimbos|yemas en almíbar al brandy|preparado|10|01125:36,19335:1300,14037:60|1 porción:140
