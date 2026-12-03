@@ -1,7 +1,7 @@
 {
  "nombre": "Libro de recetas de PandarIA",
  "version": 1,
- "nota": "Macros calculados por PandarIA sumando los ingredientes de la base de la app (USDA, dominio público; TACO para Brasil). Los gramos de cada ingrediente están en el estado indicado en su nombre (crudo si no dice cocido). La ración es exacta para la receta tal como está escrita; los valores por 100 g son orientativos porque al cocinar se pierde o se gana agua. Si una variante usa menos aceite o grasa, se indica en su texto.",
+ "nota": "Macros calculados por PandarIA sumando los ingredientes de la base de la app (USDA, dominio público; TACO para Brasil). Los gramos de cada ingrediente están en el estado indicado en su nombre (crudo si no dice cocido). La ración es exacta para la receta tal como está escrita; los valores por 100 g son orientativos porque al cocinar se pierde o se gana agua. Si una variante usa menos aceite o grasa, se indica en su texto. Los ingredientes que aún no están en la app se calculan con la base complementaria (recetario/base_complementaria.py), cada uno con su fuente; las recetas que la usan lo indican en «macros_con_base_complementaria».",
  "paises": {
   "UY": "Uruguay",
   "CU": "Cuba",
@@ -3436,23 +3436,39 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "aceite de dendê",
+     "gramos": 30.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02047",
      "nombre": "Sal",
      "gramos": 6.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "aceite de dendê",
-     "gramos": 30.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1926,
    "racion_g": 321,
-   "macros_pendientes": "Faltan en la base: aceite de dendê",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "aceite de dendê"
+   ],
+   "macros_racion": {
+    "kcal": 382,
+    "carbohidratos_g": 30.7,
+    "proteinas_g": 22.6,
+    "grasas_g": 20.1,
+    "fibra_g": 2.3,
+    "sodio_mg": 520
+   },
+   "macros_100g": {
+    "kcal": 119,
+    "carbohidratos_g": 9.6,
+    "proteinas_g": 7.0,
+    "grasas_g": 6.3,
+    "fibra_g": 0.7,
+    "sodio_mg": 162
+   },
    "alergenos": [
     "mariscos"
    ]
@@ -5331,6 +5347,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "harina de mandioca",
+     "gramos": 300.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "01001",
      "nombre": "Manteca",
      "gramos": 60.0,
@@ -5353,19 +5375,29 @@
      "nombre": "Sal",
      "gramos": 4.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de mandioca",
-     "gramos": 300.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 452,
    "racion_g": 56,
-   "macros_pendientes": "Faltan en la base: harina de mandioca",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de mandioca"
+   ],
+   "macros_racion": {
+    "kcal": 196,
+    "carbohidratos_g": 34.7,
+    "proteinas_g": 0.7,
+    "grasas_g": 6.2,
+    "fibra_g": 2.6,
+    "sodio_mg": 246
+   },
+   "macros_100g": {
+    "kcal": 347,
+    "carbohidratos_g": 61.4,
+    "proteinas_g": 1.2,
+    "grasas_g": 11.0,
+    "fibra_g": 4.7,
+    "sodio_mg": 436
+   },
    "alergenos": [
     "leche"
    ]
@@ -5398,6 +5430,12 @@
      "nombre": "Porotos carioca cocidos",
      "gramos": 600.0,
      "fuente": "TACO"
+    },
+    {
+     "id": null,
+     "nombre": "harina de mandioca",
+     "gramos": 200.0,
+     "fuente": "base complementaria"
     },
     {
      "id": "10860",
@@ -5440,19 +5478,29 @@
      "nombre": "Sal",
      "gramos": 4.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de mandioca",
-     "gramos": 200.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1464,
    "racion_g": 183,
-   "macros_pendientes": "Faltan en la base: harina de mandioca",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de mandioca"
+   ],
+   "macros_racion": {
+    "kcal": 376,
+    "carbohidratos_g": 35.9,
+    "proteinas_g": 18.2,
+    "grasas_g": 17.7,
+    "fibra_g": 8.7,
+    "sodio_mg": 873
+   },
+   "macros_100g": {
+    "kcal": 206,
+    "carbohidratos_g": 19.6,
+    "proteinas_g": 10.0,
+    "grasas_g": 9.7,
+    "fibra_g": 4.7,
+    "sodio_mg": 477
+   },
    "alergenos": [
     "huevo"
    ]
@@ -5486,6 +5534,18 @@
      "nombre": "Arroz blanco crudo",
      "gramos": 400.0,
      "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "feijão-de-corda cocido",
+     "gramos": 400.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "queso coalho",
+     "gramos": 200.0,
+     "fuente": "base complementaria"
     },
     {
      "id": "10860",
@@ -5522,26 +5582,33 @@
      "nombre": "Agua",
      "gramos": 700.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "feijão-de-corda cocido",
-     "gramos": 400.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "queso coalho",
-     "gramos": 200.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1926,
    "racion_g": 241,
-   "macros_pendientes": "Faltan en la base: feijão-de-corda cocido, queso coalho",
-   "macros_racion": null,
-   "macros_100g": null,
-   "alergenos": []
+   "macros_con_base_complementaria": [
+    "feijão-de-corda cocido",
+    "queso coalho"
+   ],
+   "macros_racion": {
+    "kcal": 390,
+    "carbohidratos_g": 48.7,
+    "proteinas_g": 16.9,
+    "grasas_g": 13.7,
+    "fibra_g": 4.7,
+    "sodio_mg": 713
+   },
+   "macros_100g": {
+    "kcal": 162,
+    "carbohidratos_g": 20.2,
+    "proteinas_g": 7.0,
+    "grasas_g": 5.7,
+    "fibra_g": 1.9,
+    "sodio_mg": 296
+   },
+   "alergenos": [
+    "leche"
+   ]
   },
   {
    "id": "BR166",
@@ -5567,42 +5634,62 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "poroto fradinho seco",
+     "gramos": 400.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11282",
      "nombre": "Cebolla",
      "gramos": 100.0,
      "fuente": "USDA"
     },
     {
-     "id": "02047",
-     "nombre": "Sal",
-     "gramos": 6.0,
-     "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "poroto fradinho seco",
-     "gramos": 400.0,
-     "fuente": "por añadir"
-    },
-    {
      "id": null,
      "nombre": "aceite de dendê",
      "gramos": 150.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     },
     {
      "id": null,
      "nombre": "camarón seco",
      "gramos": 100.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
     }
    ],
    "peso_total_g": 756,
    "racion_g": 76,
-   "macros_pendientes": "Faltan en la base: poroto fradinho seco, aceite de dendê, camarón seco",
-   "macros_racion": null,
-   "macros_100g": null,
-   "alergenos": []
+   "macros_con_base_complementaria": [
+    "aceite de dendê",
+    "camarón seco",
+    "poroto fradinho seco"
+   ],
+   "macros_racion": {
+    "kcal": 288,
+    "carbohidratos_g": 25.4,
+    "proteinas_g": 11.9,
+    "grasas_g": 16.2,
+    "fibra_g": 9.6,
+    "sodio_mg": 627
+   },
+   "macros_100g": {
+    "kcal": 382,
+    "carbohidratos_g": 33.6,
+    "proteinas_g": 15.7,
+    "grasas_g": 21.4,
+    "fibra_g": 12.7,
+    "sodio_mg": 829
+   },
+   "alergenos": [
+    "mariscos"
+   ]
   },
   {
    "id": "BR167",
@@ -5629,23 +5716,39 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "picanha (tapa de cuadril) asada",
+     "gramos": 1000.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02047",
      "nombre": "Sal",
      "gramos": 12.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "picanha (tapa de cuadril) asada",
-     "gramos": 1000.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1012,
    "racion_g": 169,
-   "macros_pendientes": "Faltan en la base: picanha (tapa de cuadril) asada",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "picanha (tapa de cuadril) asada"
+   ],
+   "macros_racion": {
+    "kcal": 482,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 44.0,
+    "grasas_g": 32.5,
+    "fibra_g": 0.0,
+    "sodio_mg": 875
+   },
+   "macros_100g": {
+    "kcal": 286,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 26.1,
+    "grasas_g": 19.3,
+    "fibra_g": 0.0,
+    "sodio_mg": 519
+   },
    "alergenos": []
   },
   {
@@ -5685,14 +5788,30 @@
      "id": null,
      "nombre": "cachaça",
      "gramos": 60.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 140,
    "racion_g": 140,
-   "macros_pendientes": "Faltan en la base: cachaça",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "cachaça"
+   ],
+   "macros_racion": {
+    "kcal": 234,
+    "carbohidratos_g": 26.3,
+    "proteinas_g": 0.4,
+    "grasas_g": 0.1,
+    "fibra_g": 1.7,
+    "sodio_mg": 2
+   },
+   "macros_100g": {
+    "kcal": 167,
+    "carbohidratos_g": 18.8,
+    "proteinas_g": 0.3,
+    "grasas_g": 0.1,
+    "fibra_g": 1.2,
+    "sodio_mg": 1
+   },
    "alergenos": []
   },
   {
@@ -11672,6 +11791,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "bijol (colorante de achiote)",
+     "gramos": 3.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "14003",
      "nombre": "Cerveza",
      "gramos": 150.0,
@@ -11694,19 +11819,29 @@
      "nombre": "Agua",
      "gramos": 850.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "bijol (colorante de achiote)",
-     "gramos": 3.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 2269,
    "racion_g": 378,
-   "macros_pendientes": "Faltan en la base: bijol (colorante de achiote)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "bijol (colorante de achiote)"
+   ],
+   "macros_racion": {
+    "kcal": 462,
+    "carbohidratos_g": 57.6,
+    "proteinas_g": 26.1,
+    "grasas_g": 12.4,
+    "fibra_g": 1.9,
+    "sodio_mg": 516
+   },
+   "macros_100g": {
+    "kcal": 122,
+    "carbohidratos_g": 15.2,
+    "proteinas_g": 6.9,
+    "grasas_g": 3.3,
+    "fibra_g": 0.5,
+    "sodio_mg": 136
+   },
    "alergenos": [
     "gluten"
    ]
@@ -11755,6 +11890,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 80.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11282",
      "nombre": "Cebolla",
      "gramos": 60.0,
@@ -11765,19 +11906,29 @@
      "nombre": "Sal",
      "gramos": 5.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 80.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1030,
    "racion_g": 258,
-   "macros_pendientes": "Faltan en la base: naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 405,
+    "carbohidratos_g": 65.5,
+    "proteinas_g": 1.9,
+    "grasas_g": 15.7,
+    "fibra_g": 3.6,
+    "sodio_mg": 489
+   },
+   "macros_100g": {
+    "kcal": 157,
+    "carbohidratos_g": 25.5,
+    "proteinas_g": 0.7,
+    "grasas_g": 6.1,
+    "fibra_g": 1.4,
+    "sodio_mg": 190
+   },
    "alergenos": []
   },
   {
@@ -11804,6 +11955,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "tasajo (carne de res salada y seca)",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "11282",
      "nombre": "Cebolla",
@@ -11833,19 +11990,29 @@
      "nombre": "Aceite de oliva",
      "gramos": 30.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "tasajo (carne de res salada y seca)",
-     "gramos": 500.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 995,
    "racion_g": 166,
-   "macros_pendientes": "Faltan en la base: tasajo (carne de res salada y seca)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "tasajo (carne de res salada y seca)"
+   ],
+   "macros_racion": {
+    "kcal": 194,
+    "carbohidratos_g": 7.4,
+    "proteinas_g": 26.8,
+    "grasas_g": 6.7,
+    "fibra_g": 1.4,
+    "sodio_mg": 2365
+   },
+   "macros_100g": {
+    "kcal": 117,
+    "carbohidratos_g": 4.5,
+    "proteinas_g": 16.1,
+    "grasas_g": 4.1,
+    "fibra_g": 0.8,
+    "sodio_mg": 1426
+   },
    "alergenos": []
   },
   {
@@ -12568,6 +12735,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11282",
      "nombre": "Cebolla",
      "gramos": 100.0,
@@ -12602,19 +12775,29 @@
      "nombre": "Sal",
      "gramos": 6.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 60.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1136,
    "racion_g": 284,
-   "macros_pendientes": "Faltan en la base: naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 596,
+    "carbohidratos_g": 5.5,
+    "proteinas_g": 47.2,
+    "grasas_g": 39.2,
+    "fibra_g": 0.6,
+    "sodio_mg": 789
+   },
+   "macros_100g": {
+    "kcal": 210,
+    "carbohidratos_g": 1.9,
+    "proteinas_g": 16.6,
+    "grasas_g": 13.8,
+    "fibra_g": 0.2,
+    "sodio_mg": 278
+   },
    "alergenos": []
   },
   {
@@ -12685,6 +12868,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "01125",
      "nombre": "Yema de huevo",
      "gramos": 17.0,
@@ -12713,19 +12902,29 @@
      "nombre": "Sal",
      "gramos": 6.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 60.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1670,
    "racion_g": 278,
-   "macros_pendientes": "Faltan en la base: naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 493,
+    "carbohidratos_g": 14.0,
+    "proteinas_g": 28.2,
+    "grasas_g": 35.4,
+    "fibra_g": 1.7,
+    "sodio_mg": 531
+   },
+   "macros_100g": {
+    "kcal": 177,
+    "carbohidratos_g": 5.0,
+    "proteinas_g": 10.1,
+    "grasas_g": 12.7,
+    "fibra_g": 0.6,
+    "sodio_mg": 191
+   },
    "alergenos": [
     "leche",
     "huevo",
@@ -12973,6 +13172,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02027",
      "nombre": "Orégano",
      "gramos": 1.0,
@@ -13001,19 +13206,29 @@
      "nombre": "Sal",
      "gramos": 8.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 60.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1167,
    "racion_g": 292,
-   "macros_pendientes": "Faltan en la base: naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 534,
+    "carbohidratos_g": 5.4,
+    "proteinas_g": 66.1,
+    "grasas_g": 24.9,
+    "fibra_g": 0.7,
+    "sodio_mg": 884
+   },
+   "macros_100g": {
+    "kcal": 183,
+    "carbohidratos_g": 1.9,
+    "proteinas_g": 22.7,
+    "grasas_g": 8.5,
+    "fibra_g": 0.2,
+    "sodio_mg": 303
+   },
    "alergenos": []
   },
   {
@@ -13146,6 +13361,18 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "carne de chivo",
+     "gramos": 2700.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 120.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "04053",
      "nombre": "Aceite de oliva",
      "gramos": 110.0,
@@ -13204,25 +13431,30 @@
      "nombre": "Sal",
      "gramos": 15.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "carne de chivo",
-     "gramos": 2700.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 120.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 4638,
    "racion_g": 464,
-   "macros_pendientes": "Faltan en la base: carne de chivo, naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "carne de chivo",
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 451,
+    "carbohidratos_g": 8.2,
+    "proteinas_g": 57.1,
+    "grasas_g": 17.5,
+    "fibra_g": 1.8,
+    "sodio_mg": 925
+   },
+   "macros_100g": {
+    "kcal": 97,
+    "carbohidratos_g": 1.8,
+    "proteinas_g": 12.3,
+    "grasas_g": 3.8,
+    "fibra_g": 0.4,
+    "sodio_mg": 200
+   },
    "alergenos": []
   },
   {
@@ -13801,23 +14033,39 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "bijol (colorante de achiote)",
+     "gramos": 3.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02047",
      "nombre": "Sal",
      "gramos": 6.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "bijol (colorante de achiote)",
-     "gramos": 3.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 3219,
    "racion_g": 402,
-   "macros_pendientes": "Faltan en la base: bijol (colorante de achiote)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "bijol (colorante de achiote)"
+   ],
+   "macros_racion": {
+    "kcal": 599,
+    "carbohidratos_g": 92.4,
+    "proteinas_g": 32.5,
+    "grasas_g": 9.1,
+    "fibra_g": 1.9,
+    "sodio_mg": 997
+   },
+   "macros_100g": {
+    "kcal": 149,
+    "carbohidratos_g": 23.0,
+    "proteinas_g": 8.1,
+    "grasas_g": 2.3,
+    "fibra_g": 0.5,
+    "sodio_mg": 248
+   },
    "alergenos": []
   },
   {
@@ -13910,6 +14158,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "proteína vegetal texturizada seca",
+     "gramos": 30.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11821",
      "nombre": "Morrón rojo",
      "gramos": 80.0,
@@ -13932,21 +14186,32 @@
      "nombre": "Sal",
      "gramos": 6.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "proteína vegetal texturizada seca",
-     "gramos": 30.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 2975,
    "racion_g": 372,
-   "macros_pendientes": "Faltan en la base: proteína vegetal texturizada seca",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "proteína vegetal texturizada seca"
+   ],
+   "macros_racion": {
+    "kcal": 516,
+    "carbohidratos_g": 96.4,
+    "proteinas_g": 13.2,
+    "grasas_g": 7.6,
+    "fibra_g": 3.6,
+    "sodio_mg": 987
+   },
+   "macros_100g": {
+    "kcal": 139,
+    "carbohidratos_g": 25.9,
+    "proteinas_g": 3.6,
+    "grasas_g": 2.0,
+    "fibra_g": 1.0,
+    "sodio_mg": 266
+   },
    "alergenos": [
-    "huevo"
+    "huevo",
+    "soja"
    ]
   },
   {
@@ -14394,23 +14659,39 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "bijol (colorante de achiote)",
+     "gramos": 3.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02047",
      "nombre": "Sal",
      "gramos": 6.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "bijol (colorante de achiote)",
-     "gramos": 3.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 3551,
    "racion_g": 444,
-   "macros_pendientes": "Faltan en la base: bijol (colorante de achiote)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "bijol (colorante de achiote)"
+   ],
+   "macros_racion": {
+    "kcal": 604,
+    "carbohidratos_g": 95.8,
+    "proteinas_g": 32.3,
+    "grasas_g": 8.4,
+    "fibra_g": 2.1,
+    "sodio_mg": 1248
+   },
+   "macros_100g": {
+    "kcal": 136,
+    "carbohidratos_g": 21.6,
+    "proteinas_g": 7.3,
+    "grasas_g": 1.9,
+    "fibra_g": 0.5,
+    "sodio_mg": 281
+   },
    "alergenos": [
     "gluten",
     "pescado"
@@ -14483,6 +14764,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "bijol (colorante de achiote)",
+     "gramos": 3.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02047",
      "nombre": "Sal",
      "gramos": 6.0,
@@ -14493,19 +14780,29 @@
      "nombre": "Agua",
      "gramos": 1400.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "bijol (colorante de achiote)",
-     "gramos": 3.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 2915,
    "racion_g": 364,
-   "macros_pendientes": "Faltan en la base: bijol (colorante de achiote)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "bijol (colorante de achiote)"
+   ],
+   "macros_racion": {
+    "kcal": 571,
+    "carbohidratos_g": 95.4,
+    "proteinas_g": 13.2,
+    "grasas_g": 14.0,
+    "fibra_g": 2.6,
+    "sodio_mg": 677
+   },
+   "macros_100g": {
+    "kcal": 157,
+    "carbohidratos_g": 26.2,
+    "proteinas_g": 3.6,
+    "grasas_g": 3.8,
+    "fibra_g": 0.7,
+    "sodio_mg": 186
+   },
    "alergenos": []
   },
   {
@@ -22992,6 +23289,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "proteína vegetal texturizada seca",
+     "gramos": 80.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11291",
      "nombre": "Cebolla de verdeo",
      "gramos": 30.0,
@@ -23050,20 +23353,32 @@
      "nombre": "Sal",
      "gramos": 5.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "proteína vegetal texturizada seca",
-     "gramos": 80.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1618,
    "racion_g": 270,
-   "macros_pendientes": "Faltan en la base: proteína vegetal texturizada seca",
-   "macros_racion": null,
-   "macros_100g": null,
-   "alergenos": []
+   "macros_con_base_complementaria": [
+    "proteína vegetal texturizada seca"
+   ],
+   "macros_racion": {
+    "kcal": 213,
+    "carbohidratos_g": 24.6,
+    "proteinas_g": 9.6,
+    "grasas_g": 7.4,
+    "fibra_g": 5.1,
+    "sodio_mg": 687
+   },
+   "macros_100g": {
+    "kcal": 79,
+    "carbohidratos_g": 9.1,
+    "proteinas_g": 3.6,
+    "grasas_g": 2.7,
+    "fibra_g": 1.9,
+    "sodio_mg": 255
+   },
+   "alergenos": [
+    "soja"
+   ]
   },
   {
    "id": "CU197",
@@ -23088,6 +23403,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "proteína vegetal texturizada seca",
+     "gramos": 40.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "11124",
      "nombre": "Zanahoria",
@@ -23141,20 +23462,32 @@
      "nombre": "Sal",
      "gramos": 4.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "proteína vegetal texturizada seca",
-     "gramos": 40.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 799,
    "racion_g": 200,
-   "macros_pendientes": "Faltan en la base: proteína vegetal texturizada seca",
-   "macros_racion": null,
-   "macros_100g": null,
-   "alergenos": []
+   "macros_con_base_complementaria": [
+    "proteína vegetal texturizada seca"
+   ],
+   "macros_racion": {
+    "kcal": 131,
+    "carbohidratos_g": 12.7,
+    "proteinas_g": 6.8,
+    "grasas_g": 3.9,
+    "fibra_g": 3.7,
+    "sodio_mg": 677
+   },
+   "macros_100g": {
+    "kcal": 65,
+    "carbohidratos_g": 6.4,
+    "proteinas_g": 3.4,
+    "grasas_g": 1.9,
+    "fibra_g": 1.9,
+    "sodio_mg": 339
+   },
+   "alergenos": [
+    "soja"
+   ]
   },
   {
    "id": "CU198",
@@ -23877,6 +24210,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "04002",
      "nombre": "Grasa de cerdo",
      "gramos": 110.0,
@@ -23893,19 +24232,29 @@
      "nombre": "Fideos secos",
      "gramos": 110.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 60.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 4696,
    "racion_g": 587,
-   "macros_pendientes": "Faltan en la base: naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 358,
+    "carbohidratos_g": 32.1,
+    "proteinas_g": 20.2,
+    "grasas_g": 17.0,
+    "fibra_g": 2.6,
+    "sodio_mg": 1430
+   },
+   "macros_100g": {
+    "kcal": 61,
+    "carbohidratos_g": 5.5,
+    "proteinas_g": 3.4,
+    "grasas_g": 2.9,
+    "fibra_g": 0.4,
+    "sodio_mg": 244
+   },
    "alergenos": [
     "gluten"
    ]
@@ -25469,14 +25818,30 @@
      "id": null,
      "nombre": "empella de cerdo con piel (manteca en rama)",
      "gramos": 1500.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 1500,
    "racion_g": 100,
-   "macros_pendientes": "Faltan en la base: empella de cerdo con piel (manteca en rama)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "empella de cerdo con piel (manteca en rama)"
+   ],
+   "macros_racion": {
+    "kcal": 812,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 2.9,
+    "grasas_g": 88.7,
+    "fibra_g": 0.0,
+    "sodio_mg": 11
+   },
+   "macros_100g": {
+    "kcal": 812,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 2.9,
+    "grasas_g": 88.7,
+    "fibra_g": 0.0,
+    "sodio_mg": 11
+   },
    "alergenos": []
   },
   {
@@ -25952,6 +26317,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "ostión fresco",
+     "gramos": 150.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "09152",
      "nombre": "Jugo de limón",
      "gramos": 40.0,
@@ -25968,20 +26339,32 @@
      "nombre": "Sal",
      "gramos": 2.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "ostión fresco",
-     "gramos": 150.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 252,
    "racion_g": 63,
-   "macros_pendientes": "Faltan en la base: ostión fresco",
-   "macros_racion": null,
-   "macros_100g": null,
-   "alergenos": []
+   "macros_con_base_complementaria": [
+    "ostión fresco"
+   ],
+   "macros_racion": {
+    "kcal": 24,
+    "carbohidratos_g": 2.2,
+    "proteinas_g": 2.3,
+    "grasas_g": 0.7,
+    "fibra_g": 0.1,
+    "sodio_mg": 311
+   },
+   "macros_100g": {
+    "kcal": 38,
+    "carbohidratos_g": 3.5,
+    "proteinas_g": 3.6,
+    "grasas_g": 1.1,
+    "fibra_g": 0.1,
+    "sodio_mg": 494
+   },
+   "alergenos": [
+    "mariscos"
+   ]
   },
   {
    "id": "CU229",
@@ -27112,23 +27495,39 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "tinta de calamar",
+     "gramos": 10.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02047",
      "nombre": "Sal",
      "gramos": 4.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "tinta de calamar",
-     "gramos": 10.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1339,
    "racion_g": 335,
-   "macros_pendientes": "Faltan en la base: tinta de calamar",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "tinta de calamar"
+   ],
+   "macros_racion": {
+    "kcal": 397,
+    "carbohidratos_g": 13.8,
+    "proteinas_g": 32.2,
+    "grasas_g": 17.9,
+    "fibra_g": 0.9,
+    "sodio_mg": 481
+   },
+   "macros_100g": {
+    "kcal": 118,
+    "carbohidratos_g": 4.1,
+    "proteinas_g": 9.6,
+    "grasas_g": 5.3,
+    "fibra_g": 0.3,
+    "sodio_mg": 144
+   },
    "alergenos": [
     "mariscos"
    ]
@@ -27192,6 +27591,12 @@
      "nombre": "Lomo de cerdo asado",
      "gramos": 1000.0,
      "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
     },
     {
      "id": "11531",
@@ -27270,19 +27675,29 @@
      "nombre": "Sal",
      "gramos": 8.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 60.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 3128,
    "racion_g": 521,
-   "macros_pendientes": "Faltan en la base: naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 661,
+    "carbohidratos_g": 57.3,
+    "proteinas_g": 49.4,
+    "grasas_g": 26.8,
+    "fibra_g": 6.9,
+    "sodio_mg": 764
+   },
+   "macros_100g": {
+    "kcal": 127,
+    "carbohidratos_g": 11.0,
+    "proteinas_g": 9.5,
+    "grasas_g": 5.1,
+    "fibra_g": 1.3,
+    "sodio_mg": 146
+   },
    "alergenos": [
     "gluten"
    ]
@@ -27316,6 +27731,12 @@
      "nombre": "Conejo",
      "gramos": 1800.0,
      "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
     },
     {
      "id": "10860",
@@ -27370,19 +27791,29 @@
      "nombre": "Sal",
      "gramos": 8.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 60.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 3420,
    "racion_g": 570,
-   "macros_pendientes": "Faltan en la base: naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 784,
+    "carbohidratos_g": 20.2,
+    "proteinas_g": 92.6,
+    "grasas_g": 34.0,
+    "fibra_g": 2.5,
+    "sodio_mg": 1068
+   },
+   "macros_100g": {
+    "kcal": 138,
+    "carbohidratos_g": 3.5,
+    "proteinas_g": 16.2,
+    "grasas_g": 6.0,
+    "fibra_g": 0.4,
+    "sodio_mg": 187
+   },
    "alergenos": []
   },
   {
@@ -27667,6 +28098,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "tasajo (carne de res salada y seca)",
+     "gramos": 450.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11134",
      "nombre": "Mandioca",
      "gramos": 300.0,
@@ -27737,19 +28174,29 @@
      "nombre": "Hojas de laurel",
      "gramos": 1.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "tasajo (carne de res salada y seca)",
-     "gramos": 450.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1876,
    "racion_g": 313,
-   "macros_pendientes": "Faltan en la base: tasajo (carne de res salada y seca)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "tasajo (carne de res salada y seca)"
+   ],
+   "macros_racion": {
+    "kcal": 356,
+    "carbohidratos_g": 56.6,
+    "proteinas_g": 26.6,
+    "grasas_g": 4.2,
+    "fibra_g": 5.3,
+    "sodio_mg": 2139
+   },
+   "macros_100g": {
+    "kcal": 114,
+    "carbohidratos_g": 18.1,
+    "proteinas_g": 8.5,
+    "grasas_g": 1.3,
+    "fibra_g": 1.7,
+    "sodio_mg": 684
+   },
    "alergenos": []
   },
   {
@@ -27775,6 +28222,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "tasajo (carne de res salada y seca)",
+     "gramos": 450.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "04002",
      "nombre": "Grasa de cerdo",
@@ -27804,19 +28257,29 @@
      "nombre": "Morrón verde",
      "gramos": 80.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "tasajo (carne de res salada y seca)",
-     "gramos": 450.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 897,
    "racion_g": 224,
-   "macros_pendientes": "Faltan en la base: tasajo (carne de res salada y seca)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "tasajo (carne de res salada y seca)"
+   ],
+   "macros_racion": {
+    "kcal": 318,
+    "carbohidratos_g": 9.6,
+    "proteinas_g": 36.1,
+    "grasas_g": 15.3,
+    "fibra_g": 1.4,
+    "sodio_mg": 3143
+   },
+   "macros_100g": {
+    "kcal": 142,
+    "carbohidratos_g": 4.3,
+    "proteinas_g": 16.1,
+    "grasas_g": 6.8,
+    "fibra_g": 0.6,
+    "sodio_mg": 1402
+   },
    "alergenos": []
   },
   {
@@ -28360,23 +28823,39 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "14106",
      "nombre": "Vino blanco",
      "gramos": 60.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 60.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1290,
    "racion_g": 322,
-   "macros_pendientes": "Faltan en la base: naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 262,
+    "carbohidratos_g": 27.8,
+    "proteinas_g": 25.1,
+    "grasas_g": 4.1,
+    "fibra_g": 2.8,
+    "sodio_mg": 981
+   },
+   "macros_100g": {
+    "kcal": 81,
+    "carbohidratos_g": 8.6,
+    "proteinas_g": 7.8,
+    "grasas_g": 1.3,
+    "fibra_g": 0.9,
+    "sodio_mg": 304
+   },
    "alergenos": [
     "pescado"
    ]
@@ -28405,6 +28884,18 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "macabí (pescado)",
+     "gramos": 1000.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 400.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "04053",
      "nombre": "Aceite de oliva",
      "gramos": 26.0,
@@ -28421,26 +28912,33 @@
      "nombre": "Sal",
      "gramos": 6.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "macabí (pescado)",
-     "gramos": 1000.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 400.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1672,
    "racion_g": 279,
-   "macros_pendientes": "Faltan en la base: macabí (pescado), naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
-   "alergenos": []
+   "macros_con_base_complementaria": [
+    "macabí (pescado)",
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 218,
+    "carbohidratos_g": 7.7,
+    "proteinas_g": 31.2,
+    "grasas_g": 6.7,
+    "fibra_g": 0.9,
+    "sodio_mg": 554
+   },
+   "macros_100g": {
+    "kcal": 78,
+    "carbohidratos_g": 2.8,
+    "proteinas_g": 11.2,
+    "grasas_g": 2.4,
+    "fibra_g": 0.3,
+    "sodio_mg": 199
+   },
+   "alergenos": [
+    "pescado"
+   ]
   },
   {
    "id": "CU253",
@@ -29059,6 +29557,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 120.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11215",
      "nombre": "Ajo",
      "gramos": 15.0,
@@ -29093,19 +29597,29 @@
      "nombre": "Cebolla de verdeo",
      "gramos": 40.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 120.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 2333,
    "racion_g": 292,
-   "macros_pendientes": "Faltan en la base: naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 350,
+    "carbohidratos_g": 6.7,
+    "proteinas_g": 59.7,
+    "grasas_g": 8.0,
+    "fibra_g": 1.3,
+    "sodio_mg": 434
+   },
+   "macros_100g": {
+    "kcal": 120,
+    "carbohidratos_g": 2.3,
+    "proteinas_g": 20.5,
+    "grasas_g": 2.7,
+    "fibra_g": 0.4,
+    "sodio_mg": 149
+   },
    "alergenos": []
   },
   {
@@ -29507,6 +30021,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "cabeza de cerdo (carne cocida)",
+     "gramos": 1500.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02047",
      "nombre": "Sal",
      "gramos": 15.0,
@@ -29541,19 +30061,29 @@
      "nombre": "Hojas de laurel",
      "gramos": 1.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "cabeza de cerdo (carne cocida)",
-     "gramos": 1500.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1658,
    "racion_g": 83,
-   "macros_pendientes": "Faltan en la base: cabeza de cerdo (carne cocida)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "cabeza de cerdo (carne cocida)"
+   ],
+   "macros_racion": {
+    "kcal": 129,
+    "carbohidratos_g": 1.3,
+    "proteinas_g": 17.0,
+    "grasas_g": 8.2,
+    "fibra_g": 0.3,
+    "sodio_mg": 416
+   },
+   "macros_100g": {
+    "kcal": 156,
+    "carbohidratos_g": 1.6,
+    "proteinas_g": 20.5,
+    "grasas_g": 9.8,
+    "fibra_g": 0.3,
+    "sodio_mg": 502
+   },
    "alergenos": []
   },
   {
@@ -29707,6 +30237,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 600.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11215",
      "nombre": "Ajo",
      "gramos": 150.0,
@@ -29717,19 +30253,29 @@
      "nombre": "Sal",
      "gramos": 60.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 600.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 10310,
    "racion_g": 172,
-   "macros_pendientes": "Faltan en la base: naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 366,
+    "carbohidratos_g": 25.6,
+    "proteinas_g": 37.7,
+    "grasas_g": 11.2,
+    "fibra_g": 1.6,
+    "sodio_mg": 464
+   },
+   "macros_100g": {
+    "kcal": 213,
+    "carbohidratos_g": 14.9,
+    "proteinas_g": 22.0,
+    "grasas_g": 6.5,
+    "fibra_g": 0.9,
+    "sodio_mg": 270
+   },
    "alergenos": []
   },
   {
@@ -31458,6 +32004,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "tomate verde",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02047",
      "nombre": "Sal",
      "gramos": 15.0,
@@ -31486,19 +32038,29 @@
      "nombre": "Ajo",
      "gramos": 6.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "tomate verde",
-     "gramos": 500.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 596,
    "racion_g": 149,
-   "macros_pendientes": "Faltan en la base: tomate verde",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "tomate verde"
+   ],
+   "macros_racion": {
+    "kcal": 101,
+    "carbohidratos_g": 13.1,
+    "proteinas_g": 1.6,
+    "grasas_g": 5.3,
+    "fibra_g": 1.4,
+    "sodio_mg": 1470
+   },
+   "macros_100g": {
+    "kcal": 68,
+    "carbohidratos_g": 8.8,
+    "proteinas_g": 1.1,
+    "grasas_g": 3.5,
+    "fibra_g": 0.9,
+    "sodio_mg": 987
+   },
    "alergenos": []
   },
   {
@@ -31658,6 +32220,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 120.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "19296",
      "nombre": "Miel",
      "gramos": 30.0,
@@ -31668,19 +32236,29 @@
      "nombre": "Agua",
      "gramos": 720.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 120.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1070,
    "racion_g": 357,
-   "macros_pendientes": "Faltan en la base: naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "naranja agria (jugo)"
+   ],
+   "macros_racion": {
+    "kcal": 72,
+    "carbohidratos_g": 18.4,
+    "proteinas_g": 0.9,
+    "grasas_g": 0.2,
+    "fibra_g": 2.0,
+    "sodio_mg": 56
+   },
+   "macros_100g": {
+    "kcal": 20,
+    "carbohidratos_g": 5.2,
+    "proteinas_g": 0.2,
+    "grasas_g": 0.0,
+    "fibra_g": 0.6,
+    "sodio_mg": 16
+   },
    "alergenos": []
   },
   {
@@ -31977,6 +32555,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "cáscara de piña",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "19335",
      "nombre": "Azúcar",
      "gramos": 120.0,
@@ -31987,19 +32571,29 @@
      "nombre": "Agua",
      "gramos": 2000.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "cáscara de piña",
-     "gramos": 500.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 2620,
    "racion_g": 328,
-   "macros_pendientes": "Faltan en la base: cáscara de piña",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "cáscara de piña"
+   ],
+   "macros_racion": {
+    "kcal": 58,
+    "carbohidratos_g": 15.0,
+    "proteinas_g": 0.0,
+    "grasas_g": 0.0,
+    "fibra_g": 0.0,
+    "sodio_mg": 10
+   },
+   "macros_100g": {
+    "kcal": 18,
+    "carbohidratos_g": 4.6,
+    "proteinas_g": 0.0,
+    "grasas_g": 0.0,
+    "fibra_g": 0.0,
+    "sodio_mg": 3
+   },
    "alergenos": []
   },
   {
@@ -38117,14 +38711,30 @@
      "id": null,
      "nombre": "jamón serrano",
      "gramos": 60.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 1471,
    "racion_g": 245,
-   "macros_pendientes": "Faltan en la base: jamón serrano",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "jamón serrano"
+   ],
+   "macros_racion": {
+    "kcal": 317,
+    "carbohidratos_g": 23.4,
+    "proteinas_g": 9.7,
+    "grasas_g": 21.2,
+    "fibra_g": 2.9,
+    "sodio_mg": 691
+   },
+   "macros_100g": {
+    "kcal": 129,
+    "carbohidratos_g": 9.6,
+    "proteinas_g": 4.0,
+    "grasas_g": 8.6,
+    "fibra_g": 1.2,
+    "sodio_mg": 282
+   },
    "alergenos": [
     "huevo",
     "gluten"
@@ -38167,6 +38777,18 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "conejo cocido",
+     "gramos": 400.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "garrofón cocido",
+     "gramos": 200.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11052",
      "nombre": "Chauchas",
      "gramos": 250.0,
@@ -38191,6 +38813,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "azafrán",
+     "gramos": 0.2,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02047",
      "nombre": "Sal",
      "gramos": 8.0,
@@ -38201,31 +38829,31 @@
      "nombre": "Agua",
      "gramos": 1500.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "conejo cocido",
-     "gramos": 400.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "garrofón cocido",
-     "gramos": 200.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "azafrán",
-     "gramos": 0.2,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 3671,
    "racion_g": 612,
-   "macros_pendientes": "Faltan en la base: conejo cocido, garrofón cocido, azafrán",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "azafrán",
+    "conejo cocido",
+    "garrofón cocido"
+   ],
+   "macros_racion": {
+    "kcal": 760,
+    "carbohidratos_g": 77.7,
+    "proteinas_g": 53.7,
+    "grasas_g": 24.5,
+    "fibra_g": 5.2,
+    "sodio_mg": 701
+   },
+   "macros_100g": {
+    "kcal": 124,
+    "carbohidratos_g": 12.7,
+    "proteinas_g": 8.8,
+    "grasas_g": 4.0,
+    "fibra_g": 0.8,
+    "sodio_mg": 115
+   },
    "alergenos": []
   },
   {
@@ -38252,6 +38880,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "pimientos de Padrón",
+     "gramos": 400.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "04053",
      "nombre": "Aceite de oliva",
      "gramos": 30.0,
@@ -38262,19 +38896,29 @@
      "nombre": "Sal",
      "gramos": 4.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "pimientos de Padrón",
-     "gramos": 400.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 434,
    "racion_g": 108,
-   "macros_pendientes": "Faltan en la base: pimientos de Padrón",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "pimientos de Padrón"
+   ],
+   "macros_racion": {
+    "kcal": 86,
+    "carbohidratos_g": 4.6,
+    "proteinas_g": 0.9,
+    "grasas_g": 7.7,
+    "fibra_g": 1.7,
+    "sodio_mg": 391
+   },
+   "macros_100g": {
+    "kcal": 80,
+    "carbohidratos_g": 4.3,
+    "proteinas_g": 0.8,
+    "grasas_g": 7.1,
+    "fibra_g": 1.6,
+    "sodio_mg": 360
+   },
    "alergenos": []
   },
   {
@@ -44062,10 +44706,28 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "maíz pozolero cocido",
+     "gramos": 1000.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "10071",
      "nombre": "Bondiola",
      "gramos": 800.0,
      "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "chile guajillo seco",
+     "gramos": 40.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "chile ancho seco",
+     "gramos": 20.0,
+     "fuente": "base complementaria"
     },
     {
      "id": "11282",
@@ -44108,31 +44770,31 @@
      "nombre": "Sal",
      "gramos": 12.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "maíz pozolero cocido",
-     "gramos": 1000.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "chile guajillo seco",
-     "gramos": 40.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "chile ancho seco",
-     "gramos": 20.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 2329,
    "racion_g": 291,
-   "macros_pendientes": "Faltan en la base: maíz pozolero cocido, chile guajillo seco, chile ancho seco",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "chile ancho seco",
+    "chile guajillo seco",
+    "maíz pozolero cocido"
+   ],
+   "macros_racion": {
+    "kcal": 423,
+    "carbohidratos_g": 26.0,
+    "proteinas_g": 26.8,
+    "grasas_g": 23.4,
+    "fibra_g": 6.2,
+    "sodio_mg": 927
+   },
+   "macros_100g": {
+    "kcal": 145,
+    "carbohidratos_g": 8.9,
+    "proteinas_g": 9.2,
+    "grasas_g": 8.0,
+    "fibra_g": 2.1,
+    "sodio_mg": 318
+   },
    "alergenos": []
   },
   {
@@ -44165,6 +44827,24 @@
      "nombre": "Muslo de pollo",
      "gramos": 1000.0,
      "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "chile mulato seco",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "chile ancho seco",
+     "gramos": 40.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "chile pasilla seco",
+     "gramos": 30.0,
+     "fuente": "base complementaria"
     },
     {
      "id": "11529",
@@ -44225,31 +44905,31 @@
      "nombre": "Caldo de pollo",
      "gramos": 800.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "chile mulato seco",
-     "gramos": 60.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "chile ancho seco",
-     "gramos": 40.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "chile pasilla seco",
-     "gramos": 30.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 2462,
    "racion_g": 308,
-   "macros_pendientes": "Faltan en la base: chile mulato seco, chile ancho seco, chile pasilla seco",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "chile ancho seco",
+    "chile mulato seco",
+    "chile pasilla seco"
+   ],
+   "macros_racion": {
+    "kcal": 495,
+    "carbohidratos_g": 28.3,
+    "proteinas_g": 36.9,
+    "grasas_g": 27.3,
+    "fibra_g": 6.1,
+    "sodio_mg": 552
+   },
+   "macros_100g": {
+    "kcal": 161,
+    "carbohidratos_g": 9.2,
+    "proteinas_g": 12.0,
+    "grasas_g": 8.9,
+    "fibra_g": 2.0,
+    "sodio_mg": 179
+   },
    "alergenos": [
     "leche",
     "gluten",
@@ -44291,6 +44971,18 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "pasta de achiote",
+     "gramos": 100.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "naranja agria (jugo)",
+     "gramos": 200.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11215",
      "nombre": "Ajo",
      "gramos": 15.0,
@@ -44319,25 +45011,30 @@
      "nombre": "Lima ácida",
      "gramos": 40.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "pasta de achiote",
-     "gramos": 100.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "naranja agria (jugo)",
-     "gramos": 200.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1717,
    "racion_g": 215,
-   "macros_pendientes": "Faltan en la base: pasta de achiote, naranja agria (jugo)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "naranja agria (jugo)",
+    "pasta de achiote"
+   ],
+   "macros_racion": {
+    "kcal": 483,
+    "carbohidratos_g": 9.7,
+    "proteinas_g": 36.2,
+    "grasas_g": 32.6,
+    "fibra_g": 0.6,
+    "sodio_mg": 920
+   },
+   "macros_100g": {
+    "kcal": 225,
+    "carbohidratos_g": 4.5,
+    "proteinas_g": 16.9,
+    "grasas_g": 15.2,
+    "fibra_g": 0.3,
+    "sodio_mg": 428
+   },
    "alergenos": []
   },
   {
@@ -44363,6 +45060,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "flor de jamaica seca",
+     "gramos": 30.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "19335",
      "nombre": "Azúcar",
      "gramos": 120.0,
@@ -44373,19 +45076,29 @@
      "nombre": "Agua",
      "gramos": 1500.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "flor de jamaica seca",
-     "gramos": 30.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1650,
    "racion_g": 275,
-   "macros_pendientes": "Faltan en la base: flor de jamaica seca",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "flor de jamaica seca"
+   ],
+   "macros_racion": {
+    "kcal": 77,
+    "carbohidratos_g": 20.0,
+    "proteinas_g": 0.0,
+    "grasas_g": 0.0,
+    "fibra_g": 0.0,
+    "sodio_mg": 10
+   },
+   "macros_100g": {
+    "kcal": 28,
+    "carbohidratos_g": 7.3,
+    "proteinas_g": 0.0,
+    "grasas_g": 0.0,
+    "fibra_g": 0.0,
+    "sodio_mg": 4
+   },
    "alergenos": []
   },
   {
@@ -51595,6 +52308,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "jarabe de maíz",
+     "gramos": 240.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "19334",
      "nombre": "Azúcar morena",
      "gramos": 100.0,
@@ -51617,19 +52336,29 @@
      "nombre": "Canela",
      "gramos": 1.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "jarabe de maíz",
-     "gramos": 240.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 991,
    "racion_g": 124,
-   "macros_pendientes": "Faltan en la base: jarabe de maíz",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "jarabe de maíz"
+   ],
+   "macros_racion": {
+    "kcal": 520,
+    "carbohidratos_g": 54.2,
+    "proteinas_g": 6.7,
+    "grasas_g": 33.1,
+    "fibra_g": 3.2,
+    "sodio_mg": 217
+   },
+   "macros_100g": {
+    "kcal": 420,
+    "carbohidratos_g": 43.8,
+    "proteinas_g": 5.4,
+    "grasas_g": 26.7,
+    "fibra_g": 2.6,
+    "sodio_mg": 175
+   },
    "alergenos": [
     "leche",
     "huevo",
@@ -51679,6 +52408,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "salchicha andouille",
+     "gramos": 200.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11282",
      "nombre": "Cebolla",
      "gramos": 120.0,
@@ -51719,19 +52454,29 @@
      "nombre": "Sal",
      "gramos": 5.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "salchicha andouille",
-     "gramos": 200.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 2407,
    "racion_g": 401,
-   "macros_pendientes": "Faltan en la base: salchicha andouille",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "salchicha andouille"
+   ],
+   "macros_racion": {
+    "kcal": 452,
+    "carbohidratos_g": 53.1,
+    "proteinas_g": 32.0,
+    "grasas_g": 11.2,
+    "fibra_g": 2.6,
+    "sodio_mg": 1191
+   },
+   "macros_100g": {
+    "kcal": 113,
+    "carbohidratos_g": 13.2,
+    "proteinas_g": 8.0,
+    "grasas_g": 2.8,
+    "fibra_g": 0.7,
+    "sodio_mg": 297
+   },
    "alergenos": [
     "mariscos"
    ]
@@ -51858,6 +52603,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "pavo entero asado (carne sin hueso)",
+     "gramos": 3000.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "09003",
      "nombre": "Manzana con piel",
      "gramos": 300.0,
@@ -51886,19 +52637,29 @@
      "nombre": "Sal",
      "gramos": 15.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "pavo entero asado (carne sin hueso)",
-     "gramos": 3000.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 3535,
    "racion_g": 295,
-   "macros_pendientes": "Faltan en la base: pavo entero asado (carne sin hueso)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "pavo entero asado (carne sin hueso)"
+   ],
+   "macros_racion": {
+    "kcal": 519,
+    "carbohidratos_g": 4.5,
+    "proteinas_g": 71.6,
+    "grasas_g": 21.9,
+    "fibra_g": 0.8,
+    "sodio_mg": 749
+   },
+   "macros_100g": {
+    "kcal": 176,
+    "carbohidratos_g": 1.5,
+    "proteinas_g": 24.3,
+    "grasas_g": 7.4,
+    "fibra_g": 0.3,
+    "sodio_mg": 254
+   },
    "alergenos": []
   },
   {
@@ -52893,6 +53654,18 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "cereal de arroz inflado",
+     "gramos": 45.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "cereal de copos de maíz",
+     "gramos": 25.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "20038",
      "nombre": "Avena",
      "gramos": 80.0,
@@ -52915,25 +53688,30 @@
      "nombre": "Miel",
      "gramos": 125.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "cereal de arroz inflado",
-     "gramos": 45.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "cereal de copos de maíz",
-     "gramos": 25.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 389,
    "racion_g": 32,
-   "macros_pendientes": "Faltan en la base: cereal de arroz inflado, cereal de copos de maíz",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "cereal de arroz inflado",
+    "cereal de copos de maíz"
+   ],
+   "macros_racion": {
+    "kcal": 137,
+    "carbohidratos_g": 20.1,
+    "proteinas_g": 3.4,
+    "grasas_g": 5.7,
+    "fibra_g": 1.2,
+    "sodio_mg": 40
+   },
+   "macros_100g": {
+    "kcal": 424,
+    "carbohidratos_g": 61.9,
+    "proteinas_g": 10.6,
+    "grasas_g": 17.6,
+    "fibra_g": 3.7,
+    "sodio_mg": 124
+   },
    "alergenos": [
     "leche",
     "gluten",
@@ -54074,6 +54852,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "salsa hoisin",
+     "gramos": 30.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "16123",
      "nombre": "Salsa de soja",
      "gramos": 120.0,
@@ -54096,19 +54880,29 @@
      "nombre": "Sésamo",
      "gramos": 5.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "salsa hoisin",
-     "gramos": 30.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1040,
    "racion_g": 260,
-   "macros_pendientes": "Faltan en la base: salsa hoisin",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "salsa hoisin"
+   ],
+   "macros_racion": {
+    "kcal": 435,
+    "carbohidratos_g": 26.4,
+    "proteinas_g": 30.0,
+    "grasas_g": 23.7,
+    "fibra_g": 2.6,
+    "sodio_mg": 1861
+   },
+   "macros_100g": {
+    "kcal": 167,
+    "carbohidratos_g": 10.2,
+    "proteinas_g": 11.5,
+    "grasas_g": 9.1,
+    "fibra_g": 1.0,
+    "sodio_mg": 716
+   },
    "alergenos": [
     "gluten",
     "soja",
@@ -54912,6 +55706,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "sidra de manzana",
+     "gramos": 480.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11282",
      "nombre": "Cebolla",
      "gramos": 80.0,
@@ -54952,19 +55752,29 @@
      "nombre": "Sal",
      "gramos": 3.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "sidra de manzana",
-     "gramos": 480.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1201,
    "racion_g": 400,
-   "macros_pendientes": "Faltan en la base: sidra de manzana",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "sidra de manzana"
+   ],
+   "macros_racion": {
+    "kcal": 735,
+    "carbohidratos_g": 53.5,
+    "proteinas_g": 35.0,
+    "grasas_g": 42.4,
+    "fibra_g": 0.9,
+    "sodio_mg": 675
+   },
+   "macros_100g": {
+    "kcal": 184,
+    "carbohidratos_g": 13.4,
+    "proteinas_g": 8.7,
+    "grasas_g": 10.6,
+    "fibra_g": 0.2,
+    "sodio_mg": 169
+   },
    "alergenos": []
   },
   {
@@ -55007,6 +55817,12 @@
      "nombre": "Pimentón",
      "gramos": 7.0,
      "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "café molido",
+     "gramos": 5.0,
+     "fuente": "base complementaria"
     },
     {
      "id": "19334",
@@ -55061,19 +55877,29 @@
      "nombre": "Sal",
      "gramos": 6.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "café molido",
-     "gramos": 5.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 870,
    "racion_g": 435,
-   "macros_pendientes": "Faltan en la base: café molido",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "café molido"
+   ],
+   "macros_racion": {
+    "kcal": 682,
+    "carbohidratos_g": 41.6,
+    "proteinas_g": 79.3,
+    "grasas_g": 21.8,
+    "fibra_g": 3.1,
+    "sodio_mg": 1616
+   },
+   "macros_100g": {
+    "kcal": 157,
+    "carbohidratos_g": 9.6,
+    "proteinas_g": 18.2,
+    "grasas_g": 5.0,
+    "fibra_g": 0.7,
+    "sodio_mg": 372
+   },
    "alergenos": []
   },
   {
@@ -55133,14 +55959,30 @@
      "id": null,
      "nombre": "whiskey de Tennessee",
      "gramos": 45.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 1063,
    "racion_g": 354,
-   "macros_pendientes": "Faltan en la base: whiskey de Tennessee",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "whiskey de Tennessee"
+   ],
+   "macros_racion": {
+    "kcal": 561,
+    "carbohidratos_g": 3.1,
+    "proteinas_g": 73.3,
+    "grasas_g": 24.9,
+    "fibra_g": 0.9,
+    "sodio_mg": 862
+   },
+   "macros_100g": {
+    "kcal": 158,
+    "carbohidratos_g": 0.9,
+    "proteinas_g": 20.7,
+    "grasas_g": 7.0,
+    "fibra_g": 0.2,
+    "sodio_mg": 243
+   },
    "alergenos": []
   },
   {
@@ -55186,6 +56028,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "sal de curado (sal rosa)",
+     "gramos": 10.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02030",
      "nombre": "Pimienta",
      "gramos": 30.0,
@@ -55196,19 +56044,29 @@
      "nombre": "Mostaza",
      "gramos": 10.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "sal de curado (sal rosa)",
-     "gramos": 10.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1530,
    "racion_g": 153,
-   "macros_pendientes": "Faltan en la base: sal de curado (sal rosa)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "sal de curado (sal rosa)"
+   ],
+   "macros_racion": {
+    "kcal": 326,
+    "carbohidratos_g": 12.0,
+    "proteinas_g": 45.6,
+    "grasas_g": 9.7,
+    "fibra_g": 0.8,
+    "sodio_mg": 1249
+   },
+   "macros_100g": {
+    "kcal": 213,
+    "carbohidratos_g": 7.8,
+    "proteinas_g": 29.8,
+    "grasas_g": 6.3,
+    "fibra_g": 0.5,
+    "sodio_mg": 817
+   },
    "alergenos": []
   },
   {
@@ -55236,6 +56094,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "tri tip (punta de picanha) ahumado",
+     "gramos": 1000.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "02047",
      "nombre": "Sal",
@@ -55279,6 +56143,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "salsa hoisin",
+     "gramos": 15.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02053",
      "nombre": "Vinagre",
      "gramos": 45.0,
@@ -55301,25 +56171,30 @@
      "nombre": "Mayonesa",
      "gramos": 60.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "tri tip (punta de picanha) ahumado",
-     "gramos": 1000.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "salsa hoisin",
-     "gramos": 15.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1653,
    "racion_g": 207,
-   "macros_pendientes": "Faltan en la base: tri tip (punta de picanha) ahumado, salsa hoisin",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "salsa hoisin",
+    "tri tip (punta de picanha) ahumado"
+   ],
+   "macros_racion": {
+    "kcal": 430,
+    "carbohidratos_g": 22.5,
+    "proteinas_g": 36.7,
+    "grasas_g": 20.7,
+    "fibra_g": 1.6,
+    "sodio_mg": 1585
+   },
+   "macros_100g": {
+    "kcal": 208,
+    "carbohidratos_g": 10.9,
+    "proteinas_g": 17.8,
+    "grasas_g": 10.0,
+    "fibra_g": 0.8,
+    "sodio_mg": 767
+   },
    "alergenos": [
     "huevo",
     "gluten",
@@ -55350,6 +56225,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "picanha (tapa de cuadril) asada",
+     "gramos": 1000.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "02047",
      "nombre": "Sal",
@@ -55382,22 +56263,33 @@
     },
     {
      "id": null,
-     "nombre": "picanha (tapa de cuadril) asada",
-     "gramos": 1000.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
      "nombre": "café molido",
      "gramos": 5.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 1071,
    "racion_g": 134,
-   "macros_pendientes": "Faltan en la base: picanha (tapa de cuadril) asada, café molido",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "café molido",
+    "picanha (tapa de cuadril) asada"
+   ],
+   "macros_racion": {
+    "kcal": 380,
+    "carbohidratos_g": 4.4,
+    "proteinas_g": 33.4,
+    "grasas_g": 24.7,
+    "fibra_g": 0.8,
+    "sodio_mg": 1055
+   },
+   "macros_100g": {
+    "kcal": 284,
+    "carbohidratos_g": 3.3,
+    "proteinas_g": 25.0,
+    "grasas_g": 18.4,
+    "fibra_g": 0.6,
+    "sodio_mg": 788
+   },
    "alergenos": []
   },
   {
@@ -55473,6 +56365,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "cerveza negra",
+     "gramos": 120.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11531",
      "nombre": "Tomate triturado",
      "gramos": 360.0,
@@ -55489,20 +56387,32 @@
      "nombre": "Azúcar",
      "gramos": 50.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "cerveza negra",
-     "gramos": 120.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 2186,
    "racion_g": 273,
-   "macros_pendientes": "Faltan en la base: cerveza negra",
-   "macros_racion": null,
-   "macros_100g": null,
-   "alergenos": []
+   "macros_con_base_complementaria": [
+    "cerveza negra"
+   ],
+   "macros_racion": {
+    "kcal": 722,
+    "carbohidratos_g": 14.8,
+    "proteinas_g": 43.5,
+    "grasas_g": 53.1,
+    "fibra_g": 1.9,
+    "sodio_mg": 733
+   },
+   "macros_100g": {
+    "kcal": 264,
+    "carbohidratos_g": 5.4,
+    "proteinas_g": 15.9,
+    "grasas_g": 19.4,
+    "fibra_g": 0.7,
+    "sodio_mg": 268
+   },
+   "alergenos": [
+    "gluten"
+   ]
   },
   {
    "id": "US107",
@@ -55651,6 +56561,18 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "masa de hojaldre",
+     "gramos": 400.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "jamón crudo (prosciutto)",
+     "gramos": 120.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11260",
      "nombre": "Champiñones",
      "gramos": 225.0,
@@ -55673,26 +56595,33 @@
      "nombre": "Sal",
      "gramos": 4.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "masa de hojaldre",
-     "gramos": 400.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "jamón crudo (prosciutto)",
-     "gramos": 120.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1705,
    "racion_g": 213,
-   "macros_pendientes": "Faltan en la base: masa de hojaldre, jamón crudo (prosciutto)",
-   "macros_racion": null,
-   "macros_100g": null,
-   "alergenos": []
+   "macros_con_base_complementaria": [
+    "jamón crudo (prosciutto)",
+    "masa de hojaldre"
+   ],
+   "macros_racion": {
+    "kcal": 558,
+    "carbohidratos_g": 23.7,
+    "proteinas_g": 40.7,
+    "grasas_g": 32.8,
+    "fibra_g": 1.2,
+    "sodio_mg": 591
+   },
+   "macros_100g": {
+    "kcal": 262,
+    "carbohidratos_g": 11.1,
+    "proteinas_g": 19.1,
+    "grasas_g": 15.4,
+    "fibra_g": 0.6,
+    "sodio_mg": 277
+   },
+   "alergenos": [
+    "gluten"
+   ]
   },
   {
    "id": "US109",
@@ -55719,6 +56648,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "picanha (tapa de cuadril) molida",
+     "gramos": 900.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02047",
      "nombre": "Sal",
      "gramos": 15.0,
@@ -55729,6 +56664,12 @@
      "nombre": "Comino",
      "gramos": 2.0,
      "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "pan pretzel",
+     "gramos": 600.0,
+     "fuente": "base complementaria"
     },
     {
      "id": "10860",
@@ -55759,27 +56700,33 @@
      "nombre": "Aceite de girasol",
      "gramos": 60.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "picanha (tapa de cuadril) molida",
-     "gramos": 900.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "pan pretzel",
-     "gramos": 600.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 2547,
    "racion_g": 318,
-   "macros_pendientes": "Faltan en la base: picanha (tapa de cuadril) molida, pan pretzel",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "pan pretzel",
+    "picanha (tapa de cuadril) molida"
+   ],
+   "macros_racion": {
+    "kcal": 855,
+    "carbohidratos_g": 74.0,
+    "proteinas_g": 40.8,
+    "grasas_g": 43.3,
+    "fibra_g": 2.6,
+    "sodio_mg": 1697
+   },
+   "macros_100g": {
+    "kcal": 268,
+    "carbohidratos_g": 23.3,
+    "proteinas_g": 12.8,
+    "grasas_g": 13.6,
+    "fibra_g": 0.8,
+    "sodio_mg": 533
+   },
    "alergenos": [
-    "leche"
+    "leche",
+    "gluten"
    ]
   },
   {
@@ -55806,6 +56753,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "tri tip (punta de picanha) ahumado",
+     "gramos": 700.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "16033",
      "nombre": "Porotos colorados cocidos",
@@ -55859,19 +56812,29 @@
      "nombre": "Sal",
      "gramos": 6.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "tri tip (punta de picanha) ahumado",
-     "gramos": 700.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1934,
    "racion_g": 242,
-   "macros_pendientes": "Faltan en la base: tri tip (punta de picanha) ahumado",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "tri tip (punta de picanha) ahumado"
+   ],
+   "macros_racion": {
+    "kcal": 392,
+    "carbohidratos_g": 40.8,
+    "proteinas_g": 33.7,
+    "grasas_g": 10.5,
+    "fibra_g": 8.7,
+    "sodio_mg": 498
+   },
+   "macros_100g": {
+    "kcal": 162,
+    "carbohidratos_g": 16.9,
+    "proteinas_g": 13.9,
+    "grasas_g": 4.3,
+    "fibra_g": 3.6,
+    "sodio_mg": 206
+   },
    "alergenos": []
   },
   {
@@ -56199,7 +57162,7 @@
    "pasos": [
     "Sumerge el lomo en una salmuera fría de agua, azúcar morena, sal, especias y sal de curado 1 o 2 días.",
     "Ahúmalo 2 horas a temperatura baja y súbela después.",
-    "Pinta cada 15 minutos con un glaseado de jugo de durazno, mostaza, azúcar morena y mantequilla, hasta 71 °C por dentro. La ficha cuenta toda la salmuera: queda menos sal."
+    "Pinta cada 15 minutos con un glaseado de jugo de durazno, mostaza, azúcar morena y mantequilla, hasta 71 °C por dentro. De la salmuera (1 l de agua, media taza de azúcar morena, un cuarto de taza de sal y 10 g de sal de curado) la ficha cuenta solo lo que absorbe la carne, alrededor de un 10 %."
    ],
    "variantes": {
     "parrilla": "Ahumador a 120 °C y luego 160 °C.",
@@ -56216,14 +57179,20 @@
     {
      "id": "19334",
      "nombre": "Azúcar morena",
-     "gramos": 150.0,
+     "gramos": 65.0,
      "fuente": "USDA"
     },
     {
      "id": "02047",
      "nombre": "Sal",
-     "gramos": 40.0,
+     "gramos": 4.0,
      "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "sal de curado (sal rosa)",
+     "gramos": 1.0,
+     "fuente": "base complementaria"
     },
     {
      "id": "09251",
@@ -56242,19 +57211,29 @@
      "nombre": "Manteca",
      "gramos": 28.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "sal de curado (sal rosa)",
-     "gramos": 10.0,
-     "fuente": "por añadir"
     }
    ],
-   "peso_total_g": 813,
-   "racion_g": 203,
-   "macros_pendientes": "Faltan en la base: sal de curado (sal rosa)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "peso_total_g": 683,
+   "racion_g": 171,
+   "macros_con_base_complementaria": [
+    "sal de curado (sal rosa)"
+   ],
+   "macros_racion": {
+    "kcal": 253,
+    "carbohidratos_g": 20.3,
+    "proteinas_g": 23.8,
+    "grasas_g": 8.3,
+    "fibra_g": 0.3,
+    "sodio_mg": 638
+   },
+   "macros_100g": {
+    "kcal": 148,
+    "carbohidratos_g": 11.9,
+    "proteinas_g": 13.9,
+    "grasas_g": 4.8,
+    "fibra_g": 0.2,
+    "sodio_mg": 373
+   },
    "alergenos": [
     "leche"
    ]
@@ -56970,6 +57949,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "chipotle en adobo",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "19334",
      "nombre": "Azúcar morena",
      "gramos": 100.0,
@@ -57000,6 +57985,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "whiskey de Tennessee",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02031",
      "nombre": "Pimienta de cayena",
      "gramos": 4.0,
@@ -57010,25 +58001,30 @@
      "nombre": "Cebolla en polvo",
      "gramos": 7.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "chipotle en adobo",
-     "gramos": 60.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "whiskey de Tennessee",
-     "gramos": 60.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1781,
    "racion_g": 178,
-   "macros_pendientes": "Faltan en la base: chipotle en adobo, whiskey de Tennessee",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "chipotle en adobo",
+    "whiskey de Tennessee"
+   ],
+   "macros_racion": {
+    "kcal": 486,
+    "carbohidratos_g": 30.5,
+    "proteinas_g": 25.2,
+    "grasas_g": 27.6,
+    "fibra_g": 1.1,
+    "sodio_mg": 442
+   },
+   "macros_100g": {
+    "kcal": 273,
+    "carbohidratos_g": 17.1,
+    "proteinas_g": 14.1,
+    "grasas_g": 15.5,
+    "fibra_g": 0.6,
+    "sodio_mg": 248
+   },
    "alergenos": [
     "leche",
     "gluten"
@@ -57141,14 +58137,30 @@
      "id": null,
      "nombre": "salsa búfalo",
      "gramos": 60.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 1228,
    "racion_g": 307,
-   "macros_pendientes": "Faltan en la base: salsa búfalo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "salsa búfalo"
+   ],
+   "macros_racion": {
+    "kcal": 697,
+    "carbohidratos_g": 36.6,
+    "proteinas_g": 48.9,
+    "grasas_g": 39.2,
+    "fibra_g": 3.5,
+    "sodio_mg": 2009
+   },
+   "macros_100g": {
+    "kcal": 227,
+    "carbohidratos_g": 11.9,
+    "proteinas_g": 15.9,
+    "grasas_g": 12.8,
+    "fibra_g": 1.1,
+    "sodio_mg": 654
+   },
    "alergenos": [
     "leche",
     "huevo",
@@ -57472,6 +58484,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "queso manchego",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "18350",
      "nombre": "Bollo",
      "gramos": 180.0,
@@ -57488,19 +58506,29 @@
      "nombre": "Pepinillos en vinagre",
      "gramos": 30.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "queso manchego",
-     "gramos": 60.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1256,
    "racion_g": 419,
-   "macros_pendientes": "Faltan en la base: queso manchego",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "queso manchego"
+   ],
+   "macros_racion": {
+    "kcal": 1056,
+    "carbohidratos_g": 46.7,
+    "proteinas_g": 61.1,
+    "grasas_g": 68.3,
+    "fibra_g": 3.3,
+    "sodio_mg": 1754
+   },
+   "macros_100g": {
+    "kcal": 252,
+    "carbohidratos_g": 11.1,
+    "proteinas_g": 14.6,
+    "grasas_g": 16.3,
+    "fibra_g": 0.8,
+    "sodio_mg": 419
+   },
    "alergenos": [
     "leche",
     "huevo",
@@ -57575,6 +58603,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "queso manchego",
+     "gramos": 80.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "10860",
      "nombre": "Panceta",
      "gramos": 300.0,
@@ -57603,19 +58637,29 @@
      "nombre": "Tomate",
      "gramos": 80.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "queso manchego",
-     "gramos": 80.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 2024,
    "racion_g": 506,
-   "macros_pendientes": "Faltan en la base: queso manchego",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "queso manchego"
+   ],
+   "macros_racion": {
+    "kcal": 1621,
+    "carbohidratos_g": 46.5,
+    "proteinas_g": 104.2,
+    "grasas_g": 110.4,
+    "fibra_g": 2.5,
+    "sodio_mg": 2588
+   },
+   "macros_100g": {
+    "kcal": 320,
+    "carbohidratos_g": 9.2,
+    "proteinas_g": 20.6,
+    "grasas_g": 21.8,
+    "fibra_g": 0.5,
+    "sodio_mg": 511
+   },
    "alergenos": [
     "leche",
     "huevo",
@@ -57732,6 +58776,18 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "cerveza negra",
+     "gramos": 840.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "chipotle en adobo",
+     "gramos": 80.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "06631",
      "nombre": "Salsa picante",
      "gramos": 10.0,
@@ -57754,27 +58810,33 @@
      "nombre": "Vinagre de manzana",
      "gramos": 120.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "cerveza negra",
-     "gramos": 840.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "chipotle en adobo",
-     "gramos": 80.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 3564,
    "racion_g": 594,
-   "macros_pendientes": "Faltan en la base: cerveza negra, chipotle en adobo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "cerveza negra",
+    "chipotle en adobo"
+   ],
+   "macros_racion": {
+    "kcal": 1397,
+    "carbohidratos_g": 60.3,
+    "proteinas_g": 75.9,
+    "grasas_g": 90.6,
+    "fibra_g": 4.1,
+    "sodio_mg": 1904
+   },
+   "macros_100g": {
+    "kcal": 235,
+    "carbohidratos_g": 10.2,
+    "proteinas_g": 12.8,
+    "grasas_g": 15.2,
+    "fibra_g": 0.7,
+    "sodio_mg": 321
+   },
    "alergenos": [
-    "leche"
+    "leche",
+    "gluten"
    ]
   },
   {
@@ -58048,6 +59110,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "queso manchego",
+     "gramos": 100.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "01026",
      "nombre": "Queso mozzarella",
      "gramos": 100.0,
@@ -58070,19 +59138,29 @@
      "nombre": "Ajo en polvo",
      "gramos": 2.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "queso manchego",
-     "gramos": 100.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 734,
    "racion_g": 184,
-   "macros_pendientes": "Faltan en la base: queso manchego",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "queso manchego"
+   ],
+   "macros_racion": {
+    "kcal": 468,
+    "carbohidratos_g": 8.0,
+    "proteinas_g": 22.4,
+    "grasas_g": 38.9,
+    "fibra_g": 1.5,
+    "sodio_mg": 719
+   },
+   "macros_100g": {
+    "kcal": 255,
+    "carbohidratos_g": 4.4,
+    "proteinas_g": 12.2,
+    "grasas_g": 21.2,
+    "fibra_g": 0.8,
+    "sodio_mg": 392
+   },
    "alergenos": [
     "leche"
    ]
@@ -58327,14 +59405,30 @@
      "id": null,
      "nombre": "salsa búfalo",
      "gramos": 120.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 1194,
    "racion_g": 199,
-   "macros_pendientes": "Faltan en la base: salsa búfalo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "salsa búfalo"
+   ],
+   "macros_racion": {
+    "kcal": 421,
+    "carbohidratos_g": 27.7,
+    "proteinas_g": 25.1,
+    "grasas_g": 23.5,
+    "fibra_g": 1.7,
+    "sodio_mg": 756
+   },
+   "macros_100g": {
+    "kcal": 212,
+    "carbohidratos_g": 13.9,
+    "proteinas_g": 12.6,
+    "grasas_g": 11.8,
+    "fibra_g": 0.8,
+    "sodio_mg": 380
+   },
    "alergenos": [
     "leche",
     "huevo",
@@ -58855,23 +59949,39 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "queso gruyère",
+     "gramos": 100.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "01032",
      "nombre": "Queso parmesano",
      "gramos": 100.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "queso gruyère",
-     "gramos": 100.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1577,
    "racion_g": 158,
-   "macros_pendientes": "Faltan en la base: queso gruyère",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "queso gruyère"
+   ],
+   "macros_racion": {
+    "kcal": 449,
+    "carbohidratos_g": 30.6,
+    "proteinas_g": 14.8,
+    "grasas_g": 29.8,
+    "fibra_g": 1.3,
+    "sodio_mg": 414
+   },
+   "macros_100g": {
+    "kcal": 285,
+    "carbohidratos_g": 19.4,
+    "proteinas_g": 9.4,
+    "grasas_g": 18.9,
+    "fibra_g": 0.8,
+    "sodio_mg": 263
+   },
    "alergenos": [
     "leche",
     "gluten"
@@ -59053,6 +60163,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "pavo entero asado (carne sin hueso)",
+     "gramos": 3000.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "10860",
      "nombre": "Panceta",
      "gramos": 140.0,
@@ -59147,19 +60263,29 @@
      "nombre": "Romero seco",
      "gramos": 2.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "pavo entero asado (carne sin hueso)",
-     "gramos": 3000.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 5364,
    "racion_g": 447,
-   "macros_pendientes": "Faltan en la base: pavo entero asado (carne sin hueso)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "pavo entero asado (carne sin hueso)"
+   ],
+   "macros_racion": {
+    "kcal": 1198,
+    "carbohidratos_g": 17.7,
+    "proteinas_g": 99.3,
+    "grasas_g": 79.2,
+    "fibra_g": 3.4,
+    "sodio_mg": 908
+   },
+   "macros_100g": {
+    "kcal": 268,
+    "carbohidratos_g": 4.0,
+    "proteinas_g": 22.2,
+    "grasas_g": 17.7,
+    "fibra_g": 0.8,
+    "sodio_mg": 203
+   },
    "alergenos": [
     "leche",
     "frutos secos"
@@ -59284,14 +60410,30 @@
      "id": null,
      "nombre": "jugo de cocción de pavo",
      "gramos": 480.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 1070,
    "racion_g": 134,
-   "macros_pendientes": "Faltan en la base: jugo de cocción de pavo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "jugo de cocción de pavo"
+   ],
+   "macros_racion": {
+    "kcal": 88,
+    "carbohidratos_g": 4.3,
+    "proteinas_g": 1.3,
+    "grasas_g": 7.4,
+    "fibra_g": 0.1,
+    "sodio_mg": 502
+   },
+   "macros_100g": {
+    "kcal": 66,
+    "carbohidratos_g": 3.2,
+    "proteinas_g": 1.0,
+    "grasas_g": 5.5,
+    "fibra_g": 0.1,
+    "sodio_mg": 375
+   },
    "alergenos": [
     "leche",
     "gluten"
@@ -59620,23 +60762,39 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "jarabe de maíz",
+     "gramos": 220.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "12142",
      "nombre": "Nueces pecanas",
      "gramos": 250.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "jarabe de maíz",
-     "gramos": 220.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1350,
    "racion_g": 135,
-   "macros_pendientes": "Faltan en la base: jarabe de maíz",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "jarabe de maíz"
+   ],
+   "macros_racion": {
+    "kcal": 583,
+    "carbohidratos_g": 52.7,
+    "proteinas_g": 7.3,
+    "grasas_g": 40.5,
+    "fibra_g": 3.2,
+    "sodio_mg": 304
+   },
+   "macros_100g": {
+    "kcal": 432,
+    "carbohidratos_g": 39.0,
+    "proteinas_g": 5.4,
+    "grasas_g": 30.0,
+    "fibra_g": 2.4,
+    "sodio_mg": 225
+   },
    "alergenos": [
     "leche",
     "huevo",
@@ -59819,14 +60977,30 @@
      "id": null,
      "nombre": "chipotle en adobo",
      "gramos": 40.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 2500,
    "racion_g": 250,
-   "macros_pendientes": "Faltan en la base: chipotle en adobo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "chipotle en adobo"
+   ],
+   "macros_racion": {
+    "kcal": 859,
+    "carbohidratos_g": 15.3,
+    "proteinas_g": 46.6,
+    "grasas_g": 67.1,
+    "fibra_g": 1.9,
+    "sodio_mg": 533
+   },
+   "macros_100g": {
+    "kcal": 344,
+    "carbohidratos_g": 6.1,
+    "proteinas_g": 18.7,
+    "grasas_g": 26.8,
+    "fibra_g": 0.8,
+    "sodio_mg": 213
+   },
    "alergenos": []
   },
   {
@@ -60078,6 +61252,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "especias cajún",
+     "gramos": 30.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "02047",
      "nombre": "Sal",
      "gramos": 10.0,
@@ -60096,29 +61276,40 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "pasta de curry rojo",
+     "gramos": 40.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "11165",
      "nombre": "Cilantro",
      "gramos": 10.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "especias cajún",
-     "gramos": 30.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
-     "nombre": "pasta de curry rojo",
-     "gramos": 40.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1840,
    "racion_g": 184,
-   "macros_pendientes": "Faltan en la base: especias cajún, pasta de curry rojo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "especias cajún",
+    "pasta de curry rojo"
+   ],
+   "macros_racion": {
+    "kcal": 455,
+    "carbohidratos_g": 17.6,
+    "proteinas_g": 27.0,
+    "grasas_g": 30.9,
+    "fibra_g": 1.4,
+    "sodio_mg": 1044
+   },
+   "macros_100g": {
+    "kcal": 247,
+    "carbohidratos_g": 9.6,
+    "proteinas_g": 14.7,
+    "grasas_g": 16.8,
+    "fibra_g": 0.8,
+    "sodio_mg": 567
+   },
    "alergenos": [
     "huevo",
     "gluten",
@@ -60360,14 +61551,30 @@
      "id": null,
      "nombre": "pasta de curry rojo",
      "gramos": 25.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 3155,
    "racion_g": 316,
-   "macros_pendientes": "Faltan en la base: pasta de curry rojo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "pasta de curry rojo"
+   ],
+   "macros_racion": {
+    "kcal": 683,
+    "carbohidratos_g": 24.4,
+    "proteinas_g": 41.8,
+    "grasas_g": 45.5,
+    "fibra_g": 1.2,
+    "sodio_mg": 779
+   },
+   "macros_100g": {
+    "kcal": 216,
+    "carbohidratos_g": 7.7,
+    "proteinas_g": 13.3,
+    "grasas_g": 14.4,
+    "fibra_g": 0.4,
+    "sodio_mg": 247
+   },
    "alergenos": [
     "leche",
     "huevo",
@@ -60450,14 +61657,30 @@
      "id": null,
      "nombre": "pasta de curry rojo",
      "gramos": 40.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 4056,
    "racion_g": 406,
-   "macros_pendientes": "Faltan en la base: pasta de curry rojo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "pasta de curry rojo"
+   ],
+   "macros_racion": {
+    "kcal": 379,
+    "carbohidratos_g": 29.9,
+    "proteinas_g": 26.3,
+    "grasas_g": 18.6,
+    "fibra_g": 4.0,
+    "sodio_mg": 392
+   },
+   "macros_100g": {
+    "kcal": 94,
+    "carbohidratos_g": 7.4,
+    "proteinas_g": 6.5,
+    "grasas_g": 4.6,
+    "fibra_g": 1.0,
+    "sodio_mg": 97
+   },
    "alergenos": [
     "huevo",
     "mariscos"
@@ -60641,14 +61864,30 @@
      "id": null,
      "nombre": "chipotle en adobo",
      "gramos": 10.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 3440,
    "racion_g": 344,
-   "macros_pendientes": "Faltan en la base: chipotle en adobo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "chipotle en adobo"
+   ],
+   "macros_racion": {
+    "kcal": 438,
+    "carbohidratos_g": 46.2,
+    "proteinas_g": 15.4,
+    "grasas_g": 21.9,
+    "fibra_g": 4.8,
+    "sodio_mg": 400
+   },
+   "macros_100g": {
+    "kcal": 127,
+    "carbohidratos_g": 13.4,
+    "proteinas_g": 4.5,
+    "grasas_g": 6.4,
+    "fibra_g": 1.4,
+    "sodio_mg": 116
+   },
    "alergenos": []
   },
   {
@@ -60802,6 +62041,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "pasta de curry rojo",
+     "gramos": 80.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "09226",
      "nombre": "Papaya",
      "gramos": 200.0,
@@ -60830,19 +62075,29 @@
      "nombre": "Cebolla",
      "gramos": 150.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "pasta de curry rojo",
-     "gramos": 80.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 5605,
    "racion_g": 560,
-   "macros_pendientes": "Faltan en la base: pasta de curry rojo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "pasta de curry rojo"
+   ],
+   "macros_racion": {
+    "kcal": 1765,
+    "carbohidratos_g": 35.6,
+    "proteinas_g": 118.8,
+    "grasas_g": 124.7,
+    "fibra_g": 2.4,
+    "sodio_mg": 911
+   },
+   "macros_100g": {
+    "kcal": 315,
+    "carbohidratos_g": 6.4,
+    "proteinas_g": 21.2,
+    "grasas_g": 22.2,
+    "fibra_g": 0.4,
+    "sodio_mg": 163
+   },
    "alergenos": [
     "sésamo"
    ]
@@ -61036,6 +62291,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "queso gruyère",
+     "gramos": 100.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "23572",
      "nombre": "Carne picada común",
      "gramos": 1250.0,
@@ -61070,19 +62331,29 @@
      "nombre": "Lechuga",
      "gramos": 50.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "queso gruyère",
-     "gramos": 100.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 3155,
    "racion_g": 316,
-   "macros_pendientes": "Faltan en la base: queso gruyère",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "queso gruyère"
+   ],
+   "macros_racion": {
+    "kcal": 788,
+    "carbohidratos_g": 52.7,
+    "proteinas_g": 41.0,
+    "grasas_g": 45.0,
+    "fibra_g": 2.8,
+    "sodio_mg": 1083
+   },
+   "macros_100g": {
+    "kcal": 250,
+    "carbohidratos_g": 16.7,
+    "proteinas_g": 13.0,
+    "grasas_g": 14.3,
+    "fibra_g": 0.9,
+    "sodio_mg": 343
+   },
    "alergenos": [
     "leche",
     "gluten"
@@ -61161,23 +62432,39 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "whiskey de Tennessee",
+     "gramos": 100.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "18029",
      "nombre": "Baguette",
      "gramos": 800.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "whiskey de Tennessee",
-     "gramos": 100.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 5130,
    "racion_g": 513,
-   "macros_pendientes": "Faltan en la base: whiskey de Tennessee",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "whiskey de Tennessee"
+   ],
+   "macros_racion": {
+    "kcal": 1444,
+    "carbohidratos_g": 78.8,
+    "proteinas_g": 77.3,
+    "grasas_g": 86.5,
+    "fibra_g": 2.0,
+    "sodio_mg": 877
+   },
+   "macros_100g": {
+    "kcal": 282,
+    "carbohidratos_g": 15.4,
+    "proteinas_g": 15.1,
+    "grasas_g": 16.9,
+    "fibra_g": 0.4,
+    "sodio_mg": 171
+   },
    "alergenos": [
     "gluten"
    ]
@@ -61216,6 +62503,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "whiskey de Tennessee",
+     "gramos": 200.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "14148",
      "nombre": "Refresco cola",
      "gramos": 300.0,
@@ -61229,22 +62522,33 @@
     },
     {
      "id": null,
-     "nombre": "whiskey de Tennessee",
-     "gramos": 200.0,
-     "fuente": "por añadir"
-    },
-    {
-     "id": null,
      "nombre": "pasta de curry rojo",
      "gramos": 40.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 840,
    "racion_g": 42,
-   "macros_pendientes": "Faltan en la base: whiskey de Tennessee, pasta de curry rojo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "pasta de curry rojo",
+    "whiskey de Tennessee"
+   ],
+   "macros_racion": {
+    "kcal": 70,
+    "carbohidratos_g": 11.5,
+    "proteinas_g": 0.2,
+    "grasas_g": 0.1,
+    "fibra_g": 0.2,
+    "sodio_mg": 67
+   },
+   "macros_100g": {
+    "kcal": 166,
+    "carbohidratos_g": 27.4,
+    "proteinas_g": 0.5,
+    "grasas_g": 0.2,
+    "fibra_g": 0.5,
+    "sodio_mg": 159
+   },
    "alergenos": []
   },
   {
@@ -61296,14 +62600,30 @@
      "id": null,
      "nombre": "pasta de curry rojo",
      "gramos": 30.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 1130,
    "racion_g": 56,
-   "macros_pendientes": "Faltan en la base: pasta de curry rojo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "pasta de curry rojo"
+   ],
+   "macros_racion": {
+    "kcal": 91,
+    "carbohidratos_g": 20.9,
+    "proteinas_g": 0.4,
+    "grasas_g": 0.2,
+    "fibra_g": 0.3,
+    "sodio_mg": 295
+   },
+   "macros_100g": {
+    "kcal": 161,
+    "carbohidratos_g": 37.0,
+    "proteinas_g": 0.7,
+    "grasas_g": 0.3,
+    "fibra_g": 0.6,
+    "sodio_mg": 523
+   },
    "alergenos": [
     "gluten"
    ]
@@ -61378,14 +62698,30 @@
      "id": null,
      "nombre": "sirope de chocolate",
      "gramos": 40.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 602,
    "racion_g": 150,
-   "macros_pendientes": "Faltan en la base: sirope de chocolate",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "sirope de chocolate"
+   ],
+   "macros_racion": {
+    "kcal": 394,
+    "carbohidratos_g": 67.4,
+    "proteinas_g": 4.8,
+    "grasas_g": 11.1,
+    "fibra_g": 0.9,
+    "sodio_mg": 254
+   },
+   "macros_100g": {
+    "kcal": 262,
+    "carbohidratos_g": 44.8,
+    "proteinas_g": 3.2,
+    "grasas_g": 7.4,
+    "fibra_g": 0.6,
+    "sodio_mg": 169
+   },
    "alergenos": [
     "leche",
     "huevo"
@@ -62020,6 +63356,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "cerveza negra",
+     "gramos": 125.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "01145",
      "nombre": "Manteca sin sal",
      "gramos": 125.0,
@@ -62072,19 +63414,29 @@
      "nombre": "Polvo de hornear",
      "gramos": 1.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "cerveza negra",
-     "gramos": 125.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 750,
    "racion_g": 62,
-   "macros_pendientes": "Faltan en la base: cerveza negra",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "cerveza negra"
+   ],
+   "macros_racion": {
+    "kcal": 201,
+    "carbohidratos_g": 27.8,
+    "proteinas_g": 2.7,
+    "grasas_g": 9.6,
+    "fibra_g": 1.5,
+    "sodio_mg": 116
+   },
+   "macros_100g": {
+    "kcal": 322,
+    "carbohidratos_g": 44.5,
+    "proteinas_g": 4.3,
+    "grasas_g": 15.3,
+    "fibra_g": 2.5,
+    "sodio_mg": 185
+   },
    "alergenos": [
     "leche",
     "huevo",
@@ -62177,23 +63529,39 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "compota de manzana",
+     "gramos": 180.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "12142",
      "nombre": "Nueces pecanas",
      "gramos": 30.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "compota de manzana",
-     "gramos": 180.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 683,
    "racion_g": 57,
-   "macros_pendientes": "Faltan en la base: compota de manzana",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "compota de manzana"
+   ],
+   "macros_racion": {
+    "kcal": 174,
+    "carbohidratos_g": 25.0,
+    "proteinas_g": 2.7,
+    "grasas_g": 7.4,
+    "fibra_g": 0.9,
+    "sodio_mg": 92
+   },
+   "macros_100g": {
+    "kcal": 306,
+    "carbohidratos_g": 43.9,
+    "proteinas_g": 4.7,
+    "grasas_g": 12.9,
+    "fibra_g": 1.7,
+    "sodio_mg": 161
+   },
    "alergenos": [
     "huevo",
     "gluten",
@@ -62801,14 +64169,30 @@
      "id": null,
      "nombre": "crema de cacao y avellanas",
      "gramos": 80.0,
-     "fuente": "por añadir"
+     "fuente": "base complementaria"
     }
    ],
    "peso_total_g": 1119,
    "racion_g": 93,
-   "macros_pendientes": "Faltan en la base: crema de cacao y avellanas",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "crema de cacao y avellanas"
+   ],
+   "macros_racion": {
+    "kcal": 278,
+    "carbohidratos_g": 33.7,
+    "proteinas_g": 4.9,
+    "grasas_g": 14.4,
+    "fibra_g": 1.6,
+    "sodio_mg": 177
+   },
+   "macros_100g": {
+    "kcal": 298,
+    "carbohidratos_g": 36.2,
+    "proteinas_g": 5.2,
+    "grasas_g": 15.5,
+    "fibra_g": 1.8,
+    "sodio_mg": 190
+   },
    "alergenos": [
     "leche",
     "huevo",
@@ -63557,6 +64941,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "galletas Oreo",
+     "gramos": 115.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "01145",
      "nombre": "Manteca sin sal",
      "gramos": 80.0,
@@ -63591,22 +64981,34 @@
      "nombre": "Crema de leche",
      "gramos": 395.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "galletas Oreo",
-     "gramos": 115.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1860,
    "racion_g": 133,
-   "macros_pendientes": "Faltan en la base: galletas Oreo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "galletas Oreo"
+   ],
+   "macros_racion": {
+    "kcal": 574,
+    "carbohidratos_g": 36.6,
+    "proteinas_g": 7.1,
+    "grasas_g": 45.3,
+    "fibra_g": 4.2,
+    "sodio_mg": 171
+   },
+   "macros_100g": {
+    "kcal": 432,
+    "carbohidratos_g": 27.5,
+    "proteinas_g": 5.3,
+    "grasas_g": 34.1,
+    "fibra_g": 3.1,
+    "sodio_mg": 128
+   },
    "alergenos": [
     "leche",
-    "huevo"
+    "huevo",
+    "gluten",
+    "soja"
    ]
   },
   {
@@ -63723,6 +65125,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "galletas Oreo",
+     "gramos": 420.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "01145",
      "nombre": "Manteca sin sal",
      "gramos": 130.0,
@@ -63751,22 +65159,34 @@
      "nombre": "Azúcar",
      "gramos": 170.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "galletas Oreo",
-     "gramos": 420.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1310,
    "racion_g": 82,
-   "macros_pendientes": "Faltan en la base: galletas Oreo",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "galletas Oreo"
+   ],
+   "macros_racion": {
+    "kcal": 332,
+    "carbohidratos_g": 31.3,
+    "proteinas_g": 3.5,
+    "grasas_g": 22.4,
+    "fibra_g": 0.4,
+    "sodio_mg": 189
+   },
+   "macros_100g": {
+    "kcal": 406,
+    "carbohidratos_g": 38.3,
+    "proteinas_g": 4.3,
+    "grasas_g": 27.4,
+    "fibra_g": 0.5,
+    "sodio_mg": 231
+   },
    "alergenos": [
     "leche",
-    "huevo"
+    "huevo",
+    "gluten",
+    "soja"
    ]
   },
   {
@@ -63990,6 +65410,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "galletas María",
+     "gramos": 225.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "01145",
      "nombre": "Manteca sin sal",
      "gramos": 120.0,
@@ -64018,21 +65444,32 @@
      "nombre": "Dulce de leche",
      "gramos": 200.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "galletas María",
-     "gramos": 225.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1680,
    "racion_g": 140,
-   "macros_pendientes": "Faltan en la base: galletas María",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "galletas María"
+   ],
+   "macros_racion": {
+    "kcal": 543,
+    "carbohidratos_g": 48.8,
+    "proteinas_g": 6.5,
+    "grasas_g": 36.6,
+    "fibra_g": 0.0,
+    "sodio_mg": 237
+   },
+   "macros_100g": {
+    "kcal": 388,
+    "carbohidratos_g": 34.8,
+    "proteinas_g": 4.6,
+    "grasas_g": 26.2,
+    "fibra_g": 0.0,
+    "sodio_mg": 169
+   },
    "alergenos": [
-    "leche"
+    "leche",
+    "gluten"
    ]
   },
   {
@@ -74858,6 +76295,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 300.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "14411",
      "nombre": "Agua",
      "gramos": 400.0,
@@ -74880,19 +76323,29 @@
      "nombre": "Queso fresco",
      "gramos": 300.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de maíz precocida",
-     "gramos": 300.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1016,
    "racion_g": 169,
-   "macros_pendientes": "Faltan en la base: harina de maíz precocida",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 338,
+    "carbohidratos_g": 41.0,
+    "proteinas_g": 12.5,
+    "grasas_g": 14.3,
+    "fibra_g": 2.0,
+    "sodio_mg": 769
+   },
+   "macros_100g": {
+    "kcal": 199,
+    "carbohidratos_g": 24.2,
+    "proteinas_g": 7.4,
+    "grasas_g": 8.5,
+    "fibra_g": 1.2,
+    "sodio_mg": 454
+   },
    "alergenos": [
     "leche"
    ]
@@ -74922,6 +76375,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 300.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "14411",
      "nombre": "Agua",
@@ -74975,19 +76434,29 @@
      "nombre": "Queso danbo",
      "gramos": 200.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de maíz precocida",
-     "gramos": 300.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1571,
    "racion_g": 262,
-   "macros_pendientes": "Faltan en la base: harina de maíz precocida",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 483,
+    "carbohidratos_g": 42.7,
+    "proteinas_g": 35.3,
+    "grasas_g": 19.1,
+    "fibra_g": 2.7,
+    "sodio_mg": 724
+   },
+   "macros_100g": {
+    "kcal": 184,
+    "carbohidratos_g": 16.3,
+    "proteinas_g": 13.5,
+    "grasas_g": 7.3,
+    "fibra_g": 1.0,
+    "sodio_mg": 277
+   },
    "alergenos": [
     "leche"
    ]
@@ -75017,6 +76486,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 300.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "14411",
      "nombre": "Agua",
@@ -75070,19 +76545,29 @@
      "nombre": "Queso danbo",
      "gramos": 200.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de maíz precocida",
-     "gramos": 300.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1471,
    "racion_g": 245,
-   "macros_pendientes": "Faltan en la base: harina de maíz precocida",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 446,
+    "carbohidratos_g": 42.1,
+    "proteinas_g": 27.4,
+    "grasas_g": 18.8,
+    "fibra_g": 2.5,
+    "sodio_mg": 728
+   },
+   "macros_100g": {
+    "kcal": 182,
+    "carbohidratos_g": 17.2,
+    "proteinas_g": 11.2,
+    "grasas_g": 7.7,
+    "fibra_g": 1.0,
+    "sodio_mg": 297
+   },
    "alergenos": [
     "leche"
    ]
@@ -75111,6 +76596,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 300.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "14411",
      "nombre": "Agua",
@@ -75158,19 +76649,29 @@
      "nombre": "Aceite de girasol",
      "gramos": 15.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de maíz precocida",
-     "gramos": 300.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1411,
    "racion_g": 235,
-   "macros_pendientes": "Faltan en la base: harina de maíz precocida",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 318,
+    "carbohidratos_g": 42.7,
+    "proteinas_g": 12.3,
+    "grasas_g": 11.3,
+    "fibra_g": 2.7,
+    "sodio_mg": 491
+   },
+   "macros_100g": {
+    "kcal": 135,
+    "carbohidratos_g": 18.1,
+    "proteinas_g": 5.2,
+    "grasas_g": 4.8,
+    "fibra_g": 1.1,
+    "sodio_mg": 209
+   },
    "alergenos": [
     "huevo"
    ]
@@ -75200,6 +76701,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 300.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "14411",
      "nombre": "Agua",
      "gramos": 400.0,
@@ -75228,19 +76735,29 @@
      "nombre": "Queso danbo",
      "gramos": 180.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de maíz precocida",
-     "gramos": 300.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1076,
    "racion_g": 179,
-   "macros_pendientes": "Faltan en la base: harina de maíz precocida",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 344,
+    "carbohidratos_g": 41.3,
+    "proteinas_g": 15.9,
+    "grasas_g": 13.2,
+    "fibra_g": 2.3,
+    "sodio_mg": 982
+   },
+   "macros_100g": {
+    "kcal": 192,
+    "carbohidratos_g": 23.0,
+    "proteinas_g": 8.9,
+    "grasas_g": 7.4,
+    "fibra_g": 1.3,
+    "sodio_mg": 548
+   },
    "alergenos": [
     "leche"
    ]
@@ -75270,6 +76787,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 300.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "14411",
      "nombre": "Agua",
@@ -75305,19 +76828,29 @@
      "nombre": "Palta",
      "gramos": 120.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de maíz precocida",
-     "gramos": 300.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1336,
    "racion_g": 223,
-   "macros_pendientes": "Faltan en la base: harina de maíz precocida",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 364,
+    "carbohidratos_g": 41.9,
+    "proteinas_g": 23.6,
+    "grasas_g": 11.7,
+    "fibra_g": 3.5,
+    "sodio_mg": 439
+   },
+   "macros_100g": {
+    "kcal": 163,
+    "carbohidratos_g": 18.8,
+    "proteinas_g": 10.6,
+    "grasas_g": 5.2,
+    "fibra_g": 1.6,
+    "sodio_mg": 197
+   },
    "alergenos": []
   },
   {
@@ -75345,6 +76878,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 300.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "14411",
      "nombre": "Agua",
@@ -75386,19 +76925,29 @@
      "nombre": "Tomate",
      "gramos": 80.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de maíz precocida",
-     "gramos": 300.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1196,
    "racion_g": 199,
-   "macros_pendientes": "Faltan en la base: harina de maíz precocida",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 304,
+    "carbohidratos_g": 40.7,
+    "proteinas_g": 13.4,
+    "grasas_g": 10.4,
+    "fibra_g": 2.2,
+    "sodio_mg": 582
+   },
+   "macros_100g": {
+    "kcal": 153,
+    "carbohidratos_g": 20.4,
+    "proteinas_g": 6.7,
+    "grasas_g": 5.2,
+    "fibra_g": 1.1,
+    "sodio_mg": 292
+   },
    "alergenos": [
     "huevo",
     "pescado"
@@ -75428,6 +76977,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 400.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "14411",
      "nombre": "Agua",
@@ -75475,19 +77030,29 @@
      "nombre": "Queso danbo",
      "gramos": 60.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de maíz precocida",
-     "gramos": 400.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1726,
    "racion_g": 216,
-   "macros_pendientes": "Faltan en la base: harina de maíz precocida",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 337,
+    "carbohidratos_g": 42.4,
+    "proteinas_g": 15.9,
+    "grasas_g": 11.9,
+    "fibra_g": 3.0,
+    "sodio_mg": 436
+   },
+   "macros_100g": {
+    "kcal": 156,
+    "carbohidratos_g": 19.6,
+    "proteinas_g": 7.4,
+    "grasas_g": 5.5,
+    "fibra_g": 1.4,
+    "sodio_mg": 202
+   },
    "alergenos": [
     "leche"
    ]
@@ -75844,6 +77409,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "14411",
      "nombre": "Agua",
      "gramos": 650.0,
@@ -75872,19 +77443,29 @@
      "nombre": "Aceite de girasol",
      "gramos": 120.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de maíz precocida",
-     "gramos": 500.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1688,
    "racion_g": 141,
-   "macros_pendientes": "Faltan en la base: harina de maíz precocida",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 336,
+    "carbohidratos_g": 34.8,
+    "proteinas_g": 8.9,
+    "grasas_g": 18.6,
+    "fibra_g": 1.6,
+    "sodio_mg": 514
+   },
+   "macros_100g": {
+    "kcal": 239,
+    "carbohidratos_g": 24.7,
+    "proteinas_g": 6.3,
+    "grasas_g": 13.2,
+    "fibra_g": 1.2,
+    "sodio_mg": 365
+   },
    "alergenos": [
     "leche"
    ]
@@ -75912,6 +77493,12 @@
    },
    "en_app": false,
    "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
     {
      "id": "14411",
      "nombre": "Agua",
@@ -75959,19 +77546,29 @@
      "nombre": "Aceite de girasol",
      "gramos": 120.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de maíz precocida",
-     "gramos": 500.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1858,
    "racion_g": 155,
-   "macros_pendientes": "Faltan en la base: harina de maíz precocida",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 295,
+    "carbohidratos_g": 34.9,
+    "proteinas_g": 10.7,
+    "grasas_g": 13.0,
+    "fibra_g": 2.0,
+    "sodio_mg": 294
+   },
+   "macros_100g": {
+    "kcal": 191,
+    "carbohidratos_g": 22.5,
+    "proteinas_g": 6.9,
+    "grasas_g": 8.4,
+    "fibra_g": 1.3,
+    "sodio_mg": 190
+   },
    "alergenos": []
   },
   {
@@ -77965,6 +79562,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 300.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "09277",
      "nombre": "Plátano macho",
      "gramos": 200.0,
@@ -77999,19 +79602,29 @@
      "nombre": "Aceite de girasol",
      "gramos": 80.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de maíz precocida",
-     "gramos": 300.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 745,
    "racion_g": 74,
-   "macros_pendientes": "Faltan en la base: harina de maíz precocida",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 254,
+    "carbohidratos_g": 38.3,
+    "proteinas_g": 3.8,
+    "grasas_g": 10.5,
+    "fibra_g": 1.7,
+    "sodio_mg": 182
+   },
+   "macros_100g": {
+    "kcal": 341,
+    "carbohidratos_g": 51.4,
+    "proteinas_g": 5.1,
+    "grasas_g": 14.0,
+    "fibra_g": 2.2,
+    "sodio_mg": 244
+   },
    "alergenos": [
     "leche"
    ]
@@ -78128,6 +79741,12 @@
    "en_app": false,
    "ingredientes": [
     {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 400.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "14411",
      "nombre": "Agua",
      "gramos": 500.0,
@@ -78156,19 +79775,29 @@
      "nombre": "Sal",
      "gramos": 6.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "harina de maíz precocida",
-     "gramos": 400.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 1006,
    "racion_g": 101,
-   "macros_pendientes": "Faltan en la base: harina de maíz precocida",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 177,
+    "carbohidratos_g": 32.0,
+    "proteinas_g": 2.8,
+    "grasas_g": 4.6,
+    "fibra_g": 1.7,
+    "sodio_mg": 238
+   },
+   "macros_100g": {
+    "kcal": 176,
+    "carbohidratos_g": 31.8,
+    "proteinas_g": 2.8,
+    "grasas_g": 4.6,
+    "fibra_g": 1.7,
+    "sodio_mg": 236
+   },
    "alergenos": []
   },
   {
@@ -78428,6 +80057,12 @@
      "fuente": "USDA"
     },
     {
+     "id": null,
+     "nombre": "onoto (achiote)",
+     "gramos": 3.0,
+     "fuente": "base complementaria"
+    },
+    {
      "id": "04053",
      "nombre": "Aceite de oliva",
      "gramos": 30.0,
@@ -78444,19 +80079,29 @@
      "nombre": "Agua",
      "gramos": 900.0,
      "fuente": "USDA"
-    },
-    {
-     "id": null,
-     "nombre": "onoto (achiote)",
-     "gramos": 3.0,
-     "fuente": "por añadir"
     }
    ],
    "peso_total_g": 2529,
    "racion_g": 422,
-   "macros_pendientes": "Faltan en la base: onoto (achiote)",
-   "macros_racion": null,
-   "macros_100g": null,
+   "macros_con_base_complementaria": [
+    "onoto (achiote)"
+   ],
+   "macros_racion": {
+    "kcal": 507,
+    "carbohidratos_g": 61.8,
+    "proteinas_g": 31.2,
+    "grasas_g": 14.0,
+    "fibra_g": 3.5,
+    "sodio_mg": 592
+   },
+   "macros_100g": {
+    "kcal": 120,
+    "carbohidratos_g": 14.7,
+    "proteinas_g": 7.4,
+    "grasas_g": 3.3,
+    "fibra_g": 0.8,
+    "sodio_mg": 140
+   },
    "alergenos": []
   },
   {
@@ -93607,13 +95252,33 @@
    "recetas": [
     "BR138",
     "BR166"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 884.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 0.0,
+    "grasas_g": 100.0,
+    "fibra_g": 0,
+    "sodio_mg": 0
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR «Oil, palm» (aceite de palma)."
   },
   {
    "nombre": "azafrán",
    "recetas": [
     "ES65"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 310.0,
+    "carbohidratos_g": 65.37,
+    "proteinas_g": 11.43,
+    "grasas_g": 5.85,
+    "fibra_g": 3.9,
+    "sodio_mg": 148
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 02037 «Spices, saffron»."
   },
   {
    "nombre": "bijol (colorante de achiote)",
@@ -93622,50 +95287,130 @@
     "CU92",
     "CU97",
     "CU98"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 340.0,
+    "carbohidratos_g": 72.0,
+    "proteinas_g": 7.0,
+    "grasas_g": 3.0,
+    "fibra_g": 6.0,
+    "sodio_mg": 10
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Estimado por sus ingredientes (harina de maíz, comino, achiote y colorantes); la marca no publica valores por 100 g. Se usa en cantidades mínimas."
   },
   {
    "nombre": "cabeza de cerdo (carne cocida)",
    "recetas": [
     "CU265"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 166.0,
+    "carbohidratos_g": 0.2,
+    "proteinas_g": 22.45,
+    "grasas_g": 10.8,
+    "fibra_g": 0,
+    "sodio_mg": 167
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Aproximación: USDA SR «Pork, variety meats, ears, simmered» (carne y piel cocidas de la cabeza)."
   },
   {
    "nombre": "cachaça",
    "recetas": [
     "BR168"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 231.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 0.0,
+    "grasas_g": 0.0,
+    "fibra_g": 0,
+    "sodio_mg": 1
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 14037 «Alcoholic beverage, distilled, 80 proof» (40 % vol, como la cachaça)."
   },
   {
    "nombre": "café molido",
    "recetas": [
     "US101",
     "US105"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 353.0,
+    "carbohidratos_g": 75.4,
+    "proteinas_g": 12.2,
+    "grasas_g": 0.5,
+    "fibra_g": null,
+    "sodio_mg": 37
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Aproximación: USDA «Coffee, instant, powder»; en los rubs se usan 5 g, menos de 20 kcal por receta."
   },
   {
    "nombre": "camarón seco",
    "recetas": [
     "BR166"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 163.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 36.6,
+    "grasas_g": 1.9,
+    "fibra_g": 0,
+    "sodio_mg": 3900
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Calculado: camarón cocido (TACO) llevado a la humedad del camarón salado-seco comercial (~48 %, estudio UFF/RBCV) con ~10 % de sal."
   },
   {
    "nombre": "carne de chivo",
    "recetas": [
     "CU86"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 109.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 20.6,
+    "grasas_g": 2.31,
+    "fibra_g": 0,
+    "sodio_mg": 82
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR «Game meat, goat, raw»."
   },
   {
    "nombre": "cereal de arroz inflado",
    "recetas": [
     "US80"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 375.0,
+    "carbohidratos_g": 90.0,
+    "proteinas_g": 7.5,
+    "grasas_g": 0.0,
+    "fibra_g": 0,
+    "sodio_mg": 500
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Etiqueta de Kellogg's Rice Krispies (40 g: 150 kcal, 36 g de carbohidratos, 3 g de proteína, 200 mg de sodio)."
   },
   {
    "nombre": "cereal de copos de maíz",
    "recetas": [
     "US80"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 357.0,
+    "carbohidratos_g": 88.0,
+    "proteinas_g": 5.9,
+    "grasas_g": 0.9,
+    "fibra_g": 2.7,
+    "sodio_mg": 571.0
+   },
+   "tipo_dato": "equivale a un alimento de la app",
+   "fuente": "Equivale a «Copos de maíz» de la base de la app."
   },
   {
    "nombre": "cerveza negra",
@@ -93673,32 +95418,82 @@
     "US106",
     "US127",
     "US170"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 36.0,
+    "carbohidratos_g": 2.71,
+    "proteinas_g": 0.31,
+    "grasas_g": 0.0,
+    "fibra_g": 0,
+    "sodio_mg": 8
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Etiqueta de Guinness Draught (por 100 ml). El resto de la energía viene del alcohol."
   },
   {
    "nombre": "chile ancho seco",
    "recetas": [
     "MX66",
     "MX67"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 281.0,
+    "carbohidratos_g": 51.42,
+    "proteinas_g": 11.86,
+    "grasas_g": 8.2,
+    "fibra_g": 21.6,
+    "sodio_mg": 43
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 11962 «Peppers, ancho, dried»."
   },
   {
    "nombre": "chile guajillo seco",
    "recetas": [
     "MX66"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 313.0,
+    "carbohidratos_g": 51.3,
+    "proteinas_g": 12.1,
+    "grasas_g": 12.0,
+    "fibra_g": 24.2,
+    "sodio_mg": 66
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Estimado: promedio de chile ancho y pasilla secos (USDA); USDA no publica el guajillo."
   },
   {
    "nombre": "chile mulato seco",
    "recetas": [
     "MX67"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 281.0,
+    "carbohidratos_g": 51.42,
+    "proteinas_g": 11.86,
+    "grasas_g": 8.2,
+    "fibra_g": 21.6,
+    "sodio_mg": 43
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Se usan los valores del chile ancho seco (USDA 11962): el mulato también es un poblano seco."
   },
   {
    "nombre": "chile pasilla seco",
    "recetas": [
     "MX67"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 345.0,
+    "carbohidratos_g": 51.13,
+    "proteinas_g": 12.35,
+    "grasas_g": 15.85,
+    "fibra_g": 26.8,
+    "sodio_mg": 89
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 11982 «Peppers, pasilla, dried»."
   },
   {
    "nombre": "chipotle en adobo",
@@ -93707,81 +95502,211 @@
     "US127",
     "US147",
     "US155"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 74.0,
+    "carbohidratos_g": 8.8,
+    "proteinas_g": 2.9,
+    "grasas_g": 2.9,
+    "fibra_g": 5.9,
+    "sodio_mg": 950
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA FoodData Central 536659 (chipotle en adobo, Casa Cárdenas); sodio de la etiqueta de El Mexicano."
   },
   {
    "nombre": "compota de manzana",
    "recetas": [
     "US171"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 42.0,
+    "carbohidratos_g": 11.27,
+    "proteinas_g": 0.17,
+    "grasas_g": 0.1,
+    "fibra_g": 1.1,
+    "sodio_mg": 2
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 09019 «Applesauce, canned, unsweetened»."
   },
   {
    "nombre": "conejo cocido",
    "recetas": [
     "ES65"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 197.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 29.06,
+    "grasas_g": 8.05,
+    "fibra_g": 0,
+    "sodio_mg": 47
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR «Game meat, rabbit, domesticated, composite of cuts, cooked, roasted»."
   },
   {
    "nombre": "crema de cacao y avellanas",
    "recetas": [
     "US178"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 539.0,
+    "carbohidratos_g": 57.5,
+    "proteinas_g": 6.3,
+    "grasas_g": 30.9,
+    "fibra_g": null,
+    "sodio_mg": 43
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Etiqueta de Nutella (Ferrero), por 100 g."
   },
   {
    "nombre": "cáscara de piña",
    "recetas": [
     "CU298"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 0.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 0.0,
+    "grasas_g": 0.0,
+    "fibra_g": 0,
+    "sodio_mg": 0
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Se usa solo para fermentar o infusionar y se descarta: no aporta macros a lo que se toma (el azúcar de la receta se cuenta aparte)."
   },
   {
    "nombre": "empella de cerdo con piel (manteca en rama)",
    "recetas": [
     "CU222"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 812.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 2.92,
+    "grasas_g": 88.69,
+    "fibra_g": 0,
+    "sodio_mg": 11
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "USDA SR «Pork, fresh, backfat, raw» como aproximación de la empella."
   },
   {
    "nombre": "especias cajún",
    "recetas": [
     "US150"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 225.0,
+    "carbohidratos_g": 47.4,
+    "proteinas_g": 9.9,
+    "grasas_g": 6.0,
+    "fibra_g": 19.3,
+    "sodio_mg": 9732
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Calculado con una mezcla cajún típica (30 % pimentón, 25 % sal, 15 % ajo en polvo, 10 % cebolla en polvo, 8 % cayena, 7 % pimienta, 5 % orégano y tomillo) usando la base de la app."
   },
   {
    "nombre": "feijão-de-corda cocido",
    "recetas": [
     "BR165"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 78.0,
+    "carbohidratos_g": 13.5,
+    "proteinas_g": 5.1,
+    "grasas_g": 0.6,
+    "fibra_g": 7.5,
+    "sodio_mg": 1
+   },
+   "tipo_dato": "publicado",
+   "fuente": "TACO (UNICAMP) «Feijão, fradinho, cozido» (el feijão-de-corda y el fradinho son caupí, Vigna unguiculata)."
   },
   {
    "nombre": "flor de jamaica seca",
    "recetas": [
     "MX69"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 0.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 0.0,
+    "grasas_g": 0.0,
+    "fibra_g": 0,
+    "sodio_mg": 0
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "La flor se cuela tras la infusión: el agua de jamaica sin azúcar aporta casi 0 kcal (USDA, té de hibisco preparado). El azúcar se cuenta aparte."
   },
   {
    "nombre": "galletas María",
    "recetas": [
     "US191"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 434.0,
+    "carbohidratos_g": 77.0,
+    "proteinas_g": 7.6,
+    "grasas_g": 10.0,
+    "fibra_g": null,
+    "sodio_mg": 240
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Etiqueta de galletas María Gullón; sodio con la media de la categoría (sal 0,6 g, Open Food Facts)."
   },
   {
    "nombre": "galletas Oreo",
    "recetas": [
     "US186",
     "US188"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 471.0,
+    "carbohidratos_g": 73.5,
+    "proteinas_g": 2.9,
+    "grasas_g": 20.6,
+    "fibra_g": 1.5,
+    "sodio_mg": 397
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Etiqueta de Oreo (3 galletas, 34 g: 160 kcal, 7 g de grasa, 25 g de carbohidratos, 1 g de proteína, 135 mg de sodio)."
   },
   {
    "nombre": "garrofón cocido",
    "recetas": [
     "ES65"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 115.0,
+    "carbohidratos_g": 20.88,
+    "proteinas_g": 7.8,
+    "grasas_g": 0.38,
+    "fibra_g": 7.0,
+    "sodio_mg": 2
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR «Lima beans, large, mature seeds, cooked, boiled» (el garrofón es la judía de Lima)."
   },
   {
    "nombre": "harina de mandioca",
    "recetas": [
     "BR163",
     "BR164"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 365.0,
+    "carbohidratos_g": 89.2,
+    "proteinas_g": 1.2,
+    "grasas_g": 0.3,
+    "fibra_g": 6.5,
+    "sodio_mg": 10
+   },
+   "tipo_dato": "publicado",
+   "fuente": "TACO (UNICAMP) «Farinha de mandioca, torrada»."
   },
   {
    "nombre": "harina de maíz precocida",
@@ -93798,50 +95723,130 @@
     "VE29",
     "VE53",
     "VE55"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 347.0,
+    "carbohidratos_g": 79.0,
+    "proteinas_g": 6.9,
+    "grasas_g": 1.5,
+    "fibra_g": 3.9,
+    "sodio_mg": 7
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Etiqueta de Harina P.A.N. blanca (por 100 g); fibra y sodio de la ficha técnica de harina de maíz precocida."
   },
   {
    "nombre": "jamón crudo (prosciutto)",
    "recetas": [
     "US108"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 241.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 31.0,
+    "grasas_g": 13.0,
+    "fibra_g": 0,
+    "sodio_mg": 1110
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Se usan los valores del jamón serrano (Moreiras/MAPA), también jamón curado."
   },
   {
    "nombre": "jamón serrano",
    "recetas": [
     "ES64"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 241.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 31.0,
+    "grasas_g": 13.0,
+    "fibra_g": 0,
+    "sodio_mg": 1110
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Tablas de Composición de Alimentos (Moreiras y col., 2013), ficha del MAPA «Jamón serrano»."
   },
   {
    "nombre": "jarabe de maíz",
    "recetas": [
     "US145",
     "US65"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 283.0,
+    "carbohidratos_g": 76.79,
+    "proteinas_g": 0.0,
+    "grasas_g": 0.2,
+    "fibra_g": 0,
+    "sodio_mg": 62
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 19350 «Syrups, corn, light»."
   },
   {
    "nombre": "jugo de cocción de pavo",
    "recetas": [
     "US141"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 6.0,
+    "carbohidratos_g": 0.4,
+    "proteinas_g": 0.6,
+    "grasas_g": 0.2,
+    "fibra_g": 0.0,
+    "sodio_mg": 371.0
+   },
+   "tipo_dato": "equivale a un alimento de la app",
+   "fuente": "Desgrasado, se aproxima a «Caldo de pollo» de la base."
   },
   {
    "nombre": "macabí (pescado)",
    "recetas": [
     "CU252"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 90.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 18.31,
+    "grasas_g": 1.31,
+    "fibra_g": 0,
+    "sodio_mg": 72
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "No hay datos del macabí en tablas oficiales: se usa pescadilla cruda (USDA SR «Fish, whiting, mixed species, raw»), otro pescado blanco magro."
   },
   {
    "nombre": "masa de hojaldre",
    "recetas": [
     "US108"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 551.0,
+    "carbohidratos_g": 45.1,
+    "proteinas_g": 7.3,
+    "grasas_g": 38.1,
+    "fibra_g": 1.5,
+    "sodio_mg": 248
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 172790 «Puff pastry, frozen, ready-to-bake»."
   },
   {
    "nombre": "maíz pozolero cocido",
    "recetas": [
     "MX66"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 72.0,
+    "carbohidratos_g": 14.26,
+    "proteinas_g": 1.48,
+    "grasas_g": 0.88,
+    "fibra_g": 2.5,
+    "sodio_mg": 210
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR «Hominy, canned, white» (maíz nixtamalizado listo para pozole)."
   },
   {
    "nombre": "naranja agria (jugo)",
@@ -93860,31 +95865,81 @@
     "CU84",
     "CU86",
     "MX68"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 35.0,
+    "carbohidratos_g": 9.4,
+    "proteinas_g": 0.6,
+    "grasas_g": 0.1,
+    "fibra_g": 0.2,
+    "sodio_mg": 1
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Estimado: promedio de jugo de naranja (USDA 09206) y jugo de lima (USDA 09160); ninguna tabla oficial publica la naranja agria."
   },
   {
    "nombre": "onoto (achiote)",
    "recetas": [
     "VE58"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 300.0,
+    "carbohidratos_g": 61.0,
+    "proteinas_g": 12.3,
+    "grasas_g": 4.0,
+    "fibra_g": 18.0,
+    "sodio_mg": null
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Estimado según la composición publicada de semillas de achiote (Bixa orellana); se usa en cantidades mínimas."
   },
   {
    "nombre": "ostión fresco",
    "recetas": [
     "CU228"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 51.0,
+    "carbohidratos_g": 2.72,
+    "proteinas_g": 5.71,
+    "grasas_g": 1.71,
+    "fibra_g": 0,
+    "sodio_mg": 211
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR «Mollusks, oyster, eastern, wild, raw»."
   },
   {
    "nombre": "pan pretzel",
    "recetas": [
     "US109"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 345.0,
+    "carbohidratos_g": 69.4,
+    "proteinas_g": 8.0,
+    "grasas_g": 4.0,
+    "fibra_g": 1.7,
+    "sodio_mg": null
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA FNDDS 2708267 «Pretzels, soft, NFS»; el sodio varía mucho según la sal de la superficie y no se cuenta."
   },
   {
    "nombre": "pasta de achiote",
    "recetas": [
     "MX68"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 188.0,
+    "carbohidratos_g": 35.0,
+    "proteinas_g": 5.7,
+    "grasas_g": 2.8,
+    "fibra_g": null,
+    "sodio_mg": 2650
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Etiqueta de pasta de achiote El Yucateco (por 100 g; sodio: 530 mg por 20 g)."
   },
   {
    "nombre": "pasta de curry rojo",
@@ -93895,39 +95950,99 @@
     "US157",
     "US161",
     "US162"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 117.0,
+    "carbohidratos_g": 20.0,
+    "proteinas_g": 6.7,
+    "grasas_g": 0.0,
+    "fibra_g": 6.7,
+    "sodio_mg": 2333
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Etiqueta de Thai Kitchen Red Curry Paste (por 15 g: 15–20 kcal, 3 g de carbohidratos, 1 g de proteína, 350 mg de sodio)."
   },
   {
    "nombre": "pavo entero asado (carne sin hueso)",
    "recetas": [
     "US139",
     "US68"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 189.0,
+    "carbohidratos_g": 0.06,
+    "proteinas_g": 28.55,
+    "grasas_g": 7.39,
+    "fibra_g": 0,
+    "sodio_mg": 103
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 171479 «Turkey, whole, meat and skin, cooked, roasted»."
   },
   {
    "nombre": "picanha (tapa de cuadril) asada",
    "recetas": [
     "BR167",
     "US105"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 289.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 26.4,
+    "grasas_g": 19.5,
+    "fibra_g": 0,
+    "sodio_mg": 60
+   },
+   "tipo_dato": "publicado",
+   "fuente": "TACO (UNICAMP) «Carne, bovina, picanha, com gordura, grelhada»."
   },
   {
    "nombre": "picanha (tapa de cuadril) molida",
    "recetas": [
     "US109"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 213.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 18.8,
+    "grasas_g": 14.7,
+    "fibra_g": 0,
+    "sodio_mg": 38
+   },
+   "tipo_dato": "publicado",
+   "fuente": "TACO (UNICAMP) «Carne, bovina, picanha, com gordura, crua»."
   },
   {
    "nombre": "pimientos de Padrón",
    "recetas": [
     "ES66"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 20.0,
+    "carbohidratos_g": 4.64,
+    "proteinas_g": 0.86,
+    "grasas_g": 0.17,
+    "fibra_g": 1.7,
+    "sodio_mg": 3
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "USDA SR 11333 «Peppers, sweet, green, raw» como aproximación (pimiento verde pequeño)."
   },
   {
    "nombre": "poroto fradinho seco",
    "recetas": [
     "BR166"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 339.0,
+    "carbohidratos_g": 61.2,
+    "proteinas_g": 20.2,
+    "grasas_g": 2.4,
+    "fibra_g": 23.6,
+    "sodio_mg": 10
+   },
+   "tipo_dato": "publicado",
+   "fuente": "TACO (UNICAMP) «Feijão, fradinho, cru»."
   },
   {
    "nombre": "proteína vegetal texturizada seca",
@@ -93935,20 +96050,50 @@
     "CU196",
     "CU197",
     "CU93"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 366.0,
+    "carbohidratos_g": 32.4,
+    "proteinas_g": 51.5,
+    "grasas_g": 3.4,
+    "fibra_g": 17.6,
+    "sodio_mg": 2
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA FNDDS 41440000 «Textured vegetable protein, dry»."
   },
   {
    "nombre": "queso coalho",
    "recetas": [
     "BR165"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 373.0,
+    "carbohidratos_g": 0.68,
+    "proteinas_g": 24.48,
+    "grasas_g": 30.28,
+    "fibra_g": 0,
+    "sodio_mg": 560
+   },
+   "tipo_dato": "publicado",
+   "fuente": "IBGE/TACO «Queijo de coalho»; sodio estimado con la media de las etiquetas del producto (Open Food Facts)."
   },
   {
    "nombre": "queso gruyère",
    "recetas": [
     "US137",
     "US159"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 413.0,
+    "carbohidratos_g": 0.36,
+    "proteinas_g": 29.81,
+    "grasas_g": 32.34,
+    "fibra_g": 0,
+    "sodio_mg": 336
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 171242 «Cheese, gruyere»."
   },
   {
    "nombre": "queso manchego",
@@ -93956,46 +96101,116 @@
     "US125",
     "US126",
     "US130"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 467.0,
+    "carbohidratos_g": 0.51,
+    "proteinas_g": 36.5,
+    "grasas_g": 35.8,
+    "fibra_g": 0,
+    "sodio_mg": 640
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Consejo Regulador DOP Queso Manchego (curado); sodio de la etiqueta de un manchego curado (sal 1,6 g)."
   },
   {
    "nombre": "sal de curado (sal rosa)",
    "recetas": [
     "US103",
     "US114"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 0.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 0.0,
+    "grasas_g": 0.0,
+    "fibra_g": 0,
+    "sodio_mg": 38900
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Calculado por su composición (93,75 % sal y 6,25 % nitrito de sodio, sal de cura n.º 1)."
   },
   {
    "nombre": "salchicha andouille",
    "recetas": [
     "US66"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 254.0,
+    "carbohidratos_g": 3.0,
+    "proteinas_g": 16.4,
+    "grasas_g": 17.9,
+    "fibra_g": 0,
+    "sodio_mg": 780
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA FoodData Central 533000 (andouille, Uncle Charley's); sodio de la etiqueta de Four Brothers (710 mg por 91 g)."
   },
   {
    "nombre": "salsa búfalo",
    "recetas": [
     "US122",
     "US132"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 31.0,
+    "carbohidratos_g": 6.3,
+    "proteinas_g": 0.0,
+    "grasas_g": 0.0,
+    "fibra_g": 0,
+    "sodio_mg": 2440
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Etiqueta de Frank's RedHot Buffalo (por 15 ml: 5 kcal, 1 g de carbohidratos, 390 mg de sodio)."
   },
   {
    "nombre": "salsa hoisin",
    "recetas": [
     "US104",
     "US92"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 220.0,
+    "carbohidratos_g": 44.08,
+    "proteinas_g": 3.31,
+    "grasas_g": 3.39,
+    "fibra_g": 2.8,
+    "sodio_mg": 1615
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 06175 «Sauce, hoisin, ready-to-serve»."
   },
   {
    "nombre": "sidra de manzana",
    "recetas": [
     "US100"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 46.0,
+    "carbohidratos_g": 11.3,
+    "proteinas_g": 0.1,
+    "grasas_g": 0.1,
+    "fibra_g": 0.2,
+    "sodio_mg": 4.0
+   },
+   "tipo_dato": "equivale a un alimento de la app",
+   "fuente": "La «apple cider» de EE. UU. es jugo de manzana sin filtrar y sin alcohol: se usa «Jugo de manzana» de la base."
   },
   {
    "nombre": "sirope de chocolate",
    "recetas": [
     "US163"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 256.0,
+    "carbohidratos_g": 61.5,
+    "proteinas_g": 2.6,
+    "grasas_g": 0.0,
+    "fibra_g": 2.6,
+    "sodio_mg": 38
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Etiqueta de Hershey's Genuine Chocolate Syrup (2 cucharadas, 39 g: 100 kcal, 24 g de carbohidratos, 15 mg de sodio)."
   },
   {
    "nombre": "tasajo (carne de res salada y seca)",
@@ -94003,26 +96218,66 @@
     "CU244",
     "CU245",
     "CU71"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 153.0,
+    "carbohidratos_g": 2.8,
+    "proteinas_g": 31.1,
+    "grasas_g": 1.9,
+    "fibra_g": 0,
+    "sodio_mg": 2790
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR «Beef, cured, dried». La ficha cuenta toda la sal: al desalarlo antes de cocinar queda bastante menos sodio."
   },
   {
    "nombre": "tinta de calamar",
    "recetas": [
     "CU239"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 51.0,
+    "carbohidratos_g": 4.4,
+    "proteinas_g": 6.6,
+    "grasas_g": 0.7,
+    "fibra_g": 0,
+    "sodio_mg": null
+   },
+   "tipo_dato": "publicado",
+   "fuente": "Etiqueta de tinta de sepia en sobre (Hacendado); el sodio no se publica."
   },
   {
    "nombre": "tomate verde",
    "recetas": [
     "CU290"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 23.0,
+    "carbohidratos_g": 5.1,
+    "proteinas_g": 1.2,
+    "grasas_g": 0.2,
+    "fibra_g": 1.1,
+    "sodio_mg": 13
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 11527 «Tomatoes, green, raw»."
   },
   {
    "nombre": "tri tip (punta de picanha) ahumado",
    "recetas": [
     "US104",
     "US110"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 211.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 26.0,
+    "grasas_g": 11.1,
+    "fibra_g": 0,
+    "sodio_mg": 52
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 13953 «Beef, bottom sirloin, tri-tip roast, lean and fat, 0\" fat, all grades, cooked, roasted»."
   },
   {
    "nombre": "whiskey de Tennessee",
@@ -94031,7 +96286,17 @@
     "US121",
     "US160",
     "US161"
-   ]
+   ],
+   "por_100g": {
+    "kcal": 231.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 0.0,
+    "grasas_g": 0.0,
+    "fibra_g": 0,
+    "sodio_mg": 1
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA SR 14037 «Alcoholic beverage, distilled, 80 proof». Al flambear o reducir se evapora gran parte del alcohol."
   }
  ],
  "pendientes": {

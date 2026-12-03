@@ -67,23 +67,62 @@ def cargar_paises():
     return out
 
 
+def cargar_complementaria(alim):
+    """Ingredientes que aún no están en la app, con valores y fuente (recetario/base_complementaria.py)."""
+    spec = importlib.util.spec_from_file_location('base_complementaria', os.path.join(DIR, 'base_complementaria.py'))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    comp = {}
+    for n, d in m.COMP.items():
+        if 'alias' in d:
+            comp[n] = dict(id=d['alias'], fuente_txt=d['fuente'], est=True, alias=True)
+            continue
+        if 'calc' in d:
+            tot = sum(d['calc'].values())
+            v = {x: sum((alim[i][x] or 0) * q for i, q in d['calc'].items()) / tot for x in 'kpcgf'}
+            na = sum((alim[i]['na'] or 0) * q for i, q in d['calc'].items()) / tot
+            d = dict(d, k=round(v['k']), p=round(v['p'], 1), c=round(v['c'], 1), g=round(v['g'], 1), f=round(v['f'], 1), az=None, na=round(na))
+        id_ = 'X:' + n
+        alim[id_] = dict(id=id_, n=n[0].upper() + n[1:], cat=d.get('cat', ''), k=float(d['k']), p=float(d['p']), c=float(d['c']),
+                         g=float(d['g']), f=d.get('f'), na=d.get('na'), az=d.get('az'), fl=d.get('fl', ''), fuente='complementaria')
+        comp[n] = dict(id=id_, fuente_txt=d['fuente'], est=bool(d.get('est')), alias=False)
+    return comp
+
+
+COMP = {}
+
+
+def valores_comp(n, alim):
+    c = COMP.get(n)
+    if not c:
+        return {}
+    a = alim[c['id']]
+    return dict(por_100g=dict(kcal=a['k'], carbohidratos_g=a['c'], proteinas_g=a['p'], grasas_g=a['g'], fibra_g=a['f'], sodio_mg=a['na']),
+                tipo_dato='equivale a un alimento de la app' if c['alias'] else ('estimado o calculado' if c['est'] else 'publicado'),
+                fuente=c['fuente_txt'])
+
+
 def calcular(ing, alim):
-    """Ingredientes «id:g» de la base o «+nombre:g» para uno que aún no está en la base (ingrediente por añadir)."""
+    """Ingredientes «id:g» de la base o «+nombre:g» para uno que aún no está en la base (ingrediente por añadir).
+    Si el «+nombre» está en la base complementaria, se calcula con sus valores (y sigue en la lista por añadir a la app)."""
     items, faltan = [], []
     for x in ing.split(','):
         x = x.strip()
         i, g = x.rsplit(':', 1)
         if i.startswith('+'):
-            faltan.append((i[1:].strip(), float(g)))
+            n = i[1:].strip()
+            if n in COMP:
+                items.append((COMP[n]['id'], float(g), n))
+                continue
+            faltan.append((n, float(g)))
             continue
         if i not in alim:
             raise KeyError(i)
-        items.append((i, float(g)))
-    tot = sum(g for _, g in items) + sum(g for _, g in faltan)
+        items.append((i, float(g), None))
+    tot = sum(x[1] for x in items) + sum(g for _, g in faltan)
     v = {m: 0.0 for m in 'kpcgf'}
     na = 0.0
     fl = set()
-    for i, g in items:
+    for i, g, _ in items:
         a = alim[i]
         for m in 'kpcgf':
             v[m] += (a[m] or 0) * g / 100
@@ -98,6 +137,7 @@ def r1(x):
 
 def main():
     alim, rec_app = cargar_app()
+    COMP.update(cargar_complementaria(alim))
     recetas, errores, pend, ingr_extra, por_anadir = [], [], {}, {}, {}
     vistos = set()
     for fichero, m in cargar_paises():
@@ -127,12 +167,18 @@ def main():
                 continue
             rac = r['rac']
             fl.discard('A'); fl.discard('V')
-            r['ingredientes'] = [dict(id=i, nombre=alim[i]['n'], gramos=g, fuente=alim[i]['fuente']) for i, g in items] + \
+            r['ingredientes'] = [dict(id=(None if n else i), nombre=(n if n else alim[i]['n']), gramos=g,
+                                      fuente=('base complementaria' if n else alim[i]['fuente'])) for i, g, n in items] + \
                                 [dict(id=None, nombre=n, gramos=g, fuente='por añadir') for n, g in faltan]
             r['peso_total_g'] = round(tot)
             r['racion_g'] = round(tot / rac)
             for n, g in faltan:
                 por_anadir.setdefault(n, []).append(r['id'])
+            comp_usados = [n for _, _, n in items if n]
+            for n in comp_usados:
+                por_anadir.setdefault(n, []).append(r['id'])
+            if comp_usados:
+                r['macros_con_base_complementaria'] = sorted(set(comp_usados))
             if faltan:
                 r['macros_pendientes'] = 'Faltan en la base: ' + ', '.join(n for n, _ in faltan)
                 r['macros_racion'] = None; r['macros_100g'] = None
@@ -180,11 +226,13 @@ def main():
         nota=('Macros calculados por PandarIA sumando los ingredientes de la base de la app (USDA, dominio público; TACO para Brasil). '
               'Los gramos de cada ingrediente están en el estado indicado en su nombre (crudo si no dice cocido). '
               'La ración es exacta para la receta tal como está escrita; los valores por 100 g son orientativos porque al cocinar se pierde o se gana agua. '
-              'Si una variante usa menos aceite o grasa, se indica en su texto.'),
+              'Si una variante usa menos aceite o grasa, se indica en su texto. '
+              'Los ingredientes que aún no están en la app se calculan con la base complementaria (recetario/base_complementaria.py), '
+              'cada uno con su fuente; las recetas que la usan lo indican en «macros_con_base_complementaria».'),
         paises=PAISES, metodos=METODOS,
         recetas=[{k: v for k, v in r.items() if not k.startswith('_') and k != 'ing'} for r in recetas],
         ingredientes_por_pais=ingr,
-        ingredientes_por_anadir=[dict(nombre=n, recetas=sorted(set(ids))) for n, ids in sorted(por_anadir.items())],
+        ingredientes_por_anadir=[dict(nombre=n, recetas=sorted(set(ids)), **valores_comp(n, alim)) for n, ids in sorted(por_anadir.items())],
         pendientes=pend)
     json.dump(salida, open(os.path.join(DIR, 'recetario.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
@@ -200,7 +248,7 @@ def main():
             fila = [r['id'], ', '.join(PAISES[p] for p in r['pais']), r['nombre'], ', '.join(r['tipo']), r['rac'], r['racion_g'],
                     mr['kcal'], mr['carbohidratos_g'], mr['proteinas_g'], mr['grasas_g'],
                     mc['kcal'], mc['carbohidratos_g'], mc['proteinas_g'], mc['grasas_g'],
-                    '; '.join(f"{x['nombre']}{' (por añadir)' if x['fuente'] == 'por añadir' else ''} {x['gramos']:g}" for x in r['ingredientes']),
+                    '; '.join(f"{x['nombre']}{' (por añadir)' if x['fuente'] == 'por añadir' else (' *' if x['fuente'] == 'base complementaria' else '')} {x['gramos']:g}" for x in r['ingredientes']),
                     ', '.join(r['alergenos']) or '—',
                     ' '.join(f"{i + 1}) {p}" for i, p in enumerate(r['pasos'])),
                     ' · '.join(f"{METODOS[k]}: {t}" for k, t in r.get('variantes', {}).items()),
@@ -210,7 +258,7 @@ def main():
     # Líneas en formato ALIM_REC_RAW para las recetas nuevas (no se tocan en la app hasta que se apruebe)
     with open(os.path.join(DIR, 'alim_rec_nuevas.txt'), 'w', encoding='utf8') as f:
         for r in recetas:
-            if not r['en_app'] and not r.get('macros_pendientes'):
+            if not r['en_app'] and not r.get('macros_pendientes') and not r.get('macros_con_base_complementaria'):
                 ing = ','.join(f"{x['id']}:{x['gramos']:g}" for x in r['ingredientes'])
                 f.write(f"{r['id']}|{r['nombre']}|{r.get('sin', '')}|{r['cat']}|{r['rac']}|{ing}|{r.get('porcion', '1 porción')}:{r['racion_g']}\n")
 
@@ -219,9 +267,26 @@ def main():
     print(len(recetas), 'recetas ·', ', '.join(f"{PAISES[p]} {n}" for p, n in c.most_common()))
     print('pendientes:', sum(len(v) for v in pend.values()), '· con macros pendientes:', sum(1 for r in recetas if r.get('macros_pendientes')), '· ingredientes por añadir:', len(por_anadir))
     with open(os.path.join(DIR, 'ingredientes_por_anadir.tsv'), 'w', encoding='utf8') as f:
-        f.write('Ingrediente\tRecetas que lo usan\tCantidad de recetas\n')
+        f.write('Ingrediente\tRecetas que lo usan\tCantidad de recetas\tkcal/100 g\tCarbohidratos/100 g\tProteínas/100 g\tGrasas/100 g\tFibra/100 g\tSodio mg/100 g\tTipo de dato\tFuente\n')
         for n, ids in sorted(por_anadir.items(), key=lambda x: -len(set(x[1]))):
-            f.write(f"{n}\t{', '.join(sorted(set(ids)))}\t{len(set(ids))}\n")
+            v = valores_comp(n, alim)
+            if v:
+                d = v['por_100g']
+                cel = [d['kcal'], d['carbohidratos_g'], d['proteinas_g'], d['grasas_g'], '' if d['fibra_g'] is None else d['fibra_g'],
+                       '' if d['sodio_mg'] is None else d['sodio_mg'], v['tipo_dato'], v['fuente']]
+            else:
+                cel = ['', '', '', '', '', '', 'sin datos', '']
+            f.write('\t'.join(str(x) for x in [n, ', '.join(sorted(set(ids))), len(set(ids))] + cel) + '\n')
+    # Líneas en formato ALIM_RAW para cuando se añadan a la app (id provisional XC##)
+    with open(os.path.join(DIR, 'alim_nuevos.txt'), 'w', encoding='utf8') as f:
+        k = 0
+        for n in sorted(por_anadir):
+            c = COMP.get(n)
+            if not c or c['alias']:
+                continue
+            a = alim[c['id']]; k += 1
+            fmt = lambda x: '' if x is None else f"{x:g}"
+            f.write(f"XC{k:02d}|{a['n']}||{a['cat']}|{a['k']:g}|{a['p']:g}|{a['c']:g}|{a['g']:g}|{fmt(a['f'])}|{fmt(a.get('az'))}|{fmt(a['na'])}|{a['fl']}|100 g:100\n")
 
 
 if __name__ == '__main__':
