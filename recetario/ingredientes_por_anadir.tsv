@@ -6,11 +6,11 @@ queso blanco suave	VE105, VE107, VE113, VE118, VE122, VE125, VE130, VE142, VE144
 naranja agria (jugo)	CU205, CU240, CU241, CU251, CU252, CU260, CU267, CU293, CU70, CU80, CU81, CU84, CU86, MX68	14	35.0	9.4	0.6	0.1	0.2	1	estimado o calculado	Estimado: promedio de jugo de naranja (USDA 09206) y jugo de lima (USDA 09160); ninguna tabla oficial publica la naranja agria.
 esencia de vainilla	UY126, UY127, UY128, UY81, UY85, UY86, VE191	7	288.0	12.65	0.06	0.06	0	9	estimado o calculado	USDA SR 02050 «Vanilla extract» (la mayor parte de la energía viene del alcohol; se usa en cantidades mínimas).
 pasta de curry rojo	US150, US152, US153, US157, US161, US162	6	117.0	20.0	6.7	0.0	6.7	2333	publicado	Etiqueta de Thai Kitchen Red Curry Paste (por 15 g: 15–20 kcal, 3 g de carbohidratos, 1 g de proteína, 350 mg de sodio).
+linaza	UY140, UY157, UY78, VE67, VE91	5	534.0	28.88	18.29	42.16	27.3	30	publicado	USDA SR 12220 «Seeds, flaxseed».
 jugo de parchita	VE164, VE170, VE171, VE177, VE194	5	51.0	13.6	0.39	0.05	0.2	6	publicado	USDA SR 09232 «Passion-fruit juice, purple, raw» (pulpa colada de parchita o maracuyá).
 bijol (colorante de achiote)	CU69, CU92, CU97, CU98	4	340.0	72.0	7.0	3.0	6.0	10	estimado o calculado	Estimado por sus ingredientes (harina de maíz, comino, achiote y colorantes); la marca no publica valores por 100 g. Se usa en cantidades mínimas.
 whiskey de Tennessee	US102, US121, US160, US161	4	231.0	0.0	0.0	0.0	0	1	publicado	USDA SR 14037 «Alcoholic beverage, distilled, 80 proof». Al flambear o reducir se evapora gran parte del alcohol.
 chipotle en adobo	US121, US127, US147, US155	4	74.0	8.8	2.9	2.9	5.9	950	publicado	USDA FoodData Central 536659 (chipotle en adobo, Casa Cárdenas); sodio de la etiqueta de El Mexicano.
-linaza	UY140, UY78, VE67, VE91	4	534.0	28.88	18.29	42.16	27.3	30	publicado	USDA SR 12220 «Seeds, flaxseed».
 pepitona	VE110, VE123, VE80, VE82	4	148.0	5.1	25.6	1.9	0.0	1202.0	equivale a un alimento de la app	Molusco bivalvo (Arca zebra): se usa «Almejas» de la base como equivalente.
 tasajo (carne de res salada y seca)	CU244, CU245, CU71	3	153.0	2.8	31.1	1.9	0	2790	publicado	USDA SR «Beef, cured, dried». La ficha cuenta toda la sal: al desalarlo antes de cocinar queda bastante menos sodio.
 proteína vegetal texturizada seca	CU196, CU197, CU93	3	366.0	32.4	51.5	3.4	17.6	2	publicado	USDA FNDDS 41440000 «Textured vegetable protein, dry».
@@ -34,6 +34,7 @@ tri tip (punta de picanha) ahumado	US104, US110	2	211.0	0.0	26.0	11.1	0	52	publi
 salsa búfalo	US122, US132	2	31.0	6.3	0.0	0.0	0	2440	publicado	Etiqueta de Frank's RedHot Buffalo (por 15 ml: 5 kcal, 1 g de carbohidratos, 390 mg de sodio).
 queso gruyère	US137, US159	2	413.0	0.36	29.81	32.34	0	336	publicado	USDA SR 171242 «Cheese, gruyere».
 galletas Oreo	US186, US188	2	471.0	73.5	2.9	20.6	1.5	397	publicado	Etiqueta de Oreo (3 galletas, 34 g: 160 kcal, 7 g de grasa, 25 g de carbohidratos, 1 g de proteína, 135 mg de sodio).
+hojas de remolacha	UY153, UY156	2	22.0	4.33	2.2	0.13	3.7	226	publicado	USDA SR 11086 «Beet greens, raw».
 afrecho de trigo	VE67, VE91	2	216.0	64.51	15.55	4.25	42.8	2	publicado	USDA SR 20077 «Wheat bran, crude» (afrecho o salvado de trigo).
 queso blanco duro (llanero)	VE97, VE99	2	300.0	2.0	19.0	24.0	0		publicado	Etiqueta de queso estilo llanero (Goya). El sodio no se publica y en el llanero es alto.
 feijão-de-corda cocido	BR165	1	78.0	13.5	5.1	0.6	7.5	1	publicado	TACO (UNICAMP) «Feijão, fradinho, cozido» (el feijão-de-corda y el fradinho son caupí, Vigna unguiculata).
@@ -77,6 +78,9 @@ galletas María	US191	1	434.0	77.0	7.6	10.0		240	publicado	Etiqueta de galletas 
 hierbas aromáticas frescas	UY83	1	36.0	6.3	3.0	0.8	3.3	56.0	equivale a un alimento de la app	Mezcla de hierbas frescas (romero, tomillo, orégano, albahaca): se usa «Perejil» de la base como composición equivalente.
 merengue seco	UY93	1	390.0	94.3	5.1	0.1	0	75	estimado o calculado	Calculado por PandarIA: 1 clara (USDA 01124) por 2 partes de azúcar (USDA 19335), con el agua evaporada al secar.
 porotos de manteca secos	UY95	1	338.0	63.38	21.46	0.69	19.0	18	publicado	USDA SR 16071 «Lima beans, large, mature seeds, raw» (porotos de manteca).
+mijo crudo	UY145	1	378.0	72.85	11.02	4.22	8.5	5	publicado	USDA SR 20031 «Millet, raw».
+tandoori masala	UY155	1	282.0	54.0	14.1	12.9	34.9	68.0	equivale a un alimento de la app	Mezcla de especias: se usa «Pimentón» de la base (aporte despreciable en las cantidades de uso).
+entraña	UY157	1	186.0	0.0	27.9	7.4	0.0	57.0	equivale a un alimento de la app	Entraña (diafragma): se usa «Vacío/falda» de la base como aproximación; la entraña suele tener algo más de grasa.
 onoto (achiote)	VE58	1	300.0	61.0	12.3	4.0	18.0		estimado o calculado	Estimado según la composición publicada de semillas de achiote (Bixa orellana); se usa en cantidades mínimas.
 maíz pilado seco	VE64	1	365.0	74.26	9.42	4.74	7.3	35	estimado o calculado	USDA SR 20014 «Corn grain, white» como aproximación: el maíz pilado es el grano sin cáscara (un poco menos graso al quitarle el germen).
 tripa 'e perla	VE84	1	148.0	5.1	25.6	1.9	0.0	1202.0	equivale a un alimento de la app	Molusco de la madreperla: se usa «Almejas» de la base como equivalente.

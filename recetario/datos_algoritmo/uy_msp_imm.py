@@ -3,6 +3,7 @@ C = '«11 claves para una alimentación saludable», Ministerio de Salud Públic
 M = '«Manual para manipuladores de alimentos», Intendencia de Montevideo con OPS/OMS (2006)'
 CU = '«Recetario Cocina Uruguay», programa Cocina Uruguay, Intendencia de Montevideo'
 UN = '«Cocinales hoy, es para siempre», UNICEF Uruguay (2019)'
+CN = '«Libro de recetas del Concurso Nacional de Cocina 2024», Cocina Uruguay, Intendencia de Montevideo'
 ME = '«Meriendas saludables», Ministerio de Salud Pública de Uruguay, Área Programática Nutrición'
 def U(i,tipo,tema,c,f,valor='ok',nota=''):
     return D('UY%03d'%i,tipo,tema,c,f,valor,nota,'UY')
@@ -68,4 +69,13 @@ U(76,'cocina','bananas pasadas','Las bananas muy maduras sirven para pan de bana
 U(77,'cocina','desmoldar helados','Para desmoldar helados caseros, pasa el molde unos segundos por agua caliente.',UN),
 U(78,'cocina','scones tiernos','Para scones tiernos, une los ingredientes sin amasar.',UN),
 U(79,'cocina','legumbres en postres','Los porotos negros procesados sirven de base para brownies con menos harina y más fibra.',UN),
+# Concurso Nacional de Cocina 2024 (Cocina Uruguay)
+U(90,'cocina','lavar quinoa','Lava la quinoa bajo el chorro hasta que el agua salga transparente (quita el amargor) y cocínala con el doble de agua.',CN),
+U(91,'cocina','huevo poché','Para pochar huevos: agua apenas hirviendo con un chorro de vinagre, un remolino y el huevo al centro 3 minutos.',CN),
+U(92,'cocina','berenjena sin fritura','Las berenjenas en fetas quedan tiernas en plancha muy caliente salpicada con gotas de agua, sin freírlas.',CN),
+U(93,'cocina','sofreír en agua','Para bajar la grasa, la cebolla, el morrón y el puerro se pueden «sofreír» en agua hasta que estén tiernos.',CN),
+U(94,'higiene','lavar huevos','El libro indica lavar los huevos antes de usarlos.',CN,'matizar','Lávalos justo antes de romperlos, nunca antes de guardarlos (el lavado quita la cutícula protectora).'),
+U(95,'cocina','fondo de la sartén','Después de dorar pollo o carne, cocina las verduras en la misma sartén sin lavarla para aprovechar el sabor.',CN),
+U(96,'cocina','hojas de remolacha','Las hojas y tallos de la remolacha se aprovechan como la acelga: en tartas, rellenos o salteados.',CN),
+U(97,'infancia','legumbres para niños','Las hamburguesas o albóndigas de lentejas son una buena puerta de entrada para que niños que rechazan legumbres las coman.',CN),
 ]

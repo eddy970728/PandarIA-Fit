@@ -176,4 +176,10 @@ COMP = {
      fuente='Calculado por PandarIA: 1 clara (USDA 01124) por 2 partes de azúcar (USDA 19335), con el agua evaporada al secar.'),
  'porotos de manteca secos': dict(cat='legumbre', k=338, p=21.46, c=63.38, g=0.69, f=19.0, az=8.5, na=18,
      fuente='USDA SR 16071 «Lima beans, large, mature seeds, raw» (porotos de manteca).'),
+ 'hojas de remolacha': dict(cat='verdura', k=22, p=2.2, c=4.33, g=0.13, f=3.7, az=0.5, na=226,
+     fuente='USDA SR 11086 «Beet greens, raw».'),
+ 'mijo crudo': dict(cat='cereal', k=378, p=11.02, c=72.85, g=4.22, f=8.5, az=None, na=5, fl='G',
+     fuente='USDA SR 20031 «Millet, raw».'),
+ 'entraña': dict(alias='23654', est=True, fuente='Entraña (diafragma): se usa «Vacío/falda» de la base como aproximación; la entraña suele tener algo más de grasa.'),
+ 'tandoori masala': dict(alias='02028', fuente='Mezcla de especias: se usa «Pimentón» de la base (aporte despreciable en las cantidades de uso).'),
 }
