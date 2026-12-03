@@ -6853,6 +6853,1971 @@
    "alergenos": []
   },
   {
+   "id": "CO13",
+   "nombre": "Arepa con guiso de pollo y queso costeño",
+   "sin": "arepa rellena de pollo guisado",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "desayuno"
+   ],
+   "pasos": [
+    "Prepara 8 arepas para rellenar (harina precocida, 2 ½ tazas de agua, aceite y sal) y ásalas en la plancha.",
+    "Cocina las pechugas en olla a presión con ramas verdes y 1 litro de agua 30 minutos y desméchalas fino.",
+    "Haz un sofrito con el aceite, la mantequilla, la cebolla, el pimentón y el tomate; suma el pollo, salsa inglesa, comino, ajo y pasta de tomate y cocina 15 minutos.",
+    "Agrega cilantro, abre las arepas por arriba y rellénalas con el guiso y queso costeño rallado."
+   ],
+   "variantes": {
+    "cocina_gas": "Plancha para las arepas y sartén para el relleno.",
+    "anafe": "Potencia media.",
+    "freidora_aire": "Arepas a 190 °C, 12 minutos.",
+    "olla_presion": "Pollo 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "05062",
+     "nombre": "Pechuga de pollo cruda",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 270.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11546",
+     "nombre": "Extracto de tomate",
+     "gramos": 32.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "queso blanco duro (llanero)",
+     "gramos": 250.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1777,
+   "racion_g": 222,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida",
+    "queso blanco duro (llanero)"
+   ],
+   "macros_racion": {
+    "kcal": 456,
+    "carbohidratos_g": 31.6,
+    "proteinas_g": 23.2,
+    "grasas_g": 26.8,
+    "fibra_g": 2.6,
+    "sodio_mg": 242
+   },
+   "macros_100g": {
+    "kcal": 205,
+    "carbohidratos_g": 14.2,
+    "proteinas_g": 10.5,
+    "grasas_g": 12.0,
+    "fibra_g": 1.2,
+    "sodio_mg": 109
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "CO14",
+   "nombre": "Arepa con atún y pico de gallo",
+   "sin": "arepa rellena de atún",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "merienda"
+   ],
+   "pasos": [
+    "Prepara 8 arepas para rellenar (harina precocida, 2 ½ tazas de agua, aceite y sal) y ásalas en la plancha.",
+    "Desmenuza el atún bien escurrido.",
+    "Mezcla el tomate sin semillas, la cebolla, el cilantro, el limón y el aceite de oliva; ajusta sal y pimienta.",
+    "Une con el atún y rellena las arepas, en frío o calentando el relleno en sartén."
+   ],
+   "variantes": {
+    "cocina_gas": "Plancha para las arepas y sartén para el relleno.",
+    "anafe": "Potencia media.",
+    "freidora_aire": "Arepas a 190 °C, 12 minutos.",
+    "sin_coccion": "El relleno se puede servir frío."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15121",
+     "nombre": "Atún en agua",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 270.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1279,
+   "racion_g": 160,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 227,
+    "carbohidratos_g": 29.2,
+    "proteinas_g": 14.9,
+    "grasas_g": 6.3,
+    "fibra_g": 2.1,
+    "sodio_mg": 305
+   },
+   "macros_100g": {
+    "kcal": 142,
+    "carbohidratos_g": 18.3,
+    "proteinas_g": 9.3,
+    "grasas_g": 4.0,
+    "fibra_g": 1.3,
+    "sodio_mg": 191
+   },
+   "alergenos": [
+    "pescado"
+   ]
+  },
+  {
+   "id": "CO15",
+   "nombre": "Arepa con pollo y champiñones",
+   "sin": "arepa rellena de pollo a la crema",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Prepara 8 arepas para rellenar (harina precocida, 2 ½ tazas de agua, aceite y sal) y ásalas en la plancha.",
+    "Cocina las pechugas con ramas verdes y desméchalas.",
+    "Sofríe en aceite y mantequilla la cebolla cabezona, la cebolla larga, el puerro y el ajo 5 minutos y agrega el vino.",
+    "Suma los champiñones 5 minutos a fuego alto hasta secar, luego la crema; mezcla con el pollo.",
+    "Rellena las arepas y sirve enseguida. (Más espeso con queso crema.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Plancha para las arepas y sartén para el relleno.",
+    "anafe": "Potencia media.",
+    "freidora_aire": "Arepas a 190 °C, 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "05062",
+     "nombre": "Pechuga de pollo cruda",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11246",
+     "nombre": "Puerro",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 9.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11260",
+     "nombre": "Champiñones",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1584,
+   "racion_g": 198,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 372,
+    "carbohidratos_g": 30.3,
+    "proteinas_g": 18.3,
+    "grasas_g": 19.1,
+    "fibra_g": 2.1,
+    "sodio_mg": 208
+   },
+   "macros_100g": {
+    "kcal": 188,
+    "carbohidratos_g": 15.3,
+    "proteinas_g": 9.2,
+    "grasas_g": 9.7,
+    "fibra_g": 1.1,
+    "sodio_mg": 105
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "CO16",
+   "nombre": "Arepa con calentado",
+   "sin": "arepa rellena de carne, huevo, plátano y arroz",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "desayuno",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Prepara 8 arepas para rellenar (harina precocida, 2 ½ tazas de agua, aceite y sal) y ásalas en la plancha.",
+    "Sofríe la cebolla larga, el tomate y el ajo con comino 5 minutos, agrega la carne molida desgranándola y cocina 15 minutos.",
+    "Pica los huevos duros y súmalos.",
+    "Fríe el plátano maduro en tajadas, pícalo y mézclalo con la carne y el arroz del día anterior; calienta.",
+    "Rellena las arepas. Admite frijoles del día anterior. (Se cuenta el aceite que absorbe el plátano.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Plancha para las arepas y sartén para el relleno.",
+    "anafe": "Potencia media.",
+    "freidora_aire": "Arepas a 190 °C, 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09277",
+     "nombre": "Plátano macho",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20045",
+     "nombre": "Arroz blanco cocido",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1189,
+   "racion_g": 149,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 321,
+    "carbohidratos_g": 42.5,
+    "proteinas_g": 9.6,
+    "grasas_g": 13.3,
+    "fibra_g": 2.4,
+    "sodio_mg": 190
+   },
+   "macros_100g": {
+    "kcal": 216,
+    "carbohidratos_g": 28.6,
+    "proteinas_g": 6.4,
+    "grasas_g": 8.9,
+    "fibra_g": 1.6,
+    "sodio_mg": 128
+   },
+   "alergenos": [
+    "huevo"
+   ]
+  },
+  {
+   "id": "CO17",
+   "nombre": "Arepa con chicharrón y salsa criolla",
+   "sin": "arepa rellena de chicharrón casero",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "snack"
+   ],
+   "pasos": [
+    "Prepara 8 arepas para rellenar (harina precocida, 2 ½ tazas de agua, aceite y sal) y ásalas en la plancha.",
+    "Corta el tocino carnudo en cubos y déjalo 15 minutos en un litro de agua con sal y bicarbonato; escúrrelo, sécalo y sálalo.",
+    "Cocínalo en una taza de agua caliente a fuego medio: el agua se seca, suelta la grasa y se tuesta en ella; escúrrelo.",
+    "Mezcla cebolla, tomate, cilantro, ajo, aceite, vinagre y ají para la salsa criolla.",
+    "Rellena las arepas con el chicharrón y sirve con la salsa. (El tocino pierde buena parte de la grasa al tostarse: la ficha la cuenta toda, es un máximo.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Plancha para las arepas y sartén para el relleno.",
+    "anafe": "Potencia media.",
+    "freidora_aire": "Arepas a 190 °C, 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1510,
+   "racion_g": 189,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 850,
+    "carbohidratos_g": 29.0,
+    "proteinas_g": 47.1,
+    "grasas_g": 59.8,
+    "fibra_g": 1.6,
+    "sodio_mg": 3036
+   },
+   "macros_100g": {
+    "kcal": 451,
+    "carbohidratos_g": 15.4,
+    "proteinas_g": 25.0,
+    "grasas_g": 31.7,
+    "fibra_g": 0.9,
+    "sodio_mg": 1609
+   },
+   "alergenos": []
+  },
+  {
+   "id": "CO18",
+   "nombre": "Arepa con frijoles y carne molida",
+   "sin": "arepa rellena de frijoles rojos",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Prepara 8 arepas para rellenar (harina precocida, 2 ½ tazas de agua, aceite y sal) y ásalas en la plancha.",
+    "En olla a presión sofríe en aceite cebolla, pimentón, tomate, cebolla larga y ajo; suma comino, sal y pimienta.",
+    "Agrega los frijoles remojados desde la víspera (con bicarbonato) escurridos y 1 litro de agua y cocina 30 a 40 minutos.",
+    "Aparte sofríe las mismas verduras, agrega pasta de tomate, laurel, tomillo y comino y la carne molida 20 minutos.",
+    "Rellena las arepas con frijoles y carne. (Frijol rojo calculado como frijol pinto.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Plancha para las arepas y sartén para el relleno.",
+    "anafe": "Potencia media.",
+    "freidora_aire": "Arepas a 190 °C, 12 minutos.",
+    "olla_presion": "Frijoles 30 a 40 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "frijol bayo seco",
+     "gramos": 250.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 41.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11546",
+     "nombre": "Extracto de tomate",
+     "gramos": 32.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1770,
+   "racion_g": 221,
+   "macros_con_base_complementaria": [
+    "frijol bayo seco",
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 542,
+    "carbohidratos_g": 51.2,
+    "proteinas_g": 22.5,
+    "grasas_g": 28.0,
+    "fibra_g": 7.6,
+    "sodio_mg": 297
+   },
+   "macros_100g": {
+    "kcal": 245,
+    "carbohidratos_g": 23.1,
+    "proteinas_g": 10.2,
+    "grasas_g": 12.7,
+    "fibra_g": 3.4,
+    "sodio_mg": 134
+   },
+   "alergenos": []
+  },
+  {
+   "id": "CO19",
+   "nombre": "Arepa con huevos, mazorca y hogao",
+   "sin": "arepa de huevos pericos con maíz",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "desayuno",
+    "cena"
+   ],
+   "pasos": [
+    "Prepara 8 arepas para rellenar (harina precocida, 2 ½ tazas de agua, aceite y sal) y ásalas en la plancha.",
+    "Revuelve los huevos batidos con la mazorca cocida en mantequilla y sala.",
+    "Haz un hogao con la cebolla larga y el tomate en aceite, que quede jugoso.",
+    "Rellena las arepas con los huevos, el hogao y queso campesino rallado."
+   ],
+   "variantes": {
+    "cocina_gas": "Plancha para las arepas y sartén para el relleno.",
+    "anafe": "Potencia media.",
+    "freidora_aire": "Arepas a 190 °C, 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11168",
+     "nombre": "Choclo cocido",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1398,
+   "racion_g": 175,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 362,
+    "carbohidratos_g": 32.7,
+    "proteinas_g": 15.3,
+    "grasas_g": 19.6,
+    "fibra_g": 2.3,
+    "sodio_mg": 468
+   },
+   "macros_100g": {
+    "kcal": 207,
+    "carbohidratos_g": 18.7,
+    "proteinas_g": 8.7,
+    "grasas_g": 11.2,
+    "fibra_g": 1.3,
+    "sodio_mg": 268
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "CO20",
+   "nombre": "Arepa con chorizo y maíz",
+   "sin": "arepa rellena de chorizo, hogao y queso",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "desayuno"
+   ],
+   "pasos": [
+    "Prepara 8 arepas para rellenar (harina precocida, 2 ½ tazas de agua, aceite y sal) y ásalas en la plancha.",
+    "Cocina las salchichas o chorizos en mantequilla hasta que estén bien hechos.",
+    "Haz un hogao con cebolla larga y tomate en aceite y suma los chorizos y el maíz cocido.",
+    "Rellena las arepas y agrega queso doble crema rallado. (12 chorizos de unos 50 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Plancha para las arepas y sartén para el relleno.",
+    "anafe": "Potencia media.",
+    "freidora_aire": "Arepas a 190 °C, 12 minutos.",
+    "parrilla": "Chorizos a la brasa."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07019",
+     "nombre": "Chorizo",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11168",
+     "nombre": "Choclo cocido",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01026",
+     "nombre": "Queso mozzarella",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1697,
+   "racion_g": 212,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 644,
+    "carbohidratos_g": 36.1,
+    "proteinas_g": 28.8,
+    "grasas_g": 43.3,
+    "fibra_g": 2.6,
+    "sodio_mg": 1236
+   },
+   "macros_100g": {
+    "kcal": 303,
+    "carbohidratos_g": 17.0,
+    "proteinas_g": 13.6,
+    "grasas_g": 20.4,
+    "fibra_g": 1.2,
+    "sodio_mg": 583
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "CO21",
+   "nombre": "Arepa marinera",
+   "sin": "arepa rellena de calamar y camarón",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Prepara 8 arepas para rellenar (harina precocida, 2 ½ tazas de agua, aceite y sal) y ásalas en la plancha.",
+    "Sofríe en aceite de oliva y mantequilla la cebolla, el ajo y el pimentón 5 minutos y luego el tomate 5 más.",
+    "Agrega el vino, el orégano, el perejil y el cilantro.",
+    "Suma los calamares en ruedas 8 minutos y los camarones 3 minutos; ajusta sal y pimienta.",
+    "Rellena las arepas y sirve enseguida."
+   ],
+   "variantes": {
+    "cocina_gas": "Plancha para las arepas y sartén para el relleno.",
+    "anafe": "Potencia media.",
+    "freidora_aire": "Arepas a 190 °C, 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 75.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15175",
+     "nombre": "Calamar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15270",
+     "nombre": "Camarones",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1202,
+   "racion_g": 150,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 252,
+    "carbohidratos_g": 29.6,
+    "proteinas_g": 11.7,
+    "grasas_g": 9.0,
+    "fibra_g": 2.0,
+    "sodio_mg": 214
+   },
+   "macros_100g": {
+    "kcal": 168,
+    "carbohidratos_g": 19.7,
+    "proteinas_g": 7.8,
+    "grasas_g": 6.0,
+    "fibra_g": 1.3,
+    "sodio_mg": 143
+   },
+   "alergenos": [
+    "leche",
+    "mariscos"
+   ]
+  },
+  {
+   "id": "CO22",
+   "nombre": "Arepa llanera de carne, aguacate y queso",
+   "sin": "relleno llanero",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO",
+    "VE"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Prepara 8 arepas para rellenar (harina precocida, 2 ½ tazas de agua, aceite y sal) y ásalas en la plancha.",
+    "Corta los tomates en rebanadas finas y sálalos; corta el aguacate y báñalo con limón y sal.",
+    "Corta el queso blanco en rebanadas gruesas o rállalo grueso.",
+    "Sazona la carne en tiras con salsa para carnes, salsa inglesa, sal y pimienta y saltéala en el aceite.",
+    "Rellena con tomate, aguacate, queso y carne. (Las salsas de carne se calculan como salsa de soja.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Plancha para las arepas y sartén para el relleno.",
+    "anafe": "Potencia media.",
+    "freidora_aire": "Arepas a 190 °C, 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09037",
+     "nombre": "Palta",
+     "gramos": 340.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23611",
+     "nombre": "Bife de chorizo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16123",
+     "nombre": "Salsa de soja",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2032,
+   "racion_g": 254,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 482,
+    "carbohidratos_g": 33.2,
+    "proteinas_g": 25.5,
+    "grasas_g": 28.5,
+    "fibra_g": 4.9,
+    "sodio_mg": 620
+   },
+   "macros_100g": {
+    "kcal": 190,
+    "carbohidratos_g": 13.1,
+    "proteinas_g": 10.0,
+    "grasas_g": 11.2,
+    "fibra_g": 1.9,
+    "sodio_mg": 244
+   },
+   "alergenos": [
+    "leche",
+    "gluten",
+    "soja"
+   ]
+  },
+  {
+   "id": "VE240",
+   "nombre": "Caraotas negras con chorizo para arepas",
+   "sin": "relleno de caraotas",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "VE",
+    "CO"
+   ],
+   "tipo": [
+    "desayuno",
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "En olla a presión sofríe en aceite la cebolla, el pimentón, el ají y el ajo 5 minutos; agrega comino y cilantro.",
+    "Suma las caraotas remojadas desde la víspera, escurridas, y 1 litro de agua; cocina 30 a 40 minutos.",
+    "Saltea el chorizo en aceite de oliva, agrégalo y cocina destapado 10 minutos.",
+    "Úsalas para rellenar arepas. (Ficha solo del relleno.)"
+   ],
+   "variantes": {
+    "olla_presion": "30 a 40 minutos.",
+    "cocina_gas": "Olla común, 1 hora y media con caraotas remojadas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 75.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "ají dulce",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "caraotas negras secas",
+     "gramos": 250.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07019",
+     "nombre": "Chorizo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 754,
+   "racion_g": 94,
+   "macros_con_base_complementaria": [
+    "ají dulce",
+    "caraotas negras secas"
+   ],
+   "macros_racion": {
+    "kcal": 340,
+    "carbohidratos_g": 22.2,
+    "proteinas_g": 11.6,
+    "grasas_g": 23.2,
+    "fibra_g": 5.4,
+    "sodio_mg": 380
+   },
+   "macros_100g": {
+    "kcal": 361,
+    "carbohidratos_g": 23.5,
+    "proteinas_g": 12.4,
+    "grasas_g": 24.7,
+    "fibra_g": 5.8,
+    "sodio_mg": 404
+   },
+   "alergenos": []
+  },
+  {
+   "id": "CO23",
+   "nombre": "Bollo limpio",
+   "sin": "bollo de maíz en hoja (Caribe colombiano)",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "desayuno",
+    "almuerzo",
+    "guarnicion"
+   ],
+   "pasos": [
+    "Mezcla 3 tazas de agua con sal y la harina precocida blanca; amasa 10 minutos y deja reposar 5.",
+    "Pon porciones de masa en hojas de mazorca limpias, cubre con otra hoja, dobla los extremos y amarra.",
+    "Cocina los bollos en agua hirviendo con sal 25 a 30 minutos."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla con agua hirviendo o vaporera.",
+    "olla_presion": "Tamales en olla a presión con rejilla, 40 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 263,
+   "racion_g": 33,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 113,
+    "carbohidratos_g": 25.7,
+    "proteinas_g": 2.2,
+    "grasas_g": 0.5,
+    "fibra_g": 1.3,
+    "sodio_mg": 148
+   },
+   "macros_100g": {
+    "kcal": 343,
+    "carbohidratos_g": 78.1,
+    "proteinas_g": 6.8,
+    "grasas_g": 1.5,
+    "fibra_g": 3.9,
+    "sodio_mg": 449
+   },
+   "alergenos": []
+  },
+  {
+   "id": "CO24",
+   "nombre": "Bollo de mazorca casero",
+   "sin": "bollo de choclo en hoja",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Licúa el choclo con 1 taza de agua y mézclalo con la mantequilla, la harina precocida y el azúcar; deja reposar 10 minutos.",
+    "Envuelve porciones en hojas de mazorca y amarra por los dos extremos.",
+    "Cocina en agua hirviendo con sal 25 a 30 minutos. (Versión casera de la mezcla de maíz dulce de marca.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla con agua hirviendo o vaporera.",
+    "olla_presion": "Tamales en olla a presión con rejilla, 40 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11167",
+     "nombre": "Choclo",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 120.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 570,
+   "racion_g": 71,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 130,
+    "carbohidratos_g": 23.7,
+    "proteinas_g": 2.7,
+    "grasas_g": 3.8,
+    "fibra_g": 1.6,
+    "sodio_mg": 128
+   },
+   "macros_100g": {
+    "kcal": 182,
+    "carbohidratos_g": 33.3,
+    "proteinas_g": 3.8,
+    "grasas_g": 5.3,
+    "fibra_g": 2.2,
+    "sodio_mg": 180
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "CO25",
+   "nombre": "Pan de maíz",
+   "sin": "pan de harina precocida y trigo",
+   "cat": "preparado",
+   "rac": 18,
+   "pais": [
+    "CO",
+    "VE"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Activa la levadura con media taza de agua tibia y el azúcar 10 minutos.",
+    "Mezcla las harinas, la sal y la panela; agrega la levadura, la mantequilla y 4 tazas de agua caliente y amasa 10 minutos.",
+    "Deja fermentar 45 minutos tapada, desgasifica, divide en 3 bolas y deja levar 40 minutos más.",
+    "Pinta con las yemas y la leche y hornea unos 30 minutos hasta dorar."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 30 minutos.",
+    "horno_gas": "Fuego moderado, 35 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 18.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 390.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 18.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "papelón",
+     "gramos": 25.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 42.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01125",
+     "nombre": "Yema de huevo",
+     "gramos": 36.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 946,
+   "racion_g": 53,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida",
+    "papelón"
+   ],
+   "macros_racion": {
+    "kcal": 183,
+    "carbohidratos_g": 34.9,
+    "proteinas_g": 4.4,
+    "grasas_g": 3.1,
+    "fibra_g": 1.7,
+    "sodio_mg": 407
+   },
+   "macros_100g": {
+    "kcal": 349,
+    "carbohidratos_g": 66.4,
+    "proteinas_g": 8.3,
+    "grasas_g": 5.9,
+    "fibra_g": 3.1,
+    "sodio_mg": 775
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "CO26",
+   "nombre": "Tamal santafereño",
+   "sin": "tamal bogotano de pollo, cerdo y longaniza",
+   "cat": "preparado",
+   "rac": 15,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "desayuno",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Sofríe en la mantequilla la cebolla larga y el tomate con sal y pimienta 15 minutos; fuera del fuego suma el pollo, la longaniza y la costilla picados, las arvejas y los garbanzos.",
+    "Mezcla 1 ½ litros de agua con la manteca derretida y sal, agrega la harina amarilla y amasa 5 minutos; une con las carnes.",
+    "Pon porciones en hojas de plátano soasadas y aceitadas, cierra y amarra bien.",
+    "Cocina en agua hirviendo, con hojas en el fondo, 1 hora y media a 2 horas. (Pollo y costilla contados sin hueso.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla con agua hirviendo o vaporera.",
+    "olla_presion": "Tamales en olla a presión con rejilla, 40 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "05094",
+     "nombre": "Muslo de pollo con piel",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07019",
+     "nombre": "Chorizo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10089",
+     "nombre": "Costillas de cerdo",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11305",
+     "nombre": "Arvejas cocidas",
+     "gramos": 320.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16057",
+     "nombre": "Garbanzos cocidos",
+     "gramos": 330.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04002",
+     "nombre": "Grasa de cerdo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 1000.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3470,
+   "racion_g": 231,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 605,
+    "carbohidratos_g": 64.6,
+    "proteinas_g": 24.5,
+    "grasas_g": 28.2,
+    "fibra_g": 6.2,
+    "sodio_mg": 673
+   },
+   "macros_100g": {
+    "kcal": 261,
+    "carbohidratos_g": 27.9,
+    "proteinas_g": 10.6,
+    "grasas_g": 12.2,
+    "fibra_g": 2.7,
+    "sodio_mg": 291
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "CO27",
+   "nombre": "Tamal de pipián",
+   "sin": "tamal caucano de papa y maní",
+   "cat": "preparado",
+   "rac": 16,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "desayuno",
+    "almuerzo",
+    "snack"
+   ],
+   "pasos": [
+    "Sofríe en aceite la cebolla larga, el tomate y el ajo con comino; agrega el chorizo y el cerdo picados y cocina hasta que estén suaves.",
+    "Suma la papa criolla picadita y 2 tazas de agua y cocina hasta que se seque pero quede jugoso; agrega el maní picado y el pimentón.",
+    "Amasa la harina amarilla con el caldo de costilla 5 minutos.",
+    "Sobre hojas de plátano engrasadas extiende una lámina de masa, pon el guiso, cierra en sobre, amarra y cocina al vapor 30 minutos."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla con agua hirviendo o vaporera.",
+    "olla_presion": "Tamales en olla a presión con rejilla, 40 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07019",
+     "nombre": "Chorizo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10060",
+     "nombre": "Lomo de cerdo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16090",
+     "nombre": "Maní tostado",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 1300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 520.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3122,
+   "racion_g": 195,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 293,
+    "carbohidratos_g": 33.7,
+    "proteinas_g": 12.8,
+    "grasas_g": 12.5,
+    "fibra_g": 2.8,
+    "sodio_mg": 685
+   },
+   "macros_100g": {
+    "kcal": 150,
+    "carbohidratos_g": 17.3,
+    "proteinas_g": 6.6,
+    "grasas_g": 6.4,
+    "fibra_g": 1.4,
+    "sodio_mg": 351
+   },
+   "alergenos": [
+    "maní"
+   ]
+  },
+  {
+   "id": "CO28",
+   "nombre": "Envueltos de mazorca caseros",
+   "sin": "envuelto de choclo con queso",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla la leche, la mantequilla derretida, los huevos y el queso blanco rallado.",
+    "Incorpora de a poco el choclo licuado con la harina precocida y el azúcar; reposa 5 minutos.",
+    "Pon 2 cucharadas en cada hoja de mazorca, dobla y amarra.",
+    "Cocina al vapor 1 hora sin que toquen el agua. (Versión casera de la mezcla de maíz dulce de marca.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Vaporera tapada, reponiendo agua."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 735.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 225.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11167",
+     "nombre": "Choclo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 180.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2400,
+   "racion_g": 200,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 427,
+    "carbohidratos_g": 29.0,
+    "proteinas_g": 14.1,
+    "grasas_g": 29.5,
+    "fibra_g": 1.4,
+    "sodio_mg": 491
+   },
+   "macros_100g": {
+    "kcal": 214,
+    "carbohidratos_g": 14.5,
+    "proteinas_g": 7.1,
+    "grasas_g": 14.7,
+    "fibra_g": 0.7,
+    "sodio_mg": 245
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
    "id": "CU01",
    "nombre": "Congrí",
    "sin": "moros y cristianos,arroz moro,arroz congrí",
@@ -127714,6 +129679,18 @@
     }
    },
    {
+    "id": "16123",
+    "nombre": "Salsa de soja",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 53.0,
+     "carbohidratos_g": 4.9,
+     "proteinas_g": 8.1,
+     "grasas_g": 0.6
+    }
+   },
+   {
     "id": "06931",
     "nombre": "Salsa de tomate para pasta",
     "categoria": "condimento",
@@ -131860,6 +133837,18 @@
   ],
   "CO": [
    {
+    "id": "05094",
+    "nombre": "Muslo de pollo con piel",
+    "categoria": "ave",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 232.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 23.3,
+     "grasas_g": 14.7
+    }
+   },
+   {
     "id": "05062",
     "nombre": "Pechuga de pollo cruda",
     "categoria": "ave",
@@ -131869,6 +133858,126 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 22.5,
      "grasas_g": 2.6
+    }
+   },
+   {
+    "id": "09152",
+    "nombre": "Jugo de limón",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 22.0,
+     "carbohidratos_g": 6.9,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "14106",
+    "nombre": "Vino blanco",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 82.0,
+     "carbohidratos_g": 2.6,
+     "proteinas_g": 0.1,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "23611",
+    "nombre": "Bife de chorizo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 131.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 22.1,
+     "grasas_g": 4.1
+    }
+   },
+   {
+    "id": "23562",
+    "nombre": "Carne picada magra",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 176.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 20.0,
+     "grasas_g": 10.0
+    }
+   },
+   {
+    "id": "07019",
+    "nombre": "Chorizo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 455.0,
+     "carbohidratos_g": 1.9,
+     "proteinas_g": 24.1,
+     "grasas_g": 38.3
+    }
+   },
+   {
+    "id": "10089",
+    "nombre": "Costillas de cerdo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 397.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 29.1,
+     "grasas_g": 30.3
+    }
+   },
+   {
+    "id": "10060",
+    "nombre": "Lomo de cerdo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 109.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 20.9,
+     "grasas_g": 2.2
+    }
+   },
+   {
+    "id": "10860",
+    "nombre": "Panceta",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 548.0,
+     "carbohidratos_g": 1.4,
+     "proteinas_g": 35.7,
+     "grasas_g": 43.3
+    }
+   },
+   {
+    "id": "20045",
+    "nombre": "Arroz blanco cocido",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 130.0,
+     "carbohidratos_g": 28.2,
+     "proteinas_g": 2.7,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "20081",
+    "nombre": "Harina de trigo",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 364.0,
+     "carbohidratos_g": 76.3,
+     "proteinas_g": 10.3,
+     "grasas_g": 1.0
     }
    },
    {
@@ -131908,12 +134017,96 @@
     }
    },
    {
+    "id": "02004",
+    "nombre": "Hojas de laurel",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 313.0,
+     "carbohidratos_g": 75.0,
+     "proteinas_g": 7.6,
+     "grasas_g": 8.4
+    }
+   },
+   {
+    "id": "18376",
+    "nombre": "Levadura seca de panadería",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 325.0,
+     "carbohidratos_g": 41.2,
+     "proteinas_g": 40.4,
+     "grasas_g": 7.6
+    }
+   },
+   {
+    "id": "02027",
+    "nombre": "Orégano",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 265.0,
+     "carbohidratos_g": 68.9,
+     "proteinas_g": 9.0,
+     "grasas_g": 4.3
+    }
+   },
+   {
+    "id": "02028",
+    "nombre": "Pimentón",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 282.0,
+     "carbohidratos_g": 54.0,
+     "proteinas_g": 14.1,
+     "grasas_g": 12.9
+    }
+   },
+   {
     "id": "02047",
     "nombre": "Sal",
     "categoria": "condimento",
     "fuente": "USDA",
     "por_100g": {
      "kcal": 0.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "16123",
+    "nombre": "Salsa de soja",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 53.0,
+     "carbohidratos_g": 4.9,
+     "proteinas_g": 8.1,
+     "grasas_g": 0.6
+    }
+   },
+   {
+    "id": "02042",
+    "nombre": "Tomillo seco",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 276.0,
+     "carbohidratos_g": 63.9,
+     "proteinas_g": 9.1,
+     "grasas_g": 7.4
+    }
+   },
+   {
+    "id": "02053",
+    "nombre": "Vinagre",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 18.0,
      "carbohidratos_g": 0.0,
      "proteinas_g": 0.0,
      "grasas_g": 0.0
@@ -131944,8 +134137,32 @@
     }
    },
    {
+    "id": "09277",
+    "nombre": "Plátano macho",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 122.0,
+     "carbohidratos_g": 31.9,
+     "proteinas_g": 1.3,
+     "grasas_g": 0.4
+    }
+   },
+   {
     "id": "04060",
     "nombre": "Aceite de girasol",
+    "categoria": "grasa",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 884.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 100.0
+    }
+   },
+   {
+    "id": "04053",
+    "nombre": "Aceite de oliva",
     "categoria": "grasa",
     "fuente": "USDA",
     "por_100g": {
@@ -131977,6 +134194,18 @@
      "carbohidratos_g": 0.7,
      "proteinas_g": 12.6,
      "grasas_g": 9.5
+    }
+   },
+   {
+    "id": "01125",
+    "nombre": "Yema de huevo",
+    "categoria": "huevo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 322.0,
+     "carbohidratos_g": 3.6,
+     "proteinas_g": 15.9,
+     "grasas_g": 26.5
     }
    },
    {
@@ -132040,6 +134269,66 @@
     }
    },
    {
+    "id": "16057",
+    "nombre": "Garbanzos cocidos",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 164.0,
+     "carbohidratos_g": 27.4,
+     "proteinas_g": 8.9,
+     "grasas_g": 2.6
+    }
+   },
+   {
+    "id": "16090",
+    "nombre": "Maní tostado",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 587.0,
+     "carbohidratos_g": 21.3,
+     "proteinas_g": 24.4,
+     "grasas_g": 49.7
+    }
+   },
+   {
+    "id": "15121",
+    "nombre": "Atún en agua",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 86.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 19.4,
+     "grasas_g": 1.0
+    }
+   },
+   {
+    "id": "15175",
+    "nombre": "Calamar",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 92.0,
+     "carbohidratos_g": 3.1,
+     "proteinas_g": 15.6,
+     "grasas_g": 1.4
+    }
+   },
+   {
+    "id": "15270",
+    "nombre": "Camarones",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 85.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 20.1,
+     "grasas_g": 0.5
+    }
+   },
+   {
     "id": "06008",
     "nombre": "Caldo de carne",
     "categoria": "preparado",
@@ -132061,6 +134350,18 @@
      "carbohidratos_g": 33.1,
      "proteinas_g": 6.4,
      "grasas_g": 0.5
+    }
+   },
+   {
+    "id": "11305",
+    "nombre": "Arvejas cocidas",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 84.0,
+     "carbohidratos_g": 15.6,
+     "proteinas_g": 5.4,
+     "grasas_g": 0.2
     }
    },
    {
@@ -132088,6 +134389,18 @@
     }
    },
    {
+    "id": "11260",
+    "nombre": "Champiñones",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 22.0,
+     "carbohidratos_g": 3.3,
+     "proteinas_g": 3.1,
+     "grasas_g": 0.3
+    }
+   },
+   {
     "id": "11167",
     "nombre": "Choclo",
     "categoria": "verdura",
@@ -132100,6 +134413,18 @@
     }
    },
    {
+    "id": "11168",
+    "nombre": "Choclo cocido",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 96.0,
+     "carbohidratos_g": 21.0,
+     "proteinas_g": 3.4,
+     "grasas_g": 1.5
+    }
+   },
+   {
     "id": "11165",
     "nombre": "Cilantro",
     "categoria": "verdura",
@@ -132108,6 +134433,18 @@
      "kcal": 23.0,
      "carbohidratos_g": 3.7,
      "proteinas_g": 2.1,
+     "grasas_g": 0.5
+    }
+   },
+   {
+    "id": "11546",
+    "nombre": "Extracto de tomate",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 82.0,
+     "carbohidratos_g": 18.9,
+     "proteinas_g": 4.3,
      "grasas_g": 0.5
     }
    },
@@ -132124,6 +134461,18 @@
     }
    },
    {
+    "id": "11821",
+    "nombre": "Morrón rojo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 31.0,
+     "carbohidratos_g": 6.0,
+     "proteinas_g": 1.0,
+     "grasas_g": 0.3
+    }
+   },
+   {
     "id": "11352",
     "nombre": "Papa",
     "categoria": "verdura",
@@ -132133,6 +134482,18 @@
      "carbohidratos_g": 17.5,
      "proteinas_g": 2.0,
      "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11297",
+    "nombre": "Perejil",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 36.0,
+     "carbohidratos_g": 6.3,
+     "proteinas_g": 3.0,
+     "grasas_g": 0.8
     }
    },
    {
@@ -132254,6 +134615,7 @@
     "VE207",
     "VE209",
     "VE229",
+    "VE240",
     "VE71",
     "VE73",
     "VE75",
@@ -132445,7 +134807,8 @@
   {
    "nombre": "caraotas negras secas",
    "recetas": [
-    "UY169"
+    "UY169",
+    "VE240"
    ],
    "por_100g": {
     "kcal": 341.0,
@@ -132869,6 +135232,7 @@
   {
    "nombre": "frijol bayo seco",
    "recetas": [
+    "CO18",
     "CO2",
     "VE100",
     "VE103",
@@ -133022,7 +135386,23 @@
     "CO10",
     "CO11",
     "CO12",
+    "CO13",
+    "CO14",
+    "CO15",
+    "CO16",
+    "CO17",
+    "CO18",
+    "CO19",
     "CO2",
+    "CO20",
+    "CO21",
+    "CO22",
+    "CO23",
+    "CO24",
+    "CO25",
+    "CO26",
+    "CO27",
+    "CO28",
     "CO3",
     "CO4",
     "CO5",
@@ -133529,6 +135909,7 @@
    "nombre": "papelón",
    "recetas": [
     "CO1",
+    "CO25",
     "CO3",
     "VE100",
     "VE116",
@@ -133763,6 +136144,7 @@
    "nombre": "queso blanco duro (llanero)",
    "recetas": [
     "CO11",
+    "CO13",
     "VE231",
     "VE97",
     "VE99"
