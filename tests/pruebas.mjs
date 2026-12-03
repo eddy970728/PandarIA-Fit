@@ -1118,6 +1118,9 @@ if (fs.existsSync(COPIA07)) {
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./rutina-archivar.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:120000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('1.12: archivar una rutina ya eliminada (dos avisos abiertos) no da error', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
+  // 1.12 · mantener el dedo sobre un texto no lo selecciona en la app; los campos y los códigos para copiar sí
+  { const h=fs.readFileSync(new URL('../www/index.html', import.meta.url),'utf8');
+    comprobar('1.12: en la app, mantener el dedo sobre un texto no lo selecciona (salvo campos de texto y códigos para copiar)', /html\.native-ios body,html\.native-android body\{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none\}/.test(h) && /html\.native-ios :is\(input,textarea,\[contenteditable=true\]\)[^{]*\{-webkit-user-select:text;user-select:text/.test(h) && /\.codebox\{[^}]*user-select:all/.test(h)); }
   // 1.11 · música de PandarIA
   { const L=JSON.parse(fs.readFileSync(new URL('../www/musica/t0/lista.json', import.meta.url),'utf8')).canciones;
     const faltan=L.filter(x=>!fs.existsSync(new URL('../www/'+x.f, import.meta.url))).map(x=>x.f);
