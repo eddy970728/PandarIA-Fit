@@ -8818,6 +8818,1184 @@
    ]
   },
   {
+   "id": "CO29",
+   "nombre": "Mute santandereano",
+   "sin": "sopa espesa de mote con carnes y callo",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "almuerzo"
+   ],
+   "pasos": [
+    "Cocina el mondongo (callo) en olla a presión hasta que esté tierno.",
+    "En 4 litros de agua cocina con ajo, cebolla, perejil y zanahoria el cerdo y la costilla de res hasta ablandar; retira las carnes.",
+    "En unos 3 litros de ese caldo cocina la papa criolla, la arveja, la auyama, el mote y el repollo; espesa con la harina amarilla revolviendo.",
+    "Suma las carnes y el callo 10 minutos, ajusta la sal y sirve con hogao y cilantro. (La pata de res del libro no está en la base: se omite; costilla contada sin hueso.)"
+   ],
+   "variantes": {
+    "olla_presion": "Callo 40 minutos, carnes 30.",
+    "fogon": "Olla grande a leña, varias horas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10060",
+     "nombre": "Lomo de cerdo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23611",
+     "nombre": "Bife de chorizo",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11305",
+     "nombre": "Arvejas cocidas",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11485",
+     "nombre": "Zapallo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "maíz pelado (mote)",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11109",
+     "nombre": "Repollo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 100.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "23640",
+     "nombre": "Mondongo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 4848,
+   "racion_g": 404,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida",
+    "maíz pelado (mote)"
+   ],
+   "macros_racion": {
+    "kcal": 346,
+    "carbohidratos_g": 33.8,
+    "proteinas_g": 35.7,
+    "grasas_g": 7.4,
+    "fibra_g": 5.5,
+    "sodio_mg": 601
+   },
+   "macros_100g": {
+    "kcal": 86,
+    "carbohidratos_g": 8.4,
+    "proteinas_g": 8.8,
+    "grasas_g": 1.8,
+    "fibra_g": 1.3,
+    "sodio_mg": 149
+   },
+   "alergenos": []
+  },
+  {
+   "id": "CO30",
+   "nombre": "Tamal tolimense",
+   "sin": "tamal de pollo, cerdo, arroz y huevo",
+   "cat": "preparado",
+   "rac": 16,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "desayuno",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Adoba los perniles de pollo con sal, pimienta y comino.",
+    "Cocina el tocino sin cuero y la costilla en 3 litros de agua con hojas de cebolla 20 minutos; reserva el caldo.",
+    "Fríe el cuero del tocino; con la mitad de la grasa sofríe achiote, cebolla larga y ajo y suma arroz y arvejas.",
+    "Amasa la harina amarilla con 1 ½ litros de caldo, une con el arroz y reposa 30 minutos tapada.",
+    "Sobre hojas de plátano engrasadas pon masa, carnes, zanahoria, papa y medio huevo duro; cubre con masa, cierra, amarra y cocina a fuego medio-bajo 3 horas. (Pollo y costilla sin hueso; el tocino cuenta como máximo de grasa.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande tapada, 3 horas.",
+    "olla_presion": "Con rejilla, 1 hora.",
+    "fogon": "Olla a leña, 3 horas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "05094",
+     "nombre": "Muslo de pollo con piel",
+     "gramos": 1200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10089",
+     "nombre": "Costillas de cerdo",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20045",
+     "nombre": "Arroz blanco cocido",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11305",
+     "nombre": "Arvejas cocidas",
+     "gramos": 320.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 1000.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 5149,
+   "racion_g": 322,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 838,
+    "carbohidratos_g": 65.3,
+    "proteinas_g": 50.7,
+    "grasas_g": 41.1,
+    "fibra_g": 5.0,
+    "sodio_mg": 1206
+   },
+   "macros_100g": {
+    "kcal": 260,
+    "carbohidratos_g": 20.3,
+    "proteinas_g": 15.7,
+    "grasas_g": 12.8,
+    "fibra_g": 1.5,
+    "sodio_mg": 375
+   },
+   "alergenos": [
+    "huevo"
+   ]
+  },
+  {
+   "id": "CO31",
+   "nombre": "Empanadas colombianas de carne",
+   "sin": "empanada frita de maíz con carne y papa",
+   "cat": "preparado",
+   "rac": 24,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "snack",
+    "almuerzo",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla 2 ½ tazas de agua, aceite, panela y sal; agrega la harina amarilla, amasa 5 minutos y reposa 5.",
+    "Sofríe cebolla larga, tomate y ajo con comino, suma la carne picada fina 5 minutos, luego la papa picada y 2 tazas de agua; cocina hasta que se seque y quede jugoso.",
+    "Aplasta bolitas de masa sobre plástico aceitado, rellena, cierra y recorta con un pocillo.",
+    "Fríe en abundante aceite caliente hasta dorar. (Aceite absorbido calculado.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén honda con aceite caliente.",
+    "freidora_aire": "Pinceladas de aceite, 190 °C, 12 a 15 minutos (menos grasa).",
+    "horno_electrico": "200 °C, 20 minutos, pinceladas de aceite."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "papelón",
+     "gramos": 12.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1600,
+   "racion_g": 67,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida",
+    "papelón"
+   ],
+   "macros_racion": {
+    "kcal": 159,
+    "carbohidratos_g": 13.0,
+    "proteinas_g": 5.4,
+    "grasas_g": 9.7,
+    "fibra_g": 1.0,
+    "sodio_mg": 113
+   },
+   "macros_100g": {
+    "kcal": 239,
+    "carbohidratos_g": 19.6,
+    "proteinas_g": 8.1,
+    "grasas_g": 14.5,
+    "fibra_g": 1.5,
+    "sodio_mg": 170
+   },
+   "alergenos": []
+  },
+  {
+   "id": "CO32",
+   "nombre": "Empanadas de pipián",
+   "sin": "empanada frita de papa criolla y maní",
+   "cat": "preparado",
+   "rac": 24,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "snack",
+    "merienda"
+   ],
+   "pasos": [
+    "Prepara la masa como para las empanadas de carne (agua, aceite, panela, sal y harina amarilla).",
+    "Sofríe cebolla larga, tomate y ajo con comino; suma la papa criolla picada y 2 tazas de agua y cocina hasta que se seque; agrega el maní picado y el pimentón.",
+    "Arma las empanadas sobre plástico aceitado y fríelas hasta dorar.",
+    "Se acompañan con ají de maní."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén honda con aceite caliente.",
+    "freidora_aire": "Pinceladas de aceite, 190 °C, 12 a 15 minutos (menos grasa).",
+    "horno_electrico": "200 °C, 20 minutos, pinceladas de aceite."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "papelón",
+     "gramos": 12.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16090",
+     "nombre": "Maní tostado",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 130.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1204,
+   "racion_g": 50,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida",
+    "papelón"
+   ],
+   "macros_racion": {
+    "kcal": 145,
+    "carbohidratos_g": 14.2,
+    "proteinas_g": 2.5,
+    "grasas_g": 9.3,
+    "fibra_g": 1.4,
+    "sodio_mg": 120
+   },
+   "macros_100g": {
+    "kcal": 289,
+    "carbohidratos_g": 28.3,
+    "proteinas_g": 5.0,
+    "grasas_g": 18.5,
+    "fibra_g": 2.9,
+    "sodio_mg": 240
+   },
+   "alergenos": [
+    "maní"
+   ]
+  },
+  {
+   "id": "CO33",
+   "nombre": "Natilla colombiana",
+   "sin": "natilla navideña de maíz, panela y coco",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Calienta medio litro de leche con la panela y la canela hasta disolver.",
+    "Mezcla el litro restante con 2 tazas de agua y la harina precocida blanca y viértelo en la leche caliente.",
+    "Cocina a fuego bajo revolviendo sin parar 20 a 30 minutos hasta espesar.",
+    "Agrega la mantequilla y el coco rallado, bate, vierte en molde y espolvorea canela. (Un coco seco ≈ 300 g de pulpa.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla de fondo grueso, fuego bajo.",
+    "fogon": "Paila a leña, revolviendo con mecedor."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "papelón",
+     "gramos": 300.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12104",
+     "nombre": "Coco fresco",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2414,
+   "racion_g": 201,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida",
+    "papelón"
+   ],
+   "macros_racion": {
+    "kcal": 359,
+    "carbohidratos_g": 49.9,
+    "proteinas_g": 6.5,
+    "grasas_g": 16.1,
+    "fibra_g": 3.3,
+    "sodio_mg": 93
+   },
+   "macros_100g": {
+    "kcal": 178,
+    "carbohidratos_g": 24.8,
+    "proteinas_g": 3.2,
+    "grasas_g": 8.0,
+    "fibra_g": 1.6,
+    "sodio_mg": 46
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "CO34",
+   "nombre": "Almojábanas de maíz",
+   "sin": "panecillo de queso al horno",
+   "cat": "preparado",
+   "rac": 24,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla la harina precocida con el polvo de hornear.",
+    "Agrega el queso fresco molido, la mantequilla y los huevos batidos y amasa hasta que esté lisa.",
+    "Forma 24 bolitas en bandeja engrasada.",
+    "Hornea unos 20 minutos hasta que crezcan y doren."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 minutos.",
+    "horno_gas": "Fuego moderado, 20 a 25 minutos.",
+    "freidora_aire": "170 °C, 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2257,
+   "racion_g": 94,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 298,
+    "carbohidratos_g": 18.4,
+    "proteinas_g": 13.6,
+    "grasas_g": 19.2,
+    "fibra_g": 0.8,
+    "sodio_mg": 573
+   },
+   "macros_100g": {
+    "kcal": 317,
+    "carbohidratos_g": 19.6,
+    "proteinas_g": 14.4,
+    "grasas_g": 20.4,
+    "fibra_g": 0.9,
+    "sodio_mg": 609
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "CO35",
+   "nombre": "Champús",
+   "sin": "bebida fría de maíz, piña y lulo (Valle del Cauca)",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "bebida",
+    "merienda"
+   ],
+   "pasos": [
+    "Hierve 2 litros de agua con la panela, las hojas de naranjo agrio, los clavos y la canela.",
+    "Agrega la harina precocida blanca revolviendo y cocina hasta que espese.",
+    "Deja reposar y enfriar.",
+    "Suma la piña y el lulo picados finos y sirve con hielo. (Piña ≈ 900 g de pulpa; 10 lulos ≈ 500 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego medio."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "papelón",
+     "gramos": 300.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02011",
+     "nombre": "Clavo de olor",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 130.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "09266",
+     "nombre": "Ananá",
+     "gramos": 900.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "lulo",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    }
+   ],
+   "peso_total_g": 1837,
+   "racion_g": 184,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida",
+    "lulo",
+    "papelón"
+   ],
+   "macros_racion": {
+    "kcal": 210,
+    "carbohidratos_g": 52.8,
+    "proteinas_g": 1.9,
+    "grasas_g": 0.4,
+    "fibra_g": 2.7,
+    "sodio_mg": 11
+   },
+   "macros_100g": {
+    "kcal": 114,
+    "carbohidratos_g": 28.7,
+    "proteinas_g": 1.0,
+    "grasas_g": 0.2,
+    "fibra_g": 1.5,
+    "sodio_mg": 6
+   },
+   "alergenos": []
+  },
+  {
+   "id": "CO36",
+   "nombre": "Pan de bono",
+   "sin": "panecillo de queso y almidón",
+   "cat": "preparado",
+   "rac": 20,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla la harina precocida con el almidón de maíz.",
+    "Agrega el queso costeño rallado, la cuajada picada fina, los huevos y la leche y amasa 15 minutos hasta que esté muy suave.",
+    "Forma bolitas en bandeja engrasada.",
+    "Hornea unos 20 minutos hasta dorar levemente. (3 tazas de queso rallado ≈ 300 g; 3 tazas de cuajada ≈ 450 g.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 minutos.",
+    "horno_gas": "Fuego moderado, 20 minutos.",
+    "freidora_aire": "170 °C, 10 a 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 130.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "queso blanco duro (llanero)",
+     "gramos": 300.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 245.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1485,
+   "racion_g": 74,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida",
+    "queso blanco duro (llanero)"
+   ],
+   "macros_racion": {
+    "kcal": 197,
+    "carbohidratos_g": 17.8,
+    "proteinas_g": 8.8,
+    "grasas_g": 10.0,
+    "fibra_g": 0.6,
+    "sodio_mg": 183
+   },
+   "macros_100g": {
+    "kcal": 265,
+    "carbohidratos_g": 24.0,
+    "proteinas_g": 11.9,
+    "grasas_g": 13.5,
+    "fibra_g": 0.8,
+    "sodio_mg": 246
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "CO37",
+   "nombre": "Buñuelos dulces de maíz",
+   "sin": "bolitas fritas de choclo",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "merienda",
+    "postre",
+    "snack"
+   ],
+   "pasos": [
+    "Mezcla la leche, los huevos, el azúcar, la sal y la margarina derretida.",
+    "Agrega el choclo licuado y la harina precocida amarilla y reposa 5 minutos removiendo.",
+    "Forma bolitas de un bocado y fríelas en aceite abundante hasta dorar. (Versión casera de la mezcla de maíz dulce; aceite absorbido calculado.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén honda con aceite caliente.",
+    "freidora_aire": "Pinceladas de aceite, 190 °C, 12 a 15 minutos (menos grasa).",
+    "horno_electrico": "200 °C, 20 minutos, pinceladas de aceite."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 490.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11167",
+     "nombre": "Choclo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 150.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1350,
+   "racion_g": 135,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 308,
+    "carbohidratos_g": 34.9,
+    "proteinas_g": 4.8,
+    "grasas_g": 17.6,
+    "fibra_g": 1.2,
+    "sodio_mg": 270
+   },
+   "macros_100g": {
+    "kcal": 228,
+    "carbohidratos_g": 25.8,
+    "proteinas_g": 3.6,
+    "grasas_g": 13.1,
+    "fibra_g": 0.9,
+    "sodio_mg": 200
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "CO38",
+   "nombre": "Masitas de choclo",
+   "sin": "frituras de maíz tierno y queso",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "snack",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla la leche, la sal, la panela, los huevos y el queso blanco rallado.",
+    "Incorpora el choclo licuado con la harina precocida y reposa 10 minutos.",
+    "Fríe cucharadas de mezcla en aceite caliente hasta dorar y escurre sobre papel. (Versión casera de la mezcla de marca; aceite absorbido calculado.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén honda con aceite caliente.",
+    "freidora_aire": "Pinceladas de aceite, 190 °C, 12 a 15 minutos (menos grasa).",
+    "horno_electrico": "200 °C, 20 minutos, pinceladas de aceite."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 490.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "papelón",
+     "gramos": 25.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11167",
+     "nombre": "Choclo",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 180.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1490,
+   "racion_g": 149,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida",
+    "papelón"
+   ],
+   "macros_racion": {
+    "kcal": 271,
+    "carbohidratos_g": 27.7,
+    "proteinas_g": 8.0,
+    "grasas_g": 15.3,
+    "fibra_g": 1.6,
+    "sodio_mg": 320
+   },
+   "macros_100g": {
+    "kcal": 182,
+    "carbohidratos_g": 18.6,
+    "proteinas_g": 5.3,
+    "grasas_g": 10.3,
+    "fibra_g": 1.1,
+    "sodio_mg": 215
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "CO39",
+   "nombre": "Sopa de arepa frita",
+   "sin": "sopa de papa con arepitas fritas",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "CO"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Amasa 2 tazas de agua con sal y la harina blanca 5 minutos, forma arepitas, fríelas y córtalas en cubos.",
+    "Cocina la papa picada en el caldo de costilla; cuando esté tierna agrega el hogao y el cilantro.",
+    "Pasa los cubos de arepa por huevo batido con un poco de harina y sal y fríelos.",
+    "Échalos a la sopa hirviendo y sirve enseguida. (Hogao calculado como tomate y cebolla larga; aceite absorbido calculado.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla y sartén.",
+    "freidora_aire": "Cubos de arepa a 200 °C, 10 minutos, sin rebozar."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de maíz precocida",
+     "gramos": 195.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 2500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3751,
+   "racion_g": 469,
+   "macros_con_base_complementaria": [
+    "harina de maíz precocida"
+   ],
+   "macros_racion": {
+    "kcal": 289,
+    "carbohidratos_g": 32.1,
+    "proteinas_g": 9.2,
+    "grasas_g": 14.2,
+    "fibra_g": 2.8,
+    "sodio_mg": 1585
+   },
+   "macros_100g": {
+    "kcal": 62,
+    "carbohidratos_g": 6.8,
+    "proteinas_g": 2.0,
+    "grasas_g": 3.0,
+    "fibra_g": 0.6,
+    "sodio_mg": 338
+   },
+   "alergenos": [
+    "huevo"
+   ]
+  },
+  {
    "id": "CU01",
    "nombre": "Congrí",
    "sin": "moros y cristianos,arroz moro,arroz congrí",
@@ -133945,6 +135123,18 @@
     }
    },
    {
+    "id": "23640",
+    "nombre": "Mondongo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 94.0,
+     "carbohidratos_g": 2.0,
+     "proteinas_g": 11.7,
+     "grasas_g": 4.0
+    }
+   },
+   {
     "id": "10860",
     "nombre": "Panceta",
     "categoria": "carne",
@@ -133966,6 +135156,18 @@
      "carbohidratos_g": 28.2,
      "proteinas_g": 2.7,
      "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "20027",
+    "nombre": "Fécula de maíz",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 381.0,
+     "carbohidratos_g": 91.3,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.1
     }
    },
    {
@@ -134002,6 +135204,30 @@
      "carbohidratos_g": 50.0,
      "proteinas_g": 17.6,
      "grasas_g": 15.9
+    }
+   },
+   {
+    "id": "02010",
+    "nombre": "Canela",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 247.0,
+     "carbohidratos_g": 80.6,
+     "proteinas_g": 4.0,
+     "grasas_g": 1.2
+    }
+   },
+   {
+    "id": "02011",
+    "nombre": "Clavo de olor",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 274.0,
+     "carbohidratos_g": 65.5,
+     "proteinas_g": 6.0,
+     "grasas_g": 13.0
     }
    },
    {
@@ -134065,6 +135291,18 @@
     }
    },
    {
+    "id": "18369",
+    "nombre": "Polvo de hornear",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 53.0,
+     "carbohidratos_g": 27.7,
+     "proteinas_g": 0.0,
+     "grasas_g": 0.0
+    }
+   },
+   {
     "id": "02047",
     "nombre": "Sal",
     "categoria": "condimento",
@@ -134122,6 +135360,30 @@
      "carbohidratos_g": 100.0,
      "proteinas_g": 0.0,
      "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "09266",
+    "nombre": "Ananá",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 50.0,
+     "carbohidratos_g": 13.1,
+     "proteinas_g": 0.5,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "12104",
+    "nombre": "Coco fresco",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 354.0,
+     "carbohidratos_g": 15.2,
+     "proteinas_g": 3.3,
+     "grasas_g": 33.5
     }
    },
    {
@@ -134509,6 +135771,18 @@
     }
    },
    {
+    "id": "11109",
+    "nombre": "Repollo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 25.0,
+     "carbohidratos_g": 5.8,
+     "proteinas_g": 1.3,
+     "grasas_g": 0.1
+    }
+   },
+   {
     "id": "11529",
     "nombre": "Tomate",
     "categoria": "verdura",
@@ -134518,6 +135792,30 @@
      "carbohidratos_g": 3.9,
      "proteinas_g": 0.9,
      "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11124",
+    "nombre": "Zanahoria",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 41.0,
+     "carbohidratos_g": 9.6,
+     "proteinas_g": 0.9,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11485",
+    "nombre": "Zapallo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 45.0,
+     "carbohidratos_g": 11.7,
+     "proteinas_g": 1.0,
+     "grasas_g": 0.1
     }
    }
   ]
@@ -135403,7 +136701,18 @@
     "CO26",
     "CO27",
     "CO28",
+    "CO29",
     "CO3",
+    "CO30",
+    "CO31",
+    "CO32",
+    "CO33",
+    "CO34",
+    "CO35",
+    "CO36",
+    "CO37",
+    "CO38",
+    "CO39",
     "CO4",
     "CO5",
     "CO6",
@@ -135634,6 +136943,22 @@
    "fuente": "USDA SR 12220 «Seeds, flaxseed»."
   },
   {
+   "nombre": "lulo",
+   "recetas": [
+    "CO35"
+   ],
+   "por_100g": {
+    "kcal": 25.0,
+    "carbohidratos_g": 5.9,
+    "proteinas_g": 0.4,
+    "grasas_g": 0.2,
+    "fibra_g": 1.1,
+    "sodio_mg": 4
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "USDA FoodData Central «Naranjilla (lulo) pulp, frozen, unsweetened»; azúcar estimado."
+  },
+  {
    "nombre": "macabí (pescado)",
    "recetas": [
     "CU252"
@@ -135680,6 +137005,22 @@
    },
    "tipo_dato": "estimado o calculado",
    "fuente": "Valores típicos de etiqueta de mascarpone."
+  },
+  {
+   "nombre": "maíz pelado (mote)",
+   "recetas": [
+    "CO29"
+   ],
+   "por_100g": {
+    "kcal": 72.0,
+    "carbohidratos_g": 14.3,
+    "proteinas_g": 1.5,
+    "grasas_g": 0.9,
+    "fibra_g": 2.5,
+    "sodio_mg": 210
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA FoodData Central «Hominy, canned, white» (maíz pelado cocido; con mote seco remojado y cocido en casa el sodio es menor)."
   },
   {
    "nombre": "maíz pilado seco",
@@ -135911,6 +137252,11 @@
     "CO1",
     "CO25",
     "CO3",
+    "CO31",
+    "CO32",
+    "CO33",
+    "CO35",
+    "CO38",
     "VE100",
     "VE116",
     "VE133",
@@ -136145,6 +137491,7 @@
    "recetas": [
     "CO11",
     "CO13",
+    "CO36",
     "VE231",
     "VE97",
     "VE99"

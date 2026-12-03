@@ -230,4 +230,8 @@ COMP = {
      fuente='Valores típicos de etiqueta de fécula o almidón de papa (harina de sulú).'),
  'chicharrón de cerdo': dict(cat='carne', k=544, p=61.3, c=0, g=31.3, f=0, az=0, na=1818, est=True,
      fuente='USDA FoodData Central «Snacks, pork skins, plain» (cueritos fritos); el chicharrón con carne tiene algo menos de proteína y más grasa.'),
+ 'maíz pelado (mote)': dict(cat='cereal', k=72, p=1.5, c=14.3, g=0.9, f=2.5, az=0, na=210,
+     fuente='USDA FoodData Central «Hominy, canned, white» (maíz pelado cocido; con mote seco remojado y cocido en casa el sodio es menor).'),
+ 'lulo': dict(cat='fruta', k=25, p=0.4, c=5.9, g=0.2, f=1.1, az=4.5, na=4, est=True,
+     fuente='USDA FoodData Central «Naranjilla (lulo) pulp, frozen, unsweetened»; azúcar estimado.'),
 }
