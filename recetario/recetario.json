@@ -77898,6 +77898,1286 @@
    ]
   },
   {
+   "id": "UY132",
+   "nombre": "Pescado entero a la parrilla",
+   "sin": "pescado a la parrilla con chimichurri de ajo",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla el aceite, una taza de agua, el ajo y el perejil picados, el laurel y la pimienta (puedes sumar vino blanco).",
+    "Pon el pescado abierto por la panza, limpio y sin vísceras, con las escamas hacia abajo a unos 20 cm de la brasa y no lo des vuelta.",
+    "Úntalo con la mezcla mientras se cocina; si es grande, tápalo con una chapa al final.",
+    "Está listo cuando la carne se separa con un tenedor; termina con jugo y ralladura de limón. (Para 10 kg de pescado entero se cuenta un 45 % de parte comestible y un tercio del aceite, que en gran parte cae a la brasa.)"
+   ],
+   "variantes": {
+    "parrilla": "Brasa media, 50 a 60 minutos sin dar vuelta.",
+    "horno_electrico": "Abierto en asadera a 200 °C, 30 a 40 minutos según tamaño."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15020",
+     "nombre": "Corvina",
+     "gramos": 4500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 4772,
+   "racion_g": 398,
+   "macros_racion": {
+    "kcal": 451,
+    "carbohidratos_g": 2.3,
+    "proteinas_g": 67.1,
+    "grasas_g": 17.9,
+    "fibra_g": 0.2,
+    "sodio_mg": 212
+   },
+   "macros_100g": {
+    "kcal": 113,
+    "carbohidratos_g": 0.6,
+    "proteinas_g": 16.9,
+    "grasas_g": 4.5,
+    "fibra_g": 0.1,
+    "sodio_mg": 53
+   },
+   "alergenos": [
+    "pescado"
+   ]
+  },
+  {
+   "id": "UY133",
+   "nombre": "Rolls de merluza con crema de queso y verduras asadas",
+   "sin": "arrollados de pescado al horno",
+   "cat": "preparado",
+   "rac": 2,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla el ajo picado con la mitad del queso crema, el tomillo y la pimienta.",
+    "Unta los filetes descongelados, enróllalos y sujétalos con palitos.",
+    "Bate los huevos con el resto del queso crema, la leche y el queso rallado, viértelo sobre los rolls y hornea unos 20 minutos.",
+    "Asa los tomates en cuartos y el zucchini en bastones con aceite de oliva, sal, pimienta y tomillo 15 minutos."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 20 minutos.",
+    "horno_gas": "Fuego fuerte, 20 a 25 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15015",
+     "nombre": "Merluza",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11477",
+     "nombre": "Zapallito",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1350,
+   "racion_g": 675,
+   "macros_racion": {
+    "kcal": 574,
+    "carbohidratos_g": 15.3,
+    "proteinas_g": 55.8,
+    "grasas_g": 32.3,
+    "fibra_g": 3.7,
+    "sodio_mg": 563
+   },
+   "macros_100g": {
+    "kcal": 85,
+    "carbohidratos_g": 2.3,
+    "proteinas_g": 8.3,
+    "grasas_g": 4.8,
+    "fibra_g": 0.5,
+    "sodio_mg": 83
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "pescado"
+   ]
+  },
+  {
+   "id": "UY134",
+   "nombre": "Salpicón de atún con arroz integral",
+   "sin": "ensalada de atún y arroz",
+   "cat": "preparado",
+   "rac": 1,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla el atún, el arroz integral cocido y la cebolla picada con el aceite de oliva y pimienta.",
+    "Sirve sobre una base de hojas verdes lavadas y secas (lechuga, rúcula, berro, perejil) con aceitunas. (Aceitunas «a gusto»: se supusieron 15 g.)"
+   ],
+   "variantes": {
+    "sin_coccion": "Con arroz ya cocido no lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15121",
+     "nombre": "Atún en agua",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20037",
+     "nombre": "Arroz integral cocido",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11253",
+     "nombre": "Lechuga",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09195",
+     "nombre": "Aceitunas verdes",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 350,
+   "racion_g": 350,
+   "macros_racion": {
+    "kcal": 399,
+    "carbohidratos_g": 32.3,
+    "proteinas_g": 27.5,
+    "grasas_g": 18.6,
+    "fibra_g": 3.8,
+    "sodio_mg": 553
+   },
+   "macros_100g": {
+    "kcal": 114,
+    "carbohidratos_g": 9.2,
+    "proteinas_g": 7.9,
+    "grasas_g": 5.3,
+    "fibra_g": 1.1,
+    "sodio_mg": 158
+   },
+   "alergenos": [
+    "pescado"
+   ]
+  },
+  {
+   "id": "UY135",
+   "nombre": "Sándwich de atún en pan de pita",
+   "sin": "pita rellena de atún",
+   "cat": "preparado",
+   "rac": 1,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla el atún con el huevo duro picado, unas gotas de limón, la zanahoria rallada, la cebolla y la mayonesa.",
+    "Abre los panes de pita y rellénalos con lechuga en tiras y la mezcla de atún.",
+    "Acompaña con bastones de zanahoria y zucchini y hojas verdes. Puedes usar atún fresco o cazón."
+   ],
+   "variantes": {
+    "sin_coccion": "Solo hervir el huevo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15121",
+     "nombre": "Atún en agua",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18041",
+     "nombre": "Pan árabe",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 85.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04641",
+     "nombre": "Mayonesa light",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11253",
+     "nombre": "Lechuga",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11477",
+     "nombre": "Zapallito",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 655,
+   "racion_g": 655,
+   "macros_racion": {
+    "kcal": 622,
+    "carbohidratos_g": 85.7,
+    "proteinas_g": 44.6,
+    "grasas_g": 11.6,
+    "fibra_g": 7.9,
+    "sodio_mg": 1224
+   },
+   "macros_100g": {
+    "kcal": 95,
+    "carbohidratos_g": 13.1,
+    "proteinas_g": 6.8,
+    "grasas_g": 1.8,
+    "fibra_g": 1.2,
+    "sodio_mg": 187
+   },
+   "alergenos": [
+    "huevo",
+    "gluten",
+    "pescado"
+   ]
+  },
+  {
+   "id": "UY136",
+   "nombre": "Abadejo al pil pil con espinacas gratinadas",
+   "sin": "pescado al ajo con espinacas",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Salpimienta y enharina los filetes.",
+    "Dora el ajo laminado en el aceite, retíralo y cocina el pescado dorado de ambos lados.",
+    "Blanquea la espinaca y córtala fina; mézclala con una salsa blanca liviana (leche descremada y 3 cucharadas de harina), los huevos y la mitad del queso.",
+    "Pon en una fuente, cubre con el resto del queso y gratina. Sirve también con lenguado o merluza. (Se cuenta la mitad de la harina de enharinar.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén a fuego medio para el pescado.",
+    "horno_electrico": "Espinacas a 200 °C, 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15267",
+     "nombre": "Abadejo",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 54.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 54.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 9.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11457",
+     "nombre": "Espinaca",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01085",
+     "nombre": "Leche descremada",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1943,
+   "racion_g": 486,
+   "macros_racion": {
+    "kcal": 450,
+    "carbohidratos_g": 24.2,
+    "proteinas_g": 45.4,
+    "grasas_g": 20.3,
+    "fibra_g": 3.7,
+    "sodio_mg": 754
+   },
+   "macros_100g": {
+    "kcal": 93,
+    "carbohidratos_g": 5.0,
+    "proteinas_g": 9.3,
+    "grasas_g": 4.2,
+    "fibra_g": 0.8,
+    "sodio_mg": 155
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "pescado"
+   ]
+  },
+  {
+   "id": "UY137",
+   "nombre": "Atún fresco a la provenzal",
+   "sin": "atún al microondas con salsa de ajo y perejil",
+   "cat": "preparado",
+   "rac": 1,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Pon el atún (o cazón) en un recipiente con la cebolla y el ajo picados, el laurel, una rodaja de limón, pimienta en grano y agua hasta cubrir.",
+    "Tapa y cocina en microondas 7 a 10 minutos; retira del caldo.",
+    "Pica perejil y ajo y mézclalos con limón, aceite de oliva y sal.",
+    "Sirve el atún tibio sobre hojas verdes y zanahorias asadas con la provenzal. Se conserva en frasco en la heladera."
+   ],
+   "variantes": {
+    "microondas": "Tapado, potencia alta, 7 a 10 minutos.",
+    "cocina_gas": "Escalfado en olla a fuego bajo, 10 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15127",
+     "nombre": "Atún fresco",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11253",
+     "nombre": "Lechuga",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 41.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 565,
+   "racion_g": 565,
+   "macros_racion": {
+    "kcal": 704,
+    "carbohidratos_g": 28.7,
+    "proteinas_g": 52.9,
+    "grasas_g": 42.7,
+    "fibra_g": 6.8,
+    "sodio_mg": 605
+   },
+   "macros_100g": {
+    "kcal": 125,
+    "carbohidratos_g": 5.1,
+    "proteinas_g": 9.4,
+    "grasas_g": 7.6,
+    "fibra_g": 1.2,
+    "sodio_mg": 107
+   },
+   "alergenos": [
+    "pescado"
+   ]
+  },
+  {
+   "id": "UY138",
+   "nombre": "Empanaditas de mejillones",
+   "sin": "empanadas de mejillón con masa integral",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "snack",
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Saltea la cebolla, suma el ajo y los tomates pelados y picados con una pizca de azúcar, pimienta y pimentón; reduce.",
+    "Agrega los mejillones cocidos escurridos y el perejil y enfría.",
+    "Mezcla las harinas con pimienta y pimentón, suma el agua y el aceite y amasa suave; descansa 15 minutos, estira fino y corta tapas.",
+    "Rellena, cierra, pinta con huevo y hornea hasta dorar."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 a 25 minutos.",
+    "freidora_aire": "180 °C, 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15165",
+     "nombre": "Mejillones",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20080",
+     "nombre": "Harina integral",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 25.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1165,
+   "racion_g": 291,
+   "macros_racion": {
+    "kcal": 634,
+    "carbohidratos_g": 46.7,
+    "proteinas_g": 25.1,
+    "grasas_g": 39.2,
+    "fibra_g": 4.2,
+    "sodio_mg": 294
+   },
+   "macros_100g": {
+    "kcal": 218,
+    "carbohidratos_g": 16.0,
+    "proteinas_g": 8.6,
+    "grasas_g": 13.4,
+    "fibra_g": 1.5,
+    "sodio_mg": 101
+   },
+   "alergenos": [
+    "huevo",
+    "gluten",
+    "mariscos"
+   ]
+  },
+  {
+   "id": "UY139",
+   "nombre": "Paté de pescado",
+   "sin": "paté de merluza con manzana",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "snack",
+    "merienda"
+   ],
+   "pasos": [
+    "Cocina la papa, las zanahorias y el pescado con poca agua.",
+    "Procesa todo.",
+    "Agrega la manzana verde en cubitos y condimenta con aceite, vinagre, ajo, perejil y sal.",
+    "Sirve frío."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego medio.",
+    "microondas": "Todo tapado con un poco de agua, 8 a 10 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15015",
+     "nombre": "Merluza",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 842,
+   "racion_g": 140,
+   "macros_racion": {
+    "kcal": 168,
+    "carbohidratos_g": 10.9,
+    "proteinas_g": 9.8,
+    "grasas_g": 9.7,
+    "fibra_g": 1.9,
+    "sodio_mg": 111
+   },
+   "macros_100g": {
+    "kcal": 120,
+    "carbohidratos_g": 7.8,
+    "proteinas_g": 7.0,
+    "grasas_g": 6.9,
+    "fibra_g": 1.4,
+    "sodio_mg": 79
+   },
+   "alergenos": [
+    "pescado"
+   ]
+  },
+  {
+   "id": "UY140",
+   "nombre": "Bastones crocantes de pescado con semillas",
+   "sin": "bastones de pescado al horno",
+   "cat": "preparado",
+   "rac": 2,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "snack"
+   ],
+   "pasos": [
+    "Corta el pescado firme (abadejo o cazón) en bastones de 6 cm.",
+    "Pásalos por harina, huevo batido y semillas (sésamo, chía, lino).",
+    "Hornéalos en placa aceitada bien caliente, dándolos vuelta para dorar. (Se cuenta la mitad de la harina y de las semillas, lo que queda pegado.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 12 a 15 minutos.",
+    "freidora_aire": "200 °C, 8 a 10 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15267",
+     "nombre": "Abadejo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12023",
+     "nombre": "Sésamo",
+     "gramos": 35.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "linaza",
+     "gramos": 35.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 477,
+   "racion_g": 238,
+   "macros_con_base_complementaria": [
+    "linaza"
+   ],
+   "macros_racion": {
+    "kcal": 523,
+    "carbohidratos_g": 20.8,
+    "proteinas_g": 40.1,
+    "grasas_g": 32.6,
+    "fibra_g": 7.2,
+    "sodio_mg": 292
+   },
+   "macros_100g": {
+    "kcal": 219,
+    "carbohidratos_g": 8.7,
+    "proteinas_g": 16.8,
+    "grasas_g": 13.6,
+    "fibra_g": 3.0,
+    "sodio_mg": 122
+   },
+   "alergenos": [
+    "huevo",
+    "gluten",
+    "pescado",
+    "sésamo"
+   ]
+  },
+  {
+   "id": "UY141",
+   "nombre": "Chupín de pescado",
+   "sin": "cazuela uruguaya de pescado y papas",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Haz un caldo hirviendo 20 minutos la cola, la cabeza y el espinazo con puerro, perejil, cebolla, morrón, laurel y zanahoria; cuélalo.",
+    "Saltea el ajo y la cebolla sin dorar.",
+    "En una cazuela pon en capas el tomate pelado, las postas de pescado, la cebolla, las papas en rodajas, los morrones en aros y las anchoas, con pimienta, perejil y laurel.",
+    "Agrega el aceite restante, el vinagre, el vino y caldo hasta cubrir y cocina semitapado a fuego bajo unos 30 minutos, hasta que las papas estén tiernas. (El caldo colado no se cuenta: aporta muy poco.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Cazuela de barro u olla a fuego bajo.",
+    "fogon": "Cazuela de barro sobre brasas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15020",
+     "nombre": "Corvina",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 54.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 18.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 220.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15002",
+     "nombre": "Anchoas",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 4135,
+   "racion_g": 689,
+   "macros_racion": {
+    "kcal": 492,
+    "carbohidratos_g": 47.0,
+    "proteinas_g": 36.7,
+    "grasas_g": 15.4,
+    "fibra_g": 8.4,
+    "sodio_mg": 193
+   },
+   "macros_100g": {
+    "kcal": 71,
+    "carbohidratos_g": 6.8,
+    "proteinas_g": 5.3,
+    "grasas_g": 2.2,
+    "fibra_g": 1.2,
+    "sodio_mg": 28
+   },
+   "alergenos": [
+    "pescado"
+   ]
+  },
+  {
+   "id": "UY142",
+   "nombre": "Pasta con salsa de mariscos",
+   "sin": "fideos con mariscos al vino blanco",
+   "cat": "preparado",
+   "rac": 5,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cocina la pasta al dente.",
+    "En un wok con una cucharada de aceite saltea el ajo y cocina al vapor el calamar y los mariscos más firmes; retíralos y guarda el líquido.",
+    "Con otra cucharada de aceite saltea camarones y mejillones, suma todo, espolvorea la harina fuera del fuego y luego agrega el vino y parte del líquido hasta tener una salsa.",
+    "Suma los cherrys, las alcaparras y pimienta y saltea la pasta en la salsa. Sirve con eneldo o perejil."
+   ],
+   "variantes": {
+    "cocina_gas": "Wok o sartén grande a fuego alto."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15175",
+     "nombre": "Calamar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15165",
+     "nombre": "Mejillones",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15270",
+     "nombre": "Camarones",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20120",
+     "nombre": "Fideos secos",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 255.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02054",
+     "nombre": "Alcaparras",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1418,
+   "racion_g": 284,
+   "macros_racion": {
+    "kcal": 568,
+    "carbohidratos_g": 82.2,
+    "proteinas_g": 33.1,
+    "grasas_g": 9.1,
+    "fibra_g": 3.9,
+    "sodio_mg": 197
+   },
+   "macros_100g": {
+    "kcal": 200,
+    "carbohidratos_g": 29.0,
+    "proteinas_g": 11.7,
+    "grasas_g": 3.2,
+    "fibra_g": 1.4,
+    "sodio_mg": 70
+   },
+   "alergenos": [
+    "gluten",
+    "mariscos"
+   ]
+  },
+  {
+   "id": "UY143",
+   "nombre": "Torta gallega de pescado",
+   "sin": "tarta de pescado con huevo duro",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Saltea el ajo, la cebolla y el morrón; suma el pescado en cubos, la pulpa y el tomate en cubos y cocina hasta que se evaporen los jugos.",
+    "Fuera del fuego agrega el kétchup, las aceitunas picadas y el perejil o cilantro.",
+    "Haz una masa casera con la harina, el aceite, agua tibia y sal y estira 2 tapas.",
+    "Arma la tarta con el relleno y huevos duros en rodajas, tapa, pinta con huevo y hornea hasta que la masa esté cocida. (El libro usa masa comprada: aquí va su versión casera.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 35 a 40 minutos.",
+    "horno_gas": "Fuego fuerte, 40 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15015",
+     "nombre": "Merluza",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11935",
+     "nombre": "Ketchup",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09195",
+     "nombre": "Aceitunas verdes",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 125.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1428,
+   "racion_g": 357,
+   "macros_racion": {
+    "kcal": 644,
+    "carbohidratos_g": 67.0,
+    "proteinas_g": 30.9,
+    "grasas_g": 27.6,
+    "fibra_g": 4.2,
+    "sodio_mg": 485
+   },
+   "macros_100g": {
+    "kcal": 180,
+    "carbohidratos_g": 18.8,
+    "proteinas_g": 8.6,
+    "grasas_g": 7.7,
+    "fibra_g": 1.2,
+    "sodio_mg": 136
+   },
+   "alergenos": [
+    "huevo",
+    "gluten",
+    "pescado"
+   ]
+  },
+  {
    "id": "R01",
    "pais": [
     "UY",
@@ -98358,6 +99638,18 @@
     }
    },
    {
+    "id": "20037",
+    "nombre": "Arroz integral cocido",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 123.0,
+     "carbohidratos_g": 25.6,
+     "proteinas_g": 2.7,
+     "grasas_g": 1.0
+    }
+   },
+   {
     "id": "20038",
     "nombre": "Avena",
     "categoria": "cereal",
@@ -98598,6 +99890,18 @@
     }
    },
    {
+    "id": "18041",
+    "nombre": "Pan árabe",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 275.0,
+     "carbohidratos_g": 55.7,
+     "proteinas_g": 9.1,
+     "grasas_g": 1.2
+    }
+   },
+   {
     "id": "18293",
     "nombre": "Panqueques",
     "categoria": "cereal",
@@ -98655,6 +99959,18 @@
      "carbohidratos_g": 49.7,
      "proteinas_g": 13.5,
      "grasas_g": 14.3
+    }
+   },
+   {
+    "id": "02054",
+    "nombre": "Alcaparras",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 23.0,
+     "carbohidratos_g": 4.9,
+     "proteinas_g": 2.4,
+     "grasas_g": 0.9
     }
    },
    {
@@ -99126,6 +100442,18 @@
     }
    },
    {
+    "id": "04641",
+    "nombre": "Mayonesa light",
+    "categoria": "grasa",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 238.0,
+     "carbohidratos_g": 9.2,
+     "proteinas_g": 0.4,
+     "grasas_g": 22.2
+    }
+   },
+   {
     "id": "01124",
     "nombre": "Clara de huevo",
     "categoria": "huevo",
@@ -99279,6 +100607,18 @@
      "carbohidratos_g": 0.1,
      "proteinas_g": 0.8,
      "grasas_g": 81.1
+    }
+   },
+   {
+    "id": "01017",
+    "nombre": "Queso crema",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 350.0,
+     "carbohidratos_g": 5.5,
+     "proteinas_g": 6.2,
+     "grasas_g": 34.4
     }
    },
    {
@@ -99462,6 +100802,30 @@
     }
    },
    {
+    "id": "15267",
+    "nombre": "Abadejo",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 80.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 19.4,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "15002",
+    "nombre": "Anchoas",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 210.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 28.9,
+     "grasas_g": 9.7
+    }
+   },
+   {
     "id": "15121",
     "nombre": "Atún en agua",
     "categoria": "pescado",
@@ -99474,6 +100838,18 @@
     }
    },
    {
+    "id": "15127",
+    "nombre": "Atún fresco",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 109.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 24.4,
+     "grasas_g": 0.5
+    }
+   },
+   {
     "id": "15175",
     "nombre": "Calamar",
     "categoria": "pescado",
@@ -99483,6 +100859,18 @@
      "carbohidratos_g": 3.1,
      "proteinas_g": 15.6,
      "grasas_g": 1.4
+    }
+   },
+   {
+    "id": "15270",
+    "nombre": "Camarones",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 85.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 20.1,
+     "grasas_g": 0.5
     }
    },
    {
@@ -114591,6 +115979,7 @@
   {
    "nombre": "linaza",
    "recetas": [
+    "UY140",
     "UY78",
     "VE67",
     "VE91"

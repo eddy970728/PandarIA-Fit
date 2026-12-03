@@ -737,6 +737,17 @@ UY125|Palitos helados de frutilla|helado de frutilla y naranja|preparado|2|09316
 UY129|Escones con harina integral|scones integrales con aceite|preparado|12|20081:180,20080:60,04060:73,18369:15,01077:160,02047:1|1 porción:41
 UY130|Pan de banana|budín de banana con aceite|preparado|15|20081:240,09040:150,01123:100,19335:100,04060:73,18369:15,02047:1|1 porción:45
 UY131|Torta de naranja|torta de naranja con aceite|preparado|24|20081:360,19335:100,01123:150,04060:110,09206:240,18369:20|1 porción:41
+UY132|Pescado entero a la parrilla|pescado a la parrilla con chimichurri de ajo|preparado|12|15020:4500,04060:70,11215:50,11297:30,09152:120,02004:1,02030:1|1 porción:398
+UY133|Rolls de merluza con crema de queso y verduras asadas|arrollados de pescado al horno|preparado|2|15015:480,11215:6,01017:60,01077:30,01123:100,01032:5,02042:1,11529:240,11477:400,04053:27,02047:1|1 porción:675
+UY134|Salpicón de atún con arroz integral|ensalada de atún y arroz|preparado|1|15121:120,20037:100,11282:40,04053:14,11253:60,09195:15,02030:1|1 porción:350
+UY135|Sándwich de atún en pan de pita|pita rellena de atún|preparado|1|15121:120,18041:120,09152:5,11124:85,11282:10,04641:15,11253:50,11477:200,01123:50|1 porción:655
+UY136|Abadejo al pil pil con espinacas gratinadas|pescado al ajo con espinacas|preparado|4|15267:600,20081:54,04053:54,11215:9,02047:1,11457:600,01032:45,01085:480,01123:100|1 porción:486
+UY137|Atún fresco a la provenzal|atún al microondas con salsa de ajo y perejil|preparado|1|15127:200,11282:55,02004:1,09152:40,11215:12,11253:60,11124:140,11297:15,04053:41,02047:1|1 porción:565
+UY138|Empanaditas de mejillones|empanadas de mejillón con masa integral|preparado|4|15165:300,11282:110,11215:6,11529:400,19335:1,04060:27,02028:1,11297:5,20081:120,20080:60,04060:110,01123:25|1 porción:291
+UY139|Paté de pescado|paté de merluza con manzana|preparado|6|15015:300,11352:170,11124:140,09003:150,04060:55,02053:15,11215:3,11297:8,02047:1|1 porción:140
+UY141|Chupín de pescado|cazuela uruguaya de pescado y papas|preparado|6|15020:1000,04060:54,11215:18,11282:220,11529:1000,11352:1000,11821:600,15002:12,02053:45,14106:180,02004:1,11297:5|1 porción:689
+UY142|Pasta con salsa de mariscos|fideos con mariscos al vino blanco|preparado|5|15175:200,15165:150,15270:150,20120:500,04053:27,11215:3,20081:8,14106:120,11529:255,02054:5|1 porción:284
+UY143|Torta gallega de pescado|tarta de pescado con huevo duro|preparado|4|15015:400,11215:6,11282:110,11821:150,11529:180,11935:30,09195:30,11297:8,20081:300,04060:60,01123:125,04060:27,02047:2|1 porción:357
 VE01|Arepa reina pepiada|reina pepiada,arepa de pollo y aguacate|preparado|6|20022:300,14411:400,02047:6,04060:10,05083:300,09037:150,04025:60,11282:30,11165:5|1 porción:210
 VE02|Arepa dominó|dominó,arepa de caraotas con queso|preparado|6|20022:300,14411:400,02047:6,04060:10,16015:300,01228:200|1 porción:203
 VE03|Pabellón criollo|pabellón,plato nacional de Venezuela|preparado|6|20045:600,23602:500,11282:100,11821:80,11215:10,11531:150,04053:20,16015:600,09447:400,02047:8|1 porción:411
