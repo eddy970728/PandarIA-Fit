@@ -867,6 +867,40 @@
 
   /* ---------- 13. Health Connect (Fase 6) ---------- */
   const HC = P('Health');
+  // Sueño (minutos dormidos) de las muestras de Health Connect o de Salud, en «episodios»: tramos dormidos con pausas de 1 h o menos.
+  // iPhone: un tramo por fase; cuentan asleep/light(núcleo)/deep/rem, no «despierto» ni «en cama».
+  // Android: una sesión por noche; si trae fases, se suman las dormidas; si no, la duración de la sesión.
+  // Los tramos de varias fuentes (reloj, iPhone, otra app) se unen para no contar dos veces el mismo rato.
+  function episodiosSueno(samples){
+    const DORM = {asleep:1, light:1, deep:1, rem:1}, T = [];
+    (samples || []).forEach(x => {
+      const ini = Date.parse(x.startDate), fin = Date.parse(x.endDate || x.startDate);
+      if (!(fin > ini)) return;
+      if (x.sleepState){ if (DORM[x.sleepState]) T.push([ini, fin]); return; }
+      const st = (x.stages || []).filter(e => DORM[e.stage]);
+      if (st.length) st.forEach(e => { const a = Date.parse(e.startDate), b = Date.parse(e.endDate); if (b > a) T.push([a, b]); });
+      else if (!(x.stages || []).length && +x.value >= 10 && +x.value < 960) T.push([ini, fin]);
+    });
+    T.sort((a, b) => a[0] - b[0]);
+    const U = [];
+    T.forEach(t => { const u = U[U.length - 1]; if (u && t[0] <= u[1]) u[1] = Math.max(u[1], t[1]); else U.push([t[0], t[1]]); });
+    const E = [];
+    U.forEach(([a, b]) => { const e = E[E.length - 1]; if (e && a - e.fin <= 3600000){ e.min += (b - a) / 60000; e.fin = b; } else E.push({ini: a, fin: b, min: (b - a) / 60000}); });
+    return E.filter(e => e.min >= 10 && e.min < 960).sort((a, b) => b.fin - a.fin);
+  }
+  // El sueño principal de cada día (el episodio más largo), del más reciente al más antiguo
+  function nochesSueno(samples){
+    const dias = {};
+    episodiosSueno(samples).forEach(e => { const d = new Date(e.fin - 12 * 3600000).toDateString(); if (!dias[d] || e.min > dias[d].min) dias[d] = e; });
+    return Object.values(dias).filter(n => n.min > 30).sort((a, b) => b.fin - a.fin);
+  }
+  // Anoche (el episodio más largo de las últimas 20 h) y las siestas de las últimas 24 h (de 10 min a 4 h)
+  function suenoReciente(samples, now){
+    const E = episodiosSueno(samples), rec = E.filter(e => now - e.fin < 20 * 3600000 && e.min > 30).sort((a, b) => b.min - a.min)[0];
+    const sies = E.filter(e => e !== rec && now - e.fin < 24 * 3600000 && e.min <= 240 && (!rec || e.min < rec.min));
+    return {rec, siesta: Math.round(sies.reduce((a, e) => a + e.min, 0))};
+  }
+  window.PF_suenoFn = {episodiosSueno, nochesSueno, suenoReciente};
   const HCS = () => (S.settings.hc = Object.assign({on:false, steps:true, weight:true, hr:true, sleep:true, hrv:true, writeWeight:true, writeWorkouts:true, writeFood:false, writeWater:false, useInPandaria:true, lastWeightTs:0}, S.settings.hc || {}));
   const HC_READ = ['steps','weight','heartRate','restingHeartRate','sleep','heartRateVariability'], HC_WRITE = ['weight','calories','dietaryEnergyConsumed','dietaryWater'];
   const HD = {available: null, reason: '', steps: null, steps7: null, weight: null, weightAt: 0, hr: null, hrKind: '', sleep: null, hrv: null, lastSync: 0};
@@ -923,14 +957,12 @@
     }catch(e){}
     // 1.3: sueño (minutos por noche) y variabilidad del pulso (RMSSD, ms) para la recuperación de PandarIA (Premium)
     if (s.sleep) try{
-      const r = await HC.readSamples({dataType:'sleep', startDate: iso(now - 15 * 86400000), endDate: iso(now), limit: 60});
-      const noches = {};
-      (r.samples || []).forEach(x => { const fin = Date.parse(x.endDate || x.startDate), min = +x.value; if (!(min > 30 && min < 960)) return;
-        const d = new Date(fin - 12 * 3600000).toDateString(); noches[d] = noches[d] || {min: 0, fin: 0}; noches[d].min += min; noches[d].fin = Math.max(noches[d].fin, fin); });
-      const L = Object.values(noches).sort((a, b) => b.fin - a.fin);
-      HD.sleep = L.length && now - L[0].fin < 20 * 3600000 ? Math.round(L[0].min) : null;
-      const prev = L.slice(1, 15);
-      window.PF_SUENO = HD.sleep != null ? {last: HD.sleep, avg: prev.length ? Math.round(prev.reduce((a, y) => a + y.min, 0) / prev.length) : null, n: prev.length, at: L[0].fin} : null;
+      // 1.12: en iPhone llega un tramo por fase (núcleo, profundo, REM, despierto, en cama): se suman solo las fases dormidas y se unen los solapes entre fuentes
+      const r = await HC.readSamples({dataType:'sleep', startDate: iso(now - 15 * 86400000), endDate: iso(now), limit: 2000});
+      const {rec, siesta} = suenoReciente(r.samples, now), L = nochesSueno(r.samples);
+      HD.sleep = rec ? Math.round(rec.min) : null; HD.siesta = siesta || 0;
+      const prev = L.filter(n => n !== rec && n.fin !== (rec && rec.fin) && n.min >= 120).slice(0, 14);
+      window.PF_SUENO = HD.sleep != null || HD.siesta ? {last: HD.sleep || 0, siesta: HD.siesta, avg: prev.length ? Math.round(prev.reduce((a, y) => a + y.min, 0) / prev.length) : null, n: prev.length, at: rec ? rec.fin : now} : null;
     }catch(e){}
     relojPend();
     if (s.hrv) try{
@@ -1031,7 +1063,7 @@
       const fmtN = n => n == null ? '—' : n.toLocaleString(window.LOC?LOC():'es');
       b += `<div class="stats"><div class="stat"><div class="v">${fmtN(HD.steps)}</div><div class="l">Pasos hoy</div></div><div class="stat"><div class="v">${fmtN(HD.steps7)}</div><div class="l">Media 7 días</div></div></div>
         <div class="stats"><div class="stat"><div class="v">${HD.weight ? fmtNum(HD.weight) + ' kg' : '—'}</div><div class="l">Peso${HD.weightAt ? ' · ' + fmtDate(HD.weightAt) : ''}</div></div><div class="stat"><div class="v">${HD.hr ? HD.hr + ' lpm' : '—'}</div><div class="l">Pulso${HD.hrKind ? ' ' + HD.hrKind : ''}</div></div></div>
-        <div class="stats"><div class="stat"><div class="v">${HD.sleep != null ? Math.floor(HD.sleep / 60) + ' h ' + String(HD.sleep % 60).padStart(2, '0') : '—'}</div><div class="l">${tx('Sueño anoche','Sleep last night')}</div></div><div class="stat"><div class="v">${HD.hrv ? HD.hrv + ' ms' : '—'}</div><div class="l">${tx('Variabilidad del pulso','Heart rate variability')}</div></div></div>
+        <div class="stats"><div class="stat"><div class="v">${HD.sleep != null ? Math.floor(HD.sleep / 60) + ' h ' + String(HD.sleep % 60).padStart(2, '0') : '—'}</div><div class="l">${tx('Sueño anoche','Sleep last night')}</div>${HD.siesta ? `<div class="xs mut">+ ${tx('siesta','nap',{pt:'cochilo'})} ${Math.floor(HD.siesta / 60) ? Math.floor(HD.siesta / 60) + ' h ' + String(HD.siesta % 60).padStart(2, '0') : HD.siesta + ' min'}</div>` : ''}</div><div class="stat"><div class="v">${HD.hrv ? HD.hrv + ' ms' : '—'}</div><div class="l">${tx('Variabilidad del pulso','Heart rate variability')}</div></div></div>
         ${s.perm13 ? '' : `<div class="banner blue"><span class="ic">${I('spark',20)}</span><div class="grow sm" style="line-height:1.45">${tx('Nuevo: PandarIA puede tener en cuenta tu sueño y la variabilidad del pulso para tu recuperación.','New: PandarIA can take your sleep and heart rate variability into account for your recovery.')}<br><button class="link sm" style="margin-top:8px" data-a="hcPerm13">${tx('Dar permiso','Allow')}</button></div></div>`}
         <button class="btn wide" data-a="hcSyncNow">${I('refresh',18)} Actualizar ahora</button>
         <div class="sec">Leer de Health Connect</div><div class="card" style="padding:4px 12px">${tg('steps','Pasos',tx('Hoy, media de 7 días y en tus entrenos','Today, 7-day average and during workouts'))}${tg('weight','Peso','Se añade solo a Mi historial › Cuerpo')}${tg('hr','Pulso',tx('En reposo y durante tus entrenos','At rest and during your workouts'))}${tg('sleep',tx('Sueño','Sleep'),tx('Horas de la última noche','Hours last night'))}${tg('hrv',tx('Variabilidad del pulso','Heart rate variability'),tx('Una señal más de recuperación','One more recovery signal'))}</div>

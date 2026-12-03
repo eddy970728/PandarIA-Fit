@@ -1102,6 +1102,14 @@ if (fs.existsSync(COPIA07)) {
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./mayores-deficit.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:200000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('1.12: mayores de 65 sin obesidad: aviso ESPEN al elegir bajar de peso, se respeta la decisión y Nutrición propone mantenimiento (es/en/pt)', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
+  // 1.12 · sueño: en iPhone se suman todas las fases dormidas (antes se perdían las de 30 min o menos) y se unen las fuentes
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./sueno.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:60000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('1.12: sueño de Salud y Health Connect: todas las fases dormidas, sin «despierto» ni «en cama», sin duplicar fuentes ni confundir siestas', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
+  // 1.12 · buscar en la guía: altura fija al escribir y, al borrar, solo cambia la lista (en iPhone el teclado no se cierra)
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./guia-busqueda.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:120000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('1.12: buscar en la guía: el cuadro no sube y baja con cada letra y al borrar no se rehace (es/en/pt)', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
   // 1.11 · música de PandarIA
   { const L=JSON.parse(fs.readFileSync(new URL('../www/musica/t0/lista.json', import.meta.url),'utf8')).canciones;
     const faltan=L.filter(x=>!fs.existsSync(new URL('../www/'+x.f, import.meta.url))).map(x=>x.f);

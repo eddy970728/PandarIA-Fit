@@ -78,6 +78,10 @@ svg{display:block}
 #pfBub.peek.izq{transform:translateX(-64%)}
 .pfguia{width:calc(100% - 16px);max-width:480px;max-height:min(70vh,580px);margin-bottom:calc(8px + var(--safe-b));background:var(--bg2);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;animation:up .2s ease;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .pfg-h{display:flex;align-items:center;gap:8px;padding:10px 8px 10px 12px;border-bottom:1px solid var(--line)}
+/* 1.12 · buscando en la guía: altura fija (no sube y baja con cada letra) y, con el teclado del iPhone, el cuadro se coloca justo encima */
+.pfguia.busca{height:min(70vh,580px)}
+html.kb .scrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%)}
+html.kb .pfguia{max-height:calc(var(--vvh,100vh) - 16px);margin-bottom:8px}
 .pfg-av{width:34px;height:34px;border-radius:10px;flex:none}
 .pfg-b{flex:1;overflow-y:auto;padding:12px 14px 16px}
 .pfg-t{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin:2px 0 4px}
@@ -8487,7 +8491,7 @@ function recMusculos(){
 }
 // 1.3 · Sueño y variabilidad del pulso de Health Connect (Premium): dos señales más para la recuperación
 function nochesCortas(){ if (!premOK()) return 0; const K=kb('sueno.tecnica'), L=v3Log(); let n=0; for (let i=0;i<K.dias;i++){ const d=L[dayKey(Date.now()-i*DAY)]; if (d&&((d.su&&d.su<=K.horas*60)||(d.ck&&d.ck.sleep===0))) n++; } return n; }
-function suenoCorto(){ if (!premOK()) return null; const z=window.PF_SUENO, K=kb('conexion.sueno'); if (!z||!z.last||Date.now()-z.at>20*3600000) return null; return z.last<K.horas*60?z:null; }
+function suenoCorto(){ if (!premOK()) return null; const z=window.PF_SUENO, K=kb('conexion.sueno'); if (!z||!z.last||Date.now()-z.at>20*3600000) return null; return z.last+(z.siesta||0)<K.horas*60?z:null; } // 1.12: la siesta suma
 // 1.9.5.2: tendencia (media de 7 días frente a la línea base de hasta 60), nunca una sola lectura, y solo si el check-in también va mal
 function hrvBaja(){ if (!premOK()) return null; const z=window.PF_HRV, K=kb('conexion.hrv'); if (!z||!z.m7||!z.base||z.n7<K.n7||z.nb<K.nBase||Date.now()-z.at>72*3600000) return null;
   const pct=Math.round((1-z.m7/z.base)*100); if (pct<K.pct) return null; const ck=v3Checkin(); if (!ck||!(ck.sleep===0||ck.energy===0)) return null; return Object.assign({},z,{pct,last:z.m7,avg:z.base}); }
@@ -11135,7 +11139,7 @@ const CQ=[
     exp:[T('Dos sesiones el mismo día no son un problema si trabajan músculos distintos, o si la segunda es suave (cardio, movilidad, yoga). Lo que no conviene es repetir el mismo músculo antes de 48 horas.','Two sessions on the same day are fine if they work different muscles, or if the second is easy (cardio, mobility, yoga). What is not a good idea is repeating the same muscle within 48 hours.','Duas sessões no mesmo dia não são problema se trabalham músculos diferentes, ou se a segunda é leve (cardio, mobilidade, ioga). O que não convém é repetir o mesmo músculo antes de 48 horas.')],ej:[T('Pierna por la mañana y tren superior por la tarde: bien. Pecho dos veces: mejor no.','Legs in the morning and upper body in the evening: fine. Chest twice: better not.','Perna de manhã e parte superior à tarde: bem. Peito duas vezes: melhor não.')],hacer:[T('Si dudas, haz cardio suave o movilidad.','If in doubt, do easy cardio or mobility.','Se tiver dúvida, faça cardio leve ou mobilidade.')],acciones:[['openCardio','',T('Cardio ahora','Cardio now','Cardio agora')]]};
 }},
 {id:'dormiSuficiente',s:'rec',t:'yo',q:['¿Dormí lo suficiente para ir fuerte hoy?','Did I sleep enough to go hard today?'],alias:'dormi suficiente sueno anoche fuerte dormi',kb:'conexion.sueno',f:()=>{
-  const z=window.PF_SUENO, ck=v3Checkin(), h=z&&z.last?Math.round(z.last/6)/10:null, mal=(h!=null&&h<=6)||(ck&&ck.sleep===0);
+  const z=window.PF_SUENO, ck=v3Checkin(), h=z&&z.last?Math.round((z.last+(z.siesta||0))/6)/10:null, mal=(h!=null&&h<=6)||(ck&&ck.sleep===0);
   return {corta:h==null&&!ck?T('No tengo datos de tu sueño de hoy: haz el check-in o conecta Salud.','I have no sleep data for today: do the check-in or connect Health.','Não tenho dados do seu sono de hoje: faça o check-in ou conecte o Saúde.'):mal?T('No del todo: hoy mejor una sesión algo más suave.','Not quite: an easier session is better today.','Não totalmente: hoje é melhor uma sessão um pouco mais leve.'):T('Sí: puedes ir con tu sesión normal.','Yes: you can do your normal session.','Sim: você pode fazer sua sessão normal.'),
     caso:[h!=null?T(`Anoche dormiste unas ${fmtNum(h)} horas.`,`Last night you slept about ${fmtNum(h)} hours.`,`Ontem à noite você dormiu umas ${fmtNum(h)} horas.`):null, nochesCortas()>=2?T(`${nochesCortas()} noches cortas esta semana.`,`${nochesCortas()} short nights this week.`,`${nochesCortas()} noites curtas nesta semana.`):null].filter(Boolean),
     exp:[T('Una noche de 6 horas o menos baja el rendimiento de media un 7,6 %. PandarIA baja la carga un 10 % y, con 3 noches así en una semana, propone una sesión de técnica.','A night of 6 hours or less lowers performance by 7.6 % on average. PandarIA lowers the load by 10 % and, with 3 such nights in a week, suggests a technique session.','Uma noite de 6 horas ou menos baixa o desempenho em média 7,6 %. O PandarIA baixa a carga em 10 % e, com 3 noites assim em uma semana, propõe uma sessão de técnica.')],ej:[],hacer:[]};
@@ -12039,8 +12043,11 @@ function guiaCuerpo(){ const G=GUIA;
     return h; }
   const ids=G.ctx.ids.map(id=>CQ.find(q=>q.id===id)).filter(Boolean);
   return animoCardHtml()+pandaHubHtml()+`<div class="search" style="margin:0 0 10px">${I('search',18)}<input class="inp" id="guiaB" placeholder="${tx('Buscar en la guía…','Search the guide…')}" value="${esc(G.q)}" autocomplete="off" data-in="guiaB"></div>
-  <div id="guiaL">${G.q?guiaLista():`<div class="pfg-t">${tx('En esta pantalla','On this screen')}</div>${ids.map(guiaFila).join('')}
-  <div class="pfg-t" style="margin-top:14px">${tx('Temas','Topics')}</div><div class="pfg-s">${CQ_SECS.map(s=>`<button data-a="guiaSec" data-v="${s.id}"><span>${s.ic}</span>${tx(s.n,s.en)}</button>`).join('')}</div>`}</div>`; }
+  <div id="guiaL">${G.q?guiaLista():guiaInicioL()}</div>`; }
+// 1.12: la lista de inicio aparte, para volver a ella al borrar la búsqueda sin rehacer el cuadro (rehacerlo cerraba y abría el teclado en iPhone)
+function guiaInicioL(){ const ids=GUIA.ctx.ids.map(id=>CQ.find(q=>q.id===id)).filter(Boolean);
+  return `<div class="pfg-t">${tx('En esta pantalla','On this screen')}</div>${ids.map(guiaFila).join('')}
+  <div class="pfg-t" style="margin-top:14px">${tx('Temas','Topics')}</div><div class="pfg-s">${CQ_SECS.map(s=>`<button data-a="guiaSec" data-v="${s.id}"><span>${s.ic}</span>${tx(s.n,s.en)}</button>`).join('')}</div>`; }
 /* ============ 1.9.5.2 · Ánimo y sesión creada por PandarIA ============
    El dato del ánimo es opcional y no sale del teléfono. PandarIA no diagnostica: si va bajo muchos días, sugiere hablar con alguien. */
 function animoHoy(){ const c=v3Checkin(); return c&&c.mood!=null?c.mood:null; }
@@ -12090,7 +12097,21 @@ function guiaHtml(){ const atras=GUIA.v!=='inicio';
 function guiaRender(){ if (!MODALS.length || !MODALS[MODALS.length-1].guia) return; const html=guiaHtml(); MODALS[MODALS.length-1].html=html;
   const box=document.querySelector('#modals .scrim:last-child'); if (box){ box.innerHTML=html; const b=box.querySelector('.pfg-b'); if (b) b.scrollTop=0; } }
 IN.guiaB=el=>{ if (!GUIA) return; GUIA.q=el.value; const L=document.getElementById('guiaL'); if (!L) return;
-  if (GUIA.q.trim()) L.innerHTML=guiaLista(); else guiaRender(); if (!GUIA.q.trim()){ const i=document.getElementById('guiaB'); if (i) i.focus(); } };
+  // 1.12: solo cambia la lista; el cuadro queda con la altura fija mientras se busca, para que no suba y baje con cada letra
+  const g=L.closest('.pfguia'); if (g) g.classList.toggle('busca', !!GUIA.q.trim() || document.activeElement===el);
+  L.innerHTML=GUIA.q.trim()?guiaLista():guiaInicioL(); };
+// 1.12 · teclado del iPhone: la ventana no se encoge, el teclado la tapa y iOS desplaza la vista para mostrar el campo.
+// Con un campo enfocado y el teclado abierto (zoom normal), las ventanas emergentes se ajustan a la parte visible.
+document.addEventListener('focusin',e=>{ if (e.target&&e.target.id==='guiaB'){ const g=e.target.closest('.pfguia'); if (g) g.classList.add('busca'); } });
+(()=>{ const vv=window.visualViewport, R=document.documentElement; if (!vv) return;
+  const campo=()=>{ const e=document.activeElement; return !!e && (e.tagName==='INPUT'||e.tagName==='TEXTAREA'); };
+  const upd=()=>{ const kb=campo() && Math.abs((vv.scale||1)-1)<0.01 && window.innerHeight-vv.height>120;
+    R.classList.toggle('kb',kb);
+    if (kb){ R.style.setProperty('--vvh',Math.round(vv.height)+'px'); R.style.setProperty('--vvt',Math.round(vv.offsetTop)+'px'); } };
+  vv.addEventListener('resize',upd); vv.addEventListener('scroll',upd);
+  document.addEventListener('focusin',()=>setTimeout(upd,50));
+  document.addEventListener('focusout',()=>setTimeout(upd,50));
+})();
 
 // 1.5: «Limpiar datos de prueba»: entrenos de menos de 3 minutos o sin series hechas y ayunos de menos de 1 hora.
 // Así PandarIA no aprende de pruebas (ayunos de 2 minutos, entrenos de 20 segundos). Se elige qué borrar y se puede deshacer.
