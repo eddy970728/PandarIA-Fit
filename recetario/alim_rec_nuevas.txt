@@ -566,6 +566,56 @@ US116|Meatloaf de cerdo a la barbacoa|pork meatloaf bbq|preparado|10|18069:300,0
 US117|Bocados de chuleta con maple y piña|pork chop bites maple|preparado|6|10038:450,04053:13,02047:3,19353:320,02028:14,02036:1,09266:400,10860:225|1 porción:238
 US118|Lomito de cerdo a la tabla con salsa de mango|pork tenderloin plank|preparado|6|10060:900,04053:13,02047:6,02042:1,09176:400,09159:30,04058:7|1 porción:226
 US119|Blondies|brownies blancos|dulce|16|01001:170,19334:220,01123:100,20081:190,18369:5,02047:2,19120:150|1 porción:52
+US120|Elotes con mayonesa de tocino|elotitos 4 de julio|preparado|4|11167:600,02047:3,04025:110,02046:15,10860:100,09152:45,01228:100,02009:10,11297:5|1 porción:247
+US123|Hot dog estilo Nueva York|new york hot dog|preparado|6|04053:39,11282:200,19334:25,02046:120,02009:5,02028:20,07022:270,18350:330,10860:70,04025:60|1 porción:190
+US124|Hot dog estilo Los Ángeles|bacon wrapped hot dog|preparado|6|07022:270,10860:240,04060:40,11282:150,11821:300,11979:30,18350:330,04025:60,02046:30,11935:60|1 porción:252
+US128|Cupcakes de moras rojos y azules|cupcakes 4 de julio|dulce|15|01123:150,19335:200,01001:227,20081:310,18369:8,01077:350,02047:3,19165:5,09050:35,01053:150|1 porción:96
+US129|Bola de queso con chistorra|cheese ball de partido|preparado|8|01001:42,11282:240,19335:4,11979:200,07019:250,01017:690,01009:150,02028:3,02020:3,11291:25,07057:150,18228:120|1 porción:235
+US131|Nachos con chili con carne|nachos de partido|preparado|8|04060:13,11282:150,11215:18,11821:150,11529:480,23572:500,02009:3,02028:3,02014:3,19334:5,02042:1,11547:60,16015:250,14003:240,19056:300,01009:200|1 porción:297
+US133|Tiras de pollo estilo KFC|copycat chicken tenders|preparado|4|05062:500,01077:120,01001:57,06631:30,01123:100,20081:100,02020:7,02028:7,02030:3,18369:1,04060:70|1 porción:249
+US134|Pizza de papas fritas|french fries pizza|preparado|8|11352:1200,04060:90,06931:240,01026:200,02027:2,02009:2|1 porción:217
+US135|Ensalada de camote con frutos secos|roasted sweet potato cranberry salad|preparado|6|11507:700,04053:26,02047:3,12155:30,09294:30,01159:45,12014:30,09152:30,02046:5,04053:110,02053:15,09037:150,11165:5|1 porción:196
+US136|Puré de papa con jamón|mashed potatoes with ham|preparado|4|11352:700,01077:240,01001:28,02047:5,02025:2,01032:100,07029:280,11297:8|1 porción:341
+US138|Pastel de carne con puré de camote|sweet potato shepherds pie|preparado|10|11507:900,01001:170,02047:15,02025:2,01053:240,01123:50,04053:39,11282:150,11215:18,11246:45,23572:1000,11547:240,14096:240,06008:240,11124:260,11305:145,02036:1|1 porción:376
+US140|Relleno fácil de pan para pavo|easy turkey stuffing|preparado|6|18029:600,11143:80,11282:150,11215:5,02047:3|1 porción:140
+US142|Panecillos caseros (dinner rolls)|dinner rolls|preparado|10|18376:6,20081:500,02047:5,04002:26|1 porción:54
+US143|Ensalada ambrosía|ambrosia salad|dulce|6|09003:240,09270:160,12155:50,19116:50,01116:360,09298:35|1 porción:149
+US144|Pay de manzana casero trenzado|homemade apple pie|dulce|10|20081:500,19335:150,01001:328,01123:100,09003:1000,19334:50,02010:3|1 porción:213
+US146|Cheeseburger americana clásica|honest to goodness cheeseburger|preparado|10|23572:1500,02047:10,01009:400,18350:550,04025:300,11252:200,11282:200,02046:200,11935:200,11937:200|1 porción:376
+US148|Pescado frito estilo Luisiana|louisiana fish and fries|preparado|10|15102:1500,20081:200,20022:100,06194:20,04060:150|1 porción:197
+US149|Schnitzel de cerdo con coleslaw y gravy de manzana|pork schnitzel slaw|preparado|10|10060:2000,20081:200,08506:150,01123:150,04060:200,02048:250,06008:900,20027:15,02046:50,19353:50,11109:450,11124:100,11282:100,04025:100|1 porción:472
+US151|Alitas fritas picantes de Tennessee|nashville hot chicken|preparado|10|05103:4000,01001:150,02009:10,02047:35,19335:40,20081:300,02028:70,04060:200,11112:150,11109:150,11282:50,04025:150,11937:400,01116:300|1 porción:600
+US154|Ensalada de pollo ahumado con granada|smoked chicken pomegranate salad|preparado|10|05064:1000,11251:150,09286:500,12063:250,09003:700,11979:30,11282:150,09037:450,04135:300|1 porción:353
+US156|Papas gajo cargadas con tocino y cheddar|loaded skins|preparado|10|11352:2000,04060:200,01009:200,10860:500,11291:100,02009:35,04025:300,06150:100|1 porción:344
+US158|Rollos de camarón popcorn con mayonesa de jalapeño|popcorn prawn rolls|preparado|10|15270:1500,20081:100,01123:200,18079:200,20022:100,04060:200,04025:300,11979:50,11109:450,11282:150,01009:200,18350:550|1 porción:400
+US164|Pan de hamburguesa casero|burger buns caseros|preparado|10|20081:500,04060:28,19335:22,18376:7,02047:9,12023:10|1 porción:58
+US165|Pan de hamburguesa tipo brioche casero|brioche buns caseros|preparado|10|20081:500,01001:50,01123:100,19335:25,04060:20,18376:9,02047:8,01077:150,12023:10|1 porción:87
+US166|Cupcakes de vainilla|vanilla cupcakes|dulce|12|04060:92,19334:100,19335:100,01123:150,20081:200,18369:6,01077:120|1 porción:64
+US167|Cupcakes de chocolate|chocolate cupcakes|dulce|12|04053:92,01123:100,19334:120,01053:115,19296:25,20081:120,19165:35,18369:4,18372:2,19080:80|1 porción:58
+US168|Cupcakes red velvet|red velvet cupcakes|dulce|12|04053:55,19335:160,01123:50,19165:7,01077:125,09152:5,20081:150,18372:2,02053:5|1 porción:47
+US169|Cupcakes de zanahoria|carrot cupcakes|dulce|12|20081:140,18372:4,02010:3,01123:100,19335:115,04053:110,11124:150,09003:140,12155:25,09298:60|1 porción:71
+US172|Cupcakes de chocolate blanco|white chocolate cupcakes|dulce|12|19087:115,01077:115,01145:135,19334:110,19296:63,01123:150,20081:150,18369:6|1 porción:70
+US173|Buttercream básica|crema de mantequilla para cupcakes|dulce|12|01145:200,19336:200|1 porción:33
+US174|Frosting de queso crema|cream cheese frosting|dulce|12|01145:120,19336:300,01017:160|1 porción:48
+US175|Crema de mantequilla de maní|peanut butter frosting|dulce|12|01145:55,19336:150,16398:130,01053:45|1 porción:32
+US176|Muffins de manzana y canela con crumble|apple cinnamon muffins|dulce|12|20081:285,18369:6,02047:3,02010:6,01001:210,19334:175,01123:100,09003:180,01077:180|1 porción:95
+US177|Muffins de chocolate glaseados|chocolate muffins|dulce|12|01145:115,19080:210,20081:275,12061:50,18369:4,18372:4,19304:20,19334:125,01123:150,01077:180,19336:60,01053:20|1 porción:101
+US179|Cookies de vainilla con chips de chocolate|receta base cookies|dulce|20|01145:150,19334:100,19335:100,01123:50,18372:2,20081:250,19080:150|1 porción:40
+US180|Cookies de chocolate|double chocolate cookies|dulce|20|01145:150,19334:115,19335:60,01123:50,18369:4,20081:120,19165:50,19080:100|1 porción:32
+US181|Cookies de avena|oatmeal cookies|dulce|20|20081:150,18372:2,01145:170,19334:90,19335:50,01123:50,20038:160,02010:2,09294:60|1 porción:37
+US182|Galletas de tarta de zanahoria rellenas|carrot cake cookies|dulce|7|01145:235,19334:75,19335:115,01123:50,11124:150,12155:40,09298:50,12108:10,20038:50,20081:140,18369:2,18372:2,02010:3,01017:120,19336:300|1 porción:192
+US183|Snickerdoodles|galletas de canela|dulce|15|01145:115,19335:145,19334:40,20081:225,18372:2,01123:50,02010:14|1 porción:39
+US184|Blondie de mantequilla de maní|peanut butter blondie|dulce|16|01145:115,01123:50,19334:160,16398:180,20081:150,19080:150|1 porción:50
+US185|Brownie con nueces|brownie americano|dulce|16|01145:115,19335:150,19334:60,01123:150,20081:120,19904:140,19165:10,12155:80|1 porción:52
+US187|Barritas de cheesecake de plátano y chocolate|banana cheesecake bars|dulce|16|18235:100,01145:40,19335:132,09040:360,01123:150,01017:600,19080:100|1 porción:93
+US189|Cheesecake de cookies|cookie cheesecake|dulce|14|18159:300,01145:100,01017:900,19334:200,20081:16,01123:200,19080:150|1 porción:133
+US190|Barritas de red velvet y cheesecake|red velvet cheesecake bars|dulce|16|01017:310,19335:310,01123:200,04060:147,20081:275,02053:5,18372:2,19165:10,01077:90,09152:3|1 porción:84
+US192|Vasitos de mantequilla de maní sin horno|peanut butter mousse cups|dulce|10|01053:300,01017:250,19335:120,16398:250|1 porción:92
+US193|Tarta de mantequilla de maní con crema|peanut butter pie|dulce|12|18235:200,19335:112,02047:1,01145:115,01053:625,01017:250,16398:250,19336:30|1 porción:132
+US194|Key lime pie|tarta de lima|dulce|10|18235:125,19335:30,01145:70,01125:70,01095:390,09159:120,01053:240,19336:20|1 porción:106
+US195|Angel food cake|bizcocho de ángel|dulce|10|01124:200,20081:60,19335:200|1 porción:46
+US196|Bundt cake de limón|lemon bundt cake|dulce|16|04053:230,19335:500,01123:300,20081:500,18372:5,09152:22,09150:5,01053:250|1 porción:113
+US197|Bundt cake red velvet|red velvet bundt cake|dulce|16|04060:138,19335:430,20081:480,01123:150,19165:8,01077:350,09152:30,02053:7,18372:7|1 porción:100
 UY01|Asado de tira a la parrilla|asado,tira de asado,costillar|preparado|4|13826:800,02047:8|1 porción:202
 UY02|Vacío a la parrilla|vacío asado,vacío,falda|preparado|4|23654:800,02047:8|1 porción:202
 UY03|Puchero uruguayo|puchero,puchero criollo|preparado|6|23602:600,07019:150,07005:100,11486:400,11168:300,11367:500,11507:300,11125:200,11109:200,02047:6|1 porción:459

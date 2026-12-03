@@ -56787,6 +56787,7783 @@
    ]
   },
   {
+   "id": "US120",
+   "nombre": "Elotes con mayonesa de tocino",
+   "sin": "elotitos 4 de julio",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack",
+    "guarnicion"
+   ],
+   "pasos": [
+    "Hierve los elotes en trozos con sal unos 25 minutos y deja que se templen.",
+    "Mezcla la mayonesa con la mostaza, el tocino dorado y picado, el jugo de limón y pimienta.",
+    "Pincha cada trozo en un palito, úntalo con la mayonesa y termina con queso fresco, chile en polvo, limón y perejil. (La receta pide media taza de chile; aquí se cuenta lo que queda pegado)."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla con agua hirviendo, 25 minutos.",
+    "parrilla": "Elotes asados a la brasa 12 a 15 minutos.",
+    "microondas": "Elote con hojas, 4 minutos por pieza.",
+    "olla_presion": "4 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11167",
+     "nombre": "Choclo",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 988,
+   "racion_g": 247,
+   "macros_racion": {
+    "kcal": 540,
+    "carbohidratos_g": 31.6,
+    "proteinas_g": 19.2,
+    "grasas_g": 40.0,
+    "fibra_g": 4.1,
+    "sodio_mg": 1338
+   },
+   "macros_100g": {
+    "kcal": 219,
+    "carbohidratos_g": 12.8,
+    "proteinas_g": 7.8,
+    "grasas_g": 16.2,
+    "fibra_g": 1.7,
+    "sodio_mg": 542
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "US121",
+   "nombre": "Alitas BBQ de chipotle y whiskey",
+   "sin": "chicken wings crujientes",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack",
+    "cena"
+   ],
+   "pasos": [
+    "Cocina la salsa: mantequilla, kétchup, chipotle molido, miel, mostaza, salsa inglesa, vinagre de manzana y whiskey; luego azúcar mascabado y las especias, 5 minutos.",
+    "Pasa las alitas por harina, fécula, sal y pimienta y fríelas a fuego medio hasta que estén bien cocidas.",
+    "Escúrrelas y mézclalas con la salsa. Se sirven con bastones de verdura. Se cuenta el aceite que absorben."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla honda con aceite a 170 °C.",
+    "freidora_aire": "Alitas enharinadas, 200 °C, 22 a 25 minutos, sin aceite extra.",
+    "horno_electrico": "220 °C, 40 minutos, dando vuelta a mitad."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "05103",
+     "nombre": "Alitas de pollo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02020",
+     "nombre": "Ajo en polvo",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11935",
+     "nombre": "Ketchup",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 85.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06971",
+     "nombre": "Salsa inglesa",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02048",
+     "nombre": "Vinagre de manzana",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02031",
+     "nombre": "Pimienta de cayena",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02026",
+     "nombre": "Cebolla en polvo",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "chipotle en adobo",
+     "gramos": 60.0,
+     "fuente": "por añadir"
+    },
+    {
+     "id": null,
+     "nombre": "whiskey de Tennessee",
+     "gramos": 60.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1781,
+   "racion_g": 178,
+   "macros_pendientes": "Faltan en la base: chipotle en adobo, whiskey de Tennessee",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US122",
+   "nombre": "Pollo frito picante",
+   "sin": "fried chicken picante",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla harina, fécula, ajo en polvo, pimentón, polvo de hornear, sal y pimienta; agrega salsa picante, copos de maíz triturados, huevo y una taza de agua para hacer una pasta semiespesa.",
+    "Cubre las piernas sin piel y fríelas a fuego bajo unos 18 minutos para que se cocinen por dentro.",
+    "Báñalas con mantequilla derretida mezclada con salsa búfalo. (La receta usa media taza de mantequilla para la salsa; aquí cuenta la mitad)."
+   ],
+   "variantes": {
+    "cocina_gas": "Aceite que cubra media pieza, fuego bajo, 18 minutos.",
+    "freidora_aire": "190 °C, 22 minutos, rociando con un poco de aceite.",
+    "horno_electrico": "200 °C, 40 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "05073",
+     "nombre": "Pata de pollo",
+     "gramos": 720.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02020",
+     "nombre": "Ajo en polvo",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 21.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06631",
+     "nombre": "Salsa picante",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "08506",
+     "nombre": "Copos de maíz",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 57.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "salsa búfalo",
+     "gramos": 60.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1228,
+   "racion_g": 307,
+   "macros_pendientes": "Faltan en la base: salsa búfalo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US123",
+   "nombre": "Hot dog estilo Nueva York",
+   "sin": "new york hot dog",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "snack"
+   ],
+   "pasos": [
+    "Carameliza la cebolla (o chalota) en tiras en aceite de oliva, removiendo, y añade el azúcar morena hasta que quede crocante.",
+    "Mezcla mostaza, chile en hojuelas, pimentón y aceite para un aderezo rojo.",
+    "Dora las salchichas en sartén, ponlas en el pan con la cebolla, el tocino frito, el aderezo y mayonesa. Se acompaña con aros de cebolla (no contados)."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén bien caliente.",
+    "parrilla": "Salchichas a la brasa.",
+    "freidora_aire": "Salchichas 180 °C, 6 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 39.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 25.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07022",
+     "nombre": "Salchicha",
+     "gramos": 270.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18350",
+     "nombre": "Bollo",
+     "gramos": 330.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1139,
+   "racion_g": 190,
+   "macros_racion": {
+    "kcal": 538,
+    "carbohidratos_g": 39.9,
+    "proteinas_g": 16.4,
+    "grasas_g": 35.2,
+    "fibra_g": 3.8,
+    "sodio_mg": 1287
+   },
+   "macros_100g": {
+    "kcal": 283,
+    "carbohidratos_g": 21.0,
+    "proteinas_g": 8.6,
+    "grasas_g": 18.5,
+    "fibra_g": 2.0,
+    "sodio_mg": 678
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US124",
+   "nombre": "Hot dog estilo Los Ángeles",
+   "sin": "bacon wrapped hot dog",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Envuelve cada salchicha con 2 lonchas de tocino.",
+    "Sofríe cebolla, pimiento verde y rojo y jalapeño, con sal y pimienta, 10 minutos a fuego medio-bajo.",
+    "Asa las salchichas hasta que el tocino esté frito y arma con los pimientos, mayonesa, mostaza y kétchup. Se sirve con pico de gallo con aguacate."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén a fuego medio.",
+    "parrilla": "Brasa moderada, girando.",
+    "freidora_aire": "190 °C, 10 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "07022",
+     "nombre": "Salchicha",
+     "gramos": 270.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11979",
+     "nombre": "Ají picante",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18350",
+     "nombre": "Bollo",
+     "gramos": 330.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11935",
+     "nombre": "Ketchup",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1510,
+   "racion_g": 252,
+   "macros_racion": {
+    "kcal": 682,
+    "carbohidratos_g": 38.4,
+    "proteinas_g": 25.9,
+    "grasas_g": 46.7,
+    "fibra_g": 2.8,
+    "sodio_mg": 1808
+   },
+   "macros_100g": {
+    "kcal": 271,
+    "carbohidratos_g": 15.3,
+    "proteinas_g": 10.3,
+    "grasas_g": 18.6,
+    "fibra_g": 1.1,
+    "sodio_mg": 718
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US125",
+   "nombre": "Cheeseburger con tocino en la carne",
+   "sin": "cheeseburger 4 de julio",
+   "cat": "preparado",
+   "rac": 3,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla la carne molida con cilantro, cebolla, tomate y ajo picados, mostaza, salsa inglesa, huevo, pan molido, tocino frito picado, sal, pimienta y aceite; forma hamburguesas de unos 150 g.",
+    "Ásalas a fuego alto y, a tres cuartos de cocción, pon cheddar y manchego para que se derritan.",
+    "Arma el pan con mostaza, lechuga, tomate, cebolla morada, pepinillos, jalapeño y kétchup."
+   ],
+   "variantes": {
+    "parrilla": "Fuego alto.",
+    "cocina_gas": "Plancha de hierro.",
+    "freidora_aire": "190 °C, 10 a 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23572",
+     "nombre": "Carne picada común",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 18.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06971",
+     "nombre": "Salsa inglesa",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 13.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01009",
+     "nombre": "Queso cheddar",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18350",
+     "nombre": "Bollo",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11253",
+     "nombre": "Lechuga",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11937",
+     "nombre": "Pepinillos en vinagre",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "queso manchego",
+     "gramos": 60.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1256,
+   "racion_g": 419,
+   "macros_pendientes": "Faltan en la base: queso manchego",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US126",
+   "nombre": "Hamburguesa rellena de queso envuelta en tocino",
+   "sin": "cheese-stuffed burger",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla las dos carnes con cebolla y ajo en polvo, sal, pimienta, huevo y pan molido.",
+    "Rellena cada porción con un trozo de queso, ciérrala y envuélvela por completo con tocino; congela 15 minutos para que no se deforme.",
+    "Séllala a fuego alto y termina a fuego bajo unos 20 minutos. Arma con mayonesa, lechuga, tomate y cebolla."
+   ],
+   "variantes": {
+    "parrilla": "Sellar a fuego fuerte y terminar a fuego indirecto.",
+    "horno_electrico": "Sellar en sartén y 190 °C, 20 minutos.",
+    "freidora_aire": "190 °C, 18 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23572",
+     "nombre": "Carne picada común",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10220",
+     "nombre": "Carne picada de cerdo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02026",
+     "nombre": "Cebolla en polvo",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02020",
+     "nombre": "Ajo en polvo",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01009",
+     "nombre": "Queso cheddar",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18350",
+     "nombre": "Bollo",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11253",
+     "nombre": "Lechuga",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "queso manchego",
+     "gramos": 80.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 2024,
+   "racion_g": 506,
+   "macros_pendientes": "Faltan en la base: queso manchego",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US127",
+   "nombre": "Costillas BBQ sin horno",
+   "sin": "bbq ribs en olla",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Haz una pasta con las especias y el aceite y marina el costillar 1 hora.",
+    "Prepara la barbacoa con mantequilla, salsa de tomate, kétchup, salsa inglesa, cerveza, azúcar mascabado, especias, chipotle, almíbar de piña y vinagre hasta que espese.",
+    "Sella las costillas en una olla honda, báñalas con la salsa, cubre con cerveza oscura y cocina tapado 2 horas a fuego bajo, bañando con sus jugos. La ficha cuenta toda la cerveza y la salsa."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla honda tapada a fuego bajo, 2 horas.",
+    "olla_presion": "40 minutos y luego reducir la salsa destapado.",
+    "horno_electrico": "Tapadas a 160 °C, 2 horas y media."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "10089",
+     "nombre": "Costillas de cerdo",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02020",
+     "nombre": "Ajo en polvo",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02026",
+     "nombre": "Cebolla en polvo",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 112.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02031",
+     "nombre": "Pimienta de cayena",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06931",
+     "nombre": "Salsa de tomate para pasta",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11935",
+     "nombre": "Ketchup",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06971",
+     "nombre": "Salsa inglesa",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06631",
+     "nombre": "Salsa picante",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 85.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09270",
+     "nombre": "Ananá en almíbar",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02048",
+     "nombre": "Vinagre de manzana",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "cerveza negra",
+     "gramos": 840.0,
+     "fuente": "por añadir"
+    },
+    {
+     "id": null,
+     "nombre": "chipotle en adobo",
+     "gramos": 80.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 3564,
+   "racion_g": 594,
+   "macros_pendientes": "Faltan en la base: cerveza negra, chipotle en adobo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US128",
+   "nombre": "Cupcakes de moras rojos y azules",
+   "sin": "cupcakes 4 de julio",
+   "cat": "dulce",
+   "rac": 15,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Bate los huevos con el azúcar hasta que doblen su volumen y agrega la mantequilla derretida en hilo.",
+    "Alterna harina con polvo de hornear y leche; suma sal y vainilla.",
+    "Divide la masa: una mitad con cacao y colorante rojo, la otra con moras azules picadas y colorante azul. Hornea en cápsulas, corta y rellena con crema batida alternando colores."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 minutos.",
+    "horno_gas": "180 °C, 22 minutos.",
+    "freidora_aire": "160 °C, 14 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 227.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 310.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19165",
+     "nombre": "Cacao en polvo",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09050",
+     "nombre": "Arándanos",
+     "gramos": 35.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1438,
+   "racion_g": 96,
+   "macros_racion": {
+    "kcal": 300,
+    "carbohidratos_g": 31.3,
+    "proteinas_g": 4.6,
+    "grasas_g": 17.8,
+    "fibra_g": 0.7,
+    "sodio_mg": 259
+   },
+   "macros_100g": {
+    "kcal": 313,
+    "carbohidratos_g": 32.6,
+    "proteinas_g": 4.8,
+    "grasas_g": 18.6,
+    "fibra_g": 0.8,
+    "sodio_mg": 270
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US129",
+   "nombre": "Bola de queso con chistorra",
+   "sin": "cheese ball de partido",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack"
+   ],
+   "pasos": [
+    "Carameliza la cebolla con mantequilla y azúcar, agrega jalapeños y chistorra y cocina 5 minutos.",
+    "Bate el queso crema y mézclalo con el cheddar, pimentón, ajo en polvo, cebollín y lo salteado.",
+    "Forma una bola con film, refrigera 30 minutos, cúbrela con pepperoni y sirve con galletas saladas."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén a fuego medio para el sofrito.",
+    "sin_coccion": "La bola se arma en frío."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 42.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11979",
+     "nombre": "Ají picante",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07019",
+     "nombre": "Chorizo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 690.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01009",
+     "nombre": "Queso cheddar",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02020",
+     "nombre": "Ajo en polvo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 25.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07057",
+     "nombre": "Pepperoni",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18228",
+     "nombre": "Galletas de agua",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1877,
+   "racion_g": 235,
+   "macros_racion": {
+    "kcal": 739,
+    "carbohidratos_g": 22.9,
+    "proteinas_g": 23.0,
+    "grasas_g": 62.3,
+    "fibra_g": 1.9,
+    "sodio_mg": 1254
+   },
+   "macros_100g": {
+    "kcal": 315,
+    "carbohidratos_g": 9.7,
+    "proteinas_g": 9.8,
+    "grasas_g": 26.6,
+    "fibra_g": 0.8,
+    "sodio_mg": 534
+   },
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US130",
+   "nombre": "Jalapeños rellenos de queso (poppers)",
+   "sin": "jalapeño poppers",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack"
+   ],
+   "pasos": [
+    "Abre los jalapeños, quita semillas y venas y cuécelos 15 minutos en agua con vinagre.",
+    "Mezcla queso crema, manchego, mozzarella, tocino frito y picado, cebolla y ajo en polvo.",
+    "Rellena y gratina. Se sirven con salsa de tomate."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 10 minutos.",
+    "freidora_aire": "190 °C, 6 a 8 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11979",
+     "nombre": "Ají picante",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 230.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01026",
+     "nombre": "Queso mozzarella",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02026",
+     "nombre": "Cebolla en polvo",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02020",
+     "nombre": "Ajo en polvo",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "queso manchego",
+     "gramos": 100.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 734,
+   "racion_g": 184,
+   "macros_pendientes": "Faltan en la base: queso manchego",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US131",
+   "nombre": "Nachos con chili con carne",
+   "sin": "nachos de partido",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack",
+    "cena"
+   ],
+   "pasos": [
+    "Dora cebolla y ajo, añade pimiento y tomate 5 minutos y luego la carne.",
+    "Agrega especias, azúcar y puré de tomate, los frijoles negros y la cerveza, y cocina 40 minutos a fuego bajo.",
+    "Cubre los nachos con el chili y el cheddar en una sartén de hierro y gratina."
+   ],
+   "variantes": {
+    "horno_electrico": "Gratinar a 180 °C, 5 minutos.",
+    "cocina_gas": "Chili en olla; gratinar tapado en sartén.",
+    "microondas": "Gratinar 1 a 2 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 13.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 18.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23572",
+     "nombre": "Carne picada común",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11547",
+     "nombre": "Puré de tomate",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16015",
+     "nombre": "Porotos negros cocidos",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14003",
+     "nombre": "Cerveza",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19056",
+     "nombre": "Nachos",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01009",
+     "nombre": "Queso cheddar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2376,
+   "racion_g": 297,
+   "macros_racion": {
+    "kcal": 542,
+    "carbohidratos_g": 42.5,
+    "proteinas_g": 23.4,
+    "grasas_g": 30.8,
+    "fibra_g": 6.7,
+    "sodio_mg": 348
+   },
+   "macros_100g": {
+    "kcal": 182,
+    "carbohidratos_g": 14.3,
+    "proteinas_g": 7.9,
+    "grasas_g": 10.4,
+    "fibra_g": 2.3,
+    "sodio_mg": 117
+   },
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US132",
+   "nombre": "Dedos de pollo picantes crujientes",
+   "sin": "flamin hot chicken fingers",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack",
+    "cena"
+   ],
+   "pasos": [
+    "Marina las tiras de pollo 15 minutos en huevo batido con leche, la mitad de la mantequilla, ajo en polvo, pimentón, sal y pimienta.",
+    "Empanízalas con copos de maíz triturados con chile molido, harina y fécula. (Versión casera: el original usa Cheetos Flamin' Hot).",
+    "Fríelas hasta que estén crujientes y sírvelas con salsa búfalo mezclada con el resto de la mantequilla y ajo."
+   ],
+   "variantes": {
+    "cocina_gas": "Aceite a fuego medio.",
+    "freidora_aire": "200 °C, 12 minutos, rociando aceite.",
+    "horno_electrico": "220 °C, 18 minutos, sobre rejilla."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "05062",
+     "nombre": "Pechuga de pollo cruda",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "08506",
+     "nombre": "Copos de maíz",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 57.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02020",
+     "nombre": "Ajo en polvo",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "salsa búfalo",
+     "gramos": 120.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1194,
+   "racion_g": 199,
+   "macros_pendientes": "Faltan en la base: salsa búfalo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US133",
+   "nombre": "Tiras de pollo estilo KFC",
+   "sin": "copycat chicken tenders",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Marina las tiras 30 minutos en leche, mantequilla derretida y salsa picante.",
+    "Pásalas por harina sazonada con ajo, pimentón, pimienta, sal y polvo de hornear, luego por huevo y otra vez por harina.",
+    "Fríelas 5 a 8 minutos a temperatura media. La ficha cuenta la parte de leche, huevo y harina que queda pegada."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla con aceite a 170 °C.",
+    "freidora_aire": "200 °C, 12 a 14 minutos, rociando aceite.",
+    "horno_electrico": "220 °C, 20 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "05062",
+     "nombre": "Pechuga de pollo cruda",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 57.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06631",
+     "nombre": "Salsa picante",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02020",
+     "nombre": "Ajo en polvo",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 995,
+   "racion_g": 249,
+   "macros_racion": {
+    "kcal": 572,
+    "carbohidratos_g": 24.9,
+    "proteinas_g": 35.7,
+    "grasas_g": 36.2,
+    "fibra_g": 1.8,
+    "sodio_mg": 385
+   },
+   "macros_100g": {
+    "kcal": 230,
+    "carbohidratos_g": 10.0,
+    "proteinas_g": 14.3,
+    "grasas_g": 14.6,
+    "fibra_g": 0.7,
+    "sodio_mg": 155
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US134",
+   "nombre": "Pizza de papas fritas",
+   "sin": "french fries pizza",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack",
+    "cena"
+   ],
+   "pasos": [
+    "Corta las papas en bastones delgados con cáscara y fríelas hasta que estén cocidas.",
+    "Cúbrelas en una charola sin huecos, pon queso, salsa de tomate, más queso y otra capa de papas.",
+    "Hornea y termina con orégano y chile en hojuelas."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 10 minutos.",
+    "freidora_aire": "Papas a 200 °C, 18 minutos, y armar en el horno."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 1200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06931",
+     "nombre": "Salsa de tomate para pasta",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01026",
+     "nombre": "Queso mozzarella",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1734,
+   "racion_g": 217,
+   "macros_racion": {
+    "kcal": 306,
+    "carbohidratos_g": 29.3,
+    "proteinas_g": 9.0,
+    "grasas_g": 17.5,
+    "fibra_g": 3.9,
+    "sodio_mg": 304
+   },
+   "macros_100g": {
+    "kcal": 141,
+    "carbohidratos_g": 13.5,
+    "proteinas_g": 4.2,
+    "grasas_g": 8.1,
+    "fibra_g": 1.8,
+    "sodio_mg": 140
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US135",
+   "nombre": "Ensalada de camote con frutos secos",
+   "sin": "roasted sweet potato cranberry salad",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "guarnicion",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Asa el camote en cubos con aceite, sal y pimienta hasta que esté suave y enfría.",
+    "Mézclalo con nuez, arándanos, queso de cabra y pepitas.",
+    "Licúa una vinagreta de limón amarillo, mostaza Dijon, aceite y vinagre; sirve con aguacate y cilantro."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 30 minutos.",
+    "freidora_aire": "190 °C, 18 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11507",
+     "nombre": "Boniato",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 26.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09294",
+     "nombre": "Arándanos secos",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01159",
+     "nombre": "Queso de cabra",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12014",
+     "nombre": "Semillas de zapallo",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09037",
+     "nombre": "Palta",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1179,
+   "racion_g": 196,
+   "macros_racion": {
+    "kcal": 439,
+    "carbohidratos_g": 31.3,
+    "proteinas_g": 6.1,
+    "grasas_g": 33.9,
+    "fibra_g": 6.2,
+    "sodio_mg": 305
+   },
+   "macros_100g": {
+    "kcal": 223,
+    "carbohidratos_g": 15.9,
+    "proteinas_g": 3.1,
+    "grasas_g": 17.2,
+    "fibra_g": 3.1,
+    "sodio_mg": 155
+   },
+   "alergenos": [
+    "leche",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US136",
+   "nombre": "Puré de papa con jamón",
+   "sin": "mashed potatoes with ham",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "guarnicion",
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cuece las papas en cubos con sal hasta que estén muy suaves.",
+    "Calienta la leche con la mantequilla, agrega las papas, sal, pimienta blanca y nuez moscada y machácalas.",
+    "Cocina hasta que la leche se reduzca y añade parmesano y jamón en cubos."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego medio.",
+    "olla_presion": "Papas 8 minutos.",
+    "microondas": "Papas en cubos tapadas, 10 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07029",
+     "nombre": "Jamón cocido",
+     "gramos": 280.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1363,
+   "racion_g": 341,
+   "macros_racion": {
+    "kcal": 444,
+    "carbohidratos_g": 40.0,
+    "proteinas_g": 24.2,
+    "grasas_g": 20.9,
+    "fibra_g": 4.8,
+    "sodio_mg": 1818
+   },
+   "macros_100g": {
+    "kcal": 130,
+    "carbohidratos_g": 11.7,
+    "proteinas_g": 7.1,
+    "grasas_g": 6.1,
+    "fibra_g": 1.4,
+    "sodio_mg": 534
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US137",
+   "nombre": "Mac & cheese gratinado",
+   "sin": "broiled mac and cheese",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "guarnicion",
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Sofríe cebolla y ajo en aceite y mantequilla 5 minutos, añade la harina hasta que dore y luego leche, media crema, mostaza Dijon y nuez moscada.",
+    "Agrega los macarrones precocidos con la mitad de los quesos y cocina 5 minutos.",
+    "Pasa a una fuente, cubre con el resto de quesos y gratina."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 10 minutos.",
+    "cocina_gas": "Salsa en olla; gratinar en el horno o tapado."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 113.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 32.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20120",
+     "nombre": "Fideos secos",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01009",
+     "nombre": "Queso cheddar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "queso gruyère",
+     "gramos": 100.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1577,
+   "racion_g": 158,
+   "macros_pendientes": "Faltan en la base: queso gruyère",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US138",
+   "nombre": "Pastel de carne con puré de camote",
+   "sin": "sweet potato shepherds pie",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Hornea el camote envuelto con mantequilla y especias, pélalo y procésalo con crema, mantequilla y huevo hasta tener un puré terso.",
+    "Sofríe cebolla, ajo y poro, dora la carne, agrega puré de tomate, vino tinto y caldo de res y reduce a la mitad; suma zanahoria, chícharo y romero.",
+    "Pon el relleno en una fuente, cubre con el puré y gratina."
+   ],
+   "variantes": {
+    "horno_electrico": "Camote a 200 °C, 1 hora; gratinar 10 minutos.",
+    "horno_gas": "200 °C, igual.",
+    "cocina_gas": "Relleno en sartén."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11507",
+     "nombre": "Boniato",
+     "gramos": 900.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 39.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 18.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11246",
+     "nombre": "Puerro",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23572",
+     "nombre": "Carne picada común",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11547",
+     "nombre": "Puré de tomate",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14096",
+     "nombre": "Vino tinto",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 260.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11305",
+     "nombre": "Arvejas cocidas",
+     "gramos": 145.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02036",
+     "nombre": "Romero seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3755,
+   "racion_g": 376,
+   "macros_racion": {
+    "kcal": 643,
+    "carbohidratos_g": 29.1,
+    "proteinas_g": 22.1,
+    "grasas_g": 47.2,
+    "fibra_g": 5.1,
+    "sodio_mg": 937
+   },
+   "macros_100g": {
+    "kcal": 171,
+    "carbohidratos_g": 7.8,
+    "proteinas_g": 5.9,
+    "grasas_g": 12.6,
+    "fibra_g": 1.4,
+    "sodio_mg": 250
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "US139",
+   "nombre": "Pavo relleno de carne y frutos secos",
+   "sin": "meat and dried fruit stuffed turkey",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Dora el tocino, añade chorizo, cebolla, ajo, apio y las dos carnes; sazona y cocina 10 minutos.",
+    "Agrega almendras, nueces, arándanos, dátiles, tomillo y vino blanco y cocina tapado 10 minutos.",
+    "Rellena el pavo, barnízalo con mantequilla mezclada con tomillo, orégano y romero y hornea 3 horas. (La receta usa 1 taza y media de mantequilla; aquí se cuenta toda.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 3 horas, tapando con aluminio si se dora antes.",
+    "horno_gas": "180 °C, 3 horas y cuarto."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07019",
+     "nombre": "Chorizo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 18.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11143",
+     "nombre": "Apio",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10220",
+     "nombre": "Carne picada de cerdo",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23572",
+     "nombre": "Carne picada común",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12061",
+     "nombre": "Almendras",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09294",
+     "nombre": "Arándanos secos",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09421",
+     "nombre": "Dátil",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 340.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02036",
+     "nombre": "Romero seco",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "pavo entero asado (carne sin hueso)",
+     "gramos": 3000.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 5364,
+   "racion_g": 447,
+   "macros_pendientes": "Faltan en la base: pavo entero asado (carne sin hueso)",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US140",
+   "nombre": "Relleno fácil de pan para pavo",
+   "sin": "easy turkey stuffing",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "guarnicion"
+   ],
+   "pasos": [
+    "Tuesta los cubos de baguette en el horno.",
+    "Mézclalos con apio, cebolla, ajo, sal y pimienta.",
+    "Rellena el pavo o hornéalo aparte en una fuente con un poco de caldo."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 10 minutos para el pan; 30 minutos si se hornea aparte con caldo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18029",
+     "nombre": "Baguette",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11143",
+     "nombre": "Apio",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 838,
+   "racion_g": 140,
+   "macros_racion": {
+    "kcal": 285,
+    "carbohidratos_g": 54.9,
+    "proteinas_g": 11.2,
+    "grasas_g": 2.5,
+    "fibra_g": 2.9,
+    "sodio_mg": 808
+   },
+   "macros_100g": {
+    "kcal": 204,
+    "carbohidratos_g": 39.3,
+    "proteinas_g": 8.0,
+    "grasas_g": 1.8,
+    "fibra_g": 2.0,
+    "sodio_mg": 578
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "US141",
+   "nombre": "Gravy fácil de pavo",
+   "sin": "turkey gravy",
+   "cat": "salsa",
+   "rac": 8,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "salsa"
+   ],
+   "pasos": [
+    "Derrite la mantequilla, agrega la harina y bate 1 minuto sin parar.",
+    "Incorpora poco a poco el caldo y el jugo del pavo, batiendo hasta que espese."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego medio.",
+    "microondas": "Para recalentar, 1 minuto batiendo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06194",
+     "nombre": "Caldo de pollo",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "jugo de cocción de pavo",
+     "gramos": 480.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1070,
+   "racion_g": 134,
+   "macros_pendientes": "Faltan en la base: jugo de cocción de pavo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US142",
+   "nombre": "Panecillos caseros (dinner rolls)",
+   "sin": "dinner rolls",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "guarnicion",
+    "desayuno"
+   ],
+   "pasos": [
+    "Disuelve la levadura en una taza de agua y deja reposar 10 minutos.",
+    "Mezcla con harina y sal, agrega la manteca y amasa hasta que esté suave; deja fermentar hasta que duplique.",
+    "Haz bolitas de 80 g, déjalas reposar 15 minutos tapadas, presiónalas, pínchalas y hornéalas."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 minutos.",
+    "horno_gas": "180 °C, 22 minutos.",
+    "freidora_aire": "160 °C, 12 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04002",
+     "nombre": "Grasa de cerdo",
+     "gramos": 26.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 537,
+   "racion_g": 54,
+   "macros_racion": {
+    "kcal": 207,
+    "carbohidratos_g": 38.4,
+    "proteinas_g": 5.4,
+    "grasas_g": 3.1,
+    "fibra_g": 1.5,
+    "sodio_mg": 195
+   },
+   "macros_100g": {
+    "kcal": 386,
+    "carbohidratos_g": 71.5,
+    "proteinas_g": 10.0,
+    "grasas_g": 5.9,
+    "fibra_g": 2.8,
+    "sodio_mg": 363
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "US143",
+   "nombre": "Ensalada ambrosía",
+   "sin": "ambrosia salad",
+   "cat": "dulce",
+   "rac": 6,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "guarnicion"
+   ],
+   "pasos": [
+    "Pela y corta en cubos la manzana y la piña en almíbar.",
+    "Mézclalas con nuez, bombones pequeños, yogur, media taza del almíbar de la piña y pasitas.",
+    "Decora con más nuez y bombones. La ficha cuenta el almíbar dentro de la piña."
+   ],
+   "variantes": {
+    "sin_coccion": "No lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09270",
+     "nombre": "Ananá en almíbar",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19116",
+     "nombre": "Malvaviscos",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01116",
+     "nombre": "Yogur natural entero",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 35.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 895,
+   "racion_g": 149,
+   "macros_racion": {
+    "kcal": 177,
+    "carbohidratos_g": 26.3,
+    "proteinas_g": 3.9,
+    "grasas_g": 7.5,
+    "fibra_g": 2.0,
+    "sodio_mg": 36
+   },
+   "macros_100g": {
+    "kcal": 118,
+    "carbohidratos_g": 17.6,
+    "proteinas_g": 2.6,
+    "grasas_g": 5.0,
+    "fibra_g": 1.3,
+    "sodio_mg": 24
+   },
+   "alergenos": [
+    "leche",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US144",
+   "nombre": "Pay de manzana casero trenzado",
+   "sin": "homemade apple pie",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Procesa harina, azúcar, mantequilla fría, vainilla y un huevo, amasa poco y refrigera 10 minutos.",
+    "Saltea las manzanas en cubos con mantequilla y azúcar mascabado 5 minutos; sazona con canela y una pizca de cardamomo.",
+    "Forra el molde, rellena, cubre con un trenzado de masa, barniza con huevo y hornea hasta dorar."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 40 a 45 minutos.",
+    "horno_gas": "180 °C, 45 a 50 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 328.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2131,
+   "racion_g": 213,
+   "macros_racion": {
+    "kcal": 561,
+    "carbohidratos_g": 72.2,
+    "proteinas_g": 7.0,
+    "grasas_g": 28.3,
+    "fibra_g": 3.9,
+    "sodio_mg": 229
+   },
+   "macros_100g": {
+    "kcal": 263,
+    "carbohidratos_g": 33.9,
+    "proteinas_g": 3.3,
+    "grasas_g": 13.3,
+    "fibra_g": 1.8,
+    "sodio_mg": 107
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US145",
+   "nombre": "Pay de nuez clásico",
+   "sin": "classic pecan pie",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Bate harina, crema ácida, mantequilla, azúcar y sal sin pasarte y refrigera 10 minutos.",
+    "Bate los huevos con azúcar mascabado, canela y jengibre hasta espumar; agrega vainilla y el jarabe de maíz en hilo y luego la nuez picada.",
+    "Forra el molde con la masa, rellena, decora con nueces y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 45 minutos.",
+    "horno_gas": "180 °C, 50 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01056",
+     "nombre": "Crema ácida",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 227.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 25.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11216",
+     "nombre": "Jengibre fresco",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12142",
+     "nombre": "Nueces pecanas",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "jarabe de maíz",
+     "gramos": 220.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1350,
+   "racion_g": 135,
+   "macros_pendientes": "Faltan en la base: jarabe de maíz",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US146",
+   "nombre": "Cheeseburger americana clásica",
+   "sin": "honest to goodness cheeseburger",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Sazona la carne molida, forma bolas de 150 g y aplánalas.",
+    "Cocínalas a la parrilla y pon 2 lonchas de cheddar sobre cada una para que se derritan.",
+    "Tuesta el pan y arma: mayonesa, lechuga, carne con queso, cebolla en cubitos, mostaza, kétchup y pepinillos."
+   ],
+   "variantes": {
+    "parrilla": "Brasa fuerte, 3 a 4 minutos por lado.",
+    "cocina_gas": "Plancha de hierro muy caliente.",
+    "freidora_aire": "190 °C, 10 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23572",
+     "nombre": "Carne picada común",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01009",
+     "nombre": "Queso cheddar",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18350",
+     "nombre": "Bollo",
+     "gramos": 550.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11252",
+     "nombre": "Lechuga iceberg",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11935",
+     "nombre": "Ketchup",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11937",
+     "nombre": "Pepinillos en vinagre",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3760,
+   "racion_g": 376,
+   "macros_racion": {
+    "kcal": 945,
+    "carbohidratos_g": 38.6,
+    "proteinas_g": 42.1,
+    "grasas_g": 68.7,
+    "fibra_g": 2.6,
+    "sodio_mg": 1777
+   },
+   "macros_100g": {
+    "kcal": 251,
+    "carbohidratos_g": 10.3,
+    "proteinas_g": 11.2,
+    "grasas_g": 18.3,
+    "fibra_g": 0.7,
+    "sodio_mg": 473
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US147",
+   "nombre": "Costillas de res con glaseado de chipotle",
+   "sin": "triple chipotle beef ribs",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Unta las costillas en trozos de 5 cm con aceite, chile en polvo y pimentón y deja macerar 24 horas.",
+    "Hornéalas en una asadera hasta que estén tiernas.",
+    "Reduce el jugo que soltaron con barbacoa, ajo y chipotle y glasea las costillas 15 minutos más. (El libro usa 200 ml de aceite; aquí se cuenta la mitad, la otra se descarta con la grasa.)"
+   ],
+   "variantes": {
+    "horno_electrico": "160 °C, 2 a 3 horas, y 200 °C para glasear.",
+    "parrilla": "Calor indirecto con tapa, 3 horas.",
+    "olla_presion": "45 minutos y glasear en el horno."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "13826",
+     "nombre": "Asado de tira",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06150",
+     "nombre": "Salsa barbacoa",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "chipotle en adobo",
+     "gramos": 40.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 2500,
+   "racion_g": 250,
+   "macros_pendientes": "Faltan en la base: chipotle en adobo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": []
+  },
+  {
+   "id": "US148",
+   "nombre": "Pescado frito estilo Luisiana",
+   "sin": "louisiana fish and fries",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Corta el pescado en trozos finos y humedécelos con un poco de caldo de mariscos o de pollo.",
+    "Empanízalos con harina mezclada con harina de maíz gruesa, sal y pimienta.",
+    "Fríelos hasta que estén dorados. Se sirve con papas fritas y ensalada de repollo (no contadas)."
+   ],
+   "variantes": {
+    "cocina_gas": "Aceite a 175 °C.",
+    "freidora_aire": "200 °C, 10 a 12 minutos, rociando aceite.",
+    "horno_electrico": "220 °C, 15 minutos sobre rejilla."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15102",
+     "nombre": "Pargo",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20022",
+     "nombre": "Harina de maíz",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06194",
+     "nombre": "Caldo de pollo",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1970,
+   "racion_g": 197,
+   "macros_racion": {
+    "kcal": 435,
+    "carbohidratos_g": 23.2,
+    "proteinas_g": 42.2,
+    "grasas_g": 17.9,
+    "fibra_g": 0.9,
+    "sodio_mg": 94
+   },
+   "macros_100g": {
+    "kcal": 221,
+    "carbohidratos_g": 11.8,
+    "proteinas_g": 21.4,
+    "grasas_g": 9.1,
+    "fibra_g": 0.5,
+    "sodio_mg": 48
+   },
+   "alergenos": [
+    "gluten",
+    "pescado"
+   ]
+  },
+  {
+   "id": "US149",
+   "nombre": "Schnitzel de cerdo con coleslaw y gravy de manzana",
+   "sin": "pork schnitzel slaw",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Empaniza los filetes de cerdo con harina, huevo y copos de maíz triturados y fríelos hasta que estén dorados.",
+    "Para el gravy, reduce a la mitad el vinagre o sidra de manzana, agrega caldo, mostaza y jarabe de arce y espesa con fécula.",
+    "Sirve con repollo, zanahoria y cebolla morada en tiras con mayonesa."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén con aceite a fuego medio.",
+    "freidora_aire": "200 °C, 12 minutos.",
+    "horno_electrico": "220 °C, 20 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "10060",
+     "nombre": "Lomo de cerdo",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "08506",
+     "nombre": "Copos de maíz",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02048",
+     "nombre": "Vinagre de manzana",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 900.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19353",
+     "nombre": "Jarabe de arce",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11109",
+     "nombre": "Repollo",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 4715,
+   "racion_g": 472,
+   "macros_racion": {
+    "kcal": 663,
+    "carbohidratos_g": 38.4,
+    "proteinas_g": 48.7,
+    "grasas_g": 34.1,
+    "fibra_g": 2.7,
+    "sodio_mg": 684
+   },
+   "macros_100g": {
+    "kcal": 141,
+    "carbohidratos_g": 8.1,
+    "proteinas_g": 10.3,
+    "grasas_g": 7.2,
+    "fibra_g": 0.6,
+    "sodio_mg": 145
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US150",
+   "nombre": "Camarones cajún rebozados con mayonesa picante",
+   "sin": "cajun shrimp",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack",
+    "cena"
+   ],
+   "pasos": [
+    "Bate la harina con agua tibia, sal y especias cajún hasta tener una masa ligera.",
+    "Sumerge los camarones y fríelos hasta que estén dorados.",
+    "Sirve con mayonesa mezclada con pasta de curry rojo o chipotle, y cilantro."
+   ],
+   "variantes": {
+    "cocina_gas": "Aceite a 175 °C.",
+    "freidora_aire": "Rebozados en seco (harina y especias), 200 °C, 8 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15270",
+     "nombre": "Camarones",
+     "gramos": 1200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "especias cajún",
+     "gramos": 30.0,
+     "fuente": "por añadir"
+    },
+    {
+     "id": null,
+     "nombre": "pasta de curry rojo",
+     "gramos": 40.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1840,
+   "racion_g": 184,
+   "macros_pendientes": "Faltan en la base: especias cajún, pasta de curry rojo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "huevo",
+    "gluten",
+    "mariscos"
+   ]
+  },
+  {
+   "id": "US151",
+   "nombre": "Alitas fritas picantes de Tennessee",
+   "sin": "nashville hot chicken",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Marina las alitas toda la noche con manteca o margarina derretida, chile, sal y azúcar. (La ficha cuenta solo la parte de grasa que queda en el pollo.)",
+    "Mezcla harina, pimentón ahumado y sal; con la mitad y el adobo colado haz una masa ligera.",
+    "Pasa las alitas por harina seca y luego por la masa y fríelas a 160 °C 10 minutos. Sirve con coleslaw, pepinillos y aderezo de yogur."
+   ],
+   "variantes": {
+    "cocina_gas": "Aceite a 160 °C.",
+    "freidora_aire": "200 °C, 25 minutos.",
+    "horno_electrico": "220 °C, 40 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "05103",
+     "nombre": "Alitas de pollo",
+     "gramos": 4000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 35.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11112",
+     "nombre": "Repollo colorado",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11109",
+     "nombre": "Repollo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11937",
+     "nombre": "Pepinillos en vinagre",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01116",
+     "nombre": "Yogur natural entero",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 6005,
+   "racion_g": 600,
+   "macros_racion": {
+    "kcal": 1583,
+    "carbohidratos_g": 36.1,
+    "proteinas_g": 101.4,
+    "grasas_g": 113.5,
+    "fibra_g": 4.8,
+    "sodio_mg": 2319
+   },
+   "macros_100g": {
+    "kcal": 264,
+    "carbohidratos_g": 6.0,
+    "proteinas_g": 16.9,
+    "grasas_g": 18.9,
+    "fibra_g": 0.8,
+    "sodio_mg": 386
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US152",
+   "nombre": "Schnitzel de pollo sureño con buttermilk",
+   "sin": "southern fried chicken schnitzel",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Marina las pechugas 3 horas en buttermilk con sal (se cuenta la parte que queda pegada).",
+    "Pásalas por harina con las especias, luego por huevo y otra vez por harina.",
+    "Fríelas hasta dorar. Se sirven con mayonesa con curry rojo."
+   ],
+   "variantes": {
+    "cocina_gas": "Aceite a 170 °C.",
+    "freidora_aire": "200 °C, 14 minutos.",
+    "horno_electrico": "220 °C, 22 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "05062",
+     "nombre": "Pechuga de pollo cruda",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01088",
+     "nombre": "Suero de leche",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02020",
+     "nombre": "Ajo en polvo",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02026",
+     "nombre": "Cebolla en polvo",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "pasta de curry rojo",
+     "gramos": 25.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 3155,
+   "racion_g": 316,
+   "macros_pendientes": "Faltan en la base: pasta de curry rojo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US153",
+   "nombre": "Ensalada hawaiana de camarones y piña",
+   "sin": "hawaiian shrimp salad",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Saltea los camarones con la piña en trozos en un poco de aceite.",
+    "Mezcla tomate, cebollín y cilantro.",
+    "Haz una salsa con salsa de tomate, mayonesa y curry rojo y sirve todo junto."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén a fuego alto.",
+    "parrilla": "Camarones y piña en brochetas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15270",
+     "nombre": "Camarones",
+     "gramos": 1200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09266",
+     "nombre": "Ananá",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 26.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11165",
+     "nombre": "Cilantro",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06931",
+     "nombre": "Salsa de tomate para pasta",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "pasta de curry rojo",
+     "gramos": 40.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 4056,
+   "racion_g": 406,
+   "macros_pendientes": "Faltan en la base: pasta de curry rojo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "huevo",
+    "mariscos"
+   ]
+  },
+  {
+   "id": "US154",
+   "nombre": "Ensalada de pollo ahumado con granada",
+   "sin": "smoked chicken pomegranate salad",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Trocea el pollo ahumado o asado.",
+    "Mézclalo con lechuga, granada desgranada, almendras tostadas, manzana verde, jalapeño, cebolla morada y aguacate.",
+    "Aliña con vinagreta."
+   ],
+   "variantes": {
+    "sin_coccion": "Con pollo ya cocido.",
+    "parrilla": "Para ahumar el pollo en casa: brasa indirecta con astillas húmedas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "05064",
+     "nombre": "Pechuga de pollo a la plancha",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11251",
+     "nombre": "Lechuga romana",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09286",
+     "nombre": "Granada",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12063",
+     "nombre": "Almendras tostadas",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11979",
+     "nombre": "Ají picante",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09037",
+     "nombre": "Palta",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04135",
+     "nombre": "Vinagreta",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3530,
+   "racion_g": 353,
+   "macros_racion": {
+    "kcal": 609,
+    "carbohidratos_g": 30.9,
+    "proteinas_g": 38.6,
+    "grasas_g": 39.2,
+    "fibra_g": 10.1,
+    "sodio_mg": 82
+   },
+   "macros_100g": {
+    "kcal": 172,
+    "carbohidratos_g": 8.8,
+    "proteinas_g": 10.9,
+    "grasas_g": 11.1,
+    "fibra_g": 2.9,
+    "sodio_mg": 23
+   },
+   "alergenos": [
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US155",
+   "nombre": "Papas fritas cargadas con pulled pork",
+   "sin": "pulled pork loaded fries",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack",
+    "cena"
+   ],
+   "pasos": [
+    "Fríe las papas en bastones.",
+    "Calienta caldo de carne con un poco de fécula, barbacoa y chipotle y cocina a fuego lento.",
+    "Baña las papas con la salsa y cubre con cerdo desmenuzado, cebolla morada y cebollín."
+   ],
+   "variantes": {
+    "cocina_gas": "Papas fritas en aceite a 170 °C.",
+    "freidora_aire": "Papas a 200 °C, 20 minutos, con 1 cucharada de aceite.",
+    "horno_electrico": "Papas a 220 °C, 35 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10061",
+     "nombre": "Lomo de cerdo asado",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06150",
+     "nombre": "Salsa barbacoa",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "chipotle en adobo",
+     "gramos": 10.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 3440,
+   "racion_g": 344,
+   "macros_pendientes": "Faltan en la base: chipotle en adobo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": []
+  },
+  {
+   "id": "US156",
+   "nombre": "Papas gajo cargadas con tocino y cheddar",
+   "sin": "loaded skins",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "snack"
+   ],
+   "pasos": [
+    "Cocina las papas en gajos, déjalas reposar y fríelas otra vez hasta dorar.",
+    "Cúbrelas con cheddar y tocino frito.",
+    "Termina con mayonesa con chile y barbacoa y cebollín."
+   ],
+   "variantes": {
+    "cocina_gas": "Doble fritura.",
+    "freidora_aire": "200 °C, 22 minutos, sin aceite extra.",
+    "horno_electrico": "220 °C, 35 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01009",
+     "nombre": "Queso cheddar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 35.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06150",
+     "nombre": "Salsa barbacoa",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3435,
+   "racion_g": 344,
+   "macros_racion": {
+    "kcal": 920,
+    "carbohidratos_g": 43.0,
+    "proteinas_g": 27.5,
+    "grasas_g": 71.5,
+    "fibra_g": 5.8,
+    "sodio_mg": 1634
+   },
+   "macros_100g": {
+    "kcal": 268,
+    "carbohidratos_g": 12.5,
+    "proteinas_g": 8.0,
+    "grasas_g": 20.8,
+    "fibra_g": 1.7,
+    "sodio_mg": 476
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "US157",
+   "nombre": "Costillas cowboy hawaianas",
+   "sin": "hawaiian cowboy ribs",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla azúcar, pimienta, aceite de sésamo, ajo, curry rojo, puré de papaya, barbacoa, caldo y agua, y adoba las costillas 24 horas.",
+    "Ásalas a la parrilla unos 30 minutos, bañándolas con el adobo.",
+    "Sirve con tomate y cebolla morada en dados. Gramos de costilla cruda."
+   ],
+   "variantes": {
+    "parrilla": "Brasa moderada, 30 minutos o más según grosor.",
+    "horno_electrico": "Tapadas a 160 °C, 2 horas, y grill 10 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "10089",
+     "nombre": "Costillas de cerdo",
+     "gramos": 4000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02030",
+     "nombre": "Pimienta",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04058",
+     "nombre": "Aceite de sésamo",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09226",
+     "nombre": "Papaya",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06150",
+     "nombre": "Salsa barbacoa",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "pasta de curry rojo",
+     "gramos": 80.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 5605,
+   "racion_g": 560,
+   "macros_pendientes": "Faltan en la base: pasta de curry rojo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "sésamo"
+   ]
+  },
+  {
+   "id": "US158",
+   "nombre": "Rollos de camarón popcorn con mayonesa de jalapeño",
+   "sin": "popcorn prawn rolls",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Pasa los camarones por harina, luego por huevo batido con un poco de caldo y por pan rallado con harina de maíz gruesa; fríelos.",
+    "Mezcla mayonesa con jalapeño picado y cilantro molido.",
+    "Tuesta el pan y arma: repollo y cebolla morada, camarones, mayonesa y una lámina de cheddar. Se cuenta solo el empanizado que queda pegado."
+   ],
+   "variantes": {
+    "cocina_gas": "Aceite a 175 °C.",
+    "freidora_aire": "200 °C, 8 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "15270",
+     "nombre": "Camarones",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20022",
+     "nombre": "Harina de maíz",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04025",
+     "nombre": "Mayonesa",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11979",
+     "nombre": "Ají picante",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11109",
+     "nombre": "Repollo",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01009",
+     "nombre": "Queso cheddar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18350",
+     "nombre": "Bollo",
+     "gramos": 550.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 4000,
+   "racion_g": 400,
+   "macros_racion": {
+    "kcal": 942,
+    "carbohidratos_g": 62.8,
+    "proteinas_g": 48.1,
+    "grasas_g": 55.3,
+    "fibra_g": 4.1,
+    "sodio_mg": 956
+   },
+   "macros_100g": {
+    "kcal": 236,
+    "carbohidratos_g": 15.7,
+    "proteinas_g": 12.0,
+    "grasas_g": 13.8,
+    "fibra_g": 1.0,
+    "sodio_mg": 239
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "mariscos"
+   ]
+  },
+  {
+   "id": "US159",
+   "nombre": "Hamburguesa con mac & cheese",
+   "sin": "mac n cheese burger",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cocina los macarrones al dente; hierve la leche y espésala con un roux de mantequilla y harina, añade barbacoa y quesos y vuelve a mezclar con la pasta.",
+    "Mezcla la carne con la salchicha picada, cebolla morada y chile en polvo, forma 10 hamburguesas y ásalas.",
+    "Arma el pan con lechuga, carne y una cucharada de mac & cheese."
+   ],
+   "variantes": {
+    "parrilla": "Hamburguesas a brasa fuerte.",
+    "cocina_gas": "Plancha y olla."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20120",
+     "nombre": "Fideos secos",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06150",
+     "nombre": "Salsa barbacoa",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01009",
+     "nombre": "Queso cheddar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23572",
+     "nombre": "Carne picada común",
+     "gramos": 1250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07022",
+     "nombre": "Salchicha",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02009",
+     "nombre": "Ají molido",
+     "gramos": 25.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18350",
+     "nombre": "Bollo",
+     "gramos": 550.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11253",
+     "nombre": "Lechuga",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "queso gruyère",
+     "gramos": 100.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 3155,
+   "racion_g": 316,
+   "macros_pendientes": "Faltan en la base: queso gruyère",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US160",
+   "nombre": "Sándwich de burnt ends con barbacoa de whisky y arce",
+   "sin": "rib burnt ends hoagie",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cocina la costilla deshuesada tapada en refresco de cola, azúcar morena, vinagre y caldo durante 4 horas.",
+    "Enfría, corta en cubos de 3 cm y vuelve al horno hasta que estén crujientes.",
+    "Báñalos en una barbacoa reducida de barbacoa, salsa de tomate, arce, whisky, cola y azúcar, y sirve en baguette. La ficha cuenta la mitad del líquido de cocción."
+   ],
+   "variantes": {
+    "horno_electrico": "140 °C, 4 horas, y 220 °C para dorar.",
+    "olla_presion": "1 hora y 15 minutos y dorar en el horno."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "13826",
+     "nombre": "Asado de tira",
+     "gramos": 3000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14148",
+     "nombre": "Refresco cola",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02048",
+     "nombre": "Vinagre de manzana",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06150",
+     "nombre": "Salsa barbacoa",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06931",
+     "nombre": "Salsa de tomate para pasta",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19353",
+     "nombre": "Jarabe de arce",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18029",
+     "nombre": "Baguette",
+     "gramos": 800.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "whiskey de Tennessee",
+     "gramos": 100.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 5130,
+   "racion_g": 513,
+   "macros_pendientes": "Faltan en la base: whiskey de Tennessee",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "US161",
+   "nombre": "Barbacoa casera de whisky y arce",
+   "sin": "whisky maple bbq sauce",
+   "cat": "salsa",
+   "rac": 20,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "salsa"
+   ],
+   "pasos": [
+    "Mezcla todo con 100 ml de agua y cocina a fuego lento 10 a 15 minutos hasta que reduzca.",
+    "Sirve con carnes asadas. Al reducir se evapora casi todo el alcohol."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego bajo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "06931",
+     "nombre": "Salsa de tomate para pasta",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19353",
+     "nombre": "Jarabe de arce",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14148",
+     "nombre": "Refresco cola",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "whiskey de Tennessee",
+     "gramos": 200.0,
+     "fuente": "por añadir"
+    },
+    {
+     "id": null,
+     "nombre": "pasta de curry rojo",
+     "gramos": 40.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 840,
+   "racion_g": 42,
+   "macros_pendientes": "Faltan en la base: whiskey de Tennessee, pasta de curry rojo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": []
+  },
+  {
+   "id": "US162",
+   "nombre": "Barbacoa casera de cerveza",
+   "sin": "beer bbq sauce",
+   "cat": "salsa",
+   "rac": 20,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "salsa"
+   ],
+   "pasos": [
+    "Mezcla todo y cocina 10 minutos para integrar.",
+    "Se guarda 1 semana en la heladera."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego bajo."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "06150",
+     "nombre": "Salsa barbacoa",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14003",
+     "nombre": "Cerveza",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "pasta de curry rojo",
+     "gramos": 30.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1130,
+   "racion_g": 56,
+   "macros_pendientes": "Faltan en la base: pasta de curry rojo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "US163",
+   "nombre": "Pancakes de maicena con chocolate",
+   "sin": "pancakes and chocolate cream",
+   "cat": "dulce",
+   "rac": 4,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Bate los huevos con aceite y leche, agrega la maicena y bate fuerte; reposa 10 minutos.",
+    "Cocina una cucharada grande por pancake en sartén untada; da vuelta cuando salgan burbujas.",
+    "Sirve en torre con sirope de chocolate y arándanos. (El libro dice 10 personas, pero la masa rinde unos 4 platos.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén antiadherente a fuego medio.",
+    "anafe": "Plancha a potencia media."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09050",
+     "nombre": "Arándanos",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "sirope de chocolate",
+     "gramos": 40.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 602,
+   "racion_g": 150,
+   "macros_pendientes": "Faltan en la base: sirope de chocolate",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "US164",
+   "nombre": "Pan de hamburguesa casero",
+   "sin": "burger buns caseros",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "guarnicion"
+   ],
+   "pasos": [
+    "Amasa la harina con unos 280 ml de agua tibia, el aceite, el azúcar, la levadura y la sal hasta tener una masa fina y elástica.",
+    "Reposa 10 minutos, divide en bollos de 80 g, bolea y aplánalos un poco en una bandeja aceitada.",
+    "Deja fermentar 1 hora, pinta con agua, pon sésamo y hornea. (Mismas proporciones que el pan del recetario de IREKS, pero sin la premezcla.)"
+   ],
+   "variantes": {
+    "horno_electrico": "220 °C, 12 a 14 minutos.",
+    "horno_gas": "230 °C, 12 minutos.",
+    "freidora_aire": "170 °C, 10 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 22.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 9.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12023",
+     "nombre": "Sésamo",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 576,
+   "racion_g": 58,
+   "macros_racion": {
+    "kcal": 223,
+    "carbohidratos_g": 40.9,
+    "proteinas_g": 5.6,
+    "grasas_g": 3.9,
+    "fibra_g": 1.7,
+    "sodio_mg": 350
+   },
+   "macros_100g": {
+    "kcal": 388,
+    "carbohidratos_g": 71.0,
+    "proteinas_g": 9.7,
+    "grasas_g": 6.7,
+    "fibra_g": 2.9,
+    "sodio_mg": 608
+   },
+   "alergenos": [
+    "gluten",
+    "sésamo"
+   ]
+  },
+  {
+   "id": "US165",
+   "nombre": "Pan de hamburguesa tipo brioche casero",
+   "sin": "brioche buns caseros",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "guarnicion"
+   ],
+   "pasos": [
+    "Amasa harina, huevos, azúcar, aceite, levadura, sal, leche tibia y unos 50 ml de agua; agrega la mantequilla blanda al final y amasa hasta que quede lisa.",
+    "Divide en bollos de 85 g, estíralos a 6 mm de grosor y deja fermentar 50 a 60 minutos.",
+    "Pinta con huevo, pon sésamo y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 12 a 15 minutos.",
+    "horno_gas": "210 °C, 12 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 25.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 9.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12023",
+     "nombre": "Sésamo",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 872,
+   "racion_g": 87,
+   "macros_racion": {
+    "kcal": 277,
+    "carbohidratos_g": 42.0,
+    "proteinas_g": 7.5,
+    "grasas_g": 8.6,
+    "fibra_g": 1.7,
+    "sodio_mg": 364
+   },
+   "macros_100g": {
+    "kcal": 318,
+    "carbohidratos_g": 48.2,
+    "proteinas_g": 8.6,
+    "grasas_g": 9.8,
+    "fibra_g": 2.0,
+    "sodio_mg": 418
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "sésamo"
+   ]
+  },
+  {
+   "id": "US166",
+   "nombre": "Cupcakes de vainilla",
+   "sin": "vanilla cupcakes",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Tamiza la harina con el polvo de hornear.",
+    "Bate el aceite con los dos azúcares, agrega los huevos de a uno y luego la harina a velocidad baja.",
+    "Suma la leche y la vainilla, llena las cápsulas y hornea hasta que un palillo salga con poquitas migas."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 a 22 minutos.",
+    "horno_gas": "180 °C, 22 a 24 minutos.",
+    "freidora_aire": "160 °C, 14 a 16 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 92.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 768,
+   "racion_g": 64,
+   "macros_racion": {
+    "kcal": 217,
+    "carbohidratos_g": 29.9,
+    "proteinas_g": 3.6,
+    "grasas_g": 9.3,
+    "fibra_g": 0.5,
+    "sodio_mg": 78
+   },
+   "macros_100g": {
+    "kcal": 338,
+    "carbohidratos_g": 46.8,
+    "proteinas_g": 5.6,
+    "grasas_g": 14.6,
+    "fibra_g": 0.7,
+    "sodio_mg": 122
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US167",
+   "nombre": "Cupcakes de chocolate",
+   "sin": "chocolate cupcakes",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla el aceite, los huevos, el azúcar moreno, la crema y el azúcar invertido (o miel).",
+    "Agrega la harina tamizada con el cacao, el polvo de hornear y el bicarbonato, y los chips de chocolate.",
+    "Pon una cucharada de masa por cápsula y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 a 22 minutos.",
+    "horno_gas": "180 °C, 22 a 24 minutos.",
+    "freidora_aire": "160 °C, 14 a 16 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 92.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 25.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19165",
+     "nombre": "Cacao en polvo",
+     "gramos": 35.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19080",
+     "nombre": "Chocolate semiamargo",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 693,
+   "racion_g": 58,
+   "macros_racion": {
+    "kcal": 232,
+    "carbohidratos_g": 25.5,
+    "proteinas_g": 3.2,
+    "grasas_g": 14.4,
+    "fibra_g": 1.7,
+    "sodio_mg": 100
+   },
+   "macros_100g": {
+    "kcal": 401,
+    "carbohidratos_g": 44.2,
+    "proteinas_g": 5.6,
+    "grasas_g": 25.0,
+    "fibra_g": 3.0,
+    "sodio_mg": 173
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US168",
+   "nombre": "Cupcakes red velvet",
+   "sin": "red velvet cupcakes",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Corta la leche con el limón y deja 5 a 10 minutos.",
+    "Bate azúcar y aceite, agrega huevo y vainilla; alterna la harina con el cacao y la leche.",
+    "Añade el vinagre burbujeando con el bicarbonato y el colorante rojo, llena dos tercios de cada cápsula y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "170 °C, 20 minutos.",
+    "horno_gas": "170 °C, 22 minutos.",
+    "freidora_aire": "155 °C, 15 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19165",
+     "nombre": "Cacao en polvo",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 125.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 559,
+   "racion_g": 47,
+   "macros_racion": {
+    "kcal": 151,
+    "carbohidratos_g": 23.8,
+    "proteinas_g": 2.3,
+    "grasas_g": 5.5,
+    "fibra_g": 0.6,
+    "sodio_mg": 57
+   },
+   "macros_100g": {
+    "kcal": 325,
+    "carbohidratos_g": 51.0,
+    "proteinas_g": 4.8,
+    "grasas_g": 11.8,
+    "fibra_g": 1.2,
+    "sodio_mg": 122
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US169",
+   "nombre": "Cupcakes de zanahoria",
+   "sin": "carrot cupcakes",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Tamiza la harina con canela y bicarbonato.",
+    "Bate huevos, azúcar y aceite, agrega la harina y luego zanahoria y manzana ralladas, pasas y nueces.",
+    "Llena tres cuartos de cada cápsula y hornea. Van muy bien con frosting de queso crema."
+   ],
+   "variantes": {
+    "horno_electrico": "160 °C, 20 a 22 minutos.",
+    "horno_gas": "165 °C, 22 minutos.",
+    "freidora_aire": "150 °C, 16 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 25.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 847,
+   "racion_g": 71,
+   "macros_racion": {
+    "kcal": 213,
+    "carbohidratos_g": 25.8,
+    "proteinas_g": 2.9,
+    "grasas_g": 11.5,
+    "fibra_g": 1.4,
+    "sodio_mg": 113
+   },
+   "macros_100g": {
+    "kcal": 302,
+    "carbohidratos_g": 36.6,
+    "proteinas_g": 4.1,
+    "grasas_g": 16.3,
+    "fibra_g": 2.0,
+    "sodio_mg": 160
+   },
+   "alergenos": [
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US170",
+   "nombre": "Cupcakes de Guinness y chocolate",
+   "sin": "guinness chocolate cupcakes",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Corta la leche con limón.",
+    "Derrite la mantequilla en la cerveza, retira, agrega azúcar y huevo.",
+    "Suma la mitad de los secos tamizados (harina, cacao, bicarbonato, polvo de hornear), la leche y el resto de la harina; hornea. El alcohol se evapora casi por completo al hornear."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 a 22 minutos.",
+    "horno_gas": "180 °C, 22 a 24 minutos.",
+    "freidora_aire": "160 °C, 14 a 16 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 125.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19165",
+     "nombre": "Cacao en polvo",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "cerveza negra",
+     "gramos": 125.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 750,
+   "racion_g": 62,
+   "macros_pendientes": "Faltan en la base: cerveza negra",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US171",
+   "nombre": "Cupcakes de manzana especiada",
+   "sin": "spiced apple cupcakes",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Tamiza harina, bicarbonato, sal, canela, nuez moscada y clavo.",
+    "Bate el aceite con los azúcares, agrega huevos y puré de manzana, luego los secos y las nueces pecanas picadas.",
+    "Reparte en cápsulas y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 a 22 minutos.",
+    "horno_gas": "180 °C, 22 a 24 minutos.",
+    "freidora_aire": "160 °C, 14 a 16 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02011",
+     "nombre": "Clavo de olor",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12142",
+     "nombre": "Nueces pecanas",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "compota de manzana",
+     "gramos": 180.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 683,
+   "racion_g": 57,
+   "macros_pendientes": "Faltan en la base: compota de manzana",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US172",
+   "nombre": "Cupcakes de chocolate blanco",
+   "sin": "white chocolate cupcakes",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Derrite el chocolate blanco en la leche caliente.",
+    "Bate mantequilla y azúcar moreno, agrega huevos y miel, luego la harina con el polvo de hornear y el chocolate derretido.",
+    "Llena dos tercios de cada cápsula y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 a 22 minutos.",
+    "horno_gas": "180 °C, 22 a 24 minutos.",
+    "freidora_aire": "160 °C, 14 a 16 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "19087",
+     "nombre": "Chocolate blanco",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 135.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 63.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 844,
+   "racion_g": 70,
+   "macros_racion": {
+    "kcal": 253,
+    "carbohidratos_g": 29.2,
+    "proteinas_g": 3.8,
+    "grasas_g": 13.8,
+    "fibra_g": 0.4,
+    "sodio_mg": 88
+   },
+   "macros_100g": {
+    "kcal": 359,
+    "carbohidratos_g": 41.6,
+    "proteinas_g": 5.5,
+    "grasas_g": 19.6,
+    "fibra_g": 0.5,
+    "sodio_mg": 125
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US173",
+   "nombre": "Buttercream básica",
+   "sin": "crema de mantequilla para cupcakes",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Tamiza el azúcar y bátelo con la mantequilla blanda al menos 5 minutos, hasta que quede blanca y esponjosa.",
+    "Se aromatiza con vainilla, canela, cacao, mermelada o chocolate fundido."
+   ],
+   "variantes": {
+    "sin_coccion": "No lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19336",
+     "nombre": "Azúcar impalpable",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 400,
+   "racion_g": 33,
+   "macros_racion": {
+    "kcal": 184,
+    "carbohidratos_g": 16.7,
+    "proteinas_g": 0.1,
+    "grasas_g": 13.5,
+    "fibra_g": 0.0,
+    "sodio_mg": 2
+   },
+   "macros_100g": {
+    "kcal": 553,
+    "carbohidratos_g": 50.0,
+    "proteinas_g": 0.4,
+    "grasas_g": 40.6,
+    "fibra_g": 0.0,
+    "sodio_mg": 6
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US174",
+   "nombre": "Frosting de queso crema",
+   "sin": "cream cheese frosting",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Bate el azúcar tamizado con la mantequilla a máxima velocidad.",
+    "Agrega el queso crema bien frío y bate de menos a más hasta que quede cremoso. Se guarda en frío."
+   ],
+   "variantes": {
+    "sin_coccion": "No lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19336",
+     "nombre": "Azúcar impalpable",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 580,
+   "racion_g": 48,
+   "macros_racion": {
+    "kcal": 216,
+    "carbohidratos_g": 25.7,
+    "proteinas_g": 0.9,
+    "grasas_g": 12.7,
+    "fibra_g": 0.0,
+    "sodio_mg": 43
+   },
+   "macros_100g": {
+    "kcal": 446,
+    "carbohidratos_g": 53.2,
+    "proteinas_g": 1.9,
+    "grasas_g": 26.3,
+    "fibra_g": 0.0,
+    "sodio_mg": 90
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US175",
+   "nombre": "Crema de mantequilla de maní",
+   "sin": "peanut butter frosting",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Bate la mantequilla con el azúcar y la mantequilla de maní.",
+    "Cuando esté integrado, añade la crema líquida. Combina muy bien con los cupcakes de chocolate."
+   ],
+   "variantes": {
+    "sin_coccion": "No lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19336",
+     "nombre": "Azúcar impalpable",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16398",
+     "nombre": "Mantequilla de maní",
+     "gramos": 130.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 380,
+   "racion_g": 32,
+   "macros_racion": {
+    "kcal": 159,
+    "carbohidratos_g": 15.0,
+    "proteinas_g": 2.5,
+    "grasas_g": 10.6,
+    "fibra_g": 0.5,
+    "sodio_mg": 4
+   },
+   "macros_100g": {
+    "kcal": 502,
+    "carbohidratos_g": 47.4,
+    "proteinas_g": 8.0,
+    "grasas_g": 33.6,
+    "fibra_g": 1.7,
+    "sodio_mg": 11
+   },
+   "alergenos": [
+    "leche",
+    "maní"
+   ]
+  },
+  {
+   "id": "US176",
+   "nombre": "Muffins de manzana y canela con crumble",
+   "sin": "apple cinnamon muffins",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Tamiza la harina con polvo de hornear, sal y canela; mezcla aparte la mantequilla derretida, el azúcar, los huevos y la leche.",
+    "Une los húmedos con los secos, agrega la manzana en trocitos y llena las cápsulas hasta arriba.",
+    "Cubre con un crumble de mantequilla fría, harina, azúcar moreno y canela y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 a 25 minutos.",
+    "horno_gas": "180 °C, 25 minutos.",
+    "freidora_aire": "160 °C, 16 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 285.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 210.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 175.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1145,
+   "racion_g": 95,
+   "macros_racion": {
+    "kcal": 298,
+    "carbohidratos_g": 35.8,
+    "proteinas_g": 4.2,
+    "grasas_g": 15.7,
+    "fibra_g": 1.3,
+    "sodio_mg": 285
+   },
+   "macros_100g": {
+    "kcal": 312,
+    "carbohidratos_g": 37.6,
+    "proteinas_g": 4.4,
+    "grasas_g": 16.5,
+    "fibra_g": 1.3,
+    "sodio_mg": 299
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US177",
+   "nombre": "Muffins de chocolate glaseados",
+   "sin": "chocolate muffins",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Derrite el chocolate con la mantequilla, templa y agrega azúcar, huevos y melaza.",
+    "Tamiza encima harina, almendra molida, polvo de hornear y bicarbonato, añade la leche y los chips.",
+    "Llena las cápsulas hasta arriba, hornea y rocía con un glaseado de azúcar glas y crema."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 25 minutos.",
+    "horno_gas": "180 °C, 27 minutos.",
+    "freidora_aire": "160 °C, 18 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19080",
+     "nombre": "Chocolate semiamargo",
+     "gramos": 210.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 275.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12061",
+     "nombre": "Almendras",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19304",
+     "nombre": "Melaza",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 125.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19336",
+     "nombre": "Azúcar impalpable",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1213,
+   "racion_g": 101,
+   "macros_racion": {
+    "kcal": 357,
+    "carbohidratos_g": 47.0,
+    "proteinas_g": 6.1,
+    "grasas_g": 17.6,
+    "fibra_g": 2.2,
+    "sodio_mg": 158
+   },
+   "macros_100g": {
+    "kcal": 353,
+    "carbohidratos_g": 46.5,
+    "proteinas_g": 6.1,
+    "grasas_g": 17.4,
+    "fibra_g": 2.1,
+    "sodio_mg": 157
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US178",
+   "nombre": "Muffins de plátano con crema de cacao",
+   "sin": "banana nutella muffins",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Tamiza harina, almendra molida, polvo de hornear y sal.",
+    "Mezcla aparte mantequilla derretida, azúcar, melaza, huevos, plátanos machacados y leche, y únelo a los secos.",
+    "Llena las cápsulas, haz un remolino de crema de cacao y avellanas en cada una y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 a 25 minutos.",
+    "horno_gas": "180 °C, 25 minutos.",
+    "freidora_aire": "160 °C, 16 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12061",
+     "nombre": "Almendras",
+     "gramos": 75.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19304",
+     "nombre": "Melaza",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09040",
+     "nombre": "Banana",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "crema de cacao y avellanas",
+     "gramos": 80.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1119,
+   "racion_g": 93,
+   "macros_pendientes": "Faltan en la base: crema de cacao y avellanas",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US179",
+   "nombre": "Cookies de vainilla con chips de chocolate",
+   "sin": "receta base cookies",
+   "cat": "dulce",
+   "rac": 20,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda",
+    "snack"
+   ],
+   "pasos": [
+    "Bate la mantequilla con los dos azúcares hasta que esté muy cremosa; agrega huevo y vainilla.",
+    "Suma la harina con bicarbonato a velocidad mínima y luego los chips (o nueces).",
+    "Refrigera 15 a 20 minutos, haz bolas de dos cucharadas, aplástalas un poco y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, unos 12 minutos.",
+    "horno_gas": "180 °C, 13 minutos.",
+    "freidora_aire": "160 °C, 9 a 10 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19080",
+     "nombre": "Chocolate semiamargo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 802,
+   "racion_g": 40,
+   "macros_racion": {
+    "kcal": 177,
+    "carbohidratos_g": 24.3,
+    "proteinas_g": 2.0,
+    "grasas_g": 8.7,
+    "fibra_g": 0.8,
+    "sodio_mg": 34
+   },
+   "macros_100g": {
+    "kcal": 442,
+    "carbohidratos_g": 60.5,
+    "proteinas_g": 4.9,
+    "grasas_g": 21.7,
+    "fibra_g": 1.9,
+    "sodio_mg": 85
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US180",
+   "nombre": "Cookies de chocolate",
+   "sin": "double chocolate cookies",
+   "cat": "dulce",
+   "rac": 20,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda",
+    "snack"
+   ],
+   "pasos": [
+    "Bate la mantequilla con los azúcares, agrega huevo y vainilla.",
+    "Incorpora harina, cacao y polvo de hornear, luego los chips.",
+    "Refrigera, forma bolas, aplástalas y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, unos 12 minutos.",
+    "horno_gas": "180 °C, 13 minutos.",
+    "freidora_aire": "160 °C, 9 a 10 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19165",
+     "nombre": "Cacao en polvo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19080",
+     "nombre": "Chocolate semiamargo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 649,
+   "racion_g": 32,
+   "macros_racion": {
+    "kcal": 142,
+    "carbohidratos_g": 17.9,
+    "proteinas_g": 1.7,
+    "grasas_g": 8.2,
+    "fibra_g": 1.4,
+    "sodio_mg": 28
+   },
+   "macros_100g": {
+    "kcal": 439,
+    "carbohidratos_g": 55.3,
+    "proteinas_g": 5.2,
+    "grasas_g": 25.3,
+    "fibra_g": 4.3,
+    "sodio_mg": 88
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US181",
+   "nombre": "Cookies de avena",
+   "sin": "oatmeal cookies",
+   "cat": "dulce",
+   "rac": 20,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda",
+    "snack"
+   ],
+   "pasos": [
+    "Tamiza la harina con canela y bicarbonato y agrega la avena.",
+    "Bate mantequilla y azúcares, suma el huevo y luego los secos y los añadidos (arándanos, chips o manzana).",
+    "Refrigera 20 minutos, forma bolas y hornea hasta que doren los bordes."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, unos 12 minutos.",
+    "horno_gas": "180 °C, 13 minutos.",
+    "freidora_aire": "160 °C, 9 a 10 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09294",
+     "nombre": "Arándanos secos",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 734,
+   "racion_g": 37,
+   "macros_racion": {
+    "kcal": 159,
+    "carbohidratos_g": 20.5,
+    "proteinas_g": 2.5,
+    "grasas_g": 7.8,
+    "fibra_g": 1.3,
+    "sodio_mg": 34
+   },
+   "macros_100g": {
+    "kcal": 434,
+    "carbohidratos_g": 55.9,
+    "proteinas_g": 6.9,
+    "grasas_g": 21.3,
+    "fibra_g": 3.5,
+    "sodio_mg": 91
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US182",
+   "nombre": "Galletas de tarta de zanahoria rellenas",
+   "sin": "carrot cake cookies",
+   "cat": "dulce",
+   "rac": 7,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla zanahoria rallada, nueces, pasas, avena y coco.",
+    "Bate mantequilla con azúcares y huevo, agrega los secos tamizados y la mezcla de zanahoria; refrigera 1 hora.",
+    "Hornea 14 galletas y únelas de a dos con frosting de mantequilla, azúcar glas y queso crema."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, unos 12 minutos.",
+    "horno_gas": "180 °C, 13 minutos.",
+    "freidora_aire": "160 °C, 9 a 10 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 235.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 75.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12108",
+     "nombre": "Coco rallado",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19336",
+     "nombre": "Azúcar impalpable",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1342,
+   "racion_g": 192,
+   "macros_racion": {
+    "kcal": 761,
+    "carbohidratos_g": 100.0,
+    "proteinas_g": 6.9,
+    "grasas_g": 39.2,
+    "fibra_g": 3.0,
+    "sodio_mg": 197
+   },
+   "macros_100g": {
+    "kcal": 397,
+    "carbohidratos_g": 52.2,
+    "proteinas_g": 3.6,
+    "grasas_g": 20.5,
+    "fibra_g": 1.6,
+    "sodio_mg": 103
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US183",
+   "nombre": "Snickerdoodles",
+   "sin": "galletas de canela",
+   "cat": "dulce",
+   "rac": 15,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda",
+    "snack"
+   ],
+   "pasos": [
+    "Tamiza la harina con una cucharada de canela y el bicarbonato.",
+    "Bate la mantequilla con los azúcares, agrega el huevo y luego la harina; refrigera 15 a 20 minutos.",
+    "Haz bolas, pásalas por azúcar con canela y hornea hasta que se agrieten."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, unos 12 minutos.",
+    "horno_gas": "180 °C, 13 minutos.",
+    "freidora_aire": "160 °C, 9 a 10 minutos, en tandas."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 145.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 225.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 591,
+   "racion_g": 39,
+   "macros_racion": {
+    "kcal": 164,
+    "carbohidratos_g": 24.5,
+    "proteinas_g": 2.1,
+    "grasas_g": 6.7,
+    "fibra_g": 0.9,
+    "sodio_mg": 43
+   },
+   "macros_100g": {
+    "kcal": 417,
+    "carbohidratos_g": 62.2,
+    "proteinas_g": 5.2,
+    "grasas_g": 17.0,
+    "fibra_g": 2.3,
+    "sodio_mg": 110
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US184",
+   "nombre": "Blondie de mantequilla de maní",
+   "sin": "peanut butter blondie",
+   "cat": "dulce",
+   "rac": 16,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Derrite la mantequilla y mézclala con el azúcar.",
+    "Agrega huevo, vainilla y mantequilla de maní, luego la harina y los añadidos (chips, frutos secos).",
+    "Extiende en molde forrado y hornea; enfría antes de cortar."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 25 minutos.",
+    "horno_gas": "180 °C, 28 minutos.",
+    "freidora_aire": "160 °C, 20 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16398",
+     "nombre": "Mantequilla de maní",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19080",
+     "nombre": "Chocolate semiamargo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 805,
+   "racion_g": 50,
+   "macros_racion": {
+    "kcal": 240,
+    "carbohidratos_g": 25.5,
+    "proteinas_g": 4.3,
+    "grasas_g": 14.8,
+    "fibra_g": 1.4,
+    "sodio_mg": 11
+   },
+   "macros_100g": {
+    "kcal": 478,
+    "carbohidratos_g": 50.7,
+    "proteinas_g": 8.6,
+    "grasas_g": 29.4,
+    "fibra_g": 2.7,
+    "sodio_mg": 22
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "maní"
+   ]
+  },
+  {
+   "id": "US185",
+   "nombre": "Brownie con nueces",
+   "sin": "brownie americano",
+   "cat": "dulce",
+   "rac": 16,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Derrite el chocolate con la mantequilla y retira del fuego.",
+    "Bate con los huevos y los azúcares, agrega harina y cacao tamizados y las nueces.",
+    "Vierte en un molde de 27 x 17 cm forrado y hornea. Variantes: remolino de dulce de leche, pretzels con sal, o base de galleta y merengue (s'mores)."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 35 minutos.",
+    "horno_gas": "180 °C, 38 minutos.",
+    "freidora_aire": "160 °C, 25 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19904",
+     "nombre": "Chocolate amargo",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19165",
+     "nombre": "Cacao en polvo",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 825,
+   "racion_g": 52,
+   "macros_racion": {
+    "kcal": 229,
+    "carbohidratos_g": 23.9,
+    "proteinas_g": 3.6,
+    "grasas_g": 13.9,
+    "fibra_g": 1.7,
+    "sodio_mg": 17
+   },
+   "macros_100g": {
+    "kcal": 445,
+    "carbohidratos_g": 46.4,
+    "proteinas_g": 6.9,
+    "grasas_g": 26.9,
+    "fibra_g": 3.3,
+    "sodio_mg": 34
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "US186",
+   "nombre": "Cheesecake de chocolate",
+   "sin": "chocolate cheesecake",
+   "cat": "dulce",
+   "rac": 14,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Cubre la base del molde con Oreo trituradas y mantequilla derretida y refrigera.",
+    "Haz un ganache con el chocolate y la crema caliente; bate el queso con el azúcar a velocidad baja, agrega huevos, vainilla y el ganache.",
+    "Hornea 25 minutos y baja la temperatura 60 a 70 minutos; enfría y refrigera 4 horas. Cubre con otro ganache con mantequilla."
+   ],
+   "variantes": {
+    "horno_electrico": "165 °C, 25 minutos, y 120 °C, 60 a 70 minutos.",
+    "horno_gas": "165 °C y luego 120 °C, a baño maría."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19904",
+     "nombre": "Chocolate amargo",
+     "gramos": 520.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 395.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "galletas Oreo",
+     "gramos": 115.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1860,
+   "racion_g": 133,
+   "macros_pendientes": "Faltan en la base: galletas Oreo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "US187",
+   "nombre": "Barritas de cheesecake de plátano y chocolate",
+   "sin": "banana cheesecake bars",
+   "cat": "dulce",
+   "rac": 16,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Cubre la base con galletas trituradas, mantequilla y azúcar y refrigera.",
+    "Bate los plátanos machacados con el queso y el azúcar a velocidad baja, agrega los huevos de a uno y los chips.",
+    "Extiende y hornea en dos temperaturas."
+   ],
+   "variantes": {
+    "horno_electrico": "165 °C, 20 minutos, y 120 °C, 15 minutos.",
+    "horno_gas": "Igual, a baño maría."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18235",
+     "nombre": "Galletas integrales",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 132.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09040",
+     "nombre": "Banana",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19080",
+     "nombre": "Chocolate semiamargo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1482,
+   "racion_g": 93,
+   "macros_racion": {
+    "kcal": 271,
+    "carbohidratos_g": 23.8,
+    "proteinas_g": 4.7,
+    "grasas_g": 18.6,
+    "fibra_g": 1.6,
+    "sodio_mg": 176
+   },
+   "macros_100g": {
+    "kcal": 293,
+    "carbohidratos_g": 25.7,
+    "proteinas_g": 5.1,
+    "grasas_g": 20.1,
+    "fibra_g": 1.7,
+    "sodio_mg": 190
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US188",
+   "nombre": "Barritas de cheesecake de Oreo",
+   "sin": "oreo cheesecake bars",
+   "cat": "dulce",
+   "rac": 16,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Haz la base con 330 g de Oreo trituradas y la mantequilla derretida y refrigera.",
+    "Bate el queso con el azúcar, agrega los huevos de a uno, la crema y la vainilla, y 8 Oreo en trozos.",
+    "Extiende sobre la base y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "165 °C, 30 a 40 minutos.",
+    "horno_gas": "165 °C, 40 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 130.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "galletas Oreo",
+     "gramos": 420.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1310,
+   "racion_g": 82,
+   "macros_pendientes": "Faltan en la base: galletas Oreo",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "US189",
+   "nombre": "Cheesecake de cookies",
+   "sin": "cookie cheesecake",
+   "cat": "dulce",
+   "rac": 14,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Tritura 200 g de cookies con la mantequilla y forra base y laterales; refrigera.",
+    "Bate el queso con la panela y la harina, agrega los huevos de a uno, la vainilla, los chips y mini cookies.",
+    "Hornea en dos temperaturas, enfría y refrigera 4 a 6 horas."
+   ],
+   "variantes": {
+    "horno_electrico": "165 °C, 25 minutos, y 120 °C, 60 minutos.",
+    "horno_gas": "Igual, a baño maría."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18159",
+     "nombre": "Galletitas con chips de chocolate",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 900.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 16.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19080",
+     "nombre": "Chocolate semiamargo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1866,
+   "racion_g": 133,
+   "macros_racion": {
+    "kcal": 512,
+    "carbohidratos_g": 39.4,
+    "proteinas_g": 7.5,
+    "grasas_g": 37.8,
+    "fibra_g": 1.1,
+    "sodio_mg": 295
+   },
+   "macros_100g": {
+    "kcal": 384,
+    "carbohidratos_g": 29.6,
+    "proteinas_g": 5.6,
+    "grasas_g": 28.3,
+    "fibra_g": 0.8,
+    "sodio_mg": 221
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US190",
+   "nombre": "Barritas de red velvet y cheesecake",
+   "sin": "red velvet cheesecake bars",
+   "cat": "dulce",
+   "rac": 16,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Bate el queso con 150 g de azúcar y 2 huevos.",
+    "Haz la masa red velvet: leche cortada con limón, aceite con azúcar, huevos, harina con cacao alternada con la leche, colorante y bicarbonato con vinagre.",
+    "Vierte tres cuartos de la masa, esparce el cheesecake, cubre con el resto y hornea."
+   ],
+   "variantes": {
+    "horno_electrico": "165 °C, 35 minutos.",
+    "horno_gas": "165 °C, 38 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 310.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 310.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 147.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 275.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19165",
+     "nombre": "Cacao en polvo",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1352,
+   "racion_g": 84,
+   "macros_racion": {
+    "kcal": 309,
+    "carbohidratos_g": 34.3,
+    "proteinas_g": 4.8,
+    "grasas_g": 17.5,
+    "fibra_g": 0.7,
+    "sodio_mg": 116
+   },
+   "macros_100g": {
+    "kcal": 366,
+    "carbohidratos_g": 40.6,
+    "proteinas_g": 5.7,
+    "grasas_g": 20.7,
+    "fibra_g": 0.8,
+    "sodio_mg": 137
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US191",
+   "nombre": "Cheesecake de dulce de leche sin horno",
+   "sin": "no bake dulce de leche cheesecake",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Forra el molde con galletas trituradas, mantequilla y azúcar y refrigera.",
+    "Bate el queso con el azúcar, agrega la crema y bate hasta que esté esponjoso sin pasarte.",
+    "Incorpora el dulce de leche sin mezclar del todo, vierte y refrigera 8 horas. (El libro no da la cantidad de dulce de leche: aquí se cuentan 200 g.)"
+   ],
+   "variantes": {
+    "sin_coccion": "No lleva horno; solo heladera."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 260.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 625.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01225",
+     "nombre": "Dulce de leche",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "galletas María",
+     "gramos": 225.0,
+     "fuente": "por añadir"
+    }
+   ],
+   "peso_total_g": 1680,
+   "racion_g": 140,
+   "macros_pendientes": "Faltan en la base: galletas María",
+   "macros_racion": null,
+   "macros_100g": null,
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "US192",
+   "nombre": "Vasitos de mantequilla de maní sin horno",
+   "sin": "peanut butter mousse cups",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Monta la crema a picos suaves y resérvala en frío.",
+    "En el mismo bol, bate el queso crema, agrega el azúcar y la mantequilla de maní.",
+    "Incorpora la crema montada en tres veces, con movimientos envolventes, y sirve en vasitos."
+   ],
+   "variantes": {
+    "sin_coccion": "No lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16398",
+     "nombre": "Mantequilla de maní",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 920,
+   "racion_g": 92,
+   "macros_racion": {
+    "kcal": 385,
+    "carbohidratos_g": 19.8,
+    "proteinas_g": 7.9,
+    "grasas_g": 32.3,
+    "fibra_g": 1.3,
+    "sodio_mg": 91
+   },
+   "macros_100g": {
+    "kcal": 419,
+    "carbohidratos_g": 21.5,
+    "proteinas_g": 8.6,
+    "grasas_g": 35.1,
+    "fibra_g": 1.4,
+    "sodio_mg": 99
+   },
+   "alergenos": [
+    "leche",
+    "maní"
+   ]
+  },
+  {
+   "id": "US193",
+   "nombre": "Tarta de mantequilla de maní con crema",
+   "sin": "peanut butter pie",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Mezcla galletas trituradas, azúcar, sal y mantequilla derretida, forra el molde y hornea; enfría.",
+    "Monta 375 ml de crema; bate el queso con el azúcar, la mantequilla de maní, sal y vainilla, e incorpora la crema montada.",
+    "Rellena la base, refrigera 4 horas y decora con el resto de la crema montada con azúcar glas."
+   ],
+   "variantes": {
+    "horno_electrico": "Base a 180 °C, 12 a 15 minutos.",
+    "sin_coccion": "El relleno no lleva cocción."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18235",
+     "nombre": "Galletas integrales",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 112.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 115.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 625.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16398",
+     "nombre": "Mantequilla de maní",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19336",
+     "nombre": "Azúcar impalpable",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1583,
+   "racion_g": 132,
+   "macros_racion": {
+    "kcal": 560,
+    "carbohidratos_g": 30.6,
+    "proteinas_g": 9.2,
+    "grasas_g": 46.8,
+    "fibra_g": 2.8,
+    "sodio_mg": 234
+   },
+   "macros_100g": {
+    "kcal": 425,
+    "carbohidratos_g": 23.2,
+    "proteinas_g": 7.0,
+    "grasas_g": 35.5,
+    "fibra_g": 2.1,
+    "sodio_mg": 177
+   },
+   "alergenos": [
+    "leche",
+    "gluten",
+    "maní"
+   ]
+  },
+  {
+   "id": "US194",
+   "nombre": "Key lime pie",
+   "sin": "tarta de lima",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Mezcla galletas trituradas, azúcar y mantequilla derretida, forra el molde y hornea 10 minutos.",
+    "Bate las yemas hasta que aclaren, agrega la leche condensada, el jugo y la ralladura de lima.",
+    "Rellena, hornea hasta que cuaje, enfría y refrigera; decora con crema montada."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 10 minutos la base y 15 minutos con relleno.",
+    "horno_gas": "Igual."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18235",
+     "nombre": "Galletas integrales",
+     "gramos": 125.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01145",
+     "nombre": "Manteca sin sal",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01125",
+     "nombre": "Yema de huevo",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01095",
+     "nombre": "Leche condensada",
+     "gramos": 390.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09159",
+     "nombre": "Lima ácida",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19336",
+     "nombre": "Azúcar impalpable",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1065,
+   "racion_g": 106,
+   "macros_racion": {
+    "kcal": 356,
+    "carbohidratos_g": 37.1,
+    "proteinas_g": 6.3,
+    "grasas_g": 21.4,
+    "fibra_g": 1.6,
+    "sodio_mg": 148
+   },
+   "macros_100g": {
+    "kcal": 334,
+    "carbohidratos_g": 34.8,
+    "proteinas_g": 5.9,
+    "grasas_g": 20.1,
+    "fibra_g": 1.5,
+    "sodio_mg": 139
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US195",
+   "nombre": "Angel food cake",
+   "sin": "bizcocho de ángel",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Monta las claras con el cremor tártaro a picos blandos y agrega el azúcar de a cucharadas hasta tener un merengue firme; suma vainilla.",
+    "Incorpora la harina tamizada con movimientos envolventes.",
+    "Llena un molde sin engrasar, hornea y enfría boca abajo 1 hora antes de desmoldar."
+   ],
+   "variantes": {
+    "horno_electrico": "170 °C, 40 minutos.",
+    "horno_gas": "170 °C, 42 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01124",
+     "nombre": "Clara de huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 460,
+   "racion_g": 46,
+   "macros_racion": {
+    "kcal": 110,
+    "carbohidratos_g": 24.7,
+    "proteinas_g": 2.8,
+    "grasas_g": 0.1,
+    "fibra_g": 0.2,
+    "sodio_mg": 34
+   },
+   "macros_100g": {
+    "kcal": 238,
+    "carbohidratos_g": 53.7,
+    "proteinas_g": 6.1,
+    "grasas_g": 0.2,
+    "fibra_g": 0.4,
+    "sodio_mg": 73
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US196",
+   "nombre": "Bundt cake de limón",
+   "sin": "lemon bundt cake",
+   "cat": "dulce",
+   "rac": 16,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla el jugo de limón con la crema para hacer una crema agria casera.",
+    "Bate aceite y azúcar, agrega los huevos, luego alterna harina con bicarbonato y la crema, y la ralladura.",
+    "Vierte en un molde bundt muy engrasado, hornea y espera 15 minutos para desmoldar."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 45 a 60 minutos.",
+    "horno_gas": "180 °C, 55 a 60 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 230.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 22.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09150",
+     "nombre": "Limón",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1812,
+   "racion_g": 113,
+   "macros_racion": {
+    "kcal": 442,
+    "carbohidratos_g": 55.8,
+    "proteinas_g": 6.0,
+    "grasas_g": 22.1,
+    "fibra_g": 0.9,
+    "sodio_mg": 118
+   },
+   "macros_100g": {
+    "kcal": 390,
+    "carbohidratos_g": 49.2,
+    "proteinas_g": 5.3,
+    "grasas_g": 19.5,
+    "fibra_g": 0.8,
+    "sodio_mg": 104
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "US197",
+   "nombre": "Bundt cake red velvet",
+   "sin": "red velvet bundt cake",
+   "cat": "dulce",
+   "rac": 16,
+   "pais": [
+    "US"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Corta la leche con limón; bate aceite, azúcar y huevos.",
+    "Alterna la harina (con sal y cacao) y la leche, añade colorante rojo y al final el bicarbonato con vinagre.",
+    "Hornea en molde bundt engrasado y espera 20 minutos antes de desmoldar."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, unos 60 minutos.",
+    "horno_gas": "180 °C, 65 minutos."
+   },
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 138.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 430.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19165",
+     "nombre": "Cacao en polvo",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18372",
+     "nombre": "Bicarbonato de sodio",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1600,
+   "racion_g": 100,
+   "macros_racion": {
+    "kcal": 318,
+    "carbohidratos_g": 51.3,
+    "proteinas_g": 5.1,
+    "grasas_g": 10.6,
+    "fibra_g": 1.0,
+    "sodio_mg": 143
+   },
+   "macros_100g": {
+    "kcal": 318,
+    "carbohidratos_g": 51.3,
+    "proteinas_g": 5.1,
+    "grasas_g": 10.6,
+    "fibra_g": 1.0,
+    "sodio_mg": 143
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
    "id": "UY01",
    "nombre": "Asado de tira a la parrilla",
    "sin": "asado,tira de asado,costillar",
@@ -78413,6 +86190,18 @@
     }
    },
    {
+    "id": "05073",
+    "nombre": "Pata de pollo",
+    "categoria": "ave",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 155.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 24.2,
+     "grasas_g": 5.7
+    }
+   },
+   {
     "id": "05064",
     "nombre": "Pechuga de pollo a la plancha",
     "categoria": "ave",
@@ -78482,6 +86271,18 @@
      "carbohidratos_g": 57.9,
      "proteinas_g": 19.6,
      "grasas_g": 13.7
+    }
+   },
+   {
+    "id": "14003",
+    "nombre": "Cerveza",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 43.0,
+     "carbohidratos_g": 3.5,
+     "proteinas_g": 0.5,
+     "grasas_g": 0.0
     }
    },
    {
@@ -78989,6 +86790,18 @@
     }
    },
    {
+    "id": "18228",
+    "nombre": "Galletas de agua",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 418.0,
+     "carbohidratos_g": 74.0,
+     "proteinas_g": 9.5,
+     "grasas_g": 8.6
+    }
+   },
+   {
     "id": "18235",
     "nombre": "Galletas integrales",
     "categoria": "cereal",
@@ -79241,6 +87054,18 @@
     }
    },
    {
+    "id": "02026",
+    "nombre": "Cebolla en polvo",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 341.0,
+     "carbohidratos_g": 79.1,
+     "proteinas_g": 10.4,
+     "grasas_g": 1.0
+    }
+   },
+   {
     "id": "02011",
     "nombre": "Clavo de olor",
     "categoria": "condimento",
@@ -79286,6 +87111,18 @@
      "carbohidratos_g": 27.4,
      "proteinas_g": 1.0,
      "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "18376",
+    "nombre": "Levadura seca de panadería",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 325.0,
+     "carbohidratos_g": 41.2,
+     "proteinas_g": 40.4,
+     "grasas_g": 7.6
     }
    },
    {
@@ -79517,6 +87354,18 @@
     }
    },
    {
+    "id": "02048",
+    "nombre": "Vinagre de manzana",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 21.0,
+     "carbohidratos_g": 0.9,
+     "proteinas_g": 0.0,
+     "grasas_g": 0.0
+    }
+   },
+   {
     "id": "04135",
     "nombre": "Vinagreta",
     "categoria": "condimento",
@@ -79536,6 +87385,18 @@
     "por_100g": {
      "kcal": 387.0,
      "carbohidratos_g": 100.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "19336",
+    "nombre": "Azúcar impalpable",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 389.0,
+     "carbohidratos_g": 99.8,
      "proteinas_g": 0.0,
      "grasas_g": 0.0
     }
@@ -79562,6 +87423,30 @@
      "carbohidratos_g": 63.9,
      "proteinas_g": 4.8,
      "grasas_g": 16.3
+    }
+   },
+   {
+    "id": "19904",
+    "nombre": "Chocolate amargo",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 598.0,
+     "carbohidratos_g": 45.9,
+     "proteinas_g": 7.8,
+     "grasas_g": 42.6
+    }
+   },
+   {
+    "id": "19087",
+    "nombre": "Chocolate blanco",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 539.0,
+     "carbohidratos_g": 59.2,
+     "proteinas_g": 5.9,
+     "grasas_g": 32.1
     }
    },
    {
@@ -79733,6 +87618,18 @@
     }
    },
    {
+    "id": "09270",
+    "nombre": "Ananá en almíbar",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 78.0,
+     "carbohidratos_g": 20.2,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.1
+    }
+   },
+   {
     "id": "09078",
     "nombre": "Arándano rojo",
     "categoria": "fruta",
@@ -79757,6 +87654,18 @@
     }
    },
    {
+    "id": "09294",
+    "nombre": "Arándanos secos",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 308.0,
+     "carbohidratos_g": 82.4,
+     "proteinas_g": 0.2,
+     "grasas_g": 1.4
+    }
+   },
+   {
     "id": "09040",
     "nombre": "Banana",
     "categoria": "fruta",
@@ -79766,6 +87675,18 @@
      "carbohidratos_g": 22.8,
      "proteinas_g": 1.1,
      "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "09421",
+    "nombre": "Dátil",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 277.0,
+     "carbohidratos_g": 75.0,
+     "proteinas_g": 1.8,
+     "grasas_g": 0.1
     }
    },
    {
@@ -79790,6 +87711,18 @@
      "carbohidratos_g": 9.1,
      "proteinas_g": 0.4,
      "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "09286",
+    "nombre": "Granada",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 83.0,
+     "carbohidratos_g": 18.7,
+     "proteinas_g": 1.7,
+     "grasas_g": 1.2
     }
    },
    {
@@ -79874,6 +87807,18 @@
      "carbohidratos_g": 8.5,
      "proteinas_g": 2.0,
      "grasas_g": 14.7
+    }
+   },
+   {
+    "id": "09226",
+    "nombre": "Papaya",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 43.0,
+     "carbohidratos_g": 10.8,
+     "proteinas_g": 0.5,
+     "grasas_g": 0.3
     }
    },
    {
@@ -79973,6 +87918,18 @@
     }
    },
    {
+    "id": "04002",
+    "nombre": "Grasa de cerdo",
+    "categoria": "grasa",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 902.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 100.0
+    }
+   },
+   {
     "id": "04025",
     "nombre": "Mayonesa",
     "categoria": "grasa",
@@ -79982,6 +87939,18 @@
      "carbohidratos_g": 0.6,
      "proteinas_g": 1.0,
      "grasas_g": 74.8
+    }
+   },
+   {
+    "id": "01124",
+    "nombre": "Clara de huevo",
+    "categoria": "huevo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 52.0,
+     "carbohidratos_g": 0.7,
+     "proteinas_g": 10.9,
+     "grasas_g": 0.2
     }
    },
    {
@@ -80054,6 +88023,30 @@
      "carbohidratos_g": 4.6,
      "proteinas_g": 2.4,
      "grasas_g": 19.4
+    }
+   },
+   {
+    "id": "01225",
+    "nombre": "Dulce de leche",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 315.0,
+     "carbohidratos_g": 55.4,
+     "proteinas_g": 6.8,
+     "grasas_g": 7.3
+    }
+   },
+   {
+    "id": "01095",
+    "nombre": "Leche condensada",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 321.0,
+     "carbohidratos_g": 54.4,
+     "proteinas_g": 7.9,
+     "grasas_g": 8.7
     }
    },
    {
@@ -80177,6 +88170,18 @@
     }
    },
    {
+    "id": "01159",
+    "nombre": "Queso de cabra",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 264.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 18.5,
+     "grasas_g": 21.1
+    }
+   },
+   {
     "id": "01042",
     "nombre": "Queso de sándwich",
     "categoria": "lacteo",
@@ -80186,6 +88191,18 @@
      "carbohidratos_g": 4.8,
      "proteinas_g": 18.1,
      "grasas_g": 30.7
+    }
+   },
+   {
+    "id": "01228",
+    "nombre": "Queso fresco",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 299.0,
+     "carbohidratos_g": 3.0,
+     "proteinas_g": 18.1,
+     "grasas_g": 23.8
     }
    },
    {
@@ -80345,6 +88362,18 @@
     }
    },
    {
+    "id": "16015",
+    "nombre": "Porotos negros cocidos",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 132.0,
+     "carbohidratos_g": 23.7,
+     "proteinas_g": 8.9,
+     "grasas_g": 0.5
+    }
+   },
+   {
     "id": "16426",
     "nombre": "Tofu firme",
     "categoria": "legumbre",
@@ -80402,6 +88431,18 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 20.1,
      "grasas_g": 0.5
+    }
+   },
+   {
+    "id": "15102",
+    "nombre": "Pargo",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 128.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 26.3,
+     "grasas_g": 1.7
     }
    },
    {
@@ -80537,6 +88578,18 @@
     }
    },
    {
+    "id": "12063",
+    "nombre": "Almendras tostadas",
+    "categoria": "semilla",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 598.0,
+     "carbohidratos_g": 21.0,
+     "proteinas_g": 21.0,
+     "grasas_g": 52.5
+    }
+   },
+   {
     "id": "12087",
     "nombre": "Castañas de cajú",
     "categoria": "semilla",
@@ -80546,6 +88599,18 @@
      "carbohidratos_g": 30.2,
      "proteinas_g": 18.2,
      "grasas_g": 43.9
+    }
+   },
+   {
+    "id": "12108",
+    "nombre": "Coco rallado",
+    "categoria": "semilla",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 660.0,
+     "carbohidratos_g": 23.6,
+     "proteinas_g": 6.9,
+     "grasas_g": 64.5
     }
    },
    {
@@ -80582,6 +88647,18 @@
      "carbohidratos_g": 42.1,
      "proteinas_g": 16.5,
      "grasas_g": 30.7
+    }
+   },
+   {
+    "id": "12014",
+    "nombre": "Semillas de zapallo",
+    "categoria": "semilla",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 559.0,
+     "carbohidratos_g": 10.7,
+     "proteinas_g": 30.2,
+     "grasas_g": 49.0
     }
    },
    {
@@ -80789,6 +88866,18 @@
     }
    },
    {
+    "id": "11167",
+    "nombre": "Choclo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 86.0,
+     "carbohidratos_g": 18.7,
+     "proteinas_g": 3.3,
+     "grasas_g": 1.4
+    }
+   },
+   {
     "id": "11168",
     "nombre": "Choclo cocido",
     "categoria": "verdura",
@@ -80917,6 +89006,18 @@
      "kcal": 15.0,
      "carbohidratos_g": 2.9,
      "proteinas_g": 1.4,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11252",
+    "nombre": "Lechuga iceberg",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 14.0,
+     "carbohidratos_g": 3.0,
+     "proteinas_g": 0.9,
      "grasas_g": 0.1
     }
    },
@@ -81053,6 +89154,18 @@
     }
    },
    {
+    "id": "11547",
+    "nombre": "Puré de tomate",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 38.0,
+     "carbohidratos_g": 9.0,
+     "proteinas_g": 1.6,
+     "grasas_g": 0.2
+    }
+   },
+   {
     "id": "11081",
     "nombre": "Remolacha cocida",
     "categoria": "verdura",
@@ -81086,6 +89199,18 @@
      "carbohidratos_g": 5.8,
      "proteinas_g": 1.3,
      "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11112",
+    "nombre": "Repollo colorado",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 31.0,
+     "carbohidratos_g": 7.4,
+     "proteinas_g": 1.4,
+     "grasas_g": 0.2
     }
    },
    {
@@ -85545,7 +93670,9 @@
   {
    "nombre": "cerveza negra",
    "recetas": [
-    "US106"
+    "US106",
+    "US127",
+    "US170"
    ]
   },
   {
@@ -85574,9 +93701,30 @@
    ]
   },
   {
+   "nombre": "chipotle en adobo",
+   "recetas": [
+    "US121",
+    "US127",
+    "US147",
+    "US155"
+   ]
+  },
+  {
+   "nombre": "compota de manzana",
+   "recetas": [
+    "US171"
+   ]
+  },
+  {
    "nombre": "conejo cocido",
    "recetas": [
     "ES65"
+   ]
+  },
+  {
+   "nombre": "crema de cacao y avellanas",
+   "recetas": [
+    "US178"
    ]
   },
   {
@@ -85592,6 +93740,12 @@
    ]
   },
   {
+   "nombre": "especias cajún",
+   "recetas": [
+    "US150"
+   ]
+  },
+  {
    "nombre": "feijão-de-corda cocido",
    "recetas": [
     "BR165"
@@ -85601,6 +93755,19 @@
    "nombre": "flor de jamaica seca",
    "recetas": [
     "MX69"
+   ]
+  },
+  {
+   "nombre": "galletas María",
+   "recetas": [
+    "US191"
+   ]
+  },
+  {
+   "nombre": "galletas Oreo",
+   "recetas": [
+    "US186",
+    "US188"
    ]
   },
   {
@@ -85648,7 +93815,14 @@
   {
    "nombre": "jarabe de maíz",
    "recetas": [
+    "US145",
     "US65"
+   ]
+  },
+  {
+   "nombre": "jugo de cocción de pavo",
+   "recetas": [
+    "US141"
    ]
   },
   {
@@ -85713,8 +93887,20 @@
    ]
   },
   {
+   "nombre": "pasta de curry rojo",
+   "recetas": [
+    "US150",
+    "US152",
+    "US153",
+    "US157",
+    "US161",
+    "US162"
+   ]
+  },
+  {
    "nombre": "pavo entero asado (carne sin hueso)",
    "recetas": [
+    "US139",
     "US68"
    ]
   },
@@ -85758,6 +93944,21 @@
    ]
   },
   {
+   "nombre": "queso gruyère",
+   "recetas": [
+    "US137",
+    "US159"
+   ]
+  },
+  {
+   "nombre": "queso manchego",
+   "recetas": [
+    "US125",
+    "US126",
+    "US130"
+   ]
+  },
+  {
    "nombre": "sal de curado (sal rosa)",
    "recetas": [
     "US103",
@@ -85771,6 +93972,13 @@
    ]
   },
   {
+   "nombre": "salsa búfalo",
+   "recetas": [
+    "US122",
+    "US132"
+   ]
+  },
+  {
    "nombre": "salsa hoisin",
    "recetas": [
     "US104",
@@ -85781,6 +93989,12 @@
    "nombre": "sidra de manzana",
    "recetas": [
     "US100"
+   ]
+  },
+  {
+   "nombre": "sirope de chocolate",
+   "recetas": [
+    "US163"
    ]
   },
   {
@@ -85813,7 +94027,10 @@
   {
    "nombre": "whiskey de Tennessee",
    "recetas": [
-    "US102"
+    "US102",
+    "US121",
+    "US160",
+    "US161"
    ]
   }
  ],
