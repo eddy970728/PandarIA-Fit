@@ -255,4 +255,8 @@ COMP = {
  'arrope de tuna': dict(alias='19304', fuente='Estimado como melaza (USDA): el arrope es un jarabe de fruta reducido sin azúcar agregado; valores aproximados.'),
  'frutas abrillantadas': dict(cat='dulce', k=322, p=0.3, c=82.7, g=0.1, f=1.6, az=80.7, na=98,
      fuente='USDA FoodData Central «Candied fruit» (fruta confitada mixta).'),
+ 'harina de gluten': dict(cat='harina', k=370, p=75.2, c=13.8, g=1.9, f=0.6, az=0, na=29,
+     fuente='USDA FoodData Central «Vital wheat gluten» (gluten de trigo en polvo para seitán).'),
+ 'levadura nutricional': dict(cat='otro', k=375, p=50, c=35, g=5, f=20, az=0, na=60, est=True,
+     fuente='Promedio de etiquetas de levadura nutricional en copos (sin fortificar con sal); varía por marca.'),
 }

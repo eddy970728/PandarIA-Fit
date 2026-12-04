@@ -3298,6 +3298,1363 @@
    ]
   },
   {
+   "id": "AR35",
+   "nombre": "Bifes de seitán con garbanzos",
+   "sin": "churrasquitos de «no pollo»",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Licúa los garbanzos cocidos con el agua, el sazonador, ajo y cebolla en polvo, comino, pimienta y sal hasta que esté liso.",
+    "Vuélcalo sobre la harina de gluten y amasa unos minutos hasta que quede elástico.",
+    "Divide en 4, aplana como bifes y envuelve cada uno en film y luego en aluminio.",
+    "Cocínalos al vapor 30 a 40 minutos, deja enfriar y dóralos en sartén."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla vaporera tapada, fuego medio-alto.",
+    "olla_presion": "Con rejilla y sin válvula cerrada, como vaporera."
+   },
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "16057",
+     "nombre": "Garbanzos cocidos",
+     "gramos": 165.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de gluten",
+     "gramos": 135.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "14411",
+     "nombre": "Agua",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "levadura nutricional",
+     "gramos": 4.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 551,
+   "racion_g": 138,
+   "macros_con_base_complementaria": [
+    "harina de gluten",
+    "levadura nutricional"
+   ],
+   "macros_racion": {
+    "kcal": 198,
+    "carbohidratos_g": 16.5,
+    "proteinas_g": 29.6,
+    "grasas_g": 1.9,
+    "fibra_g": 3.6,
+    "sodio_mg": 501
+   },
+   "macros_100g": {
+    "kcal": 144,
+    "carbohidratos_g": 12.0,
+    "proteinas_g": 21.5,
+    "grasas_g": 1.4,
+    "fibra_g": 2.6,
+    "sodio_mg": 364
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR36",
+   "nombre": "Tiras de seitán rústicas",
+   "sin": "presas rústicas de «no pollo»",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Licúa los garbanzos remojados la noche anterior con el agua y los condimentos hasta tener una crema líquida.",
+    "Vuélcala sobre la harina de gluten y amasa hasta un bollo elástico.",
+    "Separa con las manos unas 15 tiras irregulares y aplánalas.",
+    "Cocínalas al vapor 30 minutos y enfríalas en la heladera para que tomen textura fibrosa."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla vaporera tapada, fuego medio-alto.",
+    "olla_presion": "Con rejilla y sin válvula cerrada, como vaporera."
+   },
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "garbanzos secos",
+     "gramos": 80.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "harina de gluten",
+     "gramos": 135.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "14411",
+     "nombre": "Agua",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "levadura nutricional",
+     "gramos": 4.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 466,
+   "racion_g": 116,
+   "macros_con_base_complementaria": [
+    "garbanzos secos",
+    "harina de gluten",
+    "levadura nutricional"
+   ],
+   "macros_racion": {
+    "kcal": 206,
+    "carbohidratos_g": 17.8,
+    "proteinas_g": 30.1,
+    "grasas_g": 2.0,
+    "fibra_g": 2.9,
+    "sodio_mg": 503
+   },
+   "macros_100g": {
+    "kcal": 177,
+    "carbohidratos_g": 15.3,
+    "proteinas_g": 25.8,
+    "grasas_g": 1.7,
+    "fibra_g": 2.5,
+    "sodio_mg": 432
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR37",
+   "nombre": "Albóndigas de seitán y avena",
+   "sin": "albóndigas de «no pollo»",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Hidrata la avena con la salsa de soja y ¾ taza de agua 15 minutos.",
+    "Licúala con los garbanzos remojados, sal, ajo en polvo, comino y el sazonador hasta una pasta lisa.",
+    "Amasa con la harina de gluten sumando a mitad la cebolla y el perejil; reposa 10 minutos.",
+    "Enrolla en film como un cilindro, átalo con hilo cada pocos centímetros para formar bolitas y cocina al vapor 30 minutos; enfría y dora."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla vaporera tapada, fuego medio-alto.",
+    "olla_presion": "Con rejilla y sin válvula cerrada, como vaporera."
+   },
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "garbanzos secos",
+     "gramos": 40.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16123",
+     "nombre": "Salsa de soja",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de gluten",
+     "gramos": 135.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "14411",
+     "nombre": "Agua",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "levadura nutricional",
+     "gramos": 4.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 499,
+   "racion_g": 125,
+   "macros_con_base_complementaria": [
+    "garbanzos secos",
+    "harina de gluten",
+    "levadura nutricional"
+   ],
+   "macros_racion": {
+    "kcal": 223,
+    "carbohidratos_g": 20.3,
+    "proteinas_g": 31.2,
+    "grasas_g": 2.3,
+    "fibra_g": 3.1,
+    "sodio_mg": 1325
+   },
+   "macros_100g": {
+    "kcal": 179,
+    "carbohidratos_g": 16.3,
+    "proteinas_g": 25.0,
+    "grasas_g": 1.8,
+    "fibra_g": 2.5,
+    "sodio_mg": 1062
+   },
+   "alergenos": [
+    "gluten",
+    "soja"
+   ]
+  },
+  {
+   "id": "AR38",
+   "nombre": "Medallones de seitán y avena",
+   "sin": "hamburguesas de «no pollo»",
+   "cat": "preparado",
+   "rac": 5,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Remoja los garbanzos al menos 6 horas e hidrata la avena con la salsa de soja y agua 15 minutos.",
+    "Licúa todo con los condimentos y amasa con la harina de gluten, sumando cebolla y perejil; reposa 10 minutos.",
+    "Divide en 4 a 6 medallones, cocínalos al vapor media hora y enfríalos en la heladera.",
+    "Dóralos en plancha con un chorrito de aceite."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla vaporera tapada, fuego medio-alto.",
+    "olla_presion": "Con rejilla y sin válvula cerrada, como vaporera.",
+    "freidora_aire": "Para dorar: 200 °C, 8 minutos."
+   },
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "harina de gluten",
+     "gramos": 135.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "garbanzos secos",
+     "gramos": 40.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16123",
+     "nombre": "Salsa de soja",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14411",
+     "nombre": "Agua",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "levadura nutricional",
+     "gramos": 4.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 514,
+   "racion_g": 103,
+   "macros_con_base_complementaria": [
+    "garbanzos secos",
+    "harina de gluten",
+    "levadura nutricional"
+   ],
+   "macros_racion": {
+    "kcal": 205,
+    "carbohidratos_g": 16.2,
+    "proteinas_g": 25.0,
+    "grasas_g": 4.8,
+    "fibra_g": 2.5,
+    "sodio_mg": 1060
+   },
+   "macros_100g": {
+    "kcal": 199,
+    "carbohidratos_g": 15.8,
+    "proteinas_g": 24.3,
+    "grasas_g": 4.7,
+    "fibra_g": 2.4,
+    "sodio_mg": 1031
+   },
+   "alergenos": [
+    "gluten",
+    "soja"
+   ]
+  },
+  {
+   "id": "AR39",
+   "nombre": "Milanesas de seitán",
+   "sin": "milanesas de «no pollo»",
+   "cat": "preparado",
+   "rac": 7,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Licúa los garbanzos remojados con el agua y los condimentos y amasa con la harina de gluten hasta que esté elástica.",
+    "Divide en 6 u 8 bollitos y aplasta cada uno sobre pan rallado hasta medio centímetro, cubriendo bien.",
+    "Congélalas 30 minutos para que el rebozado se fije.",
+    "Dóralas en sartén con aceite. (Se cuenta el aceite que absorben y el pan rallado que queda pegado.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén con aceite a fuego medio.",
+    "horno_electrico": "200 °C, 20 minutos, rociadas con aceite.",
+    "freidora_aire": "190 °C, 10 minutos."
+   },
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "garbanzos secos",
+     "gramos": 80.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "harina de gluten",
+     "gramos": 135.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "14411",
+     "nombre": "Agua",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "levadura nutricional",
+     "gramos": 4.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 220.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 746,
+   "racion_g": 107,
+   "macros_con_base_complementaria": [
+    "garbanzos secos",
+    "harina de gluten",
+    "levadura nutricional"
+   ],
+   "macros_racion": {
+    "kcal": 318,
+    "carbohidratos_g": 32.8,
+    "proteinas_g": 21.4,
+    "grasas_g": 11.4,
+    "fibra_g": 3.1,
+    "sodio_mg": 517
+   },
+   "macros_100g": {
+    "kcal": 298,
+    "carbohidratos_g": 30.8,
+    "proteinas_g": 20.0,
+    "grasas_g": 10.7,
+    "fibra_g": 2.9,
+    "sodio_mg": 486
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR40",
+   "nombre": "Sazonador sabor pollo vegano",
+   "sin": "condimento de levadura nutricional",
+   "cat": "salsa",
+   "rac": 60,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "salsa"
+   ],
+   "pasos": [
+    "Mezcla la levadura nutricional, la sal, el ajo, la cebolla y el apio en polvo (no contado), el perejil, el orégano, el comino, el tomillo, la pimienta y la cúrcuma.",
+    "Guárdalo en un frasco.",
+    "Úsalo para dar sabor a la soja texturizada o al seitán. (Porción de 1 cucharadita; es muy salado.)"
+   ],
+   "variantes": {
+    "sin_coccion": "Solo mezclar."
+   },
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "levadura nutricional",
+     "gramos": 45.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02020",
+     "nombre": "Ajo en polvo",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02026",
+     "nombre": "Cebolla en polvo",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02042",
+     "nombre": "Tomillo seco",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02043",
+     "nombre": "Cúrcuma",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 192,
+   "racion_g": 3,
+   "macros_con_base_complementaria": [
+    "levadura nutricional"
+   ],
+   "macros_racion": {
+    "kcal": 7,
+    "carbohidratos_g": 1.2,
+    "proteinas_g": 0.5,
+    "grasas_g": 0.1,
+    "fibra_g": 0.3,
+    "sodio_mg": 453
+   },
+   "macros_100g": {
+    "kcal": 213,
+    "carbohidratos_g": 36.0,
+    "proteinas_g": 16.7,
+    "grasas_g": 1.9,
+    "fibra_g": 10.1,
+    "sodio_mg": 14170
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR41",
+   "nombre": "Seitán a la portuguesa",
+   "sin": "«no pollo» a la portuguesa",
+   "cat": "preparado",
+   "rac": 2,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Dora en 4 cucharadas de aceite las papas en rodajas.",
+    "Suma la cebolla, el morrón y el ajo y sofríe un par de minutos.",
+    "Agrega las arvejas y las tiras de seitán (400 g de la receta de tiras) y saltea 5 minutos.",
+    "Vierte el vino, deja evaporar, suma el tomate y la taza de agua y cocina 10 minutos hasta que reduzca."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla amplia a fuego medio."
+   },
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "garbanzos secos",
+     "gramos": 64.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "harina de gluten",
+     "gramos": 108.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "14411",
+     "nombre": "Agua",
+     "gramos": 430.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "levadura nutricional",
+     "gramos": 3.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11305",
+     "nombre": "Arvejas cocidas",
+     "gramos": 145.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 54.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1946,
+   "racion_g": 973,
+   "macros_con_base_complementaria": [
+    "garbanzos secos",
+    "harina de gluten",
+    "levadura nutricional"
+   ],
+   "macros_racion": {
+    "kcal": 929,
+    "carbohidratos_g": 88.3,
+    "proteinas_g": 58.1,
+    "grasas_g": 30.9,
+    "fibra_g": 16.4,
+    "sodio_mg": 1227
+   },
+   "macros_100g": {
+    "kcal": 95,
+    "carbohidratos_g": 9.1,
+    "proteinas_g": 6.0,
+    "grasas_g": 3.2,
+    "fibra_g": 1.7,
+    "sodio_mg": 126
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR42",
+   "nombre": "Nuggets de tofu",
+   "sin": "nuggets veganos",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "snack"
+   ],
+   "pasos": [
+    "Escurre el tofu, sécalo con papel y córtalo en cuadraditos.",
+    "Mezcla el pan rallado con el sésamo y las finas hierbas.",
+    "Bate la maicena con ¼ taza de agua, sal, caldo, ajo y cebolla en polvo.",
+    "Pasa cada pieza por la mezcla húmeda y luego por el pan, congela 15 minutos y fríe hasta dorar. (Se cuenta el aceite que absorben.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén con aceite.",
+    "freidora_aire": "200 °C, 12 minutos, con rocío de aceite.",
+    "horno_electrico": "210 °C, 20 minutos."
+   },
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "16426",
+     "nombre": "Tofu firme",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 16.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12023",
+     "nombre": "Sésamo",
+     "gramos": 18.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "levadura nutricional",
+     "gramos": 2.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 599,
+   "racion_g": 150,
+   "macros_con_base_complementaria": [
+    "levadura nutricional"
+   ],
+   "macros_racion": {
+    "kcal": 406,
+    "carbohidratos_g": 27.5,
+    "proteinas_g": 22.0,
+    "grasas_g": 24.9,
+    "fibra_g": 4.2,
+    "sodio_mg": 507
+   },
+   "macros_100g": {
+    "kcal": 271,
+    "carbohidratos_g": 18.4,
+    "proteinas_g": 14.7,
+    "grasas_g": 16.6,
+    "fibra_g": 2.8,
+    "sodio_mg": 339
+   },
+   "alergenos": [
+    "gluten",
+    "soja",
+    "sésamo"
+   ]
+  },
+  {
+   "id": "AR43",
+   "nombre": "Boneless de seitán con coco",
+   "sin": "bocados de «no pollo» rebozados en coco",
+   "cat": "preparado",
+   "rac": 3,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "snack"
+   ],
+   "pasos": [
+    "Mezcla la maicena, la harina, el comino, la salsa de soja, ½ taza de agua y sal hasta una pasta espesa.",
+    "Pasa los trozos de bifes de seitán (400 g) por esa mezcla y luego por el coco rallado, apretando bien.",
+    "Fríelos en aceite caliente hasta que estén crocantes. (Se cuenta el aceite que absorben.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén con aceite caliente.",
+    "freidora_aire": "190 °C, 10 minutos."
+   },
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "16057",
+     "nombre": "Garbanzos cocidos",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de gluten",
+     "gramos": 98.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "14411",
+     "nombre": "Agua",
+     "gramos": 290.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "levadura nutricional",
+     "gramos": 3.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 32.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16123",
+     "nombre": "Salsa de soja",
+     "gramos": 36.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12108",
+     "nombre": "Coco rallado",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 816,
+   "racion_g": 272,
+   "macros_con_base_complementaria": [
+    "harina de gluten",
+    "levadura nutricional"
+   ],
+   "macros_racion": {
+    "kcal": 778,
+    "carbohidratos_g": 41.1,
+    "proteinas_g": 33.7,
+    "grasas_g": 56.4,
+    "fibra_g": 12.5,
+    "sodio_mg": 1602
+   },
+   "macros_100g": {
+    "kcal": 286,
+    "carbohidratos_g": 15.1,
+    "proteinas_g": 12.4,
+    "grasas_g": 20.7,
+    "fibra_g": 4.6,
+    "sodio_mg": 589
+   },
+   "alergenos": [
+    "gluten",
+    "soja"
+   ]
+  },
+  {
+   "id": "AR44",
+   "nombre": "Tarta de seitán cremosa",
+   "sin": "tarta de «no pollo» con crema de tofu",
+   "cat": "preparado",
+   "rac": 7,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Arena la harina y la sal con la margarina fría, suma el agua de a poco, forma un bollo y enfríalo 10 minutos.",
+    "Estira, forra un molde, pincha y hornea en blanco 10 a 12 minutos.",
+    "Saltea la cebolla, el seitán picado (2 tazas de bifes), los champiñones y la espinaca.",
+    "Licúa el tofu suave con la leche vegetal, el aceite, la maicena y el limón y espésalo a fuego bajo; une con el salteado.",
+    "Rellena la tarta y hornea 20 a 25 minutos."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04610",
+     "nombre": "Margarina",
+     "gramos": 110.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16057",
+     "nombre": "Garbanzos cocidos",
+     "gramos": 125.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de gluten",
+     "gramos": 100.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "14411",
+     "nombre": "Agua",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "levadura nutricional",
+     "gramos": 3.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11260",
+     "nombre": "Champiñones",
+     "gramos": 70.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11457",
+     "nombre": "Espinaca",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16127",
+     "nombre": "Tofu suave",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16139",
+     "nombre": "Bebida de soja",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1504,
+   "racion_g": 215,
+   "macros_con_base_complementaria": [
+    "harina de gluten",
+    "levadura nutricional"
+   ],
+   "macros_racion": {
+    "kcal": 389,
+    "carbohidratos_g": 37.9,
+    "proteinas_g": 19.7,
+    "grasas_g": 18.2,
+    "fibra_g": 3.2,
+    "sodio_mg": 307
+   },
+   "macros_100g": {
+    "kcal": 181,
+    "carbohidratos_g": 17.6,
+    "proteinas_g": 9.2,
+    "grasas_g": 8.5,
+    "fibra_g": 1.5,
+    "sodio_mg": 143
+   },
+   "alergenos": [
+    "leche",
+    "gluten",
+    "soja"
+   ]
+  },
+  {
+   "id": "AR45",
+   "nombre": "Albóndigas de seitán a la mostaza",
+   "sin": "albóndigas de «no pollo» a la mostaza",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Prepara las albóndigas de seitán (receta AR37).",
+    "Dora la cebolla y el ajo en la margarina con el aceite y suma las albóndigas.",
+    "Agrega la mostaza y el vino y cocina hasta que el alcohol se evapore y la salsa espese.",
+    "Sirve sobre puré, arroz o fideos."
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén amplia, fuego medio-bajo."
+   },
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "garbanzos secos",
+     "gramos": 40.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16123",
+     "nombre": "Salsa de soja",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de gluten",
+     "gramos": 135.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "14411",
+     "nombre": "Agua",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "levadura nutricional",
+     "gramos": 4.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04610",
+     "nombre": "Margarina",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 857,
+   "racion_g": 214,
+   "macros_con_base_complementaria": [
+    "garbanzos secos",
+    "harina de gluten",
+    "levadura nutricional"
+   ],
+   "macros_racion": {
+    "kcal": 352,
+    "carbohidratos_g": 25.7,
+    "proteinas_g": 32.2,
+    "grasas_g": 11.8,
+    "fibra_g": 4.2,
+    "sodio_mg": 1492
+   },
+   "macros_100g": {
+    "kcal": 164,
+    "carbohidratos_g": 12.0,
+    "proteinas_g": 15.0,
+    "grasas_g": 5.5,
+    "fibra_g": 2.0,
+    "sodio_mg": 696
+   },
+   "alergenos": [
+    "leche",
+    "gluten",
+    "soja"
+   ]
+  },
+  {
+   "id": "AR46",
+   "nombre": "Sopa de gírgolas y verduras",
+   "sin": "sopa de «no pollo»",
+   "cat": "preparado",
+   "rac": 7,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Dora las gírgolas desmechadas en un chorrito de aceite con parte del caldo en polvo y resérvalas.",
+    "En la misma olla saltea la cebolla, el ajo y las verduras picadas.",
+    "Agrega 2 litros de agua, el perejil y el resto del caldo y deja que hierva despacio.",
+    "Suma las gírgolas unos minutos y ajusta la sal. (Gírgolas calculadas como champiñones; verduras como mezcla congelada.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla tapada a fuego mínimo."
+   },
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11260",
+     "nombre": "Champiñones",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11584",
+     "nombre": "Verduras congeladas mixtas",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14411",
+     "nombre": "Agua",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "levadura nutricional",
+     "gramos": 8.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3084,
+   "racion_g": 441,
+   "macros_con_base_complementaria": [
+    "levadura nutricional"
+   ],
+   "macros_racion": {
+    "kcal": 95,
+    "carbohidratos_g": 12.8,
+    "proteinas_g": 5.0,
+    "grasas_g": 3.2,
+    "fibra_g": 4.2,
+    "sodio_mg": 484
+   },
+   "macros_100g": {
+    "kcal": 22,
+    "carbohidratos_g": 2.9,
+    "proteinas_g": 1.1,
+    "grasas_g": 0.7,
+    "fibra_g": 1.0,
+    "sodio_mg": 110
+   },
+   "alergenos": []
+  },
+  {
    "id": "BR101",
    "nombre": "Feijoada",
    "sin": "feijoada completa,feijoada brasileña",
@@ -139323,6 +140680,18 @@
     }
    },
    {
+    "id": "02020",
+    "nombre": "Ajo en polvo",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 331.0,
+     "carbohidratos_g": 72.7,
+     "proteinas_g": 16.6,
+     "grasas_g": 0.7
+    }
+   },
+   {
     "id": "02009",
     "nombre": "Ají molido",
     "categoria": "condimento",
@@ -139359,6 +140728,18 @@
     }
    },
    {
+    "id": "02026",
+    "nombre": "Cebolla en polvo",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 341.0,
+     "carbohidratos_g": 79.1,
+     "proteinas_g": 10.4,
+     "grasas_g": 1.0
+    }
+   },
+   {
     "id": "02011",
     "nombre": "Clavo de olor",
     "categoria": "condimento",
@@ -139368,6 +140749,30 @@
      "carbohidratos_g": 65.5,
      "proteinas_g": 6.0,
      "grasas_g": 13.0
+    }
+   },
+   {
+    "id": "02014",
+    "nombre": "Comino",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 375.0,
+     "carbohidratos_g": 44.2,
+     "proteinas_g": 17.8,
+     "grasas_g": 22.3
+    }
+   },
+   {
+    "id": "02043",
+    "nombre": "Cúrcuma",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 312.0,
+     "carbohidratos_g": 67.1,
+     "proteinas_g": 9.7,
+     "grasas_g": 3.2
     }
    },
    {
@@ -139503,6 +140908,18 @@
     }
    },
    {
+    "id": "16123",
+    "nombre": "Salsa de soja",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 53.0,
+     "carbohidratos_g": 4.9,
+     "proteinas_g": 8.1,
+     "grasas_g": 0.6
+    }
+   },
+   {
     "id": "06931",
     "nombre": "Salsa de tomate para pasta",
     "categoria": "condimento",
@@ -139512,6 +140929,18 @@
      "carbohidratos_g": 7.4,
      "proteinas_g": 1.4,
      "grasas_g": 1.6
+    }
+   },
+   {
+    "id": "02042",
+    "nombre": "Tomillo seco",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 276.0,
+     "carbohidratos_g": 63.9,
+     "proteinas_g": 9.1,
+     "grasas_g": 7.4
     }
    },
    {
@@ -139839,6 +141268,18 @@
     }
    },
    {
+    "id": "16139",
+    "nombre": "Bebida de soja",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 43.0,
+     "carbohidratos_g": 4.9,
+     "proteinas_g": 2.6,
+     "grasas_g": 1.5
+    }
+   },
+   {
     "id": "01053",
     "nombre": "Crema de leche",
     "categoria": "lacteo",
@@ -139983,6 +141424,18 @@
     }
    },
    {
+    "id": "16057",
+    "nombre": "Garbanzos cocidos",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 164.0,
+     "carbohidratos_g": 27.4,
+     "proteinas_g": 8.9,
+     "grasas_g": 2.6
+    }
+   },
+   {
     "id": "16157",
     "nombre": "Harina de garbanzo",
     "categoria": "legumbre",
@@ -140040,6 +141493,30 @@
      "carbohidratos_g": 25.1,
      "proteinas_g": 9.7,
      "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "16426",
+    "nombre": "Tofu firme",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 144.0,
+     "carbohidratos_g": 2.8,
+     "proteinas_g": 17.3,
+     "grasas_g": 8.7
+    }
+   },
+   {
+    "id": "16127",
+    "nombre": "Tofu suave",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 61.0,
+     "carbohidratos_g": 1.2,
+     "proteinas_g": 7.2,
+     "grasas_g": 3.7
     }
    },
    {
@@ -140187,6 +141664,18 @@
     }
    },
    {
+    "id": "12023",
+    "nombre": "Sésamo",
+    "categoria": "semilla",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 573.0,
+     "carbohidratos_g": 23.4,
+     "proteinas_g": 17.7,
+     "grasas_g": 49.7
+    }
+   },
+   {
     "id": "11147",
     "nombre": "Acelga",
     "categoria": "verdura",
@@ -140319,6 +141808,18 @@
     }
    },
    {
+    "id": "11260",
+    "nombre": "Champiñones",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 22.0,
+     "carbohidratos_g": 3.3,
+     "proteinas_g": 3.1,
+     "grasas_g": 0.3
+    }
+   },
+   {
     "id": "11168",
     "nombre": "Choclo cocido",
     "categoria": "verdura",
@@ -140328,6 +141829,18 @@
      "carbohidratos_g": 21.0,
      "proteinas_g": 3.4,
      "grasas_g": 1.5
+    }
+   },
+   {
+    "id": "11457",
+    "nombre": "Espinaca",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 23.0,
+     "carbohidratos_g": 3.6,
+     "proteinas_g": 2.9,
+     "grasas_g": 0.4
     }
    },
    {
@@ -143766,6 +145279,12 @@
   {
    "nombre": "garbanzos secos",
    "recetas": [
+    "AR36",
+    "AR37",
+    "AR38",
+    "AR39",
+    "AR41",
+    "AR45",
     "VE225"
    ],
    "por_100g": {
@@ -143842,6 +145361,30 @@
    },
    "tipo_dato": "publicado",
    "fuente": "USDA FoodData Central «Carob flour» (algarroba europea; la algarroba blanca criolla es parecida, estimado)."
+  },
+  {
+   "nombre": "harina de gluten",
+   "recetas": [
+    "AR35",
+    "AR36",
+    "AR37",
+    "AR38",
+    "AR39",
+    "AR41",
+    "AR43",
+    "AR44",
+    "AR45"
+   ],
+   "por_100g": {
+    "kcal": 370.0,
+    "carbohidratos_g": 13.8,
+    "proteinas_g": 75.2,
+    "grasas_g": 1.9,
+    "fibra_g": 0.6,
+    "sodio_mg": 29
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA FoodData Central «Vital wheat gluten» (gluten de trigo en polvo para seitán)."
   },
   {
    "nombre": "harina de mandioca",
@@ -144108,6 +145651,33 @@
    },
    "tipo_dato": "publicado",
    "fuente": "USDA SR 09232 «Passion-fruit juice, purple, raw» (pulpa colada de parchita o maracuyá)."
+  },
+  {
+   "nombre": "levadura nutricional",
+   "recetas": [
+    "AR35",
+    "AR36",
+    "AR37",
+    "AR38",
+    "AR39",
+    "AR40",
+    "AR41",
+    "AR42",
+    "AR43",
+    "AR44",
+    "AR45",
+    "AR46"
+   ],
+   "por_100g": {
+    "kcal": 375.0,
+    "carbohidratos_g": 35.0,
+    "proteinas_g": 50.0,
+    "grasas_g": 5.0,
+    "fibra_g": 20,
+    "sodio_mg": 60
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Promedio de etiquetas de levadura nutricional en copos (sin fortificar con sal); varía por marca."
   },
   {
    "nombre": "linaza",

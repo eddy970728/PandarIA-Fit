@@ -1,8 +1,68 @@
 {
  "nombre": "Nuevos datos para el algoritmo de PandarIA",
  "nota": "Consejos de cocina y alimentación tomados de los libros fuente del recetario, redactados por PandarIA, con su fuente y una revisión frente a la evidencia actual (ok / matizar / no_usar).",
- "total": 256,
+ "total": 262,
  "datos": [
+  {
+   "id": "ALV01",
+   "tipo": "cocina",
+   "tema": "seitán",
+   "consejo": "El seitán cocido al vapor queda más firme y fibroso si se enfría por completo (mejor en heladera) antes de dorarlo o cortarlo.",
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ALV02",
+   "tipo": "cocina",
+   "tema": "seitán",
+   "consejo": "Envolver cada pieza de seitán en film y luego en aluminio evita que se deforme o se hinche durante el vapor.",
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ALV03",
+   "tipo": "cocina",
+   "tema": "rebozados",
+   "consejo": "Congelar 15 a 30 minutos las milanesas o nuggets ya empanados fija el rebozado y evita que suelte pan en el aceite.",
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ALV04",
+   "tipo": "cocina",
+   "tema": "tofu",
+   "consejo": "Envolver el tofu en papel absorbente o un repasador antes de cortarlo le quita agua y lo vuelve más crocante.",
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ALV05",
+   "tipo": "nutricion",
+   "tema": "proteína vegetal",
+   "consejo": "El seitán con garbanzos combina proteína de trigo y de legumbre, que se complementan.",
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "valor": "matizar",
+   "nota": "El seitán es gluten puro: no apto para celíacos ni sensibles al gluten. El sazonador casero es muy salado: medirlo.",
+   "pais": "AR"
+  },
+  {
+   "id": "ALV06",
+   "tipo": "cocina",
+   "tema": "soja texturizada",
+   "consejo": "La soja texturizada se hidrata, se lava y se exprime bien antes de dorarla con aceite y condimentos.",
+   "fuente": "«Clásicos a base de plantas para salvar a los pollos», Love Veg Argentina (Igualdad Animal)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
   {
    "id": "ASB01",
    "tipo": "cocina",
