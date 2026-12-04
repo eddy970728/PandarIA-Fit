@@ -5,6 +5,12 @@
   const C = window.Capacitor;
   if (!C || !C.getPlatform || C.getPlatform() !== 'ios') return;
   const IOS = true;
+  // Al arrancar, en iOS 26+ se esconde ya la barra HTML para que no se vean dos barras un instante mientras sale la nativa;
+  // si al final no hay vidrio (sin complemento o iOS anterior), se vuelve a mostrar
+  const v = (navigator.userAgent.match(/OS (\d+)_/) || [])[1];
+  const ESPERA = +v >= 26; if (ESPERA) document.documentElement.classList.add('glass-wait');
+  const finEspera = () => document.documentElement.classList.remove('glass-wait');
+  if (ESPERA) setTimeout(() => { if (!window.PF_GLASS) finEspera(); }, 4000);
   const P = name => (C.Plugins && C.Plugins[name]) || (C.registerPlugin ? C.registerPlugin(name) : null);
   const safe = (fn) => { try { const r = fn(); if (r && r.catch) r.catch(()=>{}); return r; } catch(e){} };
   /* ---------- Liquid Glass nativo (rama ios-liquid-glass · solo iPhone con iOS 26 o posterior) ----------
@@ -47,10 +53,10 @@
   const glassPedir = () => { if (glassPend) return; glassPend = true; (window.requestAnimationFrame || setTimeout)(glassSync); };
   window.PF_glassSync = () => { glassUlt = ''; glassSync(); };
   async function glassInit(){
-    if (!GL || !GL.info) return;
-    let r = null; try{ r = await GL.info(); }catch(e){ return; }
-    if (!r || !r.glass) return;
-    window.PF_GLASS = true; document.documentElement.classList.add('glass-ios');
+    if (!GL || !GL.info) return finEspera();
+    let r = null; try{ r = await GL.info(); }catch(e){ return finEspera(); }
+    if (!r || !r.glass) return finEspera();
+    window.PF_GLASS = true; document.documentElement.classList.add('glass-ios'); finEspera();
     glassAccent = glassHex();
     safe(() => GL.addListener('barTap', e => { const b = document.querySelector(`#nav button[data-v="${e && e.id}"]`); if (b) b.click(); glassPedir(); }));
     try{ new MutationObserver(glassPedir).observe(document.getElementById('app') || document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style']});

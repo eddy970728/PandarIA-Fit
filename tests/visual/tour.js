@@ -7,7 +7,9 @@
   const marca = txt => { window.TOUR_LOG.push(((Date.now() - T0) / 1000).toFixed(1) + 's ' + txt);
     let el = document.getElementById('tourMarca');
     if (!el){ el = document.createElement('div'); el.id = 'tourMarca'; el.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top) + 2px);left:50%;transform:translateX(-50%);z-index:99999;background:#000c;color:#0f0;font:600 11px ui-monospace,monospace;padding:2px 8px;border-radius:8px;pointer-events:none;max-width:92vw;white-space:nowrap;overflow:hidden'; document.body.appendChild(el); }
-    el.textContent = 'PRUEBA · ' + txt; };
+    el.dataset.t = txt; };
+  // reloj en la etiqueta (cada 100 ms): marca el segundo exacto de cada fotograma y obliga al vídeo a grabar sin saltos
+  setInterval(() => { const el = document.getElementById('tourMarca'); if (el) el.textContent = ((Date.now() - T0) / 1000).toFixed(1) + 's · ' + el.dataset.t; }, 100);
   const listo = () => typeof S !== 'undefined' && S && typeof generateProgram === 'function' && document.getElementById('nav');
   const sembrar = () => {
     S.settings.onboarded = true; S.settings.lang = 'es';
@@ -31,10 +33,10 @@
     [15, 'Deslizar el dedo de Ajustes a Nutrición y soltar', () => G().debugDrag({from: 4, to: 1, release: true, step: 0.5})],
     [20, 'Deslizar de Nutrición a Historial SIN soltar en la barra (cancelar)', () => G().debugDrag({from: 1, to: 3, release: false, step: 0.5})],
     [24, 'Toque nativo: Rutinas', () => G().debugTap({index: 0})],
-    [27, 'Pantalla encima (perfil): la barra se esconde', () => openLayer('perfil')],
+    [27, 'Pantalla encima (perfil): la barra se esconde', () => openLayer('profile')],
     [31, 'Cerrar pantalla: la barra vuelve', () => closeLayer()],
     [34, 'Menú nativo: Descanso por defecto', () => A.setRestDef()],
-    [38, 'Contestar menú: Cancelar', () => G().debugAnswer({index: 99})],
+    [39, 'Contestar menú: Cancelar', () => G().debugAnswer({index: 99})],
     [41, 'Aviso nativo: ¿Descartar entreno? (prueba)', () => confirmBox({title: '¿Descartar entreno?', text: 'No se guardará nada de esta sesión.', okText: 'Descartar', danger: true, ok: () => marca('ERROR: se ejecutó Descartar')})],
     [45, 'Contestar aviso: Cancelar', () => G().debugAnswer({index: 1})],
     [48, 'Ventana de la app (con negrita): la barra se esconde', () => { const r = S.routines[0]; if (r) deleteRoutineAsk(r.id); }],
