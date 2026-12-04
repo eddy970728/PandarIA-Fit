@@ -59,8 +59,8 @@ jobs:
           xcrun simctl list devices | grep "$W"
           xcrun simctl install "$W" build-reloj/Debug-watchsimulator/PandarIAWatch.app
           mkdir -p capturas
-          foto(){ n=$1; shift; xcrun simctl terminate "$W" com.pandaria.fit.watchkitapp >/dev/null 2>&1; sleep 1
-            xcrun simctl launch "$W" com.pandaria.fit.watchkitapp "$@" >/dev/null; sleep ${ESPERA:-4}; xcrun simctl io "$W" screenshot "capturas/$n.png" >/dev/null; }
+          foto(){ n=$1; shift; xcrun simctl terminate "$W" com.pandaria.fit.watchkitapp >/dev/null 2>&1 || true; sleep 1
+            xcrun simctl launch "$W" com.pandaria.fit.watchkitapp "$@" >/dev/null || echo "no abrió $n"; sleep ${ESPERA:-4}; xcrun simctl io "$W" screenshot "capturas/$n.png" >/dev/null || true; }
           foto 01-sin-iphone
           foto 02-inicio -demo
           foto 03-entreno -demo -ir entreno
