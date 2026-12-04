@@ -1121,6 +1121,10 @@ if (fs.existsSync(COPIA07)) {
   // 1.12 · mantener el dedo sobre un texto no lo selecciona en la app; los campos y los códigos para copiar sí
   { const h=fs.readFileSync(new URL('../www/index.html', import.meta.url),'utf8');
     comprobar('1.12: en la app, mantener el dedo sobre un texto no lo selecciona (salvo campos de texto y códigos para copiar)', /html\.native-ios body,html\.native-android body\{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none\}/.test(h) && /html\.native-ios :is\(input,textarea,\[contenteditable=true\]\)[^{]*\{-webkit-user-select:text;user-select:text/.test(h) && /\.codebox\{[^}]*user-select:all/.test(h)); }
+  // Rama ios-liquid-glass · barra de pestañas y avisos nativos con Liquid Glass (iOS 26+), sin cambios en iOS antiguo ni Android
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./liquid-glass.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:300000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('Liquid Glass (iOS 26): barra nativa que aparece y se oculta cuando toca, pestañas que hacen lo mismo, avisos y menús nativos traducidos, iOS antiguo y Android sin cambios', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
   // 1.11 · música de PandarIA
   { const L=JSON.parse(fs.readFileSync(new URL('../www/musica/t0/lista.json', import.meta.url),'utf8')).canciones;
     const faltan=L.filter(x=>!fs.existsSync(new URL('../www/'+x.f, import.meta.url))).map(x=>x.f);

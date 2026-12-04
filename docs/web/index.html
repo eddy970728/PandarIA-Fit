@@ -467,6 +467,10 @@ html.native-ios .seg button{border-radius:8px}
 html.native-ios .seg button.on{background:var(--card);color:var(--tx);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
 html.native-ios .stat .v,html.native-ios .wk-top .clock,html.native-ios .restbar .t,html.native-ios .fring .t,html.native-ios .ring .v{font-family:ui-rounded,-apple-system,system-ui,sans-serif}
 html.native-ios .sheet{border-radius:14px 14px 0 0}
+/* Rama ios-liquid-glass · iOS 26+: la barra de pestañas la dibuja iOS con Liquid Glass (plugin PFGlass). La HTML sigue en su sitio,
+   invisible y sin responder a toques, para que la app sepa cuándo estaría a la vista y para no mover nada del diseño. */
+html.glass-ios #nav{opacity:0;background:transparent;border-top:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.glass-ios #nav button{pointer-events:none}
 html.native-ios .scrim{background:rgba(0,0,0,.4)}
 html.native-ios .btn,html.native-ios .ibtn,html.native-ios .srow,html.native-ios .chip{transition:opacity .12s}
 html.native-ios .btn:active,html.native-ios .ibtn:active,html.native-ios .srow:active,html.native-ios .chip:active{opacity:.55;transform:none}
