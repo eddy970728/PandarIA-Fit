@@ -16,15 +16,49 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     @Published var fase: Fase = .serie
     @Published var verFicha = false
     let premium: Bool
-    let inicio = Date()
+    let inicio: Date
     var avisoAntes = true
     private var avisado = false
     private var reloj: Timer?
+    // Con el iPhone: las órdenes van al iPhone, que es quien guarda; sin él (demostración) se lleva aquí
+    var enviar: (([String: Any]) -> Void)?
+    private var forzado: Int?                       // Premium: ejercicio elegido con «Cambiar»
+    private var descansoIPhone: (Date, Int)?
 
-    init(rutina: Rutina, premium: Bool) {
+    init(rutina: Rutina, premium: Bool, inicio: Date = Date()) {
         self.rutina = rutina
         self.premium = premium
+        self.inicio = inicio
         reloj = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in self?.tic() }
+    }
+
+    // Estado que manda el iPhone: series hechas y descanso
+    func aplicar(_ r: Rutina, descanso: (Date, Int)?) {
+        rutina = r
+        descansoIPhone = descanso
+        if case let .hecha(hasta) = fase, hasta > Date() { return }   // se termina de enseñar «Serie hecha»
+        if case .fin = fase { return }
+        colocar()
+    }
+
+    private func colocar() {
+        if let (fin, total) = descansoIPhone, fin > Date() {
+            if case .descanso = fase {} else { avisado = false }
+            fase = .descanso(fin: fin, total: total)
+            return
+        }
+        if let (e, s) = primeraPendiente() {
+            if e != ej && enviar != nil, case .descanso = fase { WKInterfaceDevice.current().play(.directionUp) }
+            ej = e; serie = s; fase = .serie
+        } else if enviar != nil {
+            fase = .fin
+        }
+    }
+
+    private func primeraPendiente() -> (Int, Int)? {
+        let orden = forzado.map { [$0] + Array(rutina.ejercicios.indices).filter { $0 != forzado } } ?? Array(rutina.ejercicios.indices)
+        for e in orden { if let s = rutina.ejercicios[e].series.firstIndex(where: { !$0.hecha }) { return (e, s) } }
+        return nil
     }
     deinit { reloj?.invalidate() }
 
@@ -44,15 +78,31 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     }
 
     func serieHecha() {
+        let s = serieActual
         rutina.ejercicios[ej].series[serie].hecha = true
         WKInterfaceDevice.current().play(.success)
+        if let enviar {
+            var o: [String: Any] = ["c": "hecha", "uid": ejercicio.id, "i": s.i]
+            if premium { o["kg"] = s.kg; o["reps"] = s.reps }
+            enviar(o)
+            if premium { fase = .serie } else { fase = .hecha(hasta: Date().addingTimeInterval(5)) }
+            return
+        }
         if premium { empezarDescanso() } else { fase = .hecha(hasta: Date().addingTimeInterval(5)) }
     }
 
     func deshacer() {
         rutina.ejercicios[ej].series[serie].hecha = false
+        if let enviar { enviar(["c": "deshacer", "uid": ejercicio.id, "i": serieActual.i]); descansoIPhone = nil }
         fase = .serie
         WKInterfaceDevice.current().play(.click)
+    }
+
+    func corregir(_ i: Int, kg: Double, reps: Int) {
+        rutina.ejercicios[ej].series[i].kg = kg
+        rutina.ejercicios[ej].series[i].reps = reps
+        rutina.ejercicios[ej].series[i].hecha = true
+        enviar?(["c": "corregir", "uid": ejercicio.id, "i": rutina.ejercicios[ej].series[i].i, "kg": kg, "reps": reps])
     }
 
     func empezarDescanso() {
@@ -63,10 +113,15 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     }
 
     func masTreinta() {
-        if case let .descanso(fin, total) = fase { fase = .descanso(fin: fin.addingTimeInterval(30), total: total + 30); avisado = false }
+        if case let .descanso(fin, total) = fase { fase = .descanso(fin: fin.addingTimeInterval(30), total: total + 30); avisado = false
+            if let d = descansoIPhone { descansoIPhone = (d.0.addingTimeInterval(30), d.1 + 30) } }
+        enviar?(["c": "mas30"])
     }
 
-    func saltarDescanso() { avanzar() }
+    func saltarDescanso() {
+        if let enviar { enviar(["c": "saltarDescanso"]); descansoIPhone = nil; colocar(); return }
+        avanzar()
+    }
 
     // Siguiente serie pendiente (posición), o nil si ya no queda ninguna
     func siguiente() -> (Int, Int)? {
@@ -95,6 +150,12 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     }
 
     func saltarEjercicio() {
+        if enviar != nil {
+            var e = ej + 1
+            while e < rutina.ejercicios.count, rutina.ejercicios[e].series.allSatisfy(\.hecha) { e += 1 }
+            if e >= rutina.ejercicios.count { e = rutina.ejercicios.firstIndex { $0.series.contains { !$0.hecha } } ?? ej }
+            forzado = e; colocar(); WKInterfaceDevice.current().play(.directionUp); return
+        }
         var e = ej + 1
         while e < rutina.ejercicios.count, rutina.ejercicios[e].series.allSatisfy(\.hecha) { e += 1 }
         if e >= rutina.ejercicios.count { terminar(); return }
@@ -103,11 +164,13 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     }
 
     func anadirSerie() {
+        if let enviar { enviar(["c": "anadirSerie", "uid": ejercicio.id]); return }
         let ult = ejercicio.series.last ?? Serie(kg: 0, reps: 8)
         rutina.ejercicios[ej].series.append(Serie(kg: ult.kg, reps: ult.reps))
     }
 
     func terminar() {
+        enviar?(["c": "terminar"])     // con el iPhone, se guarda allí (intensidad, notas…)
         fase = .fin
         WKInterfaceDevice.current().play(.stop)
     }
@@ -116,11 +179,13 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
         let ahora = Date()
         switch fase {
         case let .hecha(hasta) where ahora >= hasta:
-            empezarDescanso()
+            if enviar != nil { colocar() } else { empezarDescanso() }
         case let .descanso(fin, _):
             let queda = fin.timeIntervalSince(ahora)
             if avisoAntes, !avisado, queda <= 10, queda > 9 { avisado = true; WKInterfaceDevice.current().play(.directionDown) }
-            if queda <= 0 { avanzar() }
+            if queda <= 0 {
+                if enviar != nil { descansoIPhone = nil; WKInterfaceDevice.current().play(.notification); colocar() } else { avanzar() }
+            }
         default:
             break
         }

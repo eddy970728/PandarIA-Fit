@@ -32,6 +32,8 @@ reloj.build_configurations.each do |c|
   s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.pandaria.fit.watchkitapp'
   s['PRODUCT_NAME'] = 'PandarIAWatch'
   s['GENERATE_INFOPLIST_FILE'] = 'YES'
+  s['INFOPLIST_FILE'] = 'PandarIAWatch/Info.plist'                  # modo entreno en segundo plano y textos de Salud
+  s['CODE_SIGN_ENTITLEMENTS'] = 'PandarIAWatch/PandarIAWatch.entitlements'   # HealthKit
   s['INFOPLIST_KEY_CFBundleDisplayName'] = 'PandarIA Fit'
   s['INFOPLIST_KEY_WKCompanionAppBundleIdentifier'] = 'com.pandaria.fit'
   s['INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp'] = 'NO'

@@ -6,6 +6,8 @@ struct Serie: Identifiable, Codable, Equatable {
     var kg: Double
     var reps: Int
     var hecha = false
+    var i = -1                 // posición de la serie en el iPhone (para mandarle «serie hecha»)
+    var calent = false         // serie de calentamiento
 }
 
 struct Ejercicio: Identifiable, Codable, Equatable {

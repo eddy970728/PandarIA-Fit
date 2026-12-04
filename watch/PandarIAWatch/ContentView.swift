@@ -11,6 +11,12 @@ extension Color {
 struct ContentView: View {
     @EnvironmentObject var tienda: Tienda
     var body: some View {
+        principal
+            .alert(tienda.aviso ?? "", isPresented: Binding(get: { tienda.aviso != nil }, set: { if !$0 { tienda.aviso = nil } })) {
+                Button("OK", role: .cancel) { tienda.aviso = nil }
+            }
+    }
+    @ViewBuilder var principal: some View {
         // Con un entreno en marcha, el entreno ocupa la app (sin la X de cerrar: se termina desde Controles)
         if let e = tienda.enCurso {
             EnVivoView(e: e)

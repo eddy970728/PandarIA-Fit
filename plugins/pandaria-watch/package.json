@@ -1,0 +1,9 @@
+{
+  "name": "pandaria-watch",
+  "version": "1.0.0",
+  "description": "PandarIA Fit: conexión del iPhone con la app del Apple Watch (WatchConnectivity) y abrir el reloj al empezar un entreno",
+  "license": "UNLICENSED",
+  "author": "LunaDoggyBru Studios",
+  "main": "index.js",
+  "capacitor": { "ios": { "src": "ios" } }
+}

@@ -54,7 +54,7 @@ jobs:
         run: |
           node -e "
           const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');
-          if(!h.includes('<script src=\"premium.js\">')) h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"glass.js\"></script><script src=\"premium.js\"></script></body>');
+          if(!h.includes('<script src=\"premium.js\">')) h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"glass.js\"></script><script src=\"watch.js\"></script><script src=\"premium.js\"></script></body>');
           h=h.replace('<head>','<head><script>window.PF_BUILD=${{ github.run_number }}</script>');
           fs.writeFileSync('www/index.html',h);"
           node scripts/version-play.mjs www/index.html

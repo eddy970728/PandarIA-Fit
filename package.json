@@ -20,7 +20,8 @@
     "@capgo/capacitor-health": "8.12.1",
     "@capgo/capacitor-social-login": "8.7.5",
     "@capgo/native-purchases": "8.9.6",
-    "pandaria-glass": "file:plugins/pandaria-glass"
+    "pandaria-glass": "file:plugins/pandaria-glass",
+    "pandaria-watch": "file:plugins/pandaria-watch"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",

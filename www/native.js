@@ -1128,7 +1128,8 @@
     _fw.apply(this, arguments);
     relojTras();
     const s = HCS(), sess = S.sessions[S.sessions.length - 1];
-    if (HC && s.on && s.writeWorkouts && isPrem() && sess){
+    // 1.13: si el Apple Watch midió el entreno, él guarda el pulso y las calorías reales en Salud (no se duplican)
+    if (HC && s.on && s.writeWorkouts && isPrem() && sess && !window.__pfRelojSesion){
       const hours = Math.max(0.05, (sess.end - sess.start) / 3600000), met = 3 + (sess.intensity || 6) * 0.45;
       HC.saveSample({dataType:'calories', value: Math.round(met * bodyWeight() * hours), startDate: iso(sess.start), endDate: iso(sess.end), metadata: {source:'PandarIA Fit', workout: sess.routineName}}).catch(() => {});
     }

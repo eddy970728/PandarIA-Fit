@@ -3,6 +3,7 @@ import WatchKit
 
 // Estado de la app del reloj. Paso 1: datos de demostración; en el siguiente paso llegan del iPhone.
 final class Tienda: ObservableObject {
+    static let compartida = Tienda()
     @Published var conectado = false
     @Published var premium = false
     @Published var hoy: Rutina?
@@ -16,8 +17,18 @@ final class Tienda: ObservableObject {
 
     func t(_ es: String, _ en: String, _ pt: String) -> String { idioma == "en" ? en : idioma == "pt" ? pt : es }
 
+    let conexion = Conexion()
+    let salud = Salud()
+    @Published var aviso: String?
+    var aviso10 = true
+    var pulsoActivo = true
+
     init() {
         let args = ProcessInfo.processInfo.arguments
+        conexion.alRecibirDatos = { [weak self] d in self?.aplicarDatos(d) }
+        conexion.alRecibirVivo = { [weak self] d in self?.aplicarVivo(d) }
+        salud.alEmpezar = { [weak self] in self?.conexion.enviar(["c": "sesion", "on": true]) }
+        if !args.contains("-demo") { conexion.activar() }
         if args.contains("-demo") { cargarDemo(premium: args.contains("-premium")) }
         // Para las capturas automáticas: -ir entreno|rutina, -empezar, -hecha, -descanso, -ficha
         if args.contains("-en") { idioma = "en" }
@@ -67,7 +78,68 @@ final class Tienda: ObservableObject {
     }
 
     func empezar(_ r: Rutina) {
+        if conectado && !esDemo {
+            // el iPhone empieza el entreno y lo devuelve en vivo (gratis: solo con la app abierta en el iPhone)
+            conexion.enviar(["c": "empezar", "rid": r.id])
+            WKInterfaceDevice.current().play(.click)
+            return
+        }
         enCurso = EntrenoEnCurso(rutina: r, premium: premium)
         WKInterfaceDevice.current().play(.start)
+    }
+
+    var esDemo: Bool { ProcessInfo.processInfo.arguments.contains("-demo") }
+
+    // ---------- Lo que llega del iPhone ----------
+    func aplicarDatos(_ d: Data) {
+        guard let x = try? JSONDecoder().decode(DatosIPhone.self, from: d) else { return }
+        conectado = true
+        idioma = x.idioma
+        premium = x.premium
+        numerosGrandes = x.numerosGrandes ?? false
+        aviso10 = x.aviso10 ?? true
+        pulsoActivo = x.pulso ?? true
+        if let sc = x.secciones { let v = sc.compactMap { Seccion(rawValue: $0) }; if !v.isEmpty { secciones = v } }
+        rutinas = x.rutinas.map(\.rutina)
+        hoy = x.hoy.flatMap { id in rutinas.first { $0.id == id } }
+        let r = x.resumen
+        resumen = Resumen(kcalQuedan: r.kcalQuedan, agua: r.agua, aguaObjetivo: r.aguaObjetivo,
+                          ayunoInicio: r.ayunoInicio.map { Date(timeIntervalSince1970: $0) }, ayunoHoras: r.ayunoHoras,
+                          puntos: r.puntos, puntosObjetivo: r.puntosObjetivo, racha: r.racha)
+    }
+
+    func aplicarVivo(_ d: Data) {
+        guard let v = try? JSONDecoder().decode(VivoIPhone?.self, from: d) else { return }
+        guard let v else {
+            // ya no hay entreno en el iPhone
+            if enCurso != nil { enCurso = nil }
+            return
+        }
+        if let a = v.aviso { aviso = a; WKInterfaceDevice.current().play(.failure); return }
+        if let f = v.fin {
+            if salud.activa { salud.terminar(guardar: f == "guardado", nombre: enCurso?.rutina.nombre) }
+            enCurso = nil
+            return
+        }
+        guard let ejs = v.ejercicios, let rid = v.rid else { return }
+        conectado = true
+        let rutina = Rutina(id: rid, nombre: v.nombre ?? "", minutos: 0, ultima: "", ejercicios: ejs.map { e in
+            Ejercicio(id: e.id, ex: e.ex, nombre: e.nombre,
+                      series: e.series.map { Serie(kg: $0.kg, reps: $0.reps, hecha: $0.hecha, i: $0.i, calent: $0.calent ?? false) },
+                      descanso: e.descanso, porTiempo: e.porTiempo)
+        })
+        let desc = v.descanso.map { (Date(timeIntervalSince1970: $0.fin), $0.total) }
+        if let e = enCurso, e.rutina.id == rid {
+            e.aplicar(rutina, descanso: desc)
+        } else {
+            let e = EntrenoEnCurso(rutina: rutina, premium: premium, inicio: v.inicio.map { Date(timeIntervalSince1970: $0) } ?? Date())
+            e.enviar = { [weak self] o in self?.conexion.enviar(o) }
+            e.avisoAntes = aviso10
+            e.aplicar(rutina, descanso: desc)
+            enCurso = e
+            ruta = NavigationPath()
+            WKInterfaceDevice.current().play(.start)
+            if pulsoActivo && !salud.activa { salud.empezar() }
+        }
     }
 }

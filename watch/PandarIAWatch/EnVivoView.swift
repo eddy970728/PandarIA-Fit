@@ -111,6 +111,7 @@ struct SerieView: View {
                 .focused($foco)
                 .digitalCrownRotation(campo == .kg ? e.kg : e.reps, from: 0, through: campo == .kg ? 500 : 100,
                                       by: campo == .kg ? 0.5 : 1, sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true)
+                PulsoLinea(salud: tienda.salud)
                 if e.premium {
                     HStack(spacing: 6) {
                         Button { editar = true } label: { Label("Series", systemImage: "pencil") }.font(.caption2)
@@ -202,10 +203,10 @@ struct FinView: View {
     var body: some View {
         VStack(spacing: 6) {
             Image(systemName: "trophy.fill").font(.system(size: 36)).foregroundStyle(Color.pfNaranja)
-            Text("¡Entreno terminado!").font(.headline)
+            Text(e.enviar != nil ? tienda.t("Guárdalo en el iPhone", "Save it on your iPhone", "Salve no iPhone") : tienda.t("¡Entreno terminado!", "Workout done!", "Treino concluído!")).font(.headline).multilineTextAlignment(.center)
             Text("\(e.seriesHechas) series · \(textoTiempo(Int(Date().timeIntervalSince(e.inicio)) / 60)) h")
                 .font(.caption2).foregroundStyle(.secondary)
-            Button { tienda.enCurso = nil } label: { Text("Listo").frame(maxWidth: .infinity) }
+            Button { if e.enviar == nil { tienda.enCurso = nil } else { e.fase = .serie } } label: { Text(e.enviar == nil ? tienda.t("Listo", "Done", "Pronto") : tienda.t("Seguir entrenando", "Keep training", "Continuar treinando")).frame(maxWidth: .infinity) }
                 .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(.black)
         }
     }
@@ -256,9 +257,7 @@ struct CorregirSerieView: View {
             .digitalCrownRotation(enKg ? $kg : $reps, from: 0, through: enKg ? 500 : 100, by: enKg ? 0.5 : 1,
                                   sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true)
             Button("Guardar") {
-                e.rutina.ejercicios[e.ej].series[i].kg = kg
-                e.rutina.ejercicios[e.ej].series[i].reps = Int(reps)
-                e.rutina.ejercicios[e.ej].series[i].hecha = true
+                e.corregir(i, kg: kg, reps: Int(reps))
                 cerrar()
             }
             .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(.black)
@@ -275,5 +274,15 @@ struct CorregirSerieView: View {
         .frame(maxWidth: .infinity).padding(.vertical, 6)
         .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(0.1)))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(activo ? Color.pfNaranja : .clear, lineWidth: 1.5))
+    }
+}
+
+// Pulso y calorías en vivo del reloj (si la sesión de entreno está activa)
+struct PulsoLinea: View {
+    @ObservedObject var salud: Salud
+    var body: some View {
+        if salud.activa && salud.pulso > 0 {
+            Label("\(salud.pulso) lpm · \(salud.kcal) kcal", systemImage: "heart.fill").font(.caption2).foregroundStyle(.secondary)
+        }
     }
 }

@@ -1125,6 +1125,10 @@ if (fs.existsSync(COPIA07)) {
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./liquid-glass.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:300000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('Liquid Glass (iOS 26): barra nativa que aparece y se oculta cuando toca, pestañas que hacen lo mismo, avisos y menús nativos traducidos, iOS antiguo y Android sin cambios', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
+  // 1.13 · Apple Watch, lado del iPhone: datos que recibe el reloj, órdenes del reloj por las funciones de la app, gratis / Premium, Ajustes
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./reloj-iphone.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:300000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('1.13: Apple Watch desde el iPhone: rutinas y resumen al reloj, entreno en vivo, serie/deshacer/descanso desde el reloj, empezar desde el reloj (gratis solo con la app abierta), Ajustes › Salud › Apple Watch, en/pt, Android sin cambios', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
   // 1.11 · música de PandarIA
   { const L=JSON.parse(fs.readFileSync(new URL('../www/musica/t0/lista.json', import.meta.url),'utf8')).canciones;
     const faltan=L.filter(x=>!fs.existsSync(new URL('../www/'+x.f, import.meta.url))).map(x=>x.f);
@@ -1173,7 +1177,7 @@ if (fs.existsSync(COPIA07)) {
     comprobar('1.11: en posturas el tiempo de la rutina no baja por una vuelta corta ni se acumula tras pausas; saltar antes de la mitad no cuenta', r.sugCorta===60 && r.sugPausa===51 && r.sugLarga===90 && r.saltoCorto===false, JSON.stringify(r));
     comprobar('1.11: todas las posturas de yoga, pilates, estiramientos y movilidad tienen su explicación hablada', r.cubre && !r.voz, JSON.stringify(r)); }
   comprobar('1.10: bienvenida de regreso tras recuperar la copia (datos, Premium si no lo tiene, permisos)', rg.hola && rg.datos==='datos' && rg.medidas===2 && Math.abs(rg.peso-78)<0.01 && rg.obj==='grasa' && rg.goal==='bajar' && rg.tras==='premium' && rg.tras2!=='premium' && rg.cerrado && /premium/.test(rg.pasos), JSON.stringify(rg));
-  comprobar('1.10: la versión es 1.12 y las pantallas de pago enlazan la privacidad (y en iPhone los términos de uso de Apple)', r.ver === '1.12' && /privacidad\.html/.test(r.and) && !/stdeula/.test(r.and) && /stdeula/.test(r.ios), JSON.stringify(r).slice(0, 300));
+  comprobar('1.10: la versión es 1.13 y las pantallas de pago enlazan la privacidad (y en iPhone los términos de uso de Apple)', r.ver === '1.13' && /privacidad\.html/.test(r.and) && !/stdeula/.test(r.and) && /stdeula/.test(r.ios), JSON.stringify(r).slice(0, 300));
   a.cerrar();
   // versión de iPhone: sin Google Play en la bienvenida, botón de Drive con su nombre y esquema de Google en Info.plist
   const { execFileSync } = await import('node:child_process'); const os = await import('node:os'); const path = await import('node:path'); const fs2 = await import('node:fs');
