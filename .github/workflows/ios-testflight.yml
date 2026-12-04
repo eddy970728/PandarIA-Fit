@@ -68,6 +68,12 @@ jobs:
           node scripts/ios-extra.mjs
           npx cap sync ios
 
+      - name: Añadir la app del Apple Watch (rama apple-watch)
+        if: hashFiles('watch/PandarIAWatch/ContentView.swift') != ''
+        run: |
+          gem install xcodeproj --no-document --user-install >/dev/null 2>&1 || sudo gem install xcodeproj --no-document >/dev/null
+          ruby scripts/watch-target.rb
+
       - name: Archivar y firmar
         run: |
           set -o pipefail
@@ -78,6 +84,7 @@ jobs:
             -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "${{ secrets.ASC_KEY_ID }}" -authenticationKeyIssuerID "${{ secrets.ASC_ISSUER_ID }}" \
             archive | tail -n 60
           codesign -d --entitlements - build/App.xcarchive/Products/Applications/App.app | grep -q healthkit || { echo "ERROR: falta el permiso de HealthKit en la firma"; exit 1; }
+          if [ -d watch/PandarIAWatch ]; then ls build/App.xcarchive/Products/Applications/App.app/Watch/PandarIAWatch.app >/dev/null && echo "Reloj dentro de la app: OK" || { echo "ERROR: falta la app del reloj"; exit 1; }; fi
 
       - name: Subir a App Store Connect (TestFlight)
         run: |
