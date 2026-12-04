@@ -67,21 +67,27 @@ jobs:
           xcrun simctl ui "$UDID" appearance dark || true
           xcrun simctl list devices | grep "$UDID"
 
-      - name: Recorrido automático con capturas y vídeo
+      - name: Recorrido automático con vídeo y fotogramas
         run: |
           mkdir -p visual/capturas
           xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/App.app
           xcrun simctl io "$UDID" recordVideo --codec=h264 --force visual/recorrido.mp4 & VID=$!
           sleep 2
           xcrun simctl launch "$UDID" com.pandaria.fit
-          for i in $(seq 0 125); do xcrun simctl io "$UDID" screenshot "visual/capturas/t$(printf %03d $i).png" >/dev/null 2>&1; sleep 0.75; done
+          sleep 118
           kill -INT $VID; wait $VID || true
+          which ffmpeg || brew install ffmpeg >/dev/null
+          ffmpeg -loglevel error -i visual/recorrido.mp4 -vf "fps=2,scale=300:-2" -q:v 9 visual/capturas/f%03d.jpg
           ls visual/capturas | wc -l
+
+      - name: Miniaturas en el registro (para revisarlas sin descargar)
+        run: |
+          for f in visual/capturas/f*.jpg; do echo "@@IMG $(basename $f) $(base64 -i $f | tr -d '\n')"; done
 
       - name: Toques y deslizamientos reales (idb)
         continue-on-error: true
         run: |
-          brew tap facebook/fb >/dev/null && brew install idb-companion >/dev/null
+          brew tap facebook/fb >/dev/null && brew trust facebook/fb && brew install idb-companion >/dev/null
           pip3 install --break-system-packages fb-idb >/dev/null
           mkdir -p visual/dedo
           idb ui describe-all --udid "$UDID" --json > visual/dedo/accesibilidad.json
@@ -104,6 +110,7 @@ jobs:
               p.wait(); time.sleep(1); shot(f'{k+2:02d}-tras-soltar-en-Ajustes')
           json.dump(tabs, open('visual/dedo/pestanas.json','w'))
           PY
+          for f in visual/dedo/*.png; do sips -s format jpeg -s formatOptions 40 -Z 600 "$f" --out "${f%.png}.jpg" >/dev/null; echo "@@IMG dedo-$(basename ${f%.png}).jpg $(base64 -i ${f%.png}.jpg | tr -d '\n')"; done
 
       - name: Guardar capturas y vídeo
         if: always()
