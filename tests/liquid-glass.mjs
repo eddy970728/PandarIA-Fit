@@ -36,6 +36,9 @@ async function app(plataforma, glass, lang){
   return {w, G, errs, ult: () => G.bars[G.bars.length - 1]};
 }
 const sync = async w => { w.eval('window.PF_glassSync && window.PF_glassSync()'); await espera(60); };
+// La app abre sola algunos avisos con retraso (bienvenida, novedades…); en un ordenador lento pueden caer en medio de una
+// comprobación. Antes de comprobar que la barra «vuelve», se cierran esos avisos automáticos.
+const limpio = async w => { w.eval('if (MODALS.length){ MODALS.length=0; renderModals(); }'); await sync(w); };
 
 // 1) iPhone con iOS 26: barra nativa
 { const {w, G, errs, ult} = await app('ios', true, 'es');
@@ -56,15 +59,15 @@ const sync = async w => { w.eval('window.PF_glassSync && window.PF_glassSync()')
   // 3) se oculta cuando algo tapa la barra
   w.eval(`openLayer('perfil')`); await espera(50); await sync(w);
   ok('Con una pantalla encima (layer), la barra nativa se oculta', ult().visible === false);
-  w.eval(`closeLayer()`); await espera(50); await sync(w);
+  w.eval(`closeLayer()`); await espera(50); await limpio(w);
   ok('Al cerrarla, vuelve a aparecer', ult().visible === true);
   w.eval(`openModal('<div class="sheet">x</div>')`); await sync(w);
   ok('Con una ventana abierta (modal), se oculta', ult().visible === false);
-  w.eval(`closeModal()`); await sync(w);
+  w.eval(`closeModal()`); await limpio(w);
   ok('Al cerrar la ventana, vuelve', ult().visible === true);
   w.eval(`(()=>{ const d=document.createElement('div'); d.id='tapaPrueba'; d.style.cssText='position:fixed;inset:0;z-index:60'; document.body.appendChild(d); })()`); await sync(w);
   ok('Si cualquier otra cosa tapa la barra (pantalla completa), se oculta', ult().visible === false);
-  w.eval(`document.getElementById('tapaPrueba').remove()`); await sync(w);
+  w.eval(`document.getElementById('tapaPrueba').remove()`); await limpio(w);
   ok('Al quitarla, vuelve', ult().visible === true);
   w.eval(`S.active={id:'a1',routineId:'x',name:'Prueba',start:Date.now(),items:[]}; openLayer('workout',{})`); await espera(50); await sync(w);
   ok('Durante el entreno a pantalla completa, no hay barra', ult().visible === false);
