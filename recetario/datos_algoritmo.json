@@ -1,7 +1,7 @@
 {
  "nombre": "Nuevos datos para el algoritmo de PandarIA",
  "nota": "Consejos de cocina y alimentación tomados de los libros fuente del recetario, redactados por PandarIA, con su fuente y una revisión frente a la evidencia actual (ok / matizar / no_usar).",
- "total": 285,
+ "total": 302,
  "datos": [
   {
    "id": "ARC01",
@@ -401,6 +401,176 @@
    "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria",
    "valor": "no_usar",
    "nota": "No hay evidencia de beneficio y la borraja contiene alcaloides pirrolizidínicos tóxicos para el hígado: no dar como remedio, menos a niños.",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF01",
+   "tipo": "cocina",
+   "tema": "alcauciles",
+   "consejo": "Guarda los alcauciles limpios en agua con medio limón para que no se oxiden.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF02",
+   "tipo": "cocina",
+   "tema": "palta",
+   "consejo": "Deja el carozo en el puré de palta y cúbrelo para que se oscurezca menos.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "matizar",
+   "nota": "Ayuda poco; lo que más funciona es el limón y el contacto con film sobre la superficie.",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF03",
+   "tipo": "cocina",
+   "tema": "pimientos asados",
+   "consejo": "Para pelar pimientos, quémalos directo sobre la llama hasta que se ennegrezcan y pélalos bajo el chorro de agua.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF04",
+   "tipo": "cocina",
+   "tema": "bagna cauda",
+   "consejo": "En la bagna cauda el ajo no debe dorarse ni quemarse (amarga), y la salsa con crema no debe hervir fuerte para que no se corte.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF05",
+   "tipo": "cocina",
+   "tema": "cremas",
+   "consejo": "Las cremas con huevo se cocinan revolviendo sin parar y sin que hiervan, para que no se corten ni se peguen.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF06",
+   "tipo": "cocina",
+   "tema": "tartas",
+   "consejo": "Pincha la masa con un tenedor antes de hornearla en blanco para que no se formen globos.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF07",
+   "tipo": "cocina",
+   "tema": "claras",
+   "consejo": "No incorpores claras batidas a una preparación muy caliente: se cocinan y hacen grumos.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF08",
+   "tipo": "cocina",
+   "tema": "tortas invertidas",
+   "consejo": "La torta invertida o acaramelada se desmolda caliente, antes de que el caramelo se endurezca.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF09",
+   "tipo": "cocina",
+   "tema": "pulpo",
+   "consejo": "Al cocinar el pulpo, sumérgelo y sácalo tres veces del agua hirviendo antes de dejarlo: los tentáculos quedan enrulados.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF10",
+   "tipo": "cocina",
+   "tema": "verduras amargas",
+   "consejo": "Si la acelga o la espinaca están amargas, una pizca de azúcar en la sopa lo compensa sin notarse.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF11",
+   "tipo": "cocina",
+   "tema": "salsas largas",
+   "consejo": "Las salsas y guisos que se cocinan mucho rato se revuelven seguido y se les repone agua para que no se peguen.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF12",
+   "tipo": "conservacion",
+   "tema": "dulces caseros",
+   "consejo": "Al enfriar los dulces caseros no los tapes hasta que estén fríos, para que el vapor condensado no favorezca hongos.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF13",
+   "tipo": "conservacion",
+   "tema": "conservas sin cocción",
+   "consejo": "Un aderezo de agua, ajo, aceite, vinagre y sal en botella se conserva hasta 3 meses a temperatura ambiente.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "no_usar",
+   "nota": "Ajo en mezcla poco ácida fuera de la heladera tiene riesgo de botulismo: guardar en heladera y usar en pocos días.",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF14",
+   "tipo": "conservacion",
+   "tema": "dulces sin agua",
+   "consejo": "Hervir los quinotos solo con azúcar (sin agua) hace que se conserven mucho más tiempo.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "matizar",
+   "nota": "Lo que conserva es la alta concentración de azúcar; igual hay que envasar en frascos esterilizados.",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF15",
+   "tipo": "nutricion",
+   "tema": "jugo «detox»",
+   "consejo": "Un jugo de apio, manzana, limón y jengibre como bebida desintoxicante.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "no_usar",
+   "nota": "Ningún jugo «desintoxica»: eso lo hacen el hígado y los riñones. Puede tomarse como bebida, mejor sin colar para conservar la fibra.",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF16",
+   "tipo": "salud",
+   "tema": "roquefort",
+   "consejo": "Agregar limón al roquefort «para que no haga mal», porque es pesado.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "no_usar",
+   "nota": "Sin fundamento; el roquefort es graso y salado, pero el limón no cambia eso.",
+   "pais": "AR"
+  },
+  {
+   "id": "ASF17",
+   "tipo": "compra",
+   "tema": "marcas",
+   "consejo": "Muchas recetas nombran marcas (polvo «Royal», avena «Quaker»), pero funcionan igual con cualquier producto equivalente.",
+   "fuente": "«De la A a la Z de la cocina santafesina», dir. Paula Caldo (2020)",
+   "valor": "ok",
+   "nota": "",
    "pais": "AR"
   },
   {

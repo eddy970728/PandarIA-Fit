@@ -16677,6 +16677,2544 @@
    "alergenos": []
   },
   {
+   "id": "AR148",
+   "nombre": "Raviolón de carne y acelga",
+   "sin": "ravioles grandes caseros",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR",
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Haz la masa con la harina, 2 huevos, el aceite, la sal y agua; amasa 15 minutos y deja descansar.",
+    "Rehoga las cebollas, el ajo y el morrón, suma la carne y la acelga picada; fuera del fuego agrega 3 huevos y queso rallado.",
+    "Estira, arma raviolones grandes y ciérralos bien.",
+    "Hiérvelos y sírvelos con salsa. (Queso a gusto: 50 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande con agua hirviendo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11147",
+     "nombre": "Acelga",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 75.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2600,
+   "racion_g": 325,
+   "macros_racion": {
+    "kcal": 560,
+    "carbohidratos_g": 66.1,
+    "proteinas_g": 33.8,
+    "grasas_g": 16.8,
+    "fibra_g": 4.0,
+    "sodio_mg": 717
+   },
+   "macros_100g": {
+    "kcal": 172,
+    "carbohidratos_g": 20.3,
+    "proteinas_g": 10.4,
+    "grasas_g": 5.2,
+    "fibra_g": 1.2,
+    "sodio_mg": 221
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR149",
+   "nombre": "Rosquitas de la abuela",
+   "sin": "rosquitas fritas en almíbar",
+   "cat": "dulce",
+   "rac": 6,
+   "pais": [
+    "AR",
+    "IT"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Haz una corona con la harina y une con los huevos batidos hasta una masa; reposa 30 minutos.",
+    "Forma cilindros y córtalos en trocitos de 2 cm.",
+    "Fríelos en abundante aceite hasta dorar y escúrrelos.",
+    "Báñalos en un almíbar de azúcar, agua y limón. (Se cuenta el aceite que absorben.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén con aceite abundante."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1075,
+   "racion_g": 179,
+   "macros_racion": {
+    "kcal": 613,
+    "carbohidratos_g": 105.7,
+    "proteinas_g": 13.8,
+    "grasas_g": 14.8,
+    "fibra_g": 2.3,
+    "sodio_mg": 61
+   },
+   "macros_100g": {
+    "kcal": 342,
+    "carbohidratos_g": 59.0,
+    "proteinas_g": 7.7,
+    "grasas_g": 8.3,
+    "fibra_g": 1.3,
+    "sodio_mg": 34
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR150",
+   "nombre": "Scons",
+   "sin": "scones de manteca",
+   "cat": "dulce",
+   "rac": 20,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Mezcla la harina, la fécula, la sal y el polvo de hornear y arena con la manteca.",
+    "Suma el azúcar, la ralladura, los huevos y la leche y une apenas.",
+    "Aplasta a 2 cm, corta los scons y hornéalos en horno caliente hasta dorar."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 15 minutos.",
+    "horno_gas": "Fuego fuerte."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 90.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 943,
+   "racion_g": 47,
+   "macros_racion": {
+    "kcal": 174,
+    "carbohidratos_g": 25.4,
+    "proteinas_g": 2.6,
+    "grasas_g": 6.8,
+    "fibra_g": 0.5,
+    "sodio_mg": 328
+   },
+   "macros_100g": {
+    "kcal": 368,
+    "carbohidratos_g": 54.0,
+    "proteinas_g": 5.5,
+    "grasas_g": 14.5,
+    "fibra_g": 1.2,
+    "sodio_mg": 695
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR151",
+   "nombre": "Sopa crema de puerros",
+   "sin": "sopa de puerro y papa",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Corta la papa en cubos y el puerro en rodajas.",
+    "Hiérvelos en 3 litros de agua a fuego lento (el libro dice 2 horas; en 40 minutos ya están).",
+    "Procesa, salpimienta y agrega la crema."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego lento.",
+    "olla_presion": "10 minutos."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11246",
+     "nombre": "Puerro",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 704,
+   "racion_g": 176,
+   "macros_racion": {
+    "kcal": 154,
+    "carbohidratos_g": 25.9,
+    "proteinas_g": 3.2,
+    "grasas_g": 4.9,
+    "fibra_g": 3.2,
+    "sodio_mg": 413
+   },
+   "macros_100g": {
+    "kcal": 87,
+    "carbohidratos_g": 14.7,
+    "proteinas_g": 1.8,
+    "grasas_g": 2.8,
+    "fibra_g": 1.8,
+    "sodio_mg": 235
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "AR152",
+   "nombre": "Sopa paraguaya",
+   "sin": "torta salada de maíz y queso",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "PY",
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "merienda"
+   ],
+   "pasos": [
+    "Calienta el aceite y dora la cebolla en juliana con la sal.",
+    "Bate los huevos hasta que estén espumosos.",
+    "Mezcla la cebolla, la leche, los huevos, el queso desmenuzado y la harina de maíz.",
+    "Hornea en asadera aceitada hasta que esté dorada y firme."
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 40 a 50 minutos.",
+    "horno_gas": "Fuego fuerte."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20022",
+     "nombre": "Harina de maíz",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 18.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 184.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 515.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2517,
+   "racion_g": 210,
+   "macros_racion": {
+    "kcal": 484,
+    "carbohidratos_g": 41.2,
+    "proteinas_g": 14.5,
+    "grasas_g": 29.0,
+    "fibra_g": 2.5,
+    "sodio_mg": 941
+   },
+   "macros_100g": {
+    "kcal": 231,
+    "carbohidratos_g": 19.6,
+    "proteinas_g": 6.9,
+    "grasas_g": 13.8,
+    "fibra_g": 1.2,
+    "sodio_mg": 449
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "AR153",
+   "nombre": "Borsch de remolacha",
+   "sin": "sopa vosch",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Fríe la panceta ahumada y suma la cebolla en juliana, la sal y la zanahoria con la remolacha ralladas.",
+    "Agrega el repollo y caldo (el libro lo hace con 1 kg de rabo de cerdo o ternera en 2 litros de agua).",
+    "Cocina hasta que todo esté tierno y termina con jugo de limón.",
+    "Sirve con crema y perejil. (El rabo no está en la base: no se cuenta; el libro permite omitirlo.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego medio.",
+    "olla_presion": "15 minutos."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11109",
+     "nombre": "Repollo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11080",
+     "nombre": "Remolacha",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2443,
+   "racion_g": 305,
+   "macros_racion": {
+    "kcal": 312,
+    "carbohidratos_g": 23.2,
+    "proteinas_g": 15.0,
+    "grasas_g": 18.5,
+    "fibra_g": 6.7,
+    "sodio_mg": 1213
+   },
+   "macros_100g": {
+    "kcal": 102,
+    "carbohidratos_g": 7.6,
+    "proteinas_g": 4.9,
+    "grasas_g": 6.0,
+    "fibra_g": 2.2,
+    "sodio_mg": 397
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "AR154",
+   "nombre": "Spätzle",
+   "sin": "ñoquis de colador",
+   "cat": "preparado",
+   "rac": 5,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "guarnicion"
+   ],
+   "pasos": [
+    "Bate la harina, los huevos, la sal y agua hasta una masa lisa tipo torta.",
+    "Pásala por un colador de agujeros grandes sobre agua hirviendo con sal, o corta trocitos desde una tabla con un cuchillo.",
+    "Retíralos cuando suban."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla con agua hirviendo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 715,
+   "racion_g": 143,
+   "macros_racion": {
+    "kcal": 421,
+    "carbohidratos_g": 76.6,
+    "proteinas_g": 15.3,
+    "grasas_g": 4.8,
+    "fibra_g": 2.7,
+    "sodio_mg": 1222
+   },
+   "macros_100g": {
+    "kcal": 295,
+    "carbohidratos_g": 53.6,
+    "proteinas_g": 10.7,
+    "grasas_g": 3.4,
+    "fibra_g": 1.9,
+    "sodio_mg": 854
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR155",
+   "nombre": "Tallarines caseros",
+   "sin": "masa de pasta al huevo",
+   "cat": "preparado",
+   "rac": 5,
+   "pais": [
+    "AR",
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Une la harina con los huevos y el aceite y amasa unos 15 minutos hasta que esté lisa.",
+    "Divide en dos bollos y deja descansar 30 minutos tapados.",
+    "Estira con palo de amasar, enharina, enrolla y corta.",
+    "Hiérvelos en abundante agua con sal. (Ficha solo de la pasta.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande con agua hirviendo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 827,
+   "racion_g": 165,
+   "macros_racion": {
+    "kcal": 498,
+    "carbohidratos_g": 76.7,
+    "proteinas_g": 17.9,
+    "grasas_g": 12.1,
+    "fibra_g": 2.7,
+    "sodio_mg": 87
+   },
+   "macros_100g": {
+    "kcal": 301,
+    "carbohidratos_g": 46.4,
+    "proteinas_g": 10.8,
+    "grasas_g": 7.3,
+    "fibra_g": 1.6,
+    "sodio_mg": 53
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR156",
+   "nombre": "Torta bombón",
+   "sin": "tarta de dulce de leche y chocolate",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla la manteca con el azúcar, suma el huevo y la harina; reposa 20 minutos y hornea la base pinchada.",
+    "Mezcla el dulce de leche con 50 g de manteca y la pasta de maní (el libro usa mantecol o crema de bombón).",
+    "Rellena la base.",
+    "Cubre con el chocolate derretido con 50 g de manteca."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16398",
+     "nombre": "Mantequilla de maní",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01225",
+     "nombre": "Dulce de leche",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19080",
+     "nombre": "Chocolate semiamargo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1200,
+   "racion_g": 120,
+   "macros_racion": {
+    "kcal": 497,
+    "carbohidratos_g": 60.5,
+    "proteinas_g": 7.8,
+    "grasas_g": 26.1,
+    "fibra_g": 1.4,
+    "sodio_mg": 203
+   },
+   "macros_100g": {
+    "kcal": 415,
+    "carbohidratos_g": 50.4,
+    "proteinas_g": 6.5,
+    "grasas_g": 21.8,
+    "fibra_g": 1.2,
+    "sodio_mg": 169
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "maní"
+   ]
+  },
+  {
+   "id": "AR157",
+   "nombre": "Tarta de nueces",
+   "sin": "tarta de manteca y nueces",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Haz la masa con 100 g de manteca, 100 g de azúcar, el huevo, la harina y la leche y forra una tartera.",
+    "Mezcla 100 g de manteca con 90 g de azúcar, la vainilla y las nueces picadas (o maní).",
+    "Rellena y hornea hasta dorar."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 190.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 117.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 902,
+   "racion_g": 90,
+   "macros_racion": {
+    "kcal": 413,
+    "carbohidratos_g": 43.8,
+    "proteinas_g": 5.8,
+    "grasas_g": 24.8,
+    "fibra_g": 1.6,
+    "sodio_mg": 139
+   },
+   "macros_100g": {
+    "kcal": 457,
+    "carbohidratos_g": 48.5,
+    "proteinas_g": 6.4,
+    "grasas_g": 27.5,
+    "fibra_g": 1.8,
+    "sodio_mg": 154
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "AR158",
+   "nombre": "Tarta primavera",
+   "sin": "pascualina de atún, jamón y arvejas",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Rehoga la cebolla y suma los huevos batidos con las arvejas.",
+    "Agrega el atún, el jamón y el queso en tiritas.",
+    "Vuelca sobre el disco de pascualina en una tartera y espolvorea queso rallado.",
+    "Hornea a temperatura moderada 20 a 25 minutos. (Disco calculado como masa de tapas, unos 400 g.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "tapas para empanadas",
+     "gramos": 400.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11305",
+     "nombre": "Arvejas cocidas",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15121",
+     "nombre": "Atún en agua",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01026",
+     "nombre": "Queso mozzarella",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07029",
+     "nombre": "Jamón cocido",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1690,
+   "racion_g": 282,
+   "macros_con_base_complementaria": [
+    "tapas para empanadas"
+   ],
+   "macros_racion": {
+    "kcal": 476,
+    "carbohidratos_g": 45.8,
+    "proteinas_g": 33.9,
+    "grasas_g": 17.2,
+    "fibra_g": 4.8,
+    "sodio_mg": 1052
+   },
+   "macros_100g": {
+    "kcal": 169,
+    "carbohidratos_g": 16.3,
+    "proteinas_g": 12.0,
+    "grasas_g": 6.1,
+    "fibra_g": 1.7,
+    "sodio_mg": 374
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "pescado"
+   ]
+  },
+  {
+   "id": "AR159",
+   "nombre": "Tarteletas de zapallitos",
+   "sin": "tartaletas de zapallito y queso",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Haz la masa con la harina, la sal, el polvo de hornear, 80 g de manteca fría y agua tibia; forra tarteletas.",
+    "Rehoga en 50 g de manteca la cebolla y el morrón y suma los zapallitos.",
+    "Bate el queso crema, la crema, los huevos, las hierbas y el queso rallado y mézclalo con las verduras.",
+    "Rellena y hornea hasta que cuaje."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 130.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 75.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11477",
+     "nombre": "Zapallito",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1474,
+   "racion_g": 246,
+   "macros_racion": {
+    "kcal": 457,
+    "carbohidratos_g": 33.7,
+    "proteinas_g": 9.8,
+    "grasas_g": 32.1,
+    "fibra_g": 2.6,
+    "sodio_mg": 572
+   },
+   "macros_100g": {
+    "kcal": 186,
+    "carbohidratos_g": 13.7,
+    "proteinas_g": 4.0,
+    "grasas_g": 13.1,
+    "fibra_g": 1.1,
+    "sodio_mg": 233
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR160",
+   "nombre": "Tocino del cielo",
+   "sin": "flan de yemas en almíbar",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "AR",
+    "ES"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Haz un almíbar a punto con el azúcar, 2 pocillos de agua, la cáscara de naranja y la vainilla y enfríalo.",
+    "Bate apenas las yemas y las claras y mézclalas con el almíbar; cuela.",
+    "Vierte en budinera acaramelada y cocina a baño maría 40 a 45 minutos."
+   ],
+   "variantes": {
+    "horno_electrico": "Baño maría a 170 °C, 45 minutos.",
+    "horno_gas": "Baño maría a fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01125",
+     "nombre": "Yema de huevo",
+     "gramos": 306.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01124",
+     "nombre": "Clara de huevo",
+     "gramos": 99.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1155,
+   "racion_g": 96,
+   "macros_racion": {
+    "kcal": 328,
+    "carbohidratos_g": 63.5,
+    "proteinas_g": 5.0,
+    "grasas_g": 6.8,
+    "fibra_g": 0.0,
+    "sodio_mg": 27
+   },
+   "macros_100g": {
+    "kcal": 341,
+    "carbohidratos_g": 65.9,
+    "proteinas_g": 5.1,
+    "grasas_g": 7.0,
+    "fibra_g": 0.0,
+    "sodio_mg": 28
+   },
+   "alergenos": [
+    "huevo"
+   ]
+  },
+  {
+   "id": "AR161",
+   "nombre": "Torta alemana con crema",
+   "sin": "kuchen de crema de las colonias",
+   "cat": "dulce",
+   "rac": 30,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Haz un fermento con 800 g de harina, la levadura y 100 ml de agua tibia.",
+    "Bate los huevos con la leche, el agua, el azúcar de la masa y la ralladura; une con el fermento, el resto de la harina, la manteca y las pasas y deja levar.",
+    "Estira en asaderas, cubre con la crema mezclada con azúcar y deja levar otra vez.",
+    "Hornea hasta dorar. (Pasas sin cantidad: 100 g; levadura fresca contada como seca.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 1400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 33.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 1200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 4333,
+   "racion_g": 144,
+   "macros_racion": {
+    "kcal": 488,
+    "carbohidratos_g": 80.3,
+    "proteinas_g": 7.1,
+    "grasas_g": 16.0,
+    "fibra_g": 1.7,
+    "sodio_mg": 43
+   },
+   "macros_100g": {
+    "kcal": 338,
+    "carbohidratos_g": 55.6,
+    "proteinas_g": 4.9,
+    "grasas_g": 11.1,
+    "fibra_g": 1.2,
+    "sodio_mg": 30
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR162",
+   "nombre": "Torta chicharrón",
+   "sin": "pan dulce de chicharrón",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Mezcla la levadura con el agua, el azúcar y 200 g de harina y deja que duplique.",
+    "Agrega la manteca derretida, el aceite, la sal, el resto de la harina y el chicharrón y amasa hasta que no se pegue; deja levar.",
+    "Estira en el molde y hornea hasta dorar. (1 taza de chicharrón ≈ 60 g.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "chicharrón de cerdo",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 17.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 38.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 564,
+   "racion_g": 56,
+   "macros_con_base_complementaria": [
+    "chicharrón de cerdo"
+   ],
+   "macros_racion": {
+    "kcal": 232,
+    "carbohidratos_g": 35.0,
+    "proteinas_g": 8.5,
+    "grasas_g": 6.2,
+    "fibra_g": 1.5,
+    "sodio_mg": 324
+   },
+   "macros_100g": {
+    "kcal": 412,
+    "carbohidratos_g": 62.1,
+    "proteinas_g": 15.1,
+    "grasas_g": 11.1,
+    "fibra_g": 2.7,
+    "sodio_mg": 574
+   },
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR163",
+   "nombre": "Torta de banana",
+   "sin": "budín de banana",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Pisa las bananas con la manteca.",
+    "Suma los azúcares, los huevos y la vainilla y por último la harina.",
+    "Hornea en molde a horno medio 1 hora. (El libro no pone polvo de hornear: se suman 10 g.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09040",
+     "nombre": "Banana",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1240,
+   "racion_g": 103,
+   "macros_racion": {
+    "kcal": 292,
+    "carbohidratos_g": 45.0,
+    "proteinas_g": 4.2,
+    "grasas_g": 11.3,
+    "fibra_g": 1.7,
+    "sodio_mg": 184
+   },
+   "macros_100g": {
+    "kcal": 283,
+    "carbohidratos_g": 43.6,
+    "proteinas_g": 4.0,
+    "grasas_g": 10.9,
+    "fibra_g": 1.7,
+    "sodio_mg": 178
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR164",
+   "nombre": "Torta de cebolla",
+   "sin": "torta salada judía de cebolla y queso",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Mezcla los huevos, la cebolla cruda en tiritas, la harina leudante, la leche, el aceite y el queso cuartirolo hasta una mezcla espesa.",
+    "Hornea en molde grande hasta dorar (unos 3 cm de alto).",
+    "Corta en trocitos; se come caliente o fría."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 375.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 245.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 220.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1615,
+   "racion_g": 135,
+   "macros_racion": {
+    "kcal": 377,
+    "carbohidratos_g": 27.7,
+    "proteinas_g": 9.4,
+    "grasas_g": 25.5,
+    "fibra_g": 1.3,
+    "sodio_mg": 435
+   },
+   "macros_100g": {
+    "kcal": 280,
+    "carbohidratos_g": 20.6,
+    "proteinas_g": 7.0,
+    "grasas_g": 18.9,
+    "fibra_g": 1.0,
+    "sodio_mg": 323
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR165",
+   "nombre": "Torta de las 12 cucharadas",
+   "sin": "bizcochuelo de aceite",
+   "cat": "dulce",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla los huevos, el aceite y la leche con el azúcar.",
+    "Agrega la harina hasta obtener una crema.",
+    "Hornea en molde enmantecado y enharinado a 180 °C hasta que esté cocida."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 165.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 820,
+   "racion_g": 102,
+   "macros_racion": {
+    "kcal": 359,
+    "carbohidratos_g": 31.6,
+    "proteinas_g": 5.4,
+    "grasas_g": 23.9,
+    "fibra_g": 0.4,
+    "sodio_mg": 112
+   },
+   "macros_100g": {
+    "kcal": 351,
+    "carbohidratos_g": 30.9,
+    "proteinas_g": 5.3,
+    "grasas_g": 23.3,
+    "fibra_g": 0.4,
+    "sodio_mg": 109
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR166",
+   "nombre": "Torta de naranjas con manteca",
+   "sin": "torta de naranja",
+   "cat": "dulce",
+   "rac": 14,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Bate la manteca con el azúcar hasta formar una crema y suma los huevos de a uno y la ralladura.",
+    "Agrega la harina leudante alternando con el jugo.",
+    "Hornea en molde enmantecado unos 45 minutos. Se puede bañar en chocolate (no contado)."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09206",
+     "nombre": "Jugo de naranja natural",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1382,
+   "racion_g": 99,
+   "macros_racion": {
+    "kcal": 342,
+    "carbohidratos_g": 50.3,
+    "proteinas_g": 5.7,
+    "grasas_g": 13.3,
+    "fibra_g": 1.0,
+    "sodio_mg": 204
+   },
+   "macros_100g": {
+    "kcal": 346,
+    "carbohidratos_g": 50.9,
+    "proteinas_g": 5.8,
+    "grasas_g": 13.5,
+    "fibra_g": 1.0,
+    "sodio_mg": 207
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR167",
+   "nombre": "Torta galesa",
+   "sin": "torta negra galesa",
+   "cat": "dulce",
+   "rac": 16,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Remoja las frutas secas en coñac unos días.",
+    "Bate la manteca con el azúcar negro, suma los huevos, la miel y las especias.",
+    "Agrega la harina leudante y las frutas, las pasas, las nueces y las almendras.",
+    "Hornea a fuego bajo hasta que esté cocida. (El coñac no se cuenta; almendras a gusto: 30 g.)"
+   ],
+   "variantes": {
+    "horno_electrico": "160 °C, 1 hora y media.",
+    "horno_gas": "Fuego bajo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "19334",
+     "nombre": "Azúcar morena",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 42.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "frutas abrillantadas",
+     "gramos": 150.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12061",
+     "nombre": "Almendras",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1168,
+   "racion_g": 73,
+   "macros_con_base_complementaria": [
+    "frutas abrillantadas"
+   ],
+   "macros_racion": {
+    "kcal": 289,
+    "carbohidratos_g": 37.1,
+    "proteinas_g": 4.2,
+    "grasas_g": 14.5,
+    "fibra_g": 1.1,
+    "sodio_mg": 151
+   },
+   "macros_100g": {
+    "kcal": 395,
+    "carbohidratos_g": 50.9,
+    "proteinas_g": 5.8,
+    "grasas_g": 19.8,
+    "fibra_g": 1.5,
+    "sodio_mg": 207
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "AR168",
+   "nombre": "Torta húngara de manteca",
+   "sin": "trenza dulce de levadura",
+   "cat": "dulce",
+   "rac": 16,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Haz una masa blanda con la levadura, la leche, 2 cucharadas de azúcar y un poco de harina y deja leudar media hora.",
+    "Agrega los huevos, el resto del azúcar de la masa y la harina hasta un bollo que no se pegue; deja levar.",
+    "Estira, unta con la manteca batida con 10 cucharadas de azúcar y ralladura, enrolla y forma la torta.",
+    "Deja levar y hornea. (Levadura fresca contada como seca.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 225.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 17.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1672,
+   "racion_g": 104,
+   "macros_racion": {
+    "kcal": 379,
+    "carbohidratos_g": 48.2,
+    "proteinas_g": 7.4,
+    "grasas_g": 17.4,
+    "fibra_g": 1.6,
+    "sodio_mg": 146
+   },
+   "macros_100g": {
+    "kcal": 362,
+    "carbohidratos_g": 46.2,
+    "proteinas_g": 7.1,
+    "grasas_g": 16.6,
+    "fibra_g": 1.5,
+    "sodio_mg": 140
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR169",
+   "nombre": "Torta invertida de manzana",
+   "sin": "torta de manzana acaramelada",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Carameliza 100 g de azúcar y cubre la base y las paredes del molde.",
+    "Cubre con láminas de manzana y trocitos de manteca.",
+    "Bate los huevos con 200 g de azúcar y la vainilla y suma la harina.",
+    "Vierte sobre las manzanas, hornea y desmolda caliente."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 720.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1660,
+   "racion_g": 166,
+   "macros_racion": {
+    "kcal": 364,
+    "carbohidratos_g": 63.5,
+    "proteinas_g": 5.9,
+    "grasas_g": 10.5,
+    "fibra_g": 2.5,
+    "sodio_mg": 200
+   },
+   "macros_100g": {
+    "kcal": 219,
+    "carbohidratos_g": 38.2,
+    "proteinas_g": 3.6,
+    "grasas_g": 6.3,
+    "fibra_g": 1.5,
+    "sodio_mg": 121
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR170",
+   "nombre": "Torta Málaga",
+   "sin": "bizcochuelo al oporto",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda"
+   ],
+   "pasos": [
+    "Bate las claras a nieve.",
+    "Mezcla la manteca con las yemas, el azúcar, el vino y la harina leudante.",
+    "Incorpora las claras en forma envolvente.",
+    "Hornea en molde alargado 30 minutos."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "vino oporto",
+     "gramos": 100.0,
+     "fuente": "base complementaria"
+    }
+   ],
+   "peso_total_g": 846,
+   "racion_g": 85,
+   "macros_con_base_complementaria": [
+    "vino oporto"
+   ],
+   "macros_racion": {
+    "kcal": 310,
+    "carbohidratos_g": 40.0,
+    "proteinas_g": 4.5,
+    "grasas_g": 13.8,
+    "fibra_g": 0.6,
+    "sodio_mg": 183
+   },
+   "macros_100g": {
+    "kcal": 367,
+    "carbohidratos_g": 47.2,
+    "proteinas_g": 5.3,
+    "grasas_g": 16.3,
+    "fibra_g": 0.8,
+    "sodio_mg": 216
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR171",
+   "nombre": "Tortilla asada",
+   "sin": "pan de grasa a la parrilla",
+   "cat": "preparado",
+   "rac": 24,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Haz una corona con las dos harinas y pon en el centro la grasa y salmuera tibia.",
+    "Une hasta una masa homogénea y deja reposar 8 a 12 horas.",
+    "Divide en 3 o 4 bollos, estira a 1,5 cm y pincha.",
+    "Ásalas sobre la parrilla o la plancha a fuego suave, dando vuelta."
+   ],
+   "variantes": {
+    "parrilla": "Brasa suave, dando vuelta.",
+    "cocina_gas": "Plancha a fuego bajo.",
+    "horno_electrico": "200 °C, 20 minutos."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "grasa vacuna",
+     "gramos": 400.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1928,
+   "racion_g": 80,
+   "macros_con_base_complementaria": [
+    "grasa vacuna"
+   ],
+   "macros_racion": {
+    "kcal": 378,
+    "carbohidratos_g": 47.8,
+    "proteinas_g": 6.4,
+    "grasas_g": 17.3,
+    "fibra_g": 1.7,
+    "sodio_mg": 360
+   },
+   "macros_100g": {
+    "kcal": 471,
+    "carbohidratos_g": 59.5,
+    "proteinas_g": 8.0,
+    "grasas_g": 21.5,
+    "fibra_g": 2.1,
+    "sodio_mg": 448
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR172",
+   "nombre": "Tortilla de papas rellena",
+   "sin": "tortilla con mozzarella y cantimpalo",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "AR",
+    "ES"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Fríe las papas en dados y sofríe la cebolla en juliana.",
+    "Mezcla con los huevos y salpimienta.",
+    "En sartén aceitada vierte la mitad, cubre con mozzarella y cantimpalo y luego con el resto.",
+    "Cocina tapado a fuego mínimo y dala vuelta. (Cantimpalo calculado como salame; se cuenta el aceite que absorben las papas.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén tapada a fuego mínimo.",
+    "horno_electrico": "Papas al horno a 200 °C en lugar de fritas (menos grasa)."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01026",
+     "nombre": "Queso mozzarella",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07069",
+     "nombre": "Salame",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1986,
+   "racion_g": 331,
+   "macros_racion": {
+    "kcal": 518,
+    "carbohidratos_g": 34.7,
+    "proteinas_g": 23.0,
+    "grasas_g": 32.2,
+    "fibra_g": 4.2,
+    "sodio_mg": 1114
+   },
+   "macros_100g": {
+    "kcal": 157,
+    "carbohidratos_g": 10.5,
+    "proteinas_g": 6.9,
+    "grasas_g": 9.7,
+    "fibra_g": 1.3,
+    "sodio_mg": 337
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "AR173",
+   "nombre": "Turrón de avena",
+   "sin": "turrón de Quaker, nugatón",
+   "cat": "dulce",
+   "rac": 24,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Derrite a fuego bajo la manteca con la leche y el chocolate.",
+    "Suma el dulce de leche, el cacao, el azúcar y la avena y cocina 3 a 4 minutos revolviendo.",
+    "Arma capas de galletitas y crema en una fuente, terminando en crema.",
+    "Enfría y corta. (Galletitas tipo criollitas calculadas como galletas de agua.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola a fuego bajo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18228",
+     "nombre": "Galletas de agua",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19080",
+     "nombre": "Chocolate semiamargo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14192",
+     "nombre": "Cacao en polvo azucarado",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01225",
+     "nombre": "Dulce de leche",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1300,
+   "racion_g": 54,
+   "macros_racion": {
+    "kcal": 223,
+    "carbohidratos_g": 30.2,
+    "proteinas_g": 3.7,
+    "grasas_g": 10.3,
+    "fibra_g": 1.8,
+    "sodio_mg": 186
+   },
+   "macros_100g": {
+    "kcal": 412,
+    "carbohidratos_g": 55.8,
+    "proteinas_g": 6.8,
+    "grasas_g": 18.9,
+    "fibra_g": 3.3,
+    "sodio_mg": 344
+   },
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR174",
+   "nombre": "Waffles caseros",
+   "sin": "waffles dulces",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Bate los huevos con las ralladuras, la vainilla y la leche.",
+    "Suma la harina y el azúcar y bate hasta una pasta lisa.",
+    "Cocina cucharones en waflera o panquequera enmantecada."
+   ],
+   "variantes": {
+    "cocina_gas": "Waflera o panquequera sobre la hornalla."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 245.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 945,
+   "racion_g": 94,
+   "macros_racion": {
+    "kcal": 238,
+    "carbohidratos_g": 44.4,
+    "proteinas_g": 7.8,
+    "grasas_g": 2.7,
+    "fibra_g": 1.4,
+    "sodio_mg": 33
+   },
+   "macros_100g": {
+    "kcal": 252,
+    "carbohidratos_g": 47.0,
+    "proteinas_g": 8.3,
+    "grasas_g": 2.9,
+    "fibra_g": 1.4,
+    "sodio_mg": 35
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR175",
+   "nombre": "Zingarella",
+   "sin": "flan con bizcochuelo y puré de manzana",
+   "cat": "dulce",
+   "rac": 14,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Acaramela un molde savarín.",
+    "Haz el flan: bate 4 huevos con 150 g de azúcar y la leche y vuélcalo en el molde.",
+    "Encima pon el puré de manzanas con nueces, pasas y canela y luego un bizcochuelo de 4 huevos, 160 g de harina y 160 g de azúcar.",
+    "Cocina a baño maría hasta que cuaje, enfría y desmolda. (Nueces y pasas a gusto: 50 g cada una.)"
+   ],
+   "variantes": {
+    "horno_electrico": "Baño maría a 180 °C, 1 hora.",
+    "horno_gas": "Baño maría a fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 515.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 310.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2486,
+   "racion_g": 178,
+   "macros_racion": {
+    "kcal": 262,
+    "carbohidratos_g": 46.1,
+    "proteinas_g": 6.8,
+    "grasas_g": 6.5,
+    "fibra_g": 2.4,
+    "sodio_mg": 58
+   },
+   "macros_100g": {
+    "kcal": 148,
+    "carbohidratos_g": 25.9,
+    "proteinas_g": 3.8,
+    "grasas_g": 3.7,
+    "fibra_g": 1.4,
+    "sodio_mg": 33
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
    "id": "BR101",
    "nombre": "Feijoada",
    "sin": "feijoada completa,feijoada brasileña",
@@ -148594,6 +151132,18 @@
     }
    },
    {
+    "id": "07069",
+    "nombre": "Salame",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 336.0,
+     "carbohidratos_g": 2.4,
+     "proteinas_g": 21.9,
+     "grasas_g": 25.9
+    }
+   },
+   {
     "id": "20045",
     "nombre": "Arroz blanco cocido",
     "categoria": "cereal",
@@ -149215,6 +151765,18 @@
      "carbohidratos_g": 4.1,
      "proteinas_g": 14.2,
      "grasas_g": 21.3
+    }
+   },
+   {
+    "id": "01026",
+    "nombre": "Queso mozzarella",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 300.0,
+     "carbohidratos_g": 2.2,
+     "proteinas_g": 22.2,
+     "grasas_g": 22.4
     }
    },
    {
@@ -152258,6 +154820,18 @@
     }
    },
    {
+    "id": "14192",
+    "nombre": "Cacao en polvo azucarado",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 398.0,
+     "carbohidratos_g": 83.7,
+     "proteinas_g": 6.7,
+     "grasas_g": 4.0
+    }
+   },
+   {
     "id": "14209",
     "nombre": "Café negro",
     "categoria": "bebida",
@@ -152543,6 +155117,18 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 29.5,
      "grasas_g": 3.4
+    }
+   },
+   {
+    "id": "07069",
+    "nombre": "Salame",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 336.0,
+     "carbohidratos_g": 2.4,
+     "proteinas_g": 21.9,
+     "grasas_g": 25.9
     }
    },
    {
@@ -153118,6 +155704,18 @@
      "kcal": 387.0,
      "carbohidratos_g": 100.0,
      "proteinas_g": 0.0,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "19334",
+    "nombre": "Azúcar morena",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 380.0,
+     "carbohidratos_g": 98.1,
+     "proteinas_g": 0.1,
      "grasas_g": 0.0
     }
    },
@@ -153758,6 +156356,18 @@
     }
    },
    {
+    "id": "16398",
+    "nombre": "Mantequilla de maní",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 598.0,
+     "carbohidratos_g": 22.3,
+     "proteinas_g": 22.2,
+     "grasas_g": 51.4
+    }
+   },
+   {
     "id": "16087",
     "nombre": "Maní",
     "categoria": "legumbre",
@@ -153959,6 +156569,18 @@
      "carbohidratos_g": 0.4,
      "proteinas_g": 0.6,
      "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "12061",
+    "nombre": "Almendras",
+    "categoria": "semilla",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 579.0,
+     "carbohidratos_g": 21.6,
+     "proteinas_g": 21.1,
+     "grasas_g": 49.9
     }
    },
    {
@@ -154439,6 +157061,18 @@
      "carbohidratos_g": 16.8,
      "proteinas_g": 1.9,
      "grasas_g": 4.2
+    }
+   },
+   {
+    "id": "11080",
+    "nombre": "Remolacha",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 43.0,
+     "carbohidratos_g": 9.6,
+     "proteinas_g": 1.6,
+     "grasas_g": 0.2
     }
    },
    {
@@ -158052,6 +160686,7 @@
   {
    "nombre": "chicharrón de cerdo",
    "recetas": [
+    "AR162",
     "CO8"
    ],
    "por_100g": {
@@ -158401,6 +161036,7 @@
     "AR1",
     "AR119",
     "AR132",
+    "AR167",
     "AR89"
    ],
    "por_100g": {
@@ -158539,6 +161175,7 @@
    "recetas": [
     "AR113",
     "AR14",
+    "AR171",
     "AR64",
     "AR68"
    ],
@@ -159886,7 +162523,8 @@
   {
    "nombre": "tapas para empanadas",
    "recetas": [
-    "AR106"
+    "AR106",
+    "AR158"
    ],
    "por_100g": {
     "kcal": 300.0,
@@ -160025,6 +162663,7 @@
    "nombre": "vino oporto",
    "recetas": [
     "AR144",
+    "AR170",
     "IT1",
     "IT53",
     "UY166",

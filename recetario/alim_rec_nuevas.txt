@@ -113,6 +113,29 @@ AR142|Mbaipy de choclo|polenta de choclo rallado|preparado|10|11167:4500,11282:1
 AR143|Pollo a la vinagreta|pollo desmenuzado en escabeche frío|preparado|4|05094:600,09195:150,11937:200,11821:150,11297:10,11215:6,04060:30,02053:30,02047:4|1 porción:295
 AR145|Postre de limón|espuma de limón|dulce|6|09152:50,20027:32,19335:90,01124:33|1 porción:34
 AR146|Pulpo a la gallega|pulpo con papas y pimentón|preparado|4|15230:1500,11352:450,04053:108,02028:3,02047:5|1 porción:516
+AR148|Raviolón de carne y acelga|ravioles grandes caseros|preparado|8|20081:600,01123:250,02047:8,04060:14,11282:450,11147:400,23562:750,11215:3,11821:75,01032:50|1 porción:325
+AR149|Rosquitas de la abuela|rosquitas fritas en almíbar|dulce|6|20081:500,01123:250,04060:60,19335:250,09152:15|1 porción:179
+AR150|Scons|scones de manteca|dulce|20|20027:150,20081:350,01001:150,01123:100,02047:3,19335:90,01077:60,18369:40|1 porción:47
+AR151|Sopa crema de puerros|sopa de puerro y papa|preparado|4|11352:300,11246:350,01053:50,02047:4|1 porción:176
+AR152|Sopa paraguaya|torta salada de maíz y queso|preparado|12|20022:500,02047:18,11282:600,04060:184,01077:515,01123:200,01228:500|1 porción:210
+AR153|Borsch de remolacha|sopa vosch|preparado|8|10860:250,11282:250,11109:500,11124:300,11080:1000,01053:100,09152:30,11297:5,02047:8|1 porción:305
+AR154|Spätzle|ñoquis de colador|preparado|5|20081:500,01123:200,02047:15|1 porción:143
+AR155|Tallarines caseros|masa de pasta al huevo|preparado|5|20081:500,01123:300,04060:27|1 porción:165
+AR156|Torta bombón|tarta de dulce de leche y chocolate|dulce|10|20081:200,01123:50,01001:200,19335:100,16398:50,01225:500,19080:100|1 porción:120
+AR157|Tarta de nueces|tarta de manteca y nueces|dulce|10|01001:200,19335:190,01123:50,20081:300,01077:45,12155:117|1 porción:90
+AR159|Tarteletas de zapallitos|tartaletas de zapallito y queso|preparado|6|20081:200,18369:1,01001:130,11282:150,11821:75,11477:600,01017:150,01053:50,01123:100,01032:14,02047:4|1 porción:246
+AR160|Tocino del cielo|flan de yemas en almíbar|dulce|12|01125:306,01124:99,19335:750|1 porción:96
+AR161|Torta alemana con crema|kuchen de crema de las colonias|dulce|30|20081:1400,01123:100,18376:33,19335:1200,01077:400,01001:100,09298:100,01053:1000|1 porción:144
+AR163|Torta de banana|budín de banana|dulce|12|09040:480,19335:100,19334:100,01001:150,20081:300,18369:10,01123:100|1 porción:103
+AR164|Torta de cebolla|torta salada judía de cebolla y queso|preparado|12|01123:150,11282:375,20081:360,18369:10,01077:245,04060:220,01228:250,02047:5|1 porción:135
+AR165|Torta de las 12 cucharadas|bizcochuelo de aceite|dulce|8|19335:150,20081:120,18369:5,04060:165,01077:180,01123:200|1 porción:102
+AR166|Torta de naranjas con manteca|torta de naranja|dulce|14|01001:200,19335:300,01123:200,20081:500,18369:12,09206:170|1 porción:99
+AR168|Torta húngara de manteca|trenza dulce de levadura|dulce|16|20081:750,01077:225,19335:180,01123:200,18376:17,01001:300|1 porción:104
+AR169|Torta invertida de manzana|torta de manzana acaramelada|dulce|10|09003:720,09152:30,19335:300,20081:300,18369:10,01001:100,01123:200|1 porción:166
+AR172|Tortilla de papas rellena|tortilla con mozzarella y cantimpalo|preparado|6|11352:1000,04060:80,11282:250,01123:300,01026:200,07069:150,02047:6|1 porción:331
+AR173|Turrón de avena|turrón de Quaker, nugatón|dulce|24|18228:300,01001:200,01077:150,19080:100,14192:40,19335:200,20038:250,01225:60|1 porción:54
+AR174|Waffles caseros|waffles dulces|dulce|10|01123:150,20081:500,01077:245,19335:50|1 porción:94
+AR175|Zingarella|flan con bizcochuelo y puré de manzana|dulce|14|01077:515,19335:310,01123:400,20081:160,09003:1000,12155:50,09298:50,02010:1|1 porción:178
 BR101|Feijoada|feijoada completa,feijoada brasileña|preparado|8|16015:800,10860:100,07019:150,10089:200,13023:150,11282:100,11215:10,04044:20,02004:1,02047:4|1 porción:192
 BR102|Brigadeiro|brigadeiros,negrinho|dulce|20|01095:395,19165:20,01001:15,19080:40|1 porción:24
 BR103|Moqueca de pescado|moqueca de peixe,moqueca baiana,moqueca capixaba|preparado|6|15034:700,12118:400,11529:300,11282:150,11821:100,11333:100,11165:15,09159:30,04053:30,02047:6|1 porción:305
