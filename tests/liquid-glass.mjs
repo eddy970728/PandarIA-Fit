@@ -26,7 +26,7 @@ async function app(plataforma, glass, lang){
   w.Capacitor = {isNativePlatform: () => true, getPlatform: () => plataforma,
     Plugins: new Proxy({}, {get: (t, k) => { if (k === 'PFGlass'){ G.registrado = true; return PFGlass; } return plug; }}),
     registerPlugin: k => { if (k === 'PFGlass'){ G.registrado = true; return PFGlass; } return plug; }};
-  w.eval(`window.confetti=()=>{}; S.settings.onboarded=true; S.settings.lang='${lang || 'es'}'; S.profile=Object.assign(S.profile||{},{name:'E',age:29,height:178,weight:80,sex:'h',fitness:'activo',injuries:[]}); applyLang&&applyLang(); render();`);
+  w.eval(`window.confetti=()=>{}; S.settings.onboarded=true; S.settings.notif=Object.assign(S.settings.notif||{},{asked:true}); S.settings.lang='${lang || 'es'}'; S.profile=Object.assign(S.profile||{},{name:'E',age:29,height:178,weight:80,sex:'h',fitness:'activo',injuries:[]}); applyLang&&applyLang(); render();`);
   w.eval('MODALS.length=0; renderModals()'); // sin avisos de bienvenida o novedades encima
   // jsdom no calcula posiciones: la barra HTML mide 400×80 abajo y lo que hay encima es lo último abierto
   w.eval(`(()=>{ const nv=()=>document.getElementById('nav'); Element.prototype.getBoundingClientRect=function(){ return this.id==='nav'?{left:0,top:760,width:400,height:80,right:400,bottom:840}:{left:0,top:0,width:0,height:0,right:0,bottom:0}; };
@@ -38,7 +38,8 @@ async function app(plataforma, glass, lang){
 const sync = async w => { w.eval('window.PF_glassSync && window.PF_glassSync()'); await espera(60); };
 // La app abre sola algunos avisos con retraso (bienvenida, novedades…); en un ordenador lento pueden caer en medio de una
 // comprobación. Antes de comprobar que la barra «vuelve», se cierran esos avisos automáticos.
-const limpio = async w => { w.eval('if (MODALS.length){ MODALS.length=0; renderModals(); }'); await sync(w); };
+const limpio = async w => { w.eval('if (MODALS.length){ MODALS.length=0; renderModals(); } if (LAYERS.length){ LAYERS.length=0; renderLayers(); }'); await sync(w); };
+const diag = w => w.eval(`JSON.stringify({m:MODALS.length,l:LAYERS.map(x=>x.t),tapa:!!document.getElementById('tapaPrueba'),nav:document.querySelectorAll('#nav button').length,ef:(document.elementFromPoint(1,1)||{}).id||(document.elementFromPoint(1,1)||{}).className,txt:(document.querySelector('#modals')||{}).textContent.slice(0,120)})`);
 
 // 1) iPhone con iOS 26: barra nativa
 { const {w, G, errs, ult} = await app('ios', true, 'es');
@@ -60,18 +61,21 @@ const limpio = async w => { w.eval('if (MODALS.length){ MODALS.length=0; renderM
   w.eval(`openLayer('perfil')`); await espera(50); await sync(w);
   ok('Con una pantalla encima (layer), la barra nativa se oculta', ult().visible === false);
   w.eval(`closeLayer()`); await espera(50); await limpio(w);
-  ok('Al cerrarla, vuelve a aparecer', ult().visible === true);
+  ok('Al cerrarla, vuelve a aparecer', ult().visible === true, JSON.stringify(ult()&&ult().visible)+' '+diag(w));
   w.eval(`openModal('<div class="sheet">x</div>')`); await sync(w);
   ok('Con una ventana abierta (modal), se oculta', ult().visible === false);
   w.eval(`closeModal()`); await limpio(w);
-  ok('Al cerrar la ventana, vuelve', ult().visible === true);
+  ok('Al cerrar la ventana, vuelve', ult().visible === true, JSON.stringify(ult()&&ult().visible)+' '+diag(w));
   w.eval(`(()=>{ const d=document.createElement('div'); d.id='tapaPrueba'; d.style.cssText='position:fixed;inset:0;z-index:60'; document.body.appendChild(d); })()`); await sync(w);
   ok('Si cualquier otra cosa tapa la barra (pantalla completa), se oculta', ult().visible === false);
   w.eval(`document.getElementById('tapaPrueba').remove()`); await limpio(w);
-  ok('Al quitarla, vuelve', ult().visible === true);
+  ok('Al quitarla, vuelve', ult().visible === true, JSON.stringify(ult()&&ult().visible)+' '+diag(w));
   w.eval(`S.active={id:'a1',routineId:'x',name:'Prueba',start:Date.now(),items:[]}; openLayer('workout',{})`); await espera(50); await sync(w);
   ok('Durante el entreno a pantalla completa, no hay barra', ult().visible === false);
   w.eval(`LAYERS.length=0; renderLayers(); S.active=null; render();`); await sync(w);
+  w.eval(`openModal('<div class="modal"><h3>🔔 Activa las notificaciones</h3></div>',{center:true})`); await sync(w);
+  ok('Con el aviso de permisos (notificaciones) abierto, la barra se oculta', ult().visible === false);
+  await limpio(w);
   // 4) no se reenvía si nada cambió
   const n0 = G.bars.length; w.eval('window.PF_glassSync()'); await espera(40); const n1 = G.bars.length;
   w.document.getElementById('app').setAttribute('data-x', '1'); await espera(80);
