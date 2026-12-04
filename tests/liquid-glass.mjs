@@ -128,6 +128,26 @@ for (const lang of ['en', 'pt']){
   ok(`${lang}: el aviso nativo sale traducido (título, texto y botones, sin español)`, al && !/¿|guardará|sesión|entreno/.test(todo) && (lang === 'pt' || !/Descartar/.test(todo)) && (lang === 'en' ? al.buttons[1].title === 'Cancel' : al.buttons[1].title === 'Cancelar'), todo);
   ok(`${lang}: sin errores`, !errs.length, errs.join(' | '));
 }
+// 8b) los textos del aviso/menú nativo son los mismos que verías en la ventana de la app, en cada idioma
+for (const lang of ['es', 'en', 'pt']){
+  const H = await app('ios', false, lang), N = await app('ios', true, lang);
+  for (const a of [H, N]) a.w.eval(`S.routines.push({id:'rp',name:'Pecho',items:[{uid:'u1',exId:Object.keys(EX)[0],sets:[{t:'n',reps:10,kg:20}],rest:90}]}); S.settings.rest=90; save();`);
+  const casos = [['Menú de una rutina', `A.routineMenu('rp')`], ['Descanso por defecto (con ✓)', `A.setRestDef()`]];
+  for (const [nom, cmd] of casos){
+    H.w.eval('MODALS.length=0; renderModals();'); H.w.eval(cmd); await espera(150);
+    const html = [...H.w.document.querySelectorAll('#modals .scrim:last-child .mi .grow')].map(e => e.textContent.trim());
+    N.G.resp.push(99); N.w.eval(cmd); await espera(150);
+    const ac = N.G.actions[N.G.actions.length - 1], nat = ac ? ac.buttons.slice(0, -1).map(b => b.title) : [];
+    ok(`${lang}: «${nom}» nativo con los mismos textos que la ventana de la app`, html.length > 1 && JSON.stringify(html) === JSON.stringify(nat), JSON.stringify(html) + ' ≠ ' + JSON.stringify(nat));
+  }
+  H.w.eval('MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();'); H.w.eval(`openEditor(clone(findR('rp')),false); edP().dirty=true; A.edBack ? A.edBack() : goBack();`); await espera(150);
+  const hm = H.w.document.querySelector('#modals .scrim:last-child .modal');
+  const htxt = hm ? [hm.querySelector('h3').textContent.trim(), ...[...hm.querySelectorAll('.btn')].map(b => b.textContent.trim())] : [];
+  N.w.eval('LAYERS.length=0; renderLayers();'); N.G.resp.push(1); N.w.eval(`openEditor(clone(findR('rp')),false); edP().dirty=true; A.edBack ? A.edBack() : goBack();`); await espera(150);
+  const al = N.G.alerts[N.G.alerts.length - 1], ntxt = al ? [al.title, ...al.buttons.map(b => b.title)] : [];
+  ok(`${lang}: «¿Salir sin guardar?» nativo con los mismos textos que la ventana de la app`, htxt.length === 3 && JSON.stringify(htxt) === JSON.stringify(ntxt), JSON.stringify(htxt) + ' ≠ ' + JSON.stringify(ntxt));
+  ok(`${lang}: sin errores en la comparación`, !H.errs.length && !N.errs.length, H.errs.concat(N.errs).join(' | '));
+}
 // 9) iPhone con iOS anterior a 26: nada cambia
 { const {w, G, errs} = await app('ios', false, 'es'); await sync(w);
   ok('iOS < 26: no se activa (sin clase, sin barra nativa)', !w.document.documentElement.classList.contains('glass-ios') && !G.bars.length);

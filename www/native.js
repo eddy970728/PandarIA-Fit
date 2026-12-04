@@ -1290,7 +1290,9 @@
     const conf0 = window.confirmBox, sheet0 = window.sheet;
     // texto plano y traducido (la app traduce el HTML al pintarlo; aquí se traduce antes de mandarlo a iOS)
     const plano = t => { const d = document.createElement('div'); d.innerHTML = String(t || ''); const x = d.textContent.replace(/[ \t]+\n/g, '\n').trim();
-      return x.split('\n').map(l => { try{ return typeof trS === 'function' ? trS(l) : l; }catch(e){ return l; } }).join('\n'); };
+      const tr1 = l => { try{ return typeof trS === 'function' ? trS(l) : l; }catch(e){ return l; } };
+      // la marca de opción elegida («  ✓») se separa para traducir el texto y se vuelve a poner
+      return x.split('\n').map(l => { const m = l.match(/^(.*?)(\s*✓)$/); return m ? tr1(m[1]) + m[2] : tr1(l); }).join('\n'); };
     window.confirmBox = function(o){
       o = o || {};
       if (o.extra || o.html || /<(?!br\s*\/?>)[a-z]/i.test(String(o.text || ''))) return conf0(o);
