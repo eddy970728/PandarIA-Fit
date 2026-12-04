@@ -6,7 +6,7 @@ esencia de vainilla	IT50, IT56, IT59, UY126, UY127, UY128, UY81, UY85, UY86, VE1
 queso blanco suave	VE105, VE107, VE113, VE118, VE122, VE125, VE130, VE142, VE144, VE156, VE158, VE159, VE89, VE90, VE94	15	299.0	3.0	18.1	23.8	0.0	751.0	equivale a un alimento de la app	Queso blanco fresco venezolano: se usa «Queso fresco» de la base.
 naranja agria (jugo)	CU205, CU240, CU241, CU251, CU252, CU260, CU267, CU293, CU70, CU80, CU81, CU84, CU86, MX68	14	35.0	9.4	0.6	0.1	0.2	1	estimado o calculado	Estimado: promedio de jugo de naranja (USDA 09206) y jugo de lima (USDA 09160); ninguna tabla oficial publica la naranja agria.
 levadura nutricional	AR35, AR36, AR37, AR38, AR39, AR40, AR41, AR42, AR43, AR44, AR45, AR46	12	375.0	35.0	50.0	5.0	20	60	estimado o calculado	Promedio de etiquetas de levadura nutricional en copos (sin fortificar con sal); varía por marca.
-almidón de yuca	AR63, AR65, AR66, PY1, PY14, PY2, PY3, PY8, PY9, VE210	10	358.0	88.69	0.19	0.02	0.9	1	publicado	USDA SR 20068 «Tapioca, pearl, dry» (almidón de yuca o mandioca).
+almidón de yuca	AR63, AR65, AR66, AR96, PY1, PY14, PY2, PY3, PY8, PY9, VE210	11	358.0	88.69	0.19	0.02	0.9	1	publicado	USDA SR 20068 «Tapioca, pearl, dry» (almidón de yuca o mandioca).
 harina de gluten	AR35, AR36, AR37, AR38, AR39, AR41, AR43, AR44, AR45	9	370.0	13.8	75.2	1.9	0.6	29	publicado	USDA FoodData Central «Vital wheat gluten» (gluten de trigo en polvo para seitán).
 queso blanco duro (llanero)	CO11, CO13, CO36, VE231, VE241, VE53, VE97, VE99	8	300.0	2.0	19.0	24.0	0		publicado	Etiqueta de queso estilo llanero (Goya). El sodio no se publica y en el llanero es alto.
 maíz pilado seco	AR21, AR68, AR7, AR70, BR205, PY13, VE64	7	365.0	74.26	9.42	4.74	7.3	35	estimado o calculado	USDA SR 20014 «Corn grain, white» como aproximación: el maíz pilado es el grano sin cáscara (un poco menos graso al quitarle el germen).
@@ -17,6 +17,7 @@ vino oporto	IT1, IT53, UY166, VE209, VE224	5	160.0	13.7	0.1	0.0	0	9	publicado	US
 cazón	IT31, VE113, VE122, VE244, VE81	5	130.0	0.0	20.98	4.51	0	79	publicado	USDA SR 173697 «Fish, shark, mixed species, raw» (el cazón es un tiburón pequeño).
 linaza	UY140, UY157, UY78, VE67, VE91	5	534.0	28.88	18.29	42.16	27.3	30	publicado	USDA SR 12220 «Seeds, flaxseed».
 jugo de parchita	VE164, VE170, VE171, VE177, VE194	5	51.0	13.6	0.39	0.05	0.2	6	publicado	USDA SR 09232 «Passion-fruit juice, purple, raw» (pulpa colada de parchita o maracuyá).
+vainillas (bizcochos savoiardi)	AR95, IT55, IT57, IT58	4	365.0	59.7	10.6	9.1	1.0	147	estimado o calculado	USDA SR 18421 «Cookies, ladyfingers» (vainillas o savoiardi).
 bijol (colorante de achiote)	CU69, CU92, CU97, CU98	4	340.0	72.0	7.0	3.0	6.0	10	estimado o calculado	Estimado por sus ingredientes (harina de maíz, comino, achiote y colorantes); la marca no publica valores por 100 g. Se usa en cantidades mínimas.
 whiskey de Tennessee	US102, US121, US160, US161	4	231.0	0.0	0.0	0.0	0	1	publicado	USDA SR 14037 «Alcoholic beverage, distilled, 80 proof». Al flambear o reducir se evapora gran parte del alcohol.
 chipotle en adobo	US121, US127, US147, US155	4	74.0	8.8	2.9	2.9	5.9	950	publicado	USDA FoodData Central 536659 (chipotle en adobo, Casa Cárdenas); sodio de la etiqueta de El Mexicano.
@@ -29,13 +30,15 @@ tasajo (carne de res salada y seca)	CU244, CU245, CU71	3	153.0	2.8	31.1	1.9	0	27
 proteína vegetal texturizada seca	CU196, CU197, CU93	3	366.0	32.4	51.5	3.4	17.6	2	publicado	USDA FNDDS 41440000 «Textured vegetable protein, dry».
 ternera	IT1, IT36, VE198	3	107.0	0.0	20.14	2.33	0	91	publicado	USDA SR 17089 «Veal, leg (top round), separable lean only, raw».
 jamón crudo	IT1, IT21, IT23	3	250.0	0.5	26.0	16.0	0	2200	estimado o calculado	Valores típicos de etiqueta de jamón crudo/prosciutto (varía según la marca y la curación).
-vainillas (bizcochos savoiardi)	IT55, IT57, IT58	3	365.0	59.7	10.6	9.1	1.0	147	estimado o calculado	USDA SR 18421 «Cookies, ladyfingers» (vainillas o savoiardi).
 cerveza negra	US106, US127, US170	3	36.0	2.71	0.31	0.0	0	8	publicado	Etiqueta de Guinness Draught (por 100 ml). El resto de la energía viene del alcohol.
 queso manchego	US125, US126, US130	3	467.0	0.51	36.5	35.8	0	640	publicado	Consejo Regulador DOP Queso Manchego (curado); sodio de la etiqueta de un manchego curado (sal 1,6 g).
 sardina fresca	VE102, VE129, VE79	3	140.0	0.0	18.1	7.5	0		publicado	Tablas de Composición de Alimentos (Moreiras y col.), ficha del MAPA «Sardina»; grasa de la misma tabla (1996). El sodio no se publica.
+frutas abrillantadas	AR1, AR89	2	322.0	82.7	0.3	0.1	1.6	98	publicado	USDA FoodData Central «Candied fruit» (fruta confitada mixta).
 achicoria	AR6, IT27	2	23.0	4.7	1.7	0.3	4.0	45	publicado	USDA SR 11152 «Chicory greens, raw» (achicoria de hoja).
 surubí	AR14, AR34	2	110.0	0.0	18.2	4.0	0	60	estimado o calculado	ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: surubí fresco crudo, carne (sodio estimado).
 boga	AR16, AR32	2	180.0	0.0	18.5	11.8	0	60	estimado o calculado	ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: boga fresca cruda, músculo ventral (la tabla no trae el dorsal crudo; sodio estimado).
+gelatina sin sabor	AR28, AR87	2	335.0	0.0	85.6	0.1	0	196	publicado	USDA FoodData Central «Gelatins, dry powder, unsweetened».
+harina de algarroba	AR29, AR76	2	222.0	88.9	4.6	0.7	39.8	35	publicado	USDA FoodData Central «Carob flour» (algarroba europea; la algarroba blanca criolla es parecida, estimado).
 ají amarillo	AR56, AR59	2	29.0	6.5	0.9	0.4	2.8	3.0	equivale a un alimento de la app	Estimado como ají picante fresco (USDA); el ají amarillo peruano tiene valores parecidos. Pendiente de la Tabla peruana de composición de alimentos (CENAN).
 aceite de dendê	BR138, BR166	2	884.0	0.0	0.0	100.0	0	0	publicado	USDA SR «Oil, palm» (aceite de palma).
 harina de mandioca	BR163, BR164	2	365.0	89.2	1.2	0.3	6.5	10	publicado	TACO (UNICAMP) «Farinha de mandioca, torrada».
@@ -57,14 +60,14 @@ galletas Oreo	US186, US188	2	471.0	73.5	2.9	20.6	1.5	397	publicado	Etiqueta de O
 hojas de remolacha	UY153, UY156	2	22.0	4.33	2.2	0.13	3.7	226	publicado	USDA SR 11086 «Beet greens, raw».
 afrecho de trigo	VE67, VE91	2	216.0	64.51	15.55	4.25	42.8	2	publicado	USDA SR 20077 «Wheat bran, crude» (afrecho o salvado de trigo).
 tripa 'e perla	VE207, VE84	2	148.0	5.1	25.6	1.9	0.0	1202.0	equivale a un alimento de la app	Molusco de la madreperla: se usa «Almejas» de la base como equivalente.
-frutas abrillantadas	AR1	1	322.0	82.7	0.3	0.1	1.6	98	publicado	USDA FoodData Central «Candied fruit» (fruta confitada mixta).
 borraja	AR3	1	21.0	3.1	1.8	0.7	0	80	estimado o calculado	USDA FoodData Central «Borage, raw» (fibra no informada).
 ortiga	AR4	1	42.0	7.5	2.7	0.1	6.9	4	publicado	USDA FoodData Central «Stinging nettles, blanched».
 arrope de tuna	AR9	1	290.0	74.7	0.0	0.1	0.0	37.0	equivale a un alimento de la app	Estimado como melaza (USDA): el arrope es un jarabe de fruta reducido sin azúcar agregado; valores aproximados.
 sábalo	AR12	1	145.0	0.0	18.0	8.1	0	60	estimado o calculado	ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: sábalo fresco crudo, músculo dorsal (sodio estimado).
 patí	AR15	1	90.0	0.0	18.2	1.8	0	60	estimado o calculado	ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: patí fresco crudo, carne (sodio estimado).
 dorado (pescado de río)	AR16	1	80.0	0.0	18.8	0.5	0	60	estimado o calculado	ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: dorado fresco crudo, carne (sodio estimado).
-harina de algarroba	AR29	1	222.0	88.9	4.6	0.7	39.8	35	publicado	USDA FoodData Central «Carob flour» (algarroba europea; la algarroba blanca criolla es parecida, estimado).
+armado	AR97	1	75.0	0.0	15.4	1.5	0	60	estimado o calculado	ARGENFOODS (Universidad Nacional de Luján), armado fresco crudo, músculo dorsal (sodio estimado).
+tapas para empanadas	AR106	1	300.0	50.0	7.5	7.5	2	500	estimado o calculado	Estimado de etiquetas argentinas de tapas para empanadas al horno (harina de trigo, grasa, sal); unos 35 g por tapa. Varía por marca.
 feijão-de-corda cocido	BR165	1	78.0	13.5	5.1	0.6	7.5	1	publicado	TACO (UNICAMP) «Feijão, fradinho, cozido» (el feijão-de-corda y el fradinho son caupí, Vigna unguiculata).
 queso coalho	BR165	1	373.0	0.68	24.48	30.28	0	560	publicado	IBGE/TACO «Queijo de coalho»; sodio estimado con la media de las etiquetas del producto (Open Food Facts).
 poroto fradinho seco	BR166	1	339.0	61.2	20.2	2.4	23.6	10	publicado	TACO (UNICAMP) «Feijão, fradinho, cru».

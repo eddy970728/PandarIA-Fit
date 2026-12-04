@@ -2627,10 +2627,10 @@
      "fuente": "USDA"
     },
     {
-     "id": "19173",
-     "nombre": "Gelatina",
+     "id": null,
+     "nombre": "gelatina sin sabor",
      "gramos": 14.0,
-     "fuente": "USDA"
+     "fuente": "base complementaria"
     },
     {
      "id": "09152",
@@ -2641,21 +2641,24 @@
    ],
    "peso_total_g": 2044,
    "racion_g": 51,
+   "macros_con_base_complementaria": [
+    "gelatina sin sabor"
+   ],
    "macros_racion": {
-    "kcal": 119,
+    "kcal": 120,
     "carbohidratos_g": 30.1,
-    "proteinas_g": 0.4,
+    "proteinas_g": 0.7,
     "grasas_g": 0.0,
     "fibra_g": 0.8,
-    "sodio_mg": 14
+    "sodio_mg": 15
    },
    "macros_100g": {
-    "kcal": 232,
-    "carbohidratos_g": 59.0,
-    "proteinas_g": 0.8,
+    "kcal": 234,
+    "carbohidratos_g": 58.9,
+    "proteinas_g": 1.4,
     "grasas_g": 0.1,
     "fibra_g": 1.5,
-    "sodio_mg": 28
+    "sodio_mg": 29
    },
    "alergenos": []
   },
@@ -9971,6 +9974,3098 @@
    },
    "alergenos": [
     "leche"
+   ]
+  },
+  {
+   "id": "AR74",
+   "nombre": "Alioli casero",
+   "sin": "mayonesa de ajo",
+   "cat": "salsa",
+   "rac": 12,
+   "pais": [
+    "AR",
+    "ES",
+    "IT"
+   ],
+   "tipo": [
+    "salsa"
+   ],
+   "pasos": [
+    "Machaca los ajos en el mortero y mézclalos con la yema.",
+    "Agrega el aceite gota a gota revolviendo suave, sin cortar la emulsión.",
+    "Al final suma el jugo de limón hasta una salsa espesa como mayonesa.",
+    "Sirve con papas y perejil. (Porción de 20 g. Lleva huevo crudo: usar huevos frescos y guardar en heladera.)"
+   ],
+   "variantes": {
+    "sin_coccion": "Solo mortero o mixer."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 184.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01125",
+     "nombre": "Yema de huevo",
+     "gramos": 17.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 239,
+   "racion_g": 20,
+   "macros_racion": {
+    "kcal": 141,
+    "carbohidratos_g": 0.4,
+    "proteinas_g": 0.3,
+    "grasas_g": 15.7,
+    "fibra_g": 0.0,
+    "sodio_mg": 65
+   },
+   "macros_100g": {
+    "kcal": 710,
+    "carbohidratos_g": 2.0,
+    "proteinas_g": 1.3,
+    "grasas_g": 78.9,
+    "fibra_g": 0.1,
+    "sodio_mg": 328
+   },
+   "alergenos": [
+    "huevo"
+   ]
+  },
+  {
+   "id": "AR75",
+   "nombre": "Alcauciles alla Galli",
+   "sin": "alcauciles rellenos con papas",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "AR",
+    "IT"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla el aceite, el pan rallado, el perejil y el ajo picados, sal y pimienta hasta una pasta arenosa.",
+    "Limpia los alcauciles, corta el tercio superior y quita el centro; guárdalos en agua con limón.",
+    "Rellénalos poniendo pasta también entre las hojas.",
+    "Cocínalos tapados con las papas, un poco de aceite y dos dedos de agua unos 20 minutos."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla tapada a fuego medio.",
+    "olla_presion": "8 minutos."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11007",
+     "nombre": "Alcaucil",
+     "gramos": 1200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 800.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 54.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2108,
+   "racion_g": 527,
+   "macros_racion": {
+    "kcal": 447,
+    "carbohidratos_g": 72.7,
+    "proteinas_g": 15.1,
+    "grasas_g": 14.4,
+    "fibra_g": 20.9,
+    "sodio_mg": 735
+   },
+   "macros_100g": {
+    "kcal": 85,
+    "carbohidratos_g": 13.8,
+    "proteinas_g": 2.9,
+    "grasas_g": 2.7,
+    "fibra_g": 4.0,
+    "sodio_mg": 139
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR76",
+   "nombre": "Alfajores de algarroba",
+   "sin": "tapas de alfajor con harina de algarroba",
+   "cat": "dulce",
+   "rac": 15,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Derrite la margarina casi del todo y bátela con el azúcar.",
+    "Suma los huevos de a uno y la vainilla.",
+    "Agrega la maicena, la harina leudante y por último la de algarroba hasta formar una masa.",
+    "Estira no muy fino, corta y hornea en horno mínimo 10 a 15 minutos. (Porción de 2 tapas.)"
+   ],
+   "variantes": {
+    "horno_electrico": "160 °C, 12 minutos.",
+    "horno_gas": "Fuego bajo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "04610",
+     "nombre": "Margarina",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de algarroba",
+     "gramos": 100.0,
+     "fuente": "base complementaria"
+    }
+   ],
+   "peso_total_g": 1106,
+   "racion_g": 74,
+   "macros_con_base_complementaria": [
+    "harina de algarroba"
+   ],
+   "macros_racion": {
+    "kcal": 288,
+    "carbohidratos_g": 44.6,
+    "proteinas_g": 3.0,
+    "grasas_g": 11.9,
+    "fibra_g": 3.2,
+    "sodio_mg": 161
+   },
+   "macros_100g": {
+    "kcal": 391,
+    "carbohidratos_g": 60.5,
+    "proteinas_g": 4.1,
+    "grasas_g": 16.2,
+    "fibra_g": 4.3,
+    "sodio_mg": 219
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR77",
+   "nombre": "Alfajores de avena y cacao",
+   "sin": "alfajores sin azúcar agregado en la masa",
+   "cat": "dulce",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "snack"
+   ],
+   "pasos": [
+    "Mezcla la avena, el cacao, las semillas, el huevo y el edulcorante.",
+    "Forma las tapas en una placa aceitada.",
+    "Hornea a temperatura moderada 30 minutos.",
+    "Une de a dos con dulce de leche. (Dulce de leche c/n: 150 g; el edulcorante no aporta calorías.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19165",
+     "nombre": "Cacao en polvo",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12036",
+     "nombre": "Semillas de girasol",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01225",
+     "nombre": "Dulce de leche",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 380,
+   "racion_g": 48,
+   "macros_racion": {
+    "kcal": 157,
+    "carbohidratos_g": 23.3,
+    "proteinas_g": 6.1,
+    "grasas_g": 5.4,
+    "fibra_g": 3.3,
+    "sodio_mg": 34
+   },
+   "macros_100g": {
+    "kcal": 330,
+    "carbohidratos_g": 49.0,
+    "proteinas_g": 12.9,
+    "grasas_g": 11.5,
+    "fibra_g": 6.9,
+    "sodio_mg": 73
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR78",
+   "nombre": "Anillo de naranjas",
+   "sin": "torta de naranja con almíbar",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Bate la manteca con 200 g de azúcar, suma los huevos de a uno y la ralladura.",
+    "Agrega la harina leudante alternando con 1 taza de jugo.",
+    "Hornea en molde savarín a horno moderado hasta dorar.",
+    "Hierve 10 minutos otra taza de jugo con ¾ taza de azúcar y báñala desmoldada, haciéndole tajos."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado.",
+    "freidora_aire": "160 °C, 30 minutos en molde chico."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 350.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09200",
+     "nombre": "Naranja",
+     "gramos": 24.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09206",
+     "nombre": "Jugo de naranja natural",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 270.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1332,
+   "racion_g": 133,
+   "macros_racion": {
+    "kcal": 343,
+    "carbohidratos_g": 61.2,
+    "proteinas_g": 4.5,
+    "grasas_g": 9.4,
+    "fibra_g": 0.9,
+    "sodio_mg": 165
+   },
+   "macros_100g": {
+    "kcal": 257,
+    "carbohidratos_g": 45.9,
+    "proteinas_g": 3.4,
+    "grasas_g": 7.1,
+    "fibra_g": 0.7,
+    "sodio_mg": 124
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR79",
+   "nombre": "Apfelstrudel",
+   "sin": "strudel de manzana",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla el huevo, la leche, el aceite y la sal, agrega la harina y amasa hasta que esté lisa; deja reposar bajo un bol tibio.",
+    "Estira la masa sobre un paño hasta 2 mm y pincela con la mitad de la manteca derretida.",
+    "Cubre con pan rallado, azúcar, canela, la manzana en rodajas, pasas y nueces.",
+    "Enrolla con ayuda del paño, pinta con manteca y hornea hasta dorar. (Pasas y nueces sin cantidad: 40 g de cada una.)"
+   ],
+   "variantes": {
+    "horno_electrico": "190 °C, 35 a 40 minutos.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 27.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18079",
+     "nombre": "Pan rallado",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1903,
+   "racion_g": 190,
+   "macros_racion": {
+    "kcal": 386,
+    "carbohidratos_g": 59.0,
+    "proteinas_g": 6.0,
+    "grasas_g": 15.2,
+    "fibra_g": 4.0,
+    "sodio_mg": 233
+   },
+   "macros_100g": {
+    "kcal": 203,
+    "carbohidratos_g": 31.0,
+    "proteinas_g": 3.1,
+    "grasas_g": 8.0,
+    "fibra_g": 2.1,
+    "sodio_mg": 122
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "AR80",
+   "nombre": "Arrollado de levadura con cacao",
+   "sin": "pan dulce arrollado",
+   "cat": "dulce",
+   "rac": 20,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Haz un fermento con 200 g de harina, 150 cc de agua tibia y 1 cucharada de azúcar.",
+    "Bate el resto del azúcar con los huevos, la manteca derretida, la leche, la vainilla y la ralladura; une con el fermento y el resto de la harina y amasa hasta que esté sedosa.",
+    "Deja levar, estira, pincela con manteca y cubre con azúcar, cacao, pasas y canela.",
+    "Enrolla, deja levar otra vez y hornea. (La harina del libro trae levadura incorporada: se suma 10 g de levadura seca.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 800.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 242.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19165",
+     "nombre": "Cacao en polvo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1957,
+   "racion_g": 98,
+   "macros_racion": {
+    "kcal": 345,
+    "carbohidratos_g": 56.7,
+    "proteinas_g": 7.1,
+    "grasas_g": 12.1,
+    "fibra_g": 4.4,
+    "sodio_mg": 93
+   },
+   "macros_100g": {
+    "kcal": 353,
+    "carbohidratos_g": 58.0,
+    "proteinas_g": 7.2,
+    "grasas_g": 12.4,
+    "fibra_g": 4.5,
+    "sodio_mg": 95
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR81",
+   "nombre": "Arroz con leche",
+   "sin": "arroz con leche y canela",
+   "cat": "dulce",
+   "rac": 6,
+   "pais": [
+    "AR",
+    "UY",
+    "ES"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Hierve la leche con la rama de canela y la piel de limón unos minutos.",
+    "Agrega el arroz y cocina 20 minutos revolviendo de vez en cuando.",
+    "Suma el azúcar y hierve 5 minutos más.",
+    "Enfría y espolvorea canela. Variante: 100 g de crema con el azúcar (no contada)."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego bajo.",
+    "olla_presion": "Arroz con leche 10 minutos y reposo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20044",
+     "nombre": "Arroz blanco crudo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 1030.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 125.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1257,
+   "racion_g": 210,
+   "macros_racion": {
+    "kcal": 247,
+    "carbohidratos_g": 42.7,
+    "proteinas_g": 6.5,
+    "grasas_g": 5.6,
+    "fibra_g": 0.4,
+    "sodio_mg": 75
+   },
+   "macros_100g": {
+    "kcal": 118,
+    "carbohidratos_g": 20.4,
+    "proteinas_g": 3.1,
+    "grasas_g": 2.7,
+    "fibra_g": 0.2,
+    "sodio_mg": 36
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "AR82",
+   "nombre": "Babyscuit",
+   "sin": "bizcochos secos de vainilla",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Bate las yemas con el azúcar hasta que estén cremosas y aparte las claras a nieve.",
+    "Une con la harina, las claras, la vainilla, el aceite y el polvo de hornear sin batir.",
+    "Hornea en molde enmantecado a temperatura moderada.",
+    "Corta en bastones y sécalos sobre la rejilla del horno. (Pocillo ≈ 100 ml.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 135.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 92.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 510,
+   "racion_g": 42,
+   "macros_racion": {
+    "kcal": 178,
+    "carbohidratos_g": 22.8,
+    "proteinas_g": 2.6,
+    "grasas_g": 8.6,
+    "fibra_g": 0.4,
+    "sodio_mg": 39
+   },
+   "macros_100g": {
+    "kcal": 419,
+    "carbohidratos_g": 53.7,
+    "proteinas_g": 6.1,
+    "grasas_g": 20.3,
+    "fibra_g": 1.0,
+    "sodio_mg": 91
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR83",
+   "nombre": "Bizcochitos saborizados",
+   "sin": "bizcochitos de aceite con orégano o chía",
+   "cat": "preparado",
+   "rac": 40,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "snack"
+   ],
+   "pasos": [
+    "Haz una corona con la harina leudante y agrega la sal, el aceite y el agua tibia; mezcla y deja reposar al menos 1 hora.",
+    "Divide en dos y suma chía a una parte y orégano a la otra.",
+    "Estira, dobla 5 o 6 veces, corta los bizcochitos y ponlos en asadera enmantecada.",
+    "Hornea 15 minutos fuerte y termina a fuego mínimo hasta que se sequen."
+   ],
+   "variantes": {
+    "horno_electrico": "220 °C, 15 minutos y luego 150 °C hasta secar.",
+    "horno_gas": "Máximo y luego mínimo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 414.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 22.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12006",
+     "nombre": "Semillas de chía",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1469,
+   "racion_g": 37,
+   "macros_racion": {
+    "kcal": 185,
+    "carbohidratos_g": 19.4,
+    "proteinas_g": 2.6,
+    "grasas_g": 10.7,
+    "fibra_g": 0.8,
+    "sodio_mg": 253
+   },
+   "macros_100g": {
+    "kcal": 503,
+    "carbohidratos_g": 52.8,
+    "proteinas_g": 7.2,
+    "grasas_g": 29.2,
+    "fibra_g": 2.3,
+    "sodio_mg": 690
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR84",
+   "nombre": "Bondiola al horno con salsa de puerros",
+   "sin": "bondiola de cerdo con crema de puerros",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Unta la bondiola con mostaza y condimenta con sal, pimienta y nuez moscada.",
+    "Envuélvela en aluminio y hornea a 180 °C 1 hora y media.",
+    "Rehoga los puerros picados en la manteca hasta que estén tiernos, salpimienta y suma la crema.",
+    "Sirve la bondiola en rodajas con la salsa."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 1 hora 30 minutos.",
+    "horno_gas": "Fuego moderado.",
+    "olla_presion": "En trozos con un poco de agua, 45 minutos."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "10071",
+     "nombre": "Bondiola",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11246",
+     "nombre": "Puerro",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 28.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2856,
+   "racion_g": 357,
+   "macros_racion": {
+    "kcal": 957,
+    "carbohidratos_g": 8.6,
+    "proteinas_g": 60.5,
+    "grasas_g": 74.6,
+    "fibra_g": 1.0,
+    "sodio_mg": 631
+   },
+   "macros_100g": {
+    "kcal": 268,
+    "carbohidratos_g": 2.4,
+    "proteinas_g": 17.0,
+    "grasas_g": 20.9,
+    "fibra_g": 0.3,
+    "sodio_mg": 177
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "AR85",
+   "nombre": "Bricelet",
+   "sin": "galletitas suizas de plancha",
+   "cat": "dulce",
+   "rac": 40,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda"
+   ],
+   "pasos": [
+    "Bate la manteca con el azúcar, suma los huevos y bate bien.",
+    "Agrega la harina leudante con ralladura de limón, vainilla o canela y amasa.",
+    "Forma bollitos y cocínalos en la briceletera bien caliente untada con manteca o grasa. (Receta de las colonias suizas.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Briceletera o plancha para waffles sobre la hornalla."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2215,
+   "racion_g": 55,
+   "macros_racion": {
+    "kcal": 222,
+    "carbohidratos_g": 31.7,
+    "proteinas_g": 3.6,
+    "grasas_g": 9.1,
+    "fibra_g": 0.7,
+    "sodio_mg": 115
+   },
+   "macros_100g": {
+    "kcal": 401,
+    "carbohidratos_g": 57.3,
+    "proteinas_g": 6.5,
+    "grasas_g": 16.4,
+    "fibra_g": 1.2,
+    "sodio_mg": 208
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR86",
+   "nombre": "Budín de avena, banana y nuez",
+   "sin": "budín sin harina",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Pisa las bananas, agrega los huevos y bate.",
+    "Suma el azúcar, el aceite, la vainilla y la canela.",
+    "Incorpora la avena, el polvo de hornear y las nueces picadas.",
+    "Vierte en budinera aceitada y hornea a 180 °C 40 a 45 minutos."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 40 a 45 minutos.",
+    "horno_gas": "Fuego moderado.",
+    "freidora_aire": "160 °C, 35 minutos."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09040",
+     "nombre": "Banana",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 41.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 270.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 117.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1127,
+   "racion_g": 94,
+   "macros_racion": {
+    "kcal": 265,
+    "carbohidratos_g": 34.9,
+    "proteinas_g": 6.8,
+    "grasas_g": 12.3,
+    "fibra_g": 4.7,
+    "sodio_mg": 48
+   },
+   "macros_100g": {
+    "kcal": 282,
+    "carbohidratos_g": 37.1,
+    "proteinas_g": 7.3,
+    "grasas_g": 13.0,
+    "fibra_g": 5.0,
+    "sodio_mg": 52
+   },
+   "alergenos": [
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "AR87",
+   "nombre": "Budín de gelatina",
+   "sin": "budín de leche y yemas",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Disuelve la gelatina en la leche y caliéntala.",
+    "Mezcla las yemas con el azúcar y vierte la leche caliente encima.",
+    "Cocina a fuego suave revolviendo hasta que espese, sin hervir.",
+    "Vuelca en budinera acaramelada, enfría y desmolda. (El caramelo no se cuenta; se sirve con crema o dulce de leche, no contados.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Fuego suave, revolviendo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 2060.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01125",
+     "nombre": "Yema de huevo",
+     "gramos": 204.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "gelatina sin sabor",
+     "gramos": 35.0,
+     "fuente": "base complementaria"
+    }
+   ],
+   "peso_total_g": 2599,
+   "racion_g": 217,
+   "macros_con_base_complementaria": [
+    "gelatina sin sabor"
+   ],
+   "macros_racion": {
+    "kcal": 266,
+    "carbohidratos_g": 33.9,
+    "proteinas_g": 10.5,
+    "grasas_g": 10.0,
+    "fibra_g": 0.0,
+    "sodio_mg": 88
+   },
+   "macros_100g": {
+    "kcal": 123,
+    "carbohidratos_g": 15.6,
+    "proteinas_g": 4.9,
+    "grasas_g": 4.6,
+    "fibra_g": 0.0,
+    "sodio_mg": 41
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "AR88",
+   "nombre": "Budín de zanahorias",
+   "sin": "budín salado de zanahoria",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "guarnicion"
+   ],
+   "pasos": [
+    "Hierve las zanahorias en rodajas, escúrrelas bien y hazlas puré.",
+    "Mezcla con el queso rallado, el queso crema, las claras y el huevo; salpimienta.",
+    "Vuelca en budinera aceitada y cocina a baño maría en el horno unos 40 minutos."
+   ],
+   "variantes": {
+    "horno_electrico": "Baño maría a 180 °C, 40 minutos.",
+    "horno_gas": "Baño maría a fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01124",
+     "nombre": "Clara de huevo",
+     "gramos": 99.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1373,
+   "racion_g": 229,
+   "macros_racion": {
+    "kcal": 219,
+    "carbohidratos_g": 18.5,
+    "proteinas_g": 7.4,
+    "grasas_g": 13.6,
+    "fibra_g": 4.7,
+    "sodio_mg": 577
+   },
+   "macros_100g": {
+    "kcal": 96,
+    "carbohidratos_g": 8.1,
+    "proteinas_g": 3.2,
+    "grasas_g": 5.9,
+    "fibra_g": 2.0,
+    "sodio_mg": 252
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "AR89",
+   "nombre": "Budín inglés",
+   "sin": "budín de frutas",
+   "cat": "dulce",
+   "rac": 16,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Bate la manteca con el azúcar hasta que esté cremosa y suma los huevos de a uno.",
+    "Agrega la vainilla y una copita de coñac (no contada).",
+    "Incorpora la harina tamizada con el polvo de hornear y luego las pasas, la fruta abrillantada y las nueces.",
+    "Hornea en molde enmantecado y enharinado 40 a 50 minutos (o 20 a 25 en dos moldes chicos)."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "frutas abrillantadas",
+     "gramos": 250.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1560,
+   "racion_g": 98,
+   "macros_con_base_complementaria": [
+    "frutas abrillantadas"
+   ],
+   "macros_racion": {
+    "kcal": 393,
+    "carbohidratos_g": 49.0,
+    "proteinas_g": 6.7,
+    "grasas_g": 20.1,
+    "fibra_g": 1.9,
+    "sodio_mg": 185
+   },
+   "macros_100g": {
+    "kcal": 403,
+    "carbohidratos_g": 50.2,
+    "proteinas_g": 6.9,
+    "grasas_g": 20.6,
+    "fibra_g": 1.9,
+    "sodio_mg": 190
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "AR90",
+   "nombre": "Buñuelos Aurora",
+   "sin": "buñuelos dulces de harina",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Bate los huevos con el azúcar 15 minutos.",
+    "Agrega la harina leudante y la ralladura de limón, sumando agua tibia hasta una pasta espesa.",
+    "Fríe cucharadas en grasa con aceite bien caliente hasta dorar. (Se cuenta la grasa que absorben.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén honda con grasa caliente."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04002",
+     "nombre": "Grasa de cerdo",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1022,
+   "racion_g": 102,
+   "macros_racion": {
+    "kcal": 374,
+    "carbohidratos_g": 68.6,
+    "proteinas_g": 7.0,
+    "grasas_g": 7.9,
+    "fibra_g": 1.4,
+    "sodio_mg": 150
+   },
+   "macros_100g": {
+    "kcal": 366,
+    "carbohidratos_g": 67.1,
+    "proteinas_g": 6.9,
+    "grasas_g": 7.8,
+    "fibra_g": 1.3,
+    "sodio_mg": 147
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR91",
+   "nombre": "Buñuelos de naranja en almíbar",
+   "sin": "buñuelos de jugo de naranja",
+   "cat": "dulce",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Hierve 1 taza de jugo con ½ taza de azúcar hasta tener un almíbar.",
+    "Bate la harina, el resto del azúcar, los huevos, la vainilla, 1 cucharada de aceite y la otra taza de jugo.",
+    "Fríe cucharaditas de mezcla en aceite bien caliente hasta dorar.",
+    "Pásalos por el almíbar. (Se cuenta el aceite que absorben.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén con aceite caliente."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09206",
+     "nombre": "Jugo de naranja natural",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 64.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1192,
+   "racion_g": 149,
+   "macros_racion": {
+    "kcal": 370,
+    "carbohidratos_g": 67.0,
+    "proteinas_g": 5.1,
+    "grasas_g": 9.6,
+    "fibra_g": 0.9,
+    "sodio_mg": 125
+   },
+   "macros_100g": {
+    "kcal": 249,
+    "carbohidratos_g": 45.0,
+    "proteinas_g": 3.4,
+    "grasas_g": 6.4,
+    "fibra_g": 0.6,
+    "sodio_mg": 84
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR92",
+   "nombre": "Calabacitas rellenas de la quinta",
+   "sin": "calabaza rellena de choclo y queso",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Corta las calabazas al medio y hornéalas a fuego lento unos 45 minutos.",
+    "Rehoga las cebollas en aceite, salpimienta y suma el choclo y el queso crema.",
+    "Ahueca las calabazas y mezcla la pulpa con ese relleno.",
+    "Rellena, cubre con queso cremoso y gratina. (Aceite c/n: 1 ½ cucharada.)"
+   ],
+   "variantes": {
+    "horno_electrico": "170 °C, 45 minutos y gratinar.",
+    "horno_gas": "Fuego bajo.",
+    "freidora_aire": "180 °C, 25 minutos por mitades chicas."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11482",
+     "nombre": "Calabaza tipo anco",
+     "gramos": 1600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11172",
+     "nombre": "Choclo en lata",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2454,
+   "racion_g": 614,
+   "macros_racion": {
+    "kcal": 435,
+    "carbohidratos_g": 61.7,
+    "proteinas_g": 13.3,
+    "grasas_g": 18.8,
+    "fibra_g": 9.0,
+    "sodio_mg": 871
+   },
+   "macros_100g": {
+    "kcal": 71,
+    "carbohidratos_g": 10.1,
+    "proteinas_g": 2.2,
+    "grasas_g": 3.1,
+    "fibra_g": 1.5,
+    "sodio_mg": 142
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "AR93",
+   "nombre": "Canoas rinconeras",
+   "sin": "papas rellenas de pescado",
+   "cat": "preparado",
+   "rac": 2,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Corta la papa a lo largo, ahuécala y hornéala fuerte hasta dorar.",
+    "Saltea la cebolla, el ajo, el morrón y el verdeo y suma el pescado en cuadrados.",
+    "Rellena las papas, espolvorea perejil, cubre con queso y gratina. (Pescado calculado como merluza.)"
+   ],
+   "variantes": {
+    "horno_electrico": "220 °C, 30 minutos y gratinar.",
+    "freidora_aire": "200 °C, 20 minutos."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15015",
+     "nombre": "Merluza",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1056,
+   "racion_g": 528,
+   "macros_racion": {
+    "kcal": 513,
+    "carbohidratos_g": 49.7,
+    "proteinas_g": 32.9,
+    "grasas_g": 20.7,
+    "fibra_g": 7.6,
+    "sodio_mg": 1033
+   },
+   "macros_100g": {
+    "kcal": 97,
+    "carbohidratos_g": 9.4,
+    "proteinas_g": 6.2,
+    "grasas_g": 3.9,
+    "fibra_g": 1.4,
+    "sodio_mg": 196
+   },
+   "alergenos": [
+    "leche",
+    "pescado"
+   ]
+  },
+  {
+   "id": "AR94",
+   "nombre": "Caramelos de crema",
+   "sin": "caramelos masticables caseros",
+   "cat": "dulce",
+   "rac": 20,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "snack"
+   ],
+   "pasos": [
+    "Mezcla la crema, el azúcar, la grasa vegetal y la miel.",
+    "Cocina a fuego mediano hasta punto caramelo, probando gotas sobre una superficie fría.",
+    "Vuelca en fuente enmantecada y corta tibios, mojando el cuchillo en agua fría."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla de fondo grueso a fuego bajo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04610",
+     "nombre": "Margarina",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 461,
+   "racion_g": 23,
+   "macros_racion": {
+    "kcal": 86,
+    "carbohidratos_g": 10.6,
+    "proteinas_g": 0.3,
+    "grasas_g": 4.9,
+    "fibra_g": 0.0,
+    "sodio_mg": 9
+   },
+   "macros_100g": {
+    "kcal": 371,
+    "carbohidratos_g": 46.1,
+    "proteinas_g": 1.5,
+    "grasas_g": 21.2,
+    "fibra_g": 0.0,
+    "sodio_mg": 37
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "AR95",
+   "nombre": "Casata brasilera",
+   "sin": "postre frío de crema, vainillas y merengue",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "AR",
+    "BR"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Calienta a fuego lento la leche condensada, la leche y las yemas revolviendo hasta el primer hervor y enfría en el freezer.",
+    "Bate la crema con 5 cucharadas de azúcar impalpable y las claras a merengue con 5 de azúcar; únelas.",
+    "Arma capas de crema cocida, vainillas y crema batida.",
+    "Cubre con chocolate rallado y enfría. (Lleva claras crudas en merengue: usar huevos frescos.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego lento."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01095",
+     "nombre": "Leche condensada",
+     "gramos": 397.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 530.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "vainillas (bizcochos savoiardi)",
+     "gramos": 160.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19904",
+     "nombre": "Chocolate amargo",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1617,
+   "racion_g": 162,
+   "macros_con_base_complementaria": [
+    "vainillas (bizcochos savoiardi)"
+   ],
+   "macros_racion": {
+    "kcal": 371,
+    "carbohidratos_g": 45.7,
+    "proteinas_g": 9.8,
+    "grasas_g": 17.0,
+    "fibra_g": 0.5,
+    "sodio_mg": 131
+   },
+   "macros_100g": {
+    "kcal": 230,
+    "carbohidratos_g": 28.3,
+    "proteinas_g": 6.1,
+    "grasas_g": 10.5,
+    "fibra_g": 0.3,
+    "sodio_mg": 81
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "AR96",
+   "nombre": "Chipá de queso sardo",
+   "sin": "chipá a la Margarito",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "AR",
+    "PY"
+   ],
+   "tipo": [
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Ralla el queso y mézclalo con la manteca derretida.",
+    "Agrega los huevos, la fécula y pimienta blanca; sala solo si hace falta.",
+    "Forma una masa más bien dura, sumando agua si es necesario, y haz bollitos.",
+    "Hornea a fuego medio-bajo en molde enmantecado. (Queso sardo calculado como parmesano.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 20 minutos.",
+    "horno_gas": "Fuego medio-bajo.",
+    "freidora_aire": "170 °C, 12 minutos."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "almidón de yuca",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1200,
+   "racion_g": 100,
+   "macros_con_base_complementaria": [
+    "almidón de yuca"
+   ],
+   "macros_racion": {
+    "kcal": 396,
+    "carbohidratos_g": 42.8,
+    "proteinas_g": 13.0,
+    "grasas_g": 19.1,
+    "fibra_g": 0.4,
+    "sodio_mg": 818
+   },
+   "macros_100g": {
+    "kcal": 396,
+    "carbohidratos_g": 42.8,
+    "proteinas_g": 13.0,
+    "grasas_g": 19.1,
+    "fibra_g": 0.4,
+    "sodio_mg": 818
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "AR97",
+   "nombre": "Chupín de armado",
+   "sin": "chupín de pescado de río",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Rocía el pescado en postas con limón y enfríalo 1 hora.",
+    "Corta las papas, cebollas, zanahorias y tomates en rodajas, el ajo en láminas y el pimiento en tiras.",
+    "En olla de hierro con aceite arma capas de verduras y pescado, con laurel, sal y condimento para pescado.",
+    "Suma las arvejas, el puré y el vino y cocina a fuego bajo sin revolver. (Aceite c/n: 2 cucharadas.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla de hierro a fuego bajo.",
+    "fogon": "Olla de tres patas a leña."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "armado",
+     "gramos": 2000.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11305",
+     "nombre": "Arvejas cocidas",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06931",
+     "nombre": "Salsa de tomate para pasta",
+     "gramos": 260.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14096",
+     "nombre": "Vino tinto",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 5493,
+   "racion_g": 687,
+   "macros_con_base_complementaria": [
+    "armado"
+   ],
+   "macros_racion": {
+    "kcal": 457,
+    "carbohidratos_g": 47.0,
+    "proteinas_g": 45.7,
+    "grasas_g": 8.6,
+    "fibra_g": 9.0,
+    "sodio_mg": 815
+   },
+   "macros_100g": {
+    "kcal": 67,
+    "carbohidratos_g": 6.8,
+    "proteinas_g": 6.7,
+    "grasas_g": 1.3,
+    "fibra_g": 1.3,
+    "sodio_mg": 119
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR98",
+   "nombre": "Cintas a la pizza",
+   "sin": "fideos con salsa de salchichas y tomate",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Dora las cebollas en aceite y suma los salamines o salchichas en trocitos.",
+    "Agrega la salsa para pizza y 4 tazas de agua y cocina hasta espesar.",
+    "Hierve las cintas frescas, escúrrelas y mézclalas con la salsa. (Fideos frescos calculados como secos a ¾ del peso; salamín como salchicha.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla y sartén a fuego medio."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07022",
+     "nombre": "Salchicha",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06931",
+     "nombre": "Salsa de tomate para pasta",
+     "gramos": 340.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20120",
+     "nombre": "Fideos secos",
+     "gramos": 375.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1529,
+   "racion_g": 382,
+   "macros_racion": {
+    "kcal": 866,
+    "carbohidratos_g": 87.4,
+    "proteinas_g": 27.6,
+    "grasas_g": 44.3,
+    "fibra_g": 5.8,
+    "sodio_mg": 1958
+   },
+   "macros_100g": {
+    "kcal": 227,
+    "carbohidratos_g": 22.9,
+    "proteinas_g": 7.2,
+    "grasas_g": 11.6,
+    "fibra_g": 1.5,
+    "sodio_mg": 512
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR99",
+   "nombre": "Copos flotantes Lolita",
+   "sin": "crema pastelera casera",
+   "cat": "dulce",
+   "rac": 4,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Bate los huevos con el azúcar hasta una pasta cremosa.",
+    "Agrega la leche, la vainilla y la harina tamizada de a poco.",
+    "Cocina a fuego medio revolviendo sin parar, sin que hierva, hasta espesar.",
+    "Sirve con canela y chocolate amargo rallado."
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola a fuego medio.",
+    "microondas": "De a 1 minuto revolviendo, 5 a 6 minutos."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 515.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19904",
+     "nombre": "Chocolate amargo",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02010",
+     "nombre": "Canela",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 886,
+   "racion_g": 222,
+   "macros_racion": {
+    "kcal": 323,
+    "carbohidratos_g": 43.6,
+    "proteinas_g": 12.0,
+    "grasas_g": 11.1,
+    "fibra_g": 1.0,
+    "sodio_mg": 128
+   },
+   "macros_100g": {
+    "kcal": 146,
+    "carbohidratos_g": 19.7,
+    "proteinas_g": 5.4,
+    "grasas_g": 5.0,
+    "fibra_g": 0.5,
+    "sodio_mg": 58
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR100",
+   "nombre": "Cuadraditos de limón",
+   "sin": "bizcochuelo de limón glaseado",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda"
+   ],
+   "pasos": [
+    "Bate la manteca con 100 g de azúcar, suma el huevo y la ralladura de limón.",
+    "Agrega la harina leudante alternando con la leche.",
+    "Hornea en asadera 20 minutos.",
+    "Cubre con un glaseado de azúcar impalpable, jugo de limón y agua caliente. (Glasé contado con 100 g de azúcar.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 245.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 873,
+   "racion_g": 73,
+   "macros_racion": {
+    "kcal": 219,
+    "carbohidratos_g": 33.9,
+    "proteinas_g": 3.4,
+    "grasas_g": 8.0,
+    "fibra_g": 0.6,
+    "sodio_mg": 140
+   },
+   "macros_100g": {
+    "kcal": 301,
+    "carbohidratos_g": 46.6,
+    "proteinas_g": 4.6,
+    "grasas_g": 11.0,
+    "fibra_g": 0.8,
+    "sodio_mg": 192
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR101",
+   "nombre": "Vegetales a la provenzal",
+   "sin": "salteado de verduras con ajo y perejil",
+   "cat": "preparado",
+   "rac": 4,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "guarnicion",
+    "cena"
+   ],
+   "pasos": [
+    "Rehoga en el aceite de oliva la cebolla, el ajo y el morrón picados con el perejil.",
+    "Agrega las verduras en cubos.",
+    "Cocina sumando el caldo de a poco hasta que estén tiernas; salpimienta con provenzal."
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola a fuego medio.",
+    "microondas": "Tapado, 8 a 10 minutos revolviendo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11209",
+     "nombre": "Berenjena",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11477",
+     "nombre": "Zapallito",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04053",
+     "nombre": "Aceite de oliva",
+     "gramos": 9.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1213,
+   "racion_g": 303,
+   "macros_racion": {
+    "kcal": 96,
+    "carbohidratos_g": 16.5,
+    "proteinas_g": 3.2,
+    "grasas_g": 2.9,
+    "fibra_g": 5.4,
+    "sodio_mg": 442
+   },
+   "macros_100g": {
+    "kcal": 32,
+    "carbohidratos_g": 5.4,
+    "proteinas_g": 1.1,
+    "grasas_g": 1.0,
+    "fibra_g": 1.8,
+    "sodio_mg": 146
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR102",
+   "nombre": "Delicias de banana y chocolate",
+   "sin": "postre de banana con crema",
+   "cat": "dulce",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Calienta una fuente metálica, apaga y frota el chocolate hasta cubrir fondo y bordes; enfría.",
+    "Bate las yemas con el azúcar y la harina, suma la leche y cocina revolviendo hasta espesar.",
+    "Pon las bananas en rodajas sobre el chocolate y cubre con la crema.",
+    "Enfría antes de servir. (7 barritas ≈ 105 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola a fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "19080",
+     "nombre": "Chocolate semiamargo",
+     "gramos": 105.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09040",
+     "nombre": "Banana",
+     "gramos": 960.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01125",
+     "nombre": "Yema de huevo",
+     "gramos": 68.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 490.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 24.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1847,
+   "racion_g": 231,
+   "macros_racion": {
+    "kcal": 342,
+    "carbohidratos_g": 66.3,
+    "proteinas_g": 5.4,
+    "grasas_g": 8.5,
+    "fibra_g": 4.0,
+    "sodio_mg": 33
+   },
+   "macros_100g": {
+    "kcal": 148,
+    "carbohidratos_g": 28.7,
+    "proteinas_g": 2.4,
+    "grasas_g": 3.7,
+    "fibra_g": 1.7,
+    "sodio_mg": 14
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR103",
+   "nombre": "Dulce de naranjas con manzana",
+   "sin": "mermelada de naranja, limón y manzana",
+   "cat": "dulce",
+   "rac": 50,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Pela las naranjas y los limones sin la parte blanca y córtalos finitos; corta también las manzanas.",
+    "Mézclalos con el azúcar y el clavo y deja reposar varias horas.",
+    "Cocina a fuego no muy fuerte varias horas, hasta que esté consistente y brillante.",
+    "Envasa en frascos esterilizados. (Porción de 20 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla de fondo grueso a fuego bajo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09200",
+     "nombre": "Naranja",
+     "gramos": 390.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09150",
+     "nombre": "Limón",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09003",
+     "nombre": "Manzana con piel",
+     "gramos": 540.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02011",
+     "nombre": "Clavo de olor",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2111,
+   "racion_g": 42,
+   "macros_racion": {
+    "kcal": 88,
+    "carbohidratos_g": 22.8,
+    "proteinas_g": 0.1,
+    "grasas_g": 0.0,
+    "fibra_g": 0.6,
+    "sodio_mg": 0
+   },
+   "macros_100g": {
+    "kcal": 208,
+    "carbohidratos_g": 53.9,
+    "proteinas_g": 0.3,
+    "grasas_g": 0.1,
+    "fibra_g": 1.3,
+    "sodio_mg": 1
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR104",
+   "nombre": "Masa dulce para tarta",
+   "sin": "masa sablée casera",
+   "cat": "dulce",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Bate la manteca con el azúcar y suma los huevos de a uno y la vainilla.",
+    "Agrega la harina leudante mezclada con la maicena hasta una masa homogénea.",
+    "Estira, forra una tartera y cocina a fuego lento.",
+    "Rellena con frutillas y crema, manzanas o dulce de leche con coco. (Ficha solo de la masa.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 130.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 778,
+   "racion_g": 97,
+   "macros_racion": {
+    "kcal": 376,
+    "carbohidratos_g": 63.1,
+    "proteinas_g": 4.8,
+    "grasas_g": 11.6,
+    "fibra_g": 1.0,
+    "sodio_mg": 206
+   },
+   "macros_100g": {
+    "kcal": 387,
+    "carbohidratos_g": 64.9,
+    "proteinas_g": 4.9,
+    "grasas_g": 12.0,
+    "fibra_g": 1.0,
+    "sodio_mg": 212
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR105",
+   "nombre": "Dulce tres cítricos",
+   "sin": "mermelada de naranja, pomelo y mandarina",
+   "cat": "dulce",
+   "rac": 160,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Lava, pela y corta en cubos las frutas, sin semillas.",
+    "Pésalas y agrega azúcar (el libro usa 3 kg).",
+    "Deja macerar en heladera 2 o 3 días.",
+    "Cocina a fuego lento hasta que espese y brille y envasa en caliente en frascos esterilizados, boca abajo. (Fruta contada pelada; porción de 25 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla de fondo grueso a fuego bajo."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09200",
+     "nombre": "Naranja",
+     "gramos": 2100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09112",
+     "nombre": "Pomelo",
+     "gramos": 1400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09218",
+     "nombre": "Mandarina",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 3000.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 7200,
+   "racion_g": 45,
+   "macros_racion": {
+    "kcal": 85,
+    "carbohidratos_g": 21.8,
+    "proteinas_g": 0.2,
+    "grasas_g": 0.0,
+    "fibra_g": 0.5,
+    "sodio_mg": 0
+   },
+   "macros_100g": {
+    "kcal": 188,
+    "carbohidratos_g": 48.5,
+    "proteinas_g": 0.5,
+    "grasas_g": 0.1,
+    "fibra_g": 1.2,
+    "sodio_mg": 1
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR106",
+   "nombre": "Empanadas criollas al horno",
+   "sin": "empanadas de carne dulces",
+   "cat": "preparado",
+   "rac": 36,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "snack"
+   ],
+   "pasos": [
+    "Fríe las cebollas hasta que estén transparentes y suma el pimentón.",
+    "Agrega la carne con sal y pimienta y una taza de azúcar y cocina hasta que suelte el jugo; espolvorea 2 cucharadas de harina.",
+    "Fuera del fuego suma comino y pasas y deja enfriar.",
+    "Rellena las tapas con carne, huevo picado y aceitunas, cierra con tenedor y hornea hasta dorar. (36 tapas de unos 35 g.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 20 minutos.",
+    "horno_gas": "Fuego fuerte.",
+    "freidora_aire": "180 °C, 12 minutos."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "tapas para empanadas",
+     "gramos": 1260.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09195",
+     "nombre": "Aceitunas verdes",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 16.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02014",
+     "nombre": "Comino",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3541,
+   "racion_g": 98,
+   "macros_con_base_complementaria": [
+    "tapas para empanadas"
+   ],
+   "macros_racion": {
+    "kcal": 211,
+    "carbohidratos_g": 29.6,
+    "proteinas_g": 9.2,
+    "grasas_g": 6.3,
+    "fibra_g": 1.3,
+    "sodio_mg": 330
+   },
+   "macros_100g": {
+    "kcal": 214,
+    "carbohidratos_g": 30.1,
+    "proteinas_g": 9.3,
+    "grasas_g": 6.4,
+    "fibra_g": 1.4,
+    "sodio_mg": 336
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR107",
+   "nombre": "Fatay",
+   "sin": "sfiha, empanada árabe abierta",
+   "cat": "preparado",
+   "rac": 30,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "snack"
+   ],
+   "pasos": [
+    "La víspera mezcla la carne picada con la cebolla muy picada, sal, pimienta y nuez moscada y deja en heladera tapada.",
+    "Haz una masa con la harina, la grasa, sal y agua y divídela en bollitos.",
+    "Estira cada uno, pon relleno y cierra en triángulo dejando el centro abierto, o déjalos abiertos.",
+    "Hornea hasta dorar. (Carne de vaca; también se hace con cordero.)"
+   ],
+   "variantes": {
+    "horno_electrico": "220 °C, 15 minutos.",
+    "horno_gas": "Fuego fuerte."
+   },
+   "fuente": "«De la A a la Z de la cocina santafesina. Un recetario con historias», dir. Paula Caldo (2020)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02025",
+     "nombre": "Nuez moscada",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 800.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04002",
+     "nombre": "Grasa de cerdo",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2520,
+   "racion_g": 84,
+   "macros_racion": {
+    "kcal": 167,
+    "carbohidratos_g": 22.5,
+    "proteinas_g": 9.7,
+    "grasas_g": 3.9,
+    "fibra_g": 1.1,
+    "sodio_mg": 179
+   },
+   "macros_100g": {
+    "kcal": 199,
+    "carbohidratos_g": 26.8,
+    "proteinas_g": 11.5,
+    "grasas_g": 4.6,
+    "fibra_g": 1.3,
+    "sodio_mg": 213
+   },
+   "alergenos": [
+    "gluten"
    ]
   },
   {
@@ -131381,18 +134476,6 @@
     }
    },
    {
-    "id": "19173",
-    "nombre": "Gelatina",
-    "categoria": "dulce",
-    "fuente": "USDA",
-    "por_100g": {
-     "kcal": 62.0,
-     "carbohidratos_g": 14.2,
-     "proteinas_g": 1.2,
-     "grasas_g": 0.0
-    }
-   },
-   {
     "id": "19297",
     "nombre": "Mermelada",
     "categoria": "dulce",
@@ -137567,6 +140650,18 @@
     }
    },
    {
+    "id": "19904",
+    "nombre": "Chocolate amargo",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 598.0,
+     "carbohidratos_g": 45.9,
+     "proteinas_g": 7.8,
+     "grasas_g": 42.6
+    }
+   },
+   {
     "id": "19080",
     "nombre": "Chocolate semiamargo",
     "categoria": "dulce",
@@ -141639,6 +144734,18 @@
     }
    },
    {
+    "id": "09152",
+    "nombre": "Jugo de limón",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 22.0,
+     "carbohidratos_g": 6.9,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.2
+    }
+   },
+   {
     "id": "09206",
     "nombre": "Jugo de naranja natural",
     "categoria": "bebida",
@@ -145531,6 +148638,18 @@
     }
    },
    {
+    "id": "19165",
+    "nombre": "Cacao en polvo",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 228.0,
+     "carbohidratos_g": 57.9,
+     "proteinas_g": 19.6,
+     "grasas_g": 13.7
+    }
+   },
+   {
     "id": "14209",
     "nombre": "Café negro",
     "categoria": "bebida",
@@ -146383,15 +149502,27 @@
     }
    },
    {
-    "id": "19173",
-    "nombre": "Gelatina",
+    "id": "19904",
+    "nombre": "Chocolate amargo",
     "categoria": "dulce",
     "fuente": "USDA",
     "por_100g": {
-     "kcal": 62.0,
-     "carbohidratos_g": 14.2,
-     "proteinas_g": 1.2,
-     "grasas_g": 0.0
+     "kcal": 598.0,
+     "carbohidratos_g": 45.9,
+     "proteinas_g": 7.8,
+     "grasas_g": 42.6
+    }
+   },
+   {
+    "id": "19080",
+    "nombre": "Chocolate semiamargo",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 480.0,
+     "carbohidratos_g": 63.9,
+     "proteinas_g": 4.2,
+     "grasas_g": 30.0
     }
    },
    {
@@ -146487,6 +149618,18 @@
      "kcal": 29.0,
      "carbohidratos_g": 9.3,
      "proteinas_g": 1.1,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "09218",
+    "nombre": "Mandarina",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 53.0,
+     "carbohidratos_g": 13.3,
+     "proteinas_g": 0.8,
      "grasas_g": 0.3
     }
    },
@@ -146824,6 +149967,18 @@
      "carbohidratos_g": 0.1,
      "proteinas_g": 0.8,
      "grasas_g": 81.1
+    }
+   },
+   {
+    "id": "01017",
+    "nombre": "Queso crema",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 350.0,
+     "carbohidratos_g": 5.5,
+     "proteinas_g": 6.2,
+     "grasas_g": 34.4
     }
    },
    {
@@ -147280,6 +150435,18 @@
      "carbohidratos_g": 8.8,
      "proteinas_g": 1.9,
      "grasas_g": 0.4
+    }
+   },
+   {
+    "id": "11007",
+    "nombre": "Alcaucil",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 47.0,
+     "carbohidratos_g": 10.5,
+     "proteinas_g": 3.3,
+     "grasas_g": 0.1
     }
    },
    {
@@ -148566,6 +151733,18 @@
      "carbohidratos_g": 2.6,
      "proteinas_g": 3.1,
      "grasas_g": 0.6
+    }
+   },
+   {
+    "id": "11007",
+    "nombre": "Alcaucil",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 47.0,
+     "carbohidratos_g": 10.5,
+     "proteinas_g": 3.3,
+     "grasas_g": 0.1
     }
    },
    {
@@ -150799,6 +153978,7 @@
     "AR63",
     "AR65",
     "AR66",
+    "AR96",
     "PY1",
     "PY14",
     "PY2",
@@ -150852,6 +154032,22 @@
    },
    "tipo_dato": "publicado",
    "fuente": "TACO (UNICAMP) «Mandioquinha, cozida» (arracacha o apio criollo)."
+  },
+  {
+   "nombre": "armado",
+   "recetas": [
+    "AR97"
+   ],
+   "por_100g": {
+    "kcal": 75.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 15.4,
+    "grasas_g": 1.5,
+    "fibra_g": 0,
+    "sodio_mg": 60
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "ARGENFOODS (Universidad Nacional de Luján), armado fresco crudo, músculo dorsal (sodio estimado)."
   },
   {
    "nombre": "arrope de tuna",
@@ -151484,7 +154680,8 @@
   {
    "nombre": "frutas abrillantadas",
    "recetas": [
-    "AR1"
+    "AR1",
+    "AR89"
    ],
    "por_100g": {
     "kcal": 322.0,
@@ -151601,6 +154798,23 @@
    "fuente": "USDA SR «Lima beans, large, mature seeds, cooked, boiled» (el garrofón es la judía de Lima)."
   },
   {
+   "nombre": "gelatina sin sabor",
+   "recetas": [
+    "AR28",
+    "AR87"
+   ],
+   "por_100g": {
+    "kcal": 335.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 85.6,
+    "grasas_g": 0.1,
+    "fibra_g": 0,
+    "sodio_mg": 196
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA FoodData Central «Gelatins, dry powder, unsweetened»."
+  },
+  {
    "nombre": "grasa vacuna",
    "recetas": [
     "AR14",
@@ -151637,7 +154851,8 @@
   {
    "nombre": "harina de algarroba",
    "recetas": [
-    "AR29"
+    "AR29",
+    "AR76"
    ],
    "por_100g": {
     "kcal": 222.0,
@@ -152915,6 +156130,22 @@
    "fuente": "Mezcla de especias: se usa «Pimentón» de la base (aporte despreciable en las cantidades de uso)."
   },
   {
+   "nombre": "tapas para empanadas",
+   "recetas": [
+    "AR106"
+   ],
+   "por_100g": {
+    "kcal": 300.0,
+    "carbohidratos_g": 50.0,
+    "proteinas_g": 7.5,
+    "grasas_g": 7.5,
+    "fibra_g": 2,
+    "sodio_mg": 500
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Estimado de etiquetas argentinas de tapas para empanadas al horno (harina de trigo, grasa, sal); unos 35 g por tapa. Varía por marca."
+  },
+  {
    "nombre": "tasajo (carne de res salada y seca)",
    "recetas": [
     "CU244",
@@ -153019,6 +156250,7 @@
   {
    "nombre": "vainillas (bizcochos savoiardi)",
    "recetas": [
+    "AR95",
     "IT55",
     "IT57",
     "IT58"

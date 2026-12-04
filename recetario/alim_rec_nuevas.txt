@@ -14,7 +14,6 @@ AR24|Dulce de mamones|dulce de papaya verde|dulce|40|09226:1000,19335:1000|1 por
 AR25|Ñoquis de mandioca|ñoquis de yuca|preparado|8|11134:2000,20081:240,01123:200,04060:75,02047:10|1 porción:316
 AR26|Bagna cauda|baña cauda con crema|salsa|8|01053:2500,11215:80,15002:80|1 porción:332
 AR27|Flan de batatas|flan de boniato|dulce|8|01077:1030,11507:500,01123:250,19335:325|1 porción:263
-AR28|Dulce de batata casero|dulce de boniato|dulce|40|11507:1000,19335:1000,19173:14,09152:30|1 porción:51
 AR30|Alfajores santafesinos|alfajor santafesino de hojaldre|dulce|12|01225:500,20022:150,19335:530,04002:20,01125:68,01124:66,02047:1|1 porción:111
 AR31|Asado de vegetales|verduras asadas|preparado|12|09231:140,11209:1200,11282:600,11821:600,11134:1600,11333:600,11352:800,11507:1200,11477:800,11529:480,11485:1000,04060:40,02047:8|1 porción:756
 AR33|Maipuy de harina de trigo|guiso espeso de liebre|preparado|8|17178:1500,20081:500,11282:150,11215:9,11297:5,02027:1,02004:1,04060:30,02047:8|1 porción:276
@@ -56,6 +55,33 @@ UY253|Polenta con boloñesa|polenta gratinada con tuco|preparado|6|20022:500,112
 UY254|Polenta criolla|polenta con chorizo y verduras|preparado|4|07019:500,11352:600,11297:5,11215:6,11507:500,11109:1000,11124:160,11282:150,11291:60,11821:150,20022:300,04060:41,06008:1000,02027:1,02047:6|1 porción:1120
 PY15|Vorí vorí|caldo de gallina con bolitas de maíz|preparado|8|05094:1500,20022:1000,01228:250,11291:30,02027:2,02047:15|1 porción:350
 PY16|Rora kyra|harina de maíz con grasa y queso|preparado|8|20022:500,01228:250,04002:100,01077:200,02047:5|1 porción:132
+AR74|Alioli casero|mayonesa de ajo|salsa|12|11215:6,04060:184,01125:17,09152:30,02047:2|1 porción:20
+AR75|Alcauciles alla Galli|alcauciles rellenos con papas|preparado|4|11007:1200,11352:800,11215:12,04053:54,18079:28,11297:10,02047:4|1 porción:527
+AR77|Alfajores de avena y cacao|alfajores sin azúcar agregado en la masa|dulce|8|20038:120,19165:30,12036:30,01123:50,01225:150|1 porción:48
+AR78|Anillo de naranjas|torta de naranja con almíbar|dulce|10|01001:100,19335:350,01123:100,09200:24,09206:480,20081:270,18369:8|1 porción:133
+AR79|Apfelstrudel|strudel de manzana|dulce|10|20081:300,01077:150,04060:27,01123:50,02047:3,09003:1000,19335:140,01001:100,18079:50,02010:3,09298:40,12155:40|1 porción:190
+AR80|Arrollado de levadura con cacao|pan dulce arrollado|dulce|20|20081:800,18376:10,19335:300,01123:100,01001:242,01077:200,19165:150,09298:150,02010:5|1 porción:98
+AR81|Arroz con leche|arroz con leche y canela|dulce|6|20044:100,01077:1030,19335:125,02010:2|1 porción:210
+AR82|Babyscuit|bizcochos secos de vainilla|dulce|12|19335:135,20081:180,01123:100,04060:92,18369:3|1 porción:42
+AR83|Bizcochitos saborizados|bizcochitos de aceite con orégano o chía|preparado|40|20081:1000,18369:15,04060:414,02047:22,02027:3,12006:15|1 porción:37
+AR84|Bondiola al horno con salsa de puerros|bondiola de cerdo con crema de puerros|preparado|8|10071:2000,02046:20,11246:400,01001:28,01053:400,02047:8|1 porción:357
+AR85|Bricelet|galletitas suizas de plancha|dulce|40|01123:300,01001:400,19335:500,20081:1000,18369:15|1 porción:55
+AR86|Budín de avena, banana y nuez|budín sin harina|dulce|12|09040:480,01123:100,19335:100,04060:41,02010:15,20038:270,18369:4,12155:117|1 porción:94
+AR88|Budín de zanahorias|budín salado de zanahoria|preparado|6|11124:1000,01124:99,01123:50,01032:20,01017:200,02047:4|1 porción:229
+AR90|Buñuelos Aurora|buñuelos dulces de harina|dulce|10|20081:500,18369:12,01123:150,19335:300,04002:60|1 porción:102
+AR91|Buñuelos de naranja en almíbar|buñuelos de jugo de naranja|dulce|8|20081:240,18369:8,19335:300,01123:100,09206:480,04060:64|1 porción:149
+AR92|Calabacitas rellenas de la quinta|calabaza rellena de choclo y queso|preparado|4|11482:1600,11282:300,11291:40,11172:300,01017:40,01228:150,04060:20,02047:4|1 porción:614
+AR93|Canoas rinconeras|papas rellenas de pescado|preparado|2|11352:400,15015:200,11282:150,11821:150,01228:100,11291:30,11215:3,11297:5,04060:15,02047:3|1 porción:528
+AR94|Caramelos de crema|caramelos masticables caseros|dulce|20|01053:240,19335:200,04610:14,19296:7|1 porción:23
+AR98|Cintas a la pizza|fideos con salsa de salchichas y tomate|preparado|4|11282:300,07022:480,06931:340,20120:375,04060:30,02047:4|1 porción:382
+AR99|Copos flotantes Lolita|crema pastelera casera|dulce|4|01077:515,19335:100,20081:50,01123:200,19904:20,02010:1|1 porción:222
+AR100|Cuadraditos de limón|bizcochuelo de limón glaseado|dulce|12|01123:50,01001:100,19335:200,20081:250,18369:8,01077:245,09152:20|1 porción:73
+AR101|Vegetales a la provenzal|salteado de verduras con ajo y perejil|preparado|4|11282:150,11209:300,11124:160,11529:240,11477:200,11821:15,04053:9,11215:6,11297:10,06008:120,02047:3|1 porción:303
+AR102|Delicias de banana y chocolate|postre de banana con crema|dulce|8|19080:105,09040:960,01125:68,19335:200,01077:490,20081:24|1 porción:231
+AR103|Dulce de naranjas con manzana|mermelada de naranja, limón y manzana|dulce|50|09200:390,09150:180,09003:540,19335:1000,02011:1|1 porción:42
+AR104|Masa dulce para tarta|masa sablée casera|dulce|8|01001:100,01123:100,19335:200,20027:130,20081:240,18369:8|1 porción:97
+AR105|Dulce tres cítricos|mermelada de naranja, pomelo y mandarina|dulce|160|09200:2100,09112:1400,09218:700,19335:3000|1 porción:45
+AR107|Fatay|sfiha, empanada árabe abierta|preparado|30|23562:1000,11282:700,02025:1,02047:12,20081:800,04002:7|1 porción:84
 BR101|Feijoada|feijoada completa,feijoada brasileña|preparado|8|16015:800,10860:100,07019:150,10089:200,13023:150,11282:100,11215:10,04044:20,02004:1,02047:4|1 porción:192
 BR102|Brigadeiro|brigadeiros,negrinho|dulce|20|01095:395,19165:20,01001:15,19080:40|1 porción:24
 BR103|Moqueca de pescado|moqueca de peixe,moqueca baiana,moqueca capixaba|preparado|6|15034:700,12118:400,11529:300,11282:150,11821:100,11333:100,11165:15,09159:30,04053:30,02047:6|1 porción:305

@@ -260,4 +260,10 @@ COMP = {
  'levadura nutricional': dict(cat='otro', k=375, p=50, c=35, g=5, f=20, az=0, na=60, est=True,
      fuente='Promedio de etiquetas de levadura nutricional en copos (sin fortificar con sal); varía por marca.'),
  'ají amarillo': dict(alias='11979', fuente='Estimado como ají picante fresco (USDA); el ají amarillo peruano tiene valores parecidos. Pendiente de la Tabla peruana de composición de alimentos (CENAN).'),
+ 'gelatina sin sabor': dict(cat='otro', k=335, p=85.6, c=0, g=0.1, f=0, az=0, na=196,
+     fuente='USDA FoodData Central «Gelatins, dry powder, unsweetened».'),
+ 'armado': dict(cat='pescado', k=75, p=15.4, c=0, g=1.5, f=0, az=0, na=60, est=True,
+     fuente='ARGENFOODS (Universidad Nacional de Luján), armado fresco crudo, músculo dorsal (sodio estimado).'),
+ 'tapas para empanadas': dict(cat='harina', k=300, p=7.5, c=50, g=7.5, f=2, az=1, na=500, est=True,
+     fuente='Estimado de etiquetas argentinas de tapas para empanadas al horno (harina de trigo, grasa, sal); unos 35 g por tapa. Varía por marca.'),
 }
