@@ -109,12 +109,12 @@ final class Tienda: ObservableObject {
     }
 
     func aplicarVivo(_ d: Data) {
-        guard let v = try? JSONDecoder().decode(VivoIPhone?.self, from: d) else { return }
-        guard let v else {
+        if String(data: d, encoding: .utf8)?.trimmingCharacters(in: .whitespaces) == "null" {
             // ya no hay entreno en el iPhone
             if enCurso != nil { enCurso = nil }
             return
         }
+        guard let v = try? JSONDecoder().decode(VivoIPhone.self, from: d) else { return }
         if let a = v.aviso { aviso = a; WKInterfaceDevice.current().play(.failure); return }
         if let f = v.fin {
             if salud.activa { salud.terminar(guardar: f == "guardado", nombre: enCurso?.rutina.nombre) }
