@@ -17,6 +17,10 @@ AR27|Flan de batatas|flan de boniato|dulce|8|01077:1030,11507:500,01123:250,1933
 AR30|Alfajores santafesinos|alfajor santafesino de hojaldre|dulce|12|01225:500,20022:150,19335:530,04002:20,01125:68,01124:66,02047:1|1 porción:111
 AR31|Asado de vegetales|verduras asadas|preparado|12|09231:140,11209:1200,11282:600,11821:600,11134:1600,11333:600,11352:800,11507:1200,11477:800,11529:480,11485:1000,04060:40,02047:8|1 porción:756
 AR33|Maipuy de harina de trigo|guiso espeso de liebre|preparado|8|17178:1500,20081:500,11282:150,11215:9,11297:5,02027:1,02004:1,04060:30,02047:8|1 porción:276
+AR177|Colaciones cordobesas|colaciones rellenas de dulce de leche|dulce|16|20081:240,01125:136,18369:2,19335:12,01225:200,19335:60|1 porción:41
+AR179|Pionono|plancha de bizcochuelo para arrollar|dulce|8|01123:200,19335:40,19296:7,20081:40,02047:1|1 porción:36
+AR180|Budín de pan|budín de pan tradicional|dulce|10|18069:500,01123:300,19335:150,01077:700,09200:5,19335:100|1 porción:176
+AR181|Vitel toné|peceto frío con salsa de atún|preparado|8|23611:1000,11282:150,11143:40,11297:5,15121:100,15002:24,01125:34,04060:150,02053:40,02046:15,02054:15,01125:17|1 porción:199
 AR47|Yogur casero|yogur natural hecho en casa|preparado|8|01077:1030,01116:125|1 porción:144
 AR48|Barritas de cereal de avena y naranja|barritas caseras al horno|preparado|12|20038:100,09200:260,12006:24,19296:42,12036:15,12014:15|1 porción:38
 AR49|Barritas de avena y banana sin horno|barritas de cereal en frío|preparado|13|20038:100,09040:160,19296:42,12036:15,12014:15|1 porción:26

@@ -3301,6 +3301,549 @@
    ]
   },
   {
+   "id": "AR176",
+   "nombre": "Chocotorta",
+   "sin": "torta de galletitas de chocolate y dulce de leche",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Bate el dulce de leche con el queso crema hasta una crema lisa.",
+    "Moja apenas las galletitas en leche (o café), sin que se ablanden de más.",
+    "Arma capas de galletitas y crema en una fuente, terminando en crema.",
+    "Decora con chocolate derretido y enfría varias horas."
+   ],
+   "variantes": {
+    "sin_coccion": "Solo armar y heladera."
+   },
+   "fuente": "elgourmet.com («Chocotorta argentina»); plato también en «Todo sobre la cocina», servidor GARDEL (2004), aporte de usuarios",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01225",
+     "nombre": "Dulce de leche",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "galletitas de chocolate",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 175.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01017",
+     "nombre": "Queso crema",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19080",
+     "nombre": "Chocolate semiamargo",
+     "gramos": 45.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1720,
+   "racion_g": 143,
+   "macros_con_base_complementaria": [
+    "galletitas de chocolate"
+   ],
+   "macros_racion": {
+    "kcal": 484,
+    "carbohidratos_g": 58.6,
+    "proteinas_g": 8.8,
+    "grasas_g": 24.9,
+    "fibra_g": 1.7,
+    "sodio_mg": 441
+   },
+   "macros_100g": {
+    "kcal": 338,
+    "carbohidratos_g": 40.9,
+    "proteinas_g": 6.1,
+    "grasas_g": 17.4,
+    "fibra_g": 1.2,
+    "sodio_mg": 308
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "AR177",
+   "nombre": "Colaciones cordobesas",
+   "sin": "colaciones rellenas de dulce de leche",
+   "cat": "dulce",
+   "rac": 16,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla la harina con las yemas, el azúcar, el polvo de hornear y media copita de caña o coñac; amasa y deja descansar 15 minutos.",
+    "Estira a poco más de 1 cm, corta círculos y ahuécalos con los dedos; pínchalos.",
+    "Hornea sin que se tuesten demasiado y enfría.",
+    "Rellena el hueco con dulce de leche y báñalas con un glasé de azúcar impalpable y agua hirviendo. (Dulce de leche c/n: 200 g.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«Todo sobre la cocina», servidor GARDEL (2004), aporte de usuarios; verificada con elgourmet.com («Colaciones y alfajores»)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01125",
+     "nombre": "Yema de huevo",
+     "gramos": 136.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01225",
+     "nombre": "Dulce de leche",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 650,
+   "racion_g": 41,
+   "macros_racion": {
+    "kcal": 139,
+    "carbohidratos_g": 23.2,
+    "proteinas_g": 3.7,
+    "grasas_g": 3.3,
+    "fibra_g": 0.4,
+    "sodio_mg": 34
+   },
+   "macros_100g": {
+    "kcal": 342,
+    "carbohidratos_g": 57.1,
+    "proteinas_g": 9.2,
+    "grasas_g": 8.2,
+    "fibra_g": 1.0,
+    "sodio_mg": 83
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR178",
+   "nombre": "Matambre a la leche",
+   "sin": "matambre al horno con leche y queso",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Extiende el matambre con la grasa hacia arriba, quítale el exceso y ponlo en una fuente apenas aceitada.",
+    "Salpimienta y cubre con leche.",
+    "Hornea fuerte alrededor de 1 hora, agregando leche si hace falta, hasta que se consuma.",
+    "Esparce el queso rallado al final y gratina unos minutos."
+   ],
+   "variantes": {
+    "horno_electrico": "220 °C, 1 hora.",
+    "horno_gas": "Fuego fuerte.",
+    "olla_presion": "En trozos con la leche, 35 minutos, y gratinar."
+   },
+   "fuente": "«Todo sobre la cocina», servidor GARDEL (2004), aporte de usuarios; verificada con elgourmet.com («Matambre de ternera a la leche»)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "matambre",
+     "gramos": 1500.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 1030.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01032",
+     "nombre": "Queso parmesano",
+     "gramos": 120.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2661,
+   "racion_g": 444,
+   "macros_con_base_complementaria": [
+    "matambre"
+   ],
+   "macros_racion": {
+    "kcal": 696,
+    "carbohidratos_g": 11.0,
+    "proteinas_g": 59.8,
+    "grasas_g": 45.6,
+    "fibra_g": 0.0,
+    "sodio_mg": 985
+   },
+   "macros_100g": {
+    "kcal": 157,
+    "carbohidratos_g": 2.5,
+    "proteinas_g": 13.5,
+    "grasas_g": 10.3,
+    "fibra_g": 0.0,
+    "sodio_mg": 222
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "AR179",
+   "nombre": "Pionono",
+   "sin": "plancha de bizcochuelo para arrollar",
+   "cat": "dulce",
+   "rac": 8,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Bate los huevos con el azúcar y la miel hasta punto letra; suma la sal y la vainilla.",
+    "Integra la harina tamizada a velocidad baja.",
+    "Extiende en una placa enmantecada y hornea unos 8 a 10 minutos.",
+    "Desmolda enseguida y enrolla o guarda plano envuelto en film. (Ficha solo de la masa.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 8 minutos.",
+    "horno_gas": "Fuego fuerte."
+   },
+   "fuente": "elgourmet.com («Masa de pionono»); plato también en «Todo sobre la cocina», servidor GARDEL (2004), aporte de usuarios",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 288,
+   "racion_g": 36,
+   "macros_racion": {
+    "kcal": 76,
+    "carbohidratos_g": 9.7,
+    "proteinas_g": 3.7,
+    "grasas_g": 2.4,
+    "fibra_g": 0.1,
+    "sodio_mg": 84
+   },
+   "macros_100g": {
+    "kcal": 211,
+    "carbohidratos_g": 27.0,
+    "proteinas_g": 10.2,
+    "grasas_g": 6.7,
+    "fibra_g": 0.4,
+    "sodio_mg": 234
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR180",
+   "nombre": "Budín de pan",
+   "sin": "budín de pan tradicional",
+   "cat": "dulce",
+   "rac": 10,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Remoja el pan en la leche tibia y desmenúzalo bien.",
+    "Agrega los huevos, el azúcar, la vainilla y la ralladura de naranja.",
+    "Vuelca en budinera acaramelada.",
+    "Hornea a baño maría a 160 °C unos 45 minutos. (Caramelo contado con 100 g de azúcar.)"
+   ],
+   "variantes": {
+    "horno_electrico": "Baño maría a 160 °C, 45 minutos.",
+    "horno_gas": "Baño maría a fuego moderado."
+   },
+   "fuente": "elgourmet.com («Budín de pan tradicional»); plato también en «Todo sobre la cocina», servidor GARDEL (2004), aporte de usuarios",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "18069",
+     "nombre": "Pan blanco",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09200",
+     "nombre": "Naranja",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1755,
+   "racion_g": 176,
+   "macros_racion": {
+    "kcal": 316,
+    "carbohidratos_g": 53.3,
+    "proteinas_g": 10.4,
+    "grasas_g": 6.7,
+    "fibra_g": 1.4,
+    "sodio_mg": 318
+   },
+   "macros_100g": {
+    "kcal": 180,
+    "carbohidratos_g": 30.4,
+    "proteinas_g": 5.9,
+    "grasas_g": 3.8,
+    "fibra_g": 0.8,
+    "sodio_mg": 181
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR181",
+   "nombre": "Vitel toné",
+   "sin": "peceto frío con salsa de atún",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR",
+    "IT"
+   ],
+   "tipo": [
+    "cena",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Cocina el peceto en poca agua con cebolla, apio y perejil (en olla a presión) y déjalo enfriar en su caldo.",
+    "Licúa el atún, las anchoas, las yemas, la mostaza y el vinagre y agrega el aceite en hilo hasta una salsa espesa.",
+    "Corta la carne en rodajas finas y cúbrela con la salsa.",
+    "Decora con alcaparras y yema dura rallada. (Aceite c/n: 150 ml; peceto calculado como carne vacuna magra. La salsa lleva yemas crudas: huevos frescos y en heladera.)"
+   ],
+   "variantes": {
+    "olla_presion": "Peceto 40 minutos.",
+    "cocina_gas": "Olla común, 1 hora y media."
+   },
+   "fuente": "«Todo sobre la cocina», servidor GARDEL (2004), aporte de usuarios (plato real y muy difundido; cantidades de ese aporte, por verificar)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23611",
+     "nombre": "Bife de chorizo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11143",
+     "nombre": "Apio",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15121",
+     "nombre": "Atún en agua",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15002",
+     "nombre": "Anchoas",
+     "gramos": 24.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01125",
+     "nombre": "Yema de huevo",
+     "gramos": 34.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02046",
+     "nombre": "Mostaza",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02054",
+     "nombre": "Alcaparras",
+     "gramos": 15.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01125",
+     "nombre": "Yema de huevo",
+     "gramos": 17.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1590,
+   "racion_g": 199,
+   "macros_racion": {
+    "kcal": 378,
+    "carbohidratos_g": 2.4,
+    "proteinas_g": 32.3,
+    "grasas_g": 26.1,
+    "fibra_g": 0.6,
+    "sodio_mg": 284
+   },
+   "macros_100g": {
+    "kcal": 190,
+    "carbohidratos_g": 1.2,
+    "proteinas_g": 16.3,
+    "grasas_g": 13.1,
+    "fibra_g": 0.3,
+    "sodio_mg": 143
+   },
+   "alergenos": [
+    "huevo",
+    "pescado"
+   ]
+  },
+  {
    "id": "AR35",
    "nombre": "Bifes de seitán con garbanzos",
    "sin": "churrasquitos de «no pollo»",
@@ -140622,6 +141165,18 @@
     }
    },
    {
+    "id": "19080",
+    "nombre": "Chocolate semiamargo",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 480.0,
+     "carbohidratos_g": 63.9,
+     "proteinas_g": 4.2,
+     "grasas_g": 30.0
+    }
+   },
+   {
     "id": "19297",
     "nombre": "Mermelada",
     "categoria": "dulce",
@@ -140631,6 +141186,18 @@
      "carbohidratos_g": 68.9,
      "proteinas_g": 0.4,
      "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "19296",
+    "nombre": "Miel",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 304.0,
+     "carbohidratos_g": 82.4,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.0
     }
    },
    {
@@ -155432,6 +155999,18 @@
     }
    },
    {
+    "id": "02054",
+    "nombre": "Alcaparras",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 23.0,
+     "carbohidratos_g": 4.9,
+     "proteinas_g": 2.4,
+     "grasas_g": 0.9
+    }
+   },
+   {
     "id": "02002",
     "nombre": "Anís en grano",
     "categoria": "condimento",
@@ -157558,6 +158137,18 @@
     }
    },
    {
+    "id": "02046",
+    "nombre": "Mostaza",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 60.0,
+     "carbohidratos_g": 5.8,
+     "proteinas_g": 3.7,
+     "grasas_g": 3.3
+    }
+   },
+   {
     "id": "02025",
     "nombre": "Nuez moscada",
     "categoria": "condimento",
@@ -157939,6 +158530,18 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 28.9,
      "grasas_g": 9.7
+    }
+   },
+   {
+    "id": "15121",
+    "nombre": "Atún en agua",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 86.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 19.4,
+     "grasas_g": 1.0
     }
    },
    {
@@ -161116,6 +161719,22 @@
    "fuente": "Valores típicos de etiqueta de galletitas tipo María."
   },
   {
+   "nombre": "galletitas de chocolate",
+   "recetas": [
+    "AR176"
+   ],
+   "por_100g": {
+    "kcal": 433.0,
+    "carbohidratos_g": 72.4,
+    "proteinas_g": 6.6,
+    "grasas_g": 14.2,
+    "fibra_g": 3.6,
+    "sodio_mg": 600
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA FoodData Central «Cookies, chocolate wafers» (galletita de chocolate sin relleno, tipo Chocolinas)."
+  },
+  {
    "nombre": "garbanzos secos",
    "recetas": [
     "AR36",
@@ -161623,6 +162242,22 @@
    },
    "tipo_dato": "estimado o calculado",
    "fuente": "Valores típicos de etiqueta de mascarpone."
+  },
+  {
+   "nombre": "matambre",
+   "recetas": [
+    "AR178"
+   ],
+   "por_100g": {
+    "kcal": 200.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 19.5,
+    "grasas_g": 13.5,
+    "fibra_g": 0,
+    "sodio_mg": 65
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "Estimado con USDA «Beef, flank, steak, separable lean and fat, raw» más la capa de grasa propia del matambre argentino; varía según el desgrase."
   },
   {
    "nombre": "maíz pelado (mote)",

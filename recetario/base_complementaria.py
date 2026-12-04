@@ -270,4 +270,8 @@ COMP = {
      fuente='USDA FoodData Central «Beef, shank crosscuts, separable lean and fat, raw» (valores aproximados).'),
  'quinotos': dict(cat='fruta', k=71, p=1.9, c=15.9, g=0.9, f=6.5, az=9.4, na=10,
      fuente='USDA FoodData Central «Kumquats, raw».'),
+ 'galletitas de chocolate': dict(cat='dulce', k=433, p=6.6, c=72.4, g=14.2, f=3.6, az=35, na=600,
+     fuente='USDA FoodData Central «Cookies, chocolate wafers» (galletita de chocolate sin relleno, tipo Chocolinas).'),
+ 'matambre': dict(cat='carne', k=200, p=19.5, c=0, g=13.5, f=0, az=0, na=65, est=True,
+     fuente='Estimado con USDA «Beef, flank, steak, separable lean and fat, raw» más la capa de grasa propia del matambre argentino; varía según el desgrase.'),
 }
