@@ -1,7 +1,7 @@
 {
  "nombre": "Nuevos datos para el algoritmo de PandarIA",
  "nota": "Consejos de cocina y alimentación tomados de los libros fuente del recetario, redactados por PandarIA, con su fuente y una revisión frente a la evidencia actual (ok / matizar / no_usar).",
- "total": 277,
+ "total": 285,
  "datos": [
   {
    "id": "ARC01",
@@ -212,6 +212,86 @@
    "valor": "ok",
    "nota": "",
    "pais": "AR"
+  },
+  {
+   "id": "AMS01",
+   "tipo": "salud",
+   "tema": "mandioca brava",
+   "consejo": "Solo la mandioca «mansa» es para comer; la «brava» tiene mucha linamarina, que en el cuerpo se convierte en cianuro.",
+   "fuente": "«Nuestros alimentos tradicionales», ministerios de Desarrollo Social del MERCOSUR",
+   "valor": "matizar",
+   "nota": "Correcto. Aun la mansa debe pelarse y cocinarse bien; nunca comer mandioca cruda ni sus hojas sin cocción prolongada.",
+   "pais": "AR,BR,PY,UY,VE"
+  },
+  {
+   "id": "AMS02",
+   "tipo": "cocina",
+   "tema": "casabe",
+   "consejo": "Para el casabe, la yuca rallada se prensa con fuerza (sebucán o paño) hasta sacar todo el jugo, que es tóxico, antes de cocinarla en el budare.",
+   "fuente": "«Nuestros alimentos tradicionales», ministerios de Desarrollo Social del MERCOSUR",
+   "valor": "ok",
+   "nota": "",
+   "pais": "VE"
+  },
+  {
+   "id": "AMS03",
+   "tipo": "cocina",
+   "tema": "chipa",
+   "consejo": "La masa de chipa asada en palo se humedece con salmuera y no con leche, porque la leche hace que se dore por fuera antes de cocinarse por dentro.",
+   "fuente": "«Nuestros alimentos tradicionales», ministerios de Desarrollo Social del MERCOSUR",
+   "valor": "ok",
+   "nota": "",
+   "pais": "PY,AR"
+  },
+  {
+   "id": "AMS04",
+   "tipo": "cocina",
+   "tema": "fritura",
+   "consejo": "Si las tortitas llevan carne cruda, se fríen en aceite apenas caliente para que se cocinen por dentro; si la carne ya está cocida, en aceite muy caliente.",
+   "fuente": "«Nuestros alimentos tradicionales», ministerios de Desarrollo Social del MERCOSUR",
+   "valor": "ok",
+   "nota": "",
+   "pais": "PY,AR"
+  },
+  {
+   "id": "AMS05",
+   "tipo": "cocina",
+   "tema": "maíz con ceniza",
+   "consejo": "Hervir el maíz con ceniza (nixtamalizar) permite pelar el grano para hacer la masa de los tamales; luego se enjuaga muy bien.",
+   "fuente": "«Nuestros alimentos tradicionales», ministerios de Desarrollo Social del MERCOSUR",
+   "valor": "matizar",
+   "nota": "Además de ablandar, la nixtamalización libera la niacina del maíz y mejora su valor nutritivo. Usar ceniza limpia de leña sin tratar, o cal alimentaria.",
+   "pais": "AR,BO"
+  },
+  {
+   "id": "AMS06",
+   "tipo": "cocina",
+   "tema": "charque",
+   "consejo": "Al cocinar con charque (carne seca salada) no se agrega sal hasta el final, y se remoja la noche anterior.",
+   "fuente": "«Nuestros alimentos tradicionales», ministerios de Desarrollo Social del MERCOSUR",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR,PY"
+  },
+  {
+   "id": "AMS07",
+   "tipo": "cocina",
+   "tema": "caldo de gallina",
+   "consejo": "El caldo de gallina se sala recién cuando rompe el hervor.",
+   "fuente": "«Nuestros alimentos tradicionales», ministerios de Desarrollo Social del MERCOSUR",
+   "valor": "matizar",
+   "nota": "Es costumbre; no cambia el resultado de forma importante. Lo relevante es no salarlo de más.",
+   "pais": "PY"
+  },
+  {
+   "id": "AMS08",
+   "tipo": "nutricion",
+   "tema": "maíz y mandioca",
+   "consejo": "El maíz y la mandioca son la base energética tradicional de la región y no tienen gluten.",
+   "fuente": "«Nuestros alimentos tradicionales», ministerios de Desarrollo Social del MERCOSUR",
+   "valor": "matizar",
+   "nota": "No tienen gluten, pero las recetas suelen sumar harina de trigo; y la mandioca aporta muy poca proteína: combinarla con queso, huevo, carne o legumbres.",
+   "pais": "AR,BR,PY,UY,VE"
   },
   {
    "id": "ASB01",
