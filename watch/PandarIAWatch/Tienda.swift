@@ -12,11 +12,15 @@ final class Tienda: ObservableObject {
     @Published var numerosGrandes = false
     @Published var enCurso: EntrenoEnCurso?
     @Published var ruta = NavigationPath()
+    @Published var idioma = "es"   // lo manda el iPhone (es, en, pt)
+
+    func t(_ es: String, _ en: String, _ pt: String) -> String { idioma == "en" ? en : idioma == "pt" ? pt : es }
 
     init() {
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-demo") { cargarDemo(premium: args.contains("-premium")) }
-        // Para las capturas automáticas: -ir entreno|rutina, -empezar, -hecha, -descanso
+        // Para las capturas automáticas: -ir entreno|rutina, -empezar, -hecha, -descanso, -ficha
+        if args.contains("-en") { idioma = "en" }
         if let i = args.firstIndex(of: "-ir"), i + 1 < args.count, let hoy = hoy {
             ruta.append(Seccion.entreno)
             if args[i + 1] == "rutina" { ruta.append(hoy) }
@@ -28,6 +32,7 @@ final class Tienda: ObservableObject {
                 e.ej = 2; e.serie = 1
                 if args.contains("-hecha") || args.contains("-descanso") { e.serieHecha() }
                 if args.contains("-descanso") { e.empezarDescanso() }
+                if args.contains("-ficha") { e.verFicha = true }
             }
         }
     }
@@ -36,10 +41,10 @@ final class Tienda: ObservableObject {
         self.premium = premium
         conectado = true
         let a = Rutina(id: "a", nombre: "Cuerpo completo A", minutos: 58, ultima: "Hace 2 días", ejercicios: [
-            Ejercicio(id: "mov", nombre: "Movilidad articular", series: [Serie(kg: 0, reps: 300)], descanso: 10, porTiempo: true),
-            Ejercicio(id: "sen", nombre: "Sentadilla", series: Array(repeating: Serie(kg: 60, reps: 8), count: 3).map { var s = $0; s.id = UUID(); return s }, descanso: 90),
-            Ejercicio(id: "pb", nombre: "Press de banca", series: Array(repeating: Serie(kg: 50, reps: 8), count: 4).map { var s = $0; s.id = UUID(); return s }, descanso: 90),
-            Ejercicio(id: "rem", nombre: "Remo con mancuerna", series: Array(repeating: Serie(kg: 22.5, reps: 10), count: 3).map { var s = $0; s.id = UUID(); return s }, descanso: 75)
+            Ejercicio(id: "mov", ex: "mov_articular", nombre: "Movilidad articular", series: [Serie(kg: 0, reps: 300)], descanso: 10, porTiempo: true),
+            Ejercicio(id: "sen", ex: "sentadilla", nombre: "Sentadilla", series: Array(repeating: Serie(kg: 60, reps: 8), count: 3).map { var s = $0; s.id = UUID(); return s }, descanso: 90),
+            Ejercicio(id: "pb", ex: "press_banca", nombre: "Press de banca", series: Array(repeating: Serie(kg: 50, reps: 8), count: 4).map { var s = $0; s.id = UUID(); return s }, descanso: 90),
+            Ejercicio(id: "rem", ex: "remo_man", nombre: "Remo con mancuerna", series: Array(repeating: Serie(kg: 22.5, reps: 10), count: 3).map { var s = $0; s.id = UUID(); return s }, descanso: 75)
         ])
         hoy = a
         rutinas = [a,

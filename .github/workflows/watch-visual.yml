@@ -69,4 +69,6 @@ jobs:
           ESPERA=2 foto 06-hecha-deshacer -demo -empezar -hecha
           foto 07-descanso -demo -empezar -descanso
           foto 08-serie-premium -demo -premium -empezar
+          foto 09-ficha -demo -empezar -ficha
+          foto 10-serie-ingles -demo -empezar -en
           for f in capturas/*.png; do echo "@@IMG $(basename $f) $(base64 -i $f | tr -d '\n')"; done

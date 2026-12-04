@@ -18,7 +18,14 @@ grupo = proj.main_group.new_group('PandarIAWatch', 'PandarIAWatch')
 Dir.glob(File.join(dest, '*.swift')).sort.each do |f|
   reloj.add_file_references([grupo.new_reference(File.basename(f))])
 end
-reloj.add_resources([grupo.new_reference('Assets.xcassets')])
+recursos = [grupo.new_reference('Assets.xcassets')]
+recursos << grupo.new_reference('ejercicios.json') if File.exist?(File.join(dest, 'ejercicios.json'))
+if Dir.exist?(File.join(dest, 'Anims'))
+  anims = grupo.new_reference('Anims')
+  anims.last_known_file_type = 'folder'   # carpeta tal cual: App.app/Anims/<id>.mp4
+  recursos << anims
+end
+reloj.add_resources(recursos)
 
 reloj.build_configurations.each do |c|
   s = c.build_settings

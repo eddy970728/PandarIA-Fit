@@ -6,13 +6,18 @@ struct EnVivoView: View {
     @ObservedObject var e: EntrenoEnCurso
     @State private var pagina = 1
     var body: some View {
-        TabView(selection: $pagina) {
-            ControlesView(e: e).tag(0)
-            EjercicioView(e: e).tag(1)
-            ListaEjerciciosView(e: e).tag(2)
+        NavigationStack {
+            TabView(selection: $pagina) {
+                ControlesView(e: e).tag(0)
+                EjercicioView(e: e).tag(1)
+                ListaEjerciciosView(e: e).tag(2)
+            }
+            .tabViewStyle(.page)
+            .background(Color.black.ignoresSafeArea())
+            .toolbar(.hidden, for: .navigationBar)
+            // Ficha del ejercicio a pantalla completa, con la flecha de volver arriba a la izquierda
+            .navigationDestination(isPresented: $e.verFicha) { FichaView(ejercicio: e.ejercicio) }
         }
-        .tabViewStyle(.page)
-        .background(Color.black.ignoresSafeArea())
     }
 }
 
@@ -75,9 +80,25 @@ struct SerieView: View {
         let grande: CGFloat = tienda.numerosGrandes ? 30 : 24
         ScrollView {
             VStack(alignment: .leading, spacing: 4) {
-                Text("\(e.ej + 1)/\(e.totalEjercicios) · Serie \(e.serie + 1) de \(x.series.count)")
-                    .font(.caption2).foregroundStyle(.secondary)
-                Text(x.nombre).font(.headline).lineLimit(2)
+                // Arriba: serie y nombre a la izquierda; el monigote pequeño a la derecha (al tocarlo, pantalla completa)
+                HStack(alignment: .top, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("\(e.ej + 1)/\(e.totalEjercicios) · " + tienda.t("Serie", "Set", "Série") + " \(e.serie + 1)/\(x.series.count)")
+                            .font(.caption2).foregroundStyle(.secondary)
+                        Text(x.nombre).font(.headline).lineLimit(3).minimumScaleFactor(0.8)
+                    }
+                    Spacer(minLength: 0)
+                    Monigote(id: x.ex)
+                        .frame(width: 46, height: 46)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.white.opacity(0.25), lineWidth: 0.5))
+                        .overlay(alignment: .bottomTrailing) {
+                            Image(systemName: "arrow.up.left.and.arrow.down.right").font(.system(size: 8, weight: .bold))
+                                .padding(2).background(Circle().fill(.black.opacity(0.6))).offset(x: 2, y: 2)
+                        }
+                        .onTapGesture { e.verFicha = true }
+                        .id(x.ex)
+                }
                 HStack(spacing: 6) {
                     if x.porTiempo {
                         caja(textoTiempo(s.reps), "tiempo", activa: false, tamano: grande)
@@ -138,7 +159,9 @@ struct HechaView: View {
                 HStack {
                     Label("Deshacer", systemImage: "arrow.uturn.backward")
                     Spacer()
-                    Text(timerInterval: Date()...hasta, countsDown: true).monospacedDigit().foregroundStyle(.secondary).frame(width: 34)
+                    TimelineView(.periodic(from: .now, by: 0.25)) { c in
+                        Text("\(max(0, Int(hasta.timeIntervalSince(c.date).rounded(.up)))) s").monospacedDigit().foregroundStyle(.secondary)
+                    }
                 }
             }
         }

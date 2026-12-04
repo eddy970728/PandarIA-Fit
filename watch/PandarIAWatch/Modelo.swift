@@ -10,6 +10,7 @@ struct Serie: Identifiable, Codable, Equatable {
 
 struct Ejercicio: Identifiable, Codable, Equatable {
     var id: String
+    var ex: String             // id del ejercicio en la app (animación y ficha)
     var nombre: String
     var series: [Serie]
     var descanso: Int          // segundos

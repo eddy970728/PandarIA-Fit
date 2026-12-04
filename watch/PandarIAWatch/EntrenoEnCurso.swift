@@ -14,6 +14,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     @Published var ej = 0
     @Published var serie = 0
     @Published var fase: Fase = .serie
+    @Published var verFicha = false
     let premium: Bool
     let inicio = Date()
     var avisoAntes = true

@@ -11,15 +11,13 @@ extension Color {
 struct ContentView: View {
     @EnvironmentObject var tienda: Tienda
     var body: some View {
-        Group {
-            if tienda.conectado {
-                NavigationStack(path: $tienda.ruta) { InicioView() }
-            } else {
-                Bienvenida()
-            }
-        }
-        .fullScreenCover(item: $tienda.enCurso) { e in
-            EnVivoView(e: e).environmentObject(tienda)
+        // Con un entreno en marcha, el entreno ocupa la app (sin la X de cerrar: se termina desde Controles)
+        if let e = tienda.enCurso {
+            EnVivoView(e: e)
+        } else if tienda.conectado {
+            NavigationStack(path: $tienda.ruta) { InicioView() }
+        } else {
+            Bienvenida()
         }
     }
 }
