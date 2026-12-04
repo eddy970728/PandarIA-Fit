@@ -309,6 +309,8 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     } catch (e) { f.errores.add(`día ${dia}: ${String(e && (e.stack || e)).slice(0, 300)}`); }
     erroresDe(`día ${dia}`);
     if (dia % 4 === 3) a.purgar();
+    if (process.env.DBGSNAP && process.env.DBGSNAP.split(',').includes(String(dia))) { a.purgar(); globalThis.gc && globalThis.gc(); (await import('node:v8')).writeHeapSnapshot('/tmp/snap-'+dia+'.heapsnapshot'); console.log('SNAP', dia); if (dia === Math.max(...process.env.DBGSNAP.split(',').map(Number))) process.exit(0); }
+    if (process.env.DBGMEM && dia % 5 === 0) { try{ console.log('MEM', dia, Math.round(process.memoryUsage().heapUsed/1048576), 'MB', a.ev(`JSON.stringify({s:S.sessions.length,ly:LAYERS.length,md:MODALS.length,dom:document.getElementsByTagName('*').length,ls:JSON.stringify(S).length})`)); }catch(e){ console.log('MEM', dia, 'x', String(e).slice(0,80)); } }
   }
   const fin = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, kb:Math.round(usoDatos().c/1024), pct:usoDatos().pct, racha:streakWeeks(), ayunos:(nut().fast.history||[]).length})`));
   if (fin.pct > 60) f.datos.add(`datos al ${fin.pct} % del límite tras 2 años`);
