@@ -5,6 +5,8 @@ name: Prueba visual de Liquid Glass (simulador de iPhone)
 # Al final intenta además toques y deslizamientos reales con el dedo simulado (idb). No firma ni sube nada a Apple.
 on:
   workflow_dispatch:
+  push:
+    branches: [ios-liquid-glass]   # se lanza solo en la rama de prueba de Liquid Glass
 
 permissions:
   contents: read
