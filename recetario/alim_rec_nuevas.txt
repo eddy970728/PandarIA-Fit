@@ -82,6 +82,37 @@ AR103|Dulce de naranjas con manzana|mermelada de naranja, limón y manzana|dulce
 AR104|Masa dulce para tarta|masa sablée casera|dulce|8|01001:100,01123:100,19335:200,20027:130,20081:240,18369:8|1 porción:97
 AR105|Dulce tres cítricos|mermelada de naranja, pomelo y mandarina|dulce|160|09200:2100,09112:1400,09218:700,19335:3000|1 porción:45
 AR107|Fatay|sfiha, empanada árabe abierta|preparado|30|23562:1000,11282:700,02025:1,02047:12,20081:800,04002:7|1 porción:84
+AR108|Fideos rellenos|arrollados de pasta rellenos de carne y jamón|preparado|12|20081:1000,01123:600,02047:20,04060:27,23611:1000,11282:1000,11124:80,11821:150,11215:12,06931:1040,07029:300,01026:300,01032:50|1 porción:465
+AR109|Flan casero|flan de huevo|dulce|8|01077:1030,01123:400,19335:125|1 porción:194
+AR110|Galletitas de manteca|galletas caseras|dulce|20|20081:250,19335:125,01001:125,01123:50|1 porción:28
+AR111|Gulasch|gulasch húngaro de las colonias|preparado|4|01001:60,11282:500,23611:750,11529:240,11260:150,02028:2,11215:3,02004:1,14096:200,06008:240,01053:60,02047:5|1 porción:553
+AR112|Jugo de manzana, apio y jengibre|jugo verde|bebida|2|11143:80,09152:30,11216:5,09003:540,14411:240|1 porción:448
+AR114|Knödel de ciruela|knodel dulces de papa|dulce|8|11352:450,20081:500,09279:400,19335:38,02010:10|1 porción:175
+AR115|Lemon pie de la abuela|tarta de limón con merengue|dulce|10|20081:224,18369:6,20027:100,19335:255,01001:200,01125:34,01077:45,09152:45,01123:100,01124:99|1 porción:111
+AR116|Malfatti de espinaca|ñoquis de ricota y espinaca|preparado|3|01036:100,20081:100,01032:30,11457:600,01123:100,02047:3|1 porción:311
+AR117|Masa para tarta casera|masa de tarta con manteca|preparado|8|20081:250,18369:6,01001:50,01123:50,02047:3|1 porción:45
+AR118|Masitas Divonne|masitas de manteca|dulce|20|01001:100,19335:200,01123:100,20081:400,18369:10|1 porción:40
+AR121|Milhojas de papas|papas gratinadas en capas|preparado|4|11352:800,01123:175,01077:250,01053:30,02047:4|1 porción:315
+AR122|Muffins caseros|muffins de vainilla|dulce|8|01077:245,20081:120,18369:20,02047:4,19335:100,01123:100,01001:14|1 porción:75
+AR123|Niños envueltos|hojas de repollo rellenas de carne y arroz|preparado|6|11109:300,23562:750,20045:300,11529:600,11282:450,02047:6|1 porción:401
+AR124|Nuditos fritos|nudos de masa frita|dulce|6|20081:240,18369:8,01123:100,19335:45,14096:30,04060:40|1 porción:77
+AR126|Pancitos fritos de mami|tortitas dulces fritas|dulce|12|19335:200,20081:360,01123:225,18369:20,01077:120,04002:60|1 porción:82
+AR127|Pan de miel|budín de miel|dulce|14|19296:500,20081:500,18369:12,01001:100,02010:2|1 porción:80
+AR128|Pan de queso en budinera|budín salado de queso|preparado|10|01001:100,20081:200,18369:20,01123:50,01077:120,02047:5,01032:120,01026:100|1 porción:72
+AR129|Papas con salsa norteña|papas rellenas de crema de choclo|preparado|4|11172:300,11282:150,01001:25,11821:150,11529:120,11352:500,20081:8,11297:5,01123:100,02047:4|1 porción:340
+AR130|Pastel de acelga y queso|budín de acelga con ricota|preparado|8|11147:1000,01001:100,01125:68,01036:250,01053:240,20081:120,20027:32,18079:14,01032:100,02047:5|1 porción:241
+AR131|Pastel de carne con mostaza y queso|pastel de carne diferente|preparado|4|23611:600,11352:750,11124:60,11282:200,02046:30,01026:160,02047:5|1 porción:451
+AR133|Pastelitos chalitas|pastelitos fritos en almíbar|dulce|10|20081:500,01123:250,04060:27,02047:2,04002:60,19335:200|1 porción:104
+AR135|Pastelitos de lluvia|masitas fritas anudadas|dulce|6|20081:180,18369:3,19335:45,01123:100,01077:50,04060:30|1 porción:68
+AR136|Patitas de chancho|facturas de levadura|dulce|25|18376:17,01001:50,19335:90,20081:1000,01123:150,01077:100|1 porción:56
+AR137|Pechugas al limón con papas rústicas|pollo a la crema de limón|preparado|6|05062:1500,01001:50,09152:60,01053:200,14106:100,11352:2000,11215:18,04060:14,02047:6|1 porción:658
+AR139|Pezuñas de la abuela Nilda|bizcochos de grasa azucarados|dulce|10|20081:480,18369:3,04002:13,19335:60|1 porción:56
+AR140|Pierogi|empanaditas polacas de papa y ricota|preparado|6|20081:500,04060:55,01123:50,02047:10,11352:500,01036:200,11282:150|1 porción:244
+AR141|Pizzelas|galletas italianas de plancha|dulce|40|04002:150,19335:62,01123:300,20081:1000,14106:100|1 porción:40
+AR142|Mbaipy de choclo|polenta de choclo rallado|preparado|10|11167:4500,11282:150,01228:200,19296:30,04060:15|1 porción:490
+AR143|Pollo a la vinagreta|pollo desmenuzado en escabeche frío|preparado|4|05094:600,09195:150,11937:200,11821:150,11297:10,11215:6,04060:30,02053:30,02047:4|1 porción:295
+AR145|Postre de limón|espuma de limón|dulce|6|09152:50,20027:32,19335:90,01124:33|1 porción:34
+AR146|Pulpo a la gallega|pulpo con papas y pimentón|preparado|4|15230:1500,11352:450,04053:108,02028:3,02047:5|1 porción:516
 BR101|Feijoada|feijoada completa,feijoada brasileña|preparado|8|16015:800,10860:100,07019:150,10089:200,13023:150,11282:100,11215:10,04044:20,02004:1,02047:4|1 porción:192
 BR102|Brigadeiro|brigadeiros,negrinho|dulce|20|01095:395,19165:20,01001:15,19080:40|1 porción:24
 BR103|Moqueca de pescado|moqueca de peixe,moqueca baiana,moqueca capixaba|preparado|6|15034:700,12118:400,11529:300,11282:150,11821:100,11333:100,11165:15,09159:30,04053:30,02047:6|1 porción:305

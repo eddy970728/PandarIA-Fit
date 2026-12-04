@@ -266,4 +266,8 @@ COMP = {
      fuente='ARGENFOODS (Universidad Nacional de Luján), armado fresco crudo, músculo dorsal (sodio estimado).'),
  'tapas para empanadas': dict(cat='harina', k=300, p=7.5, c=50, g=7.5, f=2, az=1, na=500, est=True,
      fuente='Estimado de etiquetas argentinas de tapas para empanadas al horno (harina de trigo, grasa, sal); unos 35 g por tapa. Varía por marca.'),
+ 'osobuco (carne sin hueso)': dict(cat='carne', k=172, p=20.0, c=0, g=9.6, f=0, az=0, na=60, est=True,
+     fuente='USDA FoodData Central «Beef, shank crosscuts, separable lean and fat, raw» (valores aproximados).'),
+ 'quinotos': dict(cat='fruta', k=71, p=1.9, c=15.9, g=0.9, f=6.5, az=9.4, na=10,
+     fuente='USDA FoodData Central «Kumquats, raw».'),
 }
