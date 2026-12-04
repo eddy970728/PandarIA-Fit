@@ -325,8 +325,9 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
     // ---------- Avisos y menús nativos ----------
 
     private func presenter() -> UIViewController? {
+        // la vista de más arriba que no se esté cerrando (si un aviso se está yendo, no se puede presentar encima de él)
         var vc = bridge?.viewController
-        while let p = vc?.presentedViewController { vc = p }
+        while let p = vc?.presentedViewController, !p.isBeingDismissed { vc = p }
         return vc
     }
 
@@ -372,7 +373,24 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
                 pop.permittedArrowDirections = []
             }
             self.pendingAlert = (ac, call)
+            self.show(ac, call: call, from: vc, tries: 0)
+        }
+    }
+
+    // Si iOS no lo muestra (otro aviso todavía cerrándose), se reintenta; si sigue sin salir, se rechaza y la app
+    // usa su propio aviso, así nunca se queda una pregunta sin mostrar
+    private func show(_ ac: UIAlertController, call: CAPPluginCall, from vc: UIViewController, tries: Int) {
+        if vc.presentedViewController == nil || vc.presentedViewController?.isBeingDismissed == true {
             vc.present(ac, animated: true)
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
+            if ac.presentingViewController != nil || self.pendingAlert?.0 !== ac { return }
+            if tries < 4, let v = self.presenter(), v !== ac {
+                self.show(ac, call: call, from: v, tries: tries + 1)
+            } else {
+                self.pendingAlert = nil
+                call.reject("no se pudo mostrar")
+            }
         }
     }
 

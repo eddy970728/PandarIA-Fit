@@ -74,7 +74,7 @@ jobs:
           xcrun simctl io "$UDID" recordVideo --codec=h264 --force visual/recorrido.mp4 & VID=$!
           sleep 2
           xcrun simctl launch "$UDID" com.pandaria.fit
-          sleep 185
+          sleep 200
           kill -INT $VID; wait $VID || true
           which ffmpeg || brew install ffmpeg >/dev/null
           ffmpeg -loglevel error -i visual/recorrido.mp4 -vf "fps=2,scale=300:-2" -q:v 9 visual/capturas/f%03d.jpg

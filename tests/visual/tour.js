@@ -51,7 +51,12 @@
     [89, 'Descartar el entreno de prueba', () => { S.active = null; save(); render(); }],
     [92, 'Deslizar por toda la barra y soltar en Mi PandarIA o Historial', () => G().debugDrag({from: 0, to: 2, release: true, step: 0.6})],
     [97, 'Volver a Rutinas', () => G().debugTap({index: 0})],
-    [100, 'FIN DEL RECORRIDO', () => {}]
+    [100, 'Menú nativo otra vez (¿sale al instante?)', () => A.setRestDef()],
+    [104, 'Contestar menú: Cancelar', () => G().debugAnswer({index: 99})],
+    [107, 'Menú con «Eliminar» que abre un aviso al elegirlo', () => sheet('Rutina de prueba', [{label: 'Eliminar', danger: true, fn: () => confirmBox({title: '¿Eliminar rutina de prueba?', text: 'Es solo una prueba.', okText: 'Eliminar', danger: true, ok: () => marca('ERROR: se eliminó')})}])],
+    [110, 'Elegir «Eliminar»: debe salir el aviso enseguida', () => G().debugAnswer({index: 0})],
+    [114, 'Contestar aviso: Cancelar', () => G().debugAnswer({index: 1})],
+    [117, 'FIN DEL RECORRIDO', () => {}]
   ];
   const go = () => {
     if (!listo()) return setTimeout(go, 200);

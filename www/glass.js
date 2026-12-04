@@ -7,8 +7,8 @@
   const IOS = true;
   // Al arrancar, en iOS 26+ se esconde ya la barra HTML para que no se vean dos barras un instante mientras sale la nativa;
   // si al final no hay vidrio (sin complemento o iOS anterior), se vuelve a mostrar
-  const v = (navigator.userAgent.match(/OS (\d+)_/) || [])[1];
-  const ESPERA = +v >= 26; if (ESPERA) document.documentElement.classList.add('glass-wait');
+  // (no se mira la versión en el userAgent: iOS 26 dice «18_6» ahí; info() del complemento lo resuelve en milisegundos)
+  const ESPERA = true; if (ESPERA) document.documentElement.classList.add('glass-wait');
   const finEspera = () => document.documentElement.classList.remove('glass-wait');
   if (ESPERA) setTimeout(() => { if (!window.PF_GLASS) finEspera(); }, 4000);
   const P = name => (C.Plugins && C.Plugins[name]) || (C.registerPlugin ? C.registerPlugin(name) : null);

@@ -43,6 +43,7 @@ const diag = w => w.eval(`JSON.stringify({m:MODALS.length,l:LAYERS.map(x=>x.t),t
 
 // 1) iPhone con iOS 26: barra nativa
 { const {w, G, errs, ult} = await app('ios', true, 'es');
+  ok('iOS 26: al activarse se quita glass-wait (no quedan dos barras ni ninguna)', !w.document.documentElement.classList.contains('glass-wait'));
   ok('iOS 26: se registra el plugin y se activa Liquid Glass (clase glass-ios)', G.registrado && w.document.documentElement.classList.contains('glass-ios') && w.PF_GLASS === true);
   const css = [...w.document.querySelectorAll('style')].map(x => x.textContent).join('');
   ok('La barra HTML queda invisible y sin responder a toques (pero sigue en su sitio)', /html\.glass-ios #nav\{opacity:0/.test(css) && /html\.glass-ios #nav button\{pointer-events:none\}/.test(css));
@@ -151,6 +152,7 @@ for (const lang of ['es', 'en', 'pt']){
 // 9) iPhone con iOS anterior a 26: nada cambia
 { const {w, G, errs} = await app('ios', false, 'es'); await sync(w);
   ok('iOS < 26: no se activa (sin clase, sin barra nativa)', !w.document.documentElement.classList.contains('glass-ios') && !G.bars.length);
+  ok('iOS < 26: la barra de la app vuelve a verse (se quita glass-wait)', !w.document.documentElement.classList.contains('glass-wait'));
   w.eval(`confirmBox({title:'Hola',text:'x',ok:()=>{}})`); await espera(60);
   ok('iOS < 26: los avisos siguen siendo los de la app', !G.alerts.length && w.eval('MODALS.length') === 1);
   ok('iOS < 26: sin errores', !errs.length, errs.join(' | ')); }
@@ -161,6 +163,7 @@ for (const lang of ['es', 'en', 'pt']){
 // 11) el plugin nativo: archivos y registro
 const sw = leer('plugins/pandaria-glass/ios/Sources/PFGlassPlugin/PFGlassPlugin.swift'), pj = JSON.parse(leer('package.json')), pod = leer('plugins/pandaria-glass/PandariaGlass.podspec');
 ok('Plugin nativo: clase @objc(PFGlassPlugin), jsName PFGlass y sus 5 métodos', /@objc\(PFGlassPlugin\)/.test(sw) && /jsName = "PFGlass"/.test(sw) && ['info', 'setBar', 'setBarVisible', 'alert', 'actions'].every(m => sw.includes(`CAPPluginMethod(name: "${m}"`)));
+ok('Plugin nativo: si un aviso no llega a salir, reintenta y si no la app usa el suyo (nunca queda una pregunta sin mostrar)', /isBeingDismissed/.test(sw) && /call\.reject\("no se pudo mostrar"\)/.test(sw));
 ok('Plugin nativo: usa el vidrio real de Apple (UIGlassEffect) solo con iOS 26 y avisos UIAlertController', /UIGlassEffect\(\)/.test(sw) && /#available\(iOS 26\.0, \*\)/.test(sw) && /UIAlertController/.test(sw));
 ok('Plugin nativo: en iPad el menú es un aviso centrado (no un globo que se cierra sin respuesta)', /userInterfaceIdiom == \.pad \? \.alert : \.actionSheet/.test(sw) && /popoverPresentationController/.test(sw));
 ok('Plugin instalado como paquete local (Capacitor lo añade solo al proyecto de iPhone)', pj.dependencies['pandaria-glass'] === 'file:plugins/pandaria-glass' && /s\.name = 'PandariaGlass'/.test(pod));
