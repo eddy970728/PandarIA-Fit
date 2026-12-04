@@ -64,6 +64,8 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     // entrenos que el usuario simulado intentó borrar (toque al azar en «Eliminar entreno»): si faltan al final, no cuentan como pérdida
     x.w.__borrado = id => borrados.add(id); x.ev(`(()=>{ const o=A.delSession; A.delSession=id=>{ window.__borrado(id); return o(id); }; const l=A.lpBorrar; A.lpBorrar=()=>{ (LP_SEL?[...LP_SEL]:[]).filter(k=>k.indexOf('s:')===0).forEach(k=>window.__borrado(k.slice(2))); return l(); }; })()`); return x; }; // 1.12: «Limpiar datos de prueba» también es un borrado del usuario
   let a = await abrir({}, T0);
+  // GLASS=1: cuántas veces se usó la barra, los avisos y los menús nativos simulados (prueba de que el modo vidrio estaba activo)
+  const gl = { barras: 0, visibles: 0, avisos: 0, menus: 0 }; const sumaGlass = () => { const g = a.w.__GLASS; if (g) for (const k in gl) gl[k] += g[k]; };
   const misIds = [];
   const raro = donde => { const t = a.texto(); const m = t.match(RAROS); if (m) f.raros.add(`${donde}: «${t.slice(Math.max(0, m.index - 50), m.index + 30).replace(/\s+/g, ' ').trim()}»`);
     const c = t.match(CULPA); if (c) f.identidad.add(`${donde}: «${t.slice(Math.max(0, c.index - 50), c.index + 30).replace(/\s+/g, ' ').trim()}»`); };
@@ -300,7 +302,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
       if (dia % REAB === REAB - 1) {
         const antes = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, rut:S.routines.length, dia:Object.values(nd().diario).filter(x=>x&&x.length).length})`)); const kAntes = JSON.parse(a.ev(`JSON.stringify(Object.entries(nd().diario).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length))`));
         a.ev(`save(true)`); const storage = {}; for (let k = 0; k < a.w.localStorage.length; k++) { const key = a.w.localStorage.key(k); storage[key] = a.w.localStorage.getItem(key); }
-        const tt = a.w.__T; if (process.env.DBGK) console.log('LS tiene', process.env.DBGK, JSON.parse(storage['pandaria-fit-v1']||'{}').nutri?.diario?.[process.env.DBGK]?.length, 'mem', a.ev(`(nd().diario['${process.env.DBGK}']||[]).length`), 'pend', a.pendientes()); a.cerrar(); a = await abrir(storage, tt + 6 * H); f.reaperturas++;
+        const tt = a.w.__T; if (process.env.DBGK) console.log('LS tiene', process.env.DBGK, JSON.parse(storage['pandaria-fit-v1']||'{}').nutri?.diario?.[process.env.DBGK]?.length, 'mem', a.ev(`(nd().diario['${process.env.DBGK}']||[]).length`), 'pend', a.pendientes()); sumaGlass(); a.cerrar(); a = await abrir(storage, tt + 6 * H); f.reaperturas++;
         a.ev(`window.isPremium=()=>${st.premium}; MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers(); render();`);
         const desp = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, rut:S.routines.length, dia:Object.values(nd().diario).filter(x=>x&&x.length).length})`));
         if (JSON.stringify(antes) !== JSON.stringify(desp)) { const kD = JSON.parse(a.ev(`JSON.stringify(Object.entries(nd().diario).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length))`)); f.datos.add(`al reabrir cambió: ${JSON.stringify(antes)} → ${JSON.stringify(desp)} · perdidos ${kAntes.filter(k=>!kD.includes(k)).join(',')} · nuevos ${kD.filter(k=>!kAntes.includes(k)).join(',')} · hoy ${a.ev('dayKey()')}`); }
@@ -324,8 +326,9 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     const o={ejercicios:0,suben:0,igual:0,bajan:0}; Object.values(m).filter(v=>v.length>=10).forEach(v=>{ const a=v.slice(0,5).reduce((x,y)=>x+y,0)/5, b=v.slice(-5).reduce((x,y)=>x+y,0)/5; o.ejercicios++; if (b>a*1.03) o.suben++; else if (b<a*0.97) o.bajan++; else o.igual++; }); return o; })())`));
   const lento = Object.fromEntries(Object.entries(f.lento).map(([k, v]) => [k, { primero: v[0] ? v[0][1] : 0, ultimo: v.length ? v[v.length - 1][1] : 0, max: Math.max(0, ...v.map(x => x[1])) }]));
   const res = { guiadas: nGui, ia, prem: !!p.premium, p: desc(p), errores: [...f.errores], raros: [...f.raros], ciencia: [...f.ciencia], identidad: [...f.identidad], datos: [...f.datos], lento, fin, reaperturas: f.reaperturas, toques: f.toques, intentos, s: Math.round((Date.now() - t0) / 1000) };
+  sumaGlass(); if (a.w.__GLASS) res.glass = gl;
   fs.appendFileSync(OUT, JSON.stringify(res) + '\n');
-  console.log(`${res.p}: ${res.errores.length} err · ${res.raros.length} raros · ${res.ciencia.length} ciencia · ${res.identidad.length} ident · ${res.datos.length} datos · ${fin.ses} entrenos · ${fin.kb} KB · ${res.s} s`);
+  console.log(`${res.p}: ${res.errores.length} err · ${res.raros.length} raros · ${res.ciencia.length} ciencia · ${res.identidad.length} ident · ${res.datos.length} datos · ${fin.ses} entrenos · ${fin.kb} KB · ${res.s} s${res.glass ? ` · vidrio: ${gl.visibles} barras, ${gl.avisos} avisos, ${gl.menus} menús` : ''}`);
   a.cerrar();
 }
 process.exit(0);

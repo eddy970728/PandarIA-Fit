@@ -1,0 +1,9 @@
+{
+  "name": "pandaria-glass",
+  "version": "1.0.0",
+  "description": "PandarIA Fit: barra de pestañas y avisos nativos de iOS con Liquid Glass (iOS 26+)",
+  "license": "UNLICENSED",
+  "author": "LunaDoggyBru Studios",
+  "main": "index.js",
+  "capacitor": { "ios": { "src": "ios" } }
+}

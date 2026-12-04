@@ -19,7 +19,11 @@ function htmlIos() {
 export const IOS = process.env.PLAT === 'ios';
 const FUENTE = IOS ? htmlIos() : null;
 // como en la versión web: la app y después premium.js (candados, pagos y licencias)
-const HTML = (FUENTE ? FUENTE.idx : fs.readFileSync(new URL('../../www/index.html', import.meta.url), 'utf8')).replace(/<\/body>(?![\s\S]*<\/body>)/, () => `<script>${FUENTE ? FUENTE.pre : fs.readFileSync(new URL('../../www/premium.js', import.meta.url), 'utf8')}</script></body>`);
+// Rama ios-liquid-glass · GLASS=1 (con PLAT=ios): carga también www/glass.js con un complemento PFGlass simulado,
+// para comprobar que con la barra y los avisos nativos todo lo demás sigue funcionando igual
+export const GLASS = IOS && process.env.GLASS === '1';
+const GLASS_JS = GLASS ? fs.readFileSync(new URL('../../www/glass.js', import.meta.url), 'utf8') : '';
+const HTML = (FUENTE ? FUENTE.idx : fs.readFileSync(new URL('../../www/index.html', import.meta.url), 'utf8')).replace(/<\/body>(?![\s\S]*<\/body>)/, () => `<script>${FUENTE ? FUENTE.pre : fs.readFileSync(new URL('../../www/premium.js', import.meta.url), 'utf8')}</script>${GLASS ? `<script>${GLASS_JS}</script>` : ''}</body>`);
 
 export function rng(seed) { let s = seed >>> 0 || 1; return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -33,7 +37,29 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}
     beforeParse(w) {
       w.PF_REGION = 'ES'; // 1.9.2: unidades métricas en las pruebas, aunque el navegador simulado sea de EE. UU.
       w.open = () => null;
-      if (IOS) { w.PF_IOS = true; w.Capacitor = { getPlatform: () => 'ios', isNativePlatform: () => false, Plugins: {} }; } // en el móvil abre la tienda; jsdom no lo implementa
+      if (IOS) { w.PF_IOS = true; w.Capacitor = { getPlatform: () => 'ios', isNativePlatform: () => false, Plugins: {} }; }
+      if (GLASS) {
+        // complemento nativo simulado: barra (comprueba que nunca se muestre con algo encima), avisos (botón principal, como .btn.pri)
+        // y menús (una opción al azar, a veces Cancelar)
+        w.__GLASS = { barras: 0, visibles: 0, avisos: 0, menus: 0, ult: null };
+        const PF = {
+          info: async () => ({ glass: true, os: '26.1', barHeight: 62 }),
+          setBar: async o => { w.__GLASS.barras++; w.__GLASS.ult = o;
+            if (o.visible) { w.__GLASS.visibles++; try { if (w.eval('MODALS.length||LAYERS.length')) errores.push('glass: barra nativa visible con una ventana o pantalla encima'); } catch (e) {} }
+            const ids = [...w.document.querySelectorAll('#nav button[data-v]')].map(b => b.dataset.v).join();
+            if (o.items.map(i => i.id).join() !== ids) errores.push('glass: pestañas nativas distintas de las de la app');
+            if (o.items.some(i => !i.title || !i.symbol)) errores.push('glass: pestaña sin texto o sin símbolo');
+            return { shown: o.visible }; },
+          setBarVisible: async () => ({}),
+          alert: async o => { w.__GLASS.avisos++; if (!o.title || !o.buttons || o.buttons.length < 2) errores.push('glass: aviso sin título o sin botones'); return { index: 0 }; },
+          actions: async o => { w.__GLASS.menus++; const n = (o.buttons || []).length; if (!n || o.buttons[n - 1].style !== 'cancel') errores.push('glass: menú sin Cancelar al final'); return { index: Math.floor(w.Math.random() * n) }; },
+          addListener: () => ({ remove() {} })
+        };
+        w.Capacitor.Plugins.PFGlass = PF;
+        const Rect = w.Element.prototype.getBoundingClientRect;
+        w.Element.prototype.getBoundingClientRect = function () { return this.id === 'nav' ? { left: 0, top: 760, width: 400, height: 80, right: 400, bottom: 840, x: 0, y: 760 } : Rect.call(this); };
+        w.document.elementFromPoint = () => { const d = w.document; return d.querySelector('#modals .scrim:last-child') || d.querySelector('#layers .layer:last-child') || d.getElementById('nav'); };
+      } // en el móvil abre la tienda; jsdom no lo implementa
       w.__T = t0;
       // 1.11: jsdom no reproduce audio; el reproductor de música de la app recibe un audio de mentira que avisa de play/pausa
       w.HTMLMediaElement.prototype.play = function () { this.__p = true; this.dispatchEvent(new w.Event('play')); return Promise.resolve(); };
