@@ -1236,84 +1236,6 @@
   };
 
   // Arranque de las fases 3 a 7
-  /* ---------- Liquid Glass nativo (rama ios-liquid-glass · solo iPhone con iOS 26 o posterior) ----------
-     La barra de pestañas pasa a ser una barra flotante nativa de vidrio (UIGlassEffect) y los avisos de confirmar
-     y los menús sencillos pasan a avisos y hojas nativas de iOS (UIAlertController), que en iOS 26 salen con Liquid Glass.
-     La barra HTML sigue debajo, invisible: la nativa solo se muestra cuando la HTML estaría a la vista
-     (ni pantallas encima, ni ventanas, ni el entreno a pantalla completa), y al tocar una pestaña nativa
-     se pulsa la pestaña HTML, así que toda la lógica de siempre se mantiene. En iOS anteriores no cambia nada. */
-  const GL = IOS ? P('PFGlass') : null;
-  const GL_SYM = {rutinas:'dumbbell.fill', nutricion:'leaf.fill', historial:'clock.arrow.circlepath', ajustes:'gearshape.fill', mipandaria:'trophy.fill'};
-  let glassUlt = '', glassPend = false, glassAccent = '#ff7a1a';
-  const glassHex = () => { try{ const d = document.createElement('span'); d.style.color = 'var(--act)'; document.body.appendChild(d);
-    const m = getComputedStyle(d).color.match(/\d+/g); d.remove(); if (m && m.length >= 3) return '#' + m.slice(0, 3).map(n => (+n).toString(16).padStart(2, '0')).join(''); }catch(e){} return '#ff7a1a'; };
-  // ¿Se vería la barra HTML? Se mira qué hay encima de ella: si lo de arriba es la propia barra, no hay nada tapándola.
-  function glassNavVisible(){
-    const nav = document.getElementById('nav'); if (!nav || !nav.querySelector('button')) return false;
-    if (typeof LAYERS !== 'undefined' && LAYERS.length) return false;
-    if (typeof MODALS !== 'undefined' && MODALS.length) return false;
-    const r = nav.getBoundingClientRect(); if (!r.width || !r.height) return false;
-    if (getComputedStyle(nav).display === 'none') return false;
-    if (document.elementFromPoint){ const el = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(20, r.height / 2)); if (el && !nav.contains(el)) return false; }
-    return true;
-  }
-  function glassItems(){
-    return [...document.querySelectorAll('#nav button[data-v]')].map(b => {
-      const id = b.dataset.v, nl = b.querySelector('.nl');
-      const locked = id === 'mipandaria' && typeof mpS === 'function' && !mpS().unl;
-      return {id, title: (nl ? nl.textContent : id).trim(), symbol: locked ? 'lock.fill' : (GL_SYM[id] || 'circle'), dot: !!b.querySelector('.dot')};
-    });
-  }
-  function glassSync(){
-    glassPend = false;
-    if (!window.PF_GLASS) return;
-    const on = document.querySelector('#nav button.on'), items = glassItems();
-    const st = {items, selected: on ? on.dataset.v : '', accent: glassAccent, visible: glassNavVisible()};
-    const k = JSON.stringify(st); if (k === glassUlt) return; glassUlt = k;
-    window.PF_GLASS_ESTADO = st;
-    safe(() => GL.setBar(st));
-  }
-  const glassPedir = () => { if (glassPend) return; glassPend = true; (window.requestAnimationFrame || setTimeout)(glassSync); };
-  window.PF_glassSync = () => { glassUlt = ''; glassSync(); };
-  async function glassInit(){
-    if (!GL || !GL.info) return;
-    let r = null; try{ r = await GL.info(); }catch(e){ return; }
-    if (!r || !r.glass) return;
-    window.PF_GLASS = true; document.documentElement.classList.add('glass-ios');
-    glassAccent = glassHex();
-    safe(() => GL.addListener('barTap', e => { const b = document.querySelector(`#nav button[data-v="${e && e.id}"]`); if (b) b.click(); glassPedir(); }));
-    try{ new MutationObserver(glassPedir).observe(document.getElementById('app') || document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style']});
-      new MutationObserver(() => { glassAccent = glassHex(); glassPedir(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['class', 'data-theme', 'style']}); }catch(e){}
-    window.addEventListener('resize', glassPedir);
-    setInterval(glassPedir, 1500);
-    // Avisos nativos: solo los de texto simple (sin campos, listas ni enlaces); los demás siguen siendo los de la app
-    const conf0 = window.confirmBox, sheet0 = window.sheet;
-    // texto plano y traducido (la app traduce el HTML al pintarlo; aquí se traduce antes de mandarlo a iOS)
-    const plano = t => { const d = document.createElement('div'); d.innerHTML = String(t || ''); const x = d.textContent.replace(/[ \t]+\n/g, '\n').trim();
-      const tr1 = l => { try{ return typeof trS === 'function' ? trS(l) : l; }catch(e){ return l; } };
-      // la marca de opción elegida («  ✓») se separa para traducir el texto y se vuelve a poner
-      return x.split('\n').map(l => { const m = l.match(/^(.*?)(\s*✓)$/); return m ? tr1(m[1]) + m[2] : tr1(l); }).join('\n'); };
-    window.confirmBox = function(o){
-      o = o || {};
-      if (o.extra || o.html || /<(?!br\s*\/?>)[a-z]/i.test(String(o.text || ''))) return conf0(o);
-      // si «no» hace algo (no es solo cerrar), es un botón normal; si no, es el de cancelar
-      const botones = [{title: plano(o.okText || tx('Aceptar', 'OK', {pt: 'Aceitar'})), style: o.danger ? 'destructive' : 'default'}, {title: plano(o.noText || tx('Cancelar', 'Cancel', {pt: 'Cancelar'})), style: o.no ? 'default' : 'cancel'}];
-      GL.alert({title: plano(o.title), message: plano(String(o.text || '').replace(/<br\s*\/?>/gi, '\n')), buttons: botones}).then(r => {
-        setTimeout(() => { try{ if (r && r.index === 0){ o.ok && o.ok(); } else if (o.no) o.no(); }catch(e){} glassPedir(); }, 30);
-      }).catch(() => conf0(o));
-    };
-    window.sheet = function(title, items){
-      const L = (items || []).filter(it => !it.sep);
-      if (!L.length || L.some(it => it.head || it.desc || it.right || typeof it.fn !== 'function' || !it.label)) return sheet0(title, items);
-      const botones = L.map(it => ({title: plano(it.label), style: it.danger ? 'destructive' : 'default'})).concat([{title: tx('Cancelar', 'Cancel', {pt: 'Cancelar'}), style: 'cancel'}]);
-      GL.actions({title: plano(title || ''), buttons: botones}).then(r => {
-        const it = r && L[r.index]; setTimeout(() => { try{ it && it.fn(); }catch(e){} glassPedir(); }, 30);
-      }).catch(() => sheet0(title, items));
-    };
-    glassSync();
-  }
-  window.PF_glassInit = glassInit;
-
   function init2(){
     if (PN) PN.addListener('nativeAction', onNativeAction);
     if (App){
@@ -1341,7 +1263,6 @@
     if (S.active) keepAwake();
     setupNotif();
     init2();
-    glassInit();
     setTimeout(() => safe(() => Splash.hide({fadeOutDuration: 250})), 150);
     if (sessionStorage.getItem('pf-restored')){ sessionStorage.removeItem('pf-restored'); setTimeout(() => toast('Recuperamos tus datos de la copia interna'), 800); }
     setTimeout(writeBackup, 4000);

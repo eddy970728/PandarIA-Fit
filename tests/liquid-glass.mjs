@@ -4,7 +4,7 @@
 import { JSDOM, VirtualConsole } from 'jsdom';
 import fs from 'node:fs';
 const leer = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const html = leer('www/index.html'), nat = leer('www/native.js');
+const html = leer('www/index.html'), nat = leer('www/native.js'), gla = leer('www/glass.js');
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const res = []; let mal = 0; const ok = (n, c, x) => { res.push(`${c ? 'OK ' : 'MAL'} ${n}${c ? '' : ' · ' + (x || '')}`); if (!c) mal++; };
 
@@ -31,7 +31,7 @@ async function app(plataforma, glass, lang){
   // jsdom no calcula posiciones: la barra HTML mide 400×80 abajo y lo que hay encima es lo último abierto
   w.eval(`(()=>{ const nv=()=>document.getElementById('nav'); Element.prototype.getBoundingClientRect=function(){ return this.id==='nav'?{left:0,top:760,width:400,height:80,right:400,bottom:840}:{left:0,top:0,width:0,height:0,right:0,bottom:0}; };
     document.elementFromPoint=()=>{ const sc=document.querySelector('#modals .scrim:last-child'); if (sc) return sc; const ly=document.querySelector('#layers .layer:last-child'); if (ly) return ly; const tapa=document.getElementById('tapaPrueba'); if (tapa) return tapa; return nv(); }; })()`);
-  try{ w.eval(nat); }catch(e){ errs.push('native ' + e.message); }
+  try{ w.eval(nat); w.eval(gla); }catch(e){ errs.push('native ' + e.message); }
   await espera(600); w.eval('MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();'); // sin avisos ni pantallas de arranque encima
   return {w, G, errs, ult: () => G.bars[G.bars.length - 1]};
 }

@@ -15,13 +15,25 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setBar", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setBarVisible", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "alert", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "actions", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "actions", returnType: CAPPluginReturnPromise),
+        // solo para la prueba visual automática (simulador): tocar y deslizar por la barra y contestar avisos sin dedo
+        CAPPluginMethod(name: "debugTap", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "debugDrag", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "debugAnswer", returnType: CAPPluginReturnPromise)
     ]
 
     private var barHost: UIView?
     private var barStack: UIStackView?
     private var barIds: [String] = []
+    private var barButtons: [UIButton] = []
+    private var barTitles: [String] = []
+    private var barPill: UIView?
+    private var barAccent: UIColor = .systemOrange
+    private var selIndex = -1
+    private var dragIndex = -1
     private var barVisible = false
+    private var barSig = ""
+    private var pendingAlert: (UIAlertController, CAPPluginCall)?
     private let barHeight: CGFloat = 62
 
     private func glassOK() -> Bool {
@@ -74,7 +86,17 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
         stack.alignment = .fill
         stack.spacing = 0
         stack.translatesAutoresizingMaskIntoConstraints = false
+        let pill = UIView()
+        pill.isUserInteractionEnabled = false
+        pill.layer.cornerRadius = 25
+        pill.layer.cornerCurve = .continuous
+        pill.alpha = 0
+        fx.contentView.addSubview(pill)
         fx.contentView.addSubview(stack)
+        // deslizar el dedo por la barra: el resaltado sigue al dedo y al soltar se abre esa sección
+        let pan = UIPanGestureRecognizer(target: self, action: #selector(barPan(_:)))
+        pan.maximumNumberOfTouches = 1
+        host.addGestureRecognizer(pan)
 
         root.addSubview(host)
         let g = root.safeAreaLayoutGuide
@@ -97,6 +119,7 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
         ])
         barHost = host
         barStack = stack
+        barPill = pill
         return true
     }
 
@@ -116,21 +139,6 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
         b.accessibilityIdentifier = "pfTab-" + id
         b.accessibilityLabel = title
         b.accessibilityTraits = on ? [.button, .selected] : [.button]
-        if on {
-            let pill = UIView()
-            pill.isUserInteractionEnabled = false
-            pill.backgroundColor = accent.withAlphaComponent(0.16)
-            pill.layer.cornerRadius = 25
-            pill.layer.cornerCurve = .continuous
-            pill.translatesAutoresizingMaskIntoConstraints = false
-            b.insertSubview(pill, at: 0)
-            NSLayoutConstraint.activate([
-                pill.centerXAnchor.constraint(equalTo: b.centerXAnchor),
-                pill.centerYAnchor.constraint(equalTo: b.centerYAnchor),
-                pill.heightAnchor.constraint(equalToConstant: 50),
-                pill.widthAnchor.constraint(equalTo: b.widthAnchor, constant: -4)
-            ])
-        }
         if dot {
             let d = UIView()
             d.isUserInteractionEnabled = false
@@ -146,8 +154,9 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
             ])
         }
         b.addAction(UIAction { [weak self] _ in
+            guard let self = self, let i = self.barIds.firstIndex(of: id) else { return }
             UISelectionFeedbackGenerator().selectionChanged()
-            self?.notifyListeners("barTap", data: ["id": id])
+            self.choose(i)
         }, for: .touchUpInside)
         return b
     }
@@ -161,16 +170,46 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
         DispatchQueue.main.async {
             guard self.ensureBar(), let stack = self.barStack else { call.resolve(["shown": false]); return }
             let accent = self.hexColor(accentHex, UIColor.systemOrange)
+            // mismas pestañas (textos, símbolos, avisos y color): no se rehace la barra, solo se mueve el resaltado
+            let sig = items.map { it -> String in
+                let a = (it["id"] as? String) ?? "", b = (it["title"] as? String) ?? "", c = (it["symbol"] as? String) ?? ""
+                return a + "|" + b + "|" + c + "|" + (((it["dot"] as? Bool) ?? false) ? "1" : "0")
+            }.joined(separator: ";") + "#" + (accentHex ?? "")
+            if sig == self.barSig && !self.barButtons.isEmpty {
+                let i = self.barIds.firstIndex(of: selected) ?? -1
+                if self.dragIndex < 0 {
+                    let cambia = i != self.selIndex
+                    self.selIndex = i
+                    self.tint(i)
+                    self.barHost?.layoutIfNeeded()
+                    self.movePill(to: i, animated: cambia, grow: false)
+                }
+                self.applyVisible(visible, animated: true)
+                call.resolve(["shown": self.barVisible, "height": self.barHeight])
+                return
+            }
+            self.barSig = sig
             stack.arrangedSubviews.forEach { $0.removeFromSuperview() }
             self.barIds = []
+            self.barButtons = []
+            self.barTitles = []
+            self.barAccent = accent
+            self.dragIndex = -1
             for it in items {
                 guard let id = it["id"] as? String else { continue }
                 let title = (it["title"] as? String) ?? id
                 let symbol = (it["symbol"] as? String) ?? "circle"
                 let dot = (it["dot"] as? Bool) ?? false
-                stack.addArrangedSubview(self.makeButton(id: id, title: title, symbol: symbol, on: id == selected, dot: dot, accent: accent))
+                let b = self.makeButton(id: id, title: title, symbol: symbol, on: id == selected, dot: dot, accent: accent)
+                stack.addArrangedSubview(b)
                 self.barIds.append(id)
+                self.barButtons.append(b)
+                self.barTitles.append(title)
             }
+            self.selIndex = self.barIds.firstIndex(of: selected) ?? -1
+            self.barPill?.backgroundColor = accent.withAlphaComponent(0.16)
+            self.barHost?.layoutIfNeeded()
+            self.movePill(to: self.selIndex, animated: false, grow: false)
             self.applyVisible(visible && !self.barIds.isEmpty, animated: true)
             call.resolve(["shown": self.barVisible, "height": self.barHeight])
         }
@@ -193,6 +232,85 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
         } else {
             change()
             host.isHidden = !v
+        }
+    }
+
+    // ---------- Resaltado y deslizar el dedo ----------
+
+    private func tint(_ index: Int) {
+        for (i, b) in barButtons.enumerated() {
+            guard var c = b.configuration else { continue }
+            let on = i == index
+            c.baseForegroundColor = on ? barAccent : UIColor.label.withAlphaComponent(0.72)
+            if i < barTitles.count {
+                var t = AttributedString(barTitles[i])
+                t.font = UIFont.systemFont(ofSize: 10.5, weight: on ? .semibold : .medium)
+                c.attributedTitle = t
+            }
+            b.configuration = c
+            b.accessibilityTraits = on ? [.button, .selected] : [.button]
+        }
+    }
+
+    private func movePill(to index: Int, animated: Bool, grow: Bool) {
+        guard let pill = barPill, let stack = barStack, let content = pill.superview else { return }
+        guard index >= 0, index < barButtons.count else { pill.alpha = 0; return }
+        stack.layoutIfNeeded()
+        let f = stack.convert(barButtons[index].frame, to: content).insetBy(dx: 2, dy: 0)
+        let target = CGRect(x: f.minX, y: (content.bounds.height - 50) / 2, width: f.width, height: 50)
+        let change = {
+            pill.transform = .identity
+            pill.frame = target
+            pill.alpha = 1
+            if grow { pill.transform = CGAffineTransform(scaleX: 1.08, y: 1.08) }
+        }
+        if animated {
+            UIView.animate(withDuration: 0.32, delay: 0, usingSpringWithDamping: 0.78, initialSpringVelocity: 0.4, options: [.beginFromCurrentState, .allowUserInteraction], animations: change)
+        } else { change() }
+    }
+
+    private func indexAt(_ x: CGFloat) -> Int {
+        guard let stack = barStack, !barButtons.isEmpty else { return -1 }
+        let p = stack.convert(CGPoint(x: x, y: 0), from: barHost)
+        let w = stack.bounds.width / CGFloat(barButtons.count)
+        guard w > 0 else { return -1 }
+        return max(0, min(barButtons.count - 1, Int(floor(p.x / w))))
+    }
+
+    private func choose(_ i: Int) {
+        guard i >= 0, i < barIds.count else { return }
+        selIndex = i
+        tint(i)
+        movePill(to: i, animated: true, grow: false)
+        notifyListeners("barTap", data: ["id": barIds[i]])
+    }
+
+    @objc private func barPan(_ g: UIPanGestureRecognizer) {
+        guard let host = barHost, !barButtons.isEmpty else { return }
+        let pt = g.location(in: host)
+        let i = indexAt(pt.x)
+        switch g.state {
+        case .began:
+            dragIndex = i
+            UISelectionFeedbackGenerator().selectionChanged()
+            tint(i)
+            movePill(to: i, animated: true, grow: true)
+        case .changed:
+            if i != dragIndex && i >= 0 {
+                dragIndex = i
+                UISelectionFeedbackGenerator().selectionChanged()
+                tint(i)
+                movePill(to: i, animated: true, grow: true)
+            }
+        case .ended:
+            // al soltar dentro de la barra (o cerca, hasta 60 puntos por encima o por debajo) se abre esa sección
+            let dentro = pt.y > -60 && pt.y < host.bounds.height + 60
+            if dentro && dragIndex >= 0 { choose(dragIndex) } else { tint(selIndex); movePill(to: selIndex, animated: true, grow: false) }
+            dragIndex = -1
+        default:
+            tint(selIndex)
+            movePill(to: selIndex, animated: true, grow: false)
+            dragIndex = -1
         }
     }
 
@@ -241,6 +359,7 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
                 ac.addAction(UIAlertAction(title: (b["title"] as? String) ?? "OK", style: s) { _ in
                     if answered { return }
                     answered = true
+                    self.pendingAlert = nil
                     call.resolve(["index": i])
                 })
             }
@@ -252,7 +371,51 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
                 pop.sourceRect = CGRect(x: vc.view.bounds.midX, y: vc.view.bounds.midY, width: 0, height: 0)
                 pop.permittedArrowDirections = []
             }
+            self.pendingAlert = (ac, call)
             vc.present(ac, animated: true)
+        }
+    }
+
+    // ---------- Prueba visual automática ----------
+
+    @objc func debugTap(_ call: CAPPluginCall) {
+        let i = call.getInt("index") ?? 0
+        DispatchQueue.main.async { UISelectionFeedbackGenerator().selectionChanged(); self.choose(i); call.resolve() }
+    }
+
+    // Recorre la barra como un dedo: de «from» a «to», una pestaña cada «step» segundos; al final suelta (abre) o cancela
+    @objc func debugDrag(_ call: CAPPluginCall) {
+        let from = call.getInt("from") ?? 0, to = call.getInt("to") ?? 0
+        let release = call.getBool("release") ?? true, step = call.getDouble("step") ?? 0.45
+        DispatchQueue.main.async {
+            guard !self.barButtons.isEmpty else { call.resolve(); return }
+            let dir = to >= from ? 1 : -1
+            var seq: [Int] = []
+            var i = from
+            while true { seq.append(i); if i == to { break }; i += dir }
+            for (k, idx) in seq.enumerated() {
+                DispatchQueue.main.asyncAfter(deadline: .now() + step * Double(k)) {
+                    self.dragIndex = idx
+                    UISelectionFeedbackGenerator().selectionChanged()
+                    self.tint(idx)
+                    self.movePill(to: idx, animated: true, grow: true)
+                }
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + step * Double(seq.count) + 0.2) {
+                if release { self.choose(self.dragIndex) } else { self.tint(self.selIndex); self.movePill(to: self.selIndex, animated: true, grow: false) }
+                self.dragIndex = -1
+                call.resolve()
+            }
+        }
+    }
+
+    @objc func debugAnswer(_ call: CAPPluginCall) {
+        let i = call.getInt("index") ?? 0
+        DispatchQueue.main.async {
+            guard let p = self.pendingAlert else { call.resolve(["answered": false]); return }
+            let ac = p.0, pending = p.1
+            self.pendingAlert = nil
+            ac.dismiss(animated: true) { pending.resolve(["index": i]); call.resolve(["answered": true]) }
         }
     }
 }
