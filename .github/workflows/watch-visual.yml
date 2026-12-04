@@ -45,13 +45,6 @@ jobs:
             SYMROOT=$PWD/build-reloj CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=1.13 CURRENT_PROJECT_VERSION=1 build | tail -n 30
           ls build-reloj/Debug-watchsimulator/PandarIAWatch.app
 
-      - name: Compilar la app de iPhone con el reloj dentro (simulador)
-        run: |
-          set -o pipefail
-          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 30
-          ls build/Build/Products/Debug-iphonesimulator/App.app/Watch/
-
       - name: Abrir en un Apple Watch simulado y sacar capturas
         run: |
           xcrun simctl list runtimes | grep -i watch
@@ -65,7 +58,15 @@ jobs:
           xcrun simctl bootstatus "$W" -b
           xcrun simctl list devices | grep "$W"
           xcrun simctl install "$W" build-reloj/Debug-watchsimulator/PandarIAWatch.app
-          xcrun simctl launch "$W" com.pandaria.fit.watchkitapp
           mkdir -p capturas
-          for i in 1 2 3 4; do sleep 2; xcrun simctl io "$W" screenshot capturas/reloj-$i.png >/dev/null; done
+          foto(){ n=$1; shift; xcrun simctl terminate "$W" com.pandaria.fit.watchkitapp >/dev/null 2>&1; sleep 1
+            xcrun simctl launch "$W" com.pandaria.fit.watchkitapp "$@" >/dev/null; sleep ${ESPERA:-4}; xcrun simctl io "$W" screenshot "capturas/$n.png" >/dev/null; }
+          foto 01-sin-iphone
+          foto 02-inicio -demo
+          foto 03-entreno -demo -ir entreno
+          foto 04-rutina -demo -ir rutina
+          foto 05-serie-gratis -demo -empezar
+          ESPERA=2 foto 06-hecha-deshacer -demo -empezar -hecha
+          foto 07-descanso -demo -empezar -descanso
+          foto 08-serie-premium -demo -premium -empezar
           for f in capturas/*.png; do echo "@@IMG $(basename $f) $(base64 -i $f | tr -d '\n')"; done

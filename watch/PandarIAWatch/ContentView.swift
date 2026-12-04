@@ -4,9 +4,28 @@ import SwiftUI
 extension Color {
     static let pfNaranja = Color(red: 1.0, green: 0.478, blue: 0.102)
     static let pfFondo = Color(red: 0.071, green: 0.082, blue: 0.102)
+    static let pfAgua = Color(red: 0.392, green: 0.824, blue: 1.0)
+    static let pfVerde = Color(red: 0.188, green: 0.820, blue: 0.345)
 }
 
 struct ContentView: View {
+    @EnvironmentObject var tienda: Tienda
+    var body: some View {
+        Group {
+            if tienda.conectado {
+                NavigationStack(path: $tienda.ruta) { InicioView() }
+            } else {
+                Bienvenida()
+            }
+        }
+        .fullScreenCover(item: $tienda.enCurso) { e in
+            EnVivoView(e: e).environmentObject(tienda)
+        }
+    }
+}
+
+// Sin datos del iPhone todavía
+struct Bienvenida: View {
     @State private var latido = false
     private var version: String {
         let v = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
@@ -16,28 +35,15 @@ struct ContentView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 8) {
-                Image("Logo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 64, height: 64)
+                Image("Logo").resizable().scaledToFit().frame(width: 64, height: 64)
                     .scaleEffect(latido ? 1.06 : 1.0)
                     .animation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true), value: latido)
                 (Text("PandarIA ").foregroundColor(.white) + Text("Fit").foregroundColor(.pfNaranja))
                     .font(.system(.headline, design: .rounded).weight(.bold))
-                Text("¡Hola! 👋")
-                    .font(.title3.weight(.semibold))
-                Label {
-                    Text("Abre un entreno en tu iPhone")
-                } icon: {
-                    Image(systemName: "iphone.gen3")
-                }
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                Text(version)
-                    .font(.system(size: 10, design: .monospaced))
-                    .foregroundStyle(.tertiary)
-                    .padding(.top, 4)
+                Text("¡Hola! 👋").font(.title3.weight(.semibold))
+                Label("Abre PandarIA en tu iPhone", systemImage: "iphone.gen3")
+                    .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                Text(version).font(.system(size: 10, design: .monospaced)).foregroundStyle(.tertiary).padding(.top, 4)
             }
             .frame(maxWidth: .infinity)
         }
@@ -46,4 +52,120 @@ struct ContentView: View {
     }
 }
 
-#Preview { ContentView() }
+// Lista de secciones: se recorre con la corona y se entra tocando
+struct InicioView: View {
+    @EnvironmentObject var tienda: Tienda
+    var body: some View {
+        List(tienda.secciones) { s in
+            NavigationLink(value: s) {
+                HStack(spacing: 10) {
+                    Image(systemName: s.simbolo).font(.title3).foregroundStyle(color(s)).frame(width: 26)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(s.nombre).font(.headline)
+                        Text(tienda.dato(s)).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+        }
+        .navigationTitle {
+            Text("PandarIA ").foregroundColor(.white) + Text("Fit").foregroundColor(.pfNaranja)
+        }
+        .navigationDestination(for: Seccion.self) { s in
+            switch s {
+            case .entreno: EntrenoView()
+            default: ProximamenteView(seccion: s)
+            }
+        }
+    }
+    func color(_ s: Seccion) -> Color {
+        switch s {
+        case .entreno: return .pfNaranja
+        case .nutricion: return .pfVerde
+        case .agua: return .pfAgua
+        case .ayuno: return .purple
+        case .mipandaria: return .yellow
+        }
+    }
+}
+
+struct ProximamenteView: View {
+    @EnvironmentObject var tienda: Tienda
+    let seccion: Seccion
+    var body: some View {
+        VStack(spacing: 8) {
+            Image(systemName: seccion.simbolo).font(.largeTitle).foregroundStyle(Color.pfNaranja)
+            Text(tienda.dato(seccion)).font(.headline).multilineTextAlignment(.center)
+            Text("Muy pronto en el reloj").font(.footnote).foregroundStyle(.secondary)
+        }
+        .navigationTitle(seccion.nombre)
+    }
+}
+
+// Entreno: el plan de hoy arriba y luego las rutinas
+struct EntrenoView: View {
+    @EnvironmentObject var tienda: Tienda
+    var body: some View {
+        List {
+            if let hoy = tienda.hoy {
+                Section("Plan de hoy") {
+                    NavigationLink(value: hoy) { FilaRutina(r: hoy, destacada: true) }
+                        .listRowBackground(RoundedRectangle(cornerRadius: 14).stroke(Color.pfNaranja, lineWidth: 1.5).background(RoundedRectangle(cornerRadius: 14).fill(Color.white.opacity(0.08))))
+                }
+            }
+            Section("Tus rutinas") {
+                ForEach(tienda.rutinas.filter { $0.id != tienda.hoy?.id }) { r in
+                    NavigationLink(value: r) { FilaRutina(r: r, destacada: false) }
+                }
+            }
+        }
+        .navigationTitle("Entreno")
+        .navigationDestination(for: Rutina.self) { r in RutinaView(r: r) }
+    }
+}
+
+struct FilaRutina: View {
+    let r: Rutina
+    let destacada: Bool
+    var body: some View {
+        HStack(spacing: 8) {
+            if destacada { Image(systemName: "play.fill").foregroundStyle(Color.pfNaranja) }
+            VStack(alignment: .leading, spacing: 1) {
+                Text(r.nombre).font(.headline).lineLimit(2)
+                Text(destacada ? "\(r.ejercicios.count) ejercicios · \(r.minutos) min" : r.ultima)
+                    .font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 3)
+    }
+}
+
+extension Rutina: Hashable { func hash(into h: inout Hasher) { h.combine(id) } }
+
+// Detalle de la rutina con «Empezar»
+struct RutinaView: View {
+    @EnvironmentObject var tienda: Tienda
+    let r: Rutina
+    var body: some View {
+        List {
+            ForEach(r.ejercicios) { e in
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(e.nombre).font(.headline).lineLimit(2)
+                    Text(e.porTiempo ? "\(e.series.count) × \(textoTiempo(e.series.first?.reps ?? 0))"
+                         : "\(e.series.count) × \(e.series.first?.reps ?? 0)" + ((e.series.first?.kg ?? 0) > 0 ? " · \(textoKg(e.series.first!.kg)) kg" : ""))
+                        .font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+            Button {
+                tienda.empezar(r)
+            } label: {
+                Label("Empezar", systemImage: "play.fill").frame(maxWidth: .infinity).fontWeight(.semibold)
+            }
+            .listRowBackground(Color.clear)
+            .buttonStyle(.borderedProminent)
+            .tint(.pfNaranja)
+            .foregroundStyle(.black)
+        }
+        .navigationTitle(r.nombre)
+    }
+}

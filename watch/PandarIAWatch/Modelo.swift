@@ -1,0 +1,59 @@
+// Datos que el iPhone manda al reloj (paso 1: de momento, datos de demostración con «-demo»)
+import Foundation
+
+struct Serie: Identifiable, Codable, Equatable {
+    var id = UUID()
+    var kg: Double
+    var reps: Int
+    var hecha = false
+}
+
+struct Ejercicio: Identifiable, Codable, Equatable {
+    var id: String
+    var nombre: String
+    var series: [Serie]
+    var descanso: Int          // segundos
+    var porTiempo = false      // p. ej. movilidad 5 min
+}
+
+struct Rutina: Identifiable, Codable, Equatable {
+    var id: String
+    var nombre: String
+    var minutos: Int
+    var ultima: String         // «Hace 3 días», «Nunca»
+    var ejercicios: [Ejercicio]
+}
+
+struct Resumen: Codable, Equatable {
+    var kcalQuedan: Int?
+    var agua: Int
+    var aguaObjetivo: Int
+    var ayunoInicio: Date?
+    var ayunoHoras: Int?
+    var puntos: Int
+    var puntosObjetivo: Int
+    var racha: Int
+}
+
+enum Seccion: String, CaseIterable, Identifiable, Codable {
+    case entreno, nutricion, agua, ayuno, mipandaria
+    var id: String { rawValue }
+    var nombre: String {
+        switch self {
+        case .entreno: return "Entreno"
+        case .nutricion: return "Nutrición"
+        case .agua: return "Agua"
+        case .ayuno: return "Ayuno"
+        case .mipandaria: return "Mi PandarIA"
+        }
+    }
+    var simbolo: String {
+        switch self {
+        case .entreno: return "dumbbell.fill"
+        case .nutricion: return "leaf.fill"
+        case .agua: return "drop.fill"
+        case .ayuno: return "clock.fill"
+        case .mipandaria: return "trophy.fill"
+        }
+    }
+}
