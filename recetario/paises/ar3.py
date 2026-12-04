@@ -1,0 +1,70 @@
+# Libro de recetas de PandarIA · Argentina, tanda 3. Fuente:
+#  · «Recetario comunitario. Saberes, sabores y sentires», J. B. Grill, A. E. de la Horra y trabajadoras del
+#    Comedor y Huerta Comunitaria Luz y Esperanza (Córdoba, 2021; licencia CC BY-NC-ND 4.0).
+# Muchas cocineras son de origen peruano y boliviano: esas recetas llevan también PE/BO.
+# Las raciones se calculan con la porción en gramos que da el libro. Solo datos; pasos redactados por PandarIA.
+# No se incluyen: escabeche de verduras (2 L de aceite de cobertura, no se sabe cuánto se come), mermelada, budín y pan
+# «con fibra» (fruta y fibra a elección), gelatinas (sobres de marca), locro (ya está AR7), pasta frola (ya está IT50),
+# picante de pollo (no se sabe si el ¼ de ají panca es ¼ kg o ¼ de paquete) y pollo broster (fritura de comedor).
+from _r import R
+
+FUENTE = '«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Comunitaria Luz y Esperanza (Córdoba, 2021)'
+
+RECETAS = [
+R('AR47', 'Yogur casero', 'yogur natural hecho en casa', 'preparado', 8, 'AR', 'desayuno,merienda',
+  '01077:1030,01116:125',
+  'Calienta la leche hasta unos 80 °C (al meter el dedo quema a los 6 o 7 segundos) y deja que baje a tibia.|Mézclala bien con el pote de yogur.|Pásala a un recipiente cerrado, envuélvelo en un paño dentro de una bolsa y deja fermentar 4 a 12 horas.|Está listo cuando huele a yogur, es levemente ácido y espeso. Guarda un frasquito como fermento para la próxima. (Con leche en polvo: 125 g en 1 litro de agua.)',
+  'cocina_gas=Olla a fuego bajo hasta 80 °C.|microondas=Calentar la leche de a 1 minuto, controlando.'),
+R('AR48', 'Barritas de cereal de avena y naranja', 'barritas caseras al horno', 'preparado', 12, 'AR', 'snack,merienda',
+  '20038:100,09200:260,12006:24,19296:42,12036:15,12014:15',
+  'Tritura la chía y cúbrela con 4 cucharadas de agua tibia 30 minutos.|Pisa o licúa la pulpa de 2 naranjas y mézclala con la chía, la avena y la miel; reposa 30 minutos.|Suma las semillas de girasol y zapallo.|Extiende en capa de 1 cm en una fuente y hornea 15 minutos hasta dorar; corta. (Semillas sin cantidad: 15 g de cada una.)',
+  'horno_electrico=180 °C, 15 minutos.|horno_gas=Fuego medio, 15 minutos.|freidora_aire=170 °C, 10 minutos.'),
+R('AR49', 'Barritas de avena y banana sin horno', 'barritas de cereal en frío', 'preparado', 13, 'AR', 'snack,merienda',
+  '20038:100,09040:160,19296:42,12036:15,12014:15',
+  'Pisa la banana y mézclala con la avena y la miel.|Suma las semillas de girasol y zapallo.|Extiende en capa de 1 cm entre dos bolsas y deja al menos 2 horas en la heladera.|Corta como más te guste.',
+  'sin_coccion=Solo heladera.'),
+R('AR50', 'Tarta de manzana con polenta', 'tarta de manzana', 'dulce', 10, 'AR', 'postre,merienda',
+  '20022:190,01001:200,19335:175,01125:34,02047:1,20081:128,09003:900,09152:30,01123:50',
+  'Mezcla 1 taza de polenta con 1 taza de harina, el azúcar y la sal; integra la manteca y forma la masa con las yemas y un poco de agua.|Divide en dos, forra la tartera con la parte grande y espolvorea 3 cucharadas de polenta.|Mezcla las manzanas en tajaditas con 2 cucharadas de azúcar, el limón y 1 cucharada de harina y rellena.|Tapa con el otro disco, pinta con huevo, espolvorea azúcar, pincha y hornea 1 hora a fuego mediano a suave.',
+  'horno_electrico=170 °C, 1 hora.|horno_gas=Fuego mediano a suave, 1 hora.'),
+R('AR51', 'Bizcochuelo de naranja', 'torta de naranja', 'dulce', 18, 'AR', 'merienda,desayuno',
+  '20081:1000,18369:30,01123:300,19335:400,09206:170,01077:450,04060:5',
+  'Bate los huevos y suma la vainilla, la ralladura y el jugo de las naranjas y el aceite; bate 15 minutos.|Agrega el azúcar en lluvia sin dejar de batir, luego la harina leudante de a poco y la leche, hasta una mezcla cremosa.|Vierte en molde enmantecado y enharinado y hornea 45 minutos. (Harina leudante: harina con polvo de hornear.)',
+  'horno_electrico=180 °C, 45 minutos.|horno_gas=Fuego moderado, 45 minutos.'),
+R('AR52', 'Ensalada de fruta con yogur', 'ensalada de frutas para muchos', 'preparado', 35, 'AR', 'postre,merienda',
+  '09040:1000,09316:1000,09200:1000,09003:1000,09176:1000,09266:900,09132:1000,01116:1030,01095:794',
+  'Lava y pela las frutas y córtalas en cuadraditos.|Mézclalas en un recipiente grande con el yogur.|Sirve en vasos con una cucharadita de leche condensada encima. (El libro no da la porción: se cuentan 35 vasos de unos 250 g.)',
+  'sin_coccion=Solo cortar y mezclar.'),
+R('AR53', 'Cachanga', 'pan frito andino', 'preparado', 57, 'AR,PE,BO', 'merienda,desayuno',
+  '20081:3000,04060:920,02047:20,01123:150,04060:360',
+  'Mezcla la harina con los huevos, el agua tibia con sal y el aceite.|Amasa hasta una masa suave y deja reposar una hora.|Haz bollos, estíralos finos y fríelos.|Se sirve con mate cocido. (Porción de 80 g; se suma el aceite que absorben al freírse.)',
+  'cocina_gas=Sartén con aceite caliente.|horno_electrico=Pinceladas de aceite, 220 °C, 10 minutos (menos grasa).'),
+R('AR54', 'Mayonesa de zanahoria', 'mayonesa de verduras sin huevo', 'salsa', 11, 'AR', 'salsa',
+  '11124:300,04053:28,09152:15,11215:2,02047:2',
+  'Hierve la zanahoria pelada hasta que esté tierna y enfría.|Licúala con el ajo, el limón y la sal.|Agrega el aceite en hilo sin dejar de procesar hasta la textura de mayonesa.|Guárdala en frasco y consúmela en 5 días. También sale con 2 remolachas o 3 berenjenas asadas. (Porción de 30 g.)',
+  'cocina_gas=Olla con agua hirviendo.|microondas=Zanahoria tapada con agua, 6 minutos.'),
+R('AR55', 'Hamburguesas de legumbres', 'medallones de lentejas', 'preparado', 10, 'AR', 'almuerzo,cena',
+  '16069:250,01123:50,11124:100,11282:75,11485:60,11215:3,20038:18,04060:5,02047:4',
+  'Remoja las legumbres desde la noche anterior y cocínalas.|Rehoga la cebolla y el ajo.|Pisa las legumbres y mézclalas con el huevo (o 2 cucharadas de chía hidratada), la zanahoria y el zapallo rallados y los condimentos; si está húmedo, suma avena.|Forma las hamburguesas y cocínalas o congélalas. (Ficha con lentejas.)',
+  'cocina_gas=Plancha o sartén aceitada.|horno_electrico=200 °C, 20 minutos dándolas vuelta.|freidora_aire=190 °C, 12 minutos.'),
+R('AR56', 'Ají de gallina', 'ají de gallina peruano', 'preparado', 16, 'PE,AR', 'almuerzo,cena',
+  '05062:750,11352:1000,01077:515,18228:150,+ají amarillo:200,01123:300,11282:150,20044:1000,11215:3,04060:15,11253:300,09193:150,02014:1,02047:8',
+  'Hierve la pechuga y desmenúzala; hierve las papas con cáscara y los huevos.|Remoja los ajíes en agua caliente y licúalos con un poco del caldo; licúa aparte las galletas remojadas en la leche.|Saltea cebolla y ajo con poco aceite, suma el ají y las galletas y luego el pollo, hasta una crema.|Sirve sobre lechuga con papa en rodajas o arroz, cubierto con la crema, aceitunas negras y huevo. (Paquete de galletas contado como 150 g.)',
+  'cocina_gas=Ollas y sartén a fuego medio.|olla_presion=Pollo 12 minutos.'),
+R('AR57', 'Salpicón de pollo', 'ensalada de pollo con verduras', 'preparado', 36, 'AR,PE', 'almuerzo,cena',
+  '05083:1100,11529:1000,11124:1000,11253:600,11352:2000,01123:500,11172:600,11305:500,04060:40,02047:10',
+  'Hierve el pollo y desmenúzalo.|Corta el tomate en cuadraditos; pela, corta y hierve la zanahoria y la papa.|Corta la lechuga y los huevos duros en rodajas.|Mezcla con el choclo y las arvejas y alíña con aceite o mayonesa. (Pollo entero ≈ 1,1 kg de carne; aceite c/n: 40 g; porción de 200 g del libro.)',
+  'cocina_gas=Ollas para hervir.'),
+R('AR58', 'Seco de carne con arroz', 'seco de res peruano', 'preparado', 65, 'PE,AR', 'almuerzo,cena',
+  '23611:6000,11282:2000,11215:40,11165:50,11819:30,11291:100,20044:5000,04060:100,02027:2,02014:3,16123:30,02047:40',
+  'Dora en un poco de aceite el ajo licuado y la cebolla; suma los ajíes secos licuados y condimenta.|Agrega la carne en trozos con el verdeo y dórala; suma el cilantro licuado y cocina una hora.|Para el arroz, dora ajo, suma el arroz y la sal, agrega 5 litros de agua y cocina hasta que se evapore; termina a fuego lento.|Sirve juntos. (Receta de comedor; porción de 280 g; ajíes secos calculados como ají rojo; aceite c/n: 100 g.)',
+  'cocina_gas=Ollas grandes a fuego medio.|olla_presion=Carne 30 minutos.'),
+R('AR59', 'Papas a la huancaína', 'papa con crema de ají amarillo', 'preparado', 6, 'PE,AR', 'almuerzo,cena',
+  '+ají amarillo:160,18228:150,01077:515,11215:3,01026:100,11352:2000,11253:300,01123:150,04060:15,02047:4',
+  'Saca las semillas del ají, sofríelo con el ajo y licúalo.|Suma a la licuadora las galletas, el queso, sal, un poco de aceite y la leche de a poco.|Hierve las papas y los huevos y córtalos en rodajas.|Sirve frío sobre lechuga, con la crema por encima y el huevo. (Queso de máquina calculado como mozzarella.)',
+  'cocina_gas=Olla para papas y huevos.|sin_coccion=La crema se puede hacer con ají en conserva sin sofreír.'),
+R('AR60', 'Pizza integral a la parrilla con verduras asadas', 'pizza a la parrilla', 'preparado', 24, 'AR', 'almuerzo,cena',
+  '20081:900,20080:400,18376:15,04060:110,02047:18,19335:10,11209:600,11821:300,11457:300,11282:300,01123:200,01228:600',
+  'Activa la levadura con agua tibia, azúcar y un poco de harina; mezcla las dos harinas con la sal, el aceite y la levadura y amasa.|Divide en 3, deja duplicar, desgasifica y estira a 1 cm.|Asa a fuego directo las berenjenas, los pimientos y las cebollas; pela, haz puré la berenjena y corta en tiras lo demás; saltea la espinaca y ralla los huevos duros.|Cocina las masas en la parrilla con pocas brasas, dalas vuelta, cubre con verduras y queso y retira cuando se funda. (3 pizzas de 8 porciones.)',
+  'parrilla=Pocas brasas, base primero.|horno_electrico=250 °C, 12 minutos por pizza.|horno_gas=Fuego máximo.'),
+]

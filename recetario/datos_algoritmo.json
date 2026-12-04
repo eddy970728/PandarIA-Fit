@@ -1,8 +1,158 @@
 {
  "nombre": "Nuevos datos para el algoritmo de PandarIA",
  "nota": "Consejos de cocina y alimentación tomados de los libros fuente del recetario, redactados por PandarIA, con su fuente y una revisión frente a la evidencia actual (ok / matizar / no_usar).",
- "total": 262,
+ "total": 277,
  "datos": [
+  {
+   "id": "ARC01",
+   "tipo": "higiene",
+   "tema": "manos",
+   "consejo": "Lavarse las manos antes de cocinar y a menudo mientras se cocina, y limpiar superficies y utensilios.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC02",
+   "tipo": "higiene",
+   "tema": "contaminación cruzada",
+   "consejo": "Usar tablas y cuchillos distintos para carnes, pollo o pescado crudos y para lo que se come cocido o crudo, o lavarlos entre uno y otro.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC03",
+   "tipo": "conservacion",
+   "tema": "frío",
+   "consejo": "Refrigerar cuanto antes lo cocinado y lo perecedero, idealmente por debajo de 5 °C.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC04",
+   "tipo": "higiene",
+   "tema": "cocción segura",
+   "consejo": "Cocinar los alimentos hasta que superen los 70 °C en el centro.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC05",
+   "tipo": "conservacion",
+   "tema": "conservas caseras",
+   "consejo": "Los microorganismos se frenan con temperatura muy alta o muy baja, mucha azúcar, mucha sal, alta acidez o falta de agua: en eso se basan las conservas.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC06",
+   "tipo": "conservacion",
+   "tema": "frascos",
+   "consejo": "Esterilizar frasco y tapa, llenar en caliente dejando 1 cm libre, tapar e invertir; una vez abierto, consumir en unos 15 días.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "matizar",
+   "nota": "Esto sirve para dulces y mermeladas muy azucarados o conservas muy ácidas. Verduras poco ácidas o en aceite necesitan acidificación controlada o esterilización a presión por riesgo de botulismo.",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC07",
+   "tipo": "cocina",
+   "tema": "berenjena",
+   "consejo": "Para quitarle el amargor a la berenjena, córtala, sálala bien y déjala al menos media hora; luego enjuágala con agua fría.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC08",
+   "tipo": "cocina",
+   "tema": "mermelada",
+   "consejo": "La mermelada está a punto cuando una gota llega entera al fondo de un vaso de agua, cuando al pasar el dedo por una cucharada fría no se vuelve a unir, o a 105-106 °C.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC09",
+   "tipo": "cocina",
+   "tema": "mermelada",
+   "consejo": "La proporción clásica es igual peso de pulpa y azúcar; para una mermelada menos dulce, 700 a 900 g de azúcar por kilo de pulpa.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "matizar",
+   "nota": "Con menos azúcar se conserva menos tiempo: guardarla en heladera una vez abierta.",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC10",
+   "tipo": "cocina",
+   "tema": "yogur casero",
+   "consejo": "Para hacer yogur, calienta la leche a unos 80 °C, deja entibiar, mezcla con un yogur natural, abriga el recipiente y espera 4 a 12 horas.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC11",
+   "tipo": "nutricion",
+   "tema": "colores en el plato",
+   "consejo": "Cuantos más colores de verduras y frutas haya en la olla, más variedad de nutrientes tiene el plato.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC12",
+   "tipo": "compra",
+   "tema": "barritas caseras",
+   "consejo": "Las barritas de cereal caseras cuestan una fracción de las de kiosco y llevan menos azúcar agregado.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC13",
+   "tipo": "cocina",
+   "tema": "barritas",
+   "consejo": "En una barrita casera tiene que haber algo que dé cuerpo (avena) y algo que una (banana, pulpa de fruta, miel, gel de chía o puré de manzana).",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ARC14",
+   "tipo": "salud",
+   "tema": "canela y clavo",
+   "consejo": "La canela y el clavo de olor reducen la acidez y son buenos para el estómago.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "no_usar",
+   "nota": "No hay evidencia clínica de que traten la acidez; se usan como condimento.",
+   "pais": "PE,AR"
+  },
+  {
+   "id": "ARC15",
+   "tipo": "salud",
+   "tema": "laurel",
+   "consejo": "El laurel es bueno para el hígado.",
+   "fuente": "«Recetario comunitario. Saberes, sabores y sentires», Comedor y Huerta Luz y Esperanza (Córdoba, 2021)",
+   "valor": "no_usar",
+   "nota": "Sin evidencia en humanos; es solo un condimento.",
+   "pais": "PE,AR"
+  },
   {
    "id": "ALV01",
    "tipo": "cocina",

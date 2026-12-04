@@ -18,6 +18,18 @@ AR28|Dulce de batata casero|dulce de boniato|dulce|40|11507:1000,19335:1000,1917
 AR30|Alfajores santafesinos|alfajor santafesino de hojaldre|dulce|12|01225:500,20022:150,19335:530,04002:20,01125:68,01124:66,02047:1|1 porción:111
 AR31|Asado de vegetales|verduras asadas|preparado|12|09231:140,11209:1200,11282:600,11821:600,11134:1600,11333:600,11352:800,11507:1200,11477:800,11529:480,11485:1000,04060:40,02047:8|1 porción:756
 AR33|Maipuy de harina de trigo|guiso espeso de liebre|preparado|8|17178:1500,20081:500,11282:150,11215:9,11297:5,02027:1,02004:1,04060:30,02047:8|1 porción:276
+AR47|Yogur casero|yogur natural hecho en casa|preparado|8|01077:1030,01116:125|1 porción:144
+AR48|Barritas de cereal de avena y naranja|barritas caseras al horno|preparado|12|20038:100,09200:260,12006:24,19296:42,12036:15,12014:15|1 porción:38
+AR49|Barritas de avena y banana sin horno|barritas de cereal en frío|preparado|13|20038:100,09040:160,19296:42,12036:15,12014:15|1 porción:26
+AR50|Tarta de manzana con polenta|tarta de manzana|dulce|10|20022:190,01001:200,19335:175,01125:34,02047:1,20081:128,09003:900,09152:30,01123:50|1 porción:171
+AR51|Bizcochuelo de naranja|torta de naranja|dulce|18|20081:1000,18369:30,01123:300,19335:400,09206:170,01077:450,04060:5|1 porción:131
+AR52|Ensalada de fruta con yogur|ensalada de frutas para muchos|preparado|35|09040:1000,09316:1000,09200:1000,09003:1000,09176:1000,09266:900,09132:1000,01116:1030,01095:794|1 porción:249
+AR53|Cachanga|pan frito andino|preparado|57|20081:3000,04060:920,02047:20,01123:150,04060:360|1 porción:78
+AR54|Mayonesa de zanahoria|mayonesa de verduras sin huevo|salsa|11|11124:300,04053:28,09152:15,11215:2,02047:2|1 porción:32
+AR55|Hamburguesas de legumbres|medallones de lentejas|preparado|10|16069:250,01123:50,11124:100,11282:75,11485:60,11215:3,20038:18,04060:5,02047:4|1 porción:56
+AR57|Salpicón de pollo|ensalada de pollo con verduras|preparado|36|05083:1100,11529:1000,11124:1000,11253:600,11352:2000,01123:500,11172:600,11305:500,04060:40,02047:10|1 porción:204
+AR58|Seco de carne con arroz|seco de res peruano|preparado|65|23611:6000,11282:2000,11215:40,11165:50,11819:30,11291:100,20044:5000,04060:100,02027:2,02014:3,16123:30,02047:40|1 porción:206
+AR60|Pizza integral a la parrilla con verduras asadas|pizza a la parrilla|preparado|24|20081:900,20080:400,18376:15,04060:110,02047:18,19335:10,11209:600,11821:300,11457:300,11282:300,01123:200,01228:600|1 porción:156
 BR101|Feijoada|feijoada completa,feijoada brasileña|preparado|8|16015:800,10860:100,07019:150,10089:200,13023:150,11282:100,11215:10,04044:20,02004:1,02047:4|1 porción:192
 BR102|Brigadeiro|brigadeiros,negrinho|dulce|20|01095:395,19165:20,01001:15,19080:40|1 porción:24
 BR103|Moqueca de pescado|moqueca de peixe,moqueca baiana,moqueca capixaba|preparado|6|15034:700,12118:400,11529:300,11282:150,11821:100,11333:100,11165:15,09159:30,04053:30,02047:6|1 porción:305

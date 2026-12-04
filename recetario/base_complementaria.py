@@ -259,4 +259,5 @@ COMP = {
      fuente='USDA FoodData Central «Vital wheat gluten» (gluten de trigo en polvo para seitán).'),
  'levadura nutricional': dict(cat='otro', k=375, p=50, c=35, g=5, f=20, az=0, na=60, est=True,
      fuente='Promedio de etiquetas de levadura nutricional en copos (sin fortificar con sal); varía por marca.'),
+ 'ají amarillo': dict(alias='11979', fuente='Estimado como ají picante fresco (USDA); el ají amarillo peruano tiene valores parecidos. Pendiente de la Tabla peruana de composición de alimentos (CENAN).'),
 }
