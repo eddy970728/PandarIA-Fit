@@ -19,6 +19,7 @@ menta	UY167, VE154, VE168, VE182	4	44.0	8.4	3.3	0.7	6.8	30.0	equivale a un alime
 onoto (achiote)	VE245, VE246, VE248, VE58	4	300.0	61.0	12.3	4.0	18.0		estimado o calculado	Estimado según la composición publicada de semillas de achiote (Bixa orellana); se usa en cantidades mínimas.
 pepitona	VE110, VE123, VE80, VE82	4	148.0	5.1	25.6	1.9	0.0	1202.0	equivale a un alimento de la app	Molusco bivalvo (Arca zebra): se usa «Almejas» de la base como equivalente.
 apio criollo (arracacha)	VE106, VE112, VE143, VE230	4	80.0	18.9	0.9	0.2	1.8	2	publicado	TACO (UNICAMP) «Mandioquinha, cozida» (arracacha o apio criollo).
+maíz pilado seco	AR21, AR7, VE64	3	365.0	74.26	9.42	4.74	7.3	35	estimado o calculado	USDA SR 20014 «Corn grain, white» como aproximación: el maíz pilado es el grano sin cáscara (un poco menos graso al quitarle el germen).
 tasajo (carne de res salada y seca)	CU244, CU245, CU71	3	153.0	2.8	31.1	1.9	0	2790	publicado	USDA SR «Beef, cured, dried». La ficha cuenta toda la sal: al desalarlo antes de cocinar queda bastante menos sodio.
 proteína vegetal texturizada seca	CU196, CU197, CU93	3	366.0	32.4	51.5	3.4	17.6	2	publicado	USDA FNDDS 41440000 «Textured vegetable protein, dry».
 ternera	IT1, IT36, VE198	3	107.0	0.0	20.14	2.33	0	91	publicado	USDA SR 17089 «Veal, leg (top round), separable lean only, raw».
@@ -27,6 +28,9 @@ vainillas (bizcochos savoiardi)	IT55, IT57, IT58	3	365.0	59.7	10.6	9.1	1.0	147	e
 cerveza negra	US106, US127, US170	3	36.0	2.71	0.31	0.0	0	8	publicado	Etiqueta de Guinness Draught (por 100 ml). El resto de la energía viene del alcohol.
 queso manchego	US125, US126, US130	3	467.0	0.51	36.5	35.8	0	640	publicado	Consejo Regulador DOP Queso Manchego (curado); sodio de la etiqueta de un manchego curado (sal 1,6 g).
 sardina fresca	VE102, VE129, VE79	3	140.0	0.0	18.1	7.5	0		publicado	Tablas de Composición de Alimentos (Moreiras y col.), ficha del MAPA «Sardina»; grasa de la misma tabla (1996). El sodio no se publica.
+achicoria	AR6, IT27	2	23.0	4.7	1.7	0.3	4.0	45	publicado	USDA SR 11152 «Chicory greens, raw» (achicoria de hoja).
+surubí	AR14, AR34	2	110.0	0.0	18.2	4.0	0	60	estimado o calculado	ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: surubí fresco crudo, carne (sodio estimado).
+boga	AR16, AR32	2	180.0	0.0	18.5	11.8	0	60	estimado o calculado	ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: boga fresca cruda, músculo ventral (la tabla no trae el dorsal crudo; sodio estimado).
 aceite de dendê	BR138, BR166	2	884.0	0.0	0.0	100.0	0	0	publicado	USDA SR «Oil, palm» (aceite de palma).
 harina de mandioca	BR163, BR164	2	365.0	89.2	1.2	0.3	6.5	10	publicado	TACO (UNICAMP) «Farinha de mandioca, torrada».
 picanha (tapa de cuadril) asada	BR167, US105	2	289.0	0.0	26.4	19.5	0	60	publicado	TACO (UNICAMP) «Carne, bovina, picanha, com gordura, grelhada».
@@ -47,6 +51,15 @@ galletas Oreo	US186, US188	2	471.0	73.5	2.9	20.6	1.5	397	publicado	Etiqueta de O
 hojas de remolacha	UY153, UY156	2	22.0	4.33	2.2	0.13	3.7	226	publicado	USDA SR 11086 «Beet greens, raw».
 afrecho de trigo	VE67, VE91	2	216.0	64.51	15.55	4.25	42.8	2	publicado	USDA SR 20077 «Wheat bran, crude» (afrecho o salvado de trigo).
 tripa 'e perla	VE207, VE84	2	148.0	5.1	25.6	1.9	0.0	1202.0	equivale a un alimento de la app	Molusco de la madreperla: se usa «Almejas» de la base como equivalente.
+frutas abrillantadas	AR1	1	322.0	82.7	0.3	0.1	1.6	98	publicado	USDA FoodData Central «Candied fruit» (fruta confitada mixta).
+borraja	AR3	1	21.0	3.1	1.8	0.7	0	80	estimado o calculado	USDA FoodData Central «Borage, raw» (fibra no informada).
+ortiga	AR4	1	42.0	7.5	2.7	0.1	6.9	4	publicado	USDA FoodData Central «Stinging nettles, blanched».
+arrope de tuna	AR9	1	290.0	74.7	0.0	0.1	0.0	37.0	equivale a un alimento de la app	Estimado como melaza (USDA): el arrope es un jarabe de fruta reducido sin azúcar agregado; valores aproximados.
+sábalo	AR12	1	145.0	0.0	18.0	8.1	0	60	estimado o calculado	ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: sábalo fresco crudo, músculo dorsal (sodio estimado).
+grasa vacuna	AR14	1	902.0	0.0	0.0	100.0	0	0	publicado	USDA FoodData Central «Beef tallow».
+patí	AR15	1	90.0	0.0	18.2	1.8	0	60	estimado o calculado	ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: patí fresco crudo, carne (sodio estimado).
+dorado (pescado de río)	AR16	1	80.0	0.0	18.8	0.5	0	60	estimado o calculado	ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: dorado fresco crudo, carne (sodio estimado).
+harina de algarroba	AR29	1	222.0	88.9	4.6	0.7	39.8	35	publicado	USDA FoodData Central «Carob flour» (algarroba europea; la algarroba blanca criolla es parecida, estimado).
 feijão-de-corda cocido	BR165	1	78.0	13.5	5.1	0.6	7.5	1	publicado	TACO (UNICAMP) «Feijão, fradinho, cozido» (el feijão-de-corda y el fradinho son caupí, Vigna unguiculata).
 queso coalho	BR165	1	373.0	0.68	24.48	30.28	0	560	publicado	IBGE/TACO «Queijo de coalho»; sodio estimado con la media de las etiquetas del producto (Open Food Facts).
 poroto fradinho seco	BR166	1	339.0	61.2	20.2	2.4	23.6	10	publicado	TACO (UNICAMP) «Feijão, fradinho, cru».
@@ -70,7 +83,6 @@ azafrán	ES65	1	310.0	65.37	11.43	5.85	3.9	148	publicado	USDA SR 02037 «Spices,
 pimientos de Padrón	ES66	1	20.0	4.64	0.86	0.17	1.7	3	estimado o calculado	USDA SR 11333 «Peppers, sweet, green, raw» como aproximación (pimiento verde pequeño).
 queso pecorino	IT1	1	387.0	3.63	31.8	26.94	0	1200	publicado	USDA SR 01038 «Cheese, romano» (pecorino romano).
 porotos borlotti secos	IT10	1	335.0	60.05	23.03	1.23	24.7	6	publicado	USDA SR 16027 «Beans, cranberry (roman), mature seeds, raw» (porotos borlotti).
-achicoria	IT27	1	23.0	4.7	1.7	0.3	4.0	45	publicado	USDA SR 11152 «Chicory greens, raw» (achicoria de hoja).
 palometa	IT35	1	146.0	0.0	17.28	8.02	0	89	estimado o calculado	USDA SR 15016 «Fish, butterfish, raw» (pescado azul de tamaño y grasa similares a la palometa).
 amaretti	IT55	1	470.0	77.0	7.0	14.0	2.0	50	estimado o calculado	Valores típicos de etiqueta de amaretti (galletas italianas de almendra).
 galletitas María	IT56	1	440.0	72.0	7.0	13.0	2.0	300	estimado o calculado	Valores típicos de etiqueta de galletitas tipo María.
@@ -103,7 +115,6 @@ tandoori masala	UY155	1	282.0	54.0	14.1	12.9	34.9	68.0	equivale a un alimento de
 entraña	UY157	1	186.0	0.0	27.9	7.4	0.0	57.0	equivale a un alimento de la app	Entraña (diafragma): se usa «Vacío/falda» de la base como aproximación; la entraña suele tener algo más de grasa.
 orejones de durazno	UY168	1	239.0	61.33	3.61	0.76	8.2	7	publicado	USDA SR 09245 «Peaches, dried, sulfured, uncooked».
 fariña (harina de mandioca tostada)	UY172	1	365.0	89.2	1.2	0.3	6.5	10	publicado	TACO (UNICAMP) «Farinha de mandioca, torrada».
-maíz pilado seco	VE64	1	365.0	74.26	9.42	4.74	7.3	35	estimado o calculado	USDA SR 20014 «Corn grain, white» como aproximación: el maíz pilado es el grano sin cáscara (un poco menos graso al quitarle el germen).
 nata venezolana	VE86	1	198.0	4.6	2.4	19.4	0.0	31.0	equivale a un alimento de la app	La nata venezolana es una crema ácida espesa: se usa «Crema ácida» de la base.
 quinchoncho cocido	VE90	1	121.0	23.25	6.76	0.38	6.7	5	publicado	USDA SR 16102 «Pigeon peas (red gram), mature seeds, cooked, boiled» (quinchoncho o guandú).
 guacuco	VE108	1	148.0	5.1	25.6	1.9	0.0	1202.0	equivale a un alimento de la app	Almeja venezolana (Tivela mactroides): se usa «Almejas» de la base.

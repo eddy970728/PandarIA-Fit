@@ -14,7 +14,7 @@ HTML = os.path.join(RAIZ, 'www', 'index.html')
 DIR = os.path.join(RAIZ, 'recetario')
 
 PAISES = {'UY': 'Uruguay', 'CU': 'Cuba', 'MX': 'México', 'BR': 'Brasil', 'US': 'Estados Unidos',
-          'ES': 'España', 'VE': 'Venezuela', 'AR': 'Argentina', 'IT': 'Italia', 'CO': 'Colombia'}
+          'ES': 'España', 'VE': 'Venezuela', 'AR': 'Argentina', 'IT': 'Italia', 'CO': 'Colombia', 'PY': 'Paraguay', 'PE': 'Perú', 'BO': 'Bolivia', 'CL': 'Chile'}
 TIPOS = ['desayuno', 'almuerzo', 'cena', 'merienda', 'snack', 'postre', 'salsa', 'bebida', 'guarnicion']
 METODOS = {
     'cocina_gas': 'Hornalla o fogón a gas',

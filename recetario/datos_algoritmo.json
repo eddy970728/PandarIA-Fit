@@ -1,8 +1,118 @@
 {
  "nombre": "Nuevos datos para el algoritmo de PandarIA",
  "nota": "Consejos de cocina y alimentación tomados de los libros fuente del recetario, redactados por PandarIA, con su fuente y una revisión frente a la evidencia actual (ok / matizar / no_usar).",
- "total": 245,
+ "total": 256,
  "datos": [
+  {
+   "id": "ASB01",
+   "tipo": "cocina",
+   "tema": "locro",
+   "consejo": "El locro está listo cuando en la superficie se forma una película seca, parecida a la nata de la leche; hay que revolver seguido para que no se pegue.",
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASB02",
+   "tipo": "cocina",
+   "tema": "legumbres y maíz",
+   "consejo": "Remoja el maíz blanco y los porotos desde la víspera: se cocinan más rápido y de forma pareja.",
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASB03",
+   "tipo": "cocina",
+   "tema": "chimichurri",
+   "consejo": "El chimichurri con agua, sal, ajo, laurel, orégano y ají gana sabor si macera un par de días en botella cerrada.",
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria",
+   "valor": "matizar",
+   "nota": "Con agua y ajo crudo, guardarlo en heladera y usarlo en pocos días; el ajo en medio poco ácido a temperatura ambiente tiene riesgo de botulismo.",
+   "pais": "AR"
+  },
+  {
+   "id": "ASB04",
+   "tipo": "cocina",
+   "tema": "pescado de río",
+   "consejo": "Cualquier pescado de río (sábalo, boga, dorado, patí) se cocina igual a la brasa: unos 45 minutos el pescado entero abierto.",
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASB05",
+   "tipo": "nutricion",
+   "tema": "pescado de río",
+   "consejo": "Los pescados de río son una buena alternativa a la carne vacuna; el sábalo es el más graso.",
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria",
+   "valor": "matizar",
+   "nota": "Correcto en general; algunos, como el sábalo y el surubí, tienen bastante grasa (en su mayoría insaturada). Comprar de zonas sin contaminación.",
+   "pais": "AR"
+  },
+  {
+   "id": "ASB06",
+   "tipo": "cocina",
+   "tema": "ensalada tibia",
+   "consejo": "En la achicoria con panceta, une las dos partes cuando estén a temperatura parecida (ni la verdura fría ni la panceta hirviendo) y sirve enseguida.",
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASB07",
+   "tipo": "cocina",
+   "tema": "mandioca",
+   "consejo": "La mandioca siempre se hierve antes de asarla u hornearla, y se le quita la fibra central.",
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria",
+   "valor": "matizar",
+   "nota": "Hervirla bien es también una medida de seguridad: la mandioca cruda tiene compuestos cianogénicos que la cocción elimina.",
+   "pais": "AR"
+  },
+  {
+   "id": "ASB08",
+   "tipo": "cocina",
+   "tema": "ortiga",
+   "consejo": "La ortiga se limpia con guantes; al blanquearla deja de picar y se usa como la acelga.",
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASB09",
+   "tipo": "conservacion",
+   "tema": "zapallo",
+   "consejo": "El zapallo anco cosechado maduro se conserva hasta un año en un lugar fresco, seco y ventilado.",
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASB10",
+   "tipo": "cocina",
+   "tema": "pescado sin espinas",
+   "consejo": "Para rellenos de pescado, hierve el pescado entero con aromáticos, enfría y saca la pulpa con cuidado de que no queden espinas.",
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria",
+   "valor": "ok",
+   "nota": "",
+   "pais": "AR"
+  },
+  {
+   "id": "ASB11",
+   "tipo": "salud",
+   "tema": "borraja",
+   "consejo": "La borraja se usó en té como remedio casero en enfermedades de la infancia.",
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria",
+   "valor": "no_usar",
+   "nota": "No hay evidencia de beneficio y la borraja contiene alcaloides pirrolizidínicos tóxicos para el hígado: no dar como remedio, menos a niños.",
+   "pais": "AR"
+  },
   {
    "id": "ITU01",
    "tipo": "cocina",

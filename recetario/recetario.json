@@ -12,7 +12,11 @@
   "VE": "Venezuela",
   "AR": "Argentina",
   "IT": "Italia",
-  "CO": "Colombia"
+  "CO": "Colombia",
+  "PY": "Paraguay",
+  "PE": "Perú",
+  "BO": "Bolivia",
+  "CL": "Chile"
  },
  "metodos": {
   "cocina_gas": "Hornalla o fogón a gas",
@@ -27,6 +31,3272 @@
   "sin_coccion": "Sin cocción"
  },
  "recetas": [
+  {
+   "id": "AR1",
+   "nombre": "Pan dulce casero",
+   "sin": "pan dulce cordobés",
+   "cat": "dulce",
+   "rac": 25,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "postre",
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Para la esponja, mezcla 500 g de harina con la levadura disuelta con 20 g de azúcar y 6 huevos; amasa hasta que esté lisa y deja levar 30 minutos tapada en lugar tibio.",
+    "Aparte bate 6 huevos con el resto del azúcar, la sal, la vainilla y el agua de azahar.",
+    "Une la esponja con el resto de la harina, la margarina y esa mezcla; amasa hasta una masa sedosa y deja levar 2 horas.",
+    "Incorpora la fruta abrillantada, las pasas y las nueces, divide, forma bollos, ponlos en moldes y deja que dupliquen.",
+    "Pinta con huevo y hornea a 160 °C unos 70 minutos (piezas de 1 kg). (El libro dice 8 porciones pero rinde unos 2,5 kg: se cuentan 25 porciones de 100 g; levadura fresca contada como seca, un tercio del peso.)"
+   ],
+   "variantes": {
+    "horno_electrico": "160 °C, 1 hora 10 minutos.",
+    "horno_gas": "Fuego bajo-moderado, 1 hora 10 minutos."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 33.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04610",
+     "nombre": "Margarina",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "frutas abrillantadas",
+     "gramos": 400.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2793,
+   "racion_g": 112,
+   "macros_con_base_complementaria": [
+    "frutas abrillantadas"
+   ],
+   "macros_racion": {
+    "kcal": 382,
+    "carbohidratos_g": 61.4,
+    "proteinas_g": 8.6,
+    "grasas_g": 11.9,
+    "fibra_g": 2.3,
+    "sodio_mg": 267
+   },
+   "macros_100g": {
+    "kcal": 342,
+    "carbohidratos_g": 55.0,
+    "proteinas_g": 7.7,
+    "grasas_g": 10.7,
+    "fibra_g": 2.0,
+    "sodio_mg": 239
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "AR2",
+   "nombre": "Manteca de maní casera",
+   "sin": "pasta de maní",
+   "cat": "salsa",
+   "rac": 10,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "snack",
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Pon el maní tostado sin piel, la melaza y la margarina en la procesadora, licuadora o mortero.",
+    "Tritura hasta tener una pasta.",
+    "Envasa y guarda en heladera. (Porción de 20 g.)"
+   ],
+   "variantes": {
+    "sin_coccion": "Solo procesar."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "16090",
+     "nombre": "Maní tostado",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19304",
+     "nombre": "Melaza",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04610",
+     "nombre": "Margarina",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 224,
+   "racion_g": 22,
+   "macros_racion": {
+    "kcal": 129,
+    "carbohidratos_g": 5.3,
+    "proteinas_g": 4.9,
+    "grasas_g": 10.7,
+    "fibra_g": 1.7,
+    "sodio_mg": 90
+   },
+   "macros_100g": {
+    "kcal": 574,
+    "carbohidratos_g": 23.7,
+    "proteinas_g": 21.8,
+    "grasas_g": 48.0,
+    "fibra_g": 7.5,
+    "sodio_mg": 402
+   },
+   "alergenos": [
+    "leche",
+    "maní"
+   ]
+  },
+  {
+   "id": "AR3",
+   "nombre": "Canelones de borraja",
+   "sin": "panqueques rellenos de borraja",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Blanquea la borraja 1 minuto y pícala.",
+    "Dora en aceite las cebollas, suma el cebollín, la borraja, la avena, el germen de trigo, la carne picada (el libro usa picadillo en lata), ajedrea y sal; rehoga y agrega 3 huevos. Enfría.",
+    "Para los panqueques mezcla la leche, 2 huevos, la harina y un chorrito de soda y cocínalos finos en sartén.",
+    "Rellena y enrolla. (Aceite c/n: se cuenta 1 ½ cucharada.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén para relleno y panqueques.",
+    "horno_electrico": "Gratinar a 200 °C, 10 minutos."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "borraja",
+     "gramos": 800.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20038",
+     "nombre": "Avena",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20078",
+     "nombre": "Germen de trigo",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 245.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 35.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1758,
+   "racion_g": 220,
+   "macros_con_base_complementaria": [
+    "borraja"
+   ],
+   "macros_racion": {
+    "kcal": 163,
+    "carbohidratos_g": 13.5,
+    "proteinas_g": 9.7,
+    "grasas_g": 8.2,
+    "fibra_g": 1.2,
+    "sodio_mg": 339
+   },
+   "macros_100g": {
+    "kcal": 74,
+    "carbohidratos_g": 6.2,
+    "proteinas_g": 4.4,
+    "grasas_g": 3.8,
+    "fibra_g": 0.5,
+    "sodio_mg": 154
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR4",
+   "nombre": "Tarta de ortiga y acelga",
+   "sin": "tarta de acelga con ortiga",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Lava la acelga y la ortiga sin los tallos gruesos, blanquéalas, pícalas y saltéalas con las cebollas. Enfría.",
+    "Haz la masa con la harina, el aceite, la sal y agua; deja descansar y divide en dos discos.",
+    "Forra un molde aceitado, pon el relleno y vuelca los huevos batidos por encima; tapa con el otro disco.",
+    "Pinta con huevo y hornea 20 a 30 minutos. (Ortiga: usar guantes para limpiarla; cocida ya no pica.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado.",
+    "freidora_aire": "170 °C, 20 minutos."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11147",
+     "nombre": "Acelga",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "ortiga",
+     "gramos": 200.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 41.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2011,
+   "racion_g": 251,
+   "macros_con_base_complementaria": [
+    "ortiga"
+   ],
+   "macros_racion": {
+    "kcal": 298,
+    "carbohidratos_g": 47.0,
+    "proteinas_g": 10.8,
+    "grasas_g": 7.7,
+    "fibra_g": 5.6,
+    "sodio_mg": 1266
+   },
+   "macros_100g": {
+    "kcal": 118,
+    "carbohidratos_g": 18.7,
+    "proteinas_g": 4.3,
+    "grasas_g": 3.1,
+    "fibra_g": 2.2,
+    "sodio_mg": 503
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR5",
+   "nombre": "Pastel de papa con carne cordobés",
+   "sin": "pastel de papa con pasas y aceitunas",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Rehoga en aceite el verdeo, el pimiento y el ajo y suma la carne con pimentón, comino, sal y pimienta.",
+    "Agrega las aceitunas, las pasas y el caldo y cocina hasta que quede jugoso.",
+    "Haz un puré con las papas, 1 huevo, sal, pimienta y nuez moscada.",
+    "En una fuente enmantecada pon la mitad del puré, la carne, el otro huevo duro picado y cubre con puré; hornea hasta dorar. (Aceite c/n: 1 ½ cucharada; las pasas son opcionales.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado.",
+    "freidora_aire": "180 °C, 15 minutos para dorar."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23562",
+     "nombre": "Carne picada magra",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09195",
+     "nombre": "Aceitunas verdes",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09298",
+     "nombre": "Pasas de uva",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 7.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2979,
+   "racion_g": 372,
+   "macros_racion": {
+    "kcal": 393,
+    "carbohidratos_g": 40.8,
+    "proteinas_g": 25.2,
+    "grasas_g": 14.5,
+    "fibra_g": 5.4,
+    "sodio_mg": 595
+   },
+   "macros_100g": {
+    "kcal": 105,
+    "carbohidratos_g": 11.0,
+    "proteinas_g": 6.8,
+    "grasas_g": 3.9,
+    "fibra_g": 1.5,
+    "sodio_mg": 160
+   },
+   "alergenos": [
+    "huevo"
+   ]
+  },
+  {
+   "id": "AR6",
+   "nombre": "Ensalada de lidric con chichines",
+   "sin": "achicoria tibia con panceta",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR",
+    "IT"
+   ],
+   "tipo": [
+    "guarnicion",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Corta la achicoria tierna en tiras y alíñala con aceite, sal y pimienta.",
+    "Dora la panceta en trozos con el ajo picado 4 o 5 minutos hasta que esté crocante y agrega el vinagre hasta que se evapore.",
+    "Entibia la achicoria y une las dos cosas cuando estén a temperatura parecida.",
+    "Sirve enseguida, con pan o junto a carnes. (Plato friulano de Colonia Caroya; 4 atados ≈ 1,2 kg.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Sartén a fuego medio."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "achicoria",
+     "gramos": 1200.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 24.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02053",
+     "nombre": "Vinagre",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 82.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1749,
+   "racion_g": 219,
+   "macros_con_base_complementaria": [
+    "achicoria"
+   ],
+   "macros_racion": {
+    "kcal": 272,
+    "carbohidratos_g": 8.4,
+    "proteinas_g": 11.7,
+    "grasas_g": 21.5,
+    "fibra_g": 6.1,
+    "sodio_mg": 762
+   },
+   "macros_100g": {
+    "kcal": 124,
+    "carbohidratos_g": 3.8,
+    "proteinas_g": 5.3,
+    "grasas_g": 9.9,
+    "fibra_g": 2.8,
+    "sodio_mg": 349
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR7",
+   "nombre": "Locro cordobés",
+   "sin": "locro de maíz blanco",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo"
+   ],
+   "pasos": [
+    "La víspera remoja el maíz y los porotos; hierve por separado el mondongo y la tripa gorda unos 45 minutos y córtalos.",
+    "Hierve el maíz y los porotos 45 minutos; cuando estén blandos suma la falda en trozos media hora y luego las achuras.",
+    "Agrega el zapallo en cubos, la cebolla, el verdeo y el pimiento y cocina revolviendo seguido hasta que el zapallo se deshaga.",
+    "Salpimienta. Está listo cuando arriba se forma una película seca como nata. (Tripa gorda contada como mondongo y cuerito como panceta; porotos contados cocidos; los «150 g de pimentón» del libro se toman como pimiento morrón.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande, fuego bajo, revolviendo.",
+    "olla_presion": "Maíz y porotos 40 minutos.",
+    "fogon": "Olla de hierro a leña, varias horas."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23611",
+     "nombre": "Bife de chorizo",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "23640",
+     "nombre": "Mondongo",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11485",
+     "nombre": "Zapallo",
+     "gramos": 700.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "maíz pilado seco",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "16050",
+     "nombre": "Porotos blancos cocidos",
+     "gramos": 625.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 5235,
+   "racion_g": 654,
+   "macros_con_base_complementaria": [
+    "maíz pilado seco"
+   ],
+   "macros_racion": {
+    "kcal": 887,
+    "carbohidratos_g": 89.7,
+    "proteinas_g": 69.6,
+    "grasas_g": 28.3,
+    "fibra_g": 13.5,
+    "sodio_mg": 1388
+   },
+   "macros_100g": {
+    "kcal": 136,
+    "carbohidratos_g": 13.7,
+    "proteinas_g": 10.6,
+    "grasas_g": 4.3,
+    "fibra_g": 2.1,
+    "sodio_mg": 212
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR8",
+   "nombre": "Budín de nuez",
+   "sin": "budín inglés de nueces",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Bate la manteca con el azúcar y suma los huevos.",
+    "Agrega la vainilla y las nueces semipicadas y por último la harina leudante.",
+    "Vierte en un molde de budín inglés enmantecado y hornea 30 minutos en horno caliente.",
+    "Desmolda y espolvorea azúcar impalpable. (Harina leudante: harina con polvo de hornear.)"
+   ],
+   "variantes": {
+    "horno_electrico": "190 °C, 30 a 35 minutos.",
+    "horno_gas": "Fuego fuerte, 30 minutos.",
+    "freidora_aire": "160 °C, 25 minutos en molde chico."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01001",
+     "nombre": "Manteca",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "12155",
+     "nombre": "Nueces",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1106,
+   "racion_g": 92,
+   "macros_racion": {
+    "kcal": 408,
+    "carbohidratos_g": 38.3,
+    "proteinas_g": 7.3,
+    "grasas_g": 26.2,
+    "fibra_g": 1.8,
+    "sodio_mg": 185
+   },
+   "macros_100g": {
+    "kcal": 443,
+    "carbohidratos_g": 41.6,
+    "proteinas_g": 8.0,
+    "grasas_g": 28.4,
+    "fibra_g": 1.9,
+    "sodio_mg": 201
+   },
+   "alergenos": [
+    "leche",
+    "huevo",
+    "gluten",
+    "frutos secos"
+   ]
+  },
+  {
+   "id": "AR9",
+   "nombre": "Tableta cordobesa",
+   "sin": "alfajor de capas con relleno de arrope",
+   "cat": "dulce",
+   "rac": 30,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Haz la masa con 1 kg de harina, la grasa, la levadura y la sal; estira, corta las tapas, pínchalas y úntalas con aceite.",
+    "Hornéalas apiladas en asadera enmantecada a horno moderado.",
+    "Para el relleno carameliza parte del azúcar, agrega 700 ml de agua, el arrope y el resto del azúcar y luego 500 g de harina; cocina a fuego lento hasta espesar.",
+    "Separa las tapas y rellénalas como alfajores. (Arrope c/n: 60 g; levadura fresca contada como seca.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04002",
+     "nombre": "Grasa de cerdo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 18.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "arrope de tuna",
+     "gramos": 60.0,
+     "fuente": "base complementaria"
+    }
+   ],
+   "peso_total_g": 2188,
+   "racion_g": 73,
+   "macros_con_base_complementaria": [
+    "arrope de tuna"
+   ],
+   "macros_racion": {
+    "kcal": 301,
+    "carbohidratos_g": 53.1,
+    "proteinas_g": 5.3,
+    "grasas_g": 7.2,
+    "fibra_g": 1.4,
+    "sodio_mg": 235
+   },
+   "macros_100g": {
+    "kcal": 412,
+    "carbohidratos_g": 72.8,
+    "proteinas_g": 7.2,
+    "grasas_g": 9.9,
+    "fibra_g": 2.0,
+    "sodio_mg": 322
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR10",
+   "nombre": "Praliné de maní",
+   "sin": "garrapiñada blanca",
+   "cat": "dulce",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "snack",
+    "postre"
+   ],
+   "pasos": [
+    "Pon en una olla partes iguales de maní crudo, azúcar y agua (1 taza de cada uno) y un chorrito de vainilla.",
+    "Hierve revolviendo hasta que se consuma el agua.",
+    "Baja el fuego y sigue revolviendo hasta que el azúcar del fondo se arene y tome color; no dejes que se caramelice.",
+    "Vuelca en una asadera grande separando los maníes."
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego medio y luego bajo."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "16087",
+     "nombre": "Maní",
+     "gramos": 146.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 346,
+   "racion_g": 43,
+   "macros_racion": {
+    "kcal": 200,
+    "carbohidratos_g": 27.9,
+    "proteinas_g": 4.7,
+    "grasas_g": 9.0,
+    "fibra_g": 1.6,
+    "sodio_mg": 4
+   },
+   "macros_100g": {
+    "kcal": 463,
+    "carbohidratos_g": 64.6,
+    "proteinas_g": 10.9,
+    "grasas_g": 20.8,
+    "fibra_g": 3.6,
+    "sodio_mg": 8
+   },
+   "alergenos": [
+    "maní"
+   ]
+  },
+  {
+   "id": "AR11",
+   "nombre": "Pan corderito",
+   "sin": "pan casero con grasa",
+   "cat": "preparado",
+   "rac": 50,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Pon la harina en corona y en el centro la levadura, la grasa y la salmuera tibia.",
+    "Amasa desde el centro hasta tener una masa firme; deja descansar 10 minutos.",
+    "Vuelve a amasar y da forma de corderito, marcando los ojos con el dedo; deja descansar 5 minutos.",
+    "Cocina en horno de barro o en horno común caliente. (Rinde 5 panes de unos 1,2 kg: se cuentan 50 porciones de 100 g.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 40 a 50 minutos por pieza.",
+    "horno_gas": "Fuego fuerte, 45 minutos.",
+    "fogon": "Horno de barro caliente."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 4000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04002",
+     "nombre": "Grasa de cerdo",
+     "gramos": 205.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 60.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 4275,
+   "racion_g": 86,
+   "macros_racion": {
+    "kcal": 329,
+    "carbohidratos_g": 61.1,
+    "proteinas_g": 8.3,
+    "grasas_g": 4.9,
+    "fibra_g": 2.2,
+    "sodio_mg": 467
+   },
+   "macros_100g": {
+    "kcal": 385,
+    "carbohidratos_g": 71.5,
+    "proteinas_g": 9.7,
+    "grasas_g": 5.7,
+    "fibra_g": 2.6,
+    "sodio_mg": 546
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR12",
+   "nombre": "Sábalo dorado a las brasas",
+   "sin": "sábalo asado con chimichurri",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR",
+    "UY",
+    "PY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Abre el pescado por la panza, lávalo y sazónalo con sal y pimienta media hora antes.",
+    "Ásalo abierto sobre parrilla o en horno de barro, a la brasa, unos 45 minutos.",
+    "Prepara antes el chimichurri: medio litro de agua tibia, sal gruesa, pimienta, ajo, laurel, orégano y ají molido en botella, macerado 2 días.",
+    "Sirve con el chimichurri y ensalada. (2 sábalos de 3 kg: se cuenta el 55 % comestible.)"
+   ],
+   "variantes": {
+    "parrilla": "Parrilla a brasa media, 45 minutos.",
+    "horno_electrico": "200 °C, 35 a 40 minutos abierto.",
+    "fogon": "Sobre horquetas junto al fuego."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "sábalo",
+     "gramos": 3300.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 9.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 3342,
+   "racion_g": 418,
+   "macros_con_base_complementaria": [
+    "sábalo"
+   ],
+   "macros_racion": {
+    "kcal": 601,
+    "carbohidratos_g": 0.6,
+    "proteinas_g": 74.4,
+    "grasas_g": 33.4,
+    "fibra_g": 0.2,
+    "sodio_mg": 1701
+   },
+   "macros_100g": {
+    "kcal": 144,
+    "carbohidratos_g": 0.2,
+    "proteinas_g": 17.8,
+    "grasas_g": 8.0,
+    "fibra_g": 0.0,
+    "sodio_mg": 407
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR13",
+   "nombre": "Pizza de calabaza",
+   "sin": "pizza con base de zapallo",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Mezcla el zapallo anco y la zanahoria cocidos y picados, las cebollas rehogadas, el queso rallado y las claras hasta una masa pareja.",
+    "Extiéndela en una asadera aceitada y hornea hasta que empiece a dorar.",
+    "Cubre con los tomates picados, ajo, perejil, orégano, aceite y sal y luego con mozzarella.",
+    "Vuelve al horno hasta que se funda. (El libro no da raciones ni la mozzarella: se cuentan 12 porciones y 200 g de queso; cebollas rehogadas sin aceite extra.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 25 minutos y 10 más con el queso.",
+    "horno_gas": "Fuego fuerte."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11485",
+     "nombre": "Zapallo",
+     "gramos": 2500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11125",
+     "nombre": "Zanahoria cocida",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01026",
+     "nombre": "Queso mozzarella",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01124",
+     "nombre": "Clara de huevo",
+     "gramos": 132.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01026",
+     "nombre": "Queso mozzarella",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 6241,
+   "racion_g": 520,
+   "macros_racion": {
+    "kcal": 265,
+    "carbohidratos_g": 48.1,
+    "proteinas_g": 10.0,
+    "grasas_g": 5.9,
+    "fibra_g": 10.5,
+    "sodio_mg": 415
+   },
+   "macros_100g": {
+    "kcal": 51,
+    "carbohidratos_g": 9.2,
+    "proteinas_g": 1.9,
+    "grasas_g": 1.1,
+    "fibra_g": 2.0,
+    "sodio_mg": 80
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "AR14",
+   "nombre": "Empanaditas de pescado de río",
+   "sin": "empanadas fritas de pescado",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "snack"
+   ],
+   "pasos": [
+    "Haz una masa con la harina, la grasa derretida tibia y salmuera; amasa, deja descansar 15 minutos y hojaldra: estira, unta con grasa, espolvorea harina y dobla varias veces.",
+    "Hierve el pescado 15 minutos con ajo, perejil y verdeo y desmenúzalo sin espinas.",
+    "Fríe la cebolla, el pimiento y el ajo, suma el pescado y condimenta; fuera del fuego agrega aceitunas y huevo duro.",
+    "Rellena las tapas, repulga y fríe en grasa caliente. (2 kg de pescado entero ≈ 1,1 kg de pulpa, calculado como surubí; se cuenta la grasa que absorben.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla con grasa caliente.",
+    "horno_electrico": "200 °C, 20 minutos pintadas con huevo (menos grasa).",
+    "freidora_aire": "190 °C, 12 minutos."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "grasa vacuna",
+     "gramos": 65.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "surubí",
+     "gramos": 1100.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 9.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09195",
+     "nombre": "Aceitunas verdes",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11291",
+     "nombre": "Cebolla de verdeo",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "grasa vacuna",
+     "gramos": 150.0,
+     "fuente": "base complementaria"
+    }
+   ],
+   "peso_total_g": 2900,
+   "racion_g": 362,
+   "macros_con_base_complementaria": [
+    "grasa vacuna",
+    "surubí"
+   ],
+   "macros_racion": {
+    "kcal": 832,
+    "carbohidratos_g": 64.8,
+    "proteinas_g": 36.9,
+    "grasas_g": 46.6,
+    "fibra_g": 3.8,
+    "sodio_mg": 705
+   },
+   "macros_100g": {
+    "kcal": 229,
+    "carbohidratos_g": 17.9,
+    "proteinas_g": 10.2,
+    "grasas_g": 12.9,
+    "fibra_g": 1.0,
+    "sodio_mg": 195
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR15",
+   "nombre": "Patí al papillote",
+   "sin": "patí con verduras en papel",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "AR",
+    "PY",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Pon cada porción de pescado sobre papel de aluminio y cubre con las verduras precocidas bien condimentadas con ajo, perejil, orégano, pimienta y limón.",
+    "Cierra flojo como una empanada, sin dejar orificios.",
+    "Hornea 90 minutos a 180 °C. (Verduras «un poco cocidas» calculadas como verdura mixta.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 90 minutos (con filetes alcanza con 25).",
+    "horno_gas": "Fuego moderado.",
+    "parrilla": "Paquetes sobre brasa suave."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "patí",
+     "gramos": 2400.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11584",
+     "nombre": "Verduras congeladas mixtas",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11209",
+     "nombre": "Berenjena",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 5198,
+   "racion_g": 866,
+   "macros_con_base_complementaria": [
+    "patí"
+   ],
+   "macros_racion": {
+    "kcal": 573,
+    "carbohidratos_g": 46.3,
+    "proteinas_g": 80.8,
+    "grasas_g": 7.8,
+    "fibra_g": 13.2,
+    "sodio_mg": 725
+   },
+   "macros_100g": {
+    "kcal": 66,
+    "carbohidratos_g": 5.3,
+    "proteinas_g": 9.3,
+    "grasas_g": 0.9,
+    "fibra_g": 1.5,
+    "sodio_mg": 84
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR16",
+   "nombre": "Guefilte fish",
+   "sin": "albóndigas de pescado de río",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Pica o procesa el pescado con la cebolla cruda y el pan remojado.",
+    "Agrega los huevos, la sal, el azúcar, la pimienta y el perejil y forma una masa.",
+    "Arma albóndigas medianas, ponlas en una olla con la cebolla frita, cubre con agua y sal y hierve unos minutos; luego media hora a fuego lento.",
+    "Sirve con papas hervidas y jrein. (Receta de las colonias judías de Entre Ríos; merluza calculada como bacalao.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego lento."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "boga",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": null,
+     "nombre": "dorado (pescado de río)",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "15015",
+     "nombre": "Merluza",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18069",
+     "nombre": "Pan blanco",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2337,
+   "racion_g": 292,
+   "macros_con_base_complementaria": [
+    "boga",
+    "dorado (pescado de río)"
+   ],
+   "macros_racion": {
+    "kcal": 304,
+    "carbohidratos_g": 11.7,
+    "proteinas_g": 38.2,
+    "grasas_g": 11.4,
+    "fibra_g": 1.5,
+    "sodio_mg": 654
+   },
+   "macros_100g": {
+    "kcal": 104,
+    "carbohidratos_g": 4.0,
+    "proteinas_g": 13.1,
+    "grasas_g": 3.9,
+    "fibra_g": 0.5,
+    "sodio_mg": 224
+   },
+   "alergenos": [
+    "huevo",
+    "gluten",
+    "pescado"
+   ]
+  },
+  {
+   "id": "AR17",
+   "nombre": "Varenikes",
+   "sin": "empanaditas hervidas de papa",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Haz una masa firme con la harina, los huevos, la sal, el aceite y agua; reposa una hora y estira fino.",
+    "Hierve las papas y haz un puré con la cebolla bien dorada en aceite, las yemas y pimienta.",
+    "Corta cuadrados o círculos, rellena, cierra como empanadita y aplasta los bordes.",
+    "Cocínalos en agua con sal hasta que suban. Se sirven con manteca, crema o cebolla frita (no contadas). (Aceite para la cebolla: 2 cucharadas.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande con agua hirviendo."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 800.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 44.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01125",
+     "nombre": "Yema de huevo",
+     "gramos": 34.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2688,
+   "racion_g": 336,
+   "macros_racion": {
+    "kcal": 605,
+    "carbohidratos_g": 111.1,
+    "proteinas_g": 17.3,
+    "grasas_g": 9.6,
+    "fibra_g": 7.0,
+    "sodio_mg": 527
+   },
+   "macros_100g": {
+    "kcal": 180,
+    "carbohidratos_g": 33.1,
+    "proteinas_g": 5.1,
+    "grasas_g": 2.9,
+    "fibra_g": 2.1,
+    "sodio_mg": 157
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR18",
+   "nombre": "Leikaj",
+   "sin": "torta de miel judía",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Bate las yemas, agrega la miel, el café, el aceite y la ralladura de limón.",
+    "Incorpora la harina común y la leudante.",
+    "Por último, las claras batidas a nieve con movimientos envolventes.",
+    "Vierte en un molde enmantecado y hornea a temperatura media unos 45 minutos. (Vaso de 200 ml; el paso menciona azúcar pero la lista no: no se cuenta.)"
+   ],
+   "variantes": {
+    "horno_electrico": "170 °C, 45 minutos.",
+    "horno_gas": "Fuego moderado, 45 minutos."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18369",
+     "nombre": "Polvo de hornear",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19296",
+     "nombre": "Miel",
+     "gramos": 170.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14209",
+     "nombre": "Café negro",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 92.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1104,
+   "racion_g": 92,
+   "macros_racion": {
+    "kcal": 287,
+    "carbohidratos_g": 42.6,
+    "proteinas_g": 6.8,
+    "grasas_g": 10.0,
+    "fibra_g": 1.1,
+    "sodio_mg": 137
+   },
+   "macros_100g": {
+    "kcal": 312,
+    "carbohidratos_g": 46.3,
+    "proteinas_g": 7.4,
+    "grasas_g": 10.9,
+    "fibra_g": 1.2,
+    "sodio_mg": 149
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR19",
+   "nombre": "Kibebe de zapallo",
+   "sin": "kiveve",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR",
+    "PY"
+   ],
+   "tipo": [
+    "guarnicion",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Rehoga la cebolla, suma el zapallo en cubos y cocina a fuego lento hasta un puré.",
+    "Mezcla la leche con la harina, agrégala y bate fuerte; cocina 5 minutos.",
+    "Suma el ajo en trozos grandes, el laurel, nuez moscada, el aceite y el queso cremoso en cubos y deja que se funda.",
+    "Salpimienta y sirve junto a carnes saladas. (Queso y aceite c/n: 200 g y 2 cucharadas.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego lento."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11485",
+     "nombre": "Zapallo",
+     "gramos": 3000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 9.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01228",
+     "nombre": "Queso fresco",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 4196,
+   "racion_g": 524,
+   "macros_racion": {
+    "kcal": 420,
+    "carbohidratos_g": 70.1,
+    "proteinas_g": 13.2,
+    "grasas_g": 12.4,
+    "fibra_g": 8.8,
+    "sodio_mg": 522
+   },
+   "macros_100g": {
+    "kcal": 80,
+    "carbohidratos_g": 13.4,
+    "proteinas_g": 2.5,
+    "grasas_g": 2.4,
+    "fibra_g": 1.7,
+    "sodio_mg": 100
+   },
+   "alergenos": [
+    "leche",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR20",
+   "nombre": "Guiso carrero",
+   "sin": "guiso de carne con fideos y zapallo",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Rehoga en el aceite las carnes, la cebolla, la papa y el tomate en cubos con sal y condimentos.",
+    "Agrega agua hirviendo de a poco y suma la batata y el zapallo en trozos.",
+    "Antes de que terminen de cocinarse, echa los fideos y cocina hasta que estén listos."
+   ],
+   "variantes": {
+    "cocina_gas": "Cacerola a fuego moderado.",
+    "fogon": "Olla de hierro a leña.",
+    "olla_presion": "Carne 20 minutos y luego destapada."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23611",
+     "nombre": "Bife de chorizo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11485",
+     "nombre": "Zapallo",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11507",
+     "nombre": "Boniato",
+     "gramos": 400.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 125.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20120",
+     "nombre": "Fideos secos",
+     "gramos": 160.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 55.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 2.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 4107,
+   "racion_g": 513,
+   "macros_racion": {
+    "kcal": 550,
+    "carbohidratos_g": 54.3,
+    "proteinas_g": 40.1,
+    "grasas_g": 19.5,
+    "fibra_g": 7.3,
+    "sodio_mg": 843
+   },
+   "macros_100g": {
+    "kcal": 107,
+    "carbohidratos_g": 10.6,
+    "proteinas_g": 7.8,
+    "grasas_g": 3.8,
+    "fibra_g": 1.4,
+    "sodio_mg": 164
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR21",
+   "nombre": "Mazamorra con leche",
+   "sin": "mazamorra",
+   "cat": "dulce",
+   "rac": 8,
+   "pais": [
+    "AR",
+    "UY",
+    "PY"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Remoja el maíz blanco desde la noche anterior.",
+    "Hiérvelo en abundante agua hasta que la absorba y esté al dente.",
+    "Agrega el azúcar y la leche a gusto y sirve tibia o fría. (A gusto: se cuentan 80 g de azúcar y medio litro de leche.)"
+   ],
+   "variantes": {
+    "olla_presion": "Maíz remojado, 40 minutos.",
+    "cocina_gas": "Olla a fuego bajo, 2 a 3 horas."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "maíz pilado seco",
+     "gramos": 400.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 980,
+   "racion_g": 122,
+   "macros_con_base_complementaria": [
+    "maíz pilado seco"
+   ],
+   "macros_racion": {
+    "kcal": 259,
+    "carbohidratos_g": 50.1,
+    "proteinas_g": 6.6,
+    "grasas_g": 4.4,
+    "fibra_g": 3.7,
+    "sodio_mg": 44
+   },
+   "macros_100g": {
+    "kcal": 212,
+    "carbohidratos_g": 40.9,
+    "proteinas_g": 5.4,
+    "grasas_g": 3.6,
+    "fibra_g": 3.0,
+    "sodio_mg": 36
+   },
+   "alergenos": [
+    "leche"
+   ]
+  },
+  {
+   "id": "AR22",
+   "nombre": "Cazuela de mondongo",
+   "sin": "mondongo a la española",
+   "cat": "preparado",
+   "rac": 6,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Hierve el mondongo en tiras.",
+    "Fríe en aceite la cebolla y el ají, agrega la panceta y el chorizo en trozos, luego el tomate y condimenta.",
+    "Suma el mondongo, cubre con caldo y cocina a fuego lento.",
+    "Agrega la zanahoria 10 minutos y después las papas en cubos y las aceitunas, hasta que estén tiernas. (Caldo calculado en medio litro.)"
+   ],
+   "variantes": {
+    "olla_presion": "Mondongo 40 minutos.",
+    "cocina_gas": "Cazuela a fuego lento."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "23640",
+     "nombre": "Mondongo",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "07019",
+     "nombre": "Chorizo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "10860",
+     "nombre": "Panceta",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 1200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 450.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 300.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 360.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09195",
+     "nombre": "Aceitunas verdes",
+     "gramos": 100.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 4.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02028",
+     "nombre": "Pimentón",
+     "gramos": 3.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "06008",
+     "nombre": "Caldo de carne",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 5595,
+   "racion_g": 932,
+   "macros_racion": {
+    "kcal": 978,
+    "carbohidratos_g": 59.8,
+    "proteinas_g": 63.4,
+    "grasas_g": 53.7,
+    "fibra_g": 9.1,
+    "sodio_mg": 2321
+   },
+   "macros_100g": {
+    "kcal": 105,
+    "carbohidratos_g": 6.4,
+    "proteinas_g": 6.8,
+    "grasas_g": 5.8,
+    "fibra_g": 1.0,
+    "sodio_mg": 249
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR23",
+   "nombre": "Dulce de toronjas",
+   "sin": "dulce de naranja amarga",
+   "cat": "dulce",
+   "rac": 40,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "postre",
+    "merienda",
+    "desayuno"
+   ],
+   "pasos": [
+    "Raspa la cáscara amarilla de las toronjas, córtalas en octavos y quítales jugo y semillas.",
+    "Hiérvelas 15 minutos y lávalas 2 o 3 veces en agua fría.",
+    "Pésalas y cocínalas cubiertas de agua con el mismo peso de azúcar hasta que estén cristalinas. (Toronja calculada como pomelo; porción de 25 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego lento."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09112",
+     "nombre": "Pomelo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2000,
+   "racion_g": 50,
+   "macros_racion": {
+    "kcal": 107,
+    "carbohidratos_g": 27.7,
+    "proteinas_g": 0.2,
+    "grasas_g": 0.0,
+    "fibra_g": 0.4,
+    "sodio_mg": 0
+   },
+   "macros_100g": {
+    "kcal": 214,
+    "carbohidratos_g": 55.4,
+    "proteinas_g": 0.4,
+    "grasas_g": 0.1,
+    "fibra_g": 0.8,
+    "sodio_mg": 0
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR24",
+   "nombre": "Dulce de mamones",
+   "sin": "dulce de papaya verde",
+   "cat": "dulce",
+   "rac": 40,
+   "pais": [
+    "AR",
+    "PY"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Pela los mamones verdes, córtalos en gajos y quítales las semillas; remójalos 2 horas.",
+    "Hierve el azúcar cubierto con tres dedos de agua 5 minutos.",
+    "Agrega los mamones y cocina a fuego lento hasta que estén cristalinos, alrededor de 1 hora 20 minutos. (Porción de 25 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego lento."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09226",
+     "nombre": "Papaya",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2000,
+   "racion_g": 50,
+   "macros_racion": {
+    "kcal": 108,
+    "carbohidratos_g": 27.7,
+    "proteinas_g": 0.1,
+    "grasas_g": 0.1,
+    "fibra_g": 0.4,
+    "sodio_mg": 2
+   },
+   "macros_100g": {
+    "kcal": 215,
+    "carbohidratos_g": 55.4,
+    "proteinas_g": 0.3,
+    "grasas_g": 0.2,
+    "fibra_g": 0.9,
+    "sodio_mg": 4
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR25",
+   "nombre": "Ñoquis de mandioca",
+   "sin": "ñoquis de yuca",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR",
+    "PY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Lava, pela y hierve la mandioca; quítale la fibra central y hazla puré.",
+    "Ya tibio, forma una corona y agrega la harina, los huevos, el aceite y los condimentos.",
+    "Amasa hasta una masa firme pero blanda, haz tiras y corta los ñoquis.",
+    "Hiérvelos en abundante agua con sal. (4 pocillos de harina ≈ 240 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla grande con agua hirviendo."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11134",
+     "nombre": "Mandioca",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 240.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 75.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 10.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2525,
+   "racion_g": 316,
+   "macros_racion": {
+    "kcal": 628,
+    "carbohidratos_g": 118.3,
+    "proteinas_g": 9.7,
+    "grasas_g": 12.8,
+    "fibra_g": 5.3,
+    "sodio_mg": 556
+   },
+   "macros_100g": {
+    "kcal": 199,
+    "carbohidratos_g": 37.5,
+    "proteinas_g": 3.1,
+    "grasas_g": 4.1,
+    "fibra_g": 1.7,
+    "sodio_mg": 176
+   },
+   "alergenos": [
+    "huevo",
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR26",
+   "nombre": "Bagna cauda",
+   "sin": "baña cauda con crema",
+   "cat": "salsa",
+   "rac": 8,
+   "pais": [
+    "AR",
+    "IT"
+   ],
+   "tipo": [
+    "cena",
+    "almuerzo"
+   ],
+   "pasos": [
+    "Pica muy fino el ajo y las anchoas.",
+    "Cocina el ajo en una olla, mejor de barro, sin dorarlo; suma las anchoas y luego la crema.",
+    "Cuando hierva, mantén a fuego suave.",
+    "Sirve en cazuelas para mojar carne hervida, chorizo, pastas y verduras (no contadas). (Receta piamontesa con crema, de la pampa gringa; la ficha es solo de la salsa.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Fuego suave, sin hervir fuerte."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01053",
+     "nombre": "Crema de leche",
+     "gramos": 2500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "15002",
+     "nombre": "Anchoas",
+     "gramos": 80.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2660,
+   "racion_g": 332,
+   "macros_racion": {
+    "kcal": 1098,
+    "carbohidratos_g": 11.7,
+    "proteinas_g": 12.3,
+    "grasas_g": 113.8,
+    "fibra_g": 0.2,
+    "sodio_mg": 453
+   },
+   "macros_100g": {
+    "kcal": 330,
+    "carbohidratos_g": 3.5,
+    "proteinas_g": 3.7,
+    "grasas_g": 34.2,
+    "fibra_g": 0.1,
+    "sodio_mg": 136
+   },
+   "alergenos": [
+    "leche",
+    "pescado"
+   ]
+  },
+  {
+   "id": "AR27",
+   "nombre": "Flan de batatas",
+   "sin": "flan de boniato",
+   "cat": "dulce",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "postre"
+   ],
+   "pasos": [
+    "Cocina las batatas peladas y hazlas puré.",
+    "Hierve la leche con la vainilla y el azúcar a fuego lento hasta que tome color té con leche.",
+    "Viértela sobre la batata mezclada con las yemas y las claras.",
+    "Carameliza 6 cucharadas de azúcar en la flanera, vierte la mezcla y cocina a baño maría. (Azúcar del caramelo sumada.)"
+   ],
+   "variantes": {
+    "horno_electrico": "Baño maría a 170 °C, 1 hora.",
+    "horno_gas": "Baño maría a fuego moderado.",
+    "olla_presion": "Flanera tapada sobre rejilla, 20 minutos."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01077",
+     "nombre": "Leche entera",
+     "gramos": 1030.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11507",
+     "nombre": "Boniato",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01123",
+     "nombre": "Huevo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 325.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2105,
+   "racion_g": 263,
+   "macros_racion": {
+    "kcal": 334,
+    "carbohidratos_g": 59.6,
+    "proteinas_g": 8.9,
+    "grasas_g": 7.2,
+    "fibra_g": 1.9,
+    "sodio_mg": 135
+   },
+   "macros_100g": {
+    "kcal": 127,
+    "carbohidratos_g": 22.6,
+    "proteinas_g": 3.4,
+    "grasas_g": 2.7,
+    "fibra_g": 0.7,
+    "sodio_mg": 51
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "AR28",
+   "nombre": "Dulce de batata casero",
+   "sin": "dulce de boniato",
+   "cat": "dulce",
+   "rac": 40,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "postre",
+    "merienda"
+   ],
+   "pasos": [
+    "Hierve las batatas peladas y hazlas puré.",
+    "Cocina el puré con el azúcar y el agua revolviendo hasta que espese.",
+    "Agrega la gelatina disuelta, el jugo de limón y la vainilla.",
+    "Vierte en moldes y deja enfriar. (Porción de 25 g.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla de fondo grueso, revolviendo."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "11507",
+     "nombre": "Boniato",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19173",
+     "nombre": "Gelatina",
+     "gramos": 14.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "09152",
+     "nombre": "Jugo de limón",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2044,
+   "racion_g": 51,
+   "macros_racion": {
+    "kcal": 119,
+    "carbohidratos_g": 30.1,
+    "proteinas_g": 0.4,
+    "grasas_g": 0.0,
+    "fibra_g": 0.8,
+    "sodio_mg": 14
+   },
+   "macros_100g": {
+    "kcal": 232,
+    "carbohidratos_g": 59.0,
+    "proteinas_g": 0.8,
+    "grasas_g": 0.1,
+    "fibra_g": 1.5,
+    "sodio_mg": 28
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR29",
+   "nombre": "Pan de algarroba",
+   "sin": "pan de harina de algarroba",
+   "cat": "preparado",
+   "rac": 30,
+   "pais": [
+    "AR",
+    "PY"
+   ],
+   "tipo": [
+    "desayuno",
+    "merienda"
+   ],
+   "pasos": [
+    "Mezcla las tres harinas.",
+    "Agrega la sal, la levadura, la grasa y el agua necesaria y amasa como un pan casero.",
+    "Deja levar, forma y hornea unos 60 minutos. Se puede endulzar con miel o ralladura de cítricos. (Almidón calculado como fécula de maíz; levadura fresca contada como seca.)"
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C, 60 minutos.",
+    "horno_gas": "Fuego moderado, 1 hora."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": null,
+     "nombre": "harina de algarroba",
+     "gramos": 500.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "20027",
+     "nombre": "Fécula de maíz",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18376",
+     "nombre": "Levadura seca de panadería",
+     "gramos": 17.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04002",
+     "nombre": "Grasa de cerdo",
+     "gramos": 50.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1579,
+   "racion_g": 53,
+   "macros_con_base_complementaria": [
+    "harina de algarroba"
+   ],
+   "macros_racion": {
+    "kcal": 178,
+    "carbohidratos_g": 43.0,
+    "proteinas_g": 2.8,
+    "grasas_g": 2.0,
+    "fibra_g": 7.4,
+    "sodio_mg": 163
+   },
+   "macros_100g": {
+    "kcal": 338,
+    "carbohidratos_g": 81.7,
+    "proteinas_g": 5.2,
+    "grasas_g": 3.8,
+    "fibra_g": 14.0,
+    "sodio_mg": 310
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR30",
+   "nombre": "Alfajores santafesinos",
+   "sin": "alfajor santafesino de hojaldre",
+   "cat": "dulce",
+   "rac": 12,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "merienda",
+    "postre"
+   ],
+   "pasos": [
+    "Tamiza la harina con la sal, haz una corona y pon en el centro las yemas, la grasa, el azúcar, el agua y el alcohol; amasa, estira muy fino y corta discos.",
+    "Hornea los discos y arma alfajores de varias capas con dulce de leche.",
+    "Para el baño haz un almíbar con el azúcar y el agua y viértelo en hilo sobre las claras batidas con crémor tártaro.",
+    "Baña los alfajores y deja secar."
+   ],
+   "variantes": {
+    "horno_electrico": "180 °C.",
+    "horno_gas": "Fuego moderado."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "01225",
+     "nombre": "Dulce de leche",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20022",
+     "nombre": "Harina de maíz",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "19335",
+     "nombre": "Azúcar",
+     "gramos": 530.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04002",
+     "nombre": "Grasa de cerdo",
+     "gramos": 20.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01125",
+     "nombre": "Yema de huevo",
+     "gramos": 68.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "01124",
+     "nombre": "Clara de huevo",
+     "gramos": 66.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 1335,
+   "racion_g": 111,
+   "macros_racion": {
+    "kcal": 385,
+    "carbohidratos_g": 77.4,
+    "proteinas_g": 5.2,
+    "grasas_g": 6.4,
+    "fibra_g": 0.5,
+    "sodio_mg": 99
+   },
+   "macros_100g": {
+    "kcal": 346,
+    "carbohidratos_g": 69.6,
+    "proteinas_g": 4.7,
+    "grasas_g": 5.8,
+    "fibra_g": 0.4,
+    "sodio_mg": 89
+   },
+   "alergenos": [
+    "leche",
+    "huevo"
+   ]
+  },
+  {
+   "id": "AR31",
+   "nombre": "Asado de vegetales",
+   "sin": "verduras asadas",
+   "cat": "preparado",
+   "rac": 12,
+   "pais": [
+    "AR",
+    "PY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena",
+    "guarnicion"
+   ],
+   "pasos": [
+    "Corta toda la verdura en trozos y lávala; hierve antes la mandioca.",
+    "Ponla en una asadera, condimenta y rocía con un poco de aceite.",
+    "Hornea revolviendo de vez en cuando hasta que esté tierna y dorada. (El libro no da raciones ni el aceite: 12 porciones y 40 g; ajíes como morrón rojo.)"
+   ],
+   "variantes": {
+    "horno_electrico": "200 °C, 50 minutos.",
+    "horno_gas": "Fuego fuerte.",
+    "parrilla": "En chapa o canasta sobre la brasa."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "09231",
+     "nombre": "Maracuyá",
+     "gramos": 140.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11209",
+     "nombre": "Berenjena",
+     "gramos": 1200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11134",
+     "nombre": "Mandioca",
+     "gramos": 1600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11333",
+     "nombre": "Morrón verde",
+     "gramos": 600.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 800.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11507",
+     "nombre": "Boniato",
+     "gramos": 1200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11477",
+     "nombre": "Zapallito",
+     "gramos": 800.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 480.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11485",
+     "nombre": "Zapallo",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 9068,
+   "racion_g": 756,
+   "macros_racion": {
+    "kcal": 518,
+    "carbohidratos_g": 114.5,
+    "proteinas_g": 9.6,
+    "grasas_g": 4.8,
+    "fibra_g": 16.6,
+    "sodio_mg": 357
+   },
+   "macros_100g": {
+    "kcal": 69,
+    "carbohidratos_g": 15.2,
+    "proteinas_g": 1.3,
+    "grasas_g": 0.6,
+    "fibra_g": 2.2,
+    "sodio_mg": 47
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR32",
+   "nombre": "Pescado de río con puré de palta",
+   "sin": "boga al horno con palta",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Cocina los filetes en una plancha de horno bien caliente 15 minutos y dalos vuelta.",
+    "Rehoga en su jugo la cebolla, el morrón y el tomate y suma la zanahoria en dados hervida.",
+    "Haz un puré de palta con sal, pimienta, ajo y perejil.",
+    "Sirve el pescado con el puré y la guarnición."
+   ],
+   "variantes": {
+    "horno_electrico": "220 °C, 25 minutos en total.",
+    "horno_gas": "Fuego fuerte.",
+    "parrilla": "Filetes sobre la parrilla."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "boga",
+     "gramos": 2000.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "09037",
+     "nombre": "Palta",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11124",
+     "nombre": "Zanahoria",
+     "gramos": 1200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 250.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 180.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 6.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 5397,
+   "racion_g": 675,
+   "macros_con_base_complementaria": [
+    "boga"
+   ],
+   "macros_racion": {
+    "kcal": 837,
+    "carbohidratos_g": 35.8,
+    "proteinas_g": 52.3,
+    "grasas_g": 57.6,
+    "fibra_g": 18.2,
+    "sodio_mg": 562
+   },
+   "macros_100g": {
+    "kcal": 124,
+    "carbohidratos_g": 5.3,
+    "proteinas_g": 7.7,
+    "grasas_g": 8.5,
+    "fibra_g": 2.7,
+    "sodio_mg": 83
+   },
+   "alergenos": []
+  },
+  {
+   "id": "AR33",
+   "nombre": "Maipuy de harina de trigo",
+   "sin": "guiso espeso de liebre",
+   "cat": "preparado",
+   "rac": 8,
+   "pais": [
+    "AR"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Dora en un poco de aceite la cebolla, el ajo, el perejil, el orégano, la albahaca y el laurel.",
+    "Suma la liebre en trozos y cocina.",
+    "Disuelve la harina en agua fría con la sal y agrégala revolviendo hasta espesar. (Liebre calculada como conejo; aliños y aceite sin cantidad: mínimos.)"
+   ],
+   "variantes": {
+    "cocina_gas": "Olla a fuego medio.",
+    "fogon": "Olla de hierro a leña."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": "17178",
+     "nombre": "Conejo",
+     "gramos": 1500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "20081",
+     "nombre": "Harina de trigo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 9.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11297",
+     "nombre": "Perejil",
+     "gramos": 5.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 30.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 8.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 2204,
+   "racion_g": 276,
+   "macros_racion": {
+    "kcal": 640,
+    "carbohidratos_g": 50.0,
+    "proteinas_g": 61.3,
+    "grasas_g": 19.6,
+    "fibra_g": 2.1,
+    "sodio_mg": 478
+   },
+   "macros_100g": {
+    "kcal": 232,
+    "carbohidratos_g": 18.2,
+    "proteinas_g": 22.3,
+    "grasas_g": 7.1,
+    "fibra_g": 0.8,
+    "sodio_mg": 174
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "AR34",
+   "nombre": "Chupín de surubí",
+   "sin": "chupín de pescado",
+   "cat": "preparado",
+   "rac": 10,
+   "pais": [
+    "AR",
+    "UY"
+   ],
+   "tipo": [
+    "almuerzo",
+    "cena"
+   ],
+   "pasos": [
+    "Limpia el pescado y córtalo en postas; corta en rodajas el tomate y la cebolla y en tiras los morrones.",
+    "En una olla de hierro pon un fondo de aceite y capas de cebolla, tomate, morrón, papa y pescado, condimentando cada capa.",
+    "Repite las capas, cubre con el pan, el vino y agua y cocina a fuego lento sin revolver, moviendo la olla. (Raciones y aceite sin cantidad: 10 y 40 g.)"
+   ],
+   "variantes": {
+    "fogon": "Olla de tres patas a leña, fuego lento.",
+    "cocina_gas": "Olla tapada a fuego bajo."
+   },
+   "fuente": "«Sabores bien nuestros. Desde el Centro del país», Plan Nacional de Seguridad Alimentaria (Ministerio de Desarrollo Social de la Nación)",
+   "en_app": false,
+   "ingredientes": [
+    {
+     "id": null,
+     "nombre": "surubí",
+     "gramos": 3000.0,
+     "fuente": "base complementaria"
+    },
+    {
+     "id": "11352",
+     "nombre": "Papa",
+     "gramos": 2000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11529",
+     "nombre": "Tomate",
+     "gramos": 1000.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11821",
+     "nombre": "Morrón rojo",
+     "gramos": 500.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "18069",
+     "nombre": "Pan blanco",
+     "gramos": 150.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "14106",
+     "nombre": "Vino blanco",
+     "gramos": 200.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11282",
+     "nombre": "Cebolla",
+     "gramos": 750.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "11215",
+     "nombre": "Ajo",
+     "gramos": 9.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "04060",
+     "nombre": "Aceite de girasol",
+     "gramos": 40.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02004",
+     "nombre": "Hojas de laurel",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02027",
+     "nombre": "Orégano",
+     "gramos": 1.0,
+     "fuente": "USDA"
+    },
+    {
+     "id": "02047",
+     "nombre": "Sal",
+     "gramos": 12.0,
+     "fuente": "USDA"
+    }
+   ],
+   "peso_total_g": 7663,
+   "racion_g": 766,
+   "macros_con_base_complementaria": [
+    "surubí"
+   ],
+   "macros_racion": {
+    "kcal": 641,
+    "carbohidratos_g": 57.2,
+    "proteinas_g": 62.2,
+    "grasas_g": 17.1,
+    "fibra_g": 8.2,
+    "sodio_mg": 742
+   },
+   "macros_100g": {
+    "kcal": 84,
+    "carbohidratos_g": 7.5,
+    "proteinas_g": 8.1,
+    "grasas_g": 2.2,
+    "fibra_g": 1.1,
+    "sodio_mg": 97
+   },
+   "alergenos": [
+    "gluten"
+   ]
+  },
   {
    "id": "BR101",
    "nombre": "Feijoada",
@@ -121423,6 +124693,18 @@
     }
    },
    {
+    "id": "19173",
+    "nombre": "Gelatina",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 62.0,
+     "carbohidratos_g": 14.2,
+     "proteinas_g": 1.2,
+     "grasas_g": 0.0
+    }
+   },
+   {
     "id": "19297",
     "nombre": "Mermelada",
     "categoria": "dulce",
@@ -121599,6 +124881,18 @@
      "kcal": 57.0,
      "carbohidratos_g": 15.2,
      "proteinas_g": 0.4,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "09112",
+    "nombre": "Pomelo",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 42.0,
+     "carbohidratos_g": 10.7,
+     "proteinas_g": 0.8,
      "grasas_g": 0.1
     }
    },
@@ -122848,6 +126142,18 @@
      "carbohidratos_g": 3.5,
      "proteinas_g": 0.8,
      "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11584",
+    "nombre": "Verduras congeladas mixtas",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 65.0,
+     "carbohidratos_g": 13.1,
+     "proteinas_g": 2.9,
+     "grasas_g": 0.1
     }
    },
    {
@@ -135501,6 +138807,30 @@
     }
    },
    {
+    "id": "14209",
+    "nombre": "Café negro",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 1.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 0.1,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "09152",
+    "nombre": "Jugo de limón",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 22.0,
+     "carbohidratos_g": 6.9,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.2
+    }
+   },
+   {
     "id": "09206",
     "nombre": "Jugo de naranja natural",
     "categoria": "bebida",
@@ -135546,6 +138876,18 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 22.8,
      "grasas_g": 28.1
+    }
+   },
+   {
+    "id": "23611",
+    "nombre": "Bife de chorizo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 131.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 22.1,
+     "grasas_g": 4.1
     }
    },
    {
@@ -135621,6 +138963,18 @@
     }
    },
    {
+    "id": "23562",
+    "nombre": "Carne picada magra",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 176.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 20.0,
+     "grasas_g": 10.0
+    }
+   },
+   {
     "id": "07019",
     "nombre": "Chorizo",
     "categoria": "carne",
@@ -135630,6 +138984,18 @@
      "carbohidratos_g": 1.9,
      "proteinas_g": 24.1,
      "grasas_g": 38.3
+    }
+   },
+   {
+    "id": "17178",
+    "nombre": "Conejo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 197.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 29.1,
+     "grasas_g": 8.1
     }
    },
    {
@@ -135669,6 +139035,18 @@
     }
    },
    {
+    "id": "23640",
+    "nombre": "Mondongo",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 94.0,
+     "carbohidratos_g": 2.0,
+     "proteinas_g": 11.7,
+     "grasas_g": 4.0
+    }
+   },
+   {
     "id": "07005",
     "nombre": "Morcilla",
     "categoria": "carne",
@@ -135690,6 +139068,18 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 31.6,
      "grasas_g": 4.7
+    }
+   },
+   {
+    "id": "10860",
+    "nombre": "Panceta",
+    "categoria": "carne",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 548.0,
+     "carbohidratos_g": 1.4,
+     "proteinas_g": 35.7,
+     "grasas_g": 43.3
     }
    },
    {
@@ -135753,6 +139143,18 @@
     }
    },
    {
+    "id": "20038",
+    "nombre": "Avena",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 389.0,
+     "carbohidratos_g": 66.3,
+     "proteinas_g": 16.9,
+     "grasas_g": 6.9
+    }
+   },
+   {
     "id": "18029",
     "nombre": "Baguette",
     "categoria": "cereal",
@@ -135813,6 +139215,18 @@
     }
    },
    {
+    "id": "20078",
+    "nombre": "Germen de trigo",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 360.0,
+     "carbohidratos_g": 51.8,
+     "proteinas_g": 23.1,
+     "grasas_g": 9.7
+    }
+   },
+   {
     "id": "20022",
     "nombre": "Harina de maíz",
     "categoria": "cereal",
@@ -135846,6 +139260,18 @@
      "carbohidratos_g": 48.6,
      "proteinas_g": 6.2,
      "grasas_g": 26.1
+    }
+   },
+   {
+    "id": "18069",
+    "nombre": "Pan blanco",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 266.0,
+     "carbohidratos_g": 49.4,
+     "proteinas_g": 8.8,
+     "grasas_g": 3.3
     }
    },
    {
@@ -136113,6 +139539,42 @@
     }
    },
    {
+    "id": "19173",
+    "nombre": "Gelatina",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 62.0,
+     "carbohidratos_g": 14.2,
+     "proteinas_g": 1.2,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "19304",
+    "nombre": "Melaza",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 290.0,
+     "carbohidratos_g": 74.7,
+     "proteinas_g": 0.0,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "19296",
+    "nombre": "Miel",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 304.0,
+     "carbohidratos_g": 82.4,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.0
+    }
+   },
+   {
     "id": "09195",
     "nombre": "Aceitunas verdes",
     "categoria": "fruta",
@@ -136173,6 +139635,18 @@
     }
    },
    {
+    "id": "09231",
+    "nombre": "Maracuyá",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 97.0,
+     "carbohidratos_g": 23.4,
+     "proteinas_g": 2.2,
+     "grasas_g": 0.7
+    }
+   },
+   {
     "id": "09200",
     "nombre": "Naranja",
     "categoria": "fruta",
@@ -136185,6 +139659,42 @@
     }
    },
    {
+    "id": "09037",
+    "nombre": "Palta",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 160.0,
+     "carbohidratos_g": 8.5,
+     "proteinas_g": 2.0,
+     "grasas_g": 14.7
+    }
+   },
+   {
+    "id": "09226",
+    "nombre": "Papaya",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 43.0,
+     "carbohidratos_g": 10.8,
+     "proteinas_g": 0.5,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "09298",
+    "nombre": "Pasas de uva",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 299.0,
+     "carbohidratos_g": 79.2,
+     "proteinas_g": 3.1,
+     "grasas_g": 0.5
+    }
+   },
+   {
     "id": "09252",
     "nombre": "Pera",
     "categoria": "fruta",
@@ -136193,6 +139703,18 @@
      "kcal": 57.0,
      "carbohidratos_g": 15.2,
      "proteinas_g": 0.4,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "09112",
+    "nombre": "Pomelo",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 42.0,
+     "carbohidratos_g": 10.7,
+     "proteinas_g": 0.8,
      "grasas_g": 0.1
     }
    },
@@ -136230,6 +139752,18 @@
      "carbohidratos_g": 0.0,
      "proteinas_g": 0.0,
      "grasas_g": 100.0
+    }
+   },
+   {
+    "id": "04610",
+    "nombre": "Margarina",
+    "categoria": "grasa",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 717.0,
+     "carbohidratos_g": 0.7,
+     "proteinas_g": 0.2,
+     "grasas_g": 80.7
     }
    },
    {
@@ -136389,6 +139923,18 @@
     }
    },
    {
+    "id": "01228",
+    "nombre": "Queso fresco",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 299.0,
+     "carbohidratos_g": 3.0,
+     "proteinas_g": 18.1,
+     "grasas_g": 23.8
+    }
+   },
+   {
     "id": "01026",
     "nombre": "Queso mozzarella",
     "categoria": "lacteo",
@@ -136473,6 +140019,42 @@
     }
    },
    {
+    "id": "16090",
+    "nombre": "Maní tostado",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 587.0,
+     "carbohidratos_g": 21.3,
+     "proteinas_g": 24.4,
+     "grasas_g": 49.7
+    }
+   },
+   {
+    "id": "16050",
+    "nombre": "Porotos blancos cocidos",
+    "categoria": "legumbre",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 139.0,
+     "carbohidratos_g": 25.1,
+     "proteinas_g": 9.7,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "15002",
+    "nombre": "Anchoas",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 210.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 28.9,
+     "grasas_g": 9.7
+    }
+   },
+   {
     "id": "15121",
     "nombre": "Atún en agua",
     "categoria": "pescado",
@@ -136518,6 +140100,18 @@
      "carbohidratos_g": 7.4,
      "proteinas_g": 23.8,
      "grasas_g": 4.5
+    }
+   },
+   {
+    "id": "15015",
+    "nombre": "Merluza",
+    "categoria": "pescado",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 82.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 17.8,
+     "grasas_g": 0.7
     }
    },
    {
@@ -136578,6 +140172,30 @@
      "carbohidratos_g": 23.6,
      "proteinas_g": 6.9,
      "grasas_g": 64.5
+    }
+   },
+   {
+    "id": "12155",
+    "nombre": "Nueces",
+    "categoria": "semilla",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 654.0,
+     "carbohidratos_g": 13.7,
+     "proteinas_g": 15.2,
+     "grasas_g": 65.2
+    }
+   },
+   {
+    "id": "11147",
+    "nombre": "Acelga",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 19.0,
+     "carbohidratos_g": 3.7,
+     "proteinas_g": 1.8,
+     "grasas_g": 0.2
     }
    },
    {
@@ -136725,6 +140343,18 @@
     }
    },
    {
+    "id": "11134",
+    "nombre": "Mandioca",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 160.0,
+     "carbohidratos_g": 38.1,
+     "proteinas_g": 1.4,
+     "grasas_g": 0.3
+    }
+   },
+   {
     "id": "11821",
     "nombre": "Morrón rojo",
     "categoria": "verdura",
@@ -136746,6 +140376,18 @@
      "carbohidratos_g": 4.6,
      "proteinas_g": 0.9,
      "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11352",
+    "nombre": "Papa",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 77.0,
+     "carbohidratos_g": 17.5,
+     "proteinas_g": 2.0,
+     "grasas_g": 0.1
     }
    },
    {
@@ -136866,6 +140508,18 @@
      "carbohidratos_g": 3.5,
      "proteinas_g": 0.8,
      "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11584",
+    "nombre": "Verduras congeladas mixtas",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 65.0,
+     "carbohidratos_g": 13.1,
+     "proteinas_g": 2.9,
+     "grasas_g": 0.1
     }
    },
    {
@@ -138876,6 +142530,356 @@
      "grasas_g": 0.1
     }
    }
+  ],
+  "PY": [
+   {
+    "id": "09152",
+    "nombre": "Jugo de limón",
+    "categoria": "bebida",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 22.0,
+     "carbohidratos_g": 6.9,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "20027",
+    "nombre": "Fécula de maíz",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 381.0,
+     "carbohidratos_g": 91.3,
+     "proteinas_g": 0.3,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "20081",
+    "nombre": "Harina de trigo",
+    "categoria": "cereal",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 364.0,
+     "carbohidratos_g": 76.3,
+     "proteinas_g": 10.3,
+     "grasas_g": 1.0
+    }
+   },
+   {
+    "id": "02004",
+    "nombre": "Hojas de laurel",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 313.0,
+     "carbohidratos_g": 75.0,
+     "proteinas_g": 7.6,
+     "grasas_g": 8.4
+    }
+   },
+   {
+    "id": "18376",
+    "nombre": "Levadura seca de panadería",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 325.0,
+     "carbohidratos_g": 41.2,
+     "proteinas_g": 40.4,
+     "grasas_g": 7.6
+    }
+   },
+   {
+    "id": "02027",
+    "nombre": "Orégano",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 265.0,
+     "carbohidratos_g": 68.9,
+     "proteinas_g": 9.0,
+     "grasas_g": 4.3
+    }
+   },
+   {
+    "id": "02047",
+    "nombre": "Sal",
+    "categoria": "condimento",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 0.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "19335",
+    "nombre": "Azúcar",
+    "categoria": "dulce",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 387.0,
+     "carbohidratos_g": 100.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 0.0
+    }
+   },
+   {
+    "id": "09231",
+    "nombre": "Maracuyá",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 97.0,
+     "carbohidratos_g": 23.4,
+     "proteinas_g": 2.2,
+     "grasas_g": 0.7
+    }
+   },
+   {
+    "id": "09226",
+    "nombre": "Papaya",
+    "categoria": "fruta",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 43.0,
+     "carbohidratos_g": 10.8,
+     "proteinas_g": 0.5,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "04060",
+    "nombre": "Aceite de girasol",
+    "categoria": "grasa",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 884.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 100.0
+    }
+   },
+   {
+    "id": "04002",
+    "nombre": "Grasa de cerdo",
+    "categoria": "grasa",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 902.0,
+     "carbohidratos_g": 0.0,
+     "proteinas_g": 0.0,
+     "grasas_g": 100.0
+    }
+   },
+   {
+    "id": "01123",
+    "nombre": "Huevo",
+    "categoria": "huevo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 143.0,
+     "carbohidratos_g": 0.7,
+     "proteinas_g": 12.6,
+     "grasas_g": 9.5
+    }
+   },
+   {
+    "id": "01077",
+    "nombre": "Leche entera",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 61.0,
+     "carbohidratos_g": 4.8,
+     "proteinas_g": 3.1,
+     "grasas_g": 3.2
+    }
+   },
+   {
+    "id": "01228",
+    "nombre": "Queso fresco",
+    "categoria": "lacteo",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 299.0,
+     "carbohidratos_g": 3.0,
+     "proteinas_g": 18.1,
+     "grasas_g": 23.8
+    }
+   },
+   {
+    "id": "11215",
+    "nombre": "Ajo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 149.0,
+     "carbohidratos_g": 33.1,
+     "proteinas_g": 6.4,
+     "grasas_g": 0.5
+    }
+   },
+   {
+    "id": "11209",
+    "nombre": "Berenjena",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 25.0,
+     "carbohidratos_g": 5.9,
+     "proteinas_g": 1.0,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11507",
+    "nombre": "Boniato",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 86.0,
+     "carbohidratos_g": 20.1,
+     "proteinas_g": 1.6,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11282",
+    "nombre": "Cebolla",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 40.0,
+     "carbohidratos_g": 9.3,
+     "proteinas_g": 1.1,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11134",
+    "nombre": "Mandioca",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 160.0,
+     "carbohidratos_g": 38.1,
+     "proteinas_g": 1.4,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "11821",
+    "nombre": "Morrón rojo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 31.0,
+     "carbohidratos_g": 6.0,
+     "proteinas_g": 1.0,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "11333",
+    "nombre": "Morrón verde",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 20.0,
+     "carbohidratos_g": 4.6,
+     "proteinas_g": 0.9,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11352",
+    "nombre": "Papa",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 77.0,
+     "carbohidratos_g": 17.5,
+     "proteinas_g": 2.0,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11297",
+    "nombre": "Perejil",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 36.0,
+     "carbohidratos_g": 6.3,
+     "proteinas_g": 3.0,
+     "grasas_g": 0.8
+    }
+   },
+   {
+    "id": "11529",
+    "nombre": "Tomate",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 18.0,
+     "carbohidratos_g": 3.9,
+     "proteinas_g": 0.9,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11584",
+    "nombre": "Verduras congeladas mixtas",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 65.0,
+     "carbohidratos_g": 13.1,
+     "proteinas_g": 2.9,
+     "grasas_g": 0.1
+    }
+   },
+   {
+    "id": "11124",
+    "nombre": "Zanahoria",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 41.0,
+     "carbohidratos_g": 9.6,
+     "proteinas_g": 0.9,
+     "grasas_g": 0.2
+    }
+   },
+   {
+    "id": "11477",
+    "nombre": "Zapallito",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 17.0,
+     "carbohidratos_g": 3.1,
+     "proteinas_g": 1.2,
+     "grasas_g": 0.3
+    }
+   },
+   {
+    "id": "11485",
+    "nombre": "Zapallo",
+    "categoria": "verdura",
+    "fuente": "USDA",
+    "por_100g": {
+     "kcal": 45.0,
+     "carbohidratos_g": 11.7,
+     "proteinas_g": 1.0,
+     "grasas_g": 0.1
+    }
+   }
   ]
  },
  "ingredientes_por_anadir": [
@@ -138899,6 +142903,7 @@
   {
    "nombre": "achicoria",
    "recetas": [
+    "AR6",
     "IT27"
    ],
    "por_100g": {
@@ -139050,6 +143055,22 @@
    "fuente": "TACO (UNICAMP) «Mandioquinha, cozida» (arracacha o apio criollo)."
   },
   {
+   "nombre": "arrope de tuna",
+   "recetas": [
+    "AR9"
+   ],
+   "por_100g": {
+    "kcal": 290.0,
+    "carbohidratos_g": 74.7,
+    "proteinas_g": 0.0,
+    "grasas_g": 0.1,
+    "fibra_g": 0.0,
+    "sodio_mg": 37.0
+   },
+   "tipo_dato": "equivale a un alimento de la app",
+   "fuente": "Estimado como melaza (USDA): el arrope es un jarabe de fruta reducido sin azúcar agregado; valores aproximados."
+  },
+  {
    "nombre": "arvejas secas",
    "recetas": [
     "VE197"
@@ -139099,6 +143120,39 @@
    },
    "tipo_dato": "estimado o calculado",
    "fuente": "Estimado por sus ingredientes (harina de maíz, comino, achiote y colorantes); la marca no publica valores por 100 g. Se usa en cantidades mínimas."
+  },
+  {
+   "nombre": "boga",
+   "recetas": [
+    "AR16",
+    "AR32"
+   ],
+   "por_100g": {
+    "kcal": 180.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 18.5,
+    "grasas_g": 11.8,
+    "fibra_g": 0,
+    "sodio_mg": 60
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: boga fresca cruda, músculo ventral (la tabla no trae el dorsal crudo; sodio estimado)."
+  },
+  {
+   "nombre": "borraja",
+   "recetas": [
+    "AR3"
+   ],
+   "por_100g": {
+    "kcal": 21.0,
+    "carbohidratos_g": 3.1,
+    "proteinas_g": 1.8,
+    "grasas_g": 0.7,
+    "fibra_g": 0,
+    "sodio_mg": 80
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "USDA FoodData Central «Borage, raw» (fibra no informada)."
   },
   {
    "nombre": "cabeza de cerdo (carne cocida)",
@@ -139449,6 +143503,22 @@
    "fuente": "Se usa solo para fermentar o infusionar y se descarta: no aporta macros a lo que se toma (el azúcar de la receta se cuenta aparte)."
   },
   {
+   "nombre": "dorado (pescado de río)",
+   "recetas": [
+    "AR16"
+   ],
+   "por_100g": {
+    "kcal": 80.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 18.8,
+    "grasas_g": 0.5,
+    "fibra_g": 0,
+    "sodio_mg": 60
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: dorado fresco crudo, carne (sodio estimado)."
+  },
+  {
    "nombre": "dulce de membrillo",
    "recetas": [
     "IT31",
@@ -139613,6 +143683,22 @@
    "fuente": "USDA SR 16042 «Beans, pinto, mature seeds, raw» como aproximación del frijol bayo."
   },
   {
+   "nombre": "frutas abrillantadas",
+   "recetas": [
+    "AR1"
+   ],
+   "por_100g": {
+    "kcal": 322.0,
+    "carbohidratos_g": 82.7,
+    "proteinas_g": 0.3,
+    "grasas_g": 0.1,
+    "fibra_g": 1.6,
+    "sodio_mg": 98
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA FoodData Central «Candied fruit» (fruta confitada mixta)."
+  },
+  {
    "nombre": "fécula de papa",
    "recetas": [
     "VE223"
@@ -139710,6 +143796,22 @@
    "fuente": "USDA SR «Lima beans, large, mature seeds, cooked, boiled» (el garrofón es la judía de Lima)."
   },
   {
+   "nombre": "grasa vacuna",
+   "recetas": [
+    "AR14"
+   ],
+   "por_100g": {
+    "kcal": 902.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 0.0,
+    "grasas_g": 100.0,
+    "fibra_g": 0,
+    "sodio_mg": 0
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA FoodData Central «Beef tallow»."
+  },
+  {
    "nombre": "guacuco",
    "recetas": [
     "VE108"
@@ -139724,6 +143826,22 @@
    },
    "tipo_dato": "equivale a un alimento de la app",
    "fuente": "Almeja venezolana (Tivela mactroides): se usa «Almejas» de la base."
+  },
+  {
+   "nombre": "harina de algarroba",
+   "recetas": [
+    "AR29"
+   ],
+   "por_100g": {
+    "kcal": 222.0,
+    "carbohidratos_g": 88.9,
+    "proteinas_g": 4.6,
+    "grasas_g": 0.7,
+    "fibra_g": 39.8,
+    "sodio_mg": 35
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA FoodData Central «Carob flour» (algarroba europea; la algarroba blanca criolla es parecida, estimado)."
   },
   {
    "nombre": "harina de mandioca",
@@ -140094,6 +144212,8 @@
   {
    "nombre": "maíz pilado seco",
    "recetas": [
+    "AR21",
+    "AR7",
     "VE64"
    ],
    "por_100g": {
@@ -140271,6 +144391,22 @@
    "fuente": "USDA SR 09245 «Peaches, dried, sulfured, uncooked»."
   },
   {
+   "nombre": "ortiga",
+   "recetas": [
+    "AR4"
+   ],
+   "por_100g": {
+    "kcal": 42.0,
+    "carbohidratos_g": 7.5,
+    "proteinas_g": 2.7,
+    "grasas_g": 0.1,
+    "fibra_g": 6.9,
+    "sodio_mg": 4
+   },
+   "tipo_dato": "publicado",
+   "fuente": "USDA FoodData Central «Stinging nettles, blanched»."
+  },
+  {
    "nombre": "ostión fresco",
    "recetas": [
     "CU228"
@@ -140413,6 +144549,22 @@
    },
    "tipo_dato": "publicado",
    "fuente": "Etiqueta de Thai Kitchen Red Curry Paste (por 15 g: 15–20 kcal, 3 g de carbohidratos, 1 g de proteína, 350 mg de sodio)."
+  },
+  {
+   "nombre": "patí",
+   "recetas": [
+    "AR15"
+   ],
+   "por_100g": {
+    "kcal": 90.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 18.2,
+    "grasas_g": 1.8,
+    "fibra_g": 0,
+    "sodio_mg": 60
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: patí fresco crudo, carne (sodio estimado)."
   },
   {
    "nombre": "pavo entero asado (carne sin hueso)",
@@ -140833,6 +144985,39 @@
    },
    "tipo_dato": "publicado",
    "fuente": "Etiqueta de Hershey's Genuine Chocolate Syrup (2 cucharadas, 39 g: 100 kcal, 24 g de carbohidratos, 15 mg de sodio)."
+  },
+  {
+   "nombre": "surubí",
+   "recetas": [
+    "AR14",
+    "AR34"
+   ],
+   "por_100g": {
+    "kcal": 110.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 18.2,
+    "grasas_g": 4.0,
+    "fibra_g": 0,
+    "sodio_mg": 60
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: surubí fresco crudo, carne (sodio estimado)."
+  },
+  {
+   "nombre": "sábalo",
+   "recetas": [
+    "AR12"
+   ],
+   "por_100g": {
+    "kcal": 145.0,
+    "carbohidratos_g": 0.0,
+    "proteinas_g": 18.0,
+    "grasas_g": 8.1,
+    "fibra_g": 0,
+    "sodio_mg": 60
+   },
+   "tipo_dato": "estimado o calculado",
+   "fuente": "ARGENFOODS, Tabla de composición de alimentos (Universidad Nacional de Luján), grupo Pescados: sábalo fresco crudo, músculo dorsal (sodio estimado)."
   },
   {
    "nombre": "sémola de trigo duro",

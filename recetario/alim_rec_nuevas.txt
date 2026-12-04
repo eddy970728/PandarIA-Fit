@@ -1,3 +1,23 @@
+AR2|Manteca de maní casera|pasta de maní|salsa|10|16090:200,19304:14,04610:10|1 porción:22
+AR5|Pastel de papa con carne cordobés|pastel de papa con pasas y aceitunas|preparado|8|11352:1500,23562:750,11291:100,09195:50,09298:50,11821:150,11215:6,06008:240,02028:7,01123:100,04060:20,02047:6|1 porción:372
+AR8|Budín de nuez|budín inglés de nueces|dulce|12|20081:300,18369:6,01001:200,12155:200,19335:200,01123:200|1 porción:92
+AR10|Praliné de maní|garrapiñada blanca|dulce|8|16087:146,19335:200|1 porción:43
+AR11|Pan corderito|pan casero con grasa|preparado|50|20081:4000,18376:10,04002:205,02047:60|1 porción:86
+AR13|Pizza de calabaza|pizza con base de zapallo|preparado|12|11485:2500,11125:1500,11282:1500,01026:20,01124:132,11529:360,11215:3,11297:5,02027:1,04060:14,01026:200,02047:6|1 porción:520
+AR17|Varenikes|empanaditas hervidas de papa|preparado|8|20081:800,01123:150,04060:44,11352:1500,11282:150,01125:34,02047:10|1 porción:336
+AR18|Leikaj|torta de miel judía|dulce|12|20081:480,18369:12,19296:170,14209:100,01123:250,04060:92|1 porción:92
+AR19|Kibebe de zapallo|kiveve|preparado|8|11485:3000,11282:250,20081:200,01077:500,11215:9,02004:1,01228:200,04060:30,02047:6|1 porción:524
+AR20|Guiso carrero|guiso de carne con fideos y zapallo|preparado|8|23611:1000,11485:750,11352:400,11507:400,10860:125,11282:450,11529:750,11215:6,20120:160,04060:55,02028:2,02004:1,02047:8|1 porción:513
+AR22|Cazuela de mondongo|mondongo a la española|preparado|6|23640:2000,07019:200,10860:150,11352:1200,11282:450,11821:300,11124:240,11529:360,09195:100,04060:80,11297:4,02028:3,06008:500,02047:8|1 porción:932
+AR23|Dulce de toronjas|dulce de naranja amarga|dulce|40|09112:1000,19335:1000|1 porción:50
+AR24|Dulce de mamones|dulce de papaya verde|dulce|40|09226:1000,19335:1000|1 porción:50
+AR25|Ñoquis de mandioca|ñoquis de yuca|preparado|8|11134:2000,20081:240,01123:200,04060:75,02047:10|1 porción:316
+AR26|Bagna cauda|baña cauda con crema|salsa|8|01053:2500,11215:80,15002:80|1 porción:332
+AR27|Flan de batatas|flan de boniato|dulce|8|01077:1030,11507:500,01123:250,19335:325|1 porción:263
+AR28|Dulce de batata casero|dulce de boniato|dulce|40|11507:1000,19335:1000,19173:14,09152:30|1 porción:51
+AR30|Alfajores santafesinos|alfajor santafesino de hojaldre|dulce|12|01225:500,20022:150,19335:530,04002:20,01125:68,01124:66,02047:1|1 porción:111
+AR31|Asado de vegetales|verduras asadas|preparado|12|09231:140,11209:1200,11282:600,11821:600,11134:1600,11333:600,11352:800,11507:1200,11477:800,11529:480,11485:1000,04060:40,02047:8|1 porción:756
+AR33|Maipuy de harina de trigo|guiso espeso de liebre|preparado|8|17178:1500,20081:500,11282:150,11215:9,11297:5,02027:1,02004:1,04060:30,02047:8|1 porción:276
 BR101|Feijoada|feijoada completa,feijoada brasileña|preparado|8|16015:800,10860:100,07019:150,10089:200,13023:150,11282:100,11215:10,04044:20,02004:1,02047:4|1 porción:192
 BR102|Brigadeiro|brigadeiros,negrinho|dulce|20|01095:395,19165:20,01001:15,19080:40|1 porción:24
 BR103|Moqueca de pescado|moqueca de peixe,moqueca baiana,moqueca capixaba|preparado|6|15034:700,12118:400,11529:300,11282:150,11821:100,11333:100,11165:15,09159:30,04053:30,02047:6|1 porción:305
