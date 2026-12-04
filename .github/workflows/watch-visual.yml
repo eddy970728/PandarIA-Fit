@@ -71,4 +71,6 @@ jobs:
           foto 08-serie-premium -demo -premium -empezar
           foto 09-ficha -demo -empezar -ficha
           foto 10-serie-ingles -demo -empezar -en
-          for f in capturas/*.png; do echo "@@IMG $(basename $f) $(base64 -i $f | tr -d '\n')"; done
+          # en el registro, en JPG y en trozos (GitHub corta las líneas muy largas)
+          for f in capturas/*.png; do j=${f%.png}.jpg; sips -s format jpeg -s formatOptions 75 "$f" --out "$j" >/dev/null
+            base64 -i "$j" | tr -d '\n' | fold -w 30000 | awk -v n=$(basename $j) '{print "@@IMG " n " " NR " " $0}'; done
