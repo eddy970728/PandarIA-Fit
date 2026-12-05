@@ -54,7 +54,7 @@ for (const lang of ['es', 'en', 'pt']){
 // Pantallas que solo se abren con datos de un elemento concreto (en la app siempre los llevan)
 const CON_DATOS = new Set(['editor','wizGrupo','wizPandaria','intervals','contacto','cardio','tpl','plan','alimNuevo','receta','photoCmp','retoNuevo','mpDia']);
 // Textos que se escriben igual en otro idioma o que son nombres propios
-const IGUAL = [/^Español$/, /pão de queijo/, /Y-T-W/, /^(www\.|doi\.org)/];
+const IGUAL = [/^Español$/, /pão de queijo/, /Y-T-W/, /^(www\.|doi\.org)/, /^Anatomía del mal – Jordi Wild/];   // títulos de libros: no se traducen
 const err = fallos.filter(f => !CON_DATOS.has(f.split(' ')[1].split(':')[1]));
 const quedan = {};
 for (const l of ['en','pt']) quedan[l] = [...hall[l]].filter(([t]) => !IGUAL.some(rx => rx.test(t)));
