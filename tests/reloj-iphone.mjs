@@ -104,6 +104,29 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   ok('Al guardar el entreno, el reloj recibe «guardado» (guarda su sesión en Salud)', R.vivo.some(x => x && x.fin === 'guardado'), JSON.stringify(R.vivo.slice(-2)));
   ok('Sin errores de JavaScript (Premium)', !errs.length, errs.join(' | ')); }
 
+// 2b) 1.13 · terminar desde el reloj (con modo), órdenes viejas en cola y entrenos hechos solo con el reloj
+{ const {w, R, errs, ord, ult} = await app('ios', {premium: true});
+  const rid = w.eval('S.routines[0].id'), n0 = w.eval('S.sessions.length');
+  await ord({c: 'empezar', rid, t: Date.now() / 1000 - 3600});
+  ok('Un «empezar» que llega una hora tarde (en cola con la app cerrada) no arranca nada', !w.eval('!!S.active'));
+  await ord({c: 'empezar', rid, t: Date.now() / 1000});
+  ok('Un «empezar» reciente sí empieza', w.eval('!!S.active'));
+  const v = ult(), e = v.ejercicios.find(x => !x.porTiempo), s = e.series.find(x => !x.calent);
+  await ord({c: 'hecha', uid: e.id, i: s.i, kg: 40, reps: 8, t: Date.now() / 1000});
+  await ord({c: 'terminar', modo: 'guardar', t: Date.now() / 1000}); await espera(300);
+  ok('Terminar desde el reloj con «Guardar»: se guarda sin preguntar en el iPhone', !w.eval('!!S.active') && w.eval('S.sessions.length') === n0 + 1);
+  await ord({c: 'empezar', rid, t: Date.now() / 1000});
+  await ord({c: 'terminar', modo: 'descartar', t: Date.now() / 1000}); await espera(300);
+  ok('Terminar desde el reloj con «Descartar»: no se guarda nada', !w.eval('!!S.active') && w.eval('S.sessions.length') === n0 + 1);
+  const r = w.eval(`JSON.stringify((()=>{ const r=S.routines[0]; return {id:r.id, it:r.items.map(i=>({uid:i.uid, ex:getEx(i.exId).id, t:getEx(i.exId).mode}))}; })())`), RR = JSON.parse(r);
+  const ses = {id: 'abc-123', rid: RR.id, nombre: 'X', inicio: Date.now() / 1000 - 3000, fin: Date.now() / 1000 - 600,
+    ejercicios: RR.it.map(i => ({id: i.uid, ex: i.ex, nombre: i.ex, porTiempo: i.t === 't', series: [{kg: 20, reps: i.t === 't' ? 45 : 10, hecha: true, calent: false}, {kg: 20, reps: 10, hecha: false, calent: false}]}))};
+  await ord({c: 'sesionReloj', s: ses, t: Date.now() / 1000 - 7200});
+  ok('Entreno hecho solo con el reloj: llega aunque sea horas después y entra en el historial', w.eval('S.sessions.length') === n0 + 2 && w.eval(`S.sessions.some(x=>x.relojId==='abc-123' && x.reloj && x.items.every(i=>i.sets.length===1))`));
+  await ord({c: 'sesionReloj', s: ses});
+  ok('El mismo entreno del reloj no se guarda dos veces', w.eval('S.sessions.length') === n0 + 2);
+  ok('Sin errores de JavaScript (terminar y sin iPhone)', !errs.length, errs.join(' | ')); }
+
 // 3) Inglés y portugués
 for (const l of ['en', 'pt']){ const {w, R, errs} = await app('ios', {lang: l});
   const c = R.ctx[R.ctx.length - 1];

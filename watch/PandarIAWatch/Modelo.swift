@@ -43,10 +43,10 @@ enum Seccion: String, CaseIterable, Identifiable, Codable {
     var id: String { rawValue }
     var nombre: String {
         switch self {
-        case .entreno: return "Entreno"
-        case .nutricion: return "Nutrición"
-        case .agua: return "Agua"
-        case .ayuno: return "Ayuno"
+        case .entreno: return L("Entreno", "Workout", "Treino")
+        case .nutricion: return L("Nutrición", "Nutrition", "Nutrição")
+        case .agua: return L("Agua", "Water", "Água")
+        case .ayuno: return L("Ayuno", "Fasting", "Jejum")
         case .mipandaria: return "Mi PandarIA"
         }
     }

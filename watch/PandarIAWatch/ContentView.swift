@@ -15,6 +15,17 @@ struct ContentView: View {
             .alert(tienda.aviso ?? "", isPresented: Binding(get: { tienda.aviso != nil }, set: { if !$0 { tienda.aviso = nil } })) {
                 Button("OK", role: .cancel) { tienda.aviso = nil }
             }
+            // Empezar desde el reloj: mientras el iPhone contesta
+            .overlay {
+                if tienda.conectando != nil {
+                    VStack(spacing: 8) {
+                        ProgressView()
+                        Text(L("Conectando con el iPhone…", "Connecting to your iPhone…", "Conectando ao iPhone…")).font(.footnote).multilineTextAlignment(.center)
+                        Button(L("Cancelar", "Cancel", "Cancelar")) { tienda.conectando = nil }.font(.footnote)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.black.opacity(0.92).ignoresSafeArea())
+                }
+            }
     }
     @ViewBuilder var principal: some View {
         // Con un entreno en marcha, el entreno ocupa la app (sin la X de cerrar: se termina desde Controles)
@@ -44,8 +55,8 @@ struct Bienvenida: View {
                     .animation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true), value: latido)
                 (Text("PandarIA ").foregroundColor(.white) + Text("Fit").foregroundColor(.pfNaranja))
                     .font(.system(.headline, design: .rounded).weight(.bold))
-                Text("¡Hola! 👋").font(.title3.weight(.semibold))
-                Label("Abre PandarIA en tu iPhone", systemImage: "iphone.gen3")
+                Text(L("¡Hola! 👋", "Hi! 👋", "Olá! 👋")).font(.title3.weight(.semibold))
+                Label(L("Abre PandarIA en tu iPhone", "Open PandarIA on your iPhone", "Abra o PandarIA no iPhone"), systemImage: "iphone.gen3")
                     .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 Text(version).font(.system(size: 10, design: .monospaced)).foregroundStyle(.tertiary).padding(.top, 4)
             }
@@ -100,7 +111,7 @@ struct ProximamenteView: View {
         VStack(spacing: 8) {
             Image(systemName: seccion.simbolo).font(.largeTitle).foregroundStyle(Color.pfNaranja)
             Text(tienda.dato(seccion)).font(.headline).multilineTextAlignment(.center)
-            Text("Muy pronto en el reloj").font(.footnote).foregroundStyle(.secondary)
+            Text(L("Muy pronto en el reloj", "Coming soon to the watch", "Em breve no relógio")).font(.footnote).foregroundStyle(.secondary)
         }
         .navigationTitle(seccion.nombre)
     }
@@ -112,18 +123,18 @@ struct EntrenoView: View {
     var body: some View {
         List {
             if let hoy = tienda.hoy {
-                Section("Plan de hoy") {
+                Section(L("Plan de hoy", "Today’s plan", "Plano de hoje")) {
                     NavigationLink(value: hoy) { FilaRutina(r: hoy, destacada: true) }
                         .listRowBackground(RoundedRectangle(cornerRadius: 14).stroke(Color.pfNaranja, lineWidth: 1.5).background(RoundedRectangle(cornerRadius: 14).fill(Color.white.opacity(0.08))))
                 }
             }
-            Section("Tus rutinas") {
+            Section(L("Tus rutinas", "Your routines", "Suas rotinas")) {
                 ForEach(tienda.rutinas.filter { $0.id != tienda.hoy?.id }) { r in
                     NavigationLink(value: r) { FilaRutina(r: r, destacada: false) }
                 }
             }
         }
-        .navigationTitle("Entreno")
+        .navigationTitle(L("Entreno", "Workout", "Treino"))
         .navigationDestination(for: Rutina.self) { r in RutinaView(r: r) }
     }
 }
@@ -136,7 +147,7 @@ struct FilaRutina: View {
             if destacada { Image(systemName: "play.fill").foregroundStyle(Color.pfNaranja) }
             VStack(alignment: .leading, spacing: 1) {
                 Text(r.nombre).font(.headline).lineLimit(2)
-                Text(destacada ? "\(r.ejercicios.count) ejercicios · \(r.minutos) min" : r.ultima)
+                Text(destacada ? "\(r.ejercicios.count) " + L("ejercicios", "exercises", "exercícios") + " · \(r.minutos) min" : r.ultima)
                     .font(.caption2).foregroundStyle(.secondary)
             }
         }
@@ -163,7 +174,7 @@ struct RutinaView: View {
             Button {
                 tienda.empezar(r)
             } label: {
-                Label("Empezar", systemImage: "play.fill").frame(maxWidth: .infinity).fontWeight(.semibold)
+                Label(L("Empezar", "Start", "Começar"), systemImage: "play.fill").frame(maxWidth: .infinity).fontWeight(.semibold)
             }
             .listRowBackground(Color.clear)
             .buttonStyle(.borderedProminent)

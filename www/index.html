@@ -221,7 +221,8 @@ html:not(.native-ios) #pfSalen .layer.sale{animation:pfLayOutA .22s cubic-bezier
 .scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:fd .15s}
 .scrim.center{align-items:center;padding:20px}
 @keyframes fd{from{opacity:0}}
-.sheet{width:100%;max-width:560px;background:var(--bg2);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + var(--safe-b));animation:up .32s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow-y:auto;transition:transform .3s cubic-bezier(.32,.72,0,1)}
+@keyframes pfUp{from{transform:translateY(100%)}to{transform:none}}
+.sheet{width:100%;max-width:560px;background:var(--bg2);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + var(--safe-b));animation:pfUp .42s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow-y:auto;transition:transform .3s cubic-bezier(.32,.72,0,1)}
 .sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 12px}
 .sheet h3{margin:4px 4px 14px;font-size:19px}
 .modal{width:100%;max-width:420px;background:var(--bg2);border-radius:22px;padding:22px;animation:up .2s}
@@ -4948,13 +4949,16 @@ def3('plancha_toques',{cams:[CAMF,CAM34],loop:true,tm:[2600],ico:.25,
   kit:(R,u,B,pal)=>matK(R,pal,-6,80,34)});
 // 1.13 · Remo renegado propio (antes usaba la animación de toques en plancha): plancha alta sobre las mancuernas, pies algo
 // abiertos para no girar la cadera, y rema un brazo cada vez llevando el codo hacia la cadera
-def3('remo_renegado',{cams:[CAM34,CAMP],loop:true,tm:[3200],ico:.25,
-  pose:u=>{ const p=lineP(A0,22.5,{w:13}); const S0=shoC(lineP(A0,22.5)); const half=u<.5?1:-1, t=Math.sin((u%.5)*2*Math.PI);
-    return withHands(p,(B,g)=>{ const base=[S0[0],4.2,g*11.5], apoyo=vn(V([1,0,0],-.7,[0,0,1],g*.6,UP,.2));
+def3('remo_renegado',{cams:[CAM34,CAMP],loop:true,tm:[3400],ico:.25,
+  // 1.13.1 · rehecho: se ven las dos mancuernas (agarre neutro, a lo largo del cuerpo), la que apoya queda en el suelo y el
+  // brazo que rema lleva el codo hacia el techo y atrás, pegado al cuerpo; el antebrazo queda vertical (sin giros raros)
+  pose:u=>{ const p=lineP(A0,22.5,{w:14}); const S0=shoC(lineP(A0,22.5)); const half=u<.5?1:-1, t=Math.sin((u%.5)*2*Math.PI);
+    return withHands(p,(B,g)=>{ const base=[S0[0],3.9,g*11.5], apoyo=vn(V([1,0,0],-.7,[0,0,1],g*.6,UP,.2));
       if (g!==half) return [base,apoyo];
-      const arriba=vp(B['sho'+SD(g)],UP,-4.5,[1,0,0],-9,[0,0,1],g*1.2);
-      return [vm(base,arriba,t),vn(V(UP,-1,[0,0,1],g*.35,[1,0,0],.25))]; }); },
-  kit:(R,u,B,pal)=>matK(R,pal,-6,80,34)});
+      const arriba=[S0[0]-7,base[1]+13,g*10.5];
+      const codo=vn(V(UP,mix(.2,1,t),[1,0,0],-.8,[0,0,1],g*mix(.6,.15,t)));
+      return [vm(base,arriba,ease(t)),codo]; }); },
+  kit:(R,u,B,pal)=>{ matK(R,pal,-6,80,34); G.forEach(g=>K3.db(R,B['hand'+SD(g)],[1,0,0],pal)); }});
 // 1.13 · Flexiones hindúes propias (antes usaban las de pica): desde la V invertida, el pecho baja rozando el suelo hacia
 // delante, sube a perro boca arriba con las caderas bajas y vuelve a la V
 { const hinduP=(pelG,S,head)=>{ const d=vn(vs(S,pelG)); const lean=Math.atan2(d[0],d[1])/RAD;
@@ -6238,7 +6242,9 @@ function render(){
   const t0=performance.now(), v=$('#view'); const st=v.scrollTop;
   if (TAB==='explorar') TAB='rutinas'; if (TAB==='ayuno'){ TAB='nutricion'; NSEG='ayuno'; }
   if (TAB==='mipandaria'&&!mpVisible()) TAB='rutinas';
-  v.innerHTML = TAB==='rutinas'?viewRutinas(): TAB==='nutricion'?viewNutricion(): TAB==='historial'?viewHistorial(): TAB==='mipandaria'?viewMP(): viewAjustes();
+  const h = TAB==='rutinas'?viewRutinas(): TAB==='nutricion'?viewNutricion(): TAB==='historial'?viewHistorial(): TAB==='mipandaria'?viewMP(): viewAjustes();
+  // 1.13 · sin cambios, no se rehace (al cerrar una pantalla la de debajo parpadeaba al pintarse otra vez igual)
+  const firma=TAB+'|'+h.replace(/"c\d+"/g,'"c"'); if (v._firma!==firma || !v.innerHTML){ v._firma=firma; v.innerHTML=h; }
   if (render.keep) v.scrollTop=st; render.keep=false;
   renderNav(); renderMini(); startAnims();
   const ms=Math.round(performance.now()-t0); PF_PERF.ult=ms; PF_PERF.n++; if (PF_PERF.n>1) PF_PERF.max=Math.max(PF_PERF.max,ms);
@@ -6291,7 +6297,12 @@ function salirAnim(el,tipo){
 }
 function paintLayer(el,l){
   const b=el.querySelector('.lbody'); const st=b?b.scrollTop:0;
-  el.innerHTML = (SCREENS[l.t]||(()=>'<div>?</div>'))(l.p, l);
+  const h=(SCREENS[l.t]||(()=>'<div>?</div>'))(l.p, l);
+  // 1.13 · si la pantalla quedaría igual (p. ej. la de debajo al cerrar otra), no se rehace: rehacerla reiniciaba imágenes y
+  // animaciones y se veía un parpadeo. Las acciones (c123) cambian de número en cada pintado y no cuentan como cambio.
+  const firma=h.replace(/"c\d+"/g,'"c"');
+  if (el._firma===firma && el.innerHTML){ return; }
+  el._firma=firma; el.innerHTML = h;
   const nb=el.querySelector('.lbody'); if (nb) nb.scrollTop=st;
   startAnims();
 }

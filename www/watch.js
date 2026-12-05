@@ -71,13 +71,17 @@
   /* ---------- Órdenes del reloj ---------- */
   function orden(m){
     let o; try{ o = JSON.parse(m); }catch(e){ return; }
+    // 1.13 · las órdenes que llegan tarde (se quedaron en cola con la app del iPhone cerrada) no se ejecutan: antes, un
+    // «empezar» viejo podía arrancar un entreno solo, horas después. Las sesiones hechas en el reloj sí llegan siempre.
+    if (o.t && o.c !== 'sesionReloj' && o.c !== 'hola' && Date.now() - o.t * 1000 > 30000) return;
     const a = S.active;
     const it = a && o.uid ? a.items.find(x => x.uid === o.uid) : null, s = it && o.i != null ? it.sets[o.i] : null;
     switch (o.c){
       case 'hecha':
         if (!s || s.done) break;
         if (prem() && o.kg != null){ const ex = getEx(it.exId); if (ex.mode === 'p') s.kg = +o.kg; }
-        if (prem() && o.reps != null){ const ex = getEx(it.exId); if (ex.mode === 't') s.time = +o.reps; else s.reps = +o.reps; }
+        // el tiempo que midió la cuenta atrás del reloj cuenta también en gratis (no es editar la serie)
+        if (o.reps != null){ const ex = getEx(it.exId); if (ex.mode === 't') s.time = +o.reps; else if (prem()) s.reps = +o.reps; }
         if (a.timer && a.timer.uid === o.uid && a.timer.i === o.i) a.timer = null;
         completeSet(o.uid, o.i, true); break;
       case 'deshacer': if (s && s.done) A.wkCheck(o.uid + '|' + o.i); break;
@@ -85,7 +89,13 @@
       case 'anadirSerie': if (it && prem()) A.wkAddSet(o.uid); break;
       case 'mas30': A.wkRestAdj('30'); break;
       case 'saltarDescanso': A.wkRestAdj('skip'); break;
-      case 'terminar': if (a){ if (!LAYERS.some(l => l.t === 'workout')) openLayer('workout'); A.wkFinish(); } break;
+      // 1.13 · el reloj ya pregunta (Guardar / Guardar y actualizar la rutina / Descartar); sin modo, se abre la hoja del iPhone
+      case 'terminar': if (a){
+        if (o.modo === 'descartar'){ S.active = null; try{ closeRestOv(); }catch(e){} save(true); try{ releaseAwake(); }catch(e){} while (LAYERS.length && LAYERS[LAYERS.length - 1].t === 'workout') closeLayer(); toast(T('Entreno descartado desde el reloj', 'Workout discarded from your watch', 'Treino descartado pelo relógio')); }
+        else if (o.modo === 'guardar' || o.modo === 'actualizar'){ while (MODALS.length) closeModal(); finishWorkout(o.modo === 'actualizar' ? 'update' : 'keep'); }
+        else { if (!LAYERS.some(l => l.t === 'workout')) openLayer('workout'); A.wkFinish(); } } break;
+      // 1.13 · entreno hecho solo con el reloj (sin el iPhone cerca): llega después y se guarda una sola vez
+      case 'sesionReloj': guardarSesionReloj(o.s); break;
       case 'empezar': {
         const r = findR(o.rid); if (!r) break;
         // Gratis: solo con la app abierta en el iPhone (y el reloj conectado, que es por donde llega la orden)
@@ -102,6 +112,25 @@
     }
     pedir();
   }
+
+  // Sesión del reloj → historial (una sola vez por id; ya está en Salud, así que aquí no se escribe nada en Salud)
+  function guardarSesionReloj(x){
+    if (!x || !x.id || !Array.isArray(x.ejercicios)) return;
+    const id = 'w_' + x.id; if (S.sessions.some(s => s.id === id || s.relojId === x.id)) return;
+    const r = findR(x.rid);
+    const items = x.ejercicios.map(e => {
+      const ex = getEx(e.ex) || getEx(e.id) || null; const exId = ex ? ex.id : (r && (r.items.find(i => i.uid === e.id) || {}).exId);
+      if (!exId) return null; const t = (getEx(exId) || {}).mode === 't';
+      return {exId, note: '', sets: (e.series || []).filter(z => z.hecha).map(z => t ? {t: 'n', time: +z.reps || 0, done: true} : {t: z.calent ? 'c' : 'n', kg: +z.kg || 0, reps: +z.reps || 0, done: true})};
+    }).filter(i => i && i.sets.length);
+    if (!items.length) return;
+    const ses = {id, relojId: x.id, reloj: true, routineId: r ? r.id : (x.rid || null), routineName: r ? r.name : (x.nombre || 'Apple Watch'), start: x.inicio * 1000, end: x.fin * 1000, intensity: 6, checkin: null, items, planned: items.map(i => i.exId), prs: []};
+    try{ ses.vol = sessionVolume(ses); }catch(e){ ses.vol = 0; }
+    S.sessions.push(ses); S.sessions.sort((p, q) => p.end - q.end); save(true);
+    toast(T('Entreno del Apple Watch añadido al historial', 'Apple Watch workout added to your history', 'Treino do Apple Watch adicionado ao histórico'));
+    try{ render(); }catch(e){}
+  }
+  window.PF_guardarSesionReloj = guardarSesionReloj;
 
   /* ---------- Ajustes › Salud › Apple Watch ---------- */
   function estadoTxt(){

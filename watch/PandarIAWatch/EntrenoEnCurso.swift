@@ -1,10 +1,17 @@
 import SwiftUI
 import WatchKit
 
-// Entreno en marcha en el reloj: serie → (gratis: «Deshacer» 5 s) → descanso con vibración → siguiente.
+// Idioma de los textos del reloj (lo manda el iPhone: es, en, pt)
+enum Idioma { static var actual = "es" }
+func L(_ es: String, _ en: String, _ pt: String) -> String { Idioma.actual == "en" ? en : Idioma.actual == "pt" ? pt : es }
+
+// Entreno en marcha en el reloj: serie (o cuenta atrás si es por tiempo) → «Deshacer» 5 s → descanso con vibración → siguiente.
+// Con el iPhone, las órdenes van al iPhone, que es quien guarda. Sin él (Premium), se lleva aquí y se guarda en Salud y en
+// el historial del reloj, y pasa al iPhone cuando vuelve a estar cerca.
 final class EntrenoEnCurso: ObservableObject, Identifiable {
     enum Fase: Equatable {
         case serie
+        case crono(fin: Date, total: Int)        // ejercicio por tiempo en marcha
         case hecha(hasta: Date)
         case descanso(fin: Date, total: Int)
         case fin
@@ -15,28 +22,36 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     @Published var serie = 0
     @Published var fase: Fase = .serie
     @Published var verFicha = false
+    @Published var preguntarFin = false
     let premium: Bool
     let inicio: Date
     var avisoAntes = true
     private var avisado = false
+    private var ultimoTic = -1
     private var reloj: Timer?
-    // Con el iPhone: las órdenes van al iPhone, que es quien guarda; sin él (demostración) se lleva aquí
     var enviar: (([String: Any]) -> Void)?
-    private var forzado: Int?                       // Premium: ejercicio elegido con «Cambiar»
+    var alTerminarLocal: ((String) -> Void)?   // sin iPhone: «guardar», «actualizar» o «descartar»
+    private var forzado: Int?
     private var descansoIPhone: (Date, Int)?
+    private var ultimaHecha: (Int, Int)?
+
+    var conIPhone: Bool { enviar != nil }
 
     init(rutina: Rutina, premium: Bool, inicio: Date = Date()) {
         self.rutina = rutina
         self.premium = premium
         self.inicio = inicio
         reloj = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in self?.tic() }
+        if let (e, s) = primeraPendiente() { ej = e; serie = s }
     }
+    deinit { reloj?.invalidate() }
 
     // Estado que manda el iPhone: series hechas y descanso
     func aplicar(_ r: Rutina, descanso: (Date, Int)?) {
         rutina = r
         descansoIPhone = descanso
-        if case let .hecha(hasta) = fase, hasta > Date() { return }   // se termina de enseñar «Serie hecha»
+        if case let .hecha(hasta) = fase, hasta > Date() { return }
+        if case .crono = fase { return }
         if case .fin = fase { return }
         colocar()
     }
@@ -48,65 +63,117 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
             return
         }
         if let (e, s) = primeraPendiente() {
-            if e != ej && enviar != nil, case .descanso = fase { WKInterfaceDevice.current().play(.directionUp) }
+            if e != ej, case .descanso = fase { WKInterfaceDevice.current().play(.directionUp) }
             ej = e; serie = s; fase = .serie
-        } else if enviar != nil {
+        } else if conIPhone {
             fase = .fin
         }
     }
 
     private func primeraPendiente() -> (Int, Int)? {
+        guard !rutina.ejercicios.isEmpty else { return nil }
         let orden = forzado.map { [$0] + Array(rutina.ejercicios.indices).filter { $0 != forzado } } ?? Array(rutina.ejercicios.indices)
         for e in orden { if let s = rutina.ejercicios[e].series.firstIndex(where: { !$0.hecha }) { return (e, s) } }
         return nil
     }
-    deinit { reloj?.invalidate() }
 
-    var ejercicio: Ejercicio { rutina.ejercicios[ej] }
-    var serieActual: Serie { ejercicio.series[serie] }
+    var ejercicio: Ejercicio { rutina.ejercicios[min(ej, rutina.ejercicios.count - 1)] }
+    var serieActual: Serie { let x = ejercicio; return x.series[min(serie, max(0, x.series.count - 1))] }
     var totalEjercicios: Int { rutina.ejercicios.count }
     var seriesHechas: Int { rutina.ejercicios.reduce(0) { $0 + $1.series.filter(\.hecha).count } }
+    var seriesTotales: Int { rutina.ejercicios.reduce(0) { $0 + $1.series.count } }
 
-    // Para la corona (solo Premium)
+    // Corona (solo Premium)
     var kg: Binding<Double> {
-        Binding(get: { self.rutina.ejercicios[self.ej].series[self.serie].kg },
+        Binding(get: { self.serieActual.kg },
                 set: { self.rutina.ejercicios[self.ej].series[self.serie].kg = max(0, ($0 * 2).rounded() / 2) })
     }
     var reps: Binding<Double> {
-        Binding(get: { Double(self.rutina.ejercicios[self.ej].series[self.serie].reps) },
+        Binding(get: { Double(self.serieActual.reps) },
                 set: { self.rutina.ejercicios[self.ej].series[self.serie].reps = max(0, Int($0.rounded())) })
     }
 
+    // ---------- Serie ----------
     func serieHecha() {
+        guard rutina.ejercicios.indices.contains(ej), ejercicio.series.indices.contains(serie) else { return }
         let s = serieActual
         rutina.ejercicios[ej].series[serie].hecha = true
+        ultimaHecha = (ej, serie)
         WKInterfaceDevice.current().play(.success)
         if let enviar {
             var o: [String: Any] = ["c": "hecha", "uid": ejercicio.id, "i": s.i]
-            if premium { o["kg"] = s.kg; o["reps"] = s.reps }
+            if premium || ejercicio.porTiempo { o["kg"] = s.kg; o["reps"] = s.reps }
             enviar(o)
-            if premium { fase = .serie } else { fase = .hecha(hasta: Date().addingTimeInterval(5)) }
-            return
         }
-        if premium { empezarDescanso() } else { fase = .hecha(hasta: Date().addingTimeInterval(5)) }
+        // «Deshacer» durante 5 segundos, gratis y Premium
+        fase = .hecha(hasta: Date().addingTimeInterval(5))
+    }
+
+    // Ejercicio por tiempo: cuenta atrás que vibra en los 3 últimos segundos y marca la serie sola al llegar a 0
+    func empezarCrono() {
+        let t = max(5, serieActual.reps)
+        ultimoTic = -1
+        fase = .crono(fin: Date().addingTimeInterval(TimeInterval(t)), total: t)
+        WKInterfaceDevice.current().play(.start)
+    }
+
+    func terminarCronoYa() {
+        guard case let .crono(fin, total) = fase else { return }
+        let hecho = max(1, total - Int(fin.timeIntervalSinceNow.rounded(.up)))
+        rutina.ejercicios[ej].series[serie].reps = hecho
+        serieHecha()
     }
 
     func deshacer() {
-        rutina.ejercicios[ej].series[serie].hecha = false
-        if let enviar { enviar(["c": "deshacer", "uid": ejercicio.id, "i": serieActual.i]); descansoIPhone = nil }
+        let (e, s) = ultimaHecha ?? (ej, serie)
+        guard rutina.ejercicios.indices.contains(e), rutina.ejercicios[e].series.indices.contains(s) else { return }
+        rutina.ejercicios[e].series[s].hecha = false
+        ej = e; serie = s
+        if let enviar { enviar(["c": "deshacer", "uid": rutina.ejercicios[e].id, "i": rutina.ejercicios[e].series[s].i]); descansoIPhone = nil }
+        ultimaHecha = nil
         fase = .serie
         WKInterfaceDevice.current().play(.click)
     }
 
-    func corregir(_ i: Int, kg: Double, reps: Int) {
-        rutina.ejercicios[ej].series[i].kg = kg
-        rutina.ejercicios[ej].series[i].reps = reps
-        rutina.ejercicios[ej].series[i].hecha = true
-        enviar?(["c": "corregir", "uid": ejercicio.id, "i": rutina.ejercicios[ej].series[i].i, "kg": kg, "reps": reps])
+    // ---------- Series de cualquier ejercicio (lista) ----------
+    func corregir(ej e: Int, _ i: Int, kg: Double, reps: Int) {
+        guard premium, rutina.ejercicios.indices.contains(e), rutina.ejercicios[e].series.indices.contains(i) else { return }
+        rutina.ejercicios[e].series[i].kg = kg
+        rutina.ejercicios[e].series[i].reps = reps
+        let yaHecha = rutina.ejercicios[e].series[i].hecha
+        rutina.ejercicios[e].series[i].hecha = true
+        if let enviar {
+            let x = rutina.ejercicios[e]
+            if yaHecha { enviar(["c": "corregir", "uid": x.id, "i": x.series[i].i, "kg": kg, "reps": reps]) }
+            else { enviar(["c": "hecha", "uid": x.id, "i": x.series[i].i, "kg": kg, "reps": reps]) }
+        } else if e == ej && i == serie, let (ne, ns) = primeraPendiente() { ej = ne; serie = ns }
     }
 
+    func quitarHecha(ej e: Int, _ i: Int) {
+        guard premium, rutina.ejercicios.indices.contains(e), rutina.ejercicios[e].series.indices.contains(i) else { return }
+        rutina.ejercicios[e].series[i].hecha = false
+        enviar?(["c": "deshacer", "uid": rutina.ejercicios[e].id, "i": rutina.ejercicios[e].series[i].i])
+        WKInterfaceDevice.current().play(.click)
+    }
+
+    func irA(ej e: Int) {
+        guard premium, rutina.ejercicios.indices.contains(e) else { return }
+        forzado = e
+        if let s = rutina.ejercicios[e].series.firstIndex(where: { !$0.hecha }) { ej = e; serie = s; fase = .serie }
+        WKInterfaceDevice.current().play(.directionUp)
+    }
+
+    func anadirSerie(ej e: Int? = nil) {
+        let k = e ?? ej
+        guard premium, rutina.ejercicios.indices.contains(k) else { return }
+        if let enviar { enviar(["c": "anadirSerie", "uid": rutina.ejercicios[k].id]); return }
+        let ult = rutina.ejercicios[k].series.last ?? Serie(kg: 0, reps: 8)
+        rutina.ejercicios[k].series.append(Serie(kg: ult.kg, reps: ult.reps))
+    }
+
+    // ---------- Descanso ----------
     func empezarDescanso() {
-        guard siguiente() != nil else { terminar(); return }
+        guard siguiente() != nil else { fase = .fin; return }
         let t = ejercicio.descanso
         avisado = false
         fase = .descanso(fin: Date().addingTimeInterval(TimeInterval(t)), total: t)
@@ -123,7 +190,6 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
         avanzar()
     }
 
-    // Siguiente serie pendiente (posición), o nil si ya no queda ninguna
     func siguiente() -> (Int, Int)? {
         var e = ej, s = serie + 1
         while e < rutina.ejercicios.count {
@@ -133,67 +199,73 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
             }
             e += 1; s = 0
         }
-        return nil
+        // lo que quedó sin hacer más atrás
+        return primeraPendiente()
     }
 
     var textoSiguiente: String {
-        guard let (e, s) = siguiente() else { return "Última serie" }
+        guard let (e, s) = siguiente() else { return L("Última serie", "Last set", "Última série") }
         let x = rutina.ejercicios[e]
-        return "Siguiente: \(x.nombre) · \(s + 1)/\(x.series.count)"
+        return L("Siguiente", "Next", "Próximo") + ": \(x.nombre) · \(s + 1)/\(x.series.count)"
     }
 
     func avanzar() {
-        guard let (e, s) = siguiente() else { terminar(); return }
+        guard let (e, s) = siguiente() else { fase = .fin; WKInterfaceDevice.current().play(.stop); return }
         let cambia = e != ej
         ej = e; serie = s; fase = .serie
         WKInterfaceDevice.current().play(cambia ? .directionUp : .notification)
     }
 
     func saltarEjercicio() {
-        if enviar != nil {
-            var e = ej + 1
-            while e < rutina.ejercicios.count, rutina.ejercicios[e].series.allSatisfy(\.hecha) { e += 1 }
-            if e >= rutina.ejercicios.count { e = rutina.ejercicios.firstIndex { $0.series.contains { !$0.hecha } } ?? ej }
-            forzado = e; colocar(); WKInterfaceDevice.current().play(.directionUp); return
-        }
         var e = ej + 1
         while e < rutina.ejercicios.count, rutina.ejercicios[e].series.allSatisfy(\.hecha) { e += 1 }
-        if e >= rutina.ejercicios.count { terminar(); return }
-        ej = e; serie = rutina.ejercicios[e].series.firstIndex { !$0.hecha } ?? 0; fase = .serie
+        if e >= rutina.ejercicios.count { e = rutina.ejercicios.firstIndex { $0.series.contains { !$0.hecha } } ?? ej }
+        forzado = e
+        if let s = rutina.ejercicios[e].series.firstIndex(where: { !$0.hecha }) { ej = e; serie = s; fase = .serie }
         WKInterfaceDevice.current().play(.directionUp)
     }
 
-    func anadirSerie() {
-        if let enviar { enviar(["c": "anadirSerie", "uid": ejercicio.id]); return }
-        let ult = ejercicio.series.last ?? Serie(kg: 0, reps: 8)
-        rutina.ejercicios[ej].series.append(Serie(kg: ult.kg, reps: ult.reps))
-    }
-
-    func terminar() {
-        enviar?(["c": "terminar"])     // con el iPhone, se guarda allí (intensidad, notas…)
+    // ---------- Terminar: «guardar», «actualizar» (guardar y actualizar la rutina) o «descartar» ----------
+    func terminar(_ modo: String) {
+        if let enviar { enviar(["c": "terminar", "modo": modo]) } else { alTerminarLocal?(modo) }
         fase = .fin
-        WKInterfaceDevice.current().play(.stop)
+        WKInterfaceDevice.current().play(modo == "descartar" ? .failure : .stop)
     }
 
     private func tic() {
         let ahora = Date()
         switch fase {
         case let .hecha(hasta) where ahora >= hasta:
-            if enviar != nil { colocar() } else { empezarDescanso() }
+            if conIPhone { colocar() } else { empezarDescanso() }
+        case let .crono(fin, _):
+            let queda = Int(fin.timeIntervalSince(ahora).rounded(.up))
+            if queda <= 3, queda > 0, queda != ultimoTic { ultimoTic = queda; WKInterfaceDevice.current().play(.click) }
+            if queda <= 0 { serieHecha() }
         case let .descanso(fin, _):
             let queda = fin.timeIntervalSince(ahora)
             if avisoAntes, !avisado, queda <= 10, queda > 9 { avisado = true; WKInterfaceDevice.current().play(.directionDown) }
             if queda <= 0 {
-                if enviar != nil { descansoIPhone = nil; WKInterfaceDevice.current().play(.notification); colocar() } else { avanzar() }
+                if conIPhone { descansoIPhone = nil; WKInterfaceDevice.current().play(.notification); colocar() } else { avanzar() }
             }
         default:
             break
         }
     }
+
+    // Para guardar el entreno hecho sin iPhone
+    func resumenJSON(id: String) -> [String: Any] {
+        ["id": id, "rid": rutina.id, "nombre": rutina.nombre, "inicio": inicio.timeIntervalSince1970, "fin": Date().timeIntervalSince1970,
+         "ejercicios": rutina.ejercicios.map { x in
+             ["id": x.id, "ex": x.ex, "nombre": x.nombre, "porTiempo": x.porTiempo,
+              "series": x.series.map { ["kg": $0.kg, "reps": $0.reps, "hecha": $0.hecha, "calent": $0.calent] }] as [String: Any]
+         }]
+    }
 }
 
 func textoKg(_ kg: Double) -> String {
-    kg.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(kg)) : String(format: "%.1f", kg).replacingOccurrences(of: ".", with: ",")
+    let coma = Idioma.actual != "en"
+    let t = kg.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(kg)) : String(format: "%.1f", kg)
+    return coma ? t.replacingOccurrences(of: ".", with: ",") : t
 }
 
 func textoTiempo(_ s: Int) -> String { String(format: "%d:%02d", max(0, s) / 60, max(0, s) % 60) }
