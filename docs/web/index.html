@@ -6203,7 +6203,8 @@ function handleBack(fromPop){
   if (LAYERS.length){ const top=LAYERS[LAYERS.length-1];
     if (top.t==='editor' && top.p.dirty){ if(fromPop) pushNav(); confirmDiscardEditor(); return false; }
     LAYERS.pop(); renderLayers(); render.keep=true; render(); return true; }
-  if (TAB!=='rutinas'){ TAB='rutinas'; render(); }
+  // 1.13 · sin pantallas ni ventanas abiertas, «atrás» no hace nada aquí (antes te mandaba a Rutinas: con un doble toque en
+  // la flecha o un gesto de más acababas en el principio). El botón atrás de Android ya lleva a Rutinas por su cuenta.
   return false;
 }
 window.addEventListener('popstate',e=>{
@@ -6377,7 +6378,10 @@ function renderModals(){
       o.el.style.transform=o.k==='hoja'?'translateY(100%)':'translateX(100%)';
       if (o.deb){ o.deb.style.transform=''; o.deb.style.filter=''; }
       const caja=o.k==='hoja'?o.el.closest('.scrim'):o.el;
-      setTimeout(()=>{ if (caja) caja.dataset.ya='1'; if (o.k==='hoja' && caja){ caja.style.transition='opacity .15s'; caja.style.opacity='0'; } goBack(); }, 200);
+      // un gesto cierra como mucho una cosa, y si ya no queda pantalla ni ventana no hace nada (no te manda a Rutinas)
+      const n0=LAYERS.length+MODALS.length;
+      setTimeout(()=>{ if (caja) caja.dataset.ya='1'; if (o.k==='hoja' && caja){ caja.style.transition='opacity .15s'; caja.style.opacity='0'; }
+        if (LAYERS.length+MODALS.length===n0 && n0>0) goBack(); }, 200);
     } else {
       o.el.style.transition=''; o.el.style.transform='';
       if (o.deb){ o.deb.style.transform=''; o.deb.style.filter=''; }
@@ -11852,22 +11856,8 @@ function pandaHubHtml(){ const I0=pandaItems(), P=PANDA(); if (!I0.prop.length &
     h+=I0.nov.map(x=>x.html?`<div class="pnov">${avisoEnPanel(x.html)}</div>`:`<button class="card row" style="width:100%;gap:10px;padding:10px 12px;text-align:left" ${ir(x.a,x.v)}><div class="grow"><div class="b sm">${esc(x.t)}</div><div class="xs mut">${esc(x.d)}</div></div>${I('right',16)}</button>`).join(''); }
   return h+`<div class="pfg-t" style="margin-top:6px">${tx('Guía','Guide')}</div>`; }
 
-/* ---------- 1.7 · iPhone: volver atrás deslizando desde el borde izquierdo ----------
-   Como en las apps de Apple: la pantalla de encima sigue al dedo y, al soltar pasado un tercio (o con un gesto rápido), se cierra. */
-(function(){ let s=null;
-  const top=()=>{ const b=document.getElementById('layers'); return b&&b.lastElementChild; };
-  document.addEventListener('touchstart',e=>{ if (!window.PF_IOS || !LAYERS.length || MODALS.length || e.touches.length!==1) return;
-    const t=e.touches[0]; if (t.clientX>22) return; const el=top(); if (!el) return; s={x:t.clientX,y:t.clientY,t:Date.now(),el,dx:0,on:false}; },{passive:true});
-  document.addEventListener('touchmove',e=>{ if (!s) return; const t=e.touches[0], dx=t.clientX-s.x, dy=t.clientY-s.y;
-    if (!s.on){ if (Math.abs(dy)>12 && Math.abs(dy)>dx){ s=null; return; } if (dx<8) return; s.on=true; s.el.style.transition='none'; s.el.style.animation='none'; }
-    s.dx=Math.max(0,dx); s.el.style.transform=`translateX(${s.dx}px)`; s.el.style.boxShadow='-10px 0 30px rgba(0,0,0,.35)'; if (e.cancelable) e.preventDefault(); },{passive:false});
-  const fin=()=>{ if (!s) return; const st=s; s=null; if (!st.on) return;
-    const w=st.el.offsetWidth||innerWidth, v=st.dx/Math.max(1,Date.now()-st.t), cierra=st.dx>w*0.33||(v>0.45&&st.dx>40);
-    st.el.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)'; st.el.style.transform=cierra?`translateX(${w}px)`:'translateX(0)';
-    setTimeout(()=>{ st.el.style.transition=''; st.el.style.boxShadow='';
-      if (cierra){ st.el.style.visibility='hidden'; const n=LAYERS.length; goBack(); requestAnimationFrame(()=>{ st.el.style.transform=''; st.el.style.visibility=''; }); if (LAYERS.length===n) st.el.style.transform=''; }
-      else st.el.style.transform=''; },230); };
-  document.addEventListener('touchend',fin); document.addEventListener('touchcancel',fin); })();
+/* 1.13 · el gesto de volver deslizando desde el borde está en un solo sitio (ver «Gestos» más arriba). Aquí había otro
+   detector de la 1.7: con los dos, un deslizamiento cerraba dos pantallas y acababas en Rutinas. */
 function bubArrastre(b){ let st=null;
   b.addEventListener('pointerdown',e=>{ b.classList.remove('peek'); st={x:e.clientX,y:e.clientY,t0:b.offsetTop,mov:false}; try{ b.setPointerCapture(e.pointerId); }catch(_){} });
   b.addEventListener('pointermove',e=>{ if (!st) return; const dx=e.clientX-st.x, dy=e.clientY-st.y; if (!st.mov && Math.hypot(dx,dy)<8) return;

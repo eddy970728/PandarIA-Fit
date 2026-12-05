@@ -740,7 +740,7 @@ if (fs.existsSync(COPIA07)) {
     comprobar('1.6: ningún texto se corta con «…» (regla de la casa)', !/text-overflow:\s*ellipsis/.test(ix) && !/line-clamp/.test(ix.replace(/\.rcard \.exs\{[^}]*\}/,'')));
     comprobar('1.6: iPhone con estilo propio (barras translúcidas, interruptores de Apple) y el audio se recrea tras una interrupción de iOS', /html\.native-ios #nav\{[^}]*backdrop-filter/.test(ix) && /#34c759/.test(ix) && /audioCtx\.state!=='running' && ACTX_T/.test(ix) && !/audioCtx=audioCtx\|\|new/.test(ix));
     comprobar('1.6: el escáner no usa en iPhone la comprobación de Google (solo existe en Android) y se puede escribir el código', /if \(!window\.PF_IOS\)\{ try\{ const m=await B\.isGoogleBarcodeScannerModuleAvailable/.test(ix) && /A\.alCodigo=/.test(ix) && /async function alPorCodigo/.test(ix));
-    comprobar('1.7: iPhone vuelve atrás deslizando desde el borde izquierdo (solo en iPhone, sin ventanas abiertas)', /if \(!window\.PF_IOS \|\| !LAYERS\.length \|\| MODALS\.length/.test(ix) && /goBack\(\); requestAnimationFrame/.test(ix));
+    comprobar('1.7/1.13: iPhone vuelve atrás deslizando desde el borde izquierdo con un solo detector del gesto (antes había dos y se cerraban dos pantallas)', /classList\.contains\('native-ios'\) && t\.clientX<26/.test(ix) && !/if \(!window\.PF_IOS \|\| !LAYERS\.length \|\| MODALS\.length/.test(ix));
     comprobar('1.7: en iPhone dice «del iPhone» y no «de el iPhone»', fs.readFileSync(new URL('../scripts/version-ios.mjs', import.meta.url), 'utf8').includes("'del iPhone, del Apple Watch u otras apps'"));
     comprobar('1.6: Salud en iPhone explica el motivo real si no conecta', /No se pudo conectar con Salud/.test(nat)); }
   comprobar('Google Play: símbolos nativos en el AAB y la cámara no es obligatoria', /debugSymbolLevel 'SYMBOL_TABLE'/.test(ex) && /'android\.hardware\.camera'/.test(ex) && /android:required="false" tools:replace/.test(ex));
@@ -1137,6 +1137,10 @@ if (fs.existsSync(COPIA07)) {
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./navegacion.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:200000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('1.13: volver atrás cierra solo la pantalla de arriba (aunque el aviso del sistema llegue tarde o repetido) y no te manda a Rutinas', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,300)); }
+  // 1.13 · deslizar desde el borde (iPhone) cierra una sola pantalla
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./gesto-atras.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:200000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('1.13: deslizar desde el borde izquierdo cierra una sola pantalla y nunca te manda a Rutinas', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,300)); }
   // 1.11 · música de PandarIA
   { const L=JSON.parse(fs.readFileSync(new URL('../www/musica/t0/lista.json', import.meta.url),'utf8')).canciones;
     const faltan=L.filter(x=>!fs.existsSync(new URL('../www/'+x.f, import.meta.url))).map(x=>x.f);
