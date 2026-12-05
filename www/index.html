@@ -6163,12 +6163,15 @@ let TAB='rutinas';
 const LAYERS=[]; const MODALS=[];
 const CB={}; let cbn=0; let MV={}; // valores de la ventana que se cierra
 const cb = fn => { const k='c'+(++cbn); CB[k]=fn; return k; };
-let ignorePop=0, ignoreT=0;
+
 function pushNav(){ try{ history.pushState({p:LAYERS.length+MODALS.length},''); }catch(e){} }
-function progBack(){ ignorePop++; ignoreT=Date.now(); try{ history.back(); }catch(e){} }
+// 1.13 · «atrás» por profundidad: cada entrada del historial guarda cuántas pantallas y ventanas había. Al volver, solo se
+// cierra lo que sobra hasta esa profundidad. Antes se contaban los «atrás» propios con un temporizador de 1,5 s: si el aviso
+// del navegador llegaba tarde (por ejemplo durante una animación), se cerraba una pantalla de más y acababas en Rutinas.
+function progBack(){ try{ history.back(); }catch(e){} }
 function openLayer(t,p){ LAYERS.push({t,p:p||{}}); pushNav(); renderLayers(); }
 function closeLayer(){ if(!LAYERS.length) return; LAYERS.pop(); renderLayers(); render.keep=true; render(); progBack(); }
-function closeAllLayers(){ const n=LAYERS.length; if(!n) return; LAYERS.length=0; renderLayers(); render(); ignorePop++; ignoreT=Date.now(); try{ history.go(-n); }catch(e){} }
+function closeAllLayers(){ const n=LAYERS.length; if(!n) return; LAYERS.length=0; renderLayers(); render(); try{ history.go(-n); }catch(e){} }
 function replaceLayer(t,p){ LAYERS.pop(); LAYERS.push({t,p:p||{}}); renderLayers(); }
 function openModal(html, opts){ MODALS.push(Object.assign({html},opts||{})); pushNav(); renderModals(); }
 function closeModal(){ if(!MODALS.length) return; MODALS.pop(); renderModals(); progBack(); cbGC(); }
@@ -6185,9 +6188,10 @@ function handleBack(fromPop){
   if (TAB!=='rutinas'){ TAB='rutinas'; render(); }
   return false;
 }
-window.addEventListener('popstate',()=>{
-  if (ignorePop>0 && Date.now()-ignoreT<1500){ ignorePop--; return; }
-  ignorePop=0; handleBack(true);
+window.addEventListener('popstate',e=>{
+  const quiere=(e.state && typeof e.state.p==='number') ? e.state.p : 0;
+  // cierra de una en una solo lo que esté por encima de la profundidad de esa entrada (nunca de más)
+  for (let g=0; LAYERS.length+MODALS.length>quiere && g<30; g++){ if (!handleBack(true)) break; }
 });
 function goBack(){ if (handleBack(false)) progBack(); }
 
