@@ -6253,9 +6253,10 @@ function render(){
 }
 function renderNav(){
   const anySugg=premOK() && S.routines.some(r=>!r.archived && (r.sugg||[]).length);
-  const tabs=[['rutinas',tx('Rutinas','Routines'),'dumbbell'],['nutricion','Nutrición','leaf'],['historial',tx('Historial','History'),'history'],['ajustes','Ajustes','settings']];
+  // 1.13 · nombres ya traducidos y cortos (en portugués «Ajustes», como en iOS: «Configurações» no cabía y salía cortado)
+  const tabs=[['rutinas',tx('Rutinas','Routines',{pt:'Rotinas'}),'dumbbell'],['nutricion',tx('Nutrición','Nutrition',{pt:'Nutrição'}),'leaf'],['historial',tx('Historial','History',{pt:'Histórico'}),'history'],['ajustes',tx('Ajustes','Settings',{pt:'Ajustes'}),'settings']];
   if (mpVisible()) tabs.splice(2,0,['mipandaria','Mi PandarIA',mpS().unl?'trophy':'lock']); // 1.9.6: quinta pestaña, con candado hasta ganársela
-  $('#nav').innerHTML=tabs.map(([k,n,ic])=>`<button class="${TAB===k?'on':''}" data-a="tab" data-v="${k}"><span class="pill">${I(ic,22)}</span><span class="nl">${n}</span>${k==='rutinas'&&anySugg?'<span class="dot"></span>':''}</button>`).join('');
+  $('#nav').innerHTML=tabs.map(([k,n,ic])=>`<button class="${TAB===k?'on':''}" data-a="tab" data-v="${k}"><span class="pill">${I(ic,22)}</span><span class="nl" translate="no">${n}</span>${k==='rutinas'&&anySugg?'<span class="dot"></span>':''}</button>`).join('');
 }
 function renderMini(){
   const m=$('#mini');
@@ -6720,7 +6721,9 @@ A.routineMenu=id=>{ const r=findR(id); sheet(r.name,[
 function archiveRoutine(id){ const r=findR(id); if (!r){ closeAllLayers(); return; } /* 1.12: si ya se eliminó (dos avisos abiertos), no hace nada */ r.archived=true; save(); closeAllLayers(); toast('Rutina archivada. Su historial se mantiene.'); }
 function deleteRoutineAsk(id){
   const r=findR(id); if (!r) return; const n=S.sessions.filter(s=>s.routineId===id).length;
-  confirmBox({title:'¿Eliminar rutina?',text:`Si la eliminas, ${n?`sus ${plural(n,'entreno','entrenos')} desaparecerán`:'su historial desaparecerá'} del historial. <b>¿Prefieres archivarla?</b> Así deja de aparecer en Mis rutinas pero conservas todo.`,
+  confirmBox({title:'¿Eliminar rutina?',text:tx(`Si la eliminas, ${n?`sus ${plural(n,'entreno','entrenos')} desaparecerán`:'su historial desaparecerá'} del historial. <b>¿Prefieres archivarla?</b> Así deja de aparecer en Mis rutinas pero conservas todo.`,
+      `If you delete it, ${n?`its ${n} workout${n===1?'':'s'} will disappear`:'its history will disappear'} from your history. <b>Would you rather archive it?</b> It stops showing in My routines but you keep everything.`,
+      {pt:`Se excluir, ${n?`${n===1?'o treino dela vai sumir':`os ${n} treinos dela vão sumir`}`:'o histórico dela vai sumir'} do histórico. <b>Prefere arquivá-la?</b> Assim ela deixa de aparecer em Minhas rotinas, mas você mantém tudo.`}),
     okText:'Archivar en su lugar', ok:()=>archiveRoutine(id), noText:'Eliminar de todos modos', no:()=>deleteRoutine(id), danger2:true, cancelar:true});
 }
 function deleteRoutine(id){
@@ -8192,7 +8195,7 @@ SCREENS.session = p => {
   b+=relojHtml(s);
   s.items.forEach(it=>{ const ex=getEx(it.exId);
     b+=`<div class="card"><div class="row" data-a="openEx" data-v="${ex.id}">${exIcon(ex)}<div class="grow b">${esc(ex.n)}</div>${I('right',18)}</div>${it.note?`<div class="note sm mut" style="margin-top:8px">📝 ${esc(it.note)}</div>`:''}
-    <div style="margin-top:8px">${it.sets.map((x,i)=>`<div class="kv"><span class="mut">${x.t==='c'?'Calent.':x.t==='f'?'Al fallo':x.t==='d'?'Drop set':'Serie '+(i+1)}${x.rd?` <span class="xs">· descanso ${fmtTime(x.rd)}</span>`:''}</span><b>${serieTxt(ex.mode,x)}${x.pr?' <span style="color:var(--goldt)">★</span>':''}</b></div>`).join('')}</div></div>`; });
+    <div style="margin-top:8px">${it.sets.map((x,i)=>`<div class="kv"><span class="mut">${x.t==='c'?'Calent.':x.t==='f'?'Al fallo':x.t==='d'?'Drop set':tx('Serie','Set',{pt:'Série'})+' '+(i+1)}${x.rd?` <span class="xs">· descanso ${fmtTime(x.rd)}</span>`:''}</span><b>${serieTxt(ex.mode,x)}${x.pr?' <span style="color:var(--goldt)">★</span>':''}</b></div>`).join('')}</div></div>`; });
   b+=`<button class="btn wide" style="margin-top:8px" data-a="shareSession" data-v="${s.id}">${I('upload',18)} Compartir tarjeta</button><button class="btn danger wide" style="margin-top:8px" data-a="delSession" data-v="${s.id}">${I('trash',18)} Eliminar este entreno</button>`;
   return lhdr('Detalle del entreno')+`<div class="lbody">${b}</div>`;
 };
@@ -11576,7 +11579,7 @@ function bubSync(){ let b=document.getElementById('pfBub');
   b.hidden=!bubVisible(); if (b.hidden) return; bubPos(b);
   // 1.7: el panda avisa: parpadea con una propuesta, punto naranja si hay algo que leer, punto verde si cumpliste algo
   let e={prop:0,nov:0,logro:0}; try{ e=pandaEstado(); }catch(err){}
-  b.classList.toggle('blink',!!e.prop); b.classList.toggle('dot-o',!e.prop&&!!e.nov); b.classList.toggle('dot-v',!e.prop&&!e.nov&&!!e.logro); }
+  b.classList.toggle('blink',!!e.prop); b.classList.toggle('dot-o',!e.prop&&!!e.nov); b.classList.toggle('dot-v',!e.prop&&!e.nov&&!!e.logro); clearTimeout(bubSync._t); bubSync._t=setTimeout(()=>bubTapa(b),420); }
 
 /* ============ 1.8 · PandarIA v3: estado del día, tu línea base, cansancio acumulado y aprender de ti (Premium) ============
    Reglas de la casa: cada conclusión necesita un mínimo de datos, dice cuántos usa y enseña la regla de la que sale.
@@ -11876,7 +11879,19 @@ function bubArrastre(b){ let st=null;
   b.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); if (Date.now()-(+b.dataset.arr||0)<400) return; A.guiaAbrir(); }); b.addEventListener('pointercancel',()=>{ st=null; b.classList.remove('drag'); bubPos(b); });
   addEventListener('resize',()=>{ if (!b.hidden) bubPos(b); }); }
 { let tm=0; addEventListener('scroll',()=>{ const b=document.getElementById('pfBub'); if (!b||b.hidden||b.classList.contains('drag')) return;
-    b.classList.add('peek'); clearTimeout(tm); tm=setTimeout(()=>b.classList.remove('peek'),2200); },{capture:true,passive:true}); }
+    b.classList.add('peek'); clearTimeout(tm); tm=setTimeout(()=>bubTapa(b),2200); },{capture:true,passive:true}); }
+// 1.13 · si la burbuja del panda queda encima de un botón (p. ej. el ▶ de una rutina), se esconde a medias en el borde
+// (sigue visible y se puede tocar); al moverla o cuando ya no tapa nada vuelve entera
+function bubTapa(b){ if (!b||b.hidden||b.classList.contains('drag')) return;
+  // se mide con la posición de diseño (sin la transformación del modo «a medias» ni su animación)
+  const q={left:b.offsetLeft,top:b.offsetTop,right:b.offsetLeft+b.offsetWidth,bottom:b.offsetTop+b.offsetHeight,width:b.offsetWidth}; if (!q.width) return;
+  const raiz=MODALS.length?null:LAYERS.length?document.querySelector('#layers .layer:last-child'):document.getElementById('view'); if (!raiz) return;
+  const tapa=[...raiz.querySelectorAll('button,[data-a],input,select,a')].some(el=>{ if (el===b||b.contains(el)) return false; const r=el.getBoundingClientRect(); if (r.width<4||r.height<4) return false;
+    const ix=Math.min(r.right,q.right)-Math.max(r.left,q.left), iy=Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top);
+    // las tarjetas enteras que se tocan cuentan solo si la burbuja tapa algo de su borde derecho (donde suelen estar ▶, ›, +15)
+    if (r.width>innerWidth*0.6) return ix>0&&iy>8&&q.left<r.right-6&&q.right>r.right-52;
+    return ix>6&&iy>6; });
+  b.classList.toggle('peek',tapa); }
 { const r0=render; render=function(){ const o=r0.apply(this,arguments); try{ bubSync(); }catch(e){} return o; }; }
 /* ============ 1.11 · Música de PandarIA (canciones propias por temporada) ============
    - En yoga y en HIIT/tabata/intervalos suena sola al empezar; en el resto (gym) el panda de la rutina pregunta una vez y se recuerda.
