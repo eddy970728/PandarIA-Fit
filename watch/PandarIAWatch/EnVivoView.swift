@@ -36,6 +36,7 @@ struct EnVivoView: View {
 struct ControlesView: View {
     @EnvironmentObject var tienda: Tienda
     @ObservedObject var e: EntrenoEnCurso
+    @State private var aviso: String?
     var body: some View {
         VStack(spacing: 7) {
             Text(e.rutina.nombre).font(.headline).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.8)
@@ -44,11 +45,13 @@ struct ControlesView: View {
             Button(role: .destructive) { e.preguntarFin = true } label: { Label(L("Terminar", "Finish", "Terminar"), systemImage: "xmark") }
             if e.premium {
                 Button { e.saltarEjercicio() } label: { Label(L("Saltar ejercicio", "Skip exercise", "Pular exercício"), systemImage: "forward.end.fill") }
-            } else if e.conIPhone {
-                Label(L("Para corregir series, usa el iPhone", "To fix sets, use your iPhone", "Para corrigir séries, use o iPhone"), systemImage: "iphone.gen3")
-                    .font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            } else {
+                Button { aviso = L("Saltar o cambiar de ejercicio desde el reloj es Premium", "Skipping or changing exercises on the watch is Premium", "Pular ou trocar de exercício no relógio é Premium") } label: {
+                    HStack { Label(L("Saltar ejercicio", "Skip exercise", "Pular exercício"), systemImage: "forward.end.fill").foregroundStyle(Color.pfGris); Spacer(minLength: 0); Image(systemName: "lock.fill").font(.system(size: 10)).foregroundStyle(Color.pfDorado) }
+                }
             }
         }
+        .avisoPremium($aviso)
     }
 }
 
@@ -141,6 +144,7 @@ struct SerieView: View {
     enum Campo { case kg, reps }
     @State private var campo: Campo = .kg
     @FocusState private var foco: Bool
+    @State private var aviso: String?
 
     var body: some View {
         let x = e.ejercicio, s = e.serieActual
@@ -164,7 +168,7 @@ struct SerieView: View {
             HStack(spacing: 6) {
                 if x.porTiempo {
                     caja(textoTiempo(s.reps), e.premium && foco ? L("corona", "crown", "coroa") : L("tiempo", "time", "tempo"), activa: e.premium && foco, tamano: grande)
-                        .onTapGesture { if e.premium { campo = .reps; foco = true } }
+                        .onTapGesture { elegir(.reps) }
                 } else {
                     if s.kg > 0 || e.premium { caja(textoKg(s.kg), e.premium && foco && campo == .kg ? L("corona", "crown", "coroa") : "kg", activa: e.premium && foco && campo == .kg, tamano: grande).onTapGesture { elegir(.kg) } }
                     caja("\(s.reps)", e.premium && foco && campo == .reps ? L("corona", "crown", "coroa") : "reps", activa: e.premium && foco && campo == .reps, tamano: grande).onTapGesture { elegir(.reps) }
@@ -180,7 +184,7 @@ struct SerieView: View {
                     Button { e.empezarCrono() } label: {
                         Label(L("Empezar", "Start", "Começar"), systemImage: "play.fill").frame(maxWidth: .infinity).fontWeight(.semibold)
                     }
-                    .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(.black)
+                    .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
                     Button { e.serieHecha() } label: { Image(systemName: "checkmark") }
                         .frame(width: 44).accessibilityLabel(L("Ya lo hice", "Already done", "Já fiz"))
                 }
@@ -188,14 +192,18 @@ struct SerieView: View {
                 Button { e.serieHecha() } label: {
                     Label(L("Serie hecha", "Set done", "Série feita"), systemImage: "checkmark").frame(maxWidth: .infinity).fontWeight(.semibold)
                 }
-                .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(.black)
+                .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
             }
         }
         .padding(.horizontal, 2)
-        .onAppear { if x.porTiempo { campo = .reps } }
+        .avisoPremium($aviso)
+        .onAppear { if x.porTiempo { campo = .reps }; if ProcessInfo.processInfo.arguments.contains("-avisoPremium") { elegir(.kg) } }
     }
 
-    func elegir(_ c: Campo) { guard e.premium else { return }; campo = c; foco = true }
+    func elegir(_ c: Campo) {
+        guard e.premium else { aviso = L("Cambiar kg y reps desde el reloj es Premium", "Changing kg and reps on the watch is Premium", "Mudar kg e reps no relógio é Premium"); return }
+        campo = c; foco = true
+    }
 
     func caja(_ valor: String, _ etiqueta: String, activa: Bool, tamano: CGFloat) -> some View {
         VStack(spacing: 0) {
@@ -203,7 +211,7 @@ struct SerieView: View {
             Text(etiqueta).font(.caption2).foregroundStyle(activa ? Color.pfNaranja : .secondary).lineLimit(1)
         }
         .frame(maxWidth: .infinity).padding(.vertical, 5)
-        .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(0.1)))
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color.pfTarjeta2))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(activa ? Color.pfNaranja : .clear, lineWidth: 1.5))
     }
 }
@@ -219,7 +227,7 @@ struct CronoView: View {
             VStack(spacing: 5) {
                 Text(e.ejercicio.nombre).font(.caption).lineLimit(1).minimumScaleFactor(0.7)
                 ZStack {
-                    Circle().stroke(Color.white.opacity(0.15), lineWidth: 8)
+                    Circle().stroke(Color.pfTarjeta2, lineWidth: 8)
                     Circle().trim(from: 0, to: CGFloat(queda / Double(max(total, 1))))
                         .stroke(Color.pfVerde, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                         .rotationEffect(.degrees(-90))
@@ -268,7 +276,7 @@ struct DescansoView: View {
             VStack(spacing: 4) {
                 Text(L("Descanso", "Rest", "Descanso")).font(.caption2).foregroundStyle(.secondary)
                 ZStack {
-                    Circle().stroke(Color.white.opacity(0.15), lineWidth: 7)
+                    Circle().stroke(Color.pfTarjeta2, lineWidth: 7)
                     Circle().trim(from: 0, to: CGFloat(queda / Double(max(total, 1))))
                         .stroke(Color.pfNaranja, style: StrokeStyle(lineWidth: 7, lineCap: .round))
                         .rotationEffect(.degrees(-90))
@@ -295,7 +303,7 @@ struct FinView: View {
             if e.conIPhone {
                 Text(L("Todas las series hechas", "All sets done", "Todas as séries feitas")).font(.headline).multilineTextAlignment(.center)
                 Button { e.preguntarFin = true } label: { Text(L("Terminar", "Finish", "Terminar")).frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(.black)
+                    .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
                 Button { e.anadirSerie() } label: { Text(L("Añadir una serie", "Add a set", "Adicionar uma série")) }
                     .disabled(!e.premium)
             } else {
@@ -303,7 +311,7 @@ struct FinView: View {
                 Text("\(e.seriesHechas) " + L("series", "sets", "séries") + " · " + textoTiempo(Int(Date().timeIntervalSince(e.inicio)) / 60) + " h")
                     .font(.caption2).foregroundStyle(.secondary)
                 Button { e.preguntarFin = true } label: { Text(L("Guardar", "Save", "Salvar")).frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(.black)
+                    .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
             }
         }
     }
@@ -333,7 +341,7 @@ struct CorregirSerieView: View {
                 e.corregir(ej: k, i, kg: kg, reps: Int(reps))
                 cerrar()
             }
-            .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(.black)
+            .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
         }
         .onAppear {
             let s = x.series[i]; kg = s.kg; reps = Double(s.reps); enKg = !x.porTiempo
@@ -345,7 +353,7 @@ struct CorregirSerieView: View {
             Text(t).font(.caption2).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity).padding(.vertical, 6)
-        .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(0.1)))
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color.pfTarjeta2))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(activo ? Color.pfNaranja : .clear, lineWidth: 1.5))
     }
 }

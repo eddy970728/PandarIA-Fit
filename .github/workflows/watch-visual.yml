@@ -77,6 +77,10 @@ jobs:
           foto 14-lista -demo -premium -empezar -lista
           foto 15-serie-pt -demo -empezar -pt
           ESPERA=2 foto 16-hecha-premium -demo -premium -empezar -hecha
+          foto 17-inicio-sin-iphone -demo -sinIphone
+          foto 18-inicio-pendiente -demo -premium -pendiente -en
+          ESPERA=3 foto 19-aviso-premium -demo -empezar -avisoPremium
+          foto 20-inicio-pt -demo -pt
           # en el registro, en JPG y en trozos (GitHub corta las líneas muy largas)
           for f in capturas/*.png; do j=${f%.png}.jpg; sips -s format jpeg -s formatOptions 75 "$f" --out "$j" >/dev/null
             base64 -i "$j" | tr -d '\n' | fold -w 30000 | awk -v n=$(basename $j) '{print "@@IMG " n " " NR " " $0}'; done

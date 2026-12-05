@@ -1,11 +1,83 @@
 import SwiftUI
 
-// Colores de la app (los mismos del iPhone)
+// Paleta del reloj: el tema oscuro del iPhone adaptado a fondo negro (documento de diseño del reloj, fase 1)
 extension Color {
-    static let pfNaranja = Color(red: 1.0, green: 0.478, blue: 0.102)
-    static let pfFondo = Color(red: 0.071, green: 0.082, blue: 0.102)
-    static let pfAgua = Color(red: 0.392, green: 0.824, blue: 1.0)
-    static let pfVerde = Color(red: 0.188, green: 0.820, blue: 0.345)
+    init(hex: UInt32) { self.init(red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255) }
+    static let pfNaranja = Color(hex: 0xFF7A1A)       // marca, acciones, selección
+    static let pfSobreNaranja = Color(hex: 0x1A0D02)  // texto sobre naranja
+    static let pfFondo = Color.black
+    static let pfSuperficie = Color(hex: 0x181C23)
+    static let pfTarjeta = Color(hex: 0x1F242D)
+    static let pfTarjeta2 = Color(hex: 0x282E39)
+    static let pfBorde = Color(hex: 0x2F3642)
+    static let pfGris = Color(hex: 0x9099A8)
+    static let pfVerde = Color(hex: 0x2FD27A)          // hecho / éxito
+    static let pfAgua = Color(hex: 0x4AA8FF)           // agua
+    static let pfDorado = Color(hex: 0xFFC83D)         // logros, Premium
+    static let pfVioleta = Color(hex: 0xB77AFF)        // ayuno
+    static let pfNutricion = Color(hex: 0x2FD27A)
+}
+
+// Tarjeta de la casa: fondo #1F242D, borde fino #2F3642, esquinas redondeadas
+struct Tarjeta: ViewModifier {
+    var borde: Color = .pfBorde
+    var grosor: CGFloat = 1
+    func body(content: Content) -> some View {
+        content.padding(.horizontal, 10).padding(.vertical, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.pfTarjeta))
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(borde, lineWidth: grosor))
+    }
+}
+extension View { func tarjeta(borde: Color = .pfBorde, grosor: CGFloat = 1) -> some View { modifier(Tarjeta(borde: borde, grosor: grosor)) } }
+
+// Marca de Premium: candado pequeño + «PREMIUM» en dorado
+struct EtiquetaPremium: View {
+    var body: some View {
+        HStack(spacing: 2) { Image(systemName: "lock.fill"); Text("PREMIUM") }
+            .font(.system(size: 9, weight: .bold)).foregroundStyle(Color.pfDorado)
+            .padding(.horizontal, 5).padding(.vertical, 2)
+            .background(Capsule().fill(Color.pfDorado.opacity(0.15)))
+    }
+}
+
+// Aviso breve cuando un usuario gratis toca algo de Premium (sin ventanas de venta: se va solo en 2,5 s)
+struct AvisoPremium: ViewModifier {
+    @Binding var texto: String?
+    func body(content: Content) -> some View {
+        content.overlay(alignment: .bottom) {
+            if let t = texto {
+                VStack(spacing: 2) {
+                    EtiquetaPremium()
+                    Text(t).font(.caption2).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    Text(L("Se activa en el iPhone", "Turn it on in your iPhone", "Ative no iPhone")).font(.system(size: 10)).foregroundStyle(Color.pfGris)
+                }
+                .padding(8).frame(maxWidth: .infinity)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color.pfSuperficie))
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.pfDorado.opacity(0.5), lineWidth: 1))
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .onTapGesture { texto = nil }
+                .task(id: t) { try? await Task.sleep(nanoseconds: 2_500_000_000); withAnimation { texto = nil } }
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: texto)
+    }
+}
+extension View { func avisoPremium(_ t: Binding<String?>) -> some View { modifier(AvisoPremium(texto: t)) } }
+
+// Estado de la conexión, discreto: solo aparece si no hay iPhone o hay entrenos esperando a sincronizar
+struct EstadoConexion: View {
+    @EnvironmentObject var tienda: Tienda
+    var body: some View {
+        if tienda.pendientesN > 0 {
+            Label(L("Pendiente", "Pending", "Pendente"), systemImage: "arrow.triangle.2.circlepath")
+                .font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.pfDorado).labelStyle(.iconOnly)
+                .accessibilityLabel(L("Entrenos pendientes de sincronizar", "Workouts waiting to sync", "Treinos aguardando sincronizar"))
+        } else if !tienda.iphoneCerca {
+            Image(systemName: "iphone.slash").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.pfGris)
+                .accessibilityLabel(L("Sin conexión con el iPhone", "No connection to iPhone", "Sem conexão com o iPhone"))
+        }
+    }
 }
 
 struct ContentView: View {
@@ -67,25 +139,26 @@ struct Bienvenida: View {
     }
 }
 
-// Lista de secciones: se recorre con la corona y se entra tocando
+// Inicio: la tarjeta de Entreno destaca arriba; debajo, filas compactas de las demás secciones (se recorren con la corona)
 struct InicioView: View {
     @EnvironmentObject var tienda: Tienda
     var body: some View {
-        List(tienda.secciones) { s in
-            NavigationLink(value: s) {
-                HStack(spacing: 10) {
-                    Image(systemName: s.simbolo).font(.title3).foregroundStyle(color(s)).frame(width: 26)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(s.nombre).font(.headline)
-                        Text(tienda.dato(s)).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+        ScrollView {
+            VStack(spacing: 6) {
+                ForEach(tienda.secciones) { s in
+                    NavigationLink(value: s) {
+                        if s == .entreno { TarjetaEntreno() } else { FilaSeccion(s: s) }
                     }
+                    .buttonStyle(.plain)
                 }
-                .padding(.vertical, 4)
             }
+            .padding(.horizontal, 2)
         }
         .navigationTitle {
             Text("PandarIA ").foregroundColor(.white) + Text("Fit").foregroundColor(.pfNaranja)
         }
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { EstadoConexion() } }
+        .background(Color.pfFondo.ignoresSafeArea())
         .navigationDestination(for: Seccion.self) { s in
             switch s {
             case .entreno: EntrenoView()
@@ -93,14 +166,59 @@ struct InicioView: View {
             }
         }
     }
-    func color(_ s: Seccion) -> Color {
-        switch s {
-        case .entreno: return .pfNaranja
-        case .nutricion: return .pfVerde
-        case .agua: return .pfAgua
-        case .ayuno: return .purple
-        case .mipandaria: return .yellow
+}
+
+func colorSeccion(_ s: Seccion) -> Color {
+    switch s {
+    case .entreno: return .pfNaranja
+    case .nutricion: return .pfNutricion
+    case .agua: return .pfAgua
+    case .ayuno: return .pfVioleta
+    case .mipandaria: return .pfDorado
+    }
+}
+
+struct TarjetaEntreno: View {
+    @EnvironmentObject var tienda: Tienda
+    var body: some View {
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Label(L("ENTRENO", "WORKOUT", "TREINO"), systemImage: "dumbbell.fill")
+                    .font(.system(size: 11, weight: .bold)).foregroundStyle(Color.pfNaranja)
+                if let h = tienda.hoy {
+                    Text(h.nombre).font(.headline).lineLimit(2).minimumScaleFactor(0.75).foregroundStyle(.white)
+                    Text("\(h.ejercicios.count) " + L("ejercicios", "exercises", "exercícios") + " · ~\(h.minutos) min")
+                        .font(.system(size: 11)).foregroundStyle(Color.pfGris)
+                } else {
+                    Text(L("Tus rutinas", "Your routines", "Suas rotinas")).font(.headline).foregroundStyle(.white)
+                    Text(L("Hoy, descanso o la que quieras", "Rest day or any routine", "Descanso ou a que quiser")).font(.system(size: 11)).foregroundStyle(Color.pfGris)
+                }
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "play.fill").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.pfSobreNaranja)
+                .frame(width: 32, height: 32).background(Circle().fill(Color.pfNaranja))
         }
+        .tarjeta(borde: .pfNaranja.opacity(0.85), grosor: 1.5)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+struct FilaSeccion: View {
+    @EnvironmentObject var tienda: Tienda
+    let s: Seccion
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: s.simbolo).font(.system(size: 13, weight: .semibold)).foregroundStyle(colorSeccion(s))
+                .frame(width: 28, height: 28).background(Circle().fill(colorSeccion(s).opacity(0.16)))
+            VStack(alignment: .leading, spacing: 0) {
+                Text(s.nombre).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.8)
+                Text(tienda.dato(s)).font(.system(size: 11)).foregroundStyle(Color.pfGris).lineLimit(2).minimumScaleFactor(0.8)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.pfBorde)
+        }
+        .tarjeta()
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -109,7 +227,7 @@ struct ProximamenteView: View {
     let seccion: Seccion
     var body: some View {
         VStack(spacing: 8) {
-            Image(systemName: seccion.simbolo).font(.largeTitle).foregroundStyle(Color.pfNaranja)
+            Image(systemName: seccion.simbolo).font(.largeTitle).foregroundStyle(colorSeccion(seccion))
             Text(tienda.dato(seccion)).font(.headline).multilineTextAlignment(.center)
             Text(L("Muy pronto en el reloj", "Coming soon to the watch", "Em breve no relógio")).font(.footnote).foregroundStyle(.secondary)
         }
@@ -117,23 +235,25 @@ struct ProximamenteView: View {
     }
 }
 
-// Entreno: el plan de hoy arriba y luego las rutinas
+// Entreno: el plan de hoy destacado arriba y luego tus rutinas
 struct EntrenoView: View {
     @EnvironmentObject var tienda: Tienda
     var body: some View {
-        List {
-            if let hoy = tienda.hoy {
-                Section(L("Plan de hoy", "Today’s plan", "Plano de hoje")) {
-                    NavigationLink(value: hoy) { FilaRutina(r: hoy, destacada: true) }
-                        .listRowBackground(RoundedRectangle(cornerRadius: 14).stroke(Color.pfNaranja, lineWidth: 1.5).background(RoundedRectangle(cornerRadius: 14).fill(Color.white.opacity(0.08))))
+        ScrollView {
+            VStack(alignment: .leading, spacing: 6) {
+                if let hoy = tienda.hoy {
+                    Text(L("PLAN DE HOY", "TODAY’S PLAN", "PLANO DE HOJE")).font(.system(size: 10, weight: .bold)).foregroundStyle(Color.pfGris).kerning(0.6).padding(.leading, 4)
+                    NavigationLink(value: hoy) { FilaRutina(r: hoy, destacada: true) }.buttonStyle(.plain)
+                }
+                let otras = tienda.rutinas.filter { $0.id != tienda.hoy?.id }
+                if !otras.isEmpty {
+                    Text(L("TUS RUTINAS", "YOUR ROUTINES", "SUAS ROTINAS")).font(.system(size: 10, weight: .bold)).foregroundStyle(Color.pfGris).kerning(0.6).padding(.leading, 4).padding(.top, 4)
+                    ForEach(otras) { r in NavigationLink(value: r) { FilaRutina(r: r, destacada: false) }.buttonStyle(.plain) }
                 }
             }
-            Section(L("Tus rutinas", "Your routines", "Suas rotinas")) {
-                ForEach(tienda.rutinas.filter { $0.id != tienda.hoy?.id }) { r in
-                    NavigationLink(value: r) { FilaRutina(r: r, destacada: false) }
-                }
-            }
+            .padding(.horizontal, 2)
         }
+        .background(Color.pfFondo.ignoresSafeArea())
         .navigationTitle(L("Entreno", "Workout", "Treino"))
         .navigationDestination(for: Rutina.self) { r in RutinaView(r: r) }
     }
@@ -144,14 +264,20 @@ struct FilaRutina: View {
     let destacada: Bool
     var body: some View {
         HStack(spacing: 8) {
-            if destacada { Image(systemName: "play.fill").foregroundStyle(Color.pfNaranja) }
             VStack(alignment: .leading, spacing: 1) {
-                Text(r.nombre).font(.headline).lineLimit(2)
-                Text(destacada ? "\(r.ejercicios.count) " + L("ejercicios", "exercises", "exercícios") + " · \(r.minutos) min" : r.ultima)
-                    .font(.caption2).foregroundStyle(.secondary)
+                Text(r.nombre).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.8)
+                Text(destacada ? "\(r.ejercicios.count) " + L("ejercicios", "exercises", "exercícios") + " · ~\(r.minutos) min" : r.ultima)
+                    .font(.system(size: 11)).foregroundStyle(Color.pfGris)
+            }
+            Spacer(minLength: 0)
+            if destacada {
+                Image(systemName: "play.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(Color.pfSobreNaranja)
+                    .frame(width: 28, height: 28).background(Circle().fill(Color.pfNaranja))
+            } else {
+                Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.pfBorde)
             }
         }
-        .padding(.vertical, 3)
+        .tarjeta(borde: destacada ? .pfNaranja.opacity(0.85) : .pfBorde, grosor: destacada ? 1.5 : 1)
     }
 }
 
@@ -162,25 +288,33 @@ struct RutinaView: View {
     @EnvironmentObject var tienda: Tienda
     let r: Rutina
     var body: some View {
-        List {
-            ForEach(r.ejercicios) { e in
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(e.nombre).font(.headline).lineLimit(2)
-                    Text(e.porTiempo ? "\(e.series.count) × \(textoTiempo(e.series.first?.reps ?? 0))"
-                         : "\(e.series.count) × \(e.series.first?.reps ?? 0)" + ((e.series.first?.kg ?? 0) > 0 ? " · \(textoKg(e.series.first!.kg)) kg" : ""))
-                        .font(.caption2).foregroundStyle(.secondary)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 5) {
+                ForEach(r.ejercicios) { e in
+                    HStack(spacing: 8) {
+                        Monigote(id: e.ex).frame(width: 30, height: 30).clipShape(RoundedRectangle(cornerRadius: 7))
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(e.nombre).font(.system(size: 14, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.8)
+                            Text(e.porTiempo ? "\(e.series.count) × \(textoTiempo(e.series.first?.reps ?? 0))"
+                                 : "\(e.series.count) × \(e.series.first?.reps ?? 0)" + ((e.series.first?.kg ?? 0) > 0 ? " · \(textoKg(e.series.first!.kg)) kg" : ""))
+                                .font(.system(size: 11)).foregroundStyle(Color.pfGris)
+                        }
+                    }
+                    .tarjeta()
+                }
+                Button { tienda.empezar(r) } label: {
+                    Label(L("Empezar", "Start", "Começar"), systemImage: "play.fill").frame(maxWidth: .infinity).fontWeight(.semibold)
+                }
+                .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
+                .padding(.top, 4)
+                if !tienda.premium && !tienda.iphoneCerca {
+                    Text(L("Para empezar desde el reloj, abre PandarIA en el iPhone y tenlo cerca.", "To start from your watch, open PandarIA on your iPhone and keep it nearby.", "Para começar pelo relógio, abra o PandarIA no iPhone e mantenha-o perto."))
+                        .font(.system(size: 10)).foregroundStyle(Color.pfGris).multilineTextAlignment(.center).frame(maxWidth: .infinity)
                 }
             }
-            Button {
-                tienda.empezar(r)
-            } label: {
-                Label(L("Empezar", "Start", "Começar"), systemImage: "play.fill").frame(maxWidth: .infinity).fontWeight(.semibold)
-            }
-            .listRowBackground(Color.clear)
-            .buttonStyle(.borderedProminent)
-            .tint(.pfNaranja)
-            .foregroundStyle(.black)
+            .padding(.horizontal, 2)
         }
+        .background(Color.pfFondo.ignoresSafeArea())
         .navigationTitle(r.nombre)
     }
 }

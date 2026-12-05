@@ -15,7 +15,9 @@ final class Tienda: ObservableObject {
     @Published var ruta = NavigationPath()
     @Published var idioma = "es" { didSet { Idioma.actual = idioma } }   // lo manda el iPhone (es, en, pt)
     @Published var conectando: Rutina?
-    var paginaDemo = 1   // «Empezar» en el reloj: esperando a que el iPhone conteste
+    var paginaDemo = 1
+    @Published var iphoneCerca = true     // estado discreto en el inicio
+    @Published var pendientesN = 0        // entrenos hechos sin iPhone esperando a sincronizar   // «Empezar» en el reloj: esperando a que el iPhone conteste
 
     func t(_ es: String, _ en: String, _ pt: String) -> String { L(es, en, pt) }
 
@@ -31,7 +33,7 @@ final class Tienda: ObservableObject {
         conexion.alRecibirVivo = { [weak self] d in self?.aplicarVivo(d) }
         salud.alEmpezar = { [weak self] in self?.conexion.enviar(["c": "sesion", "on": true]) }
         conexion.alActivar = { [weak self] in self?.mandarPendientes() }
-        conexion.alCambiar = { [weak self] ok in if ok { self?.mandarPendientes() } }
+        conexion.alCambiar = { [weak self] ok in self?.iphoneCerca = ok; if ok { self?.mandarPendientes() } }
         idioma = UserDefaults.standard.string(forKey: "idioma") ?? "es"
         premium = UserDefaults.standard.bool(forKey: "premium")
         if !args.contains("-demo") { conexion.activar() }
@@ -39,7 +41,10 @@ final class Tienda: ObservableObject {
         // Para las capturas automáticas: -ir entreno|rutina, -empezar, -hecha, -descanso, -ficha
         if args.contains("-en") { idioma = "en" }
         if args.contains("-pt") { idioma = "pt" }
+        if args.contains("-sinIphone") { iphoneCerca = false }
+        if args.contains("-pendiente") { pendientesN = 1 }
         Idioma.actual = idioma
+        pendientesN = pendientes
         // las rutinas del último contacto con el iPhone se guardan: así Premium puede entrenar sin el iPhone cerca
         if !args.contains("-demo"), let d = UserDefaults.standard.data(forKey: "datos") { aplicarDatos(d, guardar: false) }
         if let i = args.firstIndex(of: "-ir"), i + 1 < args.count, let hoy = hoy {
@@ -140,6 +145,7 @@ final class Tienda: ObservableObject {
         var L0 = (UserDefaults.standard.array(forKey: clavePend) as? [Data]) ?? []
         if let d = try? JSONSerialization.data(withJSONObject: o) { L0.append(d) }
         UserDefaults.standard.set(Array(L0.suffix(30)), forKey: clavePend)
+        pendientesN = min(30, L0.count)
         mandarPendientes()
     }
 
@@ -151,6 +157,7 @@ final class Tienda: ObservableObject {
             L0.removeFirst()
         }
         UserDefaults.standard.set(L0, forKey: clavePend)
+        pendientesN = L0.count
     }
     var pendientes: Int { (UserDefaults.standard.array(forKey: clavePend) as? [Data])?.count ?? 0 }
 
