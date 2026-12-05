@@ -6371,17 +6371,24 @@ function renderModals(){
     if (!g||!g.on){ g=null; return; }
     const o=g; g=null;
     const v=o.d/Math.max(1,Date.now()-o.t0), lim=o.k==='hoja'?Math.min(130,o.el.offsetHeight*.3):innerWidth*.33;
+    // sin esto, al quitar «arrastre» volvía a arrancar la animación de entrada y la pantalla (u hoja) volvía a entrar un
+    // instante antes de cerrarse: el tirón al soltar rápido
+    o.el.style.animation='none'; if (o.deb) o.deb.style.animation='none';
     o.el.classList.remove('arrastre'); if (o.deb) o.deb.classList.remove('arrastre');
     const cerrar=o.d>lim || (v>.55 && o.d>40);
     if (cerrar){
       o.el.style.transition='transform .22s cubic-bezier(.32,.72,0,1)';
       o.el.style.transform=o.k==='hoja'?'translateY(100%)':'translateX(100%)';
-      if (o.deb){ o.deb.style.transform=''; o.deb.style.filter=''; }
+      // la de debajo termina de entrar desde donde la dejó el dedo, hacia delante (antes volvía a su sitio de «atrás» y luego
+      // saltaba hacia delante: un tirón al soltar rápido)
+      if (o.deb){ o.deb.style.transition='transform .22s cubic-bezier(.32,.72,0,1), filter .22s'; o.deb.style.transform='translateX(0)'; o.deb.style.filter='brightness(1)'; }
       const caja=o.k==='hoja'?o.el.closest('.scrim'):o.el;
       // un gesto cierra como mucho una cosa, y si ya no queda pantalla ni ventana no hace nada (no te manda a Rutinas)
       const n0=LAYERS.length+MODALS.length;
       setTimeout(()=>{ if (caja) caja.dataset.ya='1'; if (o.k==='hoja' && caja){ caja.style.transition='opacity .15s'; caja.style.opacity='0'; }
-        if (LAYERS.length+MODALS.length===n0 && n0>0) goBack(); }, 200);
+        if (LAYERS.length+MODALS.length===n0 && n0>0) goBack();
+        // ya cerrada la de arriba, la de debajo no tiene «atrás»: se quitan los estilos del gesto sin que se mueva
+        if (o.deb) requestAnimationFrame(()=>{ o.deb.style.transition='none'; o.deb.style.transform=''; o.deb.style.filter=''; requestAnimationFrame(()=>{ if (o.deb) o.deb.style.transition=''; }); }); }, 230);
     } else {
       o.el.style.transition=''; o.el.style.transform='';
       if (o.deb){ o.deb.style.transform=''; o.deb.style.filter=''; }
