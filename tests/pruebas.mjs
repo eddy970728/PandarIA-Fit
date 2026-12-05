@@ -1141,6 +1141,10 @@ if (fs.existsSync(COPIA07)) {
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./gesto-atras.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:200000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('1.13: deslizar desde el borde izquierdo cierra una sola pantalla y nunca te manda a Rutinas', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,300)); }
+  // 1.13 · nombres de rutinas (por grupo, del plan, Mi PandarIA) traducidos enteros
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./nombres-rutinas.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:200000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('1.13: nombres de rutinas y sesiones traducidos enteros en inglés y portugués (nada de «Mobility y flexibilidad»)', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,300)); }
   // 1.11 · música de PandarIA
   { const L=JSON.parse(fs.readFileSync(new URL('../www/musica/t0/lista.json', import.meta.url),'utf8')).canciones;
     const faltan=L.filter(x=>!fs.existsSync(new URL('../www/'+x.f, import.meta.url))).map(x=>x.f);

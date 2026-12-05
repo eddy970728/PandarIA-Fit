@@ -37,7 +37,9 @@ const SITIOS = [['tab', 'rutinas'], ['tab', 'nutricion'], ['tab', 'historial'], 
   ['scr', 'routine', {id: rId}], ['scr', 'exercise', {id: 'sentadilla'}], ['scr', 'session', {id: 's0'}], ['scr', 'session', {id: 'mp1'}],
   ['js', 'editor', `A.editRoutine ? A.editRoutine('${rId}') : openLayer('editor', {r: clone(findR('${rId}'))})`], ['scr', 'profile'], ['scr', 'hcMenu'], ['scr', 'reloj'], ['scr', 'ajIdioma'],
   ['js', 'compartir', `A.shareSession('s0')`], ['js', 'eliminar', `deleteRoutineAsk('${rId}')`], ['js', 'menu-rutina', `A.routineMenu && A.routineMenu('${rId}')`],
-  ['js', 'entreno', `A.startWorkout('${rId}')`]];
+  ['js', 'entreno', `A.startWorkout('${rId}')`],
+  ['js', 'ayuno', `NSEG='ayuno'; A.tab('nutricion')`], ['js', 'agua', `NSEG='agua'; A.tab('nutricion')`],
+  ['js', 'compartir-semana', `A.periodoCompartir && A.periodoCompartir('semana')`]];
 const hallazgos = [];
 const ES = {en: /[ñ¿¡]|(?<![A-Za-zÀ-ÿ-])(de|del|el|los|las|tu|tus|con|para|una|que|por|más|sin|hoy|semana|días|entreno|entrenos|ejercicio|ejercicios|serie|series|rutina|rutinas|volumen|movilidad)(?![A-Za-zÀ-ÿ-])/i,
   pt: /[ñ¿¡]|(?<![A-Za-zÀ-ÿ-])(del|los|las|hoy|aquí|también|ahora|qué|entreno|entrenos|ejercicio|ejercicios|serie|series|rutina|rutinas|volumen|movilidad|pierna|piernas|espalda|y)(?![A-Za-zÀ-ÿ-])/i};

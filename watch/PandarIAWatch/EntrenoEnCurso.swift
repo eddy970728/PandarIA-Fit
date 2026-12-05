@@ -156,6 +156,15 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
         WKInterfaceDevice.current().play(.click)
     }
 
+    func borrarSerie(ej e: Int, _ i: Int) {
+        guard premium, rutina.ejercicios.indices.contains(e), rutina.ejercicios[e].series.indices.contains(i), rutina.ejercicios[e].series.count > 1 else { return }
+        let x = rutina.ejercicios[e]
+        enviar?(["c": "borrarSerie", "uid": x.id, "i": x.series[i].i])
+        rutina.ejercicios[e].series.remove(at: i)
+        if e == ej { serie = min(serie, rutina.ejercicios[e].series.count - 1); if let (ne, ns) = primeraPendiente() { ej = ne; serie = ns } }
+        WKInterfaceDevice.current().play(.click)
+    }
+
     func irA(ej e: Int) {
         guard premium, rutina.ejercicios.indices.contains(e) else { return }
         forzado = e

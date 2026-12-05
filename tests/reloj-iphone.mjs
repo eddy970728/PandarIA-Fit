@@ -125,6 +125,14 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   ok('Entreno hecho solo con el reloj: llega aunque sea horas después y entra en el historial', w.eval('S.sessions.length') === n0 + 2 && w.eval(`S.sessions.some(x=>x.relojId==='abc-123' && x.reloj && x.items.every(i=>i.sets.length===1))`));
   await ord({c: 'sesionReloj', s: ses});
   ok('El mismo entreno del reloj no se guarda dos veces', w.eval('S.sessions.length') === n0 + 2);
+  await ord({c: 'empezar', rid, t: Date.now() / 1000});
+  const v2 = ult(), e2 = v2.ejercicios.find(x => !x.porTiempo && x.series.length > 1), s2 = e2.series.find(x => !x.calent);
+  await ord({c: 'hecha', uid: e2.id, i: s2.i, kg: 30, reps: 9, t: Date.now() / 1000 - 600});
+  ok('Una serie marcada en el reloj sin cobertura se guarda aunque llegue 10 min tarde', w.eval(`S.active.items.find(y=>y.uid==='${e2.id}').sets[${s2.i}].done===true`));
+  const nS = e2.series.length; await ord({c: 'borrarSerie', uid: e2.id, i: nS - 1, t: Date.now() / 1000});
+  ok('Premium: borrar una serie desde el reloj', w.eval(`S.active.items.find(y=>y.uid==='${e2.id}').sets.length`) === nS - 1);
+  await ord({c: 'mas30', t: Date.now() / 1000 - 600});
+  await ord({c: 'terminar', modo: 'descartar', t: Date.now() / 1000}); await espera(300);
   ok('Sin errores de JavaScript (terminar y sin iPhone)', !errs.length, errs.join(' | ')); }
 
 // 3) Inglés y portugués

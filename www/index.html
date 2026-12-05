@@ -8198,7 +8198,7 @@ SCREENS.session = p => {
   s.items.forEach(it=>{ const ex=getEx(it.exId);
     b+=`<div class="card"><div class="row" data-a="openEx" data-v="${ex.id}">${exIcon(ex)}<div class="grow b">${esc(ex.n)}</div>${I('right',18)}</div>${it.note?`<div class="note sm mut" style="margin-top:8px">📝 ${esc(it.note)}</div>`:''}
     <div style="margin-top:8px">${it.sets.map((x,i)=>`<div class="kv"><span class="mut">${x.t==='c'?'Calent.':x.t==='f'?'Al fallo':x.t==='d'?'Drop set':tx('Serie','Set',{pt:'Série'})+' '+(i+1)}${x.rd?` <span class="xs">· descanso ${fmtTime(x.rd)}</span>`:''}</span><b>${serieTxt(ex.mode,x)}${x.pr?' <span style="color:var(--goldt)">★</span>':''}</b></div>`).join('')}</div></div>`; });
-  b+=`<button class="btn wide" style="margin-top:8px" data-a="shareSession" data-v="${s.id}">${I('upload',18)} Compartir tarjeta</button><button class="btn danger wide" style="margin-top:8px" data-a="delSession" data-v="${s.id}">${I('trash',18)} Eliminar este entreno</button>`;
+  b+=`<button class="btn wide" style="margin-top:8px" data-a="shareSession" data-v="${s.id}">${I('upload',18)} ${tx('Compartir tarjeta','Share card',{pt:'Compartilhar cartão'})}</button><button class="btn danger wide" style="margin-top:8px" data-a="delSession" data-v="${s.id}">${I('trash',18)} Eliminar este entreno</button>`;
   return lhdr('Detalle del entreno')+`<div class="lbody">${b}</div>`;
 };
 A.delSession=id=>confirmBox({title:'¿Eliminar entreno?',text:'Se quitará del historial y de tus estadísticas.',danger:true,okText:'Eliminar',ok:()=>{ const L0=S.sessions.slice(); S.sessions=S.sessions.filter(s=>s.id!==id); save(); closeLayer(); toastUndo(tx('Entreno eliminado','Workout deleted'),()=>{ S.sessions=L0; }); }});
@@ -10861,7 +10861,7 @@ function periodoDatos(tipo){
   return {tipo, d0, titulo:tipo==='ano'?tx(`Tu ${now.getFullYear()} en PandarIA`,`Your ${now.getFullYear()} in PandarIA`,{pt:`Seu ${now.getFullYear()} no PandarIA`}):tx(`Tu ${mesN(now.getMonth())}`,`Your ${mesN(now.getMonth())}`,{pt:`Seu ${trS(mesN(now.getMonth()))}`}),
     entrenos:ss.length, dias, horas:Math.round(ss.reduce((a,s)=>a+Math.max(0,s.end-s.start),0)/3600000*10)/10,
     kg:Math.round(ss.reduce((a,s)=>a+(s.vol||0),0)), records:ss.reduce((a,s)=>a+(s.prs||[]).length,0), racha:rach,
-    top:top?getEx(top).n:null, ayunos:retoValor('ayunos',d0,d1), agua:retoValor('agua',d0,d1)};
+    top:top?trS(getEx(top).n):null, ayunos:retoValor('ayunos',d0,d1), agua:retoValor('agua',d0,d1)};
 }
 A.periodo=t=>{ if (!premOK()) return window.pfPay&&pfPay('history'); openLayer('periodo',{t}); };
 SCREENS.periodo=p=>{ const D=periodoDatos(p.t);
@@ -10870,7 +10870,7 @@ SCREENS.periodo=p=>{ const D=periodoDatos(p.t);
   if (D.top) b+=`<div class="card sm"><b>${tx('Tu ejercicio estrella','Your star exercise')}:</b> ${esc(D.top)}</div>`;
   b+=`<div class="card sm">🌙 ${D.ayunos} ${D.ayunos===1?tx('ayuno completado','completed fast'):tx('ayunos completados','completed fasts')} · 💧 ${D.agua} ${D.agua===1?tx('día con la meta de agua','day hitting your water goal'):tx('días con la meta de agua','days hitting your water goal')}</div>`;
   if (!D.entrenos) b+=`<div class="empty"><div class="big">📅</div>${tx('Todavía no hay entrenos en este período.','No workouts in this period yet.')}</div>`;
-  return lhdr(D.titulo)+`<div class="lbody">${b}<button class="btn pri big" style="margin-top:12px" data-a="periodoCompartir" data-v="${p.t}">${I('upload',20)} ${tx('Compartir tarjeta','Share card')}</button></div>`; };
+  return lhdr(D.titulo)+`<div class="lbody">${b}<button class="btn pri big" style="margin-top:12px" data-a="periodoCompartir" data-v="${p.t}">${I('upload',20)} ${tx('Compartir tarjeta','Share card',{pt:'Compartilhar cartão'})}</button></div>`; };
 function periodoCanvas(D){
   const c=document.createElement('canvas'); c.width=1080; c.height=1350; const g=c.getContext('2d');
   const grd=g.createLinearGradient(0,0,1080,1350); grd.addColorStop(0,'#ff7a1a'); grd.addColorStop(1,'#a3240f'); g.fillStyle=grd; g.fillRect(0,0,1080,1350);
@@ -10881,7 +10881,7 @@ function periodoCanvas(D){
   st.forEach(([v,l],i)=>{ const x=80+(i%2)*470, yy=y+Math.floor(i/2)*230; g.fillStyle='rgba(255,255,255,.16)'; roundRect(g,x,yy,440,200,30); g.fill(); g.fillStyle='#fff'; g.font='900 72px system-ui,Roboto,sans-serif'; g.fillText(v,x+34,yy+100); g.font='600 34px system-ui,Roboto,sans-serif'; g.globalAlpha=.85; g.fillText(l,x+34,yy+156); g.globalAlpha=1; });
   y+=500; g.font='700 38px system-ui,Roboto,sans-serif';
   if (D.top){ const t=tx('Ejercicio estrella: ','Star exercise: ')+D.top; let fs=38; while (fs>24 && g.measureText(t).width>920){ fs-=2; g.font=`700 ${fs}px system-ui,Roboto,sans-serif`; } g.fillText(t,80,y,920); g.font='700 38px system-ui,Roboto,sans-serif'; y+=64; } // 1.6: se achica la letra en vez de cortar
-  g.fillText(`🔥 ${D.racha} ${tx('semanas seguidas','weeks in a row')} · 🌙 ${D.ayunos} · 💧 ${D.agua}`,80,y);
+  g.fillText(`🔥 ${D.racha} ${D.racha===1?tx('semana seguida','week in a row',{pt:'semana seguida'}):tx('semanas seguidas','weeks in a row',{pt:'semanas seguidas'})} · 🌙 ${D.ayunos} · 💧 ${D.agua}`,80,y);
   g.globalAlpha=.85; g.font='600 30px system-ui,Roboto,sans-serif'; g.fillText(tx('Hecho con PandarIA Fit','Made with PandarIA Fit'),80,1270);
   return c;
 }
@@ -12325,9 +12325,13 @@ function shareCardCanvas(s,fmt){
   g.font='700 36px system-ui,Roboto,sans-serif'; let yy=top+270; const maxN=Math.max(3,Math.floor((H-160-yy)/62));
   const list=s.items.filter(it=>{ const e=getEx(it.exId); return !['movilidad','estiramiento'].includes(e.pat); }); const shown=list.slice(0,list.length>maxN?maxN-1:maxN);
   shown.forEach(it=>{ const ex=getEx(it.exId); const w=it.sets.filter(x=>x.t!=='c'); const mK=Math.max(0,...w.map(x=>+x.kg||0)), mT=Math.max(0,...w.map(x=>+x.time||0)), mR=Math.max(0,...w.map(x=>+x.reps||0)); const best=ex.mode==='p'&&mK>0?`${fmtNum(toUnit(mK))} ${S.settings.unit}`:ex.mode==='t'&&mT>0?fmtTime(mT):mR>0?`${mR} reps`:mT>0?fmtTime(mT):mK>0?`${fmtNum(toUnit(mK))} ${S.settings.unit}`:'✓'; // 1.13: sin «0 reps» si el dato es de tiempo
-    g.globalAlpha=.95; g.fillText(`${w.length} × ${trS(ex.n)}`.slice(0,38),80,yy); g.textAlign='right'; g.fillText(best,1000,yy); g.textAlign='left'; yy+=62; });
+    g.globalAlpha=.95; // 1.13: el nombre ya no se corta a 38 letras («Remada invertida embaixo de uma me»): se achica la letra hasta que cabe
+    { const f0=g.font, txt=`${w.length} × ${trS(ex.n)}`, maxW=920-g.measureText(best).width-30; let fs=parseInt((f0.match(/(\d+)px/)||[0,40])[1]), k=0;
+      while (g.measureText(txt).width>maxW && fs>20 && k++<30){ fs-=2; g.font=f0.replace(/\d+px/,fs+'px'); }
+      g.fillText(txt,80,yy,maxW); g.font=f0; }
+    g.textAlign='right'; g.fillText(best,1000,yy); g.textAlign='left'; yy+=62; });
   if (list.length>shown.length){ g.globalAlpha=.8; g.fillText(tx(`+ ${list.length-shown.length} ejercicios más`,`+ ${list.length-shown.length} more exercises`,{pt:`+ ${list.length-shown.length} exercícios a mais`}),80,yy); }
-  if ((s.prs||[]).length){ const pr=s.prs[0], pe=getEx(pr.exId); g.globalAlpha=1; g.font='800 38px system-ui,Roboto,sans-serif'; g.fillText(`★ ${tx('Récord','Record',{pt:'Recorde'})}: ${trS(pe.n)}${pr.kg?' · '+fmtNum(toUnit(pr.kg))+' '+S.settings.unit:''}`.slice(0,46),80,1205); }
+  if ((s.prs||[]).length){ const pr=s.prs[0], pe=getEx(pr.exId); g.globalAlpha=1; g.font='800 38px system-ui,Roboto,sans-serif'; { const txt=`★ ${tx('Récord','Record',{pt:'Recorde'})}: ${trS(pe.n)}${pr.kg?' · '+fmtNum(toUnit(pr.kg))+' '+S.settings.unit:''}`; let fs=38; while (g.measureText(txt).width>920 && fs>22){ fs-=2; g.font=`800 ${fs}px system-ui,Roboto,sans-serif`; } g.fillText(txt,80,1205,920); } }
   g.globalAlpha=.85; g.font='600 30px system-ui,Roboto,sans-serif'; { const sw=streakWeeks(); g.fillText(tx(`Intensidad ${s.intensity}/10 · racha de ${plural(sw,'semana','semanas')}`,`Intensity ${s.intensity}/10 · ${sw}-week streak`,{pt:`Intensidade ${s.intensity}/10 · sequência de ${sw} ${sw===1?'semana':'semanas'}`}),80,H-80); }
   return c;
 }
@@ -15512,7 +15516,7 @@ function buildEN(){
   KB_RULES.forEach(r=>{ if (KB_EN_T[r.id]) EN_MAP.set(r.t,KB_EN_T[r.id]); });
   KB_LOG.forEach(l=>{ if (KB_LOG_EN[l.v]) EN_MAP.set(l.t,KB_LOG_EN[l.v]); });
   // 1.13 · nombres de rutinas y sesiones que salían a medias («Mobility y flexibilidad», «Mi PandarIA · Core exprés»)
-  EN_MAP.set('Movilidad y flexibilidad','Mobility and flexibility');
+  EN_MAP.set('Movilidad y flexibilidad','Mobility and flexibility'); EN_MAP.set('Sesión de PandarIA','PandarIA session'); if (!EN_MAP.has('Piernas')) EN_MAP.set('Piernas','Legs');
   try{ MP_EXTRAS.forEach(x=>{ if (x.n&&x.n[1]){ EN_MAP.set(x.n[0],x.n[1]); EN_MAP.set('Mi PandarIA · '+x.n[0],'Mi PandarIA · '+x.n[1]); if (x.n[2]&&x.n[2]!==x.n[0]){ EN_MAP.set('Mi PandarIA · '+x.n[2],'Mi PandarIA · '+x.n[1]); } } }); }catch(e){}
   [['Schoenfeld, Ogborn y Krieger','Schoenfeld, Ogborn and Krieger'],['Helms, Aragon y Fitschen','Helms, Aragon and Fitschen'],['Mifflin, St Jeor y col.','Mifflin, St Jeor et al.']].forEach(([a,b])=>EN_MAP.set(a,b));
   (EN_UI+'\n'+EN_EXTRA).split('\n').forEach(l=>{ const [a,b]=l.split('|'); if(a&&b) EN_MAP.set(a.trim(),b.trim()); });
@@ -18105,7 +18109,7 @@ const TR={ en:{build:()=>buildEN(), tr:t=>trEN(t)}, pt:{build:()=>buildPT(), tr:
 let PT_MAP=null, PT_PHR=null, PT_PHR_RX=null;
 function buildPT(){
   if (PT_MAP) return; PT_MAP=new Map(ptDatos());
-  PT_MAP.set('Movilidad y flexibilidad','Mobilidade e flexibilidade');
+  PT_MAP.set('Movilidad y flexibilidad','Mobilidade e flexibilidade'); PT_MAP.set('Sesión de PandarIA','Sessão do PandarIA'); if (!PT_MAP.has('Piernas')) PT_MAP.set('Piernas','Pernas');
   try{ MP_EXTRAS.forEach(x=>{ if (x.n&&x.n[2]){ PT_MAP.set(x.n[0],x.n[2]); PT_MAP.set('Mi PandarIA · '+x.n[0],'Mi PandarIA · '+x.n[2]); if (x.n[1]) PT_MAP.set('Mi PandarIA · '+x.n[1],'Mi PandarIA · '+x.n[2]); } }); }catch(e){}
   buildEN();
   PT_PHR=new Map(EN_PHR.map(([a])=>[a,PT_MAP.get(a)]).filter(x=>x[1]&&x[1]!==x[0]));
@@ -18114,6 +18118,7 @@ function buildPT(){
 function trPT(t){
   const s=t.trim(); if (!s) return null;
   if (PT_MAP.has(s)) return t.replace(s,PT_MAP.get(s));
+  { const c=trCompuesto(s,x=>{ const r=PT_MAP.get(x); return r==null?null:r; },' e '); if (c) return t.replace(s,c); }
   let out=s, ch=false;
   const seg=s.split(/ (·|\+) /); if (seg.length>2 && seg.length<40){ let any=false; const o=seg.map((p,k)=>{ if(k%2) return p; const r=p&&trPT(p); if(r!=null){ any=true; return r; } return p; }); if(any) return t.replace(s,o.join(' ')); }
   for (const [rx,rp] of PT_RX){ rx.lastIndex=0; const n=out.replace(rx,rp); if(n!==out){ out=n; ch=true; } }
@@ -18310,9 +18315,29 @@ function ptAlimKeys(){ if (ptAlimKeys.ok) return; ptAlimKeys.ok=true; buildPT();
 // solo con la app en portugués, para no mezclar resultados en español («barrita» no debe traer «barriga»)
 function alimKeysLang(){ const pt=LANG()==='pt'; if (pt) ptAlimKeys(); Object.values(ALIM).forEach(f=>{ if (f.keyPt){ const k=f.key0+(pt?' '+f.keyPt:''); if (k!==f.key){ f.key=k; f._kt=null; } } }); }
 function trText(t){ const T=TR[LANG()]; return T ? T.tr(t) : null; }
+// 1.13 · nombres compuestos de rutinas («Movilidad y flexibilidad A», «Pecho y tríceps»): se traduce cada parte y la letra
+// final se mantiene. Antes se traducía palabra suelta y quedaba a medias («Mobility y flexibilidad A»). Solo textos cortos.
+function trCompuesto(s,f,y){
+  // «Rutina de pecho, espalda y bíceps» (rutinas por grupo muscular)
+  const rg=s.match(/^Rutina de (.+)$/);
+  if (rg && s.length<90){ const it=rg[1].split(/, | y /), cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+    const tr=it.map(x=>{ const r=f(cap(x)); return r==null?null:r.trim().toLowerCase(); });
+    if (tr.every(x=>x!=null)){ const lista=tr.length>2?tr.slice(0,-1).join(', ')+y+tr[tr.length-1]:tr.join(y);
+      return y===' and ' ? cap(lista)+' routine' : 'Rotina de '+lista; } }
+  if (s.length>48 || /[.,:;!?¿¡()«»"]/.test(s)) return null;
+  const m=s.match(/^(.*\S) ([A-H])$/);
+  if (m){ const r=f(m[1])??trCompuesto(m[1],f,y); return r!=null?r.trim()+' '+m[2]:null; }
+  if (!/ y /.test(s)) return null;
+  const ps=s.split(' y '); if (ps.length>3) return null;
+  const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+  const out=ps.map((p,i)=>{ let r=f(p); if (r==null && i>0){ const q=f(cap(p)); if (q!=null) r=q.charAt(0).toLowerCase()+q.slice(1); } return r==null?null:r.trim(); });
+  if (out.some(x=>x==null)) return null;
+  return out.join(y);
+}
 function trEN(t){
   const s=t.trim(); if (!s) return null;
   if (EN_MAP.has(s)) return t.replace(s,EN_MAP.get(s));
+  { const c=trCompuesto(s,x=>{ const r=EN_MAP.get(x); return r==null?null:r; },' and '); if (c) return t.replace(s,c); }
   let out=s, ch=false;
   // «Pecho · Mancuernas + Banco», «Próximo entreno: mañana · Full body A»: se traduce cada parte por separado
   const seg=s.split(/ (·|\+) /); if (seg.length>2 && seg.length<40){ let any=false; const o=seg.map((p,k)=>{ if(k%2) return p; const r=p&&trEN(p); if(r!=null){ any=true; return r; } return p; }); if(any) return t.replace(s,o.join(' ')); }

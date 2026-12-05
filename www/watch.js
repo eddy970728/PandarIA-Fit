@@ -73,7 +73,9 @@
     let o; try{ o = JSON.parse(m); }catch(e){ return; }
     // 1.13 · las órdenes que llegan tarde (se quedaron en cola con la app del iPhone cerrada) no se ejecutan: antes, un
     // «empezar» viejo podía arrancar un entreno solo, horas después. Las sesiones hechas en el reloj sí llegan siempre.
-    if (o.t && o.c !== 'sesionReloj' && o.c !== 'hola' && Date.now() - o.t * 1000 > 30000) return;
+    // Solo se descartan las que no tienen sentido tarde (empezar, +30 s, saltar descanso); las series marcadas en el reloj
+    // sin cobertura sí se guardan aunque lleguen después.
+    if (o.t && ['empezar', 'mas30', 'saltarDescanso'].includes(o.c) && Date.now() - o.t * 1000 > 30000) return;
     const a = S.active;
     const it = a && o.uid ? a.items.find(x => x.uid === o.uid) : null, s = it && o.i != null ? it.sets[o.i] : null;
     switch (o.c){
@@ -87,6 +89,7 @@
       case 'deshacer': if (s && s.done) A.wkCheck(o.uid + '|' + o.i); break;
       case 'corregir': if (s && prem()){ const ex = getEx(it.exId); if (o.kg != null && ex.mode === 'p') s.kg = +o.kg; if (o.reps != null){ if (ex.mode === 't') s.time = +o.reps; else s.reps = +o.reps; } save(); refreshTop(); } break;
       case 'anadirSerie': if (it && prem()) A.wkAddSet(o.uid); break;
+      case 'borrarSerie': if (it && prem() && s && it.sets.length > 1){ it.sets.splice(o.i, 1); if (a.rest && a.rest.uid === o.uid) a.rest = null; save(); refreshTop(); } break;
       case 'mas30': A.wkRestAdj('30'); break;
       case 'saltarDescanso': A.wkRestAdj('skip'); break;
       // 1.13 · el reloj ya pregunta (Guardar / Guardar y actualizar la rutina / Descartar); sin modo, se abre la hoja del iPhone

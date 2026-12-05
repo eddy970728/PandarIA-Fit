@@ -94,6 +94,7 @@ struct SeriesEjercicioView: View {
                 }
                 .swipeActions {
                     if e.premium && s.hecha { Button(L("Deshacer", "Undo", "Desfazer")) { e.quitarHecha(ej: k, i) }.tint(.orange) }
+                    if e.premium && x.series.count > 1 { Button(L("Borrar", "Delete", "Apagar"), role: .destructive) { e.borrarSerie(ej: k, i) } }
                 }
             }
             if e.premium {
