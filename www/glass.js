@@ -77,9 +77,11 @@
       o = o || {};
       if (o.extra || o.html || /<(?!br\s*\/?>)[a-z]/i.test(String(o.text || ''))) return conf0(o);
       // si «no» hace algo (no es solo cerrar), es un botón normal; si no, es el de cancelar
-      const botones = [{title: plano(o.okText || tx('Aceptar', 'OK', {pt: 'Aceitar'})), style: o.danger ? 'destructive' : 'default'}, {title: plano(o.noText || tx('Cancelar', 'Cancel', {pt: 'Cancelar'})), style: o.no ? 'default' : 'cancel'}];
+      const botones = [{title: plano(o.okText || tx('Aceptar', 'OK', {pt: 'Aceitar'})), style: o.danger ? 'destructive' : 'default'}, {title: plano(o.noText || tx('Cancelar', 'Cancel', {pt: 'Cancelar'})), style: o.no ? (o.danger2 ? 'destructive' : 'default') : 'cancel'}];
+      // 1.13 · si «no» hace algo (p. ej. «Eliminar de todos modos»), también hay un «Cancelar» que solo cierra
+      if (o.no && o.cancelar) botones.push({title: plano(typeof o.cancelar === 'string' ? o.cancelar : tx('Cancelar', 'Cancel', {pt: 'Cancelar'})), style: 'cancel'});
       GL.alert({title: plano(o.title), message: plano(String(o.text || '').replace(/<br\s*\/?>/gi, '\n')), buttons: botones}).then(r => {
-        setTimeout(() => { try{ if (r && r.index === 0){ o.ok && o.ok(); } else if (o.no) o.no(); }catch(e){} glassPedir(); }, 30);
+        setTimeout(() => { try{ if (r && r.index === 0){ o.ok && o.ok(); } else if (r && r.index === 1 && o.no) o.no(); }catch(e){} glassPedir(); }, 30);
       }).catch(() => conf0(o));
     };
     // 1.13 · dónde tocó el dedo por última vez (el botón): los menús nativos salen pegados a él, como en las apps de Apple

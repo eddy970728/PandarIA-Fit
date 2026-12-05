@@ -8,7 +8,8 @@ let mal = 0; const ok = (n, c, x) => { console.log(`${c ? 'OK ' : 'MAL'} ${n}${c
 const errs = []; const vc = new VirtualConsole(); vc.on('jsdomError', e => errs.push(String(e.message || e).slice(0, 200)));
 const dom = new JSDOM(html, {runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w){ w.PF_REGION = 'UY'; w.__pfSinSalida = true; w.HTMLCanvasElement.prototype.getContext = () => null; w.matchMedia = () => ({matches: false, addEventListener(){}, addListener(){}}); }});
 const w = dom.window; await espera(400);
-w.eval(`S.settings.onboarded=true; S.settings.notif=Object.assign(S.settings.notif||{},{asked:true}); MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers(); TAB='ajustes'; render();`);
+w.eval(`S.settings.onboarded=true; S.settings.notif=Object.assign(S.settings.notif||{},{asked:true});`); await espera(1200);
+w.eval(`MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers(); TAB='ajustes'; render();`); await espera(100);
 const est = () => w.eval(`JSON.stringify({c:LAYERS.map(l=>l.t), m:MODALS.length, tab:TAB})`);
 // Ajustes › Salud › Apple Watch (3 pantallas) + una ventana encima
 w.eval(`openLayer('perfil'); openLayer('hcMenu'); openLayer('ajIdioma'); sheet('Prueba',[{label:'Uno',fn:()=>{}}]);`); await espera(100);
