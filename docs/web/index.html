@@ -4936,6 +4936,31 @@ def3('plancha_toques',{cams:[CAMF,CAM34],loop:true,tm:[2600],ico:.25,
   pose:u=>{ const p=lineP(A0,20.6,{w:10}); const S0=shoC(lineP(A0,20.6)); const half=u<.5?1:-1, t=Math.sin((u%.5)*2*Math.PI);
     return withHands(p,(B,g)=>{ const base=[S0[0],2.6,g*11.5]; if (g!==half) return [base,vn(V([1,0,0],-.7,[0,0,1],g*.6,UP,.2))]; const touch=vp(B['sho'+SD(-g)],UP,-3.5,[1,0,0],1.5); return [vm(base,touch,t),vn(V(UP,-1,[0,0,1],g*1,[1,0,0],-.3))]; }); },
   kit:(R,u,B,pal)=>matK(R,pal,-6,80,34)});
+// 1.13 · Remo renegado propio (antes usaba la animación de toques en plancha): plancha alta sobre las mancuernas, pies algo
+// abiertos para no girar la cadera, y rema un brazo cada vez llevando el codo hacia la cadera
+def3('remo_renegado',{cams:[CAM34,CAMP],loop:true,tm:[3200],ico:.25,
+  pose:u=>{ const p=lineP(A0,22.5,{w:13}); const S0=shoC(lineP(A0,22.5)); const half=u<.5?1:-1, t=Math.sin((u%.5)*2*Math.PI);
+    return withHands(p,(B,g)=>{ const base=[S0[0],4.2,g*11.5], apoyo=vn(V([1,0,0],-.7,[0,0,1],g*.6,UP,.2));
+      if (g!==half) return [base,apoyo];
+      const arriba=vp(B['sho'+SD(g)],UP,-4.5,[1,0,0],-9,[0,0,1],g*1.2);
+      return [vm(base,arriba,t),vn(V(UP,-1,[0,0,1],g*.35,[1,0,0],.25))]; }); },
+  kit:(R,u,B,pal)=>matK(R,pal,-6,80,34)});
+// 1.13 · Flexiones hindúes propias (antes usaban las de pica): desde la V invertida, el pecho baja rozando el suelo hacia
+// delante, sube a perro boca arriba con las caderas bajas y vuelve a la V
+{ const hinduP=(pelG,S,head)=>{ const d=vn(vs(S,pelG)); const lean=Math.atan2(d[0],d[1])/RAD;
+    return {pel:vp(S,d,-24.4),lean,head,fR:[-45,7.9,7],fL:[-45,7.9,-7],kR:[1,0,0],kL:[1,0,0],ffR:vn([.35,-1,0]),fuR:vn([1,.35,0]),ffL:vn([.35,-1,0]),fuL:vn([1,.35,0])}; };
+  // pies más atrás que en la de pica; la cadera gira alrededor de los pies (piernas siempre estiradas) y el tronco cambia de ángulo
+  const PIE=[-45,7.9], PIERNA=38.6, TR=24.4;
+  const K=[{th:47,ph:-28,h:-12},{th:20,ph:-31,h:-4},{th:3,ph:58,h:22}];
+  const pos=(th,ph,h)=>{ const pel=[PIE[0]+PIERNA*Math.cos(th*RAD),PIE[1]+PIERNA*Math.sin(th*RAD),0]; return {pel,S:[pel[0]+TR*Math.cos(ph*RAD),pel[1]+TR*Math.sin(ph*RAD),0],h}; };
+  def3('flexiones_hindues',{cams:[CAMP,CAM34],loop:true,tm:[3600],ico:.25,
+    pose:u=>{ let th,ph,h;
+      if (u<.55){ const t=ease(u/.55), q=(a,b,c)=>(1-t)*(1-t)*a+2*(1-t)*t*b+t*t*c; th=q(K[0].th,K[1].th,K[2].th); ph=q(K[0].ph,K[1].ph,K[2].ph); h=q(K[0].h,K[1].h,K[2].h); }
+      else if (u<.68){ th=K[2].th; ph=K[2].ph; h=K[2].h; }
+      else { const t=ease((u-.68)/.32); th=mix(K[2].th,K[0].th,t); ph=mix(K[2].ph,K[0].ph,t); h=mix(K[2].h,K[0].h,t); }
+      const P=pos(th,ph,h);
+      return withHands(hinduP(P.pel,P.S,P.h),(B,g)=>[[3,2.6,g*11],vn(V([1,0,0],-.4,[0,0,1],g*.7,UP,.5))]); },
+    kit:(R,u,B,pal)=>matK(R,pal,-6,64,30)}); }
 // tumbado boca arriba en el suelo (cabeza hacia −x)
 const supP=o=>Object.assign({pel:[0,7.4,0],lean:-90,head:0,fR:[18,D3.ANK,8],fL:[18,D3.ANK,-8],kR:[0,1,.15],kL:[0,1,-.15]},o||{});
 const handsHead=(B,g)=>[vp(B.head,B.r2,g*6.6,B.nf,-1.5,B.hd,-1),vn(V(B.r2,g,B.hd,.5))];
