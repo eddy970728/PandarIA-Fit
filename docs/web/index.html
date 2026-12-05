@@ -223,7 +223,8 @@ html:not(.native-ios) #pfSalen .layer.sale{animation:pfLayOutA .22s cubic-bezier
 .scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:fd .15s}
 .scrim.center{align-items:center;padding:20px}
 @keyframes fd{from{opacity:0}}
-.sheet{width:100%;max-width:560px;background:var(--bg2);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + var(--safe-b));animation:up .32s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow-y:auto;transition:transform .3s cubic-bezier(.32,.72,0,1)}
+@keyframes pfUp{from{transform:translateY(100%)}to{transform:none}}
+.sheet{width:100%;max-width:560px;background:var(--bg2);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + var(--safe-b));animation:pfUp .42s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow-y:auto;transition:transform .3s cubic-bezier(.32,.72,0,1)}
 .sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 12px}
 .sheet h3{margin:4px 4px 14px;font-size:19px}
 .modal{width:100%;max-width:420px;background:var(--bg2);border-radius:22px;padding:22px;animation:up .2s}
@@ -1974,6 +1975,18 @@ function suggestSet(routine, item, idx){
 let WK_AJUSTE=null;
 function wkAjuste(routine){ const w=WK_AJUSTE; if (w && routine && (!w.rid||w.rid===routine.id) && Date.now()-(w.t||0)<600000) return w;
   return S.active&&S.active.ajuste&&routine&&S.active.routineId===routine.id?S.active.ajuste:null; }
+// 1.13 · cómo se escribe una serie guardada: si falta el dato del tipo del ejercicio (p. ej. un ejercicio de repeticiones hecho
+// por tiempo en unos intervalos o en Mi PandarIA), se muestra lo que sí hay en vez de «null reps» o «0 reps»
+function serieTxt(mode,x){
+  if (!x) return '—';
+  const hayR=x.reps!=null&&x.reps!=='', hayT=+x.time>0, hayK=x.kg!=null&&x.kg!=='';
+  if (mode==='p' && (hayK||hayR)) return `${hayK?fmtKg(x.kg):'—'} × ${hayR?x.reps:'—'}`;
+  if (mode==='t' && hayT) return fmtTime(x.time);
+  if (mode!=='p' && mode!=='t' && hayR) return `${x.reps} reps`;
+  if (hayT) return fmtTime(x.time);
+  if (hayR) return `${x.reps} reps`;
+  return '—';
+}
 function prevText(exId, idx, mode){
   const h=exHistory(exId,1)[0]; if (!h) return '';
   const s=h.sets[Math.min(idx,h.sets.length-1)]; if (!s) return '';
@@ -4938,13 +4951,16 @@ def3('plancha_toques',{cams:[CAMF,CAM34],loop:true,tm:[2600],ico:.25,
   kit:(R,u,B,pal)=>matK(R,pal,-6,80,34)});
 // 1.13 · Remo renegado propio (antes usaba la animación de toques en plancha): plancha alta sobre las mancuernas, pies algo
 // abiertos para no girar la cadera, y rema un brazo cada vez llevando el codo hacia la cadera
-def3('remo_renegado',{cams:[CAM34,CAMP],loop:true,tm:[3200],ico:.25,
-  pose:u=>{ const p=lineP(A0,22.5,{w:13}); const S0=shoC(lineP(A0,22.5)); const half=u<.5?1:-1, t=Math.sin((u%.5)*2*Math.PI);
-    return withHands(p,(B,g)=>{ const base=[S0[0],4.2,g*11.5], apoyo=vn(V([1,0,0],-.7,[0,0,1],g*.6,UP,.2));
+def3('remo_renegado',{cams:[CAM34,CAMP],loop:true,tm:[3400],ico:.25,
+  // 1.13.1 · rehecho: se ven las dos mancuernas (agarre neutro, a lo largo del cuerpo), la que apoya queda en el suelo y el
+  // brazo que rema lleva el codo hacia el techo y atrás, pegado al cuerpo; el antebrazo queda vertical (sin giros raros)
+  pose:u=>{ const p=lineP(A0,22.5,{w:14}); const S0=shoC(lineP(A0,22.5)); const half=u<.5?1:-1, t=Math.sin((u%.5)*2*Math.PI);
+    return withHands(p,(B,g)=>{ const base=[S0[0],3.9,g*11.5], apoyo=vn(V([1,0,0],-.7,[0,0,1],g*.6,UP,.2));
       if (g!==half) return [base,apoyo];
-      const arriba=vp(B['sho'+SD(g)],UP,-4.5,[1,0,0],-9,[0,0,1],g*1.2);
-      return [vm(base,arriba,t),vn(V(UP,-1,[0,0,1],g*.35,[1,0,0],.25))]; }); },
-  kit:(R,u,B,pal)=>matK(R,pal,-6,80,34)});
+      const arriba=[S0[0]-7,base[1]+13,g*10.5];
+      const codo=vn(V(UP,mix(.2,1,t),[1,0,0],-.8,[0,0,1],g*mix(.6,.15,t)));
+      return [vm(base,arriba,ease(t)),codo]; }); },
+  kit:(R,u,B,pal)=>{ matK(R,pal,-6,80,34); G.forEach(g=>K3.db(R,B['hand'+SD(g)],[1,0,0],pal)); }});
 // 1.13 · Flexiones hindúes propias (antes usaban las de pica): desde la V invertida, el pecho baja rozando el suelo hacia
 // delante, sube a perro boca arriba con las caderas bajas y vuelve a la V
 { const hinduP=(pelG,S,head)=>{ const d=vn(vs(S,pelG)); const lean=Math.atan2(d[0],d[1])/RAD;
@@ -6165,12 +6181,15 @@ let TAB='rutinas';
 const LAYERS=[]; const MODALS=[];
 const CB={}; let cbn=0; let MV={}; // valores de la ventana que se cierra
 const cb = fn => { const k='c'+(++cbn); CB[k]=fn; return k; };
-let ignorePop=0, ignoreT=0;
+
 function pushNav(){ try{ history.pushState({p:LAYERS.length+MODALS.length},''); }catch(e){} }
-function progBack(){ ignorePop++; ignoreT=Date.now(); try{ history.back(); }catch(e){} }
+// 1.13 · «atrás» por profundidad: cada entrada del historial guarda cuántas pantallas y ventanas había. Al volver, solo se
+// cierra lo que sobra hasta esa profundidad. Antes se contaban los «atrás» propios con un temporizador de 1,5 s: si el aviso
+// del navegador llegaba tarde (por ejemplo durante una animación), se cerraba una pantalla de más y acababas en Rutinas.
+function progBack(){ try{ history.back(); }catch(e){} }
 function openLayer(t,p){ LAYERS.push({t,p:p||{}}); pushNav(); renderLayers(); }
 function closeLayer(){ if(!LAYERS.length) return; LAYERS.pop(); renderLayers(); render.keep=true; render(); progBack(); }
-function closeAllLayers(){ const n=LAYERS.length; if(!n) return; LAYERS.length=0; renderLayers(); render(); ignorePop++; ignoreT=Date.now(); try{ history.go(-n); }catch(e){} }
+function closeAllLayers(){ const n=LAYERS.length; if(!n) return; LAYERS.length=0; renderLayers(); render(); try{ history.go(-n); }catch(e){} }
 function replaceLayer(t,p){ LAYERS.pop(); LAYERS.push({t,p:p||{}}); renderLayers(); }
 function openModal(html, opts){ MODALS.push(Object.assign({html},opts||{})); pushNav(); renderModals(); }
 function closeModal(){ if(!MODALS.length) return; MODALS.pop(); renderModals(); progBack(); cbGC(); }
@@ -6187,9 +6206,10 @@ function handleBack(fromPop){
   if (TAB!=='rutinas'){ TAB='rutinas'; render(); }
   return false;
 }
-window.addEventListener('popstate',()=>{
-  if (ignorePop>0 && Date.now()-ignoreT<1500){ ignorePop--; return; }
-  ignorePop=0; handleBack(true);
+window.addEventListener('popstate',e=>{
+  const quiere=(e.state && typeof e.state.p==='number') ? e.state.p : 0;
+  // cierra de una en una solo lo que esté por encima de la profundidad de esa entrada (nunca de más)
+  for (let g=0; LAYERS.length+MODALS.length>quiere && g<30; g++){ if (!handleBack(true)) break; }
 });
 function goBack(){ if (handleBack(false)) progBack(); }
 
@@ -6207,7 +6227,7 @@ function confirmBox(o){
   const ok=cb(o.ok), no=o.no?cb(o.no):'';
   openModal(`<div class="modal"><h3>${esc(o.title)}</h3><p class="mut" style="line-height:1.5;margin:0 0 18px">${o.text||''}</p>
     <div class="col" style="gap:8px">${o.extra||''}<button class="btn ${o.danger?'danger':'pri'} wide" data-a="cbm" data-v="${ok}">${esc(o.okText||'Aceptar')}</button>
-    <button class="btn wide" data-a="${no?'cbm':'closeModal'}" data-v="${no}">${esc(o.noText||'Cancelar')}</button></div></div>`,{center:true});
+    <button class="btn wide${o.danger2?' danger':''}" data-a="${no?'cbm':'closeModal'}" data-v="${no}">${esc(o.noText||'Cancelar')}</button>${o.cancelar&&no?`<button class="btn wide ghost" data-a="closeModal">${esc(typeof o.cancelar==='string'?o.cancelar:'Cancelar')}</button>`:''}</div></div>`,{center:true});
 }
 function promptBox(o){
   const k=cb(()=>{ o.ok(MV.pbx!=null?MV.pbx:''); });
@@ -6224,7 +6244,9 @@ function render(){
   const t0=performance.now(), v=$('#view'); const st=v.scrollTop;
   if (TAB==='explorar') TAB='rutinas'; if (TAB==='ayuno'){ TAB='nutricion'; NSEG='ayuno'; }
   if (TAB==='mipandaria'&&!mpVisible()) TAB='rutinas';
-  v.innerHTML = TAB==='rutinas'?viewRutinas(): TAB==='nutricion'?viewNutricion(): TAB==='historial'?viewHistorial(): TAB==='mipandaria'?viewMP(): viewAjustes();
+  const h = TAB==='rutinas'?viewRutinas(): TAB==='nutricion'?viewNutricion(): TAB==='historial'?viewHistorial(): TAB==='mipandaria'?viewMP(): viewAjustes();
+  // 1.13 · sin cambios, no se rehace (al cerrar una pantalla la de debajo parpadeaba al pintarse otra vez igual)
+  const firma=TAB+'|'+h.replace(/"c\d+"/g,'"c"'); if (v._firma!==firma || !v.innerHTML){ v._firma=firma; v.innerHTML=h; }
   if (render.keep) v.scrollTop=st; render.keep=false;
   renderNav(); renderMini(); startAnims();
   const ms=Math.round(performance.now()-t0); PF_PERF.ult=ms; PF_PERF.n++; if (PF_PERF.n>1) PF_PERF.max=Math.max(PF_PERF.max,ms);
@@ -6277,7 +6299,12 @@ function salirAnim(el,tipo){
 }
 function paintLayer(el,l){
   const b=el.querySelector('.lbody'); const st=b?b.scrollTop:0;
-  el.innerHTML = (SCREENS[l.t]||(()=>'<div>?</div>'))(l.p, l);
+  const h=(SCREENS[l.t]||(()=>'<div>?</div>'))(l.p, l);
+  // 1.13 · si la pantalla quedaría igual (p. ej. la de debajo al cerrar otra), no se rehace: rehacerla reiniciaba imágenes y
+  // animaciones y se veía un parpadeo. Las acciones (c123) cambian de número en cada pintado y no cuentan como cambio.
+  const firma=h.replace(/"c\d+"/g,'"c"');
+  if (el._firma===firma && el.innerHTML){ return; }
+  el._firma=firma; el.innerHTML = h;
   const nb=el.querySelector('.lbody'); if (nb) nb.scrollTop=st;
   startAnims();
 }
@@ -6694,7 +6721,7 @@ function archiveRoutine(id){ const r=findR(id); if (!r){ closeAllLayers(); retur
 function deleteRoutineAsk(id){
   const r=findR(id); if (!r) return; const n=S.sessions.filter(s=>s.routineId===id).length;
   confirmBox({title:'¿Eliminar rutina?',text:`Si la eliminas, ${n?`sus ${plural(n,'entreno','entrenos')} desaparecerán`:'su historial desaparecerá'} del historial. <b>¿Prefieres archivarla?</b> Así deja de aparecer en Mis rutinas pero conservas todo.`,
-    okText:'Archivar en su lugar', ok:()=>archiveRoutine(id), noText:'Eliminar de todos modos', no:()=>deleteRoutine(id)});
+    okText:'Archivar en su lugar', ok:()=>archiveRoutine(id), noText:'Eliminar de todos modos', no:()=>deleteRoutine(id), danger2:true, cancelar:true});
 }
 function deleteRoutine(id){
   const R0=S.routines.slice(), S0=S.sessions.slice(), P0=S.plan?clone(S.plan):S.plan; // 1.9.5.4: se puede deshacer (con sus entrenos)
@@ -7619,9 +7646,9 @@ SCREENS.summary = p => {
   const sets=s.items.reduce((n,i)=>n+i.sets.filter(x=>x.t!=='c').length,0);
   const prevS=[...S.sessions].reverse().find(x=>x.routineId===s.routineId && x.id!==s.id);
   let b=`<div class="sumhero"><div class="big">🎉</div><div style="font-size:26px;font-weight:900;margin-top:6px">¡Entreno completado!</div><div class="mut" style="margin-top:4px">${esc(s.routineName)} · ${fmtDate(s.end)}</div></div>
-  <div class="stats"><div class="stat"><div class="v">${fmtDur(s.end-s.start)}</div><div class="l">Duración</div></div><div class="stat"><div class="v">${fmtNum(toUnit(s.vol))}</div><div class="l">Volumen (${S.settings.unit})</div></div></div>
+  <div class="stats"><div class="stat"><div class="v">${fmtDur(s.end-s.start)}</div><div class="l">Duración</div></div><div class="stat"><div class="v">${fmtNum(toUnit(s.vol))}</div><div class="l">${tx('Volumen','Volume',{pt:'Volume'})} (${S.settings.unit})</div></div></div>
   <div class="stats"><div class="stat"><div class="v">${sets}</div><div class="l">Series</div></div><div class="stat"><div class="v">${s.prs.length}</div><div class="l">Récords</div></div><div class="stat"><div class="v">${INT_EMO[s.intensity]} ${s.intensity}</div><div class="l">${INT_LBL[s.intensity]}</div></div></div>`;
-  if (s.prs.length) b+=`<div class="sec">Récords personales</div><div class="card" style="padding:4px 14px">${s.prs.map(x=>{const e=getEx(x.exId);return `<div class="kv"><span>★ ${esc(e.n)}</span><b>${e.mode==='p'?fmtKg(x.kg)+' × '+x.reps:e.mode==='t'?fmtTime(x.time):x.reps+' reps'}</b></div>`;}).join('')}</div>`;
+  if (s.prs.length) b+=`<div class="sec">Récords personales</div><div class="card" style="padding:4px 14px">${s.prs.map(x=>{const e=getEx(x.exId);return `<div class="kv"><span>★ ${esc(e.n)}</span><b>${serieTxt(e.mode,x)}</b></div>`;}).join('')}</div>`;
   const lines=[];
   if (prevS && prevS.vol && s.vol){ const d=(s.vol-prevS.vol)/prevS.vol*100; lines.push(d>=0?`Moviste un ${Math.round(d)} % más de volumen que la última vez.`:`Volumen ${Math.round(-d)} % menor que la última vez: está bien alternar días más suaves.`); }
   rirCalibra(s).slice(0,2).forEach(x=>lines.push(tx(`${esc(getEx(x.ex).n)}: dijiste que te sobraban ${x.rir} y en la serie siguiente, con el mismo peso, hiciste ${x.caida} repeticiones menos. Probablemente ibas más cerca del fallo: afina la próxima vez.`,`${esc(getEx(x.ex).n)}: you said you had ${x.rir} left and in the next set, with the same weight, you did ${x.caida} fewer reps. You were probably closer to failure: fine-tune next time.`,{pt:`${esc(trS(getEx(x.ex).n))}: você disse que sobravam ${x.rir} e na série seguinte, com o mesmo peso, fez ${x.caida} repetições a menos. Provavelmente estava mais perto da falha: ajuste na próxima vez.`})+kbLink('carga.rir_calibrar',tx('Por qué','Why',{pt:'Por quê'}))));
@@ -7877,7 +7904,7 @@ function intNext(skipped){
   if (!intCur()){ intFinish(); return; }
   intAnnounce(); refreshTop();
 }
-A.intStop=()=>confirmBox({title:INT&&INT.cfg.fmt==='cardio'?tx('¿Terminar el cardio?','Finish cardio?'):'¿Terminar los intervalos?',text:'Puedes guardar lo que hiciste hasta ahora o descartarlo.',okText:'Guardar y terminar',ok:()=>intFinish(),noText:'Descartar',no:()=>{ INT=null; delete S.intActivo; save(true); releaseAwake(); closeLayer(); toast('Intervalos descartados'); }});
+A.intStop=()=>confirmBox({title:INT&&INT.cfg.fmt==='cardio'?tx('¿Terminar el cardio?','Finish cardio?'):'¿Terminar los intervalos?',text:'Puedes guardar lo que hiciste hasta ahora o descartarlo.',okText:'Guardar y terminar',ok:()=>intFinish(),cancelar:tx('Seguir','Keep going',{pt:'Continuar'}),noText:'Descartar',no:()=>{ INT=null; delete S.intActivo; save(true); releaseAwake(); closeLayer(); toast('Intervalos descartados'); }});
 function intTick(){
   if (!INT || INT.paused) return;
   const p=intCur(); if(!p) return;
@@ -8161,11 +8188,11 @@ A.openSession=id=>openLayer('session',{id,key:id});
 SCREENS.session = p => {
   const s=S.sessions.find(x=>x.id===p.id); if(!s) return lhdr('Entreno')+'<div class="empty">No encontrado</div>';
   let b=`<div style="font-size:22px;font-weight:800">${esc(s.routineName)}</div><div class="mut sm" style="margin:4px 0 14px">${fmtDateL(s.end)} · ${new Date(s.start).toTimeString().slice(0,5)}</div>
-  <div class="stats"><div class="stat"><div class="v">${fmtDur(s.end-s.start)}</div><div class="l">Duración</div></div><div class="stat"><div class="v">${fmtNum(toUnit(s.vol||0))}</div><div class="l">Volumen (${S.settings.unit})</div></div><div class="stat"><div class="v">${s.intensity}/10</div><div class="l">${INT_LBL[s.intensity]}</div></div></div>`;
+  <div class="stats"><div class="stat"><div class="v">${fmtDur(s.end-s.start)}</div><div class="l">Duración</div></div><div class="stat"><div class="v">${fmtNum(toUnit(s.vol||0))}</div><div class="l">${tx('Volumen','Volume',{pt:'Volume'})} (${S.settings.unit})</div></div><div class="stat"><div class="v">${s.intensity}/10</div><div class="l">${INT_LBL[s.intensity]}</div></div></div>`;
   b+=relojHtml(s);
   s.items.forEach(it=>{ const ex=getEx(it.exId);
     b+=`<div class="card"><div class="row" data-a="openEx" data-v="${ex.id}">${exIcon(ex)}<div class="grow b">${esc(ex.n)}</div>${I('right',18)}</div>${it.note?`<div class="note sm mut" style="margin-top:8px">📝 ${esc(it.note)}</div>`:''}
-    <div style="margin-top:8px">${it.sets.map((x,i)=>`<div class="kv"><span class="mut">${x.t==='c'?'Calent.':x.t==='f'?'Al fallo':x.t==='d'?'Drop set':'Serie '+(i+1)}${x.rd?` <span class="xs">· descanso ${fmtTime(x.rd)}</span>`:''}</span><b>${ex.mode==='p'?fmtKg(x.kg)+' × '+x.reps:ex.mode==='t'?fmtTime(x.time):x.reps+' reps'}${x.pr?' <span style="color:var(--goldt)">★</span>':''}</b></div>`).join('')}</div></div>`; });
+    <div style="margin-top:8px">${it.sets.map((x,i)=>`<div class="kv"><span class="mut">${x.t==='c'?'Calent.':x.t==='f'?'Al fallo':x.t==='d'?'Drop set':'Serie '+(i+1)}${x.rd?` <span class="xs">· descanso ${fmtTime(x.rd)}</span>`:''}</span><b>${serieTxt(ex.mode,x)}${x.pr?' <span style="color:var(--goldt)">★</span>':''}</b></div>`).join('')}</div></div>`; });
   b+=`<button class="btn wide" style="margin-top:8px" data-a="shareSession" data-v="${s.id}">${I('upload',18)} Compartir tarjeta</button><button class="btn danger wide" style="margin-top:8px" data-a="delSession" data-v="${s.id}">${I('trash',18)} Eliminar este entreno</button>`;
   return lhdr('Detalle del entreno')+`<div class="lbody">${b}</div>`;
 };
@@ -8198,7 +8225,7 @@ function histProgreso(){
   // 1.1: con menos de 2 semanas de datos las barras casi no dicen nada; se explica en vez de dejar la gráfica «vacía»
   const semanasCon=wk.filter(w=>w.n>0).length;
   const aviso=semanasCon<2?`<div class="banner" style="margin-top:10px"><span class="ic">${I('info',20)}</span><div class="grow sm">${tx('Entrena al menos 2 semanas para ver tu tendencia. Cada semana con entrenos suma una barra.','Train for at least 2 weeks to see your trend. Each week with workouts adds a bar.')}</div></div>`:'';
-  let h=aviso+progresoResumenHtml()+`<div class="sec">Volumen semanal (${S.settings.unit})</div><div class="card">${barChart(wk.map(w=>Math.round(toUnit(w.vol))),lbl,{fmt:v=>v>=1000?(Math.round(v/100)/10)+'k':v})}</div>
+  let h=aviso+progresoResumenHtml()+`<div class="sec">${tx('Volumen semanal','Weekly volume',{pt:'Volume semanal'})} (${S.settings.unit})</div><div class="card">${barChart(wk.map(w=>Math.round(toUnit(w.vol))),lbl,{fmt:v=>v>=1000?(Math.round(v/100)/10)+'k':v})}</div>
   <div class="sec">Entrenos por semana</div><div class="card">${barChart(wk.map(w=>w.n),lbl)}</div>
   <div class="sec">Series por músculo cada semana</div><div class="chips scroll" style="margin-bottom:10px">${MUSCLE_GROUPS.filter(([k])=>k!=='cardio').map(([k,n])=>`<button class="chip ${PMUS===k?'on':''}" data-a="pmus" data-v="${k}">${n}</button>`).join('')}</div><div class="card">${muscleWeekChart(PMUS)}<div class="xs mut" style="margin-top:6px">La franja verde (10 a 20 series) es lo recomendado para ganar músculo. Las series de músculos secundarios cuentan como media.</div></div>`;
   const trained={}; S.sessions.forEach(s=>s.items.forEach(i=>trained[i.exId]=(trained[i.exId]||0)+1));
@@ -10853,9 +10880,7 @@ function periodoCanvas(D){
   g.globalAlpha=.85; g.font='600 30px system-ui,Roboto,sans-serif'; g.fillText(tx('Hecho con PandarIA Fit','Made with PandarIA Fit'),80,1270);
   return c;
 }
-function compartirCanvas(c,titulo){ const url=c.toDataURL('image/png');
-  const share=()=>{ c.toBlob(b=>{ const f=new File([b],'pandaria-fit.png',{type:'image/png'}); if (navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],title:titulo}).catch(()=>{}); else { const a=document.createElement('a'); a.href=url; a.download='pandaria-fit.png'; a.click(); } }); };
-  openModal(`<div class="sheet"><div class="grab"></div><h3>${esc(titulo)}</h3><img src="${url}" alt="" style="width:100%;border-radius:16px;display:block"><button class="btn pri big" style="margin-top:12px" data-a="cbm" data-v="${cb(share)}">${I('upload',20)} ${tx('Compartir o guardar','Share or save')}</button></div>`); }
+function compartirCanvas(c,titulo){ hojaCompartir(c,titulo,'','pandaria-fit.png'); }
 A.periodoCompartir=t=>{ const D=periodoDatos(t); compartirCanvas(periodoCanvas(D),D.titulo); };
 
 /* ============ 1.4 · Consulta a PandarIA (EXPERIMENTAL · Premium) ============
@@ -12296,7 +12321,7 @@ function shareCardCanvas(s,fmt){
   st.forEach(([v,l],i)=>{ const x=80+i*320; g.fillStyle='rgba(255,255,255,.16)'; roundRect(g,x,top,290,180,28); g.fill(); g.fillStyle='#fff'; g.font='800 52px system-ui,Roboto,sans-serif'; g.fillText(v,x+30,top+90); g.font='600 30px system-ui,Roboto,sans-serif'; g.globalAlpha=.85; g.fillText(l,x+30,top+142); g.globalAlpha=1; });
   g.font='700 36px system-ui,Roboto,sans-serif'; let yy=top+270; const maxN=Math.max(3,Math.floor((H-160-yy)/62));
   const list=s.items.filter(it=>{ const e=getEx(it.exId); return !['movilidad','estiramiento'].includes(e.pat); }); const shown=list.slice(0,list.length>maxN?maxN-1:maxN);
-  shown.forEach(it=>{ const ex=getEx(it.exId); const w=it.sets.filter(x=>x.t!=='c'); const best=ex.mode==='p'?`${fmtNum(toUnit(Math.max(...w.map(x=>+x.kg||0))))} ${S.settings.unit}`:ex.mode==='t'?fmtTime(Math.max(...w.map(x=>+x.time||0))):`${Math.max(...w.map(x=>+x.reps||0))} reps`;
+  shown.forEach(it=>{ const ex=getEx(it.exId); const w=it.sets.filter(x=>x.t!=='c'); const mK=Math.max(0,...w.map(x=>+x.kg||0)), mT=Math.max(0,...w.map(x=>+x.time||0)), mR=Math.max(0,...w.map(x=>+x.reps||0)); const best=ex.mode==='p'&&mK>0?`${fmtNum(toUnit(mK))} ${S.settings.unit}`:ex.mode==='t'&&mT>0?fmtTime(mT):mR>0?`${mR} reps`:mT>0?fmtTime(mT):mK>0?`${fmtNum(toUnit(mK))} ${S.settings.unit}`:'✓'; // 1.13: sin «0 reps» si el dato es de tiempo
     g.globalAlpha=.95; g.fillText(`${w.length} × ${trS(ex.n)}`.slice(0,38),80,yy); g.textAlign='right'; g.fillText(best,1000,yy); g.textAlign='left'; yy+=62; });
   if (list.length>shown.length){ g.globalAlpha=.8; g.fillText(tx(`+ ${list.length-shown.length} ejercicios más`,`+ ${list.length-shown.length} more exercises`,{pt:`+ ${list.length-shown.length} exercícios a mais`}),80,yy); }
   if ((s.prs||[]).length){ const pr=s.prs[0], pe=getEx(pr.exId); g.globalAlpha=1; g.font='800 38px system-ui,Roboto,sans-serif'; g.fillText(`★ ${tx('Récord','Record',{pt:'Recorde'})}: ${trS(pe.n)}${pr.kg?' · '+fmtNum(toUnit(pr.kg))+' '+S.settings.unit:''}`.slice(0,46),80,1205); }
@@ -12305,14 +12330,30 @@ function shareCardCanvas(s,fmt){
 }
 function wrapText(g,t,x,y,mw,lh){ const w=t.split(' '); let line=''; let n=0; for (const word of w){ const test=line?line+' '+word:word; if (g.measureText(test).width>mw && line){ g.fillText(line,x,y+n*lh); line=word; n++; if(n>=2) return 2; } else line=test; } g.fillText(line,x,y+n*lh); return n+1; }
 function roundRect(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
-A.shareSession=(sid,fmt)=>{
-  const s=S.sessions.find(x=>x.id===sid); if(!s) return; fmt=fmt||S.settings.shareFmt||'post'; S.settings.shareFmt=fmt; const c=shareCardCanvas(s,fmt); const url=c.toDataURL('image/png');
-  const share=()=>{ c.toBlob(b=>{ const f=new File([b],'pandaria-fit.png',{type:'image/png'}); if (navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],title:tx('Mi entreno en PandarIA Fit','My workout on PandarIA Fit',{pt:'Meu treino no PandarIA Fit'})}).catch(()=>{}); else { const a=document.createElement('a'); a.href=url; a.download='pandaria-fit-entreno.png'; document.body.appendChild(a); a.click(); a.remove(); toast('Imagen guardada'); } }); };
-  openModal(`<div class="sheet"><div class="grab"></div><h3>Compartir entreno</h3><div class="seg" style="margin:0 0 10px"><button class="${fmt==='post'?'on':''}" data-a="shareFmt" data-v="${sid}|post">Post</button><button class="${fmt==='historia'?'on':''}" data-a="shareFmt" data-v="${sid}|historia">${tx('Historia','Story',{pt:'Story'})}</button></div><img src="${url}" alt="Tarjeta del entreno" style="width:100%;border-radius:16px;display:block"><p class="xs mut" style="text-align:center">Si no se abre el menú de compartir, mantén pulsada la imagen para guardarla.</p>
-    <button class="btn pri big" data-a="cbm" data-v="${cb(share)}">${I('upload',20)} Compartir o guardar</button></div>`);
+// 1.13 · una sola forma de compartir tarjetas (entreno, semana/mes/año): vista previa, Post / Historia y un botón que abre el
+// menú del sistema encima de la tarjeta (en la app, con el plugin; en el navegador, con navigator.share o descarga)
+function compartirImg(c,titulo,nombre){
+  if (typeof window.PF_compartirImagen==='function') return window.PF_compartirImagen(c,titulo,nombre);
+  const url=c.toDataURL('image/png');
+  c.toBlob(b=>{ const f=new File([b],nombre||'pandaria-fit.png',{type:'image/png'}); if (navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],title:titulo}).catch(()=>{}); else { const a=document.createElement('a'); a.href=url; a.download=nombre||'pandaria-fit.png'; document.body.appendChild(a); a.click(); a.remove(); toast(tx('Imagen guardada','Image saved',{pt:'Imagem salva'})); } });
+}
+function hojaCompartir(c,titulo,seg,nombre,reemplazar){
+  const url=c.toDataURL('image/png'), k=cb(()=>compartirImg(c,titulo,nombre));
+  const ayuda=IOS_APP()?tx('En el menú, «Guardar imagen» la guarda en Fotos.','In the menu, «Save Image» puts it in Photos.',{pt:'No menu, «Salvar imagem» a guarda em Fotos.'}):tx('Envíala a WhatsApp, Instagram o donde quieras, o guárdala en tu galería.','Send it to WhatsApp, Instagram or anywhere, or save it to your gallery.',{pt:'Envie para o WhatsApp, Instagram ou onde quiser, ou salve na galeria.'});
+  const html=`<div class="sheet"><div class="grab"></div><h3>${esc(titulo)}</h3>${seg||''}<img src="${url}" alt="${esc(titulo)}" style="width:100%;max-height:58vh;object-fit:contain;border-radius:16px;display:block"><p class="xs mut" style="text-align:center;margin:8px 0">${ayuda}</p>
+    <button class="btn pri big" data-a="cb" data-v="${k}">${I('upload',20)} ${tx('Compartir','Share',{pt:'Compartilhar'})}</button></div>`;
+  // al cambiar Post / Historia se cambia la imagen en la misma hoja (sin cerrarla y abrirla otra vez)
+  if (reemplazar && MODALS.length){ MODALS[MODALS.length-1].html=html; renderModals(); } else openModal(html);
+}
+function IOS_APP(){ try{ return !!(window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='ios'); }catch(e){ return false; } }
+A.shareSession=(sid,fmt)=>window.PF_shareSessionWeb(sid,fmt);
+window.PF_shareSessionWeb=(sid,fmt,reemplazar)=>{
+  const s=S.sessions.find(x=>x.id===sid); if(!s) return; fmt=fmt||S.settings.shareFmt||'post'; S.settings.shareFmt=fmt;
+  const seg=`<div class="seg" style="margin:0 0 10px"><button class="${fmt==='post'?'on':''}" data-a="shareFmt" data-v="${sid}|post">Post</button><button class="${fmt==='historia'?'on':''}" data-a="shareFmt" data-v="${sid}|historia">${tx('Historia','Story',{pt:'Story'})}</button></div>`;
+  hojaCompartir(shareCardCanvas(s,fmt),tx('Compartir entreno','Share workout',{pt:'Compartilhar treino'}),seg,'pandaria-fit-entreno.png',reemplazar);
 };
 
-A.shareFmt=v=>{ const [sid,fmt]=v.split('|'); closeModal(); setTimeout(()=>A.shareSession(sid,fmt),120); };
+A.shareFmt=v=>{ const [sid,fmt]=v.split('|'); window.PF_shareSessionWeb(sid,fmt,true); };
 
 /* ---------- Código de rutina ---------- */
 /* El orden de EX_RAW es parte del formato del código: los ejercicios nuevos se agregan al final */
@@ -15420,6 +15461,9 @@ function buildEN(){
   Object.values(ALIM).forEach(f=>{ if (ALIM_EN[f.id]) EN_MAP.set(f.n,ALIM_EN[f.id]); });
   KB_RULES.forEach(r=>{ if (KB_EN_T[r.id]) EN_MAP.set(r.t,KB_EN_T[r.id]); });
   KB_LOG.forEach(l=>{ if (KB_LOG_EN[l.v]) EN_MAP.set(l.t,KB_LOG_EN[l.v]); });
+  // 1.13 · nombres de rutinas y sesiones que salían a medias («Mobility y flexibilidad», «Mi PandarIA · Core exprés»)
+  EN_MAP.set('Movilidad y flexibilidad','Mobility and flexibility');
+  try{ MP_EXTRAS.forEach(x=>{ if (x.n&&x.n[1]){ EN_MAP.set(x.n[0],x.n[1]); EN_MAP.set('Mi PandarIA · '+x.n[0],'Mi PandarIA · '+x.n[1]); if (x.n[2]&&x.n[2]!==x.n[0]){ EN_MAP.set('Mi PandarIA · '+x.n[2],'Mi PandarIA · '+x.n[1]); } } }); }catch(e){}
   [['Schoenfeld, Ogborn y Krieger','Schoenfeld, Ogborn and Krieger'],['Helms, Aragon y Fitschen','Helms, Aragon and Fitschen'],['Mifflin, St Jeor y col.','Mifflin, St Jeor et al.']].forEach(([a,b])=>EN_MAP.set(a,b));
   (EN_UI+'\n'+EN_EXTRA).split('\n').forEach(l=>{ const [a,b]=l.split('|'); if(a&&b) EN_MAP.set(a.trim(),b.trim()); });
   EN_EX.split('\n').forEach(l=>{ const [id,n]=l.split('|'); if (EX[id]) EN_MAP.set(EX[id].n,n); });
@@ -18010,6 +18054,8 @@ const TR={ en:{build:()=>buildEN(), tr:t=>trEN(t)}, pt:{build:()=>buildPT(), tr:
 let PT_MAP=null, PT_PHR=null, PT_PHR_RX=null;
 function buildPT(){
   if (PT_MAP) return; PT_MAP=new Map(ptDatos());
+  PT_MAP.set('Movilidad y flexibilidad','Mobilidade e flexibilidade');
+  try{ MP_EXTRAS.forEach(x=>{ if (x.n&&x.n[2]){ PT_MAP.set(x.n[0],x.n[2]); PT_MAP.set('Mi PandarIA · '+x.n[0],'Mi PandarIA · '+x.n[2]); if (x.n[1]) PT_MAP.set('Mi PandarIA · '+x.n[1],'Mi PandarIA · '+x.n[2]); } }); }catch(e){}
   buildEN();
   PT_PHR=new Map(EN_PHR.map(([a])=>[a,PT_MAP.get(a)]).filter(x=>x[1]&&x[1]!==x[0]));
   PT_PHR_RX=PT_PHR.size?new RegExp([...PT_PHR.keys()].map(a=>a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'):null;

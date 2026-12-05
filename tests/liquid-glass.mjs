@@ -122,7 +122,8 @@ const diag = w => w.eval(`JSON.stringify({m:MODALS.length,l:LAYERS.map(x=>x.t),t
 for (const lang of ['en', 'pt']){
   const {w, G, errs, ult} = await app('ios', true, lang); await sync(w);
   const t = ult().items.map(i => i.title);
-  const esperado = lang === 'en' ? ['Routines', 'Nutrition', 'History', 'Settings'] : ['Rotinas', 'Nutrição', 'Histórico', 'Configurações'];
+  // 1.13: en la barra nativa, «Ajustes» (como en iOS en portugués) para que no salga cortado
+  const esperado = lang === 'en' ? ['Routines', 'Nutrition', 'History', 'Settings'] : ['Rotinas', 'Nutrição', 'Histórico', 'Ajustes'];
   ok(`${lang}: pestañas traducidas en la barra nativa`, esperado.every(x => t.includes(x)), JSON.stringify(t));
   G.resp.push(1); w.eval(`confirmBox({title:'¿Descartar entreno?',text:'No se guardará nada de esta sesión.',okText:'Descartar',danger:true,ok:()=>{}})`); await espera(120);
   const al = G.alerts[G.alerts.length - 1], todo = al ? al.title + ' ' + al.message + ' ' + al.buttons.map(b => b.title).join(' ') : '';
