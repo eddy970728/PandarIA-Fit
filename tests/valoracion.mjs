@@ -1,0 +1,31 @@
+// 1.13 · Pedir la valoración en la tienda en un buen momento (native.js): cuándo sí y cuándo no.
+import { JSDOM, VirtualConsole } from 'jsdom';
+import fs from 'node:fs';
+const leer = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const html = leer('www/index.html'), nat = leer('www/native.js');
+const espera = ms => new Promise(r => setTimeout(r, ms));
+let mal = 0; const ok = (n, c, x) => { console.log(`${c ? 'OK ' : 'MAL'} ${n}${c ? '' : ' · ' + (x || '')}`); if (!c) mal++; };
+const errs = []; const vc = new VirtualConsole(); vc.on('jsdomError', e => errs.push(String(e.message || e).slice(0, 200)));
+const dom = new JSDOM(html, {runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w){ w.PF_REGION = 'UY'; w.__pfSinSalida = true; w.HTMLCanvasElement.prototype.getContext = () => null; w.matchMedia = () => ({matches: false, addEventListener(){}, addListener(){}}); }});
+const w = dom.window; await espera(300);
+let pedidas = 0;
+const plug = new Proxy({}, {get: (t, k) => k === 'then' ? undefined : (...a) => Promise.resolve(k === 'addListener' ? {remove(){}} : {})});
+w.Capacitor = {isNativePlatform: () => true, getPlatform: () => 'android',
+  Plugins: new Proxy({}, {get: (t, k) => k === 'InAppReview' ? {requestReview: async () => { pedidas++; }} : plug}), registerPlugin: () => plug};
+w.eval(`S.settings.onboarded=true; S.settings.notif=Object.assign(S.settings.notif||{},{asked:true});`);
+w.eval(nat); await espera(1500);
+const D = 864e5, ahora = Date.now();
+const ses = (n, desde) => JSON.stringify(Array.from({length: n}, (_, i) => ({id: 's' + i, start: desde + i * D, end: desde + i * D + 3600e3, intensity: 7, prs: []})));
+const toca = (o) => w.eval(`(()=>{ S.sessions=${ses(o.n, ahora - o.dias * D)}; S.settings.valora=${JSON.stringify(o.v || {})}; return PF_valoracionToca(${JSON.stringify(o.s)}); })()`);
+ok('Con pocos entrenos (5) no se pide', !toca({n: 5, dias: 30, s: {prs: [1], intensity: 7}}));
+ok('Con poco tiempo de uso (7 días) no se pide', !toca({n: 10, dias: 7, s: {prs: [1], intensity: 7}}));
+ok('Tras un récord, con 10 entrenos y 30 días: sí', toca({n: 10, dias: 30, s: {prs: [1], intensity: 7}}) === 'record');
+ok('Sin récord ni racha redonda: no', !toca({n: 10, dias: 30, s: {prs: [], intensity: 7}}));
+ok('Si el entreno fue muy duro (9/10): no', !toca({n: 10, dias: 30, s: {prs: [1], intensity: 9}}));
+ok('Si hubo dolor: no', !toca({n: 10, dias: 30, s: {prs: [1], intensity: 6, dolor: true}}));
+ok('Si se pidió hace 30 días: no', !toca({n: 10, dias: 60, v: {ult: ahora - 30 * D}, s: {prs: [1], intensity: 7}}));
+ok('Si ya se pidió 3 veces este año: no', !toca({n: 10, dias: 300, v: {ult: ahora - 130 * D, veces: [ahora - 300 * D, ahora - 250 * D, ahora - 130 * D]}, s: {prs: [1]}}));
+ok('Pasados 120 días desde la última vez: sí', toca({n: 10, dias: 300, v: {ult: ahora - 130 * D, veces: [ahora - 130 * D]}, s: {prs: [1]}}) === 'record');
+ok('Sin errores de JavaScript', !errs.length, errs.join(' | '));
+console.log(mal ? `\n✗ ${mal} fallo(s)` : '\n✓ Todo correcto');
+setTimeout(() => process.exit(mal ? 1 : 0), 50);

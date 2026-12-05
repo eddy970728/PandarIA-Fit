@@ -12254,34 +12254,38 @@ A.lpBorrar=()=>{ if (!LP_SEL.size) return; const S0=S.sessions.slice(), f=nut().
   S.sessions=S.sessions.filter(s=>!LP_SEL.has('s:'+s.id)); f.history=f.history.filter(x=>!LP_SEL.has('f:'+x.start)); save(); closeModal(); render.keep=true; render();
   toastUndo(tx(`${n} borrados`,`${n} deleted`,{pt:`${n} apagados`}),()=>{ S.sessions=S0; f.history=H0; }); };
 /* ---------- Tarjeta para compartir ---------- */
-function shareCardCanvas(s){
-  const c=document.createElement('canvas'); c.width=1080; c.height=1350; const g=c.getContext('2d');
-  const grd=g.createLinearGradient(0,0,1080,1350); grd.addColorStop(0,'#ff7a1a'); grd.addColorStop(1,'#d9361b'); g.fillStyle=grd; g.fillRect(0,0,1080,1350);
-  g.fillStyle='rgba(0,0,0,.18)'; g.beginPath(); g.arc(980,120,260,0,7); g.fill();
-  g.font='170px system-ui,"Noto Color Emoji",sans-serif'; g.fillText('🐼',870,200); // 1.4: el panda en la tarjeta
-  g.fillStyle='#fff'; g.font='800 46px system-ui,Roboto,sans-serif'; g.fillText('PandarIA Fit',80,120);
-  g.font='600 34px system-ui,Roboto,sans-serif'; g.globalAlpha=.85; g.fillText(fmtDateL(s.end),80,175); g.globalAlpha=1;
-  g.font='900 84px system-ui,Roboto,sans-serif'; const tl=wrapText(g,s.routineName,80,300,920,92); const top=300+tl*92;
+// 1.13 · traducida (antes la imagen salía en español en inglés y portugués) y en dos formatos: post (4:5) e historia (9:16)
+function shareCardCanvas(s,fmt){
+  const H=fmt==='historia'?1920:1350, Y0=fmt==='historia'?260:0;
+  const c=document.createElement('canvas'); c.width=1080; c.height=H; const g=c.getContext('2d');
+  const grd=g.createLinearGradient(0,0,1080,H); grd.addColorStop(0,'#ff7a1a'); grd.addColorStop(1,'#d9361b'); g.fillStyle=grd; g.fillRect(0,0,1080,H);
+  g.fillStyle='rgba(0,0,0,.18)'; g.beginPath(); g.arc(980,120+Y0,260,0,7); g.fill();
+  g.font='170px system-ui,"Noto Color Emoji",sans-serif'; g.fillText('🐼',870,200+Y0); // 1.4: el panda en la tarjeta
+  g.fillStyle='#fff'; g.font='800 46px system-ui,Roboto,sans-serif'; g.fillText('PandarIA Fit',80,120+Y0);
+  g.font='600 34px system-ui,Roboto,sans-serif'; g.globalAlpha=.85; g.fillText(trS(fmtDateL(s.end)),80,175+Y0); g.globalAlpha=1;
+  g.font='900 84px system-ui,Roboto,sans-serif'; const tl=wrapText(g,trS(s.routineName),80,300+Y0,920,92); const top=300+Y0+tl*92;
   const sets=s.items.reduce((n,i)=>n+i.sets.filter(x=>x.t!=='c').length,0);
-  const st=[[fmtDur(s.end-s.start),'Duración'],[s.vol?`${fmtNum(Math.round(toUnit(s.vol)))} ${S.settings.unit}`:`${sets}`, s.vol?'Volumen':'Series'],[`${(s.prs||[]).length}`,'Récords']];
+  const st=[[fmtDur(s.end-s.start),tx('Duración','Duration',{pt:'Duração'})],[s.vol?`${fmtNum(Math.round(toUnit(s.vol)))} ${S.settings.unit}`:`${sets}`, s.vol?tx('Volumen','Volume',{pt:'Volume'}):tx('Series','Sets',{pt:'Séries'})],[`${(s.prs||[]).length}`,tx('Récords','Records',{pt:'Recordes'})]];
   st.forEach(([v,l],i)=>{ const x=80+i*320; g.fillStyle='rgba(255,255,255,.16)'; roundRect(g,x,top,290,180,28); g.fill(); g.fillStyle='#fff'; g.font='800 52px system-ui,Roboto,sans-serif'; g.fillText(v,x+30,top+90); g.font='600 30px system-ui,Roboto,sans-serif'; g.globalAlpha=.85; g.fillText(l,x+30,top+142); g.globalAlpha=1; });
-  g.font='700 36px system-ui,Roboto,sans-serif'; let yy=top+270; const maxN=Math.max(3,Math.floor((1190-yy)/62));
+  g.font='700 36px system-ui,Roboto,sans-serif'; let yy=top+270; const maxN=Math.max(3,Math.floor((H-160-yy)/62));
   const list=s.items.filter(it=>{ const e=getEx(it.exId); return !['movilidad','estiramiento'].includes(e.pat); }); const shown=list.slice(0,list.length>maxN?maxN-1:maxN);
   shown.forEach(it=>{ const ex=getEx(it.exId); const w=it.sets.filter(x=>x.t!=='c'); const best=ex.mode==='p'?`${fmtNum(toUnit(Math.max(...w.map(x=>+x.kg||0))))} ${S.settings.unit}`:ex.mode==='t'?fmtTime(Math.max(...w.map(x=>+x.time||0))):`${Math.max(...w.map(x=>+x.reps||0))} reps`;
-    g.globalAlpha=.95; g.fillText(`${w.length} × ${ex.n}`.slice(0,38),80,yy); g.textAlign='right'; g.fillText(best,1000,yy); g.textAlign='left'; yy+=62; });
-  if (list.length>shown.length){ g.globalAlpha=.8; g.fillText(`+ ${list.length-shown.length} ejercicios más`,80,yy); }
-  if ((s.prs||[]).length){ const pr=s.prs[0], pe=getEx(pr.exId); g.globalAlpha=1; g.font='800 38px system-ui,Roboto,sans-serif'; g.fillText(`★ ${tx('Récord','Record')}: ${pe.n}${pr.kg?' · '+fmtNum(toUnit(pr.kg))+' '+S.settings.unit:''}`.slice(0,46),80,1205); }
-  g.globalAlpha=.85; g.font='600 30px system-ui,Roboto,sans-serif'; g.fillText(`Intensidad ${s.intensity}/10 · racha de ${plural(streakWeeks(),'semana','semanas')}`,80,1270);
+    g.globalAlpha=.95; g.fillText(`${w.length} × ${trS(ex.n)}`.slice(0,38),80,yy); g.textAlign='right'; g.fillText(best,1000,yy); g.textAlign='left'; yy+=62; });
+  if (list.length>shown.length){ g.globalAlpha=.8; g.fillText(tx(`+ ${list.length-shown.length} ejercicios más`,`+ ${list.length-shown.length} more exercises`,{pt:`+ ${list.length-shown.length} exercícios a mais`}),80,yy); }
+  if ((s.prs||[]).length){ const pr=s.prs[0], pe=getEx(pr.exId); g.globalAlpha=1; g.font='800 38px system-ui,Roboto,sans-serif'; g.fillText(`★ ${tx('Récord','Record',{pt:'Recorde'})}: ${trS(pe.n)}${pr.kg?' · '+fmtNum(toUnit(pr.kg))+' '+S.settings.unit:''}`.slice(0,46),80,1205); }
+  g.globalAlpha=.85; g.font='600 30px system-ui,Roboto,sans-serif'; { const sw=streakWeeks(); g.fillText(tx(`Intensidad ${s.intensity}/10 · racha de ${plural(sw,'semana','semanas')}`,`Intensity ${s.intensity}/10 · ${sw}-week streak`,{pt:`Intensidade ${s.intensity}/10 · sequência de ${sw} ${sw===1?'semana':'semanas'}`}),80,H-80); }
   return c;
 }
 function wrapText(g,t,x,y,mw,lh){ const w=t.split(' '); let line=''; let n=0; for (const word of w){ const test=line?line+' '+word:word; if (g.measureText(test).width>mw && line){ g.fillText(line,x,y+n*lh); line=word; n++; if(n>=2) return 2; } else line=test; } g.fillText(line,x,y+n*lh); return n+1; }
 function roundRect(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
-A.shareSession=sid=>{
-  const s=S.sessions.find(x=>x.id===sid); if(!s) return; const c=shareCardCanvas(s); const url=c.toDataURL('image/png');
-  const share=()=>{ c.toBlob(b=>{ const f=new File([b],'pandaria-fit.png',{type:'image/png'}); if (navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],title:'Mi entreno en PandarIA Fit'}).catch(()=>{}); else { const a=document.createElement('a'); a.href=url; a.download='pandaria-fit-entreno.png'; document.body.appendChild(a); a.click(); a.remove(); toast('Imagen guardada'); } }); };
-  openModal(`<div class="sheet"><div class="grab"></div><h3>Compartir entreno</h3><img src="${url}" alt="Tarjeta del entreno" style="width:100%;border-radius:16px;display:block"><p class="xs mut" style="text-align:center">Si no se abre el menú de compartir, mantén pulsada la imagen para guardarla.</p>
+A.shareSession=(sid,fmt)=>{
+  const s=S.sessions.find(x=>x.id===sid); if(!s) return; fmt=fmt||S.settings.shareFmt||'post'; S.settings.shareFmt=fmt; const c=shareCardCanvas(s,fmt); const url=c.toDataURL('image/png');
+  const share=()=>{ c.toBlob(b=>{ const f=new File([b],'pandaria-fit.png',{type:'image/png'}); if (navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],title:tx('Mi entreno en PandarIA Fit','My workout on PandarIA Fit',{pt:'Meu treino no PandarIA Fit'})}).catch(()=>{}); else { const a=document.createElement('a'); a.href=url; a.download='pandaria-fit-entreno.png'; document.body.appendChild(a); a.click(); a.remove(); toast('Imagen guardada'); } }); };
+  openModal(`<div class="sheet"><div class="grab"></div><h3>Compartir entreno</h3><div class="seg" style="margin:0 0 10px"><button class="${fmt==='post'?'on':''}" data-a="shareFmt" data-v="${sid}|post">Post</button><button class="${fmt==='historia'?'on':''}" data-a="shareFmt" data-v="${sid}|historia">${tx('Historia','Story',{pt:'Story'})}</button></div><img src="${url}" alt="Tarjeta del entreno" style="width:100%;border-radius:16px;display:block"><p class="xs mut" style="text-align:center">Si no se abre el menú de compartir, mantén pulsada la imagen para guardarla.</p>
     <button class="btn pri big" data-a="cbm" data-v="${cb(share)}">${I('upload',20)} Compartir o guardar</button></div>`);
 };
+
+A.shareFmt=v=>{ const [sid,fmt]=v.split('|'); closeModal(); setTimeout(()=>A.shareSession(sid,fmt),120); };
 
 /* ---------- Código de rutina ---------- */
 /* El orden de EX_RAW es parte del formato del código: los ejercicios nuevos se agregan al final */

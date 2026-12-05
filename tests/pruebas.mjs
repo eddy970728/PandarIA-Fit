@@ -1125,6 +1125,10 @@ if (fs.existsSync(COPIA07)) {
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./liquid-glass.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:300000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('Liquid Glass (iOS 26): barra nativa que aparece y se oculta cuando toca, pestañas que hacen lo mismo, avisos y menús nativos traducidos, iOS antiguo y Android sin cambios', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
+  // 1.13 · valoración en la tienda en buen momento (récord o racha redonda, con uso suficiente, sin dolor, como mucho cada 120 días)
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./valoracion.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:200000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('1.13: pedir la valoración solo en buen momento (récord o racha, 8 entrenos y 14 días, sin dolor ni entreno muy duro, cada 120 días y 3 al año)', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,500)); }
   // 1.13 · Apple Watch, lado del iPhone: datos que recibe el reloj, órdenes del reloj por las funciones de la app, gratis / Premium, Ajustes
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./reloj-iphone.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:300000}); }catch(e){ out=String(e.stdout||e.message); }

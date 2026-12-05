@@ -1271,6 +1271,42 @@
     if (window.PF_PREMIG){ const p = window.PF_PREMIG, path = 'pandaria-antes-v' + p.from + '.json';
       FS.stat({path, directory:'DATA'}).catch(() => FS.writeFile({path, directory:'DATA', encoding:'utf8', data:p.raw})).catch(()=>{}); }
   }
+  /* 1.13 · Pedir la valoración en la tienda en un buen momento (iPhone y Android, ventana oficial de Apple y de Google).
+     Solo tras un récord nuevo o una racha redonda, con al menos 8 entrenos y 14 días de uso, nunca si el entreno dolió o fue
+     muy duro, como mucho una vez cada 120 días y 3 al año. No se ofrece nada a cambio (normas de Apple y Google). */
+  window.PF_valoracionToca = (ses, ahora = Date.now()) => {
+    if (!ses || !S || !S.sessions) return false;
+    const v = S.settings.valora = S.settings.valora || {};
+    const n = S.sessions.length, primera = S.sessions.reduce((m, x) => Math.min(m, x.start || ahora), ahora);
+    if (n < 8 || ahora - primera < 14 * 864e5) return false;
+    if (v.ult && ahora - v.ult < 120 * 864e5) return false;
+    if ((v.veces || []).filter(t => ahora - t < 365 * 864e5).length >= 3) return false;
+    if ((ses.intensity || 0) >= 9 || ses.pain || ses.dolor || (ses.checkin && ses.checkin.dolor)) return false;
+    const record = (ses.prs || []).length > 0;
+    let racha = 0; try{ racha = mpCalc().racha || 0; }catch(e){}
+    const redonda = [7, 14, 30, 60, 100].includes(racha) && v.racha !== racha;
+    return record || redonda ? (redonda ? 'racha' : 'record') : false;
+  };
+  {
+    const _fwV = finishWorkout;
+    finishWorkout = function(){
+      const n0 = S.sessions.length, r = _fwV.apply(this, arguments);
+      try{
+        const ses = S.sessions.length > n0 ? S.sessions[S.sessions.length - 1] : null, por = PF_valoracionToca(ses);
+        if (por){
+          const v = S.settings.valora; if (por === 'racha'){ try{ v.racha = mpCalc().racha; }catch(e){} }
+          // después del resumen y la celebración, cuando no haya ninguna ventana abierta
+          let intentos = 0; const pedir = () => { if (MODALS.length || LAYERS.some(l => l.t === 'workout')){ if (++intentos < 40) setTimeout(pedir, 1500); return; }
+            const R = P('InAppReview'); if (!R || !R.requestReview) return;
+            v.ult = Date.now(); v.veces = (v.veces || []).concat(v.ult).slice(-5); save();
+            R.requestReview().catch(() => {}); };
+          setTimeout(pedir, 2500);
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+
   // Espera a que la app termine de arrancar (S cargado) antes de conectar lo nativo
   const whenReady = () => new Promise(res => { const go = () => (typeof S !== 'undefined' && S) ? res() : setTimeout(go, 50);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); });
