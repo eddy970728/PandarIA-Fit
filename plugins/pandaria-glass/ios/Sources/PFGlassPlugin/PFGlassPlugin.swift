@@ -34,7 +34,7 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
     private var barVisible = false
     private var barSig = ""
     private var pendingAlert: (UIAlertController, CAPPluginCall)?
-    private let barHeight: CGFloat = 62
+    private let barHeight: CGFloat = 56
 
     private func glassOK() -> Bool {
         if #available(iOS 26.0, *) { return true }
@@ -88,7 +88,7 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
         stack.translatesAutoresizingMaskIntoConstraints = false
         let pill = UIView()
         pill.isUserInteractionEnabled = false
-        pill.layer.cornerRadius = 25
+        pill.layer.cornerRadius = (56 - 8) / 2
         pill.layer.cornerCurve = .continuous
         pill.alpha = 0
         fx.contentView.addSubview(pill)
@@ -100,11 +100,16 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
 
         root.addSubview(host)
         let g = root.safeAreaLayoutGuide
-        let width = host.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -24)
+        // 1.13 · como la barra de WhatsApp/Apple: 20 pt a cada lado y metida hacia la raya de inicio (≈20 pt del borde).
+        // En iPhone con botón de inicio (sin zona segura abajo) se queda siempre a 8 pt del borde.
+        let width = host.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -40)
         width.priority = .defaultHigh
+        let abajo = host.bottomAnchor.constraint(equalTo: g.bottomAnchor, constant: 13)
+        abajo.priority = .defaultHigh
         NSLayoutConstraint.activate([
             host.centerXAnchor.constraint(equalTo: root.centerXAnchor),
-            host.bottomAnchor.constraint(equalTo: g.bottomAnchor, constant: -2),
+            abajo,
+            host.bottomAnchor.constraint(lessThanOrEqualTo: root.bottomAnchor, constant: -8),
             host.heightAnchor.constraint(equalToConstant: barHeight),
             width,
             host.widthAnchor.constraint(lessThanOrEqualToConstant: 520),
@@ -368,9 +373,17 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
                 ac.addAction(UIAlertAction(title: "OK", style: .cancel) { _ in call.resolve(["index": 0]) })
             }
             if style == .actionSheet, let pop = ac.popoverPresentationController {
-                pop.sourceView = vc.view
-                pop.sourceRect = CGRect(x: vc.view.bounds.midX, y: vc.view.bounds.midY, width: 0, height: 0)
-                pop.permittedArrowDirections = []
+                // 1.13 · el menú sale pegado al botón que lo abrió (la app manda su posición en «ancla»); sin ancla, en el centro
+                if let a = call.getObject("ancla"), let x = a["x"] as? Double, let y = a["y"] as? Double,
+                   let w = a["w"] as? Double, let h = a["h"] as? Double, let web = self.bridge?.webView {
+                    pop.sourceView = web
+                    pop.sourceRect = CGRect(x: x, y: y, width: max(w, 1), height: max(h, 1))
+                    pop.permittedArrowDirections = [.up, .down]
+                } else {
+                    pop.sourceView = vc.view
+                    pop.sourceRect = CGRect(x: vc.view.bounds.midX, y: vc.view.bounds.midY, width: 0, height: 0)
+                    pop.permittedArrowDirections = []
+                }
             }
             self.pendingAlert = (ac, call)
             self.show(ac, call: call, from: vc, tries: 0)

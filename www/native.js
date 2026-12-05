@@ -241,13 +241,10 @@
       {icon:'copy', label:'Copiar al portapapeles', desc:'Pégalo directamente en una hoja de cálculo.', fn:() => { const t = buildCSV(); try{ navigator.clipboard.writeText(t).then(() => toast('CSV copiado'), () => fallbackCopy(t)); }catch(e){ fallbackCopy(t); } }}
     ]);
   };
-  A.shareSession = sid => {
-    const s = S.sessions.find(x => x.id === sid); if (!s) return;
-    const url = shareCardCanvas(s).toDataURL('image/png'), b64 = url.split(',')[1];
-    openModal(`<div class="sheet"><div class="grab"></div><h3>Compartir entreno</h3><img src="${url}" alt="Tarjeta del entreno" style="width:100%;border-radius:16px;display:block">
-      <div class="row" style="gap:8px;margin-top:14px"><button class="btn grow" data-a="cbm" data-v="${cb(() => saveToDocuments('pandaria-fit-entreno-' + stamp() + '.png', b64, true).catch(fail))}">${I('download',18)} Guardar</button>
-      <button class="btn pri grow" data-a="cbm" data-v="${cb(() => shareFile('pandaria-fit-entreno.png', b64, true, 'Mi entreno en PandarIA Fit').catch(fail))}">${I('upload',18)} Compartir</button></div></div>`);
-  };
+  // 1.13 · compartir una imagen con el menú del sistema, encima de la tarjeta (la tarjeta no se cierra). En iPhone el menú ya
+  // trae «Guardar imagen», que la guarda en Fotos; por eso ya no hay un botón «Guardar» que la dejaba en Archivos.
+  window.PF_compartirImagen = (c, titulo, nombre) => shareFile(nombre || 'pandaria-fit.png', c.toDataURL('image/png').split(',')[1], true, titulo).catch(fail);
+  A.shareSession = (sid, fmt) => window.PF_shareSessionWeb(sid, fmt);
 
   /* ---------- 9. Notificaciones 2.0 ---------- */
   const LN = P('LocalNotifications');

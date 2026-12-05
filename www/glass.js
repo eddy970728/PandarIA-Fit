@@ -38,7 +38,10 @@
     return [...document.querySelectorAll('#nav button[data-v]')].map(b => {
       const id = b.dataset.v, nl = b.querySelector('.nl');
       const locked = id === 'mipandaria' && typeof mpS === 'function' && !mpS().unl;
-      return {id, title: (nl ? nl.textContent : id).trim(), symbol: locked ? 'lock.fill' : (GL_SYM[id] || 'circle'), dot: !!b.querySelector('.dot')};
+      // 1.13 · nombres cortos para que nunca salgan cortados con «…» (en portugués iOS también dice «Ajustes»)
+      const CORTO = {'Configurações': 'Ajustes', 'Configuração': 'Ajustes', 'Histórico de treinos': 'Histórico'};
+      const tt = (nl ? nl.textContent : id).trim();
+      return {id, title: CORTO[tt] || tt, symbol: locked ? 'lock.fill' : (GL_SYM[id] || 'circle'), dot: !!b.querySelector('.dot')};
     });
   }
   function glassSync(){
@@ -74,16 +77,23 @@
       o = o || {};
       if (o.extra || o.html || /<(?!br\s*\/?>)[a-z]/i.test(String(o.text || ''))) return conf0(o);
       // si «no» hace algo (no es solo cerrar), es un botón normal; si no, es el de cancelar
-      const botones = [{title: plano(o.okText || tx('Aceptar', 'OK', {pt: 'Aceitar'})), style: o.danger ? 'destructive' : 'default'}, {title: plano(o.noText || tx('Cancelar', 'Cancel', {pt: 'Cancelar'})), style: o.no ? 'default' : 'cancel'}];
+      const botones = [{title: plano(o.okText || tx('Aceptar', 'OK', {pt: 'Aceitar'})), style: o.danger ? 'destructive' : 'default'}, {title: plano(o.noText || tx('Cancelar', 'Cancel', {pt: 'Cancelar'})), style: o.no ? (o.danger2 ? 'destructive' : 'default') : 'cancel'}];
+      // 1.13 · si «no» hace algo (p. ej. «Eliminar de todos modos»), también hay un «Cancelar» que solo cierra
+      if (o.no && o.cancelar) botones.push({title: plano(typeof o.cancelar === 'string' ? o.cancelar : tx('Cancelar', 'Cancel', {pt: 'Cancelar'})), style: 'cancel'});
       GL.alert({title: plano(o.title), message: plano(String(o.text || '').replace(/<br\s*\/?>/gi, '\n')), buttons: botones}).then(r => {
-        setTimeout(() => { try{ if (r && r.index === 0){ o.ok && o.ok(); } else if (o.no) o.no(); }catch(e){} glassPedir(); }, 30);
+        setTimeout(() => { try{ if (r && r.index === 0){ o.ok && o.ok(); } else if (r && r.index === 1 && o.no) o.no(); }catch(e){} glassPedir(); }, 30);
       }).catch(() => conf0(o));
     };
+    // 1.13 · dónde tocó el dedo por última vez (el botón): los menús nativos salen pegados a él, como en las apps de Apple
+    let toque = null;
+    document.addEventListener('pointerdown', e => { const b = e.target && e.target.closest && e.target.closest('button,[data-a],.srow'); if (!b) return;
+      const r = b.getBoundingClientRect(); toque = {x: r.left, y: r.top, w: r.width, h: r.height, t: Date.now()}; }, true);
+    const ancla = () => toque && Date.now() - toque.t < 2500 && toque.w > 0 ? {x: toque.x, y: toque.y, w: toque.w, h: toque.h} : null;
     window.sheet = function(title, items){
       const L = (items || []).filter(it => !it.sep);
       if (!L.length || L.some(it => it.head || it.desc || it.right || typeof it.fn !== 'function' || !it.label)) return sheet0(title, items);
       const botones = L.map(it => ({title: plano(it.label), style: it.danger ? 'destructive' : 'default'})).concat([{title: tx('Cancelar', 'Cancel', {pt: 'Cancelar'}), style: 'cancel'}]);
-      GL.actions({title: plano(title || ''), buttons: botones}).then(r => {
+      GL.actions({title: plano(title || ''), buttons: botones, ancla: ancla()}).then(r => {
         const it = r && L[r.index]; setTimeout(() => { try{ it && it.fn(); }catch(e){} glassPedir(); }, 30);
       }).catch(() => sheet0(title, items));
     };
