@@ -26,7 +26,7 @@ function abrir(storage) {
   vc.on('error', e => errores.push(String(e).slice(0, 300)));
   const dom = new JSDOM(fs.readFileSync(HTML, 'utf8'), {
     runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc,
-    beforeParse(w) {
+    beforeParse(w) { w.__pfSinSalida = true;
       w.PF_REGION = 'ES'; // 1.9.2: unidades métricas en las pruebas, aunque el navegador simulado sea de EE. UU.
       let now = NOW;
       const RD = w.Date;
@@ -293,9 +293,9 @@ if (fs.existsSync(COPIA07)) {
       // en inglés se apunta todo texto que, después de traducir, sigue pareciendo español
       // 1.9.5: en portugués, lo mismo con palabras que solo existen en español
       if (lang === 'pt') w.eval(`const __tt=trText; window.__ES=new Set(); window.trText=t=>{ const r=__tt(t); const o=(r==null?t:r).replace(/\\s+/g,' ').trim();
-        if (o.length>1 && !/doi\\.org|www\\.|https?:|meta-regressions|Calor del Atardecer/.test(o) && (/[ñ¿¡]|ción\\b|ciones\\b/i.test(o.replace(/Español|España|piñón|Piñón|Muñoz|Ibáñez|Peña|Núñez|Jäger|Rosé|choripán|Choripán|Calor del Atardecer/g,'')) || /(^|[^\\wÀ-ÿ-])(del|los|las|el|y|con|una|unos|unas|hoy|más|también|tienes|puedes|aquí|entreno|entrenos|rutina|rutinas|ejercicio|ejercicios|serie|series|sin|hay|tus|día|días|semanas de racha|mañana|ayuno|desayuno|almuerzo|cena)([^\\wÀ-ÿ-]|$)/.test(o))) __ES.add(o); return r; };`);
+        if (o.length>1 && !/doi\\.org|www\\.|https?:|meta-regressions|Calor del Atardecer|Anatomía del mal/.test(o) && (/[ñ¿¡]|ción\\b|ciones\\b/i.test(o.replace(/Español|España|piñón|Piñón|Muñoz|Ibáñez|Peña|Núñez|Jäger|Rosé|choripán|Choripán|Calor del Atardecer|Anatomía del mal/g,'')) || /(^|[^\\wÀ-ÿ-])(del|los|las|el|y|con|una|unos|unas|hoy|más|también|tienes|puedes|aquí|entreno|entrenos|rutina|rutinas|ejercicio|ejercicios|serie|series|sin|hay|tus|día|días|semanas de racha|mañana|ayuno|desayuno|almuerzo|cena)([^\\wÀ-ÿ-]|$)/.test(o))) __ES.add(o); return r; };`);
       if (lang === 'en') w.eval(`const __tt=trText; window.__ES=new Set(); window.trText=t=>{ const r=__tt(t); const o=(r==null?t:r).replace(/\\s+/g,' ').trim();
-        if (o.length>1 && !/^(Jäger|Rosé)|doi\\.org|www\\.|https?:|Calor del Atardecer/.test(o) && (/[áéíóúñ¿¡]/i.test(o.replace(/Jäger|Rosé|Pérez|choripán|Choripán|Jesús|pão de queijo|[Aa]çaí|Calor del Atardecer|Musculação no Verão/g,'')) || /(^|[^\\wÀ-ÿ])(de|del|las|los|para|con|que|una|sin|más|tus|hoy|semana|entreno|rutina|ejercicio|serie|toca|cada|pero|hay|esta|este|también|tienes|puedes|aquí)([^\\wÀ-ÿ]|$)/.test(o.replace(/pão de queijo/g,'')))) __ES.add(o); return r; };`);
+        if (o.length>1 && !/^(Jäger|Rosé)|doi\\.org|www\\.|https?:|Calor del Atardecer|Anatomía del mal/.test(o) && (/[áéíóúñ¿¡]/i.test(o.replace(/Jäger|Rosé|Pérez|choripán|Choripán|Jesús|pão de queijo|[Aa]çaí|Calor del Atardecer|Anatomía del mal|Musculação no Verão/g,'')) || /(^|[^\\wÀ-ÿ])(de|del|las|los|para|con|que|una|sin|más|tus|hoy|semana|entreno|rutina|ejercicio|serie|toca|cada|pero|hay|esta|este|también|tienes|puedes|aquí)([^\\wÀ-ÿ]|$)/.test(o.replace(/pão de queijo/g,'')))) __ES.add(o); return r; };`);
       w.eval(`S.settings.lang=${JSON.stringify(lang)}; applyLang(); const __f=alimGet('05064'); nd().diario[dayKey()]=[Object.assign(alimMac(__f,150),{id:'x1',fid:'05064',n:__f.n,gr:150,m:'almuerzo',t:Date.now()-3600000})]; save(true); window.__SNAP=JSON.stringify(S);`);
       // 1.8.1: Explorar es una capa de Rutinas y Ayuno una sección de Nutrición; los bloques desplegables se recorren abiertos
       const reset = () => w.eval(`MODALS.length=0; renderModals(); LAYERS.length=0; S=JSON.parse(__SNAP); S.settings.orden181=1; S.settings.fold=Object.fromEntries([...Object.keys(FOLD_DEF),...MEALS.map(m=>'meal-'+m[0])].map(k=>[k,true]));

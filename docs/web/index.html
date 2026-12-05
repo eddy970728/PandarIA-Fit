@@ -190,7 +190,30 @@ button.ibtn:not([data-a=edMove])::after{inset:auto;left:50%;top:50%;width:max(ca
 .exi.lg{width:96px;height:96px;border-radius:24px}
 .exi .ini{font-weight:800;font-size:16px}
 /* Layers */
-.layer{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;max-width:560px;margin:0 auto;animation:slin .22s ease;padding-top:var(--safe-t)}
+.layer{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;max-width:560px;margin:0 auto;animation:slin .22s ease;padding-top:var(--safe-t);transition:transform .32s cubic-bezier(.32,.72,0,1),filter .32s}
+/* 1.13 · transiciones fluidas: iPhone con la curva de iOS (entra desde la derecha, la de debajo se aparta un poco);
+   Android con la de Material (entra deslizando y apareciendo); al cerrar, salen en sentido contrario */
+@keyframes pfLayIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes pfLayOut{from{transform:none}to{transform:translateX(100%)}}
+@keyframes pfLayInA{from{transform:translateX(12%);opacity:0}to{transform:none;opacity:1}}
+@keyframes pfLayOutA{from{transform:none;opacity:1}to{transform:translateX(12%);opacity:0}}
+@keyframes pfFdOut{to{opacity:0}}
+@keyframes pfDown{to{transform:translateY(100%)}}
+@keyframes pfPopOut{to{transform:scale(.94);opacity:0}}
+html.native-ios .layer{animation:pfLayIn .38s cubic-bezier(.32,.72,0,1);box-shadow:-8px 0 24px rgba(0,0,0,.18)}
+html.native-ios .layer.atras{transform:translateX(-24%);filter:brightness(.82)}
+html:not(.native-ios) .layer{animation:pfLayInA .3s cubic-bezier(.05,.7,.1,1)}
+html:not(.native-ios) .layer.atras{filter:brightness(.92)}
+#pfSalen{position:fixed;inset:0;z-index:60;pointer-events:none}
+#pfSalen .layer.sale{z-index:31}
+html.native-ios #pfSalen .layer.sale{animation:pfLayOut .3s cubic-bezier(.32,.72,0,1) forwards}
+html:not(.native-ios) #pfSalen .layer.sale{animation:pfLayOutA .22s cubic-bezier(.3,0,.8,.15) forwards}
+#pfSalen .scrim.sale{animation:pfFdOut .26s ease forwards}
+#pfSalen .scrim.sale .sheet{animation:pfDown .28s cubic-bezier(.32,.72,0,1) forwards}
+#pfSalen .scrim.sale .modal{animation:pfPopOut .2s ease forwards}
+.scrim.quieta,.scrim.quieta .sheet,.scrim.quieta .modal{animation:none}
+.layer.arrastre,.sheet.arrastre{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){ .layer,.sheet,.modal,.scrim{animation:none!important;transition:none!important} .layer.atras{transform:none!important} }
 .layer .lhdr{display:flex;align-items:center;gap:6px;padding:10px 8px;min-height:62px;border-bottom:1px solid var(--line);background:var(--bg2);margin-top:calc(-1 * var(--safe-t));padding-top:calc(10px + var(--safe-t));min-height:calc(62px + var(--safe-t))}
 .layer .lhdr h2{flex:1;margin:0;font-size:18px;font-weight:700;padding-left:4px}
 .layer .lbody{flex:1;overflow-y:auto;padding:16px 16px 40px}
@@ -200,7 +223,7 @@ button.ibtn:not([data-a=edMove])::after{inset:auto;left:50%;top:50%;width:max(ca
 .scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:fd .15s}
 .scrim.center{align-items:center;padding:20px}
 @keyframes fd{from{opacity:0}}
-.sheet{width:100%;max-width:560px;background:var(--bg2);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + var(--safe-b));animation:up .2s ease;max-height:88vh;overflow-y:auto}
+.sheet{width:100%;max-width:560px;background:var(--bg2);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + var(--safe-b));animation:up .32s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow-y:auto;transition:transform .3s cubic-bezier(.32,.72,0,1)}
 .sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 12px}
 .sheet h3{margin:4px 4px 14px;font-size:19px}
 .modal{width:100%;max-width:420px;background:var(--bg2);border-radius:22px;padding:22px;animation:up .2s}
@@ -6195,7 +6218,8 @@ function renderMini(){
 }
 function renderLayers(){
   const box=$('#layers');
-  while (box.children.length>LAYERS.length) box.lastChild.remove();
+  // 1.13 · las pantallas que se cierran salen deslizándose (antes desaparecían de golpe)
+  for (let g=0; box.children.length>LAYERS.length && g<50; g++){ const el=box.lastElementChild; salirAnim(el,'layer'); if (el && el.parentNode===box) el.remove(); }
   document.body.classList.toggle('in-layer', LAYERS.length>0);
   LAYERS.forEach((l,i)=>{
     let el=box.children[i];
@@ -6203,8 +6227,28 @@ function renderLayers(){
     else el.style.animation='none';
     if (el.dataset.t!==l.t+(l.p.key||'')){ el.dataset.t=l.t+(l.p.key||''); el.innerHTML=''; }
     if (i===LAYERS.length-1 || !el.innerHTML) paintLayer(el,l);
+    el.classList.toggle('atras', i<LAYERS.length-1);   // la de debajo se queda un poco a la izquierda, como en iOS
   });
   renderMini();
+}
+/* 1.13 · Salida animada de pantallas y ventanas: el elemento se saca de su caja (así #layers y #modals ya reflejan el estado nuevo)
+   y se anima fuera antes de borrarlo. Con «reducir movimiento» o sin animaciones, se borra al momento. */
+function salirAnim(el,tipo){
+  if (!el) return;
+  let anim=true; try{ anim=ANIM_ON(); }catch(e){}
+  // (en las pruebas automáticas, que tocan cientos de botones seguidos sin esperar, se borra al momento: la animación se prueba aparte)
+  if (!anim || document.hidden || el.dataset.ya || window.__pfSinSalida){ el.remove(); return; }   // «ya»: un gesto ya la sacó de la pantalla
+  const caja = document.getElementById('pfSalen') || (()=>{ const c=document.createElement('div'); c.id='pfSalen'; document.body.appendChild(c); return c; })();
+  el.classList.add('sale'); el.setAttribute('aria-hidden','true'); el.style.pointerEvents='none';
+  // lo que sale ya no cuenta: sin acciones ni ids (así ningún $('#…') ni [data-a] encuentra la copia que se va)
+  el.querySelectorAll('[data-a],[id]').forEach(x=>{ x.removeAttribute('data-a'); x.removeAttribute('id'); });
+  while (caja.children.length>=3) caja.firstElementChild.remove();
+  if (tipo==='modal'){ const sh=el.querySelector('.sheet,.modal'); if (sh && sh.style.transform) sh.style.transition=''; }
+  caja.appendChild(el);
+  el.addEventListener('animationend', e=>{ if (e.target===el || (e.target.classList && e.target.classList.contains('sheet'))) el.remove(); });
+  // el temporizador de reserva no retiene la pantalla que se va (WeakRef): si ya se borró, no queda nada en memoria
+  const ref = typeof WeakRef==='function' ? new WeakRef(el) : {deref:()=>el};
+  setTimeout(()=>{ const x=ref.deref(); if (x) x.remove(); }, 420);
 }
 function paintLayer(el,l){
   const b=el.querySelector('.lbody'); const st=b?b.scrollTop:0;
@@ -6214,16 +6258,81 @@ function paintLayer(el,l){
 }
 function refreshTop(){ const box=$('#layers'); const i=LAYERS.length-1; if(i>=0) paintLayer(box.children[i],LAYERS[i]); renderMini(); }
 function renderModals(){
-  const box=$('#modals'); box.innerHTML='';
+  const box=$('#modals');
+  // 1.13 · las ventanas que siguen igual no se rehacen (antes, al cerrar una, la de debajo volvía a entrar con su animación);
+  // la que se cierra sale deslizándose hacia abajo
+  const vivas=new Set(MODALS.map(m=>m._el).filter(Boolean));
+  [...box.children].reverse().forEach(d=>{ if (!vivas.has(d)) salirAnim(d,'modal'); });
   MODALS.forEach((m,i)=>{
-    const d=document.createElement('div'); d.className='scrim'+(m.center?' center':'');
-    d.innerHTML=m.html; d.dataset.i=i;
+    let d=m._el;
+    if (d && d.isConnected && d.parentNode===box && m._h===m.html && (m.center?' center':'')===m._c){ d.dataset.i=i; box.appendChild(d); return; }
+    const nuevo=!d || !d.isConnected || d.parentNode!==box;
+    if (nuevo){ d=document.createElement('div'); m._el=d;
+      d.addEventListener('click',e=>{ if(e.target===d && !m.locked && Date.now()-m.t0>450) goBack(); }); }
+    d.className='scrim'+(m.center?' center':'')+(nuevo?'':' quieta'); m._c=(m.center?' center':'');
+    d.innerHTML=m.html; m._h=m.html; d.dataset.i=i;
     if (!m.t0) m.t0=Date.now();
-    d.addEventListener('click',e=>{ if(e.target===d && !m.locked && Date.now()-m.t0>450) goBack(); });
     box.appendChild(d);
   });
   startAnims();
 }
+/* 1.13 · Gestos: deslizar desde el borde izquierdo para volver (iPhone; en Android ya lo hace el sistema)
+   y deslizar hacia abajo para cerrar una hoja (los dos). Se sigue el dedo y, si se suelta pronto o poco, vuelve a su sitio. */
+(function(){
+  let g=null;
+  const noArrastra=t=>t.closest&&t.closest('input,textarea,select,[contenteditable=true],input[type=range],[data-noswipe],.exanim,canvas');
+  document.addEventListener('touchstart',e=>{
+    if (e.touches.length!==1){ g=null; return; }
+    const t=e.touches[0], tg=e.target;
+    if (noArrastra(tg)) { g=null; return; }
+    if (MODALS.length){
+      const sc=document.querySelector('#modals .scrim:last-child'), sh=sc&&sc.querySelector('.sheet'), m=MODALS[MODALS.length-1];
+      if (sh && sh.contains(tg) && !m.locked && sh.scrollTop<=0) g={k:'hoja',el:sh,x0:t.clientX,y0:t.clientY,t0:Date.now(),d:0,on:false};
+      else g=null;
+      return;
+    }
+    if (LAYERS.length && document.documentElement.classList.contains('native-ios') && t.clientX<26){
+      const box=$('#layers'), el=box.lastElementChild;
+      if (el) g={k:'capa',el,deb:box.children[box.children.length-2]||null,x0:t.clientX,y0:t.clientY,t0:Date.now(),d:0,on:false};
+      return;
+    }
+    g=null;
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if (!g) return;
+    const t=e.touches[0], dx=t.clientX-g.x0, dy=t.clientY-g.y0;
+    if (!g.on){
+      if (g.k==='hoja' && dy>8 && Math.abs(dy)>Math.abs(dx)*1.2 && g.el.scrollTop<=0) g.on=true;
+      else if (g.k==='capa' && dx>8 && Math.abs(dx)>Math.abs(dy)*1.2) g.on=true;
+      else if (Math.abs(dx)>12||Math.abs(dy)>12){ g=null; return; }
+      if (!g.on) return;
+      g.el.classList.add('arrastre'); if (g.deb) g.deb.classList.add('arrastre');
+    }
+    e.preventDefault();
+    if (g.k==='hoja'){ g.d=Math.max(0,dy); g.el.style.transform=`translateY(${g.d}px)`; }
+    else { const w=innerWidth; g.d=Math.max(0,dx); g.el.style.transform=`translateX(${g.d}px)`;
+      if (g.deb){ const f=Math.min(1,g.d/w); g.deb.style.transform=`translateX(${-24*(1-f)}%)`; g.deb.style.filter=`brightness(${.82+.18*f})`; } }
+  },{passive:false});
+  const fin=()=>{
+    if (!g||!g.on){ g=null; return; }
+    const o=g; g=null;
+    const v=o.d/Math.max(1,Date.now()-o.t0), lim=o.k==='hoja'?Math.min(130,o.el.offsetHeight*.3):innerWidth*.33;
+    o.el.classList.remove('arrastre'); if (o.deb) o.deb.classList.remove('arrastre');
+    const cerrar=o.d>lim || (v>.55 && o.d>40);
+    if (cerrar){
+      o.el.style.transition='transform .22s cubic-bezier(.32,.72,0,1)';
+      o.el.style.transform=o.k==='hoja'?'translateY(100%)':'translateX(100%)';
+      if (o.deb){ o.deb.style.transform=''; o.deb.style.filter=''; }
+      const caja=o.k==='hoja'?o.el.closest('.scrim'):o.el;
+      setTimeout(()=>{ if (caja) caja.dataset.ya='1'; if (o.k==='hoja' && caja){ caja.style.transition='opacity .15s'; caja.style.opacity='0'; } goBack(); }, 200);
+    } else {
+      o.el.style.transition=''; o.el.style.transform='';
+      if (o.deb){ o.deb.style.transform=''; o.deb.style.filter=''; }
+    }
+  };
+  document.addEventListener('touchend',fin,{passive:true});
+  document.addEventListener('touchcancel',fin,{passive:true});
+})();
 const lhdr = (title, right, backAct) => `<div class="lhdr"><button class="ibtn" data-a="${backAct||'back'}">${I('back',24)}</button><h2 class="ell">${esc(title)}</h2>${right||''}</div>`;
 
 /* ---------- Acciones ---------- */
@@ -8422,7 +8531,7 @@ function hoyCard(){
       return `<div class="row" style="gap:8px;margin-top:12px"><button class="btn pri grow" data-a="startWorkout" data-v="${nx.r.id}">${I('play',18)} Empezar</button>${pIA(nx.r)&&(rs.lvl!=='buena'||(premOK()&&(estadoDia()||{}).soft))?`<button class="btn" data-a="startSoft" data-v="${nx.r.id}">${tx('Suave','Easy')}</button>`:''}<button class="btn" data-a="hoyChange">Cambiar</button></div>
       <button class="link xs" style="margin-top:10px;display:flex;align-items:center;gap:6px" data-a="hoyMas">${avisos?`<span class="ndot" style="background:${rs.lvl==='baja'?'var(--bad)':'var(--gold)'}"></span>`:''}${HOY_MAS?tx('Ocultar detalles','Hide details'):avisos?tx(`${avisos===1?'Un detalle':avisos+' detalles'} para hoy`,`${avisos===1?'One note':avisos+' notes'} for today`,{pt:`${avisos===1?'Um detalhe':avisos+' detalhes'} para hoje`}):tx('Más opciones','More options')} ${I(HOY_MAS?'up':'down',14)}</button>${HOY_MAS?det:''}`; })()}`;
   else { let k=1; while(k<8 && !S.plan.days.includes((dow+k)%7)) k++;
-    body=`<div class="xs mut b" style="letter-spacing:1px">HOY</div><div class="b" style="font-size:20px;margin-top:2px">Día de descanso</div><div class="sm mut" style="margin-top:4px">Próximo entreno: ${k===1?'mañana':DAYS_LONG[(dow+k)%7]} · ${esc(nx.r.name)}</div>
+    body=`<div class="xs mut b" style="letter-spacing:1px">HOY</div><div class="b" style="font-size:20px;margin-top:2px">Día de descanso</div><div class="sm mut" style="margin-top:4px">${(()=>{ const d=(dow+k)%7; return k===1 ? tx('Próximo entreno: mañana','Next workout: tomorrow',{pt:'Próximo treino: amanhã'}) : tx('Próximo entreno: '+DAYS_LONG[d],'Next workout: '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d],{pt:'Próximo treino: '+['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][d]}); })()} · ${esc(nx.r.name)}</div>
     <button class="link sm" style="margin-top:10px" data-a="hoyChange">Entrenar igual hoy</button>`; }
   return `<div class="card hoy">${strip}<div style="margin-top:12px">${body}</div>${trainedToday?'':estadoLinea()}<button class="xs mut" style="margin-top:10px" data-a="openPlan">${I('edit',12).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} Editar plan semanal</button></div>`;
 }
