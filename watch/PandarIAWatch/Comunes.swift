@@ -117,3 +117,6 @@ struct BarraDeshacer: View {
         .buttonStyle(.plain)
     }
 }
+
+// Capturas automáticas: «-abajo» abre las pantallas desplazadas hasta el final
+let capturaAbajo = ProcessInfo.processInfo.arguments.contains("-abajo")

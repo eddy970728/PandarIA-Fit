@@ -16,6 +16,7 @@ struct AguaView: View {
             }
             .padding(.horizontal, 2)
         }
+        .defaultScrollAnchor(capturaAbajo ? UnitPoint.bottom : UnitPoint.top)
         .background(Color.pfFondo.ignoresSafeArea())
         .navigationTitle(L("Agua", "Water", "Água"))
         .navigationDestination(for: PasoAgua.self) { p in

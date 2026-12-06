@@ -20,6 +20,7 @@ struct AyunoView: View {
             }
             .padding(.horizontal, 2)
         }
+        .defaultScrollAnchor(capturaAbajo ? UnitPoint.bottom : UnitPoint.top)
         .background(Color.pfFondo.ignoresSafeArea())
         .navigationTitle(L("Ayuno", "Fasting", "Jejum"))
         .navigationDestination(for: PasoAyuno.self) { _ in PlanesAyunoView() }

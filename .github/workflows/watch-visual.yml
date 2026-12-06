@@ -98,6 +98,44 @@ jobs:
           foto 33-inicio-premium-en -demo -premium -en
           ESPERA=3 foto 34-borrar-serie -demo -premium -empezar -series -borrar
           foto 35-ayuno-premium-pt -demo -premium -ir ayuno -pt
+          foto 36-agua-gratis-abajo -demo -ir agua -abajo
+          foto 37-agua-premium-abajo -demo -premium -ir agua -abajo
+          foto 38-nutricion-gratis-abajo -demo -ir nutricion -abajo
+          ESPERA=3 foto 39-nutricion-deshacer-pt -demo -premium -ir nutricion -deshacerComida -pt
+          foto 40-cantidad-abajo -demo -premium -ir nutricion -cantidad -abajo
+          # reloj pequeño (40/41/42 mm): lo que más se puede cortar
+          P=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for rt,L in d.items() if 'watchOS' in rt for x in L if any(m in x['name'] for m in ('40mm','41mm','42mm'))]
+          print(c[-1]['udid'] if c else '')")
+          if [ -z "$P" ]; then
+            DT=$(xcrun simctl list devicetypes -j | python3 -c "
+          import json,sys
+          L=[x for x in json.load(sys.stdin)['devicetypes'] if 'Watch' in x['name'] and ('40mm' in x['name'] or '41mm' in x['name'])]
+          print(L[-1]['identifier'] if L else '')")
+            RT=$(xcrun simctl list runtimes -j | python3 -c "
+          import json,sys
+          L=[x for x in json.load(sys.stdin)['runtimes'] if 'watchOS' in x['name'] and x.get('isAvailable')]
+          print(L[-1]['identifier'] if L else '')")
+            [ -n "$DT" ] && [ -n "$RT" ] && P=$(xcrun simctl create Reloj40 "$DT" "$RT")
+          fi
+          if [ -n "$P" ]; then
+            xcrun simctl list devices | grep "$P"
+            xcrun simctl shutdown "$W" || true
+            W=$P; xcrun simctl boot "$W" || true; xcrun simctl bootstatus "$W" -b
+            xcrun simctl install "$W" build-reloj/Debug-watchsimulator/PandarIAWatch.app
+            foto p1-inicio -demo -premium
+            foto p2-serie -demo -premium -empezar
+            foto p3-agua -demo -premium -ir agua
+            foto p4-ayuno -demo -ir ayuno
+            foto p5-nutricion -demo -premium -ir nutricion
+            foto p6-cantidad -demo -premium -ir nutricion -cantidad
+            foto p7-descanso-pt -demo -empezar -descanso -pt
+            foto p8-ayuno-parado -demo -premium -ir ayuno -sinAyuno -en
+          else
+            echo "No hay reloj pequeño en este simulador"
+          fi
           # en el registro, en JPG y en trozos (GitHub corta las líneas muy largas)
           for f in capturas/*.png; do j=${f%.png}.jpg; sips -s format jpeg -s formatOptions 75 "$f" --out "$j" >/dev/null
             base64 -i "$j" | tr -d '\n' | fold -w 30000 | awk -v n=$(basename $j) '{print "@@IMG " n " " NR " " $0}'; done

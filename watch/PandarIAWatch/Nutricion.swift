@@ -15,6 +15,7 @@ struct NutricionView: View {
             }
             .padding(.horizontal, 2)
         }
+        .defaultScrollAnchor(capturaAbajo ? UnitPoint.bottom : UnitPoint.top)
         .background(Color.pfFondo.ignoresSafeArea())
         .navigationTitle(L("Nutrición", "Nutrition", "Nutrição"))
         .navigationDestination(for: PasoNutri.self) { p in
@@ -28,6 +29,14 @@ struct NutricionView: View {
 
     @ViewBuilder func contenido(_ n: NutriIPhone) -> some View {
         let k = tienda.kcalHoy, mac = tienda.macrosHoy
+        // al volver de apuntar, «Deshacer» queda arriba, a la vista sin girar la corona
+        if let u = tienda.ultimaComida {
+            BarraDeshacer(texto: L("Apuntado:", "Logged:", "Registrado:") + " " + u.nombre, hasta: u.t.addingTimeInterval(8), color: .pfNutricion) { tienda.deshacerComida(u.id) }
+                .task(id: u.id) {
+                    try? await Task.sleep(nanoseconds: 8_000_000_000)
+                    if tienda.ultimaComida?.id == u.id { withAnimation { tienda.ultimaComida = nil } }
+                }
+        }
         if let meta = n.meta, meta > 0 {
             ZStack {
                 Anillo(progreso: Double(k) / Double(meta), color: .pfNutricion, grosor: 8)
@@ -52,13 +61,6 @@ struct NutricionView: View {
             macro(L("Prot.", "Prot.", "Prot."), mac.p, n.metaP, Color(hex: 0xFF6B6B))
             macro(L("Carb.", "Carbs", "Carb."), mac.c, n.metaC, Color.pfDorado)
             macro(L("Grasa", "Fat", "Gord."), mac.g, n.metaG, Color.pfAgua)
-        }
-        if let u = tienda.ultimaComida {
-            BarraDeshacer(texto: L("Apuntado:", "Logged:", "Registrado:") + " " + u.nombre, hasta: u.t.addingTimeInterval(8), color: .pfNutricion) { tienda.deshacerComida(u.id) }
-                .task(id: u.id) {
-                    try? await Task.sleep(nanoseconds: 8_000_000_000)
-                    if tienda.ultimaComida?.id == u.id { withAnimation { tienda.ultimaComida = nil } }
-                }
         }
         if tienda.premium && !(n.alimentos ?? []).isEmpty {
             NavigationLink(value: PasoNutri.alimentos) {
@@ -221,6 +223,7 @@ struct CantidadView: View {
             }
             .padding(.horizontal, 2)
         }
+        .defaultScrollAnchor(capturaAbajo ? UnitPoint.bottom : UnitPoint.top)
         .navigationTitle(bebida ? L("Bebida", "Drink", "Bebida") : L("Cantidad", "Amount", "Quantidade"))
         .onAppear {
             if m.isEmpty { m = tienda.nutri?.ahora ?? "almuerzo" }
