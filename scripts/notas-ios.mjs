@@ -120,7 +120,7 @@ const estado = v => v.attributes.appVersionState || v.attributes.appStoreState |
   console.log(`Compilación ${VER} (${BUILD}) lista en App Store Connect`);
 
   // 2) «Qué probar» de TestFlight en cada idioma de TestFlight
-  let errores = 0;
+  let errores = 0, pendientes = 0;
   try {
     const locs = ((await api('GET', `/v1/apps/${A}/betaAppLocalizations?fields[betaAppLocalizations]=locale`)).data || []).map(x => x.attributes.locale);
     if (!locs.length) locs.push(app.attributes.primaryLocale || 'es-MX');
@@ -142,13 +142,14 @@ const estado = v => v.attributes.appVersionState || v.attributes.appStoreState |
         v = (await api('POST', '/v1/appStoreVersions', { data: { type: 'appStoreVersions', attributes: { platform: 'IOS', versionString: VER }, relationships: { app: { data: { type: 'apps', id: A } } } } })).data;
         console.log(`Versión ${VER} creada en la App Store (en preparación, sin enviar a revisión)`);
       } catch (e) {
+        pendientes++;
         aviso(`la versión ${VER} todavía no existe en la App Store y Apple no deja crearla ahora (normal si otra versión está en revisión). Las novedades se pondrán en la próxima subida. Detalle: ${explicar(e)}`);
         v = null;
       }
     }
     if (v) {
       const st = estado(v);
-      if (!EDITABLE.has(st)) aviso(`la versión ${VER} está en «${st}» y no se puede editar: las novedades quedan como estaban`);
+      if (!EDITABLE.has(st)) { pendientes++; aviso(`la versión ${VER} está en «${st}» y no se puede editar: las novedades quedan como estaban`); }
       else {
         const ls = (await api('GET', `/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations?fields[appStoreVersionLocalizations]=locale,whatsNew`)).data || [];
         for (const l of ls) {
@@ -164,5 +165,6 @@ const estado = v => v.attributes.appVersionState || v.attributes.appStoreState |
     }
   } catch (e) { errores++; aviso('no se pudieron poner las novedades: ' + explicar(e)); }
 
-  console.log(errores ? `Terminado con ${errores} aviso(s): la compilación está subida igual.` : 'Notas de Apple puestas.');
+  console.log(errores ? `Terminado con ${errores} aviso(s): la compilación está subida igual.`
+    : pendientes ? '«Qué probar» puesto; las novedades de la versión quedan para cuando Apple deje editarla.' : 'Notas de Apple puestas («Qué probar» y novedades).');
 })().catch(e => fallo(explicar(e)));

@@ -154,7 +154,7 @@ async function probarApple({ modo = 'normal', version = null, crearFalla = true,
   const qp = r.llamadas.filter(c => c.p.startsWith('/v1/betaBuildLocalizations'));
   t(qp.length === 2 && qp[0].m === 'PATCH' && qp[1].m === 'POST' && qp[1].b.data.attributes.locale === 'en-US', 'Apple: «Qué probar» en es-MX (editar) y en-US (crear)');
   t(/^Qué probar/.test(qp[0].b.data.attributes.whatsNew) && /^What to test/.test(qp[1].b.data.attributes.whatsNew), 'Apple: cada idioma con su texto');
-  t(/no deja crearla ahora/.test(r.out), 'Apple: avisa si la versión no se puede crear');
+  t(/no deja crearla ahora/.test(r.out) && /quedan para cuando Apple deje editarla/.test(r.out), 'Apple: avisa si la versión no se puede crear');
   t(!r.llamadas.some(c => c.p.startsWith('/v1/appStoreVersionLocalizations/')), 'Apple: no toca novedades sin versión');
 }
 {
