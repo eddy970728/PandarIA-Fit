@@ -1,0 +1,79 @@
+name: Apple Watch · capturas para la App Store
+
+# Rama apple-watch · Comprueba sin firmar ni subir nada que la app del reloj compila sola y dentro de la app de iPhone,
+# la abre en un Apple Watch simulado y deja capturas en el registro (líneas @@IMG) para revisarlas.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reloj:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar Capacitor y la gema xcodeproj
+        run: |
+          npm install
+          gem install xcodeproj --no-document --user-install >/dev/null 2>&1 || sudo gem install xcodeproj --no-document >/dev/null
+          ruby -e "require 'xcodeproj'; puts 'xcodeproj ' + Xcodeproj::VERSION"
+
+      - name: Crear proyecto iOS y añadir el reloj
+        run: |
+          node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"premium.js\"></script></body>');fs.writeFileSync('www/index.html',h);"
+          node scripts/version-play.mjs www/index.html
+          node scripts/version-ios.mjs
+          npx cap add ios --packagemanager CocoaPods || echo "pod install se repite tras ajustar el Podfile"
+          npx @capacitor/assets generate --ios --iconBackgroundColor '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a'
+          node scripts/ios-extra.mjs
+          npx cap sync ios
+          ruby scripts/watch-target.rb
+
+      - name: Compilar solo el reloj (simulador)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -target PandarIAWatch -configuration Debug -sdk watchsimulator \
+            SYMROOT=$PWD/build-reloj CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=1.13 CURRENT_PROJECT_VERSION=1 build > build-reloj.log 2>&1 \
+            || { grep -E "error:" build-reloj.log | sort -u | head -80; exit 1; }
+          tail -n 5 build-reloj.log
+          ls build-reloj/Debug-watchsimulator/PandarIAWatch.app
+          ls build-reloj/Debug-watchsimulator/PandarIAWatch.app/PlugIns/PandarIAWidgets.appex && echo "Complicaciones dentro del reloj: OK"
+
+      - name: Abrir en un Apple Watch simulado y sacar capturas
+        run: |
+          xcrun simctl list runtimes | grep -i watch
+          W=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for rt,L in d.items() if 'watchOS' in rt for x in L]
+          pref=[x for x in c if 'Series' in x['name'] and '46mm' in x['name']] or [x for x in c if 'Series' in x['name']] or c
+          print(pref[-1]['udid'])")
+          xcrun simctl boot "$W" || true
+          xcrun simctl bootstatus "$W" -b
+          xcrun simctl list devices | grep "$W"
+          xcrun simctl install "$W" build-reloj/Debug-watchsimulator/PandarIAWatch.app
+          mkdir -p capturas
+          foto(){ n=$1; shift; xcrun simctl terminate "$W" com.pandaria.fit.watchkitapp >/dev/null 2>&1 || true; sleep 1
+            xcrun simctl launch "$W" com.pandaria.fit.watchkitapp "$@" >/dev/null || echo "no abrió $n"; sleep ${ESPERA:-4}; xcrun simctl io "$W" screenshot "capturas/$n.png" >/dev/null || true; }
+          # Capturas para la App Store: Premium, reloj de 46 mm (416×496), en español, inglés y portugués
+          xcrun simctl status_bar "$W" override --time "9:41" >/dev/null 2>&1 || true
+          for L in es en pt; do
+            A=""; [ "$L" = "en" ] && A="-en"; [ "$L" = "pt" ] && A="-pt"
+            foto tienda-$L-1-inicio -demo -premium $A
+            foto tienda-$L-2-serie -demo -premium -empezar -zona $A
+            foto tienda-$L-3-descanso -demo -premium -empezar -descanso $A
+            foto tienda-$L-4-agua -demo -premium -ir agua $A
+            foto tienda-$L-5-mipandaria -demo -premium -ir mipandaria $A
+            foto tienda-$L-6-nutricion -demo -premium -ir nutricion $A
+            foto tienda-$L-7-resumen -demo -premium -resumen $A
+          done
+          # en el registro, en JPG y en trozos (GitHub corta las líneas muy largas)
+          for f in capturas/*.png; do j=${f%.png}.jpg; sips -s format jpeg -s formatOptions 92 "$f" --out "$j" >/dev/null
+            base64 -i "$j" | tr -d '\n' | fold -w 30000 | awk -v n=$(basename $j) '{print "@@IMG " n " " NR " " $0}'; done
