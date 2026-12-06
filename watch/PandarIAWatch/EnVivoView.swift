@@ -169,7 +169,7 @@ struct SerieView: View {
                     HStack(spacing: 4) {
                         Text("\(e.ej + 1)/\(e.totalEjercicios) · " + L("Serie", "Set", "Série") + " \(e.serie + 1)/\(x.series.count)" + (s.calent ? " · " + L("calent.", "warm-up", "aquec.") : ""))
                             .font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
-                        if tienda.premium && tienda.zonas != nil { ZonaPulso(salud: tienda.salud).font(.system(size: 10)) }
+                        if tienda.premium && tienda.zonas != nil { ZonaSerie(salud: tienda.salud) }
                     }
                     Text(x.nombre).font(.headline).lineLimit(2).minimumScaleFactor(0.7)
                 }
@@ -396,4 +396,10 @@ struct PulsoLinea: View {
             .font(.system(size: 11))
         }
     }
+}
+
+// En la pantalla de la serie: el pulso con su zona solo cuando hay pulso (Premium con zonas)
+struct ZonaSerie: View {
+    @ObservedObject var salud: Salud
+    var body: some View { if salud.pulso > 0 { ZonaPulso(salud: salud).font(.system(size: 10)) } }
 }

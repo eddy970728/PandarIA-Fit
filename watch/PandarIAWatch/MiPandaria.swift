@@ -266,7 +266,7 @@ struct CelebracionView: View {
             Text(r.txt).font(.system(size: 22, weight: .bold)).foregroundStyle(colorDe(r.color)).lineLimit(1).minimumScaleFactor(0.6)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.black.opacity(0.94).ignoresSafeArea())
+        .background(Color.black.ignoresSafeArea())
         .onTapGesture { withAnimation { tienda.celebracion = nil } }
         .onAppear { withAnimation(.spring(response: 0.5, dampingFraction: 0.55)) { ver = true } }
         .task { try? await Task.sleep(nanoseconds: 4_500_000_000); withAnimation { tienda.celebracion = nil } }

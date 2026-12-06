@@ -118,7 +118,8 @@ final class Tienda: ObservableObject {
         }
         if args.contains("-empezar"), let hoy = hoy {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                self.empezar(hoy)
+                // capturas: un entreno en marcha como si lo hubiera empezado el iPhone (en gratis no se empieza desde el reloj)
+                self.enCurso = EntrenoEnCurso(rutina: hoy, premium: self.premium)
                 guard let e = self.enCurso else { return }
                 e.ej = 2; e.serie = 1
                 if args.contains("-tiempo") || args.contains("-crono") { e.ej = 0; e.serie = 0 }
