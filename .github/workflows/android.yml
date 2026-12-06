@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      play:
+        description: 'Subir el AAB a Google Play (nunca a producción)'
+        type: choice
+        options: [no, interna, interna-y-cerrada]
+        default: 'no'
 
 permissions:
   contents: write
@@ -36,6 +42,13 @@ jobs:
           PARCHE=$(grep -oP "const APP_PARCHE='\K[^']*" www/index.html || true)
           echo "VER=$VER" >> $GITHUB_ENV
           echo "VNOM=$VER${PARCHE:+.$PARCHE}" >> $GITHUB_ENV
+
+      - name: Notas de Google Play (de esta versión y de 500 caracteres o menos)
+        if: github.event_name == 'workflow_dispatch' && (inputs.play == 'interna' || inputs.play == 'interna-y-cerrada')
+        run: |
+          VN=$(cat notas-tienda/version.txt | tr -d ' \r\n')
+          [ "$VN" = "$VNOM" ] || { echo "ERROR: las notas de notas-tienda/ son de la $VN y la app es la $VNOM: actualízalas antes de subir"; exit 1; }
+          node scripts/subir-play.mjs --comprobar
 
       - name: Pruebas automaticas (si fallan, no se compila la APK)
         run: |
@@ -131,6 +144,16 @@ jobs:
           unzip -l PandarIA-Fit.aab | grep -q "BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map" || { echo "ERROR: el AAB no lleva el archivo de mapeo de R8"; exit 1; }
           echo "El AAB lleva el archivo de mapeo: Google Play lo toma solo"
 
+      - name: Revisión del AAB (sin librerías nativas, sin orientación fija y con EdgeToEdge)
+        run: |
+          SO=$(unzip -l PandarIA-Fit.aab | grep -cE '\.so$' || true)
+          [ "$SO" = "0" ] || { echo "ERROR: el AAB lleva $SO librerías nativas (.so)"; unzip -l PandarIA-Fit.aab | grep -E '\.so$' | head; exit 1; }
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          if $BT/aapt2 dump xmltree --file AndroidManifest.xml PandarIA-Fit.apk | grep -q screenOrientation; then echo "ERROR: el manifiesto tiene una orientación fija"; exit 1; fi
+          N=$(unzip -p PandarIA-Fit.aab BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map | grep -c EdgeToEdge || true)
+          [ "$N" -gt 0 ] || { echo "ERROR: el mapeo no tiene EdgeToEdge (pantalla completa de Android 15)"; exit 1; }
+          echo "AAB correcto: 0 .so, sin orientación fija, EdgeToEdge en el mapeo ($N)"
+
       # Ramas de prueba (por ejemplo fase-1): la APK y el AAB quedan como artefacto descargable
       # en la pestaña Actions, sin crear una versión nueva en Releases (así la app de GitHub no avisa a nadie).
       - name: Guardar APK y AAB de prueba (solo ramas que no son main)
@@ -154,3 +177,14 @@ jobs:
           files: |
             PandarIA-Fit.apk
             PandarIA-Fit.aab
+
+      # 1.13 · Subida a Google Play: solo si se lanza a mano eligiendo «interna» o «interna-y-cerrada».
+      # El robot (cuenta de servicio) no tiene permiso de producción y el script tiene una lista cerrada de llamadas.
+      - name: Subir a Google Play (prueba interna / cerrada) con las notas
+        if: github.event_name == 'workflow_dispatch' && (inputs.play == 'interna' || inputs.play == 'interna-y-cerrada')
+        env:
+          PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          [ -n "$PLAY_JSON" ] || { echo "ERROR: falta el secreto PLAY_SERVICE_ACCOUNT_JSON"; exit 1; }
+          PISTAS=interna; [ "${{ inputs.play }}" = "interna-y-cerrada" ] && PISTAS=interna,cerrada
+          node scripts/subir-play.mjs --aab PandarIA-Fit.aab --vc ${{ github.run_number }} --nombre "${{ env.VNOM }}.${{ github.run_number }}" --pistas $PISTAS

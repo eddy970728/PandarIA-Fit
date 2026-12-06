@@ -1,0 +1,8 @@
+What to test in 1.13
+1. Apple Watch: start a routine on the iPhone and check that the watch opens by itself. Mark sets, wait for the rest timer with vibration and check heart rate and calories.
+2. With Premium: start a workout from the watch alone, without the iPhone nearby. When it reconnects, it should appear in My history only once.
+3. On the watch: water, fasting, today’s calories and the watch face complications (touch and hold the watch face › Edit).
+4. iPhone › Settings › Health › Apple Watch: watch status and options.
+5. Languages: switch the app to English and Portuguese and go through every tab, notifications, widgets and the watch. Report anything still in Spanish.
+6. Create a new routine: strength routines come with 3 sets per exercise, and 1-minute rests if your goal is losing fat.
+If something fails, take a screenshot and send it with “Contact the creator”.

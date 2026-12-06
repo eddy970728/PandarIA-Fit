@@ -16,6 +16,8 @@ jobs:
   testflight:
     runs-on: macos-26
     timeout-minutes: 75
+    outputs:
+      vnom: ${{ steps.salida.outputs.vnom }}
     env:
       TEAM_ID: B7QA53SPD9
     steps:
@@ -44,6 +46,14 @@ jobs:
         run: |
           node -e "const h=require('fs').readFileSync('www/index.html','utf8');const v=h.match(/const APP_VERSION='([^']+)'/)[1];const p=(h.match(/const APP_PARCHE='([^']*)'/)||[])[1]||'';const n=p?v+'.'+p:v;console.log('VNOM='+n.split('.').slice(0,3).join('.'))" >> $GITHUB_ENV
           cat $GITHUB_ENV | grep VNOM
+
+      - name: Notas de la App Store (de esta versión)
+        id: salida
+        run: |
+          VN=$(cat notas-tienda/version.txt | tr -d ' \r\n')
+          [ "$VN" = "$VNOM" ] || { echo "ERROR: las notas de notas-tienda/ son de la $VN y la app es la $VNOM: actualízalas antes de subir"; exit 1; }
+          node scripts/notas-ios.mjs --comprobar
+          echo "vnom=$VNOM" >> $GITHUB_OUTPUT
 
       - name: Pruebas automaticas (si fallan, no se sube)
         run: |
@@ -110,3 +120,22 @@ jobs:
       - name: Borrar la clave
         if: always()
         run: rm -rf ~/.appstoreconnect
+
+  # 1.13 · Notas en App Store Connect: «Qué probar» de TestFlight y «Novedades de esta versión».
+  # Va aparte, en Linux, porque espera a que Apple procese la compilación (10-30 min).
+  # Lista cerrada en scripts/tiendas-lista.mjs: nunca envía a revisión ni toca precios, suscripciones o usuarios.
+  notas:
+    needs: testflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Poner «Qué probar» y «Novedades»
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: node scripts/notas-ios.mjs --version ${{ needs.testflight.outputs.vnom }} --build ${{ github.run_number }} --espera-min 45

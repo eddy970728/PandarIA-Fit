@@ -1099,6 +1099,14 @@ if (fs.existsSync(COPIA07)) {
     const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./' + f, import.meta.url).pathname],{encoding:'utf8',timeout:400000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar(n, /✓ Todo correcto|✓ todo correcto|Todo bien/i.test(out) && !/✗/.test(out), out.split('\n').slice(-8).join(' | ').slice(0,600)); }
+  // 1.13 · subidas a las tiendas: lista cerrada (nada de producción, revisión ni precios), notas de cada versión y llamadas a Play y App Store Connect (servidores falsos)
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./tiendas.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:200000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('1.13: subidas a las tiendas: la lista cerrada bloquea producción, enviar a revisión, precios y testers; Play sube a interna y cerrada con notas ≤500; Apple pone «Qué probar» y «Novedades»', /Tiendas: \d+ bien, 0 mal/.test(out), out.split('\n').filter(l=>/✗|ERROR/.test(l)).join(' | ').slice(0,600));
+    const h=fs.readFileSync(new URL('../www/index.html', import.meta.url),'utf8');
+    const v=(h.match(/const APP_VERSION='([^']+)'/)||[])[1], pa=(h.match(/const APP_PARCHE='([^']*)'/)||[])[1]||'';
+    const vNotas=fs.readFileSync(new URL('../notas-tienda/version.txt', import.meta.url),'utf8').trim();
+    comprobar('1.13: las notas de las tiendas (notas-tienda/) son de la versión actual de la app', vNotas===(pa?v+'.'+pa:v), `notas ${vNotas} · app ${pa?v+'.'+pa:v}`); }
   // 1.12 · recorrido de idiomas: todas las pestañas y pantallas en es/en/pt sin errores ni textos en español en inglés o portugués
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./idiomas-recorrido.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:400000}); }catch(e){ out=String(e.stdout||e.message); }

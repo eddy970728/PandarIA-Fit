@@ -1,0 +1,46 @@
+name: Tiendas · prueba de conexión
+
+# 1.13 · Comprueba que el robot de Google Play y la clave de App Store Connect funcionan.
+# Solo lee: abre una edición de Play y la descarta, y en Apple solo consulta. No cambia nada en ninguna tienda.
+on:
+  workflow_dispatch:
+  push:   # hasta que este archivo llegue a main, se lanza al empujar cambios de las subidas a la rama
+    branches: [apple-watch]
+    paths:
+      - '.github/workflows/tiendas.yml'
+      - 'scripts/subir-play.mjs'
+      - 'scripts/notas-ios.mjs'
+      - 'scripts/tiendas-lista.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Google Play (solo lectura)
+        id: play
+        continue-on-error: true
+        env:
+          PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          [ -n "$PLAY_JSON" ] || { echo "ERROR: falta el secreto PLAY_SERVICE_ACCOUNT_JSON"; exit 1; }
+          node scripts/subir-play.mjs --probar
+      - name: App Store Connect (solo lectura)
+        id: apple
+        continue-on-error: true
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: node scripts/notas-ios.mjs --probar
+      - name: Resultado
+        run: |
+          echo "Google Play: ${{ steps.play.outcome }} · Apple: ${{ steps.apple.outcome }}"
+          [ "${{ steps.play.outcome }}" = "success" ] && [ "${{ steps.apple.outcome }}" = "success" ]

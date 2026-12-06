@@ -1,0 +1,8 @@
+Qué probar en la 1.13
+1. Apple Watch: empieza una rutina en el iPhone y comprueba que el reloj se abre solo. Marca series, espera el descanso con vibración y mira el pulso y las calorías.
+2. Con Premium: empieza un entreno solo desde el reloj, sin el iPhone cerca. Al volver a conectarlo, tiene que aparecer en Mi historial una sola vez.
+3. En el reloj: agua, ayuno, calorías del día y las complicaciones en la esfera (mantén pulsada la esfera › Editar).
+4. iPhone › Ajustes › Salud › Apple Watch: estado del reloj y sus opciones.
+5. Idiomas: cambia la app a inglés y a portugués y recorre todas las pestañas, las notificaciones, los widgets y el reloj. Avisa si ves algo en español.
+6. Crea una rutina nueva: las de fuerza traen 3 series por ejercicio, y si tu objetivo es bajar grasa, 1 minuto de descanso.
+Si algo falla, haz una captura y envíala con «Contacta al creador».

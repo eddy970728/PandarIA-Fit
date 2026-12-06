@@ -1,0 +1,15 @@
+PandarIA comes to Apple Watch
+• New Apple Watch app: your routines and today’s plan on your wrist. Mark each set, rest with vibration, live heart rate and calories, and the workout is saved to Health.
+• Also on the watch: water, fasting, today’s calories, Mi PandarIA and your recent workouts.
+• With Premium on the watch: train without your iPhone, heart rate zones, log meals, watch face complications and the full summary when you finish.
+• With Premium, your iPhone workouts are saved to Health as workouts.
+
+Also since the last version:
+• PandarIA is up to date with the science: strength routines with 3 sets per exercise (ACSM 2026) and 1-minute rests when losing fat.
+• All 396 exercise guides reviewed with sources.
+• Your workouts from Apple Watch or other apps (Strava, Mi Fitness and more) show up in My history.
+• New Liquid Glass design on iOS 26.
+• Sleep now matches what your watch measures.
+• Share card in your language, as a post or story, with a button to save it to Photos.
+• Swiping back is smoother and fasting gets a new violet color.
+• Everything in English and Portuguese, including notifications, widgets and the watch, plus many fixes.
