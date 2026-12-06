@@ -10,6 +10,9 @@ func cuando(_ t: Double) -> String {
     return L("Hace \(d) días", "\(d) days ago", "Há \(d) dias")
 }
 
+// fechas en el idioma de la app (no en el del reloj)
+var localeApp: Locale { Locale(identifier: ["en": "en_US", "pt": "pt_BR"][Idioma.actual] ?? "es_ES") }
+
 func textoSerie(_ z: [Double]) -> String {
     let kg = z.count > 0 ? z[0] : 0, reps = z.count > 1 ? Int(z[1]) : 0, seg = z.count > 2 ? Int(z[2]) : 0
     if seg > 0 { return textoTiempo(seg) }
@@ -67,7 +70,7 @@ struct UltimoView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 6) {
-                Text(cuando(u.t) + " · " + Date(timeIntervalSince1970: u.t).formatted(date: .abbreviated, time: .omitted))
+                Text(cuando(u.t) + " · " + Date(timeIntervalSince1970: u.t).formatted(.dateTime.day().month(.abbreviated).locale(localeApp)))
                     .font(.system(size: 11)).foregroundStyle(Color.pfGris).frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 4)
                 HStack(spacing: 4) {
                     cuadro("\(u.min)", "min")
