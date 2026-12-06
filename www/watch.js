@@ -191,6 +191,7 @@
     const antes = puntosHoy();
     const ses = {id: sid, relojId: o.id, reloj: true, routineId: '__int', routineName: 'Mi PandarIA · ' + mpTx(x.n), start, end, intensity: 6,
       items: Object.entries(by).map(([exId, sets]) => ({exId, note: '', sets})), prs: [], vol: 0, int: {fmt: c.fmt, rounds: null, work}, mp: {k: x.k, day: dayKey(start), ok: work >= plan * 0.8}};
+    const dr = datosReloj(o.datos); if (dr) ses.relojDatos = dr;
     S.sessions.push(ses); S.sessions.sort((p, q) => p.end - q.end); marcar(o.id); save(true);
     try{ checkAch(); }catch(e){}
     toast(T('Actividad de Mi PandarIA hecha en el Apple Watch', 'Mi PandarIA activity done on Apple Watch', 'Atividade do Mi PandarIA feita no Apple Watch'));
@@ -209,6 +210,37 @@
     if (prev){ let v0 = prev.vol; try{ if (v0 == null) v0 = sessionVolume(prev); }catch(e){} r.comp.volAntes = Math.round(v0 || 0); r.comp.minAntes = Math.round((prev.end - prev.start) / 60000); }
     return r;
   }
+  /* ---------- 1.13 · Últimos entrenos en el reloj (fase 7) ----------
+     Gratis: solo el último (nombre, cuándo y duración). Premium: los 10 últimos con detalle (decidido el 6 dic).
+     Las series van en listas cortas [kg, reps, segundos] para que quepa todo en lo que se manda al reloj. */
+  function ultimosReloj(){
+    const L = S.sessions.filter(x => x && x.end && x.start && (x.end - x.start) >= 60000).sort((a, b) => b.end - a.end);
+    const base = x => ({id: String(x.id), n: x.routineName ? trS(x.routineName) : T('Entreno', 'Workout', 'Treino'), t: Math.round(x.end / 1000), min: Math.max(1, Math.round((x.end - x.start) / 60000))});
+    if (!prem()) return L.slice(0, 1).map(base);
+    const hechas = it => (it.sets || []).filter(z => z && z.done !== false && z.t !== 'c');
+    return L.slice(0, 10).map(x => {
+      const o = base(x), its = (x.items || []).filter(it => hechas(it).length);
+      o.series = its.reduce((a, it) => a + hechas(it).length, 0);
+      let vol = x.vol; try{ if (vol == null) vol = sessionVolume(x); }catch(e){} o.vol = Math.round(vol || 0);
+      const d = x.relojDatos || {};
+      if (+d.kcal > 0) o.kcal = Math.round(d.kcal);
+      if (+d.pulso > 0) o.pulso = Math.round(d.pulso);
+      if (Array.isArray(d.zonas) && d.zonas.some(v => v > 0)) o.zonas = d.zonas.slice(0, 5).map(v => Math.round(v));
+      o.prs = (x.prs || []).slice(0, 4).map(p => { const ex = getEx(p.exId); return {n: ex ? trS(ex.n) : '', kg: +p.kg || 0, reps: +p.reps || 0, s: +p.time || 0}; }).filter(p => p.n);
+      o.ej = its.slice(0, 8).map(it => { const ex = getEx(it.exId); return {n: ex ? trS(ex.n) : '', s: hechas(it).slice(0, 6).map(z => [+z.kg || 0, +z.reps || 0, +z.time || 0])}; }).filter(e => e.n);
+      if (x.reloj) o.reloj = true;
+      return o;
+    });
+  }
+  // Pulso, calorías y zonas que midió el reloj → se guardan con el entreno (para el detalle de los últimos entrenos)
+  function datosReloj(d){ if (!d) return null; const o = {}; if (+d.kcal > 0) o.kcal = Math.round(+d.kcal); if (+d.pulso > 0) o.pulso = Math.round(+d.pulso);
+    if (Array.isArray(d.zonas) && d.zonas.some(v => +v > 0)) o.zonas = d.zonas.slice(0, 5).map(v => Math.round(+v || 0)); return Object.keys(o).length ? o : null; }
+  function sesionDatosReloj(o){
+    const t = (+o.inicio || 0) * 1000; if (!t) return;
+    const x = S.sessions.filter(y => Math.abs((y.start || 0) - t) < 5000).sort((a, b) => Math.abs(a.start - t) - Math.abs(b.start - t))[0];
+    const d = datosReloj(o); if (!x || !d) return;
+    x.relojDatos = Object.assign({}, x.relojDatos || {}, d); save(true);
+  }
   function contexto(){
     const w = WS(), rs = S.routines.filter(r => !r.archived && r.items && r.items.length);
     let hoy = null; try{ hoy = rutinaHoyPendiente(); }catch(e){}
@@ -218,6 +250,7 @@
       agua: (() => { try{ return aguaReloj(); }catch(e){ return null; } })(), ayuno: (() => { try{ return ayunoReloj(); }catch(e){ return null; } })(),
       nutricion: (() => { try{ return nutricionReloj(); }catch(e){ return null; } })(),
       mipandaria: (() => { try{ return mpReloj(); }catch(e){ return null; } })(),
+      ultimos: (() => { try{ return ultimosReloj(); }catch(e){ return []; } })(),
       prueba: typeof window.pfPuedePrueba === 'function' ? !!window.pfPuedePrueba() : true,
       zonas: (() => { const w = wsMigrar(); if (!prem() || !w.zonas) return null; const z = zonasCalc(); return {lim: z.lim, max: z.max}; })()};
   }
@@ -290,6 +323,7 @@
         // Desde el reloj se empieza sin el «¿Cómo llegas hoy?» (es opcional y no se puede contestar en la muñeca)
         window.__pfDesdeReloj = true; (typeof _startWorkout === 'function' ? _startWorkout : A.startWorkout)(o.rid); break; }
       case 'mpExtraHecho': mpExtraDesdeReloj(o); break;
+      case 'sesionDatos': sesionDatosReloj(o); break;
       case 'agua': aguaDesdeReloj(o); break;
       case 'aguaDeshacer': aguaDeshacerReloj(o); break;
       case 'diaCalor': if (prem() && !!o.on !== !!((nut().waterExtra || {})[dayKey()])) A.wCalor(); break;
@@ -318,6 +352,7 @@
     if (!items.length) return;
     const ses = {id, relojId: x.id, reloj: true, routineId: r ? r.id : (x.rid || null), routineName: r ? r.name : (x.nombre || 'Apple Watch'), start: x.inicio * 1000, end: x.fin * 1000, intensity: 6, checkin: null, items, planned: items.map(i => i.exId), prs: []};
     try{ ses.vol = sessionVolume(ses); }catch(e){ ses.vol = 0; }
+    const dr = datosReloj(x.datos); if (dr) ses.relojDatos = dr;
     S.sessions.push(ses); S.sessions.sort((p, q) => p.end - q.end); save(true);
     toast(T('Entreno del Apple Watch añadido al historial', 'Apple Watch workout added to your history', 'Treino do Apple Watch adicionado ao histórico'));
     try{ render(); }catch(e){}

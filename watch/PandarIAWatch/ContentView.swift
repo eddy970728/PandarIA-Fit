@@ -256,6 +256,7 @@ struct ProximamenteView: View {
 // Entreno: el plan de hoy destacado arriba y luego tus rutinas
 struct EntrenoView: View {
     @EnvironmentObject var tienda: Tienda
+    @State private var aviso: String?
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 6) {
@@ -268,12 +269,28 @@ struct EntrenoView: View {
                     Text(L("TUS RUTINAS", "YOUR ROUTINES", "SUAS ROTINAS")).font(.system(size: 10, weight: .bold)).foregroundStyle(Color.pfGris).kerning(0.6).padding(.leading, 4).padding(.top, 4)
                     ForEach(otras) { r in NavigationLink(value: r) { FilaRutina(r: r, destacada: false) }.buttonStyle(.plain) }
                 }
+                // 1.13 · últimos entrenos: gratis solo el último sin detalle; Premium los 10 últimos con detalle
+                if !tienda.ultimos.isEmpty {
+                    Text(L("ÚLTIMOS ENTRENOS", "RECENT WORKOUTS", "ÚLTIMOS TREINOS")).font(.system(size: 10, weight: .bold)).foregroundStyle(Color.pfGris).kerning(0.6).padding(.leading, 4).padding(.top, 4)
+                    if tienda.premium {
+                        ForEach(tienda.ultimos) { u in NavigationLink(value: u) { FilaUltimo(u: u, conDetalle: true) }.buttonStyle(.plain) }
+                    } else {
+                        if let u = tienda.ultimos.first { FilaUltimo(u: u, conDetalle: false) }
+                        FilaAccion(icono: "clock.arrow.circlepath", texto: L("Los 10 últimos, con detalle", "The last 10, in detail", "Os 10 últimos, com detalhe"),
+                                   color: .pfNaranja, bloqueada: true, valor: 0) {
+                            aviso = L("Ver tus últimos entrenos con detalle en el reloj es Premium", "Seeing your recent workouts in detail on the watch is Premium", "Ver seus últimos treinos com detalhe no relógio é Premium")
+                        }
+                    }
+                }
             }
             .padding(.horizontal, 2)
         }
+        .defaultScrollAnchor(capturaAbajo ? UnitPoint.bottom : UnitPoint.top)
         .background(Color.pfFondo.ignoresSafeArea())
         .navigationTitle(L("Entreno", "Workout", "Treino"))
         .navigationDestination(for: Rutina.self) { r in RutinaView(r: r) }
+        .navigationDestination(for: Ultimo.self) { u in UltimoView(u: u) }
+        .avisoPremium($aviso)
     }
 }
 

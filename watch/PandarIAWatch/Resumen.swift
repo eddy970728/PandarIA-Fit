@@ -80,23 +80,7 @@ struct ResumenView: View {
         }
         if let z = r.zonas, z.reduce(0, +) > 0 {
             Rotulo(t: L("Zonas de pulso", "Heart rate zones", "Zonas de frequência"))
-            let total = max(1, z.reduce(0, +))
-            VStack(spacing: 4) {
-                ForEach(Array(z.enumerated().reversed()), id: \.offset) { par in
-                    HStack(spacing: 5) {
-                        Text("Z\(par.offset + 1)").font(.system(size: 10, weight: .bold)).foregroundStyle(coloresZona[par.offset]).frame(width: 20, alignment: .leading)
-                        GeometryReader { g in
-                            ZStack(alignment: .leading) {
-                                Capsule().fill(Color.pfTarjeta2)
-                                Capsule().fill(coloresZona[par.offset]).frame(width: max(par.element > 0 ? 3 : 0, g.size.width * CGFloat(par.element / total)))
-                            }
-                        }
-                        .frame(height: 6)
-                        Text(minutos(par.element)).font(.system(size: 10)).monospacedDigit().foregroundStyle(Color.pfGris).frame(width: 34, alignment: .trailing)
-                    }
-                }
-            }
-            .tarjeta()
+            ZonasBarras(z: z)
             if r.pulsoMedio > 0 { Text(L("Pulso medio", "Average heart rate", "Frequência média") + ": \(r.pulsoMedio) " + L("lpm", "bpm", "bpm")).font(.system(size: 11)).foregroundStyle(Color.pfGris) }
         }
         if let prs = r.res?.prs, !prs.isEmpty {
@@ -122,5 +106,4 @@ struct ResumenView: View {
             }
         }
     }
-    func minutos(_ s: Double) -> String { let m = Int((s / 60).rounded()); return m < 1 && s > 0 ? "<1 min" : "\(m) min" }
 }

@@ -82,6 +82,10 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   w.eval(`A.relojTog('grandes')`); await espera(1800);
   ok('Cambiar un ajuste lo manda al reloj', R.ctx[R.ctx.length - 1].numerosGrandes === true);
   // 1.13 · aviso del candado y lo que no llega en gratis
+  // 1.13 · últimos entrenos: gratis solo el último, sin detalle
+  w.eval(`(()=>{ const r=S.routines[0], n=Date.now(); for (let i=0;i<3;i++){ S.sessions.push({id:'u'+i, routineId:r.id, routineName:r.name, start:n-(i+1)*864e5-3600e3, end:n-(i+1)*864e5, items:[{exId:r.items[0].exId, sets:[{t:'n',kg:40,reps:8,done:true}]}], prs:[], vol:320}); } save(true); })()`); await espera(4200);
+  const ug = R.ctx[R.ctx.length - 1].ultimos;
+  ok('Gratis: el reloj recibe solo el último entreno, sin detalle (nombre, cuándo y duración)', Array.isArray(ug) && ug.length === 1 && ug[0].id === 'u0' && ug[0].min === 60 && ug[0].ej === undefined && ug[0].series === undefined, JSON.stringify(ug));
   try{ w.eval(leer('www/premium.js')); }catch(e){ errs.push('premium.js ' + e.message); }
   w.eval(`S.settings.lang='es'; save();`); await espera(4200);
   const cg = R.ctx[R.ctx.length - 1];
@@ -115,6 +119,16 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   ok('Al guardar el entreno, el reloj recibe «guardado» (guarda su sesión en Salud)', R.vivo.some(x => x && x.fin === 'guardado'), JSON.stringify(R.vivo.slice(-2)));
   const fin = R.vivo.find(x => x && x.fin === 'guardado');
   ok('Premium: con «guardado» llega el resumen (puntos ganados, récords y comparación)', fin && fin.res && typeof fin.res.puntos === 'number' && Array.isArray(fin.res.prs) && fin.res.comp && fin.res.comp.min >= 0, JSON.stringify(fin && fin.res).slice(0, 200));
+  // últimos entrenos (Premium): hasta 10 con detalle, y el pulso, las calorías y las zonas que mide el reloj
+  w.eval(`(()=>{ const r=S.routines[0], n=Date.now(); for (let i=0;i<12;i++){ S.sessions.push({id:'p'+i, routineId:r.id, routineName:r.name, start:n-(i+2)*864e5-3000e3, end:n-(i+2)*864e5, items:[{exId:r.items[0].exId, sets:[{t:'c',kg:20,reps:10,done:true},{t:'n',kg:50,reps:8,done:true},{t:'n',kg:52.5,reps:6,done:true}]}], prs:[{exId:r.items[0].exId,kg:52.5,reps:6}], vol:820}); } save(true); })()`);
+  const s0start = w.eval(`S.sessions.find(x=>x.id==='p0').start`);
+  await ord({c: 'sesionDatos', inicio: s0start / 1000, kcal: 287.4, pulso: 131, zonas: [60, 300, 900, 600, 30]}); await espera(4200);
+  const up = R.ctx[R.ctx.length - 1].ultimos, u0 = up[0];
+  ok('Premium: el reloj recibe los 10 últimos entrenos', Array.isArray(up) && up.length === 10, String(up && up.length));
+  ok('Premium: cada uno con series, volumen, récords y ejercicios con sus series (sin calentamiento)', up.every(u => u.series >= 1 && Array.isArray(u.ej) && u.ej.every(e => e.s.every(z => z.length === 3)))
+    && up.some(u => u.prs && u.prs.length && u.ej[0].s.length === 2 && u.ej[0].s[0][0] === 50), JSON.stringify(up.find(u => /^p/.test(u.id))).slice(0, 220));
+  ok('Premium: el pulso, las calorías y las zonas del reloj quedan en el entreno y salen en el detalle', u0.kcal === 287 && u0.pulso === 131 && u0.zonas && u0.zonas[2] === 900, JSON.stringify(u0).slice(0, 220));
+  ok('Lo que se manda al reloj cabe holgado con los 10 entrenos (menos de 48 KB)', JSON.stringify(R.ctx[R.ctx.length - 1]).length < 48000, String(JSON.stringify(R.ctx[R.ctx.length - 1]).length));
   // zonas de pulso: Tanaka (2001) por la edad y Karvonen con pulso en reposo
   const z0 = R.ctx[R.ctx.length - 1].zonas;
   ok('Premium: zonas de pulso por la edad (Tanaka: 208 − 0,7 × 29 = 188; Z1 desde el 50 %)', z0 && z0.max === 188 && z0.lim.length === 5 && z0.lim[0] === 94 && z0.lim[4] === 169, JSON.stringify(z0));

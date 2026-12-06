@@ -119,6 +119,11 @@ jobs:
           foto 54-rutina-premium -demo -premium -ir rutina
           foto 55-mipandaria-en -demo -premium -ir mipandaria -en
           foto 56-nutricion-gratis-solo-kcal -demo -ir nutricion -abajo
+          foto 57-entreno-ultimos-gratis -demo -ir entreno -abajo
+          foto 58-entreno-ultimos-premium -demo -premium -ir entreno -abajo
+          foto 59-ultimo-detalle -demo -premium -ir entreno -ultimo
+          foto 60-ultimo-detalle-abajo -demo -premium -ir entreno -ultimo -abajo
+          foto 61-ultimo-detalle-pt -demo -premium -ir entreno -ultimo -pt
           # reloj pequeño (40/41/42 mm): lo que más se puede cortar
           P=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys
@@ -152,6 +157,7 @@ jobs:
             foto p9-mipandaria -demo -premium -ir mipandaria
             foto p10-resumen -demo -premium -resumen
             foto p11-actividad -demo -premium -actividad
+            foto p12-ultimo -demo -premium -ir entreno -ultimo
           else
             echo "No hay reloj pequeño en este simulador"
           fi

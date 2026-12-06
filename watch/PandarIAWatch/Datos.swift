@@ -22,8 +22,26 @@ struct DatosIPhone: Decodable {
     let ayuno: AyunoIPhone?
     let nutricion: NutriIPhone?
     let mipandaria: MPIPhone?
+    let ultimos: [Ultimo]?       // 1.13 · últimos entrenos: gratis 1 sin detalle; Premium 10 con detalle
     let prueba: Bool?            // ¿puede usar todavía la prueba de 3 días? (para el aviso del candado)
     let zonas: ZonasIPhone?      // Premium con las zonas encendidas: dónde empieza cada zona (lpm)
+}
+
+// 1.13 · Un entreno reciente (fase 7). Las series: [kg, reps, segundos].
+struct Ultimo: Codable, Equatable, Hashable, Identifiable {
+    struct Ej: Codable, Equatable, Hashable { let n: String; let s: [[Double]] }
+    let id: String
+    let n: String
+    let t: Double
+    let min: Int
+    var series: Int? = nil
+    var vol: Int? = nil
+    var kcal: Int? = nil
+    var pulso: Int? = nil
+    var zonas: [Double]? = nil
+    var prs: [ResIPhone.PR]? = nil
+    var ej: [Ej]? = nil
+    var reloj: Bool? = nil
 }
 
 // 1.13 · Zonas de pulso: Z1…Z5 empiezan en estos lpm (50, 60, 70, 80 y 90 % del máximo o de la reserva)

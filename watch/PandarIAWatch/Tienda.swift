@@ -46,6 +46,7 @@ final class Tienda: ObservableObject {
 
     // 1.13 · Mi PandarIA, zonas de pulso, resumen al terminar y aviso del candado
     @Published var mp: MPIPhone?
+    @Published var ultimos: [Ultimo] = []
     @Published var prueba = true                 // ¿ofrecer «Pruébalo 3 días gratis»?
     @Published var zonas: ZonasIPhone? { didSet { salud.limites = zonas?.lim; salud.avisarZona = premium && zonas != nil } }
     @Published var celebracion: MPIPhone.Rango?  // al subir de rango
@@ -108,6 +109,7 @@ final class Tienda: ObservableObject {
             if let sec = Seccion(rawValue: a) { ruta.append(sec) }
             else if let hoy = hoy { ruta.append(Seccion.entreno); if a == "rutina" { ruta.append(hoy) } }
             // capturas de los pasos de agua y nutrición
+            if a == "entreno" && args.contains("-ultimo"), let u = ultimos.first { ruta.append(u) }
             if a == "agua" && args.contains("-otraCantidad") { ruta.append(PasoAgua.otra) }
             if a == "agua" && args.contains("-bebidas") { ruta.append(PasoAgua.bebidas) }
             if a == "nutricion" && (args.contains("-apuntar") || args.contains("-cantidad")) { ruta.append(PasoNutri.alimentos) }
@@ -189,6 +191,16 @@ final class Tienda: ObservableObject {
                       retos: premium ? [.init(id: "sem", tipo: "semana", t: L("3 entrenos", "3 workouts", "3 treinos"), v: 2, meta: 3, ok: false, bono: 20),
                                         .init(id: "mes", tipo: "mes", t: L("Días con tu meta de agua", "Days with your water goal", "Dias com sua meta de água"), v: 4, meta: 15, ok: false, bono: 30),
                                         .init(id: "tem", tipo: "temporada", t: L("20 entrenos en la temporada", "20 workouts this season", "20 treinos na temporada"), v: 7, meta: 20, ok: false, bono: 50)] : nil)
+        let ahora = Date().timeIntervalSince1970
+        let ejsDemo: [Ultimo.Ej] = [.init(n: L("Press de banca", "Bench press", "Supino"), s: [[60, 8, 0], [60, 8, 0], [62.5, 6, 0]]),
+                                    .init(n: L("Sentadilla", "Squat", "Agachamento"), s: [[80, 6, 0], [80, 6, 0], [80, 5, 0]]),
+                                    .init(n: L("Plancha", "Plank", "Prancha"), s: [[0, 0, 45], [0, 0, 40]])]
+        ultimos = premium ? [
+            Ultimo(id: "d1", n: L("Cuerpo completo A", "Full body A", "Corpo inteiro A"), t: ahora - 86400 * 2, min: 52, series: 18, vol: 4250, kcal: 312, pulso: 128,
+                   zonas: [180, 640, 1020, 960, 330], prs: [.init(n: L("Press de banca", "Bench press", "Supino"), kg: 62.5, reps: 6, s: 0)], ej: ejsDemo, reloj: true),
+            Ultimo(id: "d2", n: "Mi PandarIA · " + L("Core exprés", "Express core", "Core expresso"), t: ahora - 86400 * 3, min: 7, series: 6, vol: 0, kcal: 41, pulso: 112, ej: [ejsDemo[2]]),
+            Ultimo(id: "d3", n: L("Cuerpo completo B", "Full body B", "Corpo inteiro B"), t: ahora - 86400 * 4, min: 58, series: 20, vol: 4630, ej: ejsDemo)
+        ] : [Ultimo(id: "d1", n: L("Cuerpo completo A", "Full body A", "Corpo inteiro A"), t: ahora - 86400 * 2, min: 52)]
         prueba = !args.contains("-sinPrueba")
         zonas = premium ? ZonasIPhone(lim: [94, 113, 132, 150, 169], max: 188) : nil
         if args.contains("-zona") { salud.demo(pulso: 141) }
@@ -431,9 +443,13 @@ final class Tienda: ObservableObject {
 
     // ---------- Entrenos hechos sin iPhone: historial del reloj y envío al iPhone cuando se pueda ----------
     private let clavePend = "pendientes"
+    func datosSalud() -> [String: Any] {
+        ["kcal": salud.kcal, "pulso": salud.pulsoMedio, "zonas": premium && zonas != nil ? salud.segZona : [Double]()]
+    }
     private func guardarLocal(_ e: EntrenoEnCurso, actualizar: Bool) {
         var o = e.resumenJSON(id: UUID().uuidString)
         o["actualizar"] = actualizar
+        o["datos"] = datosSalud()
         var L0 = (UserDefaults.standard.array(forKey: clavePend) as? [Data]) ?? []
         if let d = try? JSONSerialization.data(withJSONObject: o) { L0.append(d) }
         UserDefaults.standard.set(Array(L0.suffix(30)), forKey: clavePend)
@@ -485,7 +501,7 @@ final class Tienda: ObservableObject {
                                              pulsoMedio: self.salud.pulsoMedio, zonas: self.zonas != nil ? self.salud.segZona : nil, espera: id)
                 let ejs: [[String: Any]] = s.porEjercicio.map { ["ex": $0.key, "s": Int($0.value.rounded())] }
                 self.conexion.enviar(["c": "mpExtraHecho", "k": a.k, "id": id, "inicio": s.inicio.timeIntervalSince1970,
-                                      "fin": Date().timeIntervalSince1970, "work": Int(s.trabajo.rounded()), "ejercicios": ejs])
+                                      "fin": Date().timeIntervalSince1970, "work": Int(s.trabajo.rounded()), "ejercicios": ejs, "datos": self.datosSalud()])
                 if var m = self.mp, let i = m.actividades?.firstIndex(where: { $0.k == a.k }) { m.actividades?[i].hecha = true; self.mp = m }
             }
             if self.salud.activa { self.salud.terminar(guardar: guardar, nombre: nombre) }
@@ -523,6 +539,7 @@ final class Tienda: ObservableObject {
         ayuno = x.ayuno
         nutri = x.nutricion
         mp = x.mipandaria
+        ultimos = x.ultimos ?? []
         prueba = x.prueba ?? true
         zonas = x.premium ? x.zonas : nil
         if guardar, let r = x.mipandaria?.rango { comprobarRango(r) }
@@ -547,7 +564,12 @@ final class Tienda: ObservableObject {
         }
         if let f = v.fin {
             if let e = enCurso, !e.conIPhone { return }
-            if f == "guardado", let e = enCurso { var x = resumenDe(e, espera: nil); x.res = v.res; resumenFin = x }
+            if f == "guardado", let e = enCurso {
+                var x = resumenDe(e, espera: nil); x.res = v.res; resumenFin = x
+                // el pulso, las calorías y las zonas del reloj se guardan con el entreno en el iPhone (detalle de los últimos entrenos)
+                var o = datosSalud(); o["c"] = "sesionDatos"; o["inicio"] = e.inicio.timeIntervalSince1970
+                conexion.enviar(o)
+            }
             if salud.activa { salud.terminar(guardar: f == "guardado", nombre: enCurso?.rutina.nombre) }
             enCurso = nil
             return
