@@ -22,6 +22,24 @@ export function permitidaPlay(metodo, ruta, cuerpo) {
   return true;
 }
 
+// Ficha de Google Play (aprobado por Eddy el 6 dic): textos y capturas de la ficha por idioma, y nada más.
+// Solo con el flujo «ficha» lanzado a mano; nunca icono, precios, productos, detalles de la app ni pistas.
+const FICHA_IMG = '(phoneScreenshots|featureGraphic)';
+const FICHA = [
+  ['POST', /^\/edits$/],
+  ['DELETE', /^\/edits\/[\w-]+$/],
+  ['GET', /^\/edits\/[\w-]+\/listings$/],
+  ['PATCH', /^\/edits\/[\w-]+\/listings\/(es-419|en-US|pt-BR)$/],
+  ['DELETE', new RegExp('^\\/edits\\/[\\w-]+\\/listings\\/(es-419|en-US|pt-BR)\\/' + FICHA_IMG + '$')],
+  ['POST', new RegExp('^\\/edits\\/[\\w-]+\\/listings\\/(es-419|en-US|pt-BR)\\/' + FICHA_IMG + '$')],
+  ['POST', /^\/edits\/[\w-]+:commit$/],
+];
+export function permitidaFicha(metodo, ruta, cuerpo) {
+  if (!FICHA.some(([m, rx]) => m === metodo && rx.test(ruta))) return false;
+  if (metodo === 'PATCH') return Object.keys(cuerpo || {}).every(k => ['language', 'title', 'shortDescription', 'fullDescription'].includes(k));
+  return true;
+}
+
 // Lista cerrada: solo lectura y las notas. Enviar a revisión, publicar, precios, suscripciones,
 // usuarios, testers o cualquier otro cambio se paran aquí, antes de llegar a Apple.
 const ESCRITURAS = [

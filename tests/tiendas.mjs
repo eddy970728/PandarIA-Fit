@@ -7,7 +7,7 @@ import { spawn } from 'node:child_process';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { permitidaPlay, permitidaApple } from '../scripts/tiendas-lista.mjs';
+import { permitidaPlay, permitidaApple, permitidaFicha } from '../scripts/tiendas-lista.mjs';
 
 let ok = 0, mal = 0;
 const t = (c, m) => { if (c) ok++; else { mal++; console.log('  ✗ ' + m); } };
@@ -36,6 +36,14 @@ t(!permitidaApple('PATCH', '/v1/appStoreVersions/1', { data: { attributes: { ver
 t(!permitidaApple('POST', '/v1/appPriceSchedules', { data: { attributes: {} } }), 'Apple: precios bloqueados');
 t(!permitidaApple('GET', '/v1/users'), 'Apple: usuarios bloqueados');
 t(!permitidaApple('DELETE', '/v1/betaBuildLocalizations/1'), 'Apple: borrar bloqueado');
+
+t(permitidaFicha('PATCH', '/edits/a1/listings/en-US', {language: 'en-US', title: 'x', shortDescription: 'y', fullDescription: 'z'}), 'Ficha: textos permitidos');
+t(!permitidaFicha('PATCH', '/edits/a1/listings/en-US', {video: 'x'}), 'Ficha: vídeo bloqueado');
+t(permitidaFicha('POST', '/edits/a1/listings/pt-BR/phoneScreenshots') && permitidaFicha('DELETE', '/edits/a1/listings/es-419/featureGraphic'), 'Ficha: capturas y gráfico permitidos');
+t(!permitidaFicha('POST', '/edits/a1/listings/pt-BR/icon'), 'Ficha: icono bloqueado');
+t(!permitidaFicha('POST', '/edits/a1/listings/de-DE/phoneScreenshots'), 'Ficha: otros idiomas bloqueados');
+t(!permitidaFicha('PUT', '/edits/a1/tracks/production', {}) && !permitidaFicha('PATCH', '/edits/a1/details', {}), 'Ficha: pistas y detalles bloqueados');
+t(!permitidaFicha('POST', '/edits/a1/bundles'), 'Ficha: no sube AAB');
 
 // ---------- utilidades ----------
 const leerCuerpo = req => new Promise(r => { const c = []; req.on('data', d => c.push(d)); req.on('end', () => r(Buffer.concat(c))); });
@@ -116,6 +124,32 @@ async function probarPlay({ modo = 'normal', yaUsado = false, sinRevision = fals
   const escrituras = r.llamadas.filter(c => !['GET'].includes(c.m) && c.p !== '/token');
   t(r.code === 0 && /no se cambió nada/.test(r.out), 'Play: prueba de conexión termina bien\n' + r.out);
   t(escrituras.length === 2 && escrituras[0].m === 'POST' && escrituras[1].m === 'DELETE', 'Play: la prueba solo abre y descarta la edición');
+}
+
+// ---------- 2b. Ficha de Google Play ----------
+{
+  const llamadas = [];
+  const s = await servidor(async (req, cuerpo) => {
+    const u = new URL(req.url, 'http://x');
+    llamadas.push({m: req.method, p: u.pathname, q: u.search, n: cuerpo.length, ct: req.headers['content-type'], b: req.headers['content-type'] === 'application/json' ? JSON.parse(cuerpo || '{}') : null});
+    if (u.pathname === '/token') return [200, {access_token: 'tk'}];
+    if (req.method === 'POST' && u.pathname.endsWith('/edits')) return [200, {id: 'e9'}];
+    if (req.method === 'GET' && u.pathname.endsWith('/listings')) return [200, {listings: [{language: 'es-419'}]}];
+    if (u.pathname.endsWith(':commit')) return [200, {id: 'e9'}];
+    return [200, {}];
+  });
+  const url = `http://127.0.0.1:${s.address().port}`;
+  const json = JSON.stringify({client_email: 'robot@x', private_key: rsa.privateKey.export({type: 'pkcs8', format: 'pem'}), token_uri: url + '/token'});
+  const r = await correr(['scripts/ficha-play.mjs'], {PLAY_JSON: json, PLAY_API: url});
+  s.close();
+  const patch = llamadas.filter(c => c.m === 'PATCH'), subidas = llamadas.filter(c => c.p.includes('/upload/'));
+  t(r.code === 0, 'Ficha: la subida termina bien\n' + r.out);
+  t(patch.length === 3 && patch.every(c => Object.keys(c.b).sort().join() === 'fullDescription,language,shortDescription,title'), 'Ficha: textos en los 3 idiomas, solo título y descripciones');
+  t(subidas.filter(c => c.p.endsWith('/phoneScreenshots')).length === 24 && subidas.filter(c => c.p.endsWith('/featureGraphic')).length === 3, 'Ficha: 8 capturas y el gráfico por idioma');
+  t(subidas.every(c => c.ct === 'image/png' && c.n > 1000), 'Ficha: imágenes PNG enteras');
+  t(llamadas.filter(c => c.m === 'DELETE').length === 6, 'Ficha: borra las capturas y el gráfico viejos antes de subir');
+  t(/en-US: textos \(ficha nueva\)/.test(r.out) && /es-419: textos actualizados/.test(r.out), 'Ficha: crea las fichas de inglés y portugués');
+  t(llamadas.some(c => c.p.endsWith(':commit')) && !llamadas.some(c => /tracks|bundles|details/.test(c.p)), 'Ficha: confirma sin tocar pistas, AAB ni detalles');
 }
 
 // ---------- 3. App Store Connect ----------

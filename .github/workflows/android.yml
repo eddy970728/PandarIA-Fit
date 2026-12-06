@@ -6,16 +6,34 @@ on:
   workflow_dispatch:
     inputs:
       play:
-        description: 'Subir el AAB a Google Play (nunca a producción)'
+        description: 'Subir a Google Play: el AAB a prueba interna/cerrada (nunca a producción) o solo la ficha (textos y capturas)'
         type: choice
-        options: [no, interna, interna-y-cerrada]
+        options: ['no', interna, interna-y-cerrada, ficha]
         default: 'no'
 
 permissions:
   contents: write
 
 jobs:
+  # 1.13 · Solo la ficha de Play (textos y capturas en es-419, en-US y pt-BR, de tienda/play/), sin compilar.
+  # Aprobado por Eddy el 6 dic. Lista cerrada en scripts/tiendas-lista.mjs (permitidaFicha).
+  ficha:
+    if: github.event_name == 'workflow_dispatch' && inputs.play == 'ficha'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobar la ficha
+        run: node scripts/ficha-play.mjs --comprobar
+      - name: Subir la ficha a Google Play
+        env:
+          PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/ficha-play.mjs
+
   apk:
+    if: github.event_name != 'workflow_dispatch' || inputs.play != 'ficha'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
