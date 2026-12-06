@@ -244,6 +244,24 @@
   // 1.13 · compartir una imagen con el menú del sistema, encima de la tarjeta (la tarjeta no se cierra). En iPhone el menú ya
   // trae «Guardar imagen», que la guarda en Fotos; por eso ya no hay un botón «Guardar» que la dejaba en Archivos.
   window.PF_compartirImagen = (c, titulo, nombre) => shareFile(nombre || 'pandaria-fit.png', c.toDataURL('image/png').split(',')[1], true, titulo).catch(fail);
+  // 1.13 · «Guardar»: la tarjeta va a Fotos (iPhone, permiso de solo añadir) o a la galería de Android (álbum «PandarIA Fit», sin permisos)
+  const MED = P('Media');
+  if (MED) window.PF_guardarImagen = async c => {
+    const url = c.toDataURL('image/png');
+    try {
+      if (IOS) await MED.savePhoto({path: url});
+      else {
+        const busca = async () => ((await MED.getAlbums()).albums || []).find(a => a.name === 'PandarIA Fit');
+        let al = await busca(); if (!al){ await MED.createAlbum({name: 'PandarIA Fit'}); al = await busca(); }
+        await MED.savePhoto({path: url, albumIdentifier: al && al.identifier, fileName: 'pandaria-fit-' + Date.now()});
+      }
+      toast(IOS ? tx('Guardada en Fotos', 'Saved to Photos', {pt: 'Salva em Fotos'}) : tx('Guardada en la galería', 'Saved to your gallery', {pt: 'Salva na galeria'}));
+    } catch(e){
+      const m = String(e && (e.message || e));
+      if (/denied|permission|autoriz|restricted/i.test(m)) toast(tx('Sin permiso para guardar en Fotos: actívalo en Ajustes del teléfono › PandarIA Fit › Fotos', 'No permission to save to Photos: turn it on in your phone Settings › PandarIA Fit › Photos', {pt: 'Sem permissão para salvar em Fotos: ative em Ajustes do celular › PandarIA Fit › Fotos'}));
+      else toast(tx('No se pudo guardar la imagen', 'The image could not be saved', {pt: 'Não foi possível salvar a imagem'}));
+    }
+  };
   A.shareSession = (sid, fmt) => window.PF_shareSessionWeb(sid, fmt);
 
   /* ---------- 9. Notificaciones 2.0 ---------- */
