@@ -1,0 +1,3 @@
+/* PandarIA Fit · Apple Watch · textos de los permisos de Salud */
+"NSHealthShareUsageDescription" = "PandarIA Fit lee tu pulso y tus calorías durante el entreno para mostrártelos en vivo. Los datos se quedan en tus dispositivos.";
+"NSHealthUpdateUsageDescription" = "PandarIA Fit guarda tus entrenos en Salud y Fitness, con el pulso y las calorías, para que cuenten en tus anillos.";

@@ -26,6 +26,19 @@ if Dir.exist?(File.join(dest, 'Anims'))
   recursos << anims
 end
 reloj.add_resources(recursos)
+# 1.13 · Textos de los permisos de Salud en el idioma del reloj (es, en, pt-BR); antes salían siempre en español
+idiomas = Dir.glob(File.join(dest, '*.lproj')).map { |d| File.basename(d, '.lproj') }.select { |l| File.exist?(File.join(dest, "#{l}.lproj/InfoPlist.strings")) }.sort
+unless idiomas.empty?
+  vg = grupo.new_variant_group('InfoPlist.strings')
+  idiomas.each do |l|
+    r = vg.new_reference("#{l}.lproj/InfoPlist.strings")
+    r.name = l
+    r.last_known_file_type = 'text.plist.strings'
+  end
+  reloj.resources_build_phase.add_file_reference(vg, true)
+  proj.root_object.known_regions = (proj.root_object.known_regions | idiomas | ['Base'])
+  puts "Permisos del reloj traducidos: #{idiomas.join(', ')}"
+end
 
 reloj.build_configurations.each do |c|
   s = c.build_settings

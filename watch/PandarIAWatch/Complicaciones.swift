@@ -27,8 +27,10 @@ struct DatosComplicacion: Codable, Equatable {
         guard fecha > 0, !Calendar.current.isDate(Date(timeIntervalSince1970: fecha), inSameDayAs: fechaEntrada) else { return self }
         var d = self; d.aguaML = 0; d.puntos = 0; d.entrenoHecho = false; return d
     }
-    static let ejemplo = DatosComplicacion(premium: true, idioma: "es", entreno: "Cuerpo completo A", entrenoMin: 58, entrenoHecho: false, aguaML: 1250, aguaMeta: 2500,
-                                           ayunoInicio: Date().addingTimeInterval(-14 * 3600).timeIntervalSince1970, ayunoMetaH: 16, puntos: 85, puntosMax: 150, racha: 5, fecha: Date().timeIntervalSince1970)
+    // Ejemplo de la galería de esferas: en el idioma del reloj (antes salía siempre en español)
+    static var idiomaSistema: String { let l = (Locale.preferredLanguages.first ?? "es").prefix(2); return l == "en" ? "en" : (l == "pt" ? "pt" : "es") }
+    static var ejemplo: DatosComplicacion { let i = idiomaSistema; return DatosComplicacion(premium: true, idioma: i, entreno: i == "en" ? "Full body A" : (i == "pt" ? "Corpo inteiro A" : "Cuerpo completo A"), entrenoMin: 58, entrenoHecho: false, aguaML: 1250, aguaMeta: 2500,
+                                           ayunoInicio: Date().addingTimeInterval(-14 * 3600).timeIntervalSince1970, ayunoMetaH: 16, puntos: 85, puntosMax: 150, racha: 5, fecha: Date().timeIntervalSince1970) }
 }
 
 enum LlaveroComplicaciones {
@@ -207,7 +209,7 @@ struct PruebaComplicaciones: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
-                Text(d.premium ? "Complicaciones" : "Complicaciones · gratis").font(.system(size: 12, weight: .bold)).foregroundStyle(cDorado)
+                Text(d.premium ? d.t("Complicaciones", "Complications", "Complicações") : d.t("Complicaciones · gratis", "Complications · free", "Complicações · grátis")).font(.system(size: 12, weight: .bold)).foregroundStyle(cDorado)
                 HStack(spacing: 6) {
                     ForEach([TipoComp.entreno, .agua, .ayuno], id: \.self) { t in
                         VistaComplicacion(tipo: t, familia: .circular, d0: d, ahora: Date()).frame(width: 50, height: 50)

@@ -1,0 +1,3 @@
+/* PandarIA Fit · Apple Watch · textos de los permisos de Salud */
+"NSHealthShareUsageDescription" = "PandarIA Fit reads your heart rate and calories during your workout to show them live. Your data stays on your devices.";
+"NSHealthUpdateUsageDescription" = "PandarIA Fit saves your workouts to Health and Fitness, with heart rate and calories, so they count toward your rings.";

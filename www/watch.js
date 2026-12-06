@@ -39,7 +39,7 @@
   function ultimaVez(r){ const s = S.sessions.filter(x => x.routineId === r.id).sort((a, b) => b.end - a.end)[0]; if (!s) return T('Nunca', 'Never', 'Nunca');
     const d = Math.floor((Date.now() - s.end) / 864e5); return d <= 0 ? T('Hoy', 'Today', 'Hoje') : d === 1 ? T('Ayer', 'Yesterday', 'Ontem') : T(`Hace ${d} días`, `${d} days ago`, `Há ${d} dias`); }
   function rutinaReloj(r){
-    return {id: r.id, nombre: r.name, minutos: (typeof routineMinutes === 'function' ? routineMinutes(r) : 45) || 45, ultima: ultimaVez(r),
+    return {id: r.id, nombre: trS(r.name), minutos: (typeof routineMinutes === 'function' ? routineMinutes(r) : 45) || 45, ultima: ultimaVez(r),
       ejercicios: r.items.filter(it => getEx(it.exId)).map(it => { const ex = getEx(it.exId);
         return {id: it.uid || it.exId, ex: ex.custom && ex.like ? ex.like : (ex.base || ex.id), nombre: trS(ex.n), series: seriesDe(r, it), descanso: +it.rest || 60, porTiempo: ex.mode === 't'}; })};
   }
@@ -262,7 +262,7 @@
   }
   function enVivo(){
     const a = S.active; if (!a || !WS().envivo) return null;
-    return {rid: a.routineId, nombre: a.name, inicio: a.start / 1000,
+    return {rid: a.routineId, nombre: trS(a.name), inicio: a.start / 1000,
       ejercicios: a.items.filter(it => getEx(it.exId)).map(it => { const ex = getEx(it.exId), t = ex.mode === 't';
         return {id: it.uid, ex: ex.custom && ex.like ? ex.like : (ex.base || ex.id), nombre: trS(ex.n), descanso: +it.rest || 60, porTiempo: t,
           series: it.sets.map((s, i) => ({i, kg: +(s.kg ?? s.sk ?? s.tk ?? 0) || 0, reps: t ? (+(s.time ?? s.st ?? s.tt ?? 0) || 0) : (+(s.reps ?? s.sr ?? s.tr ?? 0) || 0), hecha: !!s.done, calent: s.t === 'c'}))}; }),

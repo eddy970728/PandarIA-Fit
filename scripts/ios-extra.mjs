@@ -136,4 +136,53 @@ p.save`);
   if (!ok) { try { (await import('node:fs')).unlinkSync(SW); } catch (e) {} if (sb0) writeFileSync(SB, sb0); }
   else console.log('Música: modo de fondo «audio» y plugin PandaAudio añadidos');
 }
+// 1.13 · Textos de los permisos en el idioma del iPhone (es, en, pt-BR). Antes salían siempre en español, también a quien
+// tiene el iPhone en inglés o portugués. iOS elige el idioma del teléfono (no el de la app); si no hay ninguno de los tres, inglés.
+{ const T = {
+    en: {
+      NSHealthShareUsageDescription: 'PandarIA Fit reads your steps, weight, heart rate, sleep, heart rate variability and workouts to adjust your recovery and goals and complete your history. Your data stays on your iPhone.',
+      NSHealthUpdateUsageDescription: 'PandarIA Fit saves your workouts, weight, meals and the water you drink to Health, only if you turn it on.',
+      NSCameraUsageDescription: 'The camera is used to scan food barcodes and for progress photos. Nothing leaves your iPhone.',
+      NSPhotoLibraryUsageDescription: 'To choose progress photos from your library. They are kept only inside the app.',
+      NSPhotoLibraryAddUsageDescription: 'To save your workout cards to your photo library when you ask.'
+    },
+    'pt-BR': {
+      NSHealthShareUsageDescription: 'O PandarIA Fit lê seus passos, peso, frequência cardíaca, sono, variabilidade da frequência cardíaca e treinos para ajustar sua recuperação e seus objetivos e completar seu histórico. Os dados ficam no seu iPhone.',
+      NSHealthUpdateUsageDescription: 'O PandarIA Fit salva no Saúde seus treinos, seu peso, suas refeições e a água que você bebe, só se você ativar.',
+      NSCameraUsageDescription: 'A câmera é usada para escanear o código de barras dos alimentos e para as fotos de progresso. Nada sai do seu iPhone.',
+      NSPhotoLibraryUsageDescription: 'Para escolher fotos de progresso da sua galeria. Elas ficam salvas só dentro do app.',
+      NSPhotoLibraryAddUsageDescription: 'Para salvar na sua galeria os cartões dos seus treinos quando você pedir.'
+    },
+    es: claves
+  };
+  const { mkdirSync } = await import('node:fs');
+  const q = v => v.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  for (const [l, d] of Object.entries(T)){
+    if (Object.keys(d).length !== Object.keys(claves).length) fallo('faltan textos de permisos en ' + l);
+    mkdirSync(`ios/App/App/${l}.lproj`, { recursive: true });
+    writeFileSync(`ios/App/App/${l}.lproj/InfoPlist.strings`, '/* PandarIA Fit · textos de los permisos */\n' + Object.entries(d).map(([k, v]) => `"${k}" = "${q(v)}";`).join('\n') + '\n');
+  }
+  try {
+    const { execFileSync } = await import('node:child_process');
+    try { execFileSync('ruby', ['-e', "require 'xcodeproj'"], { stdio: 'pipe' }); }
+    catch (e) { execFileSync('gem', ['install', 'xcodeproj', '--no-document', '--user-install'], { stdio: 'inherit' }); }
+    execFileSync('ruby', ['-e', `Gem.paths = { 'GEM_PATH' => [Gem.user_dir, *Gem.path].join(':') }
+require 'xcodeproj'
+p = Xcodeproj::Project.open('ios/App/App.xcodeproj')
+t = p.targets.find { |x| x.name == 'App' } or raise 'sin target App'
+g = p.main_group.find_subpath('App', false) or raise 'sin grupo App'
+unless g.children.any? { |f| f.display_name == 'InfoPlist.strings' }
+  vg = g.new_variant_group('InfoPlist.strings')
+  ${JSON.stringify(Object.keys(T))}.each do |l|
+    r = vg.new_reference("#{l}.lproj/InfoPlist.strings")
+    r.name = l
+    r.last_known_file_type = 'text.plist.strings'
+  end
+  t.resources_build_phase.add_file_reference(vg, true)
+  p.root_object.known_regions = (p.root_object.known_regions | ${JSON.stringify(Object.keys(T))} | ['Base'])
+end
+p.save`], { stdio: 'inherit' });
+    console.log('Permisos traducidos: ' + Object.keys(T).join(', '));
+  } catch (e) { fallo('no se pudieron añadir los textos traducidos de los permisos: ' + e.message); }
+}
 console.log('Proyecto iOS listo: permisos, Archivos, enlaces, iOS 15.5 y HealthKit');

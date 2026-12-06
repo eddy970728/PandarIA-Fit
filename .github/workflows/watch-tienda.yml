@@ -3,6 +3,7 @@ name: Apple Watch · capturas para la App Store
 # Rama apple-watch · Comprueba sin firmar ni subir nada que la app del reloj compila sola y dentro de la app de iPhone,
 # la abre en un Apple Watch simulado y deja capturas en el registro (líneas @@IMG) para revisarlas.
 # Se lanza al cambiar este archivo en la rama apple-watch (workflow_dispatch solo funciona si el archivo está en main)
+# 6 dic: repetidas tras corregir el idioma de los datos de prueba (salían textos en español en inglés y portugués)
 on:
   workflow_dispatch:
   push:
@@ -77,6 +78,44 @@ jobs:
             foto tienda-$L-5-mipandaria -demo -premium -ir mipandaria $A
             foto tienda-$L-6-nutricion -demo -premium -ir nutricion $A
             foto tienda-$L-7-resumen -demo -premium -resumen $A
+          done
+          # 1.13 · Revisión de idiomas: todas las pantallas del reloj en inglés y portugués, gratis y Premium (no son para la tienda)
+          for L in en pt; do
+            A="-$L"
+            foto rev-$L-01-inicio-gratis -demo $A
+            foto rev-$L-02-inicio-premium -demo -premium $A
+            foto rev-$L-03-entreno -demo -ir entreno $A
+            foto rev-$L-04-entreno-abajo -demo -ir entreno -abajo $A
+            foto rev-$L-05-rutina-gratis -demo -ir rutina $A
+            foto rev-$L-06-rutina-premium -demo -premium -ir rutina $A
+            foto rev-$L-07-ultimo -demo -premium -ir entreno -ultimo $A
+            foto rev-$L-08-serie-gratis -demo -empezar $A
+            foto rev-$L-09-hecha -demo -empezar -hecha $A
+            foto rev-$L-10-crono -demo -premium -empezar -crono $A
+            foto rev-$L-11-lista -demo -premium -empezar -lista $A
+            foto rev-$L-12-controles -demo -premium -empezar -controles $A
+            foto rev-$L-13-terminar -demo -premium -empezar -terminar $A
+            foto rev-$L-14-ficha -demo -premium -empezar -ficha $A
+            foto rev-$L-15-aviso -demo -empezar -avisoPremium $A
+            foto rev-$L-16-agua-gratis -demo -ir agua $A
+            foto rev-$L-17-agua-cantidad -demo -premium -ir agua -otraCantidad $A
+            foto rev-$L-18-bebidas -demo -premium -ir agua -bebidas $A
+            foto rev-$L-19-ayuno -demo -premium -ir ayuno $A
+            foto rev-$L-20-ayuno-gratis -demo -ir ayuno $A
+            foto rev-$L-21-ayuno-sin-configurar -demo -ir ayuno -ayunoSinConfigurar $A
+            foto rev-$L-22-nutricion-gratis -demo -ir nutricion $A
+            foto rev-$L-23-apuntar -demo -premium -ir nutricion -apuntar $A
+            foto rev-$L-24-cantidad -demo -premium -ir nutricion -cantidad $A
+            foto rev-$L-25-mipandaria-gratis -demo -ir mipandaria $A
+            foto rev-$L-26-mipandaria-abajo -demo -premium -ir mipandaria -abajo $A
+            foto rev-$L-27-mipandaria-cerrada -demo -ir mipandaria -mpCerrada $A
+            foto rev-$L-28-actividad -demo -premium -actividad $A
+            foto rev-$L-29-celebrar -demo -premium -celebrar $A
+            foto rev-$L-30-resumen-gratis -demo -resumenGratis $A
+            foto rev-$L-31-resumen-abajo -demo -premium -resumen -abajo $A
+            foto rev-$L-32-complicaciones -demo -premium -complicaciones $A
+            foto rev-$L-33-complicaciones-gratis -demo -complicaciones $A
+            foto rev-$L-34-sin-iphone -demo -sinIphone $A
           done
           # en el registro, en JPG y en trozos (GitHub corta las líneas muy largas)
           for f in capturas/*.png; do j=${f%.png}.jpg; sips -s format jpeg -s formatOptions 92 "$f" --out "$j" >/dev/null

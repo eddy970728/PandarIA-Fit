@@ -89,13 +89,16 @@ final class Tienda: ObservableObject {
         conexion.alCambiar = { [weak self] ok in self?.iphoneCerca = ok; if ok { self?.mandarPendientes() } }
         // complicaciones: tras cualquier cambio (2 s de calma) se guarda el resumen para la esfera
         vigilar = objectWillChange.debounce(for: .seconds(2), scheduler: RunLoop.main).sink { [weak self] _ in self?.actualizarComplicaciones() }
-        idioma = UserDefaults.standard.string(forKey: "idioma") ?? "es"
+        // hasta que el iPhone mande el idioma de la app, el del reloj (antes, español siempre)
+        idioma = UserDefaults.standard.string(forKey: "idioma") ?? DatosComplicacion.idiomaSistema
         premium = UserDefaults.standard.bool(forKey: "premium")
         if !args.contains("-demo") { conexion.activar() }
-        if args.contains("-demo") { cargarDemo(premium: args.contains("-premium")) }
         // Para las capturas automáticas: -ir entreno|rutina, -empezar, -hecha, -descanso, -ficha
+        // El idioma va ANTES de los datos de prueba: antes se creaban en español y las capturas en inglés y portugués salían mezcladas
         if args.contains("-en") { idioma = "en" }
         if args.contains("-pt") { idioma = "pt" }
+        Idioma.actual = idioma
+        if args.contains("-demo") { cargarDemo(premium: args.contains("-premium")) }
         if args.contains("-sinIphone") { iphoneCerca = false }
         Idioma.actual = idioma
         pendientesN = pendientes
@@ -110,9 +113,9 @@ final class Tienda: ObservableObject {
         if esDemo && args.contains("-celebrar"), let r = mp?.rango { celebracion = MPIPhone.Rango(r: r.r, nivel: r.nivel + 1, txt: r.sig, color: r.color, pct: 0, falta: 0, sig: "") }
         if esDemo && args.contains("-actividad"), let a = mp?.actividades?.first { empezarActividad(a) }
         if esDemo && (args.contains("-resumen") || args.contains("-resumenGratis")) {
-            resumenFin = ResumenFin(nombre: hoy?.nombre ?? "Cuerpo completo A", segundos: 52 * 60 + 14, series: 18, kcal: 312, pulsoMedio: 128,
+            resumenFin = ResumenFin(nombre: hoy?.nombre ?? L("Cuerpo completo A", "Full body A", "Corpo inteiro A"), segundos: 52 * 60 + 14, series: 18, kcal: 312, pulsoMedio: 128,
                                     zonas: premium ? [180, 640, 1020, 960, 330] : nil,
-                                    res: premium ? ResIPhone(para: "rutina", puntos: 40, ok: true, prs: [.init(n: L("Press de banca", "Bench press", "Supino"), kg: 62.5, reps: 8, s: 0), .init(n: L("Sentadilla", "Squat", "Agachamento"), kg: 80, reps: 6, s: 0)],
+                                    res: premium ? ResIPhone(para: "rutina", puntos: 40, ok: true, prs: [.init(n: L("Press de banca con barra", "Barbell bench press", "Supino reto com barra"), kg: 62.5, reps: 8, s: 0), .init(n: L("Sentadilla con barra", "Barbell back squat", "Agachamento livre com barra"), kg: 80, reps: 6, s: 0)],
                                                              comp: .init(vol: 4250, min: 52, volAntes: 3930, minAntes: 55)) : nil)
         }
         if let i = args.firstIndex(of: "-ir"), i + 1 < args.count {
@@ -151,19 +154,19 @@ final class Tienda: ObservableObject {
     func cargarDemo(premium: Bool) {
         self.premium = premium
         conectado = true
-        let a = Rutina(id: "a", nombre: "Cuerpo completo A", minutos: 58, ultima: "Hace 2 días", ejercicios: [
-            Ejercicio(id: "mov", ex: "mov_articular", nombre: "Movilidad articular", series: [Serie(kg: 0, reps: 300)], descanso: 10, porTiempo: true),
-            Ejercicio(id: "sen", ex: "sentadilla", nombre: "Sentadilla", series: Array(repeating: Serie(kg: 60, reps: 8), count: 3).map { var s = $0; s.id = UUID(); return s }, descanso: 90),
-            Ejercicio(id: "pb", ex: "press_banca", nombre: "Press de banca", series: Array(repeating: Serie(kg: 50, reps: 8), count: 4).map { var s = $0; s.id = UUID(); return s }, descanso: 90),
-            Ejercicio(id: "rem", ex: "remo_man", nombre: "Remo con mancuerna", series: Array(repeating: Serie(kg: 22.5, reps: 10), count: 3).map { var s = $0; s.id = UUID(); return s }, descanso: 75)
+        let a = Rutina(id: "a", nombre: L("Cuerpo completo A", "Full body A", "Corpo inteiro A"), minutos: 58, ultima: L("Hace 2 días", "2 days ago", "Há 2 dias"), ejercicios: [
+            Ejercicio(id: "mov", ex: "mov_articular", nombre: L("Movilidad articular general", "Joint mobility warm-up", "Mobilidade articular geral"), series: [Serie(kg: 0, reps: 300)], descanso: 10, porTiempo: true),
+            Ejercicio(id: "sen", ex: "sentadilla", nombre: L("Sentadilla con barra", "Barbell back squat", "Agachamento livre com barra"), series: Array(repeating: Serie(kg: 60, reps: 8), count: 3).map { var s = $0; s.id = UUID(); return s }, descanso: 90),
+            Ejercicio(id: "pb", ex: "press_banca", nombre: L("Press de banca con barra", "Barbell bench press", "Supino reto com barra"), series: Array(repeating: Serie(kg: 50, reps: 8), count: 4).map { var s = $0; s.id = UUID(); return s }, descanso: 90),
+            Ejercicio(id: "rem", ex: "remo_man", nombre: L("Remo con mancuerna a una mano", "One-arm dumbbell row", "Remada unilateral com halter"), series: Array(repeating: Serie(kg: 22.5, reps: 10), count: 3).map { var s = $0; s.id = UUID(); return s }, descanso: 75)
         ])
         hoy = a
         rutinas = [a,
-                   Rutina(id: "b", nombre: "Cuerpo completo B", minutos: 55, ultima: "Hace 3 días", ejercicios: a.ejercicios),
-                   Rutina(id: "c", nombre: "Pierna y glúteo", minutos: 50, ultima: "Hace 6 días", ejercicios: a.ejercicios)]
+                   Rutina(id: "b", nombre: L("Cuerpo completo B", "Full body B", "Corpo inteiro B"), minutos: 55, ultima: L("Hace 3 días", "3 days ago", "Há 3 dias"), ejercicios: a.ejercicios),
+                   Rutina(id: "c", nombre: L("Glúteos y piernas", "Glutes and legs", "Glúteos e pernas"), minutos: 50, ultima: L("Hace 6 días", "6 days ago", "Há 6 dias"), ejercicios: a.ejercicios)]
         resumen = Resumen(kcalQuedan: premium ? 860 : nil, kcalHoy: 1240, agua: 5, aguaObjetivo: 8, ayunoInicio: Date().addingTimeInterval(-14 * 3600 - 22 * 60), ayunoHoras: 16, puntos: 85, puntosObjetivo: 150, racha: 5)
         let args = ProcessInfo.processInfo.arguments
-        let rec: [AguaIPhone.Rec] = [.init(n: "Vaso", ml: 250), .init(n: "Botella", ml: 500)]
+        let rec: [AguaIPhone.Rec] = [.init(n: L("Vaso", "Glass", "Copo"), ml: 250), .init(n: L("Botella", "Bottle", "Garrafa"), ml: 500)]
         let bebidas: [Alim] = [
             Alim(id: "14209", n: L("Café negro", "Black coffee", "Café preto"), pors: [.init(l: L("1 taza", "1 cup", "1 xícara"), g: 240), .init(l: "100 g", g: 100)], k: 1, p: 0.1, c: 0, g: 0),
             Alim(id: "14355", n: L("Té", "Tea", "Chá"), pors: [.init(l: L("1 taza", "1 cup", "1 xícara"), g: 240), .init(l: "100 g", g: 100)], k: 1, p: 0, c: 0.3, g: 0),
@@ -203,12 +206,12 @@ final class Tienda: ObservableObject {
                                         .init(id: "mes", tipo: "mes", t: L("Días con tu meta de agua", "Days with your water goal", "Dias com sua meta de água"), v: 4, meta: 15, ok: false, bono: 30),
                                         .init(id: "tem", tipo: "temporada", t: L("20 entrenos en la temporada", "20 workouts this season", "20 treinos na temporada"), v: 7, meta: 20, ok: false, bono: 50)] : nil)
         let ahora = Date().timeIntervalSince1970
-        let ejsDemo: [Ultimo.Ej] = [.init(n: L("Press de banca", "Bench press", "Supino"), s: [[60, 8, 0], [60, 8, 0], [62.5, 6, 0]]),
-                                    .init(n: L("Sentadilla", "Squat", "Agachamento"), s: [[80, 6, 0], [80, 6, 0], [80, 5, 0]]),
+        let ejsDemo: [Ultimo.Ej] = [.init(n: L("Press de banca con barra", "Barbell bench press", "Supino reto com barra"), s: [[60, 8, 0], [60, 8, 0], [62.5, 6, 0]]),
+                                    .init(n: L("Sentadilla con barra", "Barbell back squat", "Agachamento livre com barra"), s: [[80, 6, 0], [80, 6, 0], [80, 5, 0]]),
                                     .init(n: L("Plancha", "Plank", "Prancha"), s: [[0, 0, 45], [0, 0, 40]])]
         ultimos = premium ? [
             Ultimo(id: "d1", n: L("Cuerpo completo A", "Full body A", "Corpo inteiro A"), t: ahora - 86400 * 2, min: 52, series: 18, vol: 4250, kcal: 312, pulso: 128,
-                   zonas: [180, 640, 1020, 960, 330], prs: [.init(n: L("Press de banca", "Bench press", "Supino"), kg: 62.5, reps: 6, s: 0)], ej: ejsDemo, reloj: true),
+                   zonas: [180, 640, 1020, 960, 330], prs: [.init(n: L("Press de banca con barra", "Barbell bench press", "Supino reto com barra"), kg: 62.5, reps: 6, s: 0)], ej: ejsDemo, reloj: true),
             Ultimo(id: "d2", n: "Mi PandarIA · " + L("Core exprés", "Express core", "Core expresso"), t: ahora - 86400 * 3, min: 7, series: 6, vol: 0, kcal: 41, pulso: 112, ej: [ejsDemo[2]]),
             Ultimo(id: "d3", n: L("Cuerpo completo B", "Full body B", "Corpo inteiro B"), t: ahora - 86400 * 4, min: 58, series: 20, vol: 4630, ej: ejsDemo)
         ] : [Ultimo(id: "d1", n: L("Cuerpo completo A", "Full body A", "Corpo inteiro A"), t: ahora - 86400 * 2, min: 52)]
