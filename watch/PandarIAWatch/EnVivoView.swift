@@ -9,9 +9,10 @@ struct EnVivoView: View {
     var body: some View {
         NavigationStack(path: $camino) {
             TabView(selection: $pagina) {
-                ControlesView(e: e).tag(0)
-                EjercicioView(e: e).tag(1)
-                ListaEjerciciosView(e: e, pagina: $pagina).tag(2)
+                // (capturas: «-aod» también dentro de cada página, que el TabView vuelve a leer del sistema)
+                ControlesView(e: e).modifier(ForzarAOD()).tag(0)
+                EjercicioView(e: e).modifier(ForzarAOD()).tag(1)
+                ListaEjerciciosView(e: e, pagina: $pagina).modifier(ForzarAOD()).tag(2)
             }
             .tabViewStyle(.page)
             .background(Color.black.ignoresSafeArea())
