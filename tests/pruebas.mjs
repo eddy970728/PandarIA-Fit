@@ -1107,6 +1107,11 @@ if (fs.existsSync(COPIA07)) {
     const v=(h.match(/const APP_VERSION='([^']+)'/)||[])[1], pa=(h.match(/const APP_PARCHE='([^']*)'/)||[])[1]||'';
     const vNotas=fs.readFileSync(new URL('../notas-tienda/version.txt', import.meta.url),'utf8').trim();
     comprobar('1.13: las notas de las tiendas (notas-tienda/) son de la versión actual de la app', vNotas===(pa?v+'.'+pa:v), `notas ${vNotas} · app ${pa?v+'.'+pa:v}`); }
+  // 1.13 · la política de privacidad de la app y la de la web son idénticas en los 3 idiomas (el revisor de Google las compara; causa probable del rechazo del 2 dic)
+  { const L=f=>fs.readFileSync(new URL('../'+f, import.meta.url),'utf8').replace(/\s+/g,' ').trim();
+    const pares=[['www/privacypolicy.html','docs/privacidad.html'],['www/privacypolicy-en.html','docs/privacidad-en.html'],['www/privacypolicy-pt.html','docs/privacidad-pt.html']];
+    const mal=pares.filter(([a,b])=>{ try{ return L(a)!==L(b); }catch(e){ return true; } }).map(p=>p.join(' ≠ '));
+    comprobar('1.13: política de privacidad idéntica en la app y en la web (es, en y pt)', !mal.length, mal.join(' | ')); }
   // 1.12 · recorrido de idiomas: todas las pestañas y pantallas en es/en/pt sin errores ni textos en español en inglés o portugués
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./idiomas-recorrido.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:400000}); }catch(e){ out=String(e.stdout||e.message); }
