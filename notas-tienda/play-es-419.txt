@@ -1,7 +1,5 @@
-• PandarIA al día con la ciencia: rutinas de fuerza con 3 series por ejercicio (ACSM 2026) y 1 minuto de descanso al bajar grasa.
-• Todo en inglés y portugués, con notificaciones y widgets.
-• Tarjeta para compartir en tu idioma, como post o historia.
-• Volver atrás, con la flecha o deslizando, cierra solo la pantalla anterior.
-• Los entrenos por tiempo muestran el tiempo.
+• PandarIA al día con la ciencia: rutinas de fuerza con 3 series por ejercicio (ACSM 2026), 1 minuto de descanso para bajar grasa y la proteína de las nuevas guías de EE. UU.
+• Toda la app en inglés y portugués, también las notificaciones, los widgets y los permisos.
+• Guarda en tus fotos la tarjeta para compartir.
 • El ayuno se pone violeta y las pantallas pasan más suaves.
-• Eliminar rutina tiene Cancelar y el panda ya no tapa botones.
+• Muchos arreglos pequeños.

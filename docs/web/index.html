@@ -6863,7 +6863,7 @@ function edP(){ for (let i=LAYERS.length-1;i>=0;i--) if (LAYERS[i].t==='editor')
 function edDirty(){ const p=edP(); if (p) p.dirty=true; }
 SCREENS.editor = p => {
   const r=p.draft;
-  let b=`<div class="field"><label>Nombre de la rutina</label><input class="inp" value="${esc(r.name)}" data-in="edName" maxlength="60"></div>
+  let b=`<div class="field"><label>Nombre de la rutina</label><input class="inp" value="${esc(trS(r.name))}" data-in="edName" maxlength="60"></div>
   ${premOK()?`<button class="srow card" style="padding:14px;margin-bottom:12px" data-a="edTogP"><span class="si">${I('spark',20)}</span><span class="grow"><div class="b">PandarIA ${r.pandaria?'activada':'desactivada'}</div><div class="xs mut">${r.pandaria?'Sugiere pesos y repeticiones y propone mejoras con tu progreso.':'No sugerirá cambios; verás lo que hiciste la última vez.'}</div></span><span class="toggle ${r.pandaria?'on':''}"></span></button>`:`<button class="srow card" style="padding:14px;margin-bottom:12px" data-a="pfGo" data-v="pandaria"><span class="si">${I('spark',20)}</span><span class="grow"><div class="b">PandarIA · Premium 🔒</div><div class="xs mut">Con Premium, PandarIA sugiere pesos y repeticiones y ajusta tu rutina con tu progreso. Gratis ves lo que hiciste la última vez.</div></span><span class="toggle"></span></button>`}`;
   const metChips=`<div class="field"><label>Métodos especiales</label><div class="chips"><button class="chip ${!METODOS[r.method]?'on':''}" data-a="edMethod" data-v="none">Ninguno</button>${Object.keys(METODOS).map(k=>`<button class="chip ${r.method===k?'on':''}" data-a="edMethod" data-v="${k}">${esc(metName(k))}</button>`).join('')}</div></div>${metodoCard(r,metodoEstado(p))}`;
   b+=edTipoHtml(r);

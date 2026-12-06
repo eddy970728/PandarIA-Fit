@@ -1,7 +1,5 @@
-• O PandarIA em dia com a ciência: rotinas de força com 3 séries por exercício (ACSM 2026) e 1 minuto de descanso para perder gordura.
-• Tudo em inglês e português, também as notificações e os widgets.
-• Cartão para compartilhar no seu idioma, como post ou story.
-• Voltar, com a seta ou deslizando, fecha só a tela anterior.
-• Treinos por tempo mostram o tempo.
+• O PandarIA em dia com a ciência: rotinas de força com 3 séries por exercício (ACSM 2026), 1 minuto de descanso para perder gordura e a proteína das novas diretrizes dos EUA.
+• O app inteiro em inglês e português, também as notificações, os widgets e as permissões.
+• Salve nas suas fotos o cartão para compartilhar.
 • O jejum fica violeta e as telas passam mais suaves.
-• Excluir rotina tem Cancelar e o panda não cobre mais botões.
+• Muitas pequenas correções.
