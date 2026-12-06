@@ -42,7 +42,9 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project ios/App/App.xcodeproj -target PandarIAWatch -configuration Debug -sdk watchsimulator \
-            SYMROOT=$PWD/build-reloj CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=1.13 CURRENT_PROJECT_VERSION=1 build | tail -n 30
+            SYMROOT=$PWD/build-reloj CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=1.13 CURRENT_PROJECT_VERSION=1 build > build-reloj.log 2>&1 \
+            || { grep -E "error:" build-reloj.log | sort -u | head -80; exit 1; }
+          tail -n 5 build-reloj.log
           ls build-reloj/Debug-watchsimulator/PandarIAWatch.app
 
       - name: Abrir en un Apple Watch simulado y sacar capturas
@@ -81,6 +83,21 @@ jobs:
           foto 18-inicio-pendiente -demo -premium -pendiente -en
           ESPERA=3 foto 19-aviso-premium -demo -empezar -avisoPremium
           foto 20-inicio-pt -demo -pt
+          foto 21-agua-gratis -demo -ir agua
+          foto 22-agua-premium -demo -premium -ir agua
+          foto 23-agua-otra-cantidad -demo -premium -ir agua -otraCantidad
+          foto 24-agua-bebidas -demo -premium -ir agua -bebidas
+          foto 25-ayuno-gratis -demo -ir ayuno
+          foto 26-ayuno-parado-premium -demo -premium -ir ayuno -sinAyuno
+          foto 27-ayuno-sin-configurar -demo -ir ayuno -ayunoSinConfigurar
+          foto 28-nutricion-gratis -demo -ir nutricion
+          foto 29-nutricion-premium -demo -premium -ir nutricion
+          foto 30-nutricion-apuntar -demo -premium -ir nutricion -apuntar
+          foto 31-nutricion-cantidad -demo -premium -ir nutricion -cantidad
+          ESPERA=3 foto 32-nutricion-deshacer -demo -premium -ir nutricion -deshacerComida
+          foto 33-inicio-premium-en -demo -premium -en
+          ESPERA=3 foto 34-borrar-serie -demo -premium -empezar -series -borrar
+          foto 35-ayuno-premium-pt -demo -premium -ir ayuno -pt
           # en el registro, en JPG y en trozos (GitHub corta las líneas muy largas)
           for f in capturas/*.png; do j=${f%.png}.jpg; sips -s format jpeg -s formatOptions 75 "$f" --out "$j" >/dev/null
             base64 -i "$j" | tr -d '\n' | fold -w 30000 | awk -v n=$(basename $j) '{print "@@IMG " n " " NR " " $0}'; done

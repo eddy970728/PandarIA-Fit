@@ -1,0 +1,136 @@
+import SwiftUI
+import WatchKit
+
+// 1.13 · Agua en el reloj.
+// Gratis: el anillo del día, «+ un vaso» del tamaño que tengas en el iPhone y «Deshacer».
+// Premium: otra cantidad con la corona, otras bebidas (café, té, leche…) y «Día de calor».
+enum PasoAgua: Hashable { case otra, bebidas, bebida(Alim) }
+
+struct AguaView: View {
+    @EnvironmentObject var tienda: Tienda
+    @State private var aviso: String?
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 7) {
+                if let a = tienda.agua { contenido(a) } else { SinDatos(s: .agua) }
+            }
+            .padding(.horizontal, 2)
+        }
+        .background(Color.pfFondo.ignoresSafeArea())
+        .navigationTitle(L("Agua", "Water", "Água"))
+        .navigationDestination(for: PasoAgua.self) { p in
+            switch p {
+            case .otra: OtraCantidadView()
+            case .bebidas: BebidasView()
+            case let .bebida(b): CantidadView(f: b, bebida: true)
+            }
+        }
+        .avisoPremium($aviso)
+    }
+
+    @ViewBuilder func contenido(_ a: AguaIPhone) -> some View {
+        let ml = tienda.aguaML, meta = max(a.meta, 1)
+        ZStack {
+            Anillo(progreso: ml / meta, color: .pfAgua, grosor: 8)
+            VStack(spacing: 0) {
+                Image(systemName: "drop.fill").font(.system(size: 12)).foregroundStyle(Color.pfAgua)
+                Text(textoML(ml)).font(.system(size: 22, weight: .semibold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                Text(L("de", "of", "de") + " " + textoML(a.meta)).font(.system(size: 11)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .padding(.horizontal, 12)
+        }
+        .frame(width: 100, height: 100)
+        .accessibilityElement(children: .combine)
+        if ml >= meta {
+            Label(L("¡Meta cumplida!", "Goal reached!", "Meta cumprida!"), systemImage: "checkmark.seal.fill")
+                .font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.pfAgua)
+        }
+        BotonPrincipal(texto: "\(a.vaso.n) · \(textoML(a.vaso.ml))", icono: "plus", color: .pfAgua) { tienda.tomarAgua(a.vaso.ml, nombre: a.vaso.n) }
+        if let u = tienda.ultimoAgua {
+            Button { tienda.deshacerAgua() } label: {
+                Label(L("Deshacer", "Undo", "Desfazer") + " · " + textoML(u.ml), systemImage: "arrow.uturn.backward").frame(maxWidth: .infinity).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .buttonStyle(.bordered).font(.footnote)
+        }
+        Rotulo(t: L("Más opciones", "More options", "Mais opções"))
+        FilaAccion(icono: "dial.medium", texto: L("Otra cantidad", "Other amount", "Outra quantidade"), detalle: L("Con la corona", "With the crown", "Com a coroa"),
+                   color: .pfAgua, bloqueada: !tienda.premium, valor: PasoAgua.otra) {
+            aviso = L("Elegir la cantidad desde el reloj es Premium", "Choosing the amount on the watch is Premium", "Escolher a quantidade no relógio é Premium")
+        }
+        FilaAccion(icono: "cup.and.saucer.fill", texto: L("Otras bebidas", "Other drinks", "Outras bebidas"), detalle: L("Café, té, leche…", "Coffee, tea, milk…", "Café, chá, leite…"),
+                   color: .pfAgua, bloqueada: !tienda.premium || (a.bebidas ?? []).isEmpty, valor: PasoAgua.bebidas) {
+            aviso = L("Apuntar otras bebidas desde el reloj es Premium", "Logging other drinks on the watch is Premium", "Registrar outras bebidas no relógio é Premium")
+        }
+        if tienda.premium {
+            Toggle(isOn: Binding(get: { tienda.calorHoy }, set: { tienda.diaCalor($0) })) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Label(L("Día de calor", "Hot day", "Dia de calor"), systemImage: "sun.max.fill").font(.system(size: 14, weight: .semibold))
+                    Text(L("Sube la meta de hoy", "Raises today’s goal", "Aumenta a meta de hoje")).font(.system(size: 11)).foregroundStyle(Color.pfGris)
+                }
+            }
+            .tint(.pfAgua)
+            .tarjeta()
+        } else {
+            FilaAccion(icono: "sun.max.fill", texto: L("Día de calor", "Hot day", "Dia de calor"), color: .pfAgua, bloqueada: true, valor: PasoAgua.otra) {
+                aviso = L("«Día de calor» desde el reloj es Premium", "“Hot day” on the watch is Premium", "«Dia de calor» no relógio é Premium")
+            }
+        }
+    }
+}
+
+// Premium: cantidad libre con la corona (de 25 en 25 ml) o los recipientes del iPhone
+struct OtraCantidadView: View {
+    @EnvironmentObject var tienda: Tienda
+    @Environment(\.dismiss) private var cerrar
+    @State private var ml = 300.0
+    @FocusState private var foco: Bool
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 7) {
+                VStack(spacing: 0) {
+                    Text("\(Int(ml.rounded())) ml").font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit()
+                    Text(L("Gira la corona", "Turn the crown", "Gire a coroa")).font(.system(size: 11)).foregroundStyle(Color.pfAgua)
+                }
+                .frame(maxWidth: .infinity).padding(.vertical, 8)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color.pfTarjeta2))
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.pfAgua, lineWidth: 1.5))
+                .focusable()
+                .focused($foco)
+                .digitalCrownRotation($ml, from: 25, through: 2000, by: 25, sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true)
+                if let recs = tienda.agua?.recipientes, !recs.isEmpty {
+                    HStack(spacing: 4) {
+                        ForEach(Array(recs.prefix(3)), id: \.self) { r in
+                            Button { ml = r.ml } label: { Text("\(Int(r.ml))").font(.system(size: 13, weight: .semibold)).monospacedDigit().frame(maxWidth: .infinity) }
+                                .buttonStyle(.bordered).tint(Int(ml) == Int(r.ml) ? Color.pfAgua : Color.gray)
+                                .accessibilityLabel("\(r.n) \(Int(r.ml)) ml")
+                        }
+                    }
+                }
+                BotonPrincipal(texto: L("Añadir", "Add", "Adicionar"), icono: "plus", color: .pfAgua) {
+                    tienda.tomarAgua(ml.rounded())
+                    cerrar()
+                }
+            }
+            .padding(.horizontal, 2)
+        }
+        .navigationTitle(L("Cantidad", "Amount", "Quantidade"))
+        .onAppear { ml = tienda.agua?.vaso.ml ?? 250; foco = true }
+    }
+}
+
+// Premium: otras bebidas (cuentan como agua, igual que en el iPhone)
+struct BebidasView: View {
+    @EnvironmentObject var tienda: Tienda
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 5) {
+                ForEach(tienda.agua?.bebidas ?? []) { b in
+                    NavigationLink(value: PasoAgua.bebida(b)) { FilaAlimento(f: b, color: .pfAgua) }.buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, 2)
+        }
+        .background(Color.pfFondo.ignoresSafeArea())
+        .navigationTitle(L("Bebidas", "Drinks", "Bebidas"))
+    }
+}

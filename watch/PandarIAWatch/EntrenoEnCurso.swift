@@ -156,6 +156,30 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
         WKInterfaceDevice.current().play(.click)
     }
 
+    // Borrar una serie (Premium) deja 5 s para «Deshacer»: hasta entonces solo se oculta; luego se borra de verdad
+    struct Borrando: Equatable { let ej: Int; let id: UUID; let i: Int; let hasta: Date }
+    @Published var borrando: Borrando?
+    func pedirBorrar(ej e: Int, _ i: Int) {
+        guard premium, rutina.ejercicios.indices.contains(e), rutina.ejercicios[e].series.indices.contains(i), rutina.ejercicios[e].series.count > 1 else { return }
+        confirmarBorrado()
+        let s = rutina.ejercicios[e].series[i]
+        borrando = Borrando(ej: e, id: s.id, i: s.i, hasta: Date().addingTimeInterval(5))
+        WKInterfaceDevice.current().play(.click)
+    }
+    func deshacerBorrado() { borrando = nil; WKInterfaceDevice.current().play(.click) }
+    func confirmarBorrado() {
+        guard let b = borrando else { return }
+        borrando = nil
+        guard rutina.ejercicios.indices.contains(b.ej) else { return }
+        // el iPhone puede haber mandado la rutina de nuevo (series con otro id): entonces se busca por su posición en el iPhone
+        let L0 = rutina.ejercicios[b.ej].series
+        if let i = L0.firstIndex(where: { $0.id == b.id }) ?? (b.i >= 0 ? L0.firstIndex(where: { $0.i == b.i }) : nil) { borrarSerie(ej: b.ej, i) }
+    }
+    func seOculta(_ k: Int, _ s: Serie) -> Bool {
+        guard let b = borrando, b.ej == k else { return false }
+        return s.id == b.id || (b.i >= 0 && s.i == b.i)
+    }
+
     func borrarSerie(ej e: Int, _ i: Int) {
         guard premium, rutina.ejercicios.indices.contains(e), rutina.ejercicios[e].series.indices.contains(i), rutina.ejercicios[e].series.count > 1 else { return }
         let x = rutina.ejercicios[e]
@@ -243,6 +267,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
 
     private func tic() {
         let ahora = Date()
+        if let b = borrando, ahora >= b.hasta { confirmarBorrado() }
         switch fase {
         case let .hecha(hasta) where ahora >= hasta:
             if conIPhone { colocar() } else { empezarDescanso() }
@@ -276,5 +301,22 @@ func textoKg(_ kg: Double) -> String {
     let t = kg.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(kg)) : String(format: "%.1f", kg)
     return coma ? t.replacingOccurrences(of: ".", with: ",") : t
 }
+
+// Números con separador de miles según el idioma: 1.240 (es, pt) · 1,240 (en)
+func numero(_ n: Int) -> String {
+    let sep = Idioma.actual == "en" ? "," : "."
+    let neg = n < 0, d = String(abs(n))
+    var out = ""
+    for (k, ch) in d.reversed().enumerated() { if k > 0 && k % 3 == 0 { out.append(contentsOf: sep) }; out.append(ch) }
+    return (neg ? "−" : "") + String(out.reversed())
+}
+// Decimales con coma (es, pt) o punto (en), sin ceros de sobra: 1,5 · 2 · 0,25
+func decimal(_ x: Double, _ max: Int = 2) -> String {
+    var t = String(format: "%.\(max)f", x)
+    while t.contains(".") && (t.hasSuffix("0") || t.hasSuffix(".")) { t.removeLast() }
+    return Idioma.actual == "en" ? t : t.replacingOccurrences(of: ".", with: ",")
+}
+// Agua: 750 ml · 1,25 L
+func textoML(_ ml: Double) -> String { ml < 1000 ? "\(Int(ml.rounded())) ml" : decimal(ml / 1000) + " L" }
 
 func textoTiempo(_ s: Int) -> String { String(format: "%d:%02d", max(0, s) / 60, max(0, s) % 60) }

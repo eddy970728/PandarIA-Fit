@@ -5,8 +5,9 @@ struct EnVivoView: View {
     @EnvironmentObject var tienda: Tienda
     @ObservedObject var e: EntrenoEnCurso
     @State private var pagina = 1
+    @State private var camino = NavigationPath()
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $camino) {
             TabView(selection: $pagina) {
                 ControlesView(e: e).tag(0)
                 EjercicioView(e: e).tag(1)
@@ -18,7 +19,10 @@ struct EnVivoView: View {
             .navigationDestination(isPresented: $e.verFicha) { FichaView(ejercicio: e.ejercicio) }
             .navigationDestination(for: Int.self) { i in SeriesEjercicioView(e: e, k: i) }
         }
-        .onAppear { pagina = tienda.paginaDemo }
+        .onAppear {
+            pagina = tienda.paginaDemo
+            if ProcessInfo.processInfo.arguments.contains("-series") { camino.append(1) }   // capturas: series del 2.º ejercicio
+        }
         // Terminar: lo mismo que en el iPhone
         .confirmationDialog(L("¿Terminar el entreno?", "Finish the workout?", "Terminar o treino?"), isPresented: $e.preguntarFin, titleVisibility: .visible) {
             if e.seriesHechas > 0 {
@@ -38,13 +42,16 @@ struct ControlesView: View {
     @ObservedObject var e: EntrenoEnCurso
     @State private var aviso: String?
     var body: some View {
-        VStack(spacing: 7) {
-            Text(e.rutina.nombre).font(.headline).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.8)
-            Text(e.inicio, style: .timer).font(.system(.title2, design: .rounded).monospacedDigit()).foregroundStyle(Color.pfNaranja)
+        VStack(spacing: 6) {
+            Text(e.rutina.nombre).font(.system(size: 14, weight: .semibold)).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.8)
+            Text(e.inicio, style: .timer).font(.system(size: 30, weight: .semibold, design: .rounded).monospacedDigit()).foregroundStyle(Color.pfNaranja)
+            Text("\(e.seriesHechas) " + L("de", "of", "de") + " \(e.seriesTotales) " + L("series", "sets", "séries")).font(.system(size: 11)).foregroundStyle(Color.pfGris)
             PulsoLinea(salud: tienda.salud)
-            Button(role: .destructive) { e.preguntarFin = true } label: { Label(L("Terminar", "Finish", "Terminar"), systemImage: "xmark") }
+            Button(role: .destructive) { e.preguntarFin = true } label: { Label(L("Terminar", "Finish", "Terminar"), systemImage: "xmark").frame(maxWidth: .infinity) }
+                .buttonStyle(.bordered).tint(.red)
             if e.premium {
-                Button { e.saltarEjercicio() } label: { Label(L("Saltar ejercicio", "Skip exercise", "Pular exercício"), systemImage: "forward.end.fill") }
+                Button { e.saltarEjercicio() } label: { Label(L("Saltar ejercicio", "Skip exercise", "Pular exercício"), systemImage: "forward.end.fill").frame(maxWidth: .infinity) }
+                    .buttonStyle(.bordered).tint(.pfNaranja)
             } else {
                 Button { aviso = L("Saltar o cambiar de ejercicio desde el reloj es Premium", "Skipping or changing exercises on the watch is Premium", "Pular ou trocar de exercício no relógio é Premium") } label: {
                     HStack { Label(L("Saltar ejercicio", "Skip exercise", "Pular exercício"), systemImage: "forward.end.fill").foregroundStyle(Color.pfGris); Spacer(minLength: 0); Image(systemName: "lock.fill").font(.system(size: 10)).foregroundStyle(Color.pfDorado) }
@@ -63,16 +70,18 @@ struct ListaEjerciciosView: View {
         List(Array(e.rutina.ejercicios.enumerated()), id: \.offset) { par in
             let i = par.offset, x = par.element
             NavigationLink(value: i) {
-                HStack {
+                HStack(spacing: 6) {
+                    Monigote(id: x.ex).frame(width: 28, height: 28).clipShape(RoundedRectangle(cornerRadius: 7))
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(x.nombre).font(.headline).lineLimit(2).foregroundStyle(i == e.ej ? Color.pfNaranja : .primary)
+                        Text(x.nombre).font(.system(size: 14, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.8).foregroundStyle(i == e.ej ? Color.pfNaranja : .white)
                         Text("\(x.series.filter(\.hecha).count) " + L("de", "of", "de") + " \(x.series.count) " + L("series", "sets", "séries"))
-                            .font(.caption2).foregroundStyle(.secondary)
+                            .font(.system(size: 11)).foregroundStyle(Color.pfGris)
                     }
                     Spacer(minLength: 0)
                     if x.series.allSatisfy(\.hecha) { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.pfVerde) }
                 }
             }
+            .listRowBackground(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(i == e.ej ? Color.pfNaranja.opacity(0.16) : Color.pfTarjeta))
         }
     }
 }
@@ -85,20 +94,25 @@ struct SeriesEjercicioView: View {
     var body: some View {
         let x = e.rutina.ejercicios[min(k, e.rutina.ejercicios.count - 1)]
         List {
-            ForEach(Array(x.series.enumerated()), id: \.element.id) { par in
+            ForEach(Array(x.series.enumerated()).filter { !e.seOculta(k, $0.element) }, id: \.element.id) { par in
                 let i = par.offset, s = par.element
                 Button { if e.premium { sel = i } } label: {
                     HStack {
-                        Image(systemName: s.hecha ? "checkmark.circle.fill" : "circle").foregroundStyle(s.hecha ? Color.pfVerde : .secondary)
-                        Text("\(i + 1) · " + valorSerie(x, s)).foregroundStyle(s.hecha ? .primary : .secondary)
+                        Image(systemName: s.hecha ? "checkmark.circle.fill" : "circle").foregroundStyle(s.hecha ? Color.pfVerde : Color.pfGris)
+                        Text("\(i + 1) · " + valorSerie(x, s)).foregroundStyle(s.hecha ? .white : Color.pfGris)
                         Spacer(minLength: 0)
-                        if e.premium { Image(systemName: "pencil").foregroundStyle(.secondary) }
+                        if e.premium { Image(systemName: "pencil").foregroundStyle(Color.pfGris) }
                     }
                 }
+                .listRowBackground(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.pfTarjeta))
                 .swipeActions {
                     if e.premium && s.hecha { Button(L("Deshacer", "Undo", "Desfazer")) { e.quitarHecha(ej: k, i) }.tint(.orange) }
-                    if e.premium && x.series.count > 1 { Button(L("Borrar", "Delete", "Apagar"), role: .destructive) { e.borrarSerie(ej: k, i) } }
+                    if e.premium && x.series.count > 1 { Button(L("Borrar", "Delete", "Apagar"), role: .destructive) { e.pedirBorrar(ej: k, i) } }
                 }
+            }
+            if let b = e.borrando, b.ej == k {
+                BarraDeshacer(texto: L("Serie borrada", "Set deleted", "Série apagada"), hasta: b.hasta, color: .pfNaranja) { e.deshacerBorrado() }
+                    .listRowBackground(Color.clear)
             }
             if e.premium {
                 Button { e.anadirSerie(ej: k) } label: { Label(L("Añadir serie", "Add set", "Adicionar série"), systemImage: "plus") }
@@ -235,7 +249,7 @@ struct CronoView: View {
                 }
                 .frame(width: 100, height: 100)
                 Button { e.terminarCronoYa() } label: { Label(L("Hecho", "Done", "Feito"), systemImage: "checkmark").frame(maxWidth: .infinity) }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.bordered).tint(.pfVerde)
             }
         }
     }
@@ -258,10 +272,11 @@ struct HechaView: View {
                     Label(L("Deshacer", "Undo", "Desfazer"), systemImage: "arrow.uturn.backward")
                     Spacer()
                     TimelineView(.periodic(from: .now, by: 0.25)) { c in
-                        Text("\(max(0, Int(hasta.timeIntervalSince(c.date).rounded(.up)))) s").monospacedDigit().foregroundStyle(.secondary)
+                        Text("\(max(0, Int(hasta.timeIntervalSince(c.date).rounded(.up)))) s").monospacedDigit().foregroundStyle(Color.pfGris)
                     }
                 }
             }
+            .buttonStyle(.bordered).tint(.pfNaranja)
         }
     }
 }
@@ -274,7 +289,7 @@ struct DescansoView: View {
         TimelineView(.periodic(from: .now, by: 0.25)) { ctx in
             let queda = max(0, fin.timeIntervalSince(ctx.date))
             VStack(spacing: 4) {
-                Text(L("Descanso", "Rest", "Descanso")).font(.caption2).foregroundStyle(.secondary)
+                Text(L("DESCANSO", "REST", "DESCANSO")).font(.system(size: 10, weight: .bold)).foregroundStyle(Color.pfNaranja).kerning(0.6)
                 ZStack {
                     Circle().stroke(Color.pfTarjeta2, lineWidth: 7)
                     Circle().trim(from: 0, to: CGFloat(queda / Double(max(total, 1))))
@@ -283,11 +298,12 @@ struct DescansoView: View {
                     Text(textoTiempo(Int(queda.rounded(.up)))).font(.system(size: 26, weight: .semibold, design: .rounded)).monospacedDigit()
                 }
                 .frame(width: 92, height: 92)
-                Text(e.textoSiguiente).font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+                Text(e.textoSiguiente).font(.system(size: 11)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
                 HStack(spacing: 6) {
                     Button("+30 s") { e.masTreinta() }
                     Button(L("Saltar", "Skip", "Pular")) { e.saltarDescanso() }
                 }
+                .buttonStyle(.bordered).tint(.pfNaranja)
                 .font(.footnote)
             }
         }
@@ -299,17 +315,18 @@ struct FinView: View {
     @ObservedObject var e: EntrenoEnCurso
     var body: some View {
         VStack(spacing: 6) {
-            Image(systemName: "trophy.fill").font(.system(size: 34)).foregroundStyle(Color.pfNaranja)
+            Image(systemName: "trophy.fill").font(.system(size: 34)).foregroundStyle(Color.pfDorado)
             if e.conIPhone {
                 Text(L("Todas las series hechas", "All sets done", "Todas as séries feitas")).font(.headline).multilineTextAlignment(.center)
                 Button { e.preguntarFin = true } label: { Text(L("Terminar", "Finish", "Terminar")).frame(maxWidth: .infinity) }
                     .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
-                Button { e.anadirSerie() } label: { Text(L("Añadir una serie", "Add a set", "Adicionar uma série")) }
-                    .disabled(!e.premium)
+                if e.premium {
+                    Button { e.anadirSerie() } label: { Text(L("Añadir una serie", "Add a set", "Adicionar uma série")) }.buttonStyle(.bordered)
+                }
             } else {
                 Text(L("¡Entreno terminado!", "Workout done!", "Treino concluído!")).font(.headline).multilineTextAlignment(.center)
                 Text("\(e.seriesHechas) " + L("series", "sets", "séries") + " · " + textoTiempo(Int(Date().timeIntervalSince(e.inicio)) / 60) + " h")
-                    .font(.caption2).foregroundStyle(.secondary)
+                    .font(.system(size: 11)).foregroundStyle(Color.pfGris)
                 Button { e.preguntarFin = true } label: { Text(L("Guardar", "Save", "Salvar")).frame(maxWidth: .infinity) }
                     .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
             }
@@ -363,7 +380,11 @@ struct PulsoLinea: View {
     @ObservedObject var salud: Salud
     var body: some View {
         if salud.activa && salud.pulso > 0 {
-            Label("\(salud.pulso) " + L("lpm", "bpm", "bpm") + " · \(salud.kcal) kcal", systemImage: "heart.fill").font(.caption2).foregroundStyle(.secondary)
+            HStack(spacing: 4) {
+                Image(systemName: "heart.fill").foregroundStyle(.red)
+                Text("\(salud.pulso) " + L("lpm", "bpm", "bpm") + " · \(numero(salud.kcal)) kcal").foregroundStyle(Color.pfGris)
+            }
+            .font(.system(size: 11))
         }
     }
 }

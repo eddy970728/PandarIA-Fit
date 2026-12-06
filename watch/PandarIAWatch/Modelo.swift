@@ -29,6 +29,7 @@ struct Rutina: Identifiable, Codable, Equatable {
 
 struct Resumen: Codable, Equatable {
     var kcalQuedan: Int?
+    var kcalHoy: Int? = nil
     var agua: Int
     var aguaObjetivo: Int
     var ayunoInicio: Date?
@@ -53,7 +54,7 @@ enum Seccion: String, CaseIterable, Identifiable, Codable {
     var simbolo: String {
         switch self {
         case .entreno: return "dumbbell.fill"
-        case .nutricion: return "leaf.fill"
+        case .nutricion: return "fork.knife"
         case .agua: return "drop.fill"
         case .ayuno: return "clock.fill"
         case .mipandaria: return "trophy.fill"

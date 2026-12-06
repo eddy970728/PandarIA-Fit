@@ -162,6 +162,9 @@ struct InicioView: View {
         .navigationDestination(for: Seccion.self) { s in
             switch s {
             case .entreno: EntrenoView()
+            case .agua: AguaView()
+            case .ayuno: AyunoView()
+            case .nutricion: NutricionView()
             default: ProximamenteView(seccion: s)
             }
         }

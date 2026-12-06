@@ -17,7 +17,33 @@ final class Tienda: ObservableObject {
     @Published var conectando: Rutina?
     var paginaDemo = 1
     @Published var iphoneCerca = true     // estado discreto en el inicio
-    @Published var pendientesN = 0        // entrenos hechos sin iPhone esperando a sincronizar   // «Empezar» en el reloj: esperando a que el iPhone conteste
+    @Published var pendientesN = 0        // entrenos hechos sin iPhone esperando a sincronizar
+
+    // 1.13 · Agua, ayuno y nutrición. Lo que se toca en el reloj se ve al momento (cambios «locales») y se manda al iPhone,
+    // que es quien guarda; cuando el iPhone confirma (su id aparece en «hechos») el cambio local se retira.
+    @Published var agua: AguaIPhone?
+    @Published var ayuno: AyunoIPhone?
+    @Published var nutri: NutriIPhone?
+    struct Op: Codable, Equatable {
+        var id: String
+        var ml: Double = 0            // agua (o el agua que aporta una bebida)
+        var kcal: Double = 0
+        var p: Double = 0, c: Double = 0, g: Double = 0
+        var m: String = ""            // comida del día
+        var nombre: String = ""
+        var t: Date
+        var deshecha = false
+        var vista = false             // el iPhone ya la confirmó alguna vez
+    }
+    struct AyunoLocal: Codable, Equatable { var empezar: Bool; var t: Date; var metaH: Double }
+    @Published var opsAgua: [Op] = [] { didSet { guardarOps() } }
+    @Published var opsComida: [Op] = [] { didSet { guardarOps() } }
+    @Published var ayunoLocal: AyunoLocal? { didSet { guardarOps() } }
+    @Published var planLocal: String? { didSet { guardarOps() } }
+    @Published var calorLocal: Bool? { didSet { guardarOps() } }
+    @Published var ultimaComida: Op?       // para «Deshacer» unos segundos después de apuntar
+    private var planLocalT = Date.distantPast, calorLocalT = Date.distantPast
+    func nuevoId(_ p: String) -> String { p + String(UUID().uuidString.prefix(10)) }
 
     func t(_ es: String, _ en: String, _ pt: String) -> String { L(es, en, pt) }
 
@@ -42,14 +68,24 @@ final class Tienda: ObservableObject {
         if args.contains("-en") { idioma = "en" }
         if args.contains("-pt") { idioma = "pt" }
         if args.contains("-sinIphone") { iphoneCerca = false }
-        if args.contains("-pendiente") { pendientesN = 1 }
         Idioma.actual = idioma
         pendientesN = pendientes
+        if args.contains("-pendiente") { pendientesN = 1 }   // después de leer los guardados (antes se pisaba)
+        if !args.contains("-demo") { cargarOps() }
         // las rutinas del último contacto con el iPhone se guardan: así Premium puede entrenar sin el iPhone cerca
         if !args.contains("-demo"), let d = UserDefaults.standard.data(forKey: "datos") { aplicarDatos(d, guardar: false) }
-        if let i = args.firstIndex(of: "-ir"), i + 1 < args.count, let hoy = hoy {
-            ruta.append(Seccion.entreno)
-            if args[i + 1] == "rutina" { ruta.append(hoy) }
+        if let i = args.firstIndex(of: "-ir"), i + 1 < args.count {
+            let a = args[i + 1]
+            if let sec = Seccion(rawValue: a) { ruta.append(sec) }
+            else if let hoy = hoy { ruta.append(Seccion.entreno); if a == "rutina" { ruta.append(hoy) } }
+            // capturas de los pasos de agua y nutrición
+            if a == "agua" && args.contains("-otraCantidad") { ruta.append(PasoAgua.otra) }
+            if a == "agua" && args.contains("-bebidas") { ruta.append(PasoAgua.bebidas) }
+            if a == "nutricion" && (args.contains("-apuntar") || args.contains("-cantidad")) { ruta.append(PasoNutri.alimentos) }
+            if a == "nutricion" && args.contains("-cantidad"), let f = nutri?.alimentos?.first { ruta.append(PasoNutri.cantidad(f)) }
+            if a == "nutricion" && args.contains("-deshacerComida"), let f = nutri?.alimentos?.first {
+                apuntar(f, por: f.pors.first?.l ?? "100 g", q: 1, gr: f.pors.first?.g ?? 100, m: nutri?.ahora ?? "almuerzo")
+            }
         }
         if args.contains("-empezar"), let hoy = hoy {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
@@ -63,6 +99,7 @@ final class Tienda: ObservableObject {
                 if args.contains("-hecha") || args.contains("-descanso") { e.serieHecha() }
                 if args.contains("-descanso") { e.empezarDescanso() }
                 if args.contains("-ficha") { e.verFicha = true }
+                if args.contains("-borrar") { e.pedirBorrar(ej: 1, 1) }
             }
         }
     }
@@ -80,20 +117,214 @@ final class Tienda: ObservableObject {
         rutinas = [a,
                    Rutina(id: "b", nombre: "Cuerpo completo B", minutos: 55, ultima: "Hace 3 días", ejercicios: a.ejercicios),
                    Rutina(id: "c", nombre: "Pierna y glúteo", minutos: 50, ultima: "Hace 6 días", ejercicios: a.ejercicios)]
-        resumen = Resumen(kcalQuedan: 1240, agua: 5, aguaObjetivo: 8, ayunoInicio: Date().addingTimeInterval(-14 * 3600 - 22 * 60), ayunoHoras: 16, puntos: 85, puntosObjetivo: 150, racha: 5)
+        resumen = Resumen(kcalQuedan: premium ? 860 : nil, kcalHoy: 1240, agua: 5, aguaObjetivo: 8, ayunoInicio: Date().addingTimeInterval(-14 * 3600 - 22 * 60), ayunoHoras: 16, puntos: 85, puntosObjetivo: 150, racha: 5)
+        let args = ProcessInfo.processInfo.arguments
+        let rec: [AguaIPhone.Rec] = [.init(n: "Vaso", ml: 250), .init(n: "Botella", ml: 500)]
+        let bebidas: [Alim] = [
+            Alim(id: "14209", n: L("Café negro", "Black coffee", "Café preto"), pors: [.init(l: L("1 taza", "1 cup", "1 xícara"), g: 240), .init(l: "100 g", g: 100)], k: 1, p: 0.1, c: 0, g: 0),
+            Alim(id: "14355", n: L("Té", "Tea", "Chá"), pors: [.init(l: L("1 taza", "1 cup", "1 xícara"), g: 240), .init(l: "100 g", g: 100)], k: 1, p: 0, c: 0.3, g: 0),
+            Alim(id: "01077", n: L("Leche entera", "Whole milk", "Leite integral"), pors: [.init(l: L("1 vaso", "1 glass", "1 copo"), g: 244), .init(l: "100 g", g: 100)], k: 61, p: 3.2, c: 4.8, g: 3.3),
+            Alim(id: "09206", n: L("Jugo de naranja natural", "Fresh orange juice", "Suco de laranja natural"), pors: [.init(l: L("1 vaso", "1 glass", "1 copo"), g: 248), .init(l: "100 g", g: 100)], k: 45, p: 0.7, c: 10.4, g: 0.2)]
+        agua = AguaIPhone(ml: 1250, meta: 2500, vaso: rec[0], recipientes: rec, calor: false, hechos: [], bebidas: premium ? bebidas : nil)
+        let planes: [AyunoIPhone.Plan] = [.init(k: "libre", n: L("Libre", "Free", "Livre"), h: 0), .init(k: "12:12", n: "12:12", h: 12), .init(k: "14:10", n: "14:10", h: 14), .init(k: "16:8", n: "16:8", h: 16), .init(k: "18:6", n: "18:6", h: 18)]
+        ayuno = AyunoIPhone(puede: !args.contains("-ayunoSinConfigurar"), plan: "16:8", planN: "16:8",
+                            inicio: args.contains("-sinAyuno") || args.contains("-ayunoSinConfigurar") ? nil : Date().addingTimeInterval(-14 * 3600 - 22 * 60).timeIntervalSince1970, metaH: 16, planes: planes)
+        let alim: [Alim] = [
+            Alim(id: "09040", n: L("Banana", "Banana", "Banana"), pors: [.init(l: L("1 unidad", "1 unit", "1 unidade"), g: 118), .init(l: "100 g", g: 100)], k: 89, p: 1.1, c: 22.8, g: 0.3),
+            Alim(id: "01123", n: L("Huevo", "Egg", "Ovo"), pors: [.init(l: L("1 unidad", "1 unit", "1 unidade"), g: 50), .init(l: "100 g", g: 100)], k: 143, p: 12.6, c: 0.7, g: 9.5),
+            Alim(id: "08121", n: L("Avena", "Oats", "Aveia"), pors: [.init(l: L("1/2 taza", "1/2 cup", "1/2 xícara"), g: 40), .init(l: "100 g", g: 100)], k: 379, p: 13.2, c: 67.7, g: 6.5),
+            Alim(id: "05062", n: L("Pechuga de pollo", "Chicken breast", "Peito de frango"), pors: [.init(l: L("1 filete", "1 fillet", "1 filé"), g: 120), .init(l: "100 g", g: 100)], k: 165, p: 31, c: 0, g: 3.6),
+            Alim(id: "20044", n: L("Arroz blanco cocido", "Cooked white rice", "Arroz branco cozido"), pors: [.init(l: L("1 taza", "1 cup", "1 xícara"), g: 158), .init(l: "100 g", g: 100)], k: 130, p: 2.7, c: 28.2, g: 0.3),
+            Alim(id: "01256", n: L("Yogur griego", "Greek yogurt", "Iogurte grego"), pors: [.init(l: L("1 pote", "1 cup", "1 pote"), g: 170), .init(l: "100 g", g: 100)], k: 59, p: 10.2, c: 3.6, g: 0.4)]
+        let comidas: [NutriIPhone.Comida] = [
+            .init(k: "desayuno", n: L("Desayuno", "Breakfast", "Café da manhã"), kcal: 420, num: 3), .init(k: "almuerzo", n: L("Almuerzo", "Lunch", "Almoço"), kcal: 690, num: 4),
+            .init(k: "merienda", n: L("Merienda", "Afternoon snack", "Lanche da tarde"), kcal: 130, num: 1), .init(k: "cena", n: L("Cena", "Dinner", "Jantar"), kcal: 0, num: 0),
+            .init(k: "snack", n: L("Snacks", "Snacks", "Lanches"), kcal: 0, num: 0)]
+        nutri = NutriIPhone(kcal: 1240, p: 86, c: 132, g: 41, comidas: comidas, ahora: "merienda", hechos: [],
+                            meta: premium ? 2100 : nil, metaP: premium ? 150 : nil, metaC: premium ? 230 : nil, metaG: premium ? 65 : nil,
+                            alimentos: premium ? alim : nil, fav: premium ? ["09040", "01123"] : nil, rec: premium ? ["08121", "05062", "09040"] : nil, mas: premium ? ["20044", "01256", "01123"] : nil)
     }
 
     func dato(_ s: Seccion) -> String {
         switch s {
         case .entreno: return hoy.map { L("Hoy", "Today", "Hoje") + ": \($0.nombre)" } ?? L("Tus rutinas", "Your routines", "Suas rotinas")
-        case .nutricion: return resumen.kcalQuedan.map { L("Quedan", "Left:", "Restam") + " \($0.formatted()) kcal" } ?? L("Diario de hoy", "Today’s diary", "Diário de hoje")
-        case .agua: return "\(resumen.agua) " + L("de", "of", "de") + " \(resumen.aguaObjetivo) " + L("vasos", "glasses", "copos")
+        case .nutricion:
+            if let n = nutri {
+                let k = kcalHoy
+                if let m = n.meta { return m >= k ? L("Quedan", "Left:", "Restam") + " \(numero(m - k)) kcal" : "\(numero(k - m)) kcal " + L("de más", "over", "a mais") }
+                return "\(numero(k)) kcal " + L("hoy", "today", "hoje")
+            }
+            if let q = resumen.kcalQuedan { return L("Quedan", "Left:", "Restam") + " \(numero(q)) kcal" }
+            return resumen.kcalHoy.map { "\(numero($0)) kcal " + L("hoy", "today", "hoje") } ?? L("Diario de hoy", "Today’s diary", "Diário de hoje")
+        case .agua:
+            if let a = agua { return textoML(aguaML) + " " + L("de", "of", "de") + " " + textoML(a.meta) }
+            return "\(resumen.agua) " + L("de", "of", "de") + " \(resumen.aguaObjetivo) " + L("vasos", "glasses", "copos")
         case .ayuno:
-            guard let ini = resumen.ayunoInicio, let h = resumen.ayunoHoras else { return L("Sin ayuno en curso", "No fast in progress", "Sem jejum em curso") }
-            let s = Int(Date().timeIntervalSince(ini))
-            return String(format: "%d:%02d ", s / 3600, (s % 3600) / 60) + L("de", "of", "de") + " \(h) h"
+            if let a = ayuno, !a.puede { return L("Configúralo en el iPhone", "Set it up on your iPhone", "Configure no iPhone") }
+            guard let ini = ayunoInicio else { return L("Sin ayuno en curso", "No fast in progress", "Sem jejum em curso") + (ayuno.map { " · " + $0.planN } ?? "") }
+            let s = Int(Date().timeIntervalSince(ini)), h = ayunoMetaH
+            return String(format: "%d:%02d", s / 3600, (s % 3600) / 60) + (h > 0 ? " " + L("de", "of", "de") + " \(decimal(h)) h" : " h")
         case .mipandaria: return "\(resumen.puntos) " + L("de", "of", "de") + " \(resumen.puntosObjetivo) " + L("puntos", "points", "pontos") + " · " + L("racha", "streak", "sequência") + " \(resumen.racha)"
         }
+    }
+
+    // ---------- Agua ----------
+    var aguaML: Double {
+        guard let a = agua else { return 0 }
+        let deAgua = opsAgua.reduce(0.0) { r, o in
+            let hecho = a.hechos.contains(o.id)
+            if o.deshecha { return hecho ? r - o.ml : r }
+            return hecho ? r : r + o.ml
+        }
+        let deBebidas = opsComida.reduce(0.0) { r, o in
+            let hecho = (nutri?.hechos ?? []).contains(o.id)
+            if o.deshecha { return hecho ? r - o.ml : r }
+            return hecho ? r : r + o.ml
+        }
+        return max(0, a.ml + deAgua + deBebidas)
+    }
+    var calorHoy: Bool { calorLocal ?? (agua?.calor ?? false) }
+    // lo último que se apuntó desde el reloj hoy (para «Deshacer»)
+    var ultimoAgua: Op? { opsAgua.last { !$0.deshecha && Calendar.current.isDateInToday($0.t) } }
+
+    func tomarAgua(_ ml: Double, nombre: String? = nil) {
+        guard ml > 0 else { return }
+        let id = nuevoId("wa")
+        opsAgua.append(Op(id: id, ml: ml, nombre: nombre ?? "", t: Date()))
+        var o: [String: Any] = ["c": "agua", "ml": ml, "id": id]
+        if let nombre { o["nom"] = nombre }
+        conexion.enviar(o)
+        WKInterfaceDevice.current().play(.success)
+        if let a = agua, aguaML >= a.meta, aguaML - ml < a.meta { WKInterfaceDevice.current().play(.notification) }
+    }
+    func deshacerAgua() {
+        guard let u = ultimoAgua, let i = opsAgua.firstIndex(of: u) else { return }
+        opsAgua[i].deshecha = true
+        conexion.enviar(["c": "aguaDeshacer", "ref": u.id, "id": nuevoId("wd")])
+        WKInterfaceDevice.current().play(.click)
+    }
+    func diaCalor(_ on: Bool) {
+        guard premium else { return }
+        calorLocal = on; calorLocalT = Date()
+        conexion.enviar(["c": "diaCalor", "on": on])
+        WKInterfaceDevice.current().play(.click)
+    }
+
+    // ---------- Ayuno ----------
+    var ayunoInicio: Date? {
+        let ctx = ayuno?.inicio.map { Date(timeIntervalSince1970: $0) }
+        guard let l = ayunoLocal else { return ctx }
+        return l.empezar ? (ctx ?? l.t) : nil
+    }
+    var ayunoMetaH: Double {
+        if let l = ayunoLocal, l.empezar, ayuno?.inicio == nil { return l.metaH }
+        return ayuno?.metaH ?? Double(resumen.ayunoHoras ?? 0)
+    }
+    var planAyuno: AyunoIPhone.Plan? {
+        guard let a = ayuno else { return nil }
+        let k = planLocal ?? a.plan
+        return a.planes.first { $0.k == k } ?? AyunoIPhone.Plan(k: a.plan, n: a.planN, h: a.metaH)
+    }
+    func empezarAyuno() {
+        guard let a = ayuno, a.puede, ayunoInicio == nil else { return }
+        ayunoLocal = AyunoLocal(empezar: true, t: Date(), metaH: planAyuno?.h ?? a.metaH)
+        conexion.enviar(["c": "ayunoEmpezar", "id": nuevoId("fe")])
+        WKInterfaceDevice.current().play(.start)
+    }
+    func terminarAyuno() {
+        guard premium, ayunoInicio != nil else { return }
+        ayunoLocal = AyunoLocal(empezar: false, t: Date(), metaH: 0)
+        conexion.enviar(["c": "ayunoTerminar", "id": nuevoId("ft")])
+        WKInterfaceDevice.current().play(.stop)
+    }
+    func cambiarPlan(_ k: String) {
+        guard premium, ayunoInicio == nil else { return }
+        planLocal = k; planLocalT = Date()
+        conexion.enviar(["c": "ayunoPlan", "plan": k])
+        WKInterfaceDevice.current().play(.click)
+    }
+
+    // ---------- Nutrición ----------
+    private func sumaComida(_ f: (Op) -> Double) -> Double {
+        let h = nutri?.hechos ?? []
+        return opsComida.reduce(0.0) { r, o in
+            let hecho = h.contains(o.id)
+            if o.deshecha { return hecho ? r - f(o) : r }
+            return hecho ? r : r + f(o)
+        }
+    }
+    var kcalHoy: Int { max(0, (nutri?.kcal ?? resumen.kcalHoy ?? 0) + Int(sumaComida { $0.kcal }.rounded())) }
+    var macrosHoy: (p: Int, c: Int, g: Int) {
+        guard let n = nutri else { return (0, 0, 0) }
+        return (max(0, n.p + Int(sumaComida { $0.p }.rounded())), max(0, n.c + Int(sumaComida { $0.c }.rounded())), max(0, n.g + Int(sumaComida { $0.g }.rounded())))
+    }
+    func kcalComida(_ m: String) -> Int {
+        let base = nutri?.comidas.first { $0.k == m }?.kcal ?? 0
+        return max(0, base + Int(sumaComida { $0.m == m ? $0.kcal : 0 }.rounded()))
+    }
+    func numComida(_ m: String) -> Int {
+        let base = nutri?.comidas.first { $0.k == m }?.num ?? 0
+        return max(0, base + Int(sumaComida { $0.m == m ? 1 : 0 }.rounded()))
+    }
+    // Apuntar una comida o bebida (Premium). «agua»: lo que aporta como agua si es bebida.
+    func apuntar(_ f: Alim, por: String, q: Double, gr: Double, m: String, agua aguaML: Double = 0) {
+        guard premium, gr > 0 else { return }
+        let id = nuevoId("wc"), x = gr / 100
+        let op = Op(id: id, ml: aguaML, kcal: f.k * x, p: f.p * x, c: f.c * x, g: f.g * x, m: m, nombre: f.n, t: Date())
+        opsComida.append(op)
+        ultimaComida = op
+        conexion.enviar(["c": "comida", "fid": f.id, "gr": (gr * 10).rounded() / 10, "por": por, "q": q, "m": m, "id": id])
+        WKInterfaceDevice.current().play(.success)
+    }
+    func deshacerComida(_ id: String) {
+        guard let i = opsComida.firstIndex(where: { $0.id == id }), !opsComida[i].deshecha else { return }
+        opsComida[i].deshecha = true
+        if ultimaComida?.id == id { ultimaComida = nil }
+        conexion.enviar(["c": "comidaDeshacer", "ref": id, "id": nuevoId("wx")])
+        WKInterfaceDevice.current().play(.click)
+    }
+
+    // Al llegar datos nuevos del iPhone: se retiran los cambios locales ya confirmados (o rechazados)
+    private func conciliar(vivo: Bool) {
+        let ahora = Date(), cerca = conexion.alcanzable
+        func limpiar(_ L0: [Op], _ hechos: [String]) -> [Op] {
+            L0.compactMap { o0 in
+                var o = o0
+                let hecho = hechos.contains(o.id)
+                if hecho { o.vista = true }
+                if !Calendar.current.isDateInToday(o.t) { return nil }
+                if !o.deshecha && hecho { return nil }                                       // ya está en lo que manda el iPhone
+                if o.deshecha && !hecho && (o.vista || ahora.timeIntervalSince(o.t) > 60) { return nil }
+                if vivo && cerca && !hecho && !o.deshecha && ahora.timeIntervalSince(o.t) > 90 { return nil }   // el iPhone no la aceptó
+                return o
+            }
+        }
+        if let a = agua { let n = limpiar(opsAgua, a.hechos); if n != opsAgua { opsAgua = n } }
+        if let n0 = nutri { let n = limpiar(opsComida, n0.hechos); if n != opsComida { opsComida = n } }
+        if let l = ayunoLocal, let a = ayuno {
+            let acuerdo = l.empezar ? a.inicio != nil : a.inicio == nil
+            if acuerdo || (vivo && cerca && ahora.timeIntervalSince(l.t) > 60) || !a.puede { ayunoLocal = nil }
+        }
+        if let p = planLocal, let a = ayuno, a.plan == p || (vivo && cerca && ahora.timeIntervalSince(planLocalT) > 20) { planLocal = nil }
+        if let c = calorLocal, let a = agua, a.calor == c || (vivo && cerca && ahora.timeIntervalSince(calorLocalT) > 20) { calorLocal = nil }
+    }
+
+    private var cargando = false
+    private func guardarOps() {
+        guard !cargando, !esDemo else { return }
+        let d = UserDefaults.standard, enc = JSONEncoder()
+        d.set(try? enc.encode(opsAgua), forKey: "opsAgua")
+        d.set(try? enc.encode(opsComida), forKey: "opsComida")
+        d.set(try? enc.encode(ayunoLocal), forKey: "ayunoLocal")
+        d.set(planLocal, forKey: "planLocal")
+    }
+    private func cargarOps() {
+        cargando = true; defer { cargando = false }
+        let d = UserDefaults.standard, dec = JSONDecoder()
+        if let x = d.data(forKey: "opsAgua"), let v = try? dec.decode([Op].self, from: x) { opsAgua = v }
+        if let x = d.data(forKey: "opsComida"), let v = try? dec.decode([Op].self, from: x) { opsComida = v }
+        if let x = d.data(forKey: "ayunoLocal"), let v = try? dec.decode(AyunoLocal?.self, from: x) { ayunoLocal = v }
+        planLocal = d.string(forKey: "planLocal")
     }
 
     // Empezar desde el reloj. Con el iPhone al alcance, lo empieza el iPhone y lo devuelve en vivo (gratis: solo con la app
@@ -179,7 +410,11 @@ final class Tienda: ObservableObject {
         rutinas = x.rutinas.map(\.rutina)
         hoy = x.hoy.flatMap { id in rutinas.first { $0.id == id } }
         let r = x.resumen
-        resumen = Resumen(kcalQuedan: r.kcalQuedan, agua: r.agua, aguaObjetivo: r.aguaObjetivo,
+        agua = x.agua
+        ayuno = x.ayuno
+        nutri = x.nutricion
+        conciliar(vivo: guardar)
+        resumen = Resumen(kcalQuedan: r.kcalQuedan, kcalHoy: r.kcalHoy, agua: r.agua, aguaObjetivo: r.aguaObjetivo,
                           ayunoInicio: r.ayunoInicio.map { Date(timeIntervalSince1970: $0) }, ayunoHoras: r.ayunoHoras,
                           puntos: r.puntos, puntosObjetivo: r.puntosObjetivo, racha: r.racha)
     }
@@ -191,7 +426,7 @@ final class Tienda: ObservableObject {
             return
         }
         guard let v = try? JSONDecoder().decode(VivoIPhone.self, from: d) else { return }
-        if let a = v.aviso { conectando = nil; aviso = a; WKInterfaceDevice.current().play(.failure); return }
+        if let a = v.aviso { conectando = nil; ayunoLocal = nil; aviso = a; WKInterfaceDevice.current().play(.failure); return }
         if let f = v.fin {
             if let e = enCurso, !e.conIPhone { return }
             if salud.activa { salud.terminar(guardar: f == "guardado", nombre: enCurso?.rutina.nombre) }

@@ -32,18 +32,112 @@
   }
   function resumen(){
     const o = {agua: 0, aguaObjetivo: 8, puntos: 0, puntosObjetivo: 150, racha: 0};
-    try{ const c = calcNutrition(); if (c && c.kcal) o.kcalQuedan = Math.round(c.kcal - dayTotals(dayKey()).k); }catch(e){}
+    // las calorías que quedan (frente al objetivo) son Premium, como en el iPhone; gratis ve lo que lleva comido
+    try{ o.kcalHoy = Math.round(dayTotals(dayKey()).k); const c = calcNutrition(); if (prem() && c && c.kcal) o.kcalQuedan = Math.round(c.kcal - o.kcalHoy); }catch(e){}
     try{ o.agua = Math.round(waterToday() / 250); o.aguaObjetivo = Math.max(1, Math.round(waterGoal() / 250)); }catch(e){}
     try{ const f = nut().fast; if (f && f.active && f.active.start){ o.ayunoInicio = f.active.start / 1000; o.ayunoHoras = f.active.goalH || 16; } }catch(e){}
     try{ const m = mpCalc(), d = m.dias[dayKey()]; o.puntos = d ? Math.round(d.total || 0) : 0; o.racha = m.racha || 0; }catch(e){}
     return o;
+  }
+  /* ---------- 1.13 · Agua, ayuno y nutrición en el reloj (fases 3 y 4) ---------- */
+  const hechos = () => (S.watchHechos = Array.isArray(S.watchHechos) ? S.watchHechos : []);
+  const yaHecho = id => !!id && hechos().includes(id);
+  const marcar = id => { if (!id) return; const H = hechos(); H.push(id); if (H.length > 300) H.splice(0, H.length - 300); };
+  function aguaReloj(){
+    const n = nut(), k = dayKey(), V = (typeof vasos === 'function' ? vasos() : [{n: 'Vaso', ml: 250}]);
+    let ml = 0, meta = 2000; try{ ml = Math.round(waterToday(k)); meta = Math.round(waterGoal()); }catch(e){}
+    const log = ((n.waterLog || {})[k] || []);
+    const o = {ml, meta, vaso: {n: trS(V[0].n), ml: +V[0].ml || 250}, recipientes: V.slice(0, 6).map(v => ({n: trS(v.n), ml: +v.ml || 0})).filter(v => v.ml > 0),
+      calor: !!(n.waterExtra && n.waterExtra[k]), hechos: log.filter(x => x.w).map(x => x.w).slice(-20)};
+    // Premium: otras bebidas (cuentan como agua igual que en el iPhone): las que más tomas y unas básicas
+    if (prem() && typeof isDrink === 'function'){
+      const vistas = [], ya = new Set(), dd = nd().diario || {};
+      Object.keys(dd).sort().reverse().slice(0, 30).forEach(d => (dd[d] || []).slice().reverse().forEach(e => { if (ya.has(e.fid)) return; const f = alimGet(e.fid); if (isDrink(f)){ ya.add(e.fid); vistas.push(f); } }));
+      ['14209', '14355', '01077', '09206', '12119'].forEach(id => { const f = alimGet(id); if (f && !ya.has(id)){ ya.add(id); vistas.push(f); } });
+      o.bebidas = vistas.slice(0, 8).map(alimReloj).filter(Boolean);
+    }
+    return o;
+  }
+  function ayunoReloj(){
+    const f = nut().fast || {};
+    const planes = Object.entries(typeof FAST_PLANS === 'object' ? FAST_PLANS : {}).filter(([k, v]) => k !== '5:2' && (v.h == null || v.h < 20)).map(([k, v]) => ({k, n: k === 'libre' ? T('Libre', 'Free', 'Livre') : v.n, h: v.h || 0}));
+    return {puede: !!f.screened && !f.blocked, plan: f.plan || '14:10', planN: f.plan === 'libre' ? T('Libre', 'Free', 'Livre') : ((FAST_PLANS[f.plan] || {}).n || f.plan || ''),
+      inicio: f.active && f.active.start ? f.active.start / 1000 : null, metaH: f.active ? (f.active.goalH || 0) : ((FAST_PLANS[f.plan] || {}).h || 0), planes};
+  }
+  function alimReloj(f){
+    // dos raciones de la casa + «100 g» (siempre, para elegir gramos con la corona). «k» = la ración tal cual la guarda la app.
+    if (!f) return null; const P = (f.por || []).slice(0, 2).concat([['100 g', 100]]);
+    return {id: f.id, n: trS(f.n), pors: P.map(([l, g]) => ({l: l === '100 g' ? l : trS(l), k: l, g: +g})), k: +f.k || 0, p: +f.p || 0, c: +f.c || 0, g: +f.g || 0};
+  }
+  function nutricionReloj(){
+    const k = dayKey(), T0 = dayTotals(k), items = dayItems(k);
+    const o = {kcal: Math.round(T0.k), p: Math.round(T0.p), c: Math.round(T0.c), g: Math.round(T0.g),
+      comidas: MEALS.map(([m, nom]) => { const L = items.filter(e => e.m === m); return {k: m, n: trS(nom), kcal: Math.round(L.reduce((a, e) => a + (+e.k || 0), 0)), num: L.length}; }),
+      ahora: typeof mealNow === 'function' ? mealNow() : 'almuerzo', hechos: items.filter(e => e.w).map(e => e.w).slice(-20)};
+    if (prem()){
+      try{ const c = calcNutrition(); if (c && c.kcal) Object.assign(o, {meta: Math.round(c.kcal), metaP: Math.round(c.prot), metaC: Math.round(c.carbs), metaG: Math.round(c.fat)}); }catch(e){}
+      // apuntar comidas desde el reloj (Premium): favoritas, recientes y más usadas (unas 30 en total, sin repetir)
+      const n = nd(), cuenta = {}; Object.keys(n.diario || {}).filter(d => d >= dayKey(Date.now() - 60 * 864e5)).forEach(d => (n.diario[d] || []).forEach(e => { cuenta[e.fid] = (cuenta[e.fid] || 0) + 1; }));
+      const fav = (n.fav || []).map(alimGet).filter(Boolean).slice(0, 12);
+      const rec = (typeof alimRecent === 'function' ? alimRecent() : []).slice(0, 12);
+      const mas = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a]).map(alimGet).filter(Boolean).slice(0, 12);
+      const todos = {}; [...fav, ...rec, ...mas].forEach(f => { if (!todos[f.id] && Object.keys(todos).length < 30) todos[f.id] = alimReloj(f); });
+      o.alimentos = Object.values(todos).filter(Boolean);
+      o.fav = fav.map(f => f.id).filter(id => todos[id]); o.rec = rec.map(f => f.id).filter(id => todos[id]); o.mas = mas.map(f => f.id).filter(id => todos[id]);
+    }
+    return o;
+  }
+  // Agua desde el reloj: con su hora real (si llega tarde, cuenta a la hora en que se apuntó) y su id para no repetirla
+  function aguaDesdeReloj(o){
+    if (yaHecho(o.id)) return; const ml = Math.max(1, Math.min(3000, Math.round(+o.ml || 0))); if (!ml) return;
+    const t = o.t ? Math.min(Date.now(), o.t * 1000) : Date.now();
+    if (ml !== Math.round(+(typeof vasos === 'function' ? vasos()[0].ml : 250) || 250) && !prem()) return;   // gratis: solo el vaso configurado
+    wAdd(ml, t, o.nom ? String(o.nom).slice(0, 18) : null);
+    const L = (nut().waterLog || {})[dayKey(t)] || []; const x = L.slice().reverse().find(e => e.t === t && e.ml === ml && !e.w); if (x) x.w = o.id;
+    marcar(o.id); save();
+  }
+  function aguaDeshacerReloj(o){
+    const n = nut(); for (const k of Object.keys(n.waterLog || {})){ const L = n.waterLog[k]; const i = L.findIndex(e => e.w && e.w === o.ref);
+      if (i >= 0){ const x = L.splice(i, 1)[0]; n.water[k] = Math.max(0, (n.water[k] || 0) - x.ml); save(); render.keep = true; render(); return; } }
+  }
+  function comidaDesdeReloj(o){
+    if (!prem() || yaHecho(o.id)) return; const f = alimGet(o.fid); if (!f) return;
+    const gr = Math.max(1, Math.min(3000, +o.gr || 0)), t = o.t ? Math.min(Date.now(), o.t * 1000) : Date.now(), k = dayKey(t);
+    const m = MEALS.some(x => x[0] === o.m) ? o.m : mealNow();
+    const e = Object.assign(alimMac(f, gr), {id: uid(), fid: f.id, n: f.n, gr: Math.round(gr * 10) / 10, por: o.por && o.por !== '100 g' ? o.por : null, q: o.por && o.por !== '100 g' ? (+o.q || 1) : null, m, t, w: o.id});
+    const n = nd(); n.diario[k] = (n.diario[k] || []).concat([e]); marcar(o.id); save();
+    try{ if (typeof diarioAdded === 'function') diarioAdded(k, [e]); }catch(err){}
+    render.keep = true; render();
+  }
+  function comidaDeshacerReloj(o){
+    const n = nd(); for (const k of Object.keys(n.diario || {})){ const L = n.diario[k]; const i = L.findIndex(e => e.w && e.w === o.ref);
+      if (i >= 0){ L.splice(i, 1); if (!L.length) delete n.diario[k]; save(); render.keep = true; render(); return; } }
+  }
+  const avisoReloj = txt => { safe(() => W.enVivo({json: JSON.stringify({aviso: txt})})); ultA = ''; };
+  function ayunoEmpezarReloj(o){
+    if (yaHecho(o.id)) return; const f = nut().fast;
+    if (!f.screened || f.blocked){ avisoReloj(T('Configura el ayuno en el iPhone para poder empezarlo desde el reloj', 'Set up fasting on your iPhone to start it from your watch', 'Configure o jejum no iPhone para começar pelo relógio')); return; }
+    if (f.active){ marcar(o.id); return; }
+    // si PandarIA tiene que avisar antes (embarazo o poco peso / comer poco), se responde en el iPhone
+    let riesgo = false; try{ riesgo = (typeof embarazada === 'function' && embarazada()) || (typeof riesgoPeso === 'function' && !!riesgoPeso()); }catch(e){}
+    if (riesgo){ avisoReloj(T('PandarIA quiere comentarte algo antes de ayunar: ábrelo en el iPhone', 'PandarIA wants to tell you something before fasting: open it on your iPhone', 'O PandarIA quer te dizer algo antes do jejum: abra no iPhone')); return; }
+    const t = o.t ? Math.min(Date.now(), o.t * 1000) : Date.now();
+    delete f.deshacer; f.active = {start: t, goalH: (FAST_PLANS[f.plan] || {}).h || null}; marcar(o.id); save(); render.keep = true; render();
+  }
+  function ayunoTerminarReloj(o){
+    if (!prem() || yaHecho(o.id)) return; const f = nut().fast, a = f.active; if (!a){ marcar(o.id); return; }
+    const end = o.t ? Math.max(a.start, Math.min(Date.now(), o.t * 1000)) : Date.now(), el = (end - a.start) / 3600000;
+    if (el >= (typeof FAST_MIN_H === 'number' ? FAST_MIN_H : 1)){ f.history.push({start: a.start, end, goalH: a.goalH, ok: !a.goalH || el >= a.goalH}); f.history = f.history.slice(-1100); }
+    f.active = null; f.deshacer = {a: {start: a.start, goalH: a.goalH}, end, guardado: el >= 1}; marcar(o.id); save(); render.keep = true; render();
   }
   function contexto(){
     const w = WS(), rs = S.routines.filter(r => !r.archived && r.items && r.items.length);
     let hoy = null; try{ hoy = rutinaHoyPendiente(); }catch(e){}
     return {v: 1, idioma: (typeof LANG === 'function' ? LANG() : 'es'), premium: prem(), numerosGrandes: !!w.grandes, aviso10: !!w.aviso10, pulso: !!w.pulso,
       secciones: prem() ? w.secciones : ['entreno','nutricion','agua','ayuno','mipandaria'],
-      hoy: hoy ? hoy.id : null, rutinas: rs.slice(0, 40).map(rutinaReloj), resumen: resumen()};
+      hoy: hoy ? hoy.id : null, rutinas: rs.slice(0, 40).map(rutinaReloj), resumen: resumen(),
+      agua: (() => { try{ return aguaReloj(); }catch(e){ return null; } })(), ayuno: (() => { try{ return ayunoReloj(); }catch(e){ return null; } })(),
+      nutricion: (() => { try{ return nutricionReloj(); }catch(e){ return null; } })()};
   }
   function enVivo(){
     const a = S.active; if (!a || !WS().envivo) return null;
@@ -109,6 +203,14 @@
         if (dolor){ safe(() => W.enVivo({json: JSON.stringify({aviso: T('PandarIA quiere preguntarte por una molestia: respóndele en el iPhone para empezar', 'PandarIA wants to ask about a discomfort: answer on your iPhone to start', 'O PandarIA quer perguntar sobre um incômodo: responda no iPhone para começar')})})); ultA = ''; break; }
         // Desde el reloj se empieza sin el «¿Cómo llegas hoy?» (es opcional y no se puede contestar en la muñeca)
         window.__pfDesdeReloj = true; (typeof _startWorkout === 'function' ? _startWorkout : A.startWorkout)(o.rid); break; }
+      case 'agua': aguaDesdeReloj(o); break;
+      case 'aguaDeshacer': aguaDeshacerReloj(o); break;
+      case 'diaCalor': if (prem() && !!o.on !== !!((nut().waterExtra || {})[dayKey()])) A.wCalor(); break;
+      case 'comida': comidaDesdeReloj(o); break;
+      case 'comidaDeshacer': comidaDeshacerReloj(o); break;
+      case 'ayunoEmpezar': ayunoEmpezarReloj(o); break;
+      case 'ayunoTerminar': ayunoTerminarReloj(o); break;
+      case 'ayunoPlan': if (prem() && o.plan !== '5:2' && FAST_PLANS[o.plan] && (FAST_PLANS[o.plan].h == null || FAST_PLANS[o.plan].h < 20) && !nut().fast.active){ nut().fast.plan = o.plan; save(); render.keep = true; render(); } break;
       case 'hola': ultC = ''; ultA = ''; pedir(); break;
       // el reloj empezó su sesión de entreno: el pulso y las calorías los guarda él en Salud (el iPhone no escribe calorías estimadas)
       case 'sesion': window.__pfRelojSesion = !!o.on; if (a) a.reloj = true; break;

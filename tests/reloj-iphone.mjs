@@ -135,6 +135,45 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   await ord({c: 'terminar', modo: 'descartar', t: Date.now() / 1000}); await espera(300);
   ok('Sin errores de JavaScript (terminar y sin iPhone)', !errs.length, errs.join(' | ')); }
 
+// 2c) 1.13 · Agua, ayuno y comidas desde el reloj (gratis y Premium), con su hora real y sin repetirse
+for (const premium of [false, true]){
+  const {w, R, errs, ord} = await app('ios', {premium});
+  const pre = premium ? 'Premium' : 'Gratis';
+  const ctx = () => R.ctx[R.ctx.length - 1] || {};
+  await espera(1700);
+  const c0 = ctx();
+  ok(`${pre}: el reloj recibe el agua (ml, meta, vaso), el ayuno y la nutrición del día`, c0.agua && c0.agua.meta > 0 && c0.agua.vaso && c0.agua.vaso.ml > 0 && c0.ayuno && Array.isArray(c0.ayuno.planes) && c0.nutricion && Array.isArray(c0.nutricion.comidas) && c0.nutricion.comidas.length === 5, JSON.stringify({a: c0.agua, n: !!c0.nutricion}).slice(0, 200));
+  ok(`${pre}: calorías que quedan y comidas para apuntar solo en Premium`, premium ? (c0.nutricion.alimentos !== undefined) : (c0.nutricion.alimentos === undefined && c0.resumen.kcalQuedan === undefined && typeof c0.resumen.kcalHoy === 'number'));
+  ok(`${pre}: otras bebidas para el reloj ${premium ? 'llegan (café, té…)' : 'no llegan (Premium)'}`, premium ? (Array.isArray(c0.agua.bebidas) && c0.agua.bebidas.length >= 4 && c0.agua.bebidas.every(b => b.id && b.n && b.pors.length)) : c0.agua.bebidas === undefined);
+  ok(`${pre}: lo que se manda al reloj cabe holgado (menos de 48 KB)`, JSON.stringify(c0).length < 48000, String(JSON.stringify(c0).length));
+  const ml0 = w.eval('waterToday()'), vaso = c0.agua.vaso.ml;
+  await ord({c: 'agua', ml: vaso, id: 'a1', t: Date.now() / 1000 - 1800});
+  await ord({c: 'agua', ml: vaso, id: 'a1', t: Date.now() / 1000 - 1800});
+  ok(`${pre}: un vaso desde el reloj suma una sola vez aunque llegue repetido, con la hora en que se apuntó`, w.eval('waterToday()') === ml0 + vaso && w.eval(`(nut().waterLog[dayKey()]||[]).some(x=>x.w==='a1' && Date.now()-x.t>1700000)`));
+  await ord({c: 'agua', ml: 333, id: 'a2', t: Date.now() / 1000});
+  ok(`${pre}: otra cantidad desde el reloj ${premium ? 'sí se suma' : 'no se suma (es Premium)'}`, w.eval('waterToday()') === ml0 + vaso + (premium ? 333 : 0));
+  await ord({c: 'aguaDeshacer', ref: 'a1', id: 'd1', t: Date.now() / 1000});
+  ok(`${pre}: deshacer el vaso desde el reloj lo quita`, w.eval('waterToday()') === ml0 + (premium ? 333 : 0));
+  // ayuno: preparado (cuestionario hecho), empezar gratis, terminar solo Premium
+  w.eval(`const f=nut().fast; f.screened=true; f.blocked=false; f.plan='16:8'; f.active=null; save();`);
+  await ord({c: 'ayunoEmpezar', id: 'f1', t: Date.now() / 1000 - 3600});
+  ok(`${pre}: empezar el ayuno desde el reloj (con la hora en que se tocó)`, w.eval(`!!nut().fast.active && Math.abs(Date.now()-3600000-nut().fast.active.start)<5000 && nut().fast.active.goalH===16`));
+  await ord({c: 'ayunoTerminar', id: 'f2', t: Date.now() / 1000});
+  ok(`${pre}: terminar el ayuno desde el reloj ${premium ? 'lo guarda en el historial' : 'no se puede (solo en el iPhone)'}`, premium ? w.eval(`!nut().fast.active && nut().fast.history.length>0`) : w.eval(`!!nut().fast.active`));
+  w.eval(`nut().fast.active=null; nut().fast.screened=false; save();`);
+  const nAv = R.vivo.length; await ord({c: 'ayunoEmpezar', id: 'f3', t: Date.now() / 1000});
+  ok(`${pre}: sin el cuestionario del ayuno hecho, el reloj avisa de configurarlo en el iPhone y no empieza`, !w.eval('!!nut().fast.active') && R.vivo.slice(nAv).some(x => x && x.aviso));
+  // comidas
+  const fid = w.eval(`Object.values(ALIM).find(f=>/^Banana|^Plátano/.test(f.n)).id`), n0 = w.eval(`dayItems(dayKey()).length`);
+  await ord({c: 'comida', fid, gr: 120, por: '1 unidad', q: 1, m: 'merienda', id: 'c1', t: Date.now() / 1000});
+  await ord({c: 'comida', fid, gr: 120, por: '1 unidad', q: 1, m: 'merienda', id: 'c1', t: Date.now() / 1000});
+  ok(`${pre}: apuntar una comida desde el reloj ${premium ? 'la añade una sola vez a la merienda' : 'no se puede (es Premium)'}`, premium ? (w.eval(`dayItems(dayKey()).length`) === n0 + 1 && w.eval(`dayItems(dayKey()).some(e=>e.w==='c1'&&e.m==='merienda'&&e.gr===120)`)) : w.eval(`dayItems(dayKey()).length`) === n0);
+  if (premium){ await ord({c: 'comidaDeshacer', ref: 'c1', id: 'c2', t: Date.now() / 1000}); ok('Premium: deshacer la comida desde el reloj la quita', w.eval(`dayItems(dayKey()).length`) === n0);
+    const a0 = w.eval('waterToday()'); await ord({c: 'comida', fid: '14209', gr: 240, por: '1 taza', q: 1, m: 'desayuno', id: 'b1', t: Date.now() / 1000});
+    ok('Premium: un café apuntado desde el reloj cuenta como agua, igual que en el iPhone', w.eval('waterToday()') > a0, `${a0} → ${w.eval('waterToday()')}`); }
+  ok(`Sin errores de JavaScript (agua, ayuno y comidas, ${pre})`, !errs.length, errs.join(' | '));
+}
+
 // 3) Inglés y portugués
 for (const l of ['en', 'pt']){ const {w, R, errs} = await app('ios', {lang: l});
   const c = R.ctx[R.ctx.length - 1];
