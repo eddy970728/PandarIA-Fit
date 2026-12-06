@@ -37,7 +37,8 @@ t(!permitidaApple('POST', '/v1/appPriceSchedules', { data: { attributes: {} } })
 t(!permitidaApple('GET', '/v1/users'), 'Apple: usuarios bloqueados');
 t(!permitidaApple('DELETE', '/v1/betaBuildLocalizations/1'), 'Apple: borrar bloqueado');
 
-t(permitidaFicha('PATCH', '/edits/a1/listings/en-US', {language: 'en-US', title: 'x', shortDescription: 'y', fullDescription: 'z'}), 'Ficha: textos permitidos');
+t(permitidaFicha('PATCH', '/edits/a1/listings/en-US', {language: 'en-US', title: 'x', shortDescription: 'y', fullDescription: 'z'}) && permitidaFicha('PUT', '/edits/a1/listings/pt-BR', {language: 'pt-BR', title: 'x'}), 'Ficha: textos permitidos');
+t(!permitidaFicha('PUT', '/edits/a1/listings/pt-BR', {video: 'x'}), 'Ficha: PUT con vídeo bloqueado');
 t(!permitidaFicha('PATCH', '/edits/a1/listings/en-US', {video: 'x'}), 'Ficha: vídeo bloqueado');
 t(permitidaFicha('POST', '/edits/a1/listings/pt-BR/phoneScreenshots') && permitidaFicha('DELETE', '/edits/a1/listings/es-419/featureGraphic'), 'Ficha: capturas y gráfico permitidos');
 t(!permitidaFicha('POST', '/edits/a1/listings/pt-BR/icon'), 'Ficha: icono bloqueado');
@@ -136,19 +137,21 @@ async function probarPlay({ modo = 'normal', yaUsado = false, sinRevision = fals
     if (req.method === 'POST' && u.pathname.endsWith('/edits')) return [200, {id: 'e9'}];
     if (req.method === 'GET' && u.pathname.endsWith('/listings')) return [200, {listings: [{language: 'es-419'}]}];
     if (u.pathname.endsWith(':commit')) return [200, {id: 'e9'}];
+    if (req.method === 'PATCH' && !u.pathname.endsWith('/es-419')) return [404, {error: {message: "Listing for language not found."}}];
     return [200, {}];
   });
   const url = `http://127.0.0.1:${s.address().port}`;
   const json = JSON.stringify({client_email: 'robot@x', private_key: rsa.privateKey.export({type: 'pkcs8', format: 'pem'}), token_uri: url + '/token'});
   const r = await correr(['scripts/ficha-play.mjs'], {PLAY_JSON: json, PLAY_API: url});
   s.close();
-  const patch = llamadas.filter(c => c.m === 'PATCH'), subidas = llamadas.filter(c => c.p.includes('/upload/'));
+  const patch = llamadas.filter(c => c.m === 'PATCH' || c.m === 'PUT'), subidas = llamadas.filter(c => c.p.includes('/upload/'));
   t(r.code === 0, 'Ficha: la subida termina bien\n' + r.out);
   t(patch.length === 3 && patch.every(c => Object.keys(c.b).sort().join() === 'fullDescription,language,shortDescription,title'), 'Ficha: textos en los 3 idiomas, solo título y descripciones');
   t(subidas.filter(c => c.p.endsWith('/phoneScreenshots')).length === 24 && subidas.filter(c => c.p.endsWith('/featureGraphic')).length === 3, 'Ficha: 8 capturas y el gráfico por idioma');
   t(subidas.every(c => c.ct === 'image/png' && c.n > 1000), 'Ficha: imágenes PNG enteras');
   t(llamadas.filter(c => c.m === 'DELETE').length === 6, 'Ficha: borra las capturas y el gráfico viejos antes de subir');
   t(/en-US: textos \(ficha nueva\)/.test(r.out) && /es-419: textos actualizados/.test(r.out), 'Ficha: crea las fichas de inglés y portugués');
+  t(llamadas.filter(c => c.m === 'PUT').map(c => c.p.split('/').pop()).join() === 'en-US,pt-BR' && llamadas.filter(c => c.m === 'PATCH').length === 1, 'Ficha: PATCH en la que existe y PUT en las nuevas');
   t(llamadas.some(c => c.p.endsWith(':commit')) && !llamadas.some(c => /tracks|bundles|details/.test(c.p)), 'Ficha: confirma sin tocar pistas, AAB ni detalles');
 }
 

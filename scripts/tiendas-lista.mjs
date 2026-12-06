@@ -30,13 +30,14 @@ const FICHA = [
   ['DELETE', /^\/edits\/[\w-]+$/],
   ['GET', /^\/edits\/[\w-]+\/listings$/],
   ['PATCH', /^\/edits\/[\w-]+\/listings\/(es-419|en-US|pt-BR)$/],
+  ['PUT', /^\/edits\/[\w-]+\/listings\/(es-419|en-US|pt-BR)$/],     // crear la ficha de un idioma nuevo
   ['DELETE', new RegExp('^\\/edits\\/[\\w-]+\\/listings\\/(es-419|en-US|pt-BR)\\/' + FICHA_IMG + '$')],
   ['POST', new RegExp('^\\/edits\\/[\\w-]+\\/listings\\/(es-419|en-US|pt-BR)\\/' + FICHA_IMG + '$')],
   ['POST', /^\/edits\/[\w-]+:commit$/],
 ];
 export function permitidaFicha(metodo, ruta, cuerpo) {
   if (!FICHA.some(([m, rx]) => m === metodo && rx.test(ruta))) return false;
-  if (metodo === 'PATCH') return Object.keys(cuerpo || {}).every(k => ['language', 'title', 'shortDescription', 'fullDescription'].includes(k));
+  if (metodo === 'PATCH' || metodo === 'PUT') return Object.keys(cuerpo || {}).every(k => ['language', 'title', 'shortDescription', 'fullDescription'].includes(k));
   return true;
 }
 

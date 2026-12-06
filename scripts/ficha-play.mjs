@@ -87,7 +87,8 @@ async function api(metodo, ruta, {cuerpo, binario, tipo, subida, query = ''} = {
     const antes = new Set(((await api('GET', `${E}/listings`)).listings || []).map(x => x.language));
     for (const l of IDIOMAS) {
       const f = F[l];
-      await api('PATCH', `${E}/listings/${l}`, {cuerpo: {language: l, title: f.title, shortDescription: f.shortDescription, fullDescription: f.fullDescription}});
+      // la ficha que ya existe se cambia (PATCH, sin tocar lo demás); la de un idioma nuevo se crea (PUT)
+      await api(antes.has(l) ? 'PATCH' : 'PUT', `${E}/listings/${l}`, {cuerpo: {language: l, title: f.title, shortDescription: f.shortDescription, fullDescription: f.fullDescription}});
       console.log(`${l}: textos ${antes.has(l) ? 'actualizados' : '(ficha nueva)'} · «${f.title}»`);
       await api('DELETE', `${E}/listings/${l}/phoneScreenshots`);
       for (const c of f.caps) await api('POST', `${E}/listings/${l}/phoneScreenshots`, {binario: readFileSync(c), tipo: /\.png$/i.test(c) ? 'image/png' : 'image/jpeg', subida: true});
