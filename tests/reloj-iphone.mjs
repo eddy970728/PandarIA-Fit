@@ -141,6 +141,13 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   w.eval(`A.relojZTog()`); await espera(4200);
   ok('Apagar las zonas: el reloj deja de recibirlas', R.ctx[R.ctx.length - 1].zonas === null);
   w.eval(`A.relojZTog(); LAYERS.length=0; renderLayers();`);
+  // secciones del reloj (Premium): esconder y ordenar; Entreno siempre se ve
+  w.eval(`A.reloj(); A.relojPro('secciones')`); await espera(300);
+  ok('Ajustes › Apple Watch › Secciones del reloj: las 5 secciones con subir, bajar y mostrar', /Secciones del reloj/.test(w.document.getElementById('layers').textContent) && w.document.querySelectorAll('[data-a="relojSecMover"]').length === 10 && w.document.querySelectorAll('[data-a="relojSecVer"]').length === 4);
+  w.eval(`A.relojSecVer('ayuno'); A.relojSecMover('agua|-1'); A.relojSecVer('entreno');`); await espera(4200);
+  const sc = R.ctx[R.ctx.length - 1].secciones;
+  ok('Premium: el reloj recibe las secciones en tu orden y sin las escondidas (Entreno no se puede esconder)', JSON.stringify(sc) === JSON.stringify(['entreno', 'agua', 'nutricion', 'mipandaria']), JSON.stringify(sc));
+  w.eval(`LAYERS.length=0; renderLayers();`);
   ok('Sin errores de JavaScript (Premium)', !errs.length, errs.join(' | ')); }
 
 // 2d) 1.13 · Mi PandarIA en el reloj (fase 5): lo que llega en gratis y en Premium, y actividades hechas en el reloj

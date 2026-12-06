@@ -52,6 +52,48 @@ reloj.build_configurations.each do |c|
   s['ENABLE_PREVIEWS'] = 'NO'
 end
 
+# 1.13 · Complicaciones: extensión de WidgetKit dentro de la app del reloj (PlugIns/PandarIAWidgets.appex).
+# Comparte Complicaciones.swift con la app del reloj; los datos pasan por el llavero (grupo B7QA53SPD9.com.pandaria.fit.reloj).
+wdir = File.join(raiz, 'watch/PandarIAWidgets')
+if Dir.exist?(wdir)
+  wdest = File.join(raiz, 'ios/App/PandarIAWidgets')
+  FileUtils.rm_rf(wdest)
+  FileUtils.cp_r(wdir, wdest)
+  wid = proj.new_target(:app_extension, 'PandarIAWidgets', :watchos, '10.0')
+  wgrupo = proj.main_group.new_group('PandarIAWidgets', 'PandarIAWidgets')
+  Dir.glob(File.join(wdest, '*.swift')).sort.each do |f|
+    wid.add_file_references([wgrupo.new_reference(File.basename(f))])
+  end
+  comp = grupo.files.find { |f| f.path == 'Complicaciones.swift' }
+  abort('Falta Complicaciones.swift para la extensión') unless comp
+  wid.add_file_references([comp])
+  wid.build_configurations.each do |c|
+    s = c.build_settings
+    s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.pandaria.fit.watchkitapp.widgets'
+    s['PRODUCT_NAME'] = 'PandarIAWidgets'
+    s['GENERATE_INFOPLIST_FILE'] = 'YES'
+    s['INFOPLIST_FILE'] = 'PandarIAWidgets/Info.plist'
+    s['INFOPLIST_KEY_CFBundleDisplayName'] = 'PandarIA Fit'
+    s['CODE_SIGN_ENTITLEMENTS'] = 'PandarIAWidgets/PandarIAWidgets.entitlements'
+    s['SDKROOT'] = 'watchos'
+    s['WATCHOS_DEPLOYMENT_TARGET'] = '10.0'
+    s['TARGETED_DEVICE_FAMILY'] = '4'
+    s['SWIFT_VERSION'] = '5.0'
+    s['SKIP_INSTALL'] = 'YES'
+    s['APPLICATION_EXTENSION_API_ONLY'] = 'YES'
+    s['DEVELOPMENT_TEAM'] = 'B7QA53SPD9'
+    s['CODE_SIGN_STYLE'] = 'Automatic'
+    s['LD_RUNPATH_SEARCH_PATHS'] = ['$(inherited)', '@executable_path/Frameworks', '@executable_path/../../Frameworks']
+    s['ENABLE_PREVIEWS'] = 'NO'
+  end
+  fase_w = reloj.new_copy_files_build_phase('Embed Foundation Extensions')
+  fase_w.dst_subfolder_spec = '13'
+  bfw = fase_w.add_file_reference(wid.product_reference, true)
+  bfw.settings = { 'ATTRIBUTES' => ['RemoveHeaderMapsOnCopy'] }
+  reloj.add_dependency(wid)
+  puts 'Complicaciones añadidas: PandarIAWidgets (com.pandaria.fit.watchkitapp.widgets) dentro de la app del reloj'
+end
+
 # La app del reloj va dentro de App.app/Watch y se compila antes que la del iPhone
 fase = app.new_copy_files_build_phase('Embed Watch Content')
 fase.dst_subfolder_spec = '16'

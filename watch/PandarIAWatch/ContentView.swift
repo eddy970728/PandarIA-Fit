@@ -88,6 +88,8 @@ struct ContentView: View {
     @EnvironmentObject var tienda: Tienda
     var body: some View {
         principal
+            .modifier(ForzarAOD())
+            .onOpenURL { tienda.abrir($0) }   // 1.13: al tocar una complicación
             // 1.13 · subir de rango en Mi PandarIA: celebración corta encima de todo (también en gratis)
             .overlay { if let c = tienda.celebracion { CelebracionView(r: c).transition(.opacity) } }
             .alert(tienda.aviso ?? "", isPresented: Binding(get: { tienda.aviso != nil }, set: { if !$0 { tienda.aviso = nil } })) {
@@ -107,7 +109,9 @@ struct ContentView: View {
     }
     @ViewBuilder var principal: some View {
         // Con un entreno en marcha, el entreno ocupa la app (sin la X de cerrar: se termina desde Controles)
-        if let e = tienda.enCurso {
+        if tienda.esDemo && ProcessInfo.processInfo.arguments.contains("-complicaciones") {
+            PruebaComplicaciones(d: tienda.datosComplicacionDemo())
+        } else if let e = tienda.enCurso {
             EnVivoView(e: e)
         } else if let i = tienda.intervalos {
             IntervalosView(s: i)

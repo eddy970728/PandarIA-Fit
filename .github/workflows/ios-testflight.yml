@@ -85,6 +85,7 @@ jobs:
             archive | tail -n 60
           codesign -d --entitlements - build/App.xcarchive/Products/Applications/App.app | grep -q healthkit || { echo "ERROR: falta el permiso de HealthKit en la firma"; exit 1; }
           if [ -d watch/PandarIAWatch ]; then ls build/App.xcarchive/Products/Applications/App.app/Watch/PandarIAWatch.app >/dev/null && echo "Reloj dentro de la app: OK" || { echo "ERROR: falta la app del reloj"; exit 1; }; fi
+          if [ -d watch/PandarIAWidgets ]; then ls build/App.xcarchive/Products/Applications/App.app/Watch/PandarIAWatch.app/PlugIns/PandarIAWidgets.appex >/dev/null && echo "Complicaciones dentro del reloj: OK" || { echo "ERROR: faltan las complicaciones"; exit 1; }; fi
 
       - name: Subir a App Store Connect (TestFlight)
         run: |

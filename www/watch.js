@@ -210,6 +210,12 @@
     if (prev){ let v0 = prev.vol; try{ if (v0 == null) v0 = sessionVolume(prev); }catch(e){} r.comp.volAntes = Math.round(v0 || 0); r.comp.minAntes = Math.round((prev.end - prev.start) / 60000); }
     return r;
   }
+  /* ---------- 1.13 · Secciones del reloj (Premium): cuáles se ven y en qué orden. Entreno siempre se ve. ---------- */
+  const SECC = ['entreno', 'nutricion', 'agua', 'ayuno', 'mipandaria'];
+  const seccNom = k => ({entreno: T('Entreno', 'Workout', 'Treino'), nutricion: T('Nutrición', 'Nutrition', 'Nutrição'), agua: T('Agua', 'Water', 'Água'), ayuno: T('Ayuno', 'Fasting', 'Jejum'), mipandaria: 'Mi PandarIA'})[k] || k;
+  function seccOrden(){ const w = WS(); let o = Array.isArray(w.seccOrden) ? w.seccOrden.filter(k => SECC.includes(k)) : (Array.isArray(w.secciones) ? w.secciones.filter(k => SECC.includes(k)) : []);
+    SECC.forEach(k => { if (!o.includes(k)) o.push(k); }); return o; }
+  function seccVisibles(){ const oc = WS().seccOcultas || []; return seccOrden().filter(k => k === 'entreno' || !oc.includes(k)); }
   /* ---------- 1.13 · Últimos entrenos en el reloj (fase 7) ----------
      Gratis: solo el último (nombre, cuándo y duración). Premium: los 10 últimos con detalle (decidido el 6 dic).
      Las series van en listas cortas [kg, reps, segundos] para que quepa todo en lo que se manda al reloj. */
@@ -245,7 +251,7 @@
     const w = WS(), rs = S.routines.filter(r => !r.archived && r.items && r.items.length);
     let hoy = null; try{ hoy = rutinaHoyPendiente(); }catch(e){}
     return {v: 1, idioma: (typeof LANG === 'function' ? LANG() : 'es'), premium: prem(), numerosGrandes: !!w.grandes, aviso10: !!w.aviso10, pulso: !!w.pulso,
-      secciones: prem() ? w.secciones : ['entreno','nutricion','agua','ayuno','mipandaria'],
+      secciones: prem() ? seccVisibles() : SECC.slice(),
       hoy: hoy ? hoy.id : null, rutinas: rs.slice(0, 40).map(rutinaReloj), resumen: resumen(),
       agua: (() => { try{ return aguaReloj(); }catch(e){ return null; } })(), ayuno: (() => { try{ return ayunoReloj(); }catch(e){ return null; } })(),
       nutricion: (() => { try{ return nutricionReloj(); }catch(e){ return null; } })(),
@@ -392,6 +398,7 @@
     if (!prem()) return window.pfPay && pfPay('reloj');
     if (k === 'comidas'){ const w = WS(); w.comidas = w.comidas === false; save(); renderLayers(); ultC = ''; pedir(); return; }
     if (k === 'zonas') return openLayer('relojZonas');
+    if (k === 'secciones') return openLayer('relojSecciones');
     if (k === 'sinIphone') return toast(T('Ya está activo: si el iPhone no está cerca, el reloj entrena solo y lo sincroniza al volver', 'Already on: if your iPhone isn’t nearby, the watch trains on its own and syncs later', 'Já está ativo: se o iPhone não estiver perto, o relógio treina sozinho e sincroniza depois'));
     toast(T('Muy pronto en el reloj', 'Coming soon to the watch', 'Em breve no relógio'));
   };
@@ -410,6 +417,21 @@
       <div class="sec">${T('Tus zonas', 'Your zones', 'Suas zonas')}</div><div class="card" style="padding:4px 12px">${filas}</div>
       <p class="xs mut" style="line-height:1.5;margin-top:12px">${T('Pulso máximo estimado con la fórmula de Tanaka (2001): 208 − 0,7 × edad. Con pulso en reposo se usa el método de Karvonen (reserva de frecuencia cardíaca). Las zonas son del 50 al 100 % en tramos de 10. Es una estimación: si un médico te dio otras cifras, usa esas.', 'Max heart rate estimated with the Tanaka (2001) formula: 208 − 0.7 × age. With a resting heart rate, the Karvonen method (heart rate reserve) is used. Zones go from 50 to 100 % in steps of 10. It is an estimate: if a doctor gave you other numbers, use those.', 'Frequência máxima estimada com a fórmula de Tanaka (2001): 208 − 0,7 × idade. Com a frequência em repouso usa-se o método de Karvonen (reserva de frequência cardíaca). As zonas vão de 50 a 100 % em faixas de 10. É uma estimativa: se um médico te deu outros números, use esses.')}</p></div>`;
   };
+  SCREENS.relojSecciones = () => {
+    const o = seccOrden(), oc = WS().seccOcultas || [];
+    const filas = o.map((k, i) => { const fija = k === 'entreno', ve = fija || !oc.includes(k);
+      return `<div class="row" style="gap:8px;padding:8px 0;${i ? 'border-top:1px solid var(--line)' : ''}">
+        <span class="grow"><div class="b" style="${ve ? '' : 'opacity:.5'}">${seccNom(k)}</div>${fija ? `<div class="xs mut">${T('Siempre se ve', 'Always shown', 'Sempre aparece')}</div>` : ''}</span>
+        <button class="ibtn soft" data-a="relojSecMover" data-v="${k}|-1" ${i === 0 ? 'disabled' : ''} aria-label="${T('Subir', 'Move up', 'Subir')}"><span style="display:inline-flex;transform:rotate(180deg)">${I('down', 18)}</span></button>
+        <button class="ibtn soft" data-a="relojSecMover" data-v="${k}|1" ${i === o.length - 1 ? 'disabled' : ''} aria-label="${T('Bajar', 'Move down', 'Descer')}">${I('down', 18)}</button>
+        ${fija ? '<span style="width:44px"></span>' : `<button class="srow" style="width:auto;padding:0" data-a="relojSecVer" data-v="${k}" aria-label="${seccNom(k)}"><span class="toggle ${ve ? 'on' : ''}"></span></button>`}</div>`; }).join('');
+    return lhdr(T('Secciones del reloj', 'Watch sections', 'Seções do relógio')) + `<div class="lbody">
+      <p class="sm mut" style="margin:0 4px 12px;line-height:1.45">${T('Elige qué secciones ves en el reloj y en qué orden. Entreno siempre está.', 'Choose which sections you see on the watch and in what order. Workout is always there.', 'Escolha quais seções aparecem no relógio e em que ordem. Treino sempre está.')}</p>
+      <div class="card" style="padding:4px 12px">${filas}</div></div>`;
+  };
+  A.relojSecMover = v => { const [k, d] = String(v).split('|'), o = seccOrden(), i = o.indexOf(k), j = i + (+d || 0); if (i < 0 || j < 0 || j >= o.length) return;
+    [o[i], o[j]] = [o[j], o[i]]; const w = WS(); w.seccOrden = o; w.secciones = seccVisibles(); save(); renderLayers(); ultC = ''; pedir(); };
+  A.relojSecVer = k => { if (k === 'entreno') return; const w = WS(), oc = new Set(w.seccOcultas || []); oc.has(k) ? oc.delete(k) : oc.add(k); w.seccOcultas = [...oc]; w.secciones = seccVisibles(); save(); renderLayers(); ultC = ''; pedir(); };
   A.relojZTog = () => { const w = wsMigrar(); w.zonas = !w.zonas; save(); renderLayers(); ultC = ''; pedir(); };
   if (typeof IN === 'object') IN.relojZ = el => {
     const w = WS(), k = el.dataset.k, v = parseInt(String(el.value).replace(/\D/g, ''), 10);

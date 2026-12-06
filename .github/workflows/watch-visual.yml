@@ -46,6 +46,7 @@ jobs:
             || { grep -E "error:" build-reloj.log | sort -u | head -80; exit 1; }
           tail -n 5 build-reloj.log
           ls build-reloj/Debug-watchsimulator/PandarIAWatch.app
+          ls build-reloj/Debug-watchsimulator/PandarIAWatch.app/PlugIns/PandarIAWidgets.appex && echo "Complicaciones dentro del reloj: OK"
 
       - name: Abrir en un Apple Watch simulado y sacar capturas
         run: |
@@ -124,6 +125,13 @@ jobs:
           foto 59-ultimo-detalle -demo -premium -ir entreno -ultimo
           foto 60-ultimo-detalle-abajo -demo -premium -ir entreno -ultimo -abajo
           foto 61-ultimo-detalle-pt -demo -premium -ir entreno -ultimo -pt
+          foto 62-aod-serie -demo -premium -empezar -aod
+          foto 63-aod-descanso -demo -empezar -descanso -aod
+          foto 64-aod-actividad -demo -premium -actividad -aod
+          foto 65-complicaciones -demo -premium -complicaciones
+          foto 66-complicaciones-gratis -demo -complicaciones
+          foto 67-complicaciones-en -demo -premium -complicaciones -en
+          foto 68-inicio-secciones -demo -premium -secciones agua,entreno,mipandaria
           # reloj pequeño (40/41/42 mm): lo que más se puede cortar
           P=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys
@@ -158,6 +166,7 @@ jobs:
             foto p10-resumen -demo -premium -resumen
             foto p11-actividad -demo -premium -actividad
             foto p12-ultimo -demo -premium -ir entreno -ultimo
+            foto p13-complicaciones -demo -premium -complicaciones
           else
             echo "No hay reloj pequeño en este simulador"
           fi

@@ -1,6 +1,8 @@
 import SwiftUI
 import WatchKit
 import HealthKit
+import WidgetKit
+import Combine
 
 // Estado de la app del reloj. Paso 1: datos de demostración; en el siguiente paso llegan del iPhone.
 final class Tienda: ObservableObject {
@@ -52,6 +54,9 @@ final class Tienda: ObservableObject {
     @Published var celebracion: MPIPhone.Rango?  // al subir de rango
     @Published var resumenFin: ResumenFin?
     @Published var intervalos: SesionIntervalos? // actividad de Mi PandarIA hecha en el reloj (Premium)
+    private var vigilar: AnyCancellable?
+    private var ultimaComp: DatosComplicacion?
+    private var ultimaRecarga = Date.distantPast
     struct ResumenFin: Equatable {
         var nombre: String
         var segundos: Int
@@ -82,6 +87,8 @@ final class Tienda: ObservableObject {
         salud.alEmpezar = { [weak self] in self?.conexion.enviar(["c": "sesion", "on": true]) }
         conexion.alActivar = { [weak self] in self?.mandarPendientes() }
         conexion.alCambiar = { [weak self] ok in self?.iphoneCerca = ok; if ok { self?.mandarPendientes() } }
+        // complicaciones: tras cualquier cambio (2 s de calma) se guarda el resumen para la esfera
+        vigilar = objectWillChange.debounce(for: .seconds(2), scheduler: RunLoop.main).sink { [weak self] _ in self?.actualizarComplicaciones() }
         idioma = UserDefaults.standard.string(forKey: "idioma") ?? "es"
         premium = UserDefaults.standard.bool(forKey: "premium")
         if !args.contains("-demo") { conexion.activar() }
@@ -96,6 +103,10 @@ final class Tienda: ObservableObject {
         if !args.contains("-demo") { cargarOps() }
         // las rutinas del último contacto con el iPhone se guardan: así Premium puede entrenar sin el iPhone cerca
         if !args.contains("-demo"), let d = UserDefaults.standard.data(forKey: "datos") { aplicarDatos(d, guardar: false) }
+        if esDemo, let i = args.firstIndex(of: "-secciones"), i + 1 < args.count {
+            let v = args[i + 1].split(separator: ",").compactMap { Seccion(rawValue: String($0)) }
+            if !v.isEmpty { secciones = v }
+        }
         if esDemo && args.contains("-celebrar"), let r = mp?.rango { celebracion = MPIPhone.Rango(r: r.r, nivel: r.nivel + 1, txt: r.sig, color: r.color, pct: 0, falta: 0, sig: "") }
         if esDemo && args.contains("-actividad"), let a = mp?.actividades?.first { empezarActividad(a) }
         if esDemo && (args.contains("-resumen") || args.contains("-resumenGratis")) {
@@ -470,6 +481,41 @@ final class Tienda: ObservableObject {
     var pendientes: Int { (UserDefaults.standard.array(forKey: clavePend) as? [Data])?.count ?? 0 }
 
     var esDemo: Bool { ProcessInfo.processInfo.arguments.contains("-demo") }
+
+    // ---------- 1.13 · Complicaciones (Premium): resumen en el llavero compartido y recarga de la esfera ----------
+    func datosComplicacion() -> DatosComplicacion {
+        DatosComplicacion(premium: premium, idioma: idioma, entreno: hoy?.nombre, entrenoMin: hoy?.minutos,
+                          entrenoHecho: ultimos.first.map { Calendar.current.isDateInToday(Date(timeIntervalSince1970: $0.t)) } ?? false,
+                          aguaML: agua != nil ? aguaML : Double(resumen.agua * 250), aguaMeta: agua?.meta ?? Double(resumen.aguaObjetivo * 250),
+                          ayunoInicio: (ayuno?.puede ?? true) ? ayunoInicio?.timeIntervalSince1970 : nil, ayunoMetaH: ayunoMetaH,
+                          puntos: mp?.puntos ?? resumen.puntos, puntosMax: mp?.max ?? resumen.puntosObjetivo, racha: mp?.racha ?? resumen.racha,
+                          fecha: Date().timeIntervalSince1970)
+    }
+    func actualizarComplicaciones() {
+        guard conectado, !esDemo else { return }
+        let d = datosComplicacion()
+        var sinFecha = d
+        sinFecha.fecha = 0
+        if var u = ultimaComp { u.fecha = 0; if u == sinFecha { return } }
+        ultimaComp = d
+        LlaveroComplicaciones.guardar(d)
+        // con la app delante no gasta del cupo de recargas; en segundo plano, como mucho cada 15 min
+        let delante = WKApplication.shared().applicationState == .active
+        if delante || Date().timeIntervalSince(ultimaRecarga) > 900 { ultimaRecarga = Date(); WidgetCenter.shared.reloadAllTimelines() }
+    }
+    // capturas: lo que mostrarían las complicaciones con los datos de ejemplo
+    func datosComplicacionDemo() -> DatosComplicacion {
+        var d = datosComplicacion()
+        d.fecha = Date().timeIntervalSince1970
+        return d
+    }
+    // tocar una complicación abre su sección
+    func abrir(_ url: URL) {
+        guard enCurso == nil, intervalos == nil else { return }
+        resumenFin = nil
+        ruta = NavigationPath()
+        if let s = Seccion(rawValue: url.host ?? "") { ruta.append(s) }
+    }
 
     // ---------- 1.13 · Resumen al terminar ----------
     // Gratis: tiempo, series y calorías. Premium además: zonas, puntos ganados, récords y comparación (del iPhone).

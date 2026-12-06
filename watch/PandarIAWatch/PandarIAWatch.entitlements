@@ -6,5 +6,9 @@
 	<true/>
 	<key>com.apple.developer.healthkit.access</key>
 	<array/>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>B7QA53SPD9.com.pandaria.fit.reloj</string>
+	</array>
 </dict>
 </plist>

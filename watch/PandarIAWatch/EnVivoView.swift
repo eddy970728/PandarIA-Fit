@@ -49,9 +49,11 @@ struct ControlesView: View {
             PulsoLinea(salud: tienda.salud)
             Button(role: .destructive) { e.preguntarFin = true } label: { Label(L("Terminar", "Finish", "Terminar"), systemImage: "xmark").frame(maxWidth: .infinity) }
                 .buttonStyle(.bordered).tint(.red)
+                .soloDespierto()
             if e.premium {
                 Button { e.saltarEjercicio() } label: { Label(L("Saltar ejercicio", "Skip exercise", "Pular exercício"), systemImage: "forward.end.fill").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered).tint(.pfNaranja)
+                    .soloDespierto()
             } else {
                 Button { aviso = L("Saltar o cambiar de ejercicio desde el reloj es Premium", "Skipping or changing exercises on the watch is Premium", "Pular ou trocar de exercício no relógio é Premium") } label: {
                     HStack { Label(L("Saltar ejercicio", "Skip exercise", "Pular exercício"), systemImage: "forward.end.fill").foregroundStyle(Color.pfGris); Spacer(minLength: 0); Image(systemName: "lock.fill").font(.system(size: 10)).foregroundStyle(Color.pfDorado) }
@@ -155,6 +157,7 @@ struct EjercicioView: View {
 struct SerieView: View {
     @EnvironmentObject var tienda: Tienda
     @ObservedObject var e: EntrenoEnCurso
+    @Environment(\.isLuminanceReduced) private var aod
     enum Campo { case kg, reps }
     @State private var campo: Campo = .kg
     @FocusState private var foco: Bool
@@ -175,7 +178,8 @@ struct SerieView: View {
                 }
                 Spacer(minLength: 0)
                 // 1.13: gratis ve la imagen quieta; la animación y la técnica a pantalla completa son Premium
-                Monigote(id: x.ex, animado: e.premium)
+                Monigote(id: x.ex, animado: e.premium && !aod)
+                    .opacity(aod ? 0.5 : 1)
                     .frame(width: 40, height: 40)
                     .clipShape(RoundedRectangle(cornerRadius: 9))
                     .overlay(RoundedRectangle(cornerRadius: 9).stroke(e.premium ? Color.white.opacity(0.25) : Color.pfDorado.opacity(0.5), lineWidth: 0.5))
@@ -210,11 +214,13 @@ struct SerieView: View {
                     Button { e.serieHecha() } label: { Image(systemName: "checkmark") }
                         .frame(width: 44).accessibilityLabel(L("Ya lo hice", "Already done", "Já fiz"))
                 }
+                .soloDespierto()
             } else {
                 Button { e.serieHecha() } label: {
                     Label(L("Serie hecha", "Set done", "Série feita"), systemImage: "checkmark").frame(maxWidth: .infinity).fontWeight(.semibold)
                 }
                 .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
+                .soloDespierto()
             }
         }
         .padding(.horizontal, 2)
@@ -243,21 +249,23 @@ struct CronoView: View {
     @ObservedObject var e: EntrenoEnCurso
     let fin: Date
     let total: Int
+    @Environment(\.isLuminanceReduced) private var aod
     var body: some View {
         TimelineView(.periodic(from: .now, by: 0.25)) { ctx in
             let queda = max(0, fin.timeIntervalSince(ctx.date))
             VStack(spacing: 5) {
                 Text(e.ejercicio.nombre).font(.caption).lineLimit(1).minimumScaleFactor(0.7)
                 ZStack {
-                    Circle().stroke(Color.pfTarjeta2, lineWidth: 8)
+                    Circle().stroke(aod ? Color.clear : Color.pfTarjeta2, lineWidth: 8)
                     Circle().trim(from: 0, to: CGFloat(queda / Double(max(total, 1))))
-                        .stroke(Color.pfVerde, style: StrokeStyle(lineWidth: 8, lineCap: .round))
+                        .stroke(aod ? Color.pfVerde.opacity(0.45) : Color.pfVerde, style: StrokeStyle(lineWidth: aod ? 4 : 8, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                     Text(textoTiempo(Int(queda.rounded(.up)))).font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit()
                 }
                 .frame(width: 100, height: 100)
                 Button { e.terminarCronoYa() } label: { Label(L("Hecho", "Done", "Feito"), systemImage: "checkmark").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered).tint(.pfVerde)
+                    .soloDespierto()
             }
         }
     }
@@ -285,6 +293,7 @@ struct HechaView: View {
                 }
             }
             .buttonStyle(.bordered).tint(.pfNaranja)
+            .soloDespierto()
         }
     }
 }
@@ -293,17 +302,19 @@ struct DescansoView: View {
     @ObservedObject var e: EntrenoEnCurso
     let fin: Date
     let total: Int
+    @Environment(\.isLuminanceReduced) private var aod
     var body: some View {
         TimelineView(.periodic(from: .now, by: 0.25)) { ctx in
             let queda = max(0, fin.timeIntervalSince(ctx.date))
             VStack(spacing: 4) {
                 Text(L("DESCANSO", "REST", "DESCANSO")).font(.system(size: 10, weight: .bold)).foregroundStyle(Color.pfNaranja).kerning(0.6)
                 ZStack {
-                    Circle().stroke(Color.pfTarjeta2, lineWidth: 7)
+                    Circle().stroke(aod ? Color.clear : Color.pfTarjeta2, lineWidth: 7)
                     Circle().trim(from: 0, to: CGFloat(queda / Double(max(total, 1))))
-                        .stroke(Color.pfNaranja, style: StrokeStyle(lineWidth: 7, lineCap: .round))
+                        .stroke(aod ? Color.pfNaranja.opacity(0.45) : Color.pfNaranja, style: StrokeStyle(lineWidth: aod ? 4 : 7, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                     Text(textoTiempo(Int(queda.rounded(.up)))).font(.system(size: 26, weight: .semibold, design: .rounded)).monospacedDigit()
+                        .foregroundStyle(aod ? Color.white.opacity(0.8) : .white)
                 }
                 .frame(width: 92, height: 92)
                 Text(e.textoSiguiente).font(.system(size: 11)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
@@ -313,6 +324,7 @@ struct DescansoView: View {
                 }
                 .buttonStyle(.bordered).tint(.pfNaranja)
                 .font(.footnote)
+                .soloDespierto()
             }
         }
     }

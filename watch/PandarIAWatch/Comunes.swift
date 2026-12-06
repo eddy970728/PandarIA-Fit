@@ -120,3 +120,20 @@ struct BarraDeshacer: View {
 
 // Capturas automáticas: «-abajo» abre las pantallas desplazadas hasta el final
 let capturaAbajo = ProcessInfo.processInfo.arguments.contains("-abajo")
+
+// 1.13 · Siempre activa: con la muñeca bajada (luminancia reducida) se quitan los botones (sin mover lo demás),
+// se atenúan los colores fuertes y el muñeco se queda quieto. El sistema además baja el brillo y el ritmo de refresco.
+struct SoloDespierto: ViewModifier {
+    @Environment(\.isLuminanceReduced) private var aod
+    func body(content: Content) -> some View { content.opacity(aod ? 0 : 1).allowsHitTesting(!aod) }
+}
+extension View { func soloDespierto() -> some View { modifier(SoloDespierto()) } }
+
+// Capturas: «-aod» simula la pantalla siempre activa
+struct ForzarAOD: ViewModifier {
+    func body(content: Content) -> some View {
+        Group {
+            if ProcessInfo.processInfo.arguments.contains("-aod") { content.environment(\.isLuminanceReduced, true) } else { content }
+        }
+    }
+}

@@ -71,6 +71,7 @@ final class SesionIntervalos: ObservableObject {
 struct IntervalosView: View {
     @EnvironmentObject var tienda: Tienda
     @ObservedObject var s: SesionIntervalos
+    @Environment(\.isLuminanceReduced) private var aod
     var body: some View {
         TimelineView(.periodic(from: .now, by: 0.25)) { ctx in
             let f = s.fase, q = s.quedan(ctx.date), color = colorFase(f.t)
@@ -81,10 +82,10 @@ struct IntervalosView: View {
                     Text(s.rondaTexto).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.pfGris).monospacedDigit()
                 }
                 ZStack {
-                    Anillo(progreso: f.s > 0 ? 1 - q / f.s : 1, color: color, grosor: 7)
+                    Anillo(progreso: f.s > 0 ? 1 - q / f.s : 1, color: aod ? color.opacity(0.45) : color, grosor: aod ? 4 : 7)
                     VStack(spacing: 0) {
                         if f.t == "work", let ex = f.ex {
-                            Monigote(id: ex, animado: s.premium).frame(width: 46, height: 46).clipShape(Circle())
+                            Monigote(id: ex, animado: s.premium && !aod).frame(width: 46, height: 46).clipShape(Circle()).opacity(aod ? 0.5 : 1)
                         }
                         Text("\(Int(q.rounded(.up)))").font(.system(size: f.t == "work" ? 26 : 34, weight: .semibold, design: .rounded)).monospacedDigit()
                     }
@@ -101,6 +102,7 @@ struct IntervalosView: View {
                         .buttonStyle(.bordered).tint(.red)
                 }
                 .font(.system(size: 14))
+                .soloDespierto()
             }
             .padding(.horizontal, 4)
         }
