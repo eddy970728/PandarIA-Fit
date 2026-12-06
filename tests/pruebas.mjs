@@ -1212,6 +1212,7 @@ if (fs.existsSync(COPIA07)) {
   const nat = fs2.readFileSync(path.join(d, 'www/native.js'), 'utf8'); fs2.writeFileSync(path.join(d, 'www/native.js'), nat.replace(/GOOGLE_IOS_ID = '[^']*'/, "GOOGLE_IOS_ID = '12345-abc.apps.googleusercontent.com'"));
   execFileSync(process.execPath, [path.join(raiz, 'scripts', 'ios-extra.mjs')], { cwd: d, stdio: 'pipe' });
   const pl = fs2.readFileSync(path.join(d, 'ios/App/App/Info.plist'), 'utf8');
+  comprobar('1.13: los textos de los permisos de iOS también en inglés y portugués', ['en', 'pt-BR', 'es'].every(l => { try{ const t = fs2.readFileSync(path.join(d, `ios/App/App/${l}.lproj/InfoPlist.strings`), 'utf8'); return /"NSHealthShareUsageDescription" = "/.test(t) && /"NSCameraUsageDescription" = "/.test(t) && /"NSPhotoLibraryAddUsageDescription" = "/.test(t); }catch(e){ return false; } }) && /Health/.test(fs2.readFileSync(path.join(d, 'ios/App/App/en.lproj/InfoPlist.strings'), 'utf8')), '');
   comprobar('1.10: la app de iOS es solo para iPhone (TARGETED_DEVICE_FAMILY = 1)', /TARGETED_DEVICE_FAMILY = 1;/.test(fs2.readFileSync(path.join(d, 'ios/App/App.xcodeproj/project.pbxproj'), 'utf8')), '');
   comprobar('1.10: con el ID de cliente de iOS, el proyecto añade el esquema de Google para volver a la app', pl.includes('<string>com.googleusercontent.apps.12345-abc</string>') && pl.includes('<key>GIDClientID</key>') && pl.includes('<string>pandariafit</string>'), pl.slice(0, 200));
   { const id = (fs2.readFileSync(path.join(raiz, 'www/native.js'), 'utf8').match(/GOOGLE_IOS_ID = '([^']*)'/) || [])[1] || '';
