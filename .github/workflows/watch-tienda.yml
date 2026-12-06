@@ -4,6 +4,7 @@ name: Apple Watch · capturas para la App Store
 # la abre en un Apple Watch simulado y deja capturas en el registro (líneas @@IMG) para revisarlas.
 # Se lanza al cambiar este archivo en la rama apple-watch (workflow_dispatch solo funciona si el archivo está en main)
 # 6 dic: repetidas tras corregir el idioma de los datos de prueba (salían textos en español en inglés y portugués)
+# 6 dic (2): las capturas en español vuelven a salir en español y la hora del ayuno como en cada país
 on:
   workflow_dispatch:
   push:

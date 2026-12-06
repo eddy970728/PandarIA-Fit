@@ -319,7 +319,7 @@
   const mailBody = () => IOS ? `Hola, quiero pedir PandarIA Fit Premium en iPhone.\n\nMotivo por el que no puedo pagarlo: \nTeléfono: ${DEVMODEL || 'iPhone'}\n\nSi me lo regalan, envíenme el código de Apple a este correo. ¡Gracias!` : ACC ? `Hola, quiero pedir PandarIA Fit Premium.\n\nMi código de cuenta: ${fmtAcc(ACC)}\nMotivo por el que no puedo pagarlo: \nTeléfono: ${DEVMODEL || 'no indicado'}\n\n¡Gracias!` : `Hola, quiero pedir PandarIA Fit Premium.\n\nMi código de teléfono: ${fmtDev(DEV)}\nMotivo por el que no puedo pagarlo: \nTeléfono: ${DEVMODEL || 'no indicado'}\n\n¡Gracias!`;
   A.pfShareDev = () => {
     const text = mailBody();
-    if (Share) Share.share({title:'Desbloqueo PandarIA Fit', text, dialogTitle:'Enviar código'}).catch(() => {});
+    if (Share) Share.share({title:tx('Desbloqueo PandarIA Fit', 'PandarIA Fit unlock', {pt: 'Desbloqueio PandarIA Fit'}), text, dialogTitle:tx('Enviar código', 'Send code', {pt: 'Enviar código'})}).catch(() => {});
     else if (navigator.share) navigator.share({title:'Desbloqueo PandarIA Fit', text}).catch(() => {});
     else copyText(text);
   };

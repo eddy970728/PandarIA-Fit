@@ -62,7 +62,7 @@ struct AyunoView: View {
                     if seg >= meta {
                         Label(L("¡Meta cumplida!", "Goal reached!", "Meta cumprida!"), systemImage: "checkmark.seal.fill").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.pfVioleta)
                     } else {
-                        Text(L("Termina a las", "Ends at", "Termina às") + " " + ini.addingTimeInterval(meta).formatted(date: .omitted, time: .shortened))
+                        Text(L("Termina a las", "Ends at", "Termina às") + " " + (tienda.esDemo ? ini.addingTimeInterval(meta).formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(localeApp)) : ini.addingTimeInterval(meta).formatted(date: .omitted, time: .shortened)))   // capturas: la hora como en el país del idioma (16:33 en es y pt); en el reloj, como lo tenga el usuario
                             .font(.system(size: 12)).foregroundStyle(Color.pfGris)
                     }
                 }

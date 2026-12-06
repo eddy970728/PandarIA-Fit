@@ -60,7 +60,8 @@
     const n = nut(), k = dayKey(), V = (typeof vasos === 'function' ? vasos() : [{n: 'Vaso', ml: 250}]);
     let ml = 0, meta = 2000; try{ ml = Math.round(waterToday(k)); meta = Math.round(waterGoal()); }catch(e){}
     const log = ((n.waterLog || {})[k] || []);
-    const o = {ml, meta, vaso: {n: trS(V[0].n), ml: +V[0].ml || 250}, recipientes: V.slice(0, 6).map(v => ({n: trS(v.n), ml: +v.ml || 0})).filter(v => v.ml > 0),
+    const vN = typeof vasoN === 'function' ? vasoN : trS;
+    const o = {ml, meta, vaso: {n: vN(V[0].n), ml: +V[0].ml || 250}, recipientes: V.slice(0, 6).map(v => ({n: vN(v.n), ml: +v.ml || 0})).filter(v => v.ml > 0),
       calor: !!(n.waterExtra && n.waterExtra[k]), hechos: log.filter(x => x.w).map(x => x.w).slice(-20)};
     // Premium: otras bebidas (cuentan como agua igual que en el iPhone): las que más tomas y unas básicas
     if (prem() && typeof isDrink === 'function'){

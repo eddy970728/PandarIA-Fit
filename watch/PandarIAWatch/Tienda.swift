@@ -96,7 +96,8 @@ final class Tienda: ObservableObject {
         // Para las capturas automáticas: -ir entreno|rutina, -empezar, -hecha, -descanso, -ficha
         // El idioma va ANTES de los datos de prueba: antes se creaban en español y las capturas en inglés y portugués salían mezcladas
         if args.contains("-en") { idioma = "en" }
-        if args.contains("-pt") { idioma = "pt" }
+        else if args.contains("-pt") { idioma = "pt" }
+        else if args.contains("-demo") { idioma = "es" }   // capturas: español si no se pide otro idioma (el simulador está en inglés)
         Idioma.actual = idioma
         if args.contains("-demo") { cargarDemo(premium: args.contains("-premium")) }
         if args.contains("-sinIphone") { iphoneCerca = false }

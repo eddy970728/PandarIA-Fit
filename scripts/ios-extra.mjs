@@ -183,6 +183,10 @@ unless g.children.any? { |f| f.display_name == 'InfoPlist.strings' }
 end
 p.save`], { stdio: 'inherit' });
     console.log('Permisos traducidos: ' + Object.keys(T).join(', '));
-  } catch (e) { fallo('no se pudieron añadir los textos traducidos de los permisos: ' + e.message); }
+  } catch (e) {
+    // en GitHub (donde se hace la app) es obligatorio; en las pruebas locales sin la gema xcodeproj solo se avisa
+    if (process.env.GITHUB_ACTIONS) fallo('no se pudieron añadir los textos traducidos de los permisos: ' + e.message);
+    else console.log('AVISO: sin xcodeproj no se añadieron al proyecto los textos traducidos de los permisos (en GitHub sí)');
+  }
 }
 console.log('Proyecto iOS listo: permisos, Archivos, enlaces, iOS 15.5 y HealthKit');

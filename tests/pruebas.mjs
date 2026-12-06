@@ -728,7 +728,7 @@ if (fs.existsSync(COPIA07)) {
   a.cerrar();
   const nat = fs.readFileSync(path.join(DIR, '..', 'www', 'native.js'), 'utf8');
   const prem = fs.readFileSync(path.join(DIR, '..', 'www', 'premium.js'), 'utf8');
-  comprobar('iPhone: native.js salta en iOS el servicio del entreno, el botón atrás y los canales de Android', /const PN = IOS \? null/.test(nat) && /if \(!IOS\) App\.addListener\('backButton'/.test(nat) && /if \(!IOS\)\{ for \(const old/.test(nat));
+  comprobar('iPhone: native.js salta en iOS el servicio del entreno, el botón atrás y los canales de Android', /const PN = IOS \? null/.test(nat) && /if \(!IOS\) App\.addListener\('backButton'/.test(nat) && /if \(!IOS\)\{ if \(!notifTextos\.hecho\) for \(const old/.test(nat));   // 1.13: los canales se rehacen al cambiar de idioma
   comprobar('iPhone: las compras del App Store usan un producto por plan', /IOS_IDS = \{mensual: 'com\.pandaria\.fit\.premium\.mensual'/.test(prem));
   const ex = fs.readFileSync(path.join(DIR, '..', 'scripts', 'android-extra.mjs'), 'utf8');
   comprobar('widgets 1.5: Check-in, Mi día y Calorías registrados, con sus diseños y toques sin abrir la app',

@@ -205,7 +205,7 @@
       return;
     }
     lastBack = Date.now();
-    toast(busy ? 'Pulsa atrás otra vez para minimizar. Tu entreno sigue en curso.' : 'Pulsa atrás otra vez para salir');
+    toast(busy ? tx('Pulsa atrás otra vez para minimizar. Tu entreno sigue en curso.', 'Press back again to minimize. Your workout keeps going.', {pt: 'Toque em voltar de novo para minimizar. Seu treino continua.'}) : tx('Pulsa atrás otra vez para salir', 'Press back again to exit', {pt: 'Toque em voltar de novo para sair'}));
   }
 
   /* ---------- 7. Archivos reales: exportar, compartir y guardar ---------- */
@@ -222,23 +222,23 @@
     const opts = {path: 'PandarIA Fit/' + name, directory: 'DOCUMENTS', data, recursive: true};
     if (!isBase64) opts.encoding = 'utf8';
     await FS.writeFile(opts);
-    toast(IOS ? 'Guardado en Archivos › En mi iPhone › PandarIA Fit' : 'Guardado en Documentos › PandarIA Fit');
+    toast(IOS ? tx('Guardado en Archivos › En mi iPhone › PandarIA Fit', 'Saved in Files › On My iPhone › PandarIA Fit', {pt: 'Salvo em Arquivos › No meu iPhone › PandarIA Fit'}) : tx('Guardado en Documentos › PandarIA Fit', 'Saved in Documents › PandarIA Fit', {pt: 'Salvo em Documentos › PandarIA Fit'}));
   }
-  const fail = () => toast('No se pudo completar. Prueba con Compartir.');
+  const fail = () => toast(tx('No se pudo completar. Prueba con Compartir.', 'Could not finish. Try Share instead.', {pt: 'Não foi possível concluir. Tente Compartilhar.'}));
   const backupText = () => typeof window.datosCompletosJSON === 'function' ? window.datosCompletosJSON() : JSON.stringify(S);
 
-  A.exportFile = () => shareFile(`pandaria-fit-copia-${stamp()}.json`, backupText(), false, 'Copia de seguridad de PandarIA Fit').catch(fail);
-  A.exportData = () => sheet('Exportar copia de seguridad', [
-    {icon:'upload', label:'Compartir copia', desc:'Envíala a Google Drive, WhatsApp, correo u otra app.', fn:() => A.exportFile()},
-    {icon:'download', label:'Guardar en el teléfono', desc:'Se guarda en Documentos › PandarIA Fit.', fn:() => saveToDocuments(`pandaria-fit-copia-${stamp()}.json`, backupText(), false).catch(fail)},
-    {icon:'copy', label:'Copiar al portapapeles', desc:'Para pegarla en una nota o un mensaje.', fn:() => A.exportCopy()}
+  A.exportFile = () => shareFile(`pandaria-fit-copia-${stamp()}.json`, backupText(), false, tx('Copia de seguridad de PandarIA Fit', 'PandarIA Fit backup', {pt: 'Backup do PandarIA Fit'})).catch(fail);
+  A.exportData = () => sheet(tx('Exportar copia de seguridad', 'Export backup', {pt: 'Exportar backup'}), [
+    {icon:'upload', label:tx('Compartir copia', 'Share backup', {pt: 'Compartilhar backup'}), desc:tx('Envíala a Google Drive, WhatsApp, correo u otra app.', 'Send it to Google Drive, WhatsApp, email or another app.', {pt: 'Envie para o Google Drive, WhatsApp, e-mail ou outro app.'}), fn:() => A.exportFile()},
+    {icon:'download', label:tx('Guardar en el teléfono', 'Save to phone', {pt: 'Salvar no celular'}), desc:IOS ? tx('Se guarda en Archivos › En mi iPhone › PandarIA Fit.', 'Saved in Files › On My iPhone › PandarIA Fit.', {pt: 'Fica salvo em Arquivos › No meu iPhone › PandarIA Fit.'}) : tx('Se guarda en Documentos › PandarIA Fit.', 'Saved in Documents › PandarIA Fit.', {pt: 'Fica salvo em Documentos › PandarIA Fit.'}), fn:() => saveToDocuments(`pandaria-fit-copia-${stamp()}.json`, backupText(), false).catch(fail)},
+    {icon:'copy', label:tx('Copiar al portapapeles', 'Copy to clipboard', {pt: 'Copiar para a área de transferência'}), desc:tx('Para pegarla en una nota o un mensaje.', 'To paste it into a note or a message.', {pt: 'Para colar em uma nota ou mensagem.'}), fn:() => A.exportCopy()}
   ]);
   A.exportCSV = () => {
     const name = `pandaria-fit-entrenos-${stamp()}.csv`, csv = '﻿' + buildCSV();
-    sheet('Exportar a Excel (CSV)', [
-      {icon:'upload', label:'Compartir archivo .csv', desc:'Ábrelo con Excel, Google Sheets o envíalo.', fn:() => shareFile(name, csv, false, 'Entrenos de PandarIA Fit').catch(fail)},
-      {icon:'download', label:'Guardar en el teléfono', desc:'Se guarda en Documentos › PandarIA Fit.', fn:() => saveToDocuments(name, csv, false).catch(fail)},
-      {icon:'copy', label:'Copiar al portapapeles', desc:'Pégalo directamente en una hoja de cálculo.', fn:() => { const t = buildCSV(); try{ navigator.clipboard.writeText(t).then(() => toast('CSV copiado'), () => fallbackCopy(t)); }catch(e){ fallbackCopy(t); } }}
+    sheet(tx('Exportar a Excel (CSV)', 'Export to Excel (CSV)', {pt: 'Exportar para Excel (CSV)'}), [
+      {icon:'upload', label:tx('Compartir archivo .csv', 'Share .csv file', {pt: 'Compartilhar arquivo .csv'}), desc:tx('Ábrelo con Excel, Google Sheets o envíalo.', 'Open it with Excel or Google Sheets, or send it.', {pt: 'Abra com o Excel ou o Google Sheets, ou envie.'}), fn:() => shareFile(name, csv, false, tx('Entrenos de PandarIA Fit', 'PandarIA Fit workouts', {pt: 'Treinos do PandarIA Fit'})).catch(fail)},
+      {icon:'download', label:tx('Guardar en el teléfono', 'Save to phone', {pt: 'Salvar no celular'}), desc:IOS ? tx('Se guarda en Archivos › En mi iPhone › PandarIA Fit.', 'Saved in Files › On My iPhone › PandarIA Fit.', {pt: 'Fica salvo em Arquivos › No meu iPhone › PandarIA Fit.'}) : tx('Se guarda en Documentos › PandarIA Fit.', 'Saved in Documents › PandarIA Fit.', {pt: 'Fica salvo em Documentos › PandarIA Fit.'}), fn:() => saveToDocuments(name, csv, false).catch(fail)},
+      {icon:'copy', label:tx('Copiar al portapapeles', 'Copy to clipboard', {pt: 'Copiar para a área de transferência'}), desc:tx('Pégalo directamente en una hoja de cálculo.', 'Paste it straight into a spreadsheet.', {pt: 'Cole direto em uma planilha.'}), fn:() => { const t = buildCSV(); try{ navigator.clipboard.writeText(t).then(() => toast('CSV copiado'), () => fallbackCopy(t)); }catch(e){ fallbackCopy(t); } }}
     ]);
   };
   // 1.13 · compartir una imagen con el menú del sistema, encima de la tarjeta (la tarjeta no se cierra). En iPhone el menú ya
@@ -326,10 +326,11 @@
   const WATER_MSG_PT = ['Hora de se hidratar! 💧', 'Seu corpo está pedindo um copo de água', 'Um gole mais perto da sua meta', 'Pausa para a água: seus músculos agradecem', 'Um copinho? O panda também está com sede 🐼', 'Se hidratar melhora sua energia e seu desempenho'];
   const WATER_MSG_EN = ['Time to hydrate! 💧', 'Your body is asking for a glass of water', 'One sip closer to your goal', 'Water break: your muscles will thank you', 'A quick glass? The panda is thirsty too 🐼', 'Staying hydrated boosts your energy and performance'];
 
-  async function setupNotif(){
+  // 1.13 · Canales de Android y botones de las notificaciones en el idioma de la app; se repite al cambiar de idioma
+  async function notifTextos(){
     if (!LN) return;
     try{
-      if (!IOS){ for (const old of ['entreno','recordatorios','ayuno','agua','pandaria']) { try{ await LN.deleteChannel({id: old}); }catch(e){} }
+      if (!IOS){ if (!notifTextos.hecho) for (const old of ['entreno','recordatorios','ayuno','agua','pandaria']) { try{ await LN.deleteChannel({id: old}); }catch(e){} }
       await LN.createChannel({id:CHN.entreno, name:tx('Entreno en curso','Workout in progress'), description:tx('Fin del descanso y de las series','End of rests and timed sets'), importance:5, vibration:true, visibility:1});
       await LN.createChannel({id:CHN.recordatorios, name:tx('Recordatorios de entreno','Workout reminders'), description:tx('Cuándo toca entrenar y racha','When to train and your streak'), importance:4, vibration:true, visibility:1});
       await LN.createChannel({id:CHN.ayuno, name:tx('Ayuno','Fasting'), description:tx('Fases, meta y ventana de comida','Phases, goal and eating window'), importance:4, vibration:true, visibility:1});
@@ -342,6 +343,13 @@
         {id:'AYUNO', actions:[{id:'faststart', title:tx('Empezar ayuno','Start fast')}]},
         {id:'AYUNO_FIN', actions:[{id:'fastend', title:tx('Terminar ayuno','End fast')}]}
       ]});
+      notifTextos.hecho = true;
+    }catch(e){}
+  }
+  async function setupNotif(){
+    if (!LN) return;
+    try{
+      await notifTextos();
       LN.addListener('localNotificationActionPerformed', onNotifAction);
     }catch(e){}
     await refreshPerm();
@@ -542,6 +550,8 @@
 
   /* ----- Pantallas: Notificaciones y Próximos avisos ----- */
   const DS = ['D','L','M','X','J','V','S'], DL = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  // 1.13 · iniciales de los días en el idioma de la app (antes L M X J V S D también en inglés y portugués)
+  const DSL = () => { try{ return IDIOMAS[LANG()].ds || DS; }catch(e){ return DS; } };
   const nTg = (k, label, desc, lock) => {
     const n = NS(), on = !!n[k];
     return `<button class="srow" data-a="${lock ? 'pfPay' : 'nfTog'}" data-v="${k}"><span class="grow"><div class="b">${label}${lock ? ' 🔒' : ''}</div>${desc ? `<div class="xs mut">${desc}</div>` : ''}</span><span class="toggle ${on && !lock ? 'on' : ''}"></span></button>`;
@@ -549,44 +559,44 @@
   const nTime = (k, label) => `<div class="row" style="padding:10px 4px;gap:10px"><span class="grow sm">${label}</span><input type="time" class="inp" style="width:148px;height:42px" value="${NS()[k]}" data-ch="nfTime" data-k="${k}"></div>`;
   const nChips = (k, opts, fmt) => `<div class="chips" style="padding:6px 4px 10px">${opts.map(o => `<button class="chip ${String(NS()[k]) === String(o) ? 'on' : ''}" data-a="nfSet" data-v="${k}|${o}">${fmt ? fmt(o) : o}</button>`).join('')}</div>`;
   const nDays = (k, multi) => `<div class="chips" style="padding:6px 0 10px;gap:6px">${[1,2,3,4,5,6,0].map(d => { const v = NS()[k], on = multi ? v.includes(d) : +v === d;
-    return `<button class="chip ${on ? 'on' : ''}" style="width:36px;justify-content:center;padding:0" data-a="${multi ? 'nfDay' : 'nfSet'}" data-v="${k}|${d}">${DS[d]}</button>`; }).join('')}</div>`;
-  const card = (ic, title, kind, inner) => `<div class="sec row" style="gap:8px;align-items:center">${I(ic,16)}<span class="grow">${title}</span>${kind ? `<button class="link xs" data-a="nfTest" data-v="${kind}">PROBAR</button>` : ''}</div><div class="card" style="padding:4px 12px">${inner}</div>`;
+    return `<button class="chip ${on ? 'on' : ''}" style="width:36px;justify-content:center;padding:0" data-a="${multi ? 'nfDay' : 'nfSet'}" data-v="${k}|${d}">${DSL()[d]}</button>`; }).join('')}</div>`;
+  const card = (ic, title, kind, inner) => `<div class="sec row" style="gap:8px;align-items:center">${I(ic,16)}<span class="grow">${title}</span>${kind ? `<button class="link xs" data-a="nfTest" data-v="${kind}">${tx('PROBAR','TEST',{pt:'TESTAR'})}</button>` : ''}</div><div class="card" style="padding:4px 12px">${inner}</div>`;
 
   SCREENS.nfMenu = () => {
     const n = NS(), prem = premium(), rem = S.settings.reminders;
     let b = '';
     if (!notifOk) b += `<div class="banner"><span class="ic">${I('bell',20)}</span><div class="grow sm">${tx(`Las notificaciones están desactivadas en ${IOS ? 'el iPhone' : 'Android'}.`,`Notifications are turned off on ${IOS ? 'the iPhone' : 'Android'}.`,{pt:`As notificações estão desativadas no ${IOS ? 'iPhone' : 'Android'}.`})}<br><button class="link sm" style="margin-top:8px" data-a="nfEnable">${tx('Activarlas','Turn them on',{pt:'Ativar'})}</button></div></div>`;
     else if (!exactOk && !IOS) b += `<div class="banner blue"><span class="ic">${I('timer',20)}</span><div class="grow sm">${tx('Permite <b>Alarmas y recordatorios</b> para que los avisos lleguen a su hora exacta.','Allow <b>Alarms & reminders</b> so alerts arrive right on time.',{pt:'Permita <b>Alarmes e lembretes</b> para os avisos chegarem na hora exata.'})}<br><button class="link sm" style="margin-top:8px" data-a="nfExact">${tx('Permitir','Allow')}</button></div></div>`;
-    b += `<div class="card" style="padding:0 12px">${nTg('on','Notificaciones','Interruptor general de todos los avisos')}</div>`;
+    b += `<div class="card" style="padding:0 12px">${nTg('on',tx('Notificaciones','Notifications',{pt:'Notificações'}),tx('Interruptor general de todos los avisos','Master switch for all alerts',{pt:'Chave geral de todos os avisos'}))}</div>`;
     if (n.on){
-      b += `<div class="row" style="gap:8px;margin-bottom:6px"><button class="btn grow sm" data-a="nfNext">${I('list',16)} Próximos avisos</button><button class="btn grow sm" data-a="nfBattery"${IOS ? ' hidden' : ''}>${I('info',16)} Que lleguen siempre</button></div>`;
-      b += card('moon','Horas de silencio', null, nTg('quiet','Silenciar por la noche','Agua y fases del ayuno no suenan; el resto se mueve al final. El fin del descanso siempre avisa.') + (n.quiet ? nTime('quietFrom','Desde') + nTime('quietTo','Hasta') : ''));
-      b += card('dumbbell','Entreno','train', nTg('train','Recordatorio de entreno', rem.days.length ? `${rem.days.length === 7 ? 'Todos los días' : rem.days.map(d => DS[d]).join(' ')} a las ${rem.time}` : 'Elige los días abajo') +
+      b += `<div class="row" style="gap:8px;margin-bottom:6px"><button class="btn grow sm" data-a="nfNext">${I('list',16)} ${tx('Próximos avisos','Upcoming alerts',{pt:'Próximos avisos'})}</button><button class="btn grow sm" data-a="nfBattery"${IOS ? ' hidden' : ''}>${I('info',16)} ${tx('Que lleguen siempre','Make sure they arrive',{pt:'Para chegarem sempre'})}</button></div>`;
+      b += card('moon',tx('Horas de silencio','Quiet hours',{pt:'Horário de silêncio'}), null, nTg('quiet',tx('Silenciar por la noche','Silence at night',{pt:'Silenciar à noite'}),tx('Agua y fases del ayuno no suenan; el resto se mueve al final. El fin del descanso siempre avisa.','Water and fasting phases stay silent; the rest moves to the end. The end of a rest always alerts you.',{pt:'Água e fases do jejum não tocam; o resto vai para o final. O fim do descanso sempre avisa.'})) + (n.quiet ? nTime('quietFrom',tx('Desde','From',{pt:'Das'})) + nTime('quietTo',tx('Hasta','To',{pt:'Até'})) : ''));
+      b += card('dumbbell',tx('Entreno','Workout',{pt:'Treino'}),'train', nTg('train',tx('Recordatorio de entreno','Workout reminder',{pt:'Lembrete de treino'}), rem.days.length ? `${rem.days.length === 7 ? tx('Todos los días','Every day',{pt:'Todos os dias'}) : rem.days.map(d => DSL()[d]).join(' ')}${tx(' a las ',' at ',{pt:' às '})}${rem.time}` : tx('Elige los días abajo','Pick the days below',{pt:'Escolha os dias abaixo'})) +
         (n.train ? `<button class="srow" data-a="nfRemAuto"><span class="grow"><div class="b">${tx('A tu hora habitual','At your usual time')}${prem ? '' : ' 🔒'}</div><div class="xs mut">${(h => rem.auto && prem ? (h ? tx(`Sueles empezar a las ${h.hora}: aviso a las ${h.aviso}${S.plan ? ', los días de tu plan' : ''}`, `You usually start at ${h.hora}: reminder at ${h.aviso}${S.plan ? ', on your plan days' : ''}`,{pt:`Você costuma começar às ${h.hora}: aviso às ${h.aviso}${S.plan ? ', nos dias do seu plano' : ''}`}) : tx('Con 5 entrenos aprende tu hora habitual','After 5 workouts it learns your usual time')) : tx('PandarIA aprende a qué hora sueles entrenar','PandarIA learns when you usually train'))(typeof horaHabitual === 'function' ? horaHabitual() : null)}</div></span><span class="toggle ${rem.auto && prem ? 'on' : ''}"></span></button>` : '') +
-        (n.train ? `<div class="xs mut" style="padding:8px 4px 0">Días de entreno</div><div class="chips" style="padding:6px 0 10px;gap:6px">${[1,2,3,4,5,6,0].map(d => `<button class="chip ${rem.days.includes(d) ? 'on' : ''}" style="width:36px;justify-content:center;padding:0" data-a="nfRemDay" data-v="${d}">${DS[d]}</button>`).join('')}</div>
-          <div class="row" style="padding:4px 4px 10px;gap:10px"><span class="grow sm">Hora</span><input type="time" class="inp" style="width:148px;height:42px" value="${rem.time}" data-ch="nfRemTime"></div>
-          <div class="xs mut" style="padding:0 4px">Avisar</div>${nChips('trainLead',[0,15,30], v => +v ? `${v} min antes` : 'En punto')}` : '') +
-        nTg('rest','Fin del descanso','Si sales de la app durante un descanso o una serie por tiempo') +
-        nTg('streak','Racha en riesgo','Si te falta entrenar al acabar la semana') + (n.streak ? `<div class="xs mut" style="padding:8px 4px 0">Día del aviso</div>${nDays('streakDay')}${nTime('streakTime','Hora')}` : ''));
-      b += card('drop','Agua','water', nTg('water','Recordatorios de agua','Repartidos en tu horario') + (n.water ? `<div class="xs mut" style="padding:8px 4px 0">Frecuencia</div>${nChips('waterEvery',[30,45,60,90,120,180], v => 'Cada ' + fmtEvery(+v))}
-          ${nTime('waterFrom','Desde')}${nTime('waterTo','Hasta')}<div class="xs mut" style="padding:8px 4px 0">Días</div>${nDays('waterDays', true)}
-          ${nTg('waterSmart','Agua inteligente','No avisa si bebiste en la última hora y te dice si vas atrasado')}${nTg('waterAfterGoal','Seguir tras la meta','Avisos más espaciados por si quieres beber de más')}` : ''));
+        (n.train ? `<div class="xs mut" style="padding:8px 4px 0">${tx('Días de entreno','Workout days',{pt:'Dias de treino'})}</div><div class="chips" style="padding:6px 0 10px;gap:6px">${[1,2,3,4,5,6,0].map(d => `<button class="chip ${rem.days.includes(d) ? 'on' : ''}" style="width:36px;justify-content:center;padding:0" data-a="nfRemDay" data-v="${d}">${DSL()[d]}</button>`).join('')}</div>
+          <div class="row" style="padding:4px 4px 10px;gap:10px"><span class="grow sm">${tx('Hora','Time',{pt:'Horário'})}</span><input type="time" class="inp" style="width:148px;height:42px" value="${rem.time}" data-ch="nfRemTime"></div>
+          <div class="xs mut" style="padding:0 4px">${tx('Avisar','Alert',{pt:'Avisar'})}</div>${nChips('trainLead',[0,15,30], v => +v ? tx(`${v} min antes`,`${v} min before`,{pt:`${v} min antes`}) : tx('En punto','On time',{pt:'Na hora'}))}` : '') +
+        nTg('rest',tx('Fin del descanso','End of rest',{pt:'Fim do descanso'}),tx('Si sales de la app durante un descanso o una serie por tiempo','If you leave the app during a rest or a timed set',{pt:'Se você sair do app durante um descanso ou uma série por tempo'})) +
+        nTg('streak',tx('Racha en riesgo','Streak at risk',{pt:'Sequência em risco'}),tx('Si te falta entrenar al acabar la semana','If you still need to train as the week ends',{pt:'Se faltar treinar no fim da semana'})) + (n.streak ? `<div class="xs mut" style="padding:8px 4px 0">${tx('Día del aviso','Alert day',{pt:'Dia do aviso'})}</div>${nDays('streakDay')}${nTime('streakTime',tx('Hora','Time',{pt:'Horário'}))}` : ''));
+      b += card('drop',tx('Agua','Water',{pt:'Água'}),'water', nTg('water',tx('Recordatorios de agua','Water reminders',{pt:'Lembretes de água'}),tx('Repartidos en tu horario','Spread across your schedule',{pt:'Distribuídos no seu horário'})) + (n.water ? `<div class="xs mut" style="padding:8px 4px 0">${tx('Frecuencia','Frequency',{pt:'Frequência'})}</div>${nChips('waterEvery',[30,45,60,90,120,180], v => tx('Cada ','Every ',{pt:'A cada '}) + fmtEvery(+v))}
+          ${nTime('waterFrom',tx('Desde','From',{pt:'Das'}))}${nTime('waterTo',tx('Hasta','To',{pt:'Até'}))}<div class="xs mut" style="padding:8px 4px 0">${tx('Días','Days',{pt:'Dias'})}</div>${nDays('waterDays', true)}
+          ${nTg('waterSmart',tx('Agua inteligente','Smart water',{pt:'Água inteligente'}),tx('No avisa si bebiste en la última hora y te dice si vas atrasado','No alert if you drank in the last hour, and it tells you if you are behind',{pt:'Não avisa se você bebeu na última hora e diz se está atrasado'}))}${nTg('waterAfterGoal',tx('Seguir tras la meta','Keep going after the goal',{pt:'Continuar depois da meta'}),tx('Avisos más espaciados por si quieres beber de más','More spaced-out alerts in case you want to drink extra',{pt:'Avisos mais espaçados caso queira beber a mais'}))}` : ''));
       const fp = n.fastPhases;
-      b += card('leaf','Ayuno','fast', nTg('fastGoal','Meta cumplida','Al llegar a las horas de tu plan') + nTg('fastHalf','Mitad del ayuno') +
-        `<div class="xs mut" style="padding:10px 4px 0">Fases (siguen después de tu meta)</div><div class="chips" style="padding:6px 4px 10px">${FAST_PHASES.filter(p => p.h).map(p => `<button class="chip ${fp[p.h] ? 'on' : ''}" data-a="nfPhase" data-v="${p.h}">${p.h} h · ${p.n}</button>`).join('')}</div>` +
-        nTg('fastWin','Ventana de comida','Antes de que cierre y cuando toca volver a ayunar') + (n.fastWin ? `<div class="xs mut" style="padding:8px 4px 0">Avisar antes del cierre</div>${nChips('fastWinLead',[30,60], v => fmtEvery(+v) + ' antes')}` : '') +
-        nTg('fastDaily','Recordatorio diario para empezar','A una hora fija, si no estás ayunando') + (n.fastDaily ? nTime('fastDailyTime','Hora') : ''));
-      b += card('spark','PandarIA e informes', null, nTg('report','Informe semanal','Resumen de tu semana', !prem) + (n.report && prem ? `<div class="xs mut" style="padding:8px 4px 0">Día</div>${nDays('reportDay')}${nTime('reportTime','Hora')}` : '') +
-        nTg('pandaria','Sugerencias de PandarIA','Cuando hay mejoras para tus rutinas', !prem) + (n.pandaria && prem ? nTime('pandariaTime','Hora') : '') +
-        nTg('backup','Recordatorio de copia de seguridad','El día 1 de cada mes'));
+      b += card('leaf',tx('Ayuno','Fasting',{pt:'Jejum'}),'fast', nTg('fastGoal',tx('Meta cumplida','Goal reached',{pt:'Meta cumprida'}),tx('Al llegar a las horas de tu plan','When you reach your plan’s hours',{pt:'Ao chegar às horas do seu plano'})) + nTg('fastHalf',tx('Mitad del ayuno','Halfway through the fast',{pt:'Metade do jejum'})) +
+        `<div class="xs mut" style="padding:10px 4px 0">${tx('Fases (siguen después de tu meta)','Phases (they continue after your goal)',{pt:'Fases (continuam depois da sua meta)'})}</div><div class="chips" style="padding:6px 4px 10px">${FAST_PHASES.filter(p => p.h).map(p => `<button class="chip ${fp[p.h] ? 'on' : ''}" data-a="nfPhase" data-v="${p.h}">${p.h} h · ${trS(p.n)}</button>`).join('')}</div>` +
+        nTg('fastWin',tx('Ventana de comida','Eating window',{pt:'Janela de alimentação'}),tx('Antes de que cierre y cuando toca volver a ayunar','Before it closes and when it’s time to fast again',{pt:'Antes de fechar e quando for hora de voltar a jejuar'})) + (n.fastWin ? `<div class="xs mut" style="padding:8px 4px 0">${tx('Avisar antes del cierre','Alert before it closes',{pt:'Avisar antes de fechar'})}</div>${nChips('fastWinLead',[30,60], v => tx(`${fmtEvery(+v)} antes`,`${fmtEvery(+v)} before`,{pt:`${fmtEvery(+v)} antes`}))}` : '') +
+        nTg('fastDaily',tx('Recordatorio diario para empezar','Daily reminder to start',{pt:'Lembrete diário para começar'}),tx('A una hora fija, si no estás ayunando','At a set time, if you are not fasting',{pt:'Em um horário fixo, se você não estiver jejuando'})) + (n.fastDaily ? nTime('fastDailyTime',tx('Hora','Time',{pt:'Horário'})) : ''));
+      b += card('spark',tx('PandarIA e informes','PandarIA and reports',{pt:'PandarIA e relatórios'}), null, nTg('report',tx('Informe semanal','Weekly report',{pt:'Relatório semanal'}),tx('Resumen de tu semana','Summary of your week',{pt:'Resumo da sua semana'}), !prem) + (n.report && prem ? `<div class="xs mut" style="padding:8px 4px 0">${tx('Día','Day',{pt:'Dia'})}</div>${nDays('reportDay')}${nTime('reportTime',tx('Hora','Time',{pt:'Horário'}))}` : '') +
+        nTg('pandaria',tx('Sugerencias de PandarIA','PandarIA suggestions',{pt:'Sugestões do PandarIA'}),tx('Cuando hay mejoras para tus rutinas','When there are improvements for your routines',{pt:'Quando há melhorias para suas rotinas'}), !prem) + (n.pandaria && prem ? nTime('pandariaTime',tx('Hora','Time',{pt:'Horário'})) : '') +
+        nTg('backup',tx('Recordatorio de copia de seguridad','Backup reminder',{pt:'Lembrete de backup'}),tx('El día 1 de cada mes','On the 1st of every month',{pt:'No dia 1 de cada mês'})));
     }
-    return lhdr('Notificaciones') + `<div class="lbody">${b}</div>`;
+    return lhdr(tx('Notificaciones','Notifications',{pt:'Notificações'})) + `<div class="lbody">${b}</div>`;
   };
   SCREENS.nfNext = p => {
     const L = (p.list || []).slice().sort((a, b) => a.at - b.at);
     const rows = L.map(x => { const d = new Date(x.at);
-      return `<div class="kv" style="align-items:flex-start;gap:12px"><span class="mut" style="white-space:nowrap">${d.toDateString() === new Date().toDateString() ? 'Hoy' : DL[d.getDay()].slice(0,3) + ' ' + d.getDate()} · ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span><span style="text-align:right"><b>${esc(x.title)}</b><br><span class="xs mut">${esc(x.body || '')}</span></span></div>`; }).join('');
-    return lhdr('Próximos avisos') + `<div class="lbody"><p class="sm mut" style="margin-top:0">${L.length ? tx(`${plural(L.length,'aviso programado','avisos programados')}. Se reprograman solos cuando cambias algo.`,`${plural(L.length,'scheduled alert','scheduled alerts')}. They reschedule themselves when you change something.`,{pt:`${plural(L.length,'aviso agendado','avisos agendados')}. Eles se reagendam sozinhos quando você muda algo.`}) : tx('No hay avisos programados.','No alerts scheduled.',{pt:'Não há avisos agendados.'})}${exactOk ? '' : ' <b>'+tx('Sin el permiso de alarmas exactas, Android puede retrasarlos.','Without the exact alarms permission, Android may delay them.',{pt:'Sem a permissão de alarmes exatos, o Android pode atrasá-los.'})+'</b>'}</p>${L.length ? `<div class="card" style="padding:4px 14px">${rows}</div>` : ''}</div>`;
+      return `<div class="kv" style="align-items:flex-start;gap:12px"><span class="mut" style="white-space:nowrap">${d.toDateString() === new Date().toDateString() ? tx('Hoy','Today',{pt:'Hoje'}) : (LANG() === 'es' ? DL[d.getDay()].slice(0,3) : d.toLocaleDateString(LOC(), {weekday:'short'}).replace('.', '')) + ' ' + d.getDate()} · ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span><span style="text-align:right"><b>${esc(x.title)}</b><br><span class="xs mut">${esc(x.body || '')}</span></span></div>`; }).join('');
+    return lhdr(tx('Próximos avisos','Upcoming alerts',{pt:'Próximos avisos'})) + `<div class="lbody"><p class="sm mut" style="margin-top:0">${L.length ? tx(`${plural(L.length,'aviso programado','avisos programados')}. Se reprograman solos cuando cambias algo.`,`${plural(L.length,'scheduled alert','scheduled alerts')}. They reschedule themselves when you change something.`,{pt:`${plural(L.length,'aviso agendado','avisos agendados')}. Eles se reagendam sozinhos quando você muda algo.`}) : tx('No hay avisos programados.','No alerts scheduled.',{pt:'Não há avisos agendados.'})}${exactOk ? '' : ' <b>'+tx('Sin el permiso de alarmas exactas, Android puede retrasarlos.','Without the exact alarms permission, Android may delay them.',{pt:'Sem a permissão de alarmes exatos, o Android pode atrasá-los.'})+'</b>'}</p>${L.length ? `<div class="card" style="padding:4px 14px">${rows}</div>` : ''}</div>`;
   };
   const reN = () => { save(); scheduleNotifs(); refreshTop(); };
   A.nfMenu = () => { refreshPerm().then(() => openLayer('nfMenu')); };
@@ -674,25 +684,34 @@
     return {label, sub, dur: p.dur, say};
   }
   function svcState(){
-    const base = {sound: S.settings.sound !== false, vibrate: S.settings.vibrate !== false, voice: !!S.settings.voice};
+    const base = {sound: S.settings.sound !== false, vibrate: S.settings.vibrate !== false, voice: !!S.settings.voice,
+      // 1.13 · textos fijos de la notificación del entreno y idioma de la voz (antes el servicio los tenía en español)
+      lang: LANG(), L: {ongoing: tx('Entreno en curso', 'Workout in progress', {pt: 'Treino em andamento'}), paused: tx('En pausa', 'Paused', {pt: 'Em pausa'}),
+        resume: tx('Seguir', 'Resume', {pt: 'Continuar'}), pause: tx('Pausa', 'Pause', {pt: 'Pausar'}), skip: tx('Saltar', 'Skip', {pt: 'Pular'}),
+        intervals: tx('Intervalos', 'Intervals', {pt: 'Intervalos'}), rest: tx('Descanso', 'Rest', {pt: 'Descanso'}), next: tx('Siguiente', 'Next', {pt: 'Próximo'}),
+        back: tx('Toca para volver al entreno', 'Tap to go back to your workout', {pt: 'Toque para voltar ao treino'}), done: tx('✓ Hecha', '✓ Done', {pt: '✓ Feita'}),
+        restOver: tx('⏱️ Descanso terminado', '⏱️ Rest over', {pt: '⏱️ Descanso terminado'}),
+        ivDone: tx('¡Intervalos completados! 🎉', 'Intervals complete! 🎉', {pt: 'Intervalos concluídos! 🎉'}),
+        ivDoneText: tx('Abre la app para guardarlos en tu historial', 'Open the app to save them to your history', {pt: 'Abra o app para salvá-los no seu histórico'}),
+        ivSay: tx('¡Terminaste! Gran trabajo', 'You’re done! Great work', {pt: 'Terminou! Ótimo trabalho'})}};
     if (intRunning()){
       const c = INT.cfg;
-      return Object.assign(base, {mode:'intervals', title: INT_FMT[c.fmt].n, intervals: {id: INT.start, phases: INT.ph.map(p => intPhaseInfo(p, c)), idx: INT.i, startAt: INT.t0, paused: !!INT.paused, left: intLeft()}});
+      return Object.assign(base, {mode:'intervals', title: trS(INT_FMT[c.fmt].n), intervals: {id: INT.start, phases: INT.ph.map(p => intPhaseInfo(p, c)), idx: INT.i, startAt: INT.t0, paused: !!INT.paused, left: intLeft()}});
     }
     if (!S.active) return {mode:'none'};
     const a = S.active;
-    Object.assign(base, {mode:'workout', title: a.name, startedAt: a.start});
+    Object.assign(base, {mode:'workout', title: trS(a.name), startedAt: a.start});
     // 1.3: la notificación muestra la serie siguiente y un botón para marcarla hecha (solo series con peso o repeticiones)
     if (!a.rest && !a.timer){ const np = nextPending(); if (np){ const ex = getEx(np.it.exId), s1 = np.it.sets[np.i];
-      if (ex.mode !== 't'){ const kg = s1.kg ?? s1.sk, reps = s1.reps ?? s1.sr; base.next = {label: tx('Siguiente','Next'), btn: tx('✓ Hecha','✓ Done'), text: `${trN(ex.n)} · ${kg ? fmtNum(toUnit(kg)) + ' ' + S.settings.unit + ' × ' : ''}${reps || '?'}`}; } } }
+      if (ex.mode !== 't'){ const kg = s1.kg ?? s1.sk, reps = s1.reps ?? s1.sr; base.next = {label: tx('Siguiente','Next',{pt:'Próximo'}), btn: tx('✓ Hecha','✓ Done',{pt:'✓ Feita'}), text: `${trN(ex.n)} · ${kg ? fmtNum(toUnit(kg)) + ' ' + S.settings.unit + ' × ' : ''}${reps || '?'}`}; } } }
     if (a.timer){
       const it = wkItem(a.timer.uid), n = it ? trN(getEx(it.exId).n) : tx('Serie', 'Set');
-      base.rest = {kind:'set', end: a.timer.end, total: a.timer.total, title: tx(`Serie por tiempo · ${n}`, `Timed set · ${n}`,{pt:`Série por tempo · ${trS(n)}`}), text: a.name, doneTitle: tx('✅ Tiempo cumplido', '✅ Time is up'), doneText: n, say: tx('Tiempo', 'Time')};
+      base.rest = {kind:'set', end: a.timer.end, total: a.timer.total, title: tx(`Serie por tiempo · ${n}`, `Timed set · ${n}`,{pt:`Série por tempo · ${trS(n)}`}), text: trS(a.name), doneTitle: tx('✅ Tiempo cumplido', '✅ Time is up'), doneText: n, say: tx('Tiempo', 'Time')};
     } else if (a.rest){
       const en = LANG() !== 'es'; const np = nextPending(); let next = tx('la siguiente serie', 'the next set'), say = tx('Descanso terminado', 'Rest over');
       if (np){ const ex = getEx(np.it.exId), wn = np.it.sets.slice(0, np.i + 1).filter(x => x.t !== 'c').length, xn = en ? trN(ex.n) : ex.n;
         next = np.it.sets[np.i].t === 'c' ? tx(`calentamiento de ${xn}`, `${xn} warm-up`,{pt:`aquecimento de ${trS(xn)}`}) : tx(`serie ${wn} de ${xn}`, `set ${wn} of ${xn}`,{pt:`série ${wn} de ${trS(xn)}`}); say = tx(`Descanso terminado. Siguiente: ${xn}`, `Rest over. Next: ${xn}`,{pt:`Descanso terminado. Próximo: ${trS(xn)}`}); }
-      base.rest = {kind:'rest', end: a.rest.end, total: a.rest.total, title: tx(`Descanso · ${cap(next)}`, `Rest · ${cap(next)}`,{pt:`Descanso · ${trS(cap(next))}`}), text: a.name, doneTitle: tx('⏱️ Descanso terminado', '⏱️ Rest over'), doneText: tx(`¡A por la ${next}!`, `On to ${next}!`,{pt:`Bora: ${trS(next)}!`}), say};
+      base.rest = {kind:'rest', end: a.rest.end, total: a.rest.total, title: tx(`Descanso · ${cap(next)}`, `Rest · ${cap(next)}`,{pt:`Descanso · ${trS(cap(next))}`}), text: trS(a.name), doneTitle: tx('⏱️ Descanso terminado', '⏱️ Rest over'), doneText: tx(`¡A por la ${next}!`, `On to ${next}!`,{pt:`Bora: ${trS(next)}!`}), say};
     }
     return base;
   }
@@ -840,7 +859,7 @@
   /* ---------- 12. Enlaces, accesos directos y tema (Fase 7) ---------- */
   const PAGES = 'https://eddy970728.github.io/PandarIA-Fit/';
   function importRoutineCode(code){
-    try{ const d = decodeRoutine(code); const r = newRoutine({name:'Rutina compartida', items: d.items, pandaria: true, goal: d.goal, source:'enlace'}); openEditor(r, true); toast('Rutina importada: revísala y guarda'); }
+    try{ const d = decodeRoutine(code); const r = newRoutine({name:tx('Rutina compartida', 'Shared routine', {pt: 'Rotina compartilhada'}), items: d.items, pandaria: true, goal: d.goal, source:'enlace'}); openEditor(r, true); toast('Rutina importada: revísala y guarda'); }
     catch(e){ toast('El enlace de la rutina no es válido'); }
   }
   function openUrl(url){
@@ -875,7 +894,7 @@
     openModal(`<div class="modal"><h3>${tx('Compartir rutina','Share routine',{pt:'Compartilhar rotina'})}</h3><p class="sm mut" style="line-height:1.45">${tx('Comparte el enlace: abre la app e importa la rutina. También vale el código, en <b>Nueva rutina › Importar con código</b>.','Share the link: it opens the app and imports the routine. The code also works, in <b>New routine › Import with code</b>.',{pt:'Compartilhe o link: ele abre o app e importa a rotina. O código também funciona, em <b>Nova rotina › Importar com código</b>.'})}</p>
       <div class="codebox" style="font-size:17px">${code}</div>${skipped ? `<p class="xs" style="color:var(--goldt)">${plural(skipped,'ejercicio propio no se incluye','ejercicios propios no se incluyen')}.</p>` : ''}
       <div class="row" style="gap:8px;margin-top:14px"><button class="btn grow" data-a="cbm" data-v="${cb(() => { try{ navigator.clipboard.writeText(text).then(() => toast('Copiado'), () => fallbackCopy(text)); }catch(e){ fallbackCopy(text); } })}">${I('copy',18)} Copiar</button>
-      <button class="btn pri grow" data-a="cbm" data-v="${cb(() => { const Sh = P('Share'); if (Sh) Sh.share({title:'Rutina de PandarIA Fit', text, dialogTitle:'Compartir rutina'}).catch(() => {}); })}">${I('upload',18)} Compartir</button></div></div>`, {center:true});
+      <button class="btn pri grow" data-a="cbm" data-v="${cb(() => { const Sh = P('Share'); if (Sh) Sh.share({title:tx('Rutina de PandarIA Fit', 'PandarIA Fit routine', {pt: 'Rotina do PandarIA Fit'}), text, dialogTitle:tx('Compartir rutina', 'Share routine', {pt: 'Compartilhar rotina'})}).catch(() => {}); })}">${I('upload',18)} Compartir</button></div></div>`, {center:true});
   };
   // 1.2: el tema según el sistema (Automático) y los dos oscuros los resuelve index.html (temaActual)
   let APPV = '';
@@ -965,8 +984,8 @@
       <div class="col" style="gap:8px"><button class="btn pri wide" data-a="cbm" data-v="${cb(seguir)}">${tx('Continuar','Continue',{pt:'Continuar'})}</button><button class="btn wide" data-a="closeModal">${tx('Ahora no','Not now',{pt:'Agora não'})}</button></div></div>`, {center:true});
   }
   async function hcConnect(){
-    if (!HC){ toast('Health Connect no está disponible'); return; }
-    if (!(await hcAvail())){ confirmBox({title:'Falta Health Connect', text:'Instala <b>Health Connect</b> de Google desde Play Store (en Android 14 o superior ya viene incluido) y vuelve a intentarlo.', okText:'Entendido', ok:() => {}}); return; }
+    if (!HC){ toast(tx('Health Connect no está disponible', 'Health Connect is not available', {pt: 'O Health Connect não está disponível'})); return; }
+    if (!(await hcAvail())){ confirmBox({title:tx('Falta Health Connect', 'Health Connect missing', {pt: 'Falta o Health Connect'}), text:tx('Instala <b>Health Connect</b> de Google desde Play Store (en Android 14 o superior ya viene incluido) y vuelve a intentarlo.', 'Install Google’s <b>Health Connect</b> from the Play Store (it comes built in on Android 14 or later) and try again.', {pt: 'Instale o <b>Health Connect</b> do Google pela Play Store (no Android 14 ou superior ele já vem incluído) e tente de novo.'}), okText:tx('Entendido', 'Got it', {pt: 'Entendi'}), ok:() => {}}); return; }
     hcAviso(hcPedir);
   }
   async function hcPedir(){
@@ -1234,11 +1253,13 @@
   A.hcTog = async k => { const s = HCS(); s[k] = !s[k]; save(); refreshTop();
     if (k === 'wk' && s.wk) hcWorkouts(Date.now());
     if (s[k] && (k === 'writeFood' || k === 'writeWater')) try{ await HC.requestAuthorization({read: HC_READ, write: HC_WRITE}); }catch(e){ s[k] = false; save(); refreshTop(); toast('Falta el permiso en Health Connect'); } };
-  A.hcSyncNow = async () => { toast('Actualizando…'); await hcSync(true); refreshHc(); };
+  A.hcSyncNow = async () => { toast(tx('Actualizando…', 'Updating…', {pt: 'Atualizando…'})); await hcSync(true); refreshHc(); };
   A.hcSettings = () => { try{ HC.openHealthConnectSettings(); }catch(e){} };
   A.hcOff = () => confirmBox({title:'¿Desconectar Health Connect?', text:'Dejaremos de leer y guardar datos. Para quitar también los permisos, hazlo en los ajustes de Health Connect.', okText:'Desconectar', danger:true, ok:() => { HCS().on = false; save(); refreshTop(); }});
-  SCREENS.privacy = p => lhdr('Privacidad') + `<div class="lbody" style="line-height:1.55">${p.html || 'Cargando…'}</div>`;
-  A.hcPrivacy = async () => { let html = ''; try{ const t = await (await fetch('privacypolicy.html')).text(); html = (t.match(/<main[^>]*>([\s\S]*)<\/main>/) || [,''])[1]; }catch(e){} openLayer('privacy', {html: html || 'No se pudo cargar la política de privacidad.'}); };
+  SCREENS.privacy = p => lhdr(tx('Privacidad', 'Privacy', {pt: 'Privacidade'})) + `<div class="lbody" style="line-height:1.55" translate="no">${p.html || tx('Cargando…', 'Loading…', {pt: 'Carregando…'})}</div>`;
+  A.hcPrivacy = async () => { let html = ''; const l = LANG(), f = l === 'es' ? 'privacypolicy.html' : `privacypolicy-${l}.html`;   // 1.13: en el idioma de la app
+    for (const u of [f, 'privacypolicy.html']){ if (html) break; try{ const r = await fetch(u); if (r.ok){ const t = await r.text(); html = (t.match(/<main[^>]*>([\s\S]*)<\/main>/) || [,''])[1]; } }catch(e){} }
+    openLayer('privacy', {html: html || tx('No se pudo cargar la política de privacidad.', 'Could not load the privacy policy.', {pt: 'Não foi possível carregar a política de privacidade.'})}); };
 
   // Ajustes: tema del sistema, Health Connect y versión real
   const _vaN = viewAjustes;
@@ -1333,6 +1354,13 @@
       return r;
     };
   }
+
+  // 1.13 · Al cambiar el idioma de la app: canales y botones de las notificaciones, avisos programados, notificación del entreno
+  // y widgets pasan al idioma nuevo (antes se quedaban en el idioma con el que se abrió la app hasta reiniciarla)
+  { const setLang0 = A.setLang;
+    if (typeof setLang0 === 'function') A.setLang = function(v){ const r = setLang0.apply(this, arguments);
+      setTimeout(() => { try{ notifTextos(); }catch(e){} try{ svcSync(true); }catch(e){} try{ pushWidgets(true); }catch(e){} try{ rescheduleAll(); }catch(e){} }, 0);
+      return r; }; }
 
   // Espera a que la app termine de arrancar (S cargado) antes de conectar lo nativo
   const whenReady = () => new Promise(res => { const go = () => (typeof S !== 'undefined' && S) ? res() : setTimeout(go, 50);

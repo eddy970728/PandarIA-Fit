@@ -15,8 +15,9 @@ let idx = leer('www/index.html'), nat = leer('www/native.js'), pre = leer('www/p
 if (idx.includes('/*@GITHUB-INICIO*/') || idx.includes('api.github.com')) fallo('primero hay que ejecutar version-play.mjs');
 
 // Textos concretos (antes del cambio general de nombre)
-nat = cambiar(nat, "confirmBox({title:'Falta Health Connect', text:'Instala <b>Health Connect</b> de Google desde Play Store (en Android 14 o superior ya viene incluido) y vuelve a intentarlo.'",
-  "confirmBox({title:'Apple Health no está disponible', text:'Este dispositivo no tiene la app Salud de Apple (algunos iPad no la tienen).'", 'aviso de Health Connect');
+// 1.13: el aviso va traducido (inglés y portugués) también en iPhone
+nat = cambiar(nat, "confirmBox({title:tx('Falta Health Connect', 'Health Connect missing', {pt: 'Falta o Health Connect'}), text:tx('Instala <b>Health Connect</b> de Google desde Play Store (en Android 14 o superior ya viene incluido) y vuelve a intentarlo.', 'Install Google’s <b>Health Connect</b> from the Play Store (it comes built in on Android 14 or later) and try again.', {pt: 'Instale o <b>Health Connect</b> do Google pela Play Store (no Android 14 ou superior ele já vem incluído) e tente de novo.'})",
+  "confirmBox({title:tx('Apple Health no está disponible', 'Apple Health is not available', {pt: 'O Apple Health não está disponível'}), text:tx('Este dispositivo no tiene la app Salud de Apple (algunos iPad no la tienen).', 'This device does not have Apple’s Health app (some iPads do not).', {pt: 'Este dispositivo não tem o app Saúde da Apple (alguns iPads não têm).'})", 'aviso de Health Connect');
 nat = cambiar(nat, 'A.hcSettings = () => { try{ HC.openHealthConnectSettings(); }catch(e){} };',
   "A.hcSettings = () => confirmBox({title:'Permisos de Apple Health', text:'Abre la app <b>Salud</b> › tu foto (arriba a la derecha) › <b>Apps</b> › <b>PandarIA Fit</b> y elige qué datos compartes.', okText:'Entendido', ok:() => {}});", 'permisos de Health Connect');
 for (const [a, b] of [
