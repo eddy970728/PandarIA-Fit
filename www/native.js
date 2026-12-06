@@ -1138,17 +1138,32 @@
   A.hcWkActivar = async () => { const s = HCS(); try{ await HC.requestAuthorization({read: HC_READ_WK, write: HC_WRITE}); s.wkPerm = true; s.wk = true; save(); refreshHc(); wkPrimera(); }catch(e){ toast(tx('Falta el permiso en Salud','Missing permission in Health',{pt:'Falta a permissão no Saúde'})); } };
   window.PF_wk = {wkFiltrar, wkSesion, wkImportar, wkPrimera, hcWorkouts};
   function refreshHc(){ if (LAYERS.length && LAYERS[LAYERS.length - 1].t === 'hcMenu') refreshTop(); else { render.keep = true; render(); } }
-  // Escribir entrenos (calorías activas estimadas) y peso en Health Connect (Premium)
+  // Escribir entrenos en Salud / Health Connect (Premium).
+  // 1.13: en iPhone se guarda como ENTRENO de Salud (tipo, duración y calorías estimadas), no solo como calorías sueltas.
+  // En Android sigue como calorías activas (guardar sesiones de ejercicio pide un permiso nuevo de Health Connect).
+  // Si lo midió el Apple Watch, el reloj ya lo guardó con su pulso y sus calorías reales: aquí no se escribe nada.
+  const PFW = IOS ? P('PFWatch') : null;
+  const TIPO_SALUD = {caminar:'caminar', cinta_inclinada:'caminar', correr:'correr', correr_cinta:'correr', cinta_curva:'correr', bici:'bici', bici_estatica:'bici', spinning:'bici',
+    bici_reclinada:'bici', air_bike:'bici', nadar:'nadar', eliptica:'eliptica', arc_trainer:'eliptica', remo_ergometro:'remo', escaladora:'escaladora', stepper:'escaladora', versaclimber:'escaladora', boxeo:'boxeo'};
+  const tipoSalud = x => x.routineId === '__cardio' ? (TIPO_SALUD[(x.cardio || {}).act] || 'cardio')
+    : x.routineId === '__int' ? (({yoga:'yoga', movilidad:'movilidad', estira:'movilidad', core:'core'})[(x.mp || {}).k] || 'hiit') : 'fuerza';
+  function guardarEnSalud(sess){
+    const s = HCS();
+    if (!HC || !s.on || !s.writeWorkouts || !isPrem() || !sess || !(sess.end > sess.start)) return;
+    if (window.__pfRelojSesion || sess.reloj || sess.relojId || sess.ext) return;
+    const hours = Math.max(0.05, (sess.end - sess.start) / 3600000), met = 3 + (sess.intensity || 6) * 0.45, kcal = Math.round(met * bodyWeight() * hours);
+    const muestra = () => HC.saveSample({dataType:'calories', value: kcal, startDate: iso(sess.start), endDate: iso(sess.end), metadata: {source:'PandarIA Fit', workout: sess.routineName}}).catch(() => {});
+    if (PFW && typeof PFW.guardarEntreno === 'function'){
+      PFW.guardarEntreno({id: String(sess.id), inicio: sess.start, fin: sess.end, kcal, tipo: tipoSalud(sess), nombre: sess.routineName || 'PandarIA Fit'})
+        .then(r => { if (!(r && r.guardado)) muestra(); }).catch(muestra);
+    } else muestra();
+  }
+  window.PF_guardarEnSalud = guardarEnSalud;   // para las pruebas
   const _fw = finishWorkout;
   finishWorkout = function(mode){
     _fw.apply(this, arguments);
     relojTras();
-    const s = HCS(), sess = S.sessions[S.sessions.length - 1];
-    // 1.13: si el Apple Watch midió el entreno, él guarda el pulso y las calorías reales en Salud (no se duplican)
-    if (HC && s.on && s.writeWorkouts && isPrem() && sess && !window.__pfRelojSesion){
-      const hours = Math.max(0.05, (sess.end - sess.start) / 3600000), met = 3 + (sess.intensity || 6) * 0.45;
-      HC.saveSample({dataType:'calories', value: Math.round(met * bodyWeight() * hours), startDate: iso(sess.start), endDate: iso(sess.end), metadata: {source:'PandarIA Fit', workout: sess.routineName}}).catch(() => {});
-    }
+    guardarEnSalud(S.sessions[S.sessions.length - 1]);
   };
   // 1.9: el cardio libre y los intervalos también se guardan en Health Connect / Salud
   if (typeof saveIntSession === 'function'){
@@ -1156,11 +1171,7 @@
     saveIntSession = function(sess){
       _si.apply(this, arguments);
       relojTras();
-      const s = HCS();
-      if (HC && s.on && s.writeWorkouts && isPrem() && sess && sess.end > sess.start){
-        const hours = Math.max(0.05, (sess.end - sess.start) / 3600000), met = 3 + (sess.intensity || 6) * 0.45;
-        HC.saveSample({dataType:'calories', value: Math.round(met * bodyWeight() * hours), startDate: iso(sess.start), endDate: iso(sess.end), metadata: {source:'PandarIA Fit', workout: sess.routineName}}).catch(() => {});
-      }
+      guardarEnSalud(sess);
     };
   }
   const _ms = A.mSave;
@@ -1207,7 +1218,7 @@
         ${s.perm13 ? '' : `<div class="banner blue"><span class="ic">${I('spark',20)}</span><div class="grow sm" style="line-height:1.45">${tx('Nuevo: PandarIA puede tener en cuenta tu sueño y la variabilidad del pulso para tu recuperación.','New: PandarIA can take your sleep and heart rate variability into account for your recovery.')}<br><button class="link sm" style="margin-top:8px" data-a="hcPerm13">${tx('Dar permiso','Allow')}</button></div></div>`}
         <button class="btn wide" data-a="hcSyncNow">${I('refresh',18)} Actualizar ahora</button>
         <div class="sec">Leer de Health Connect</div><div class="card" style="padding:4px 12px">${tg('steps','Pasos',tx('Hoy y media de 7 días, pasos de cada entreno y, con Premium, tus calorías diarias','Today and 7-day average, steps of each workout and, with Premium, your daily calories',{pt:'Hoje e média de 7 dias, passos de cada treino e, com o Premium, suas calorias diárias'}))}${tg('weight','Peso','Se añade solo a Mi historial › Cuerpo')}${tg('hr','Pulso',tx('Pulso medio, máximo y zona en el resumen de cada entreno; en reposo, para tu Estado del día (Premium)','Average and max heart rate and zone in each workout summary; at rest, for your State of the day (Premium)',{pt:'Pulso médio, máximo e zona no resumo de cada treino; em repouso, para o seu Estado do dia (Premium)'}))}${tg('sleep',tx('Sueño','Sleep'),tx('Horas de la última noche; con Premium, cuentan en tu Estado del día','Hours last night; with Premium, they count in your State of the day',{pt:'Horas da última noite; com o Premium, contam no seu Estado do dia'}))}${tg('hrv',tx('Variabilidad del pulso','Heart rate variability'),tx('RMSSD en milisegundos; con Premium, se compara con tu línea base en el Estado del día','RMSSD in milliseconds; with Premium, compared with your baseline in the State of the day',{pt:'RMSSD em milissegundos; com o Premium, comparada com sua linha de base no Estado do dia'}))}${IOS && s.wkPerm ? tg('wk',tx('Entrenos','Workouts',{pt:'Treinos'}),tx('Los de tu Apple Watch u otras apps entran en Mi historial: cuentan para la racha, tus minutos de la semana y la recuperación','Those from your Apple Watch or other apps go into My history: they count for your streak, your weekly minutes and recovery',{pt:'Os do seu Apple Watch ou de outros apps entram no Meu histórico: contam para a sequência, seus minutos da semana e a recuperação'})) : ''}</div>
-        <div class="sec">Guardar en Health Connect</div><div class="card" style="padding:4px 12px">${tg('writeWorkouts','Entrenos','Como calorías activas estimadas por duración e intensidad', true)}${tg('writeWeight','Peso','Cuando registras tu peso en Cuerpo', true)}${tg('writeFood','Comidas','Las calorías de lo que añades hoy a tu diario', true)}${tg('writeWater','Agua','Cada vaso o botella que sumas', true)}</div>
+        <div class="sec">Guardar en Health Connect</div><div class="card" style="padding:4px 12px">${tg('writeWorkouts','Entrenos',IOS?'Como entreno de Salud, con calorías estimadas; si usas el Apple Watch, lo guarda el reloj':'Como calorías activas estimadas por duración e intensidad', true)}${tg('writeWeight','Peso','Cuando registras tu peso en Cuerpo', true)}${tg('writeFood','Comidas','Las calorías de lo que añades hoy a tu diario', true)}${tg('writeWater','Agua','Cada vaso o botella que sumas', true)}</div>
         <div class="xs mut" style="margin:-4px 4px 8px;line-height:1.4">Si quitas algo del diario o del agua, bórralo también en Health Connect: PandarIA solo añade.</div>
         <div class="sec">PandarIA</div><div class="card" style="padding:4px 12px">${tg('useInPandaria','Usar mis pasos en las recomendaciones','Ajusta tus calorías diarias según tu actividad', true)}<button class="srow" data-a="estadoVer"><span class="grow"><div class="b">${tx('Estado del día','State of the day')}${prem ? '' : ' 🔒'}</div><div class="xs mut">${tx('Tu pulso en reposo, tu sueño y tu variabilidad del pulso frente a tu propia media','Your resting heart rate, sleep and heart rate variability against your own average',{pt:'Seu pulso em repouso, seu sono e sua variabilidade do pulso frente à sua própria média'})}</div></span>${I('right',16)}</button></div>
         <div class="row" style="gap:8px;margin-top:14px"><button class="btn grow sm" data-a="hcSettings">Permisos en Health Connect</button><button class="btn grow sm danger" data-a="hcOff">Desconectar</button></div>`;

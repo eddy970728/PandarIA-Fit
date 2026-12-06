@@ -17,7 +17,8 @@ public class PFWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
         CAPPluginMethod(name: "estado", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "contexto", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "enVivo", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "abrirReloj", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "abrirReloj", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "guardarEntreno", returnType: CAPPluginReturnPromise)
     ]
     private var ctx: [String: Any] = [:]
     private let salud = HKHealthStore()
@@ -67,6 +68,40 @@ public class PFWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
         c.activityType = HKWorkoutActivityType(rawValue: UInt(call.getInt("tipo") ?? Int(HKWorkoutActivityType.traditionalStrengthTraining.rawValue))) ?? .traditionalStrengthTraining
         c.locationType = .indoor
         salud.startWatchApp(with: c) { ok, err in call.resolve(["abierto": ok, "error": err?.localizedDescription ?? ""]) }
+    }
+
+    // 1.13 · Guarda en Salud un entreno hecho con el iPhone (sin Apple Watch): tipo, duración y calorías estimadas.
+    // Lleva un identificador de sincronización: si se guarda dos veces el mismo entreno, Salud no lo duplica.
+    // (Si el entreno lo midió el Apple Watch, lo guarda el reloj con su pulso y sus calorías reales y aquí no se llama.)
+    @objc func guardarEntreno(_ call: CAPPluginCall) {
+        guard HKHealthStore.isHealthDataAvailable(), let ini = call.getDouble("inicio"), let fin = call.getDouble("fin"), fin > ini,
+              let energia = HKQuantityType.quantityType(forIdentifier: .activeEnergyBurned) else { call.resolve(["guardado": false]); return }
+        let id = call.getString("id") ?? UUID().uuidString, kcal = max(0, call.getDouble("kcal") ?? 0), nombre = call.getString("nombre") ?? "PandarIA Fit"
+        let tipos: [String: HKWorkoutActivityType] = ["fuerza": .traditionalStrengthTraining, "hiit": .highIntensityIntervalTraining, "cardio": .mixedCardio,
+            "caminar": .walking, "correr": .running, "bici": .cycling, "eliptica": .elliptical, "remo": .rowing, "escaladora": .stairClimbing,
+            "nadar": .swimming, "yoga": .yoga, "movilidad": .flexibility, "core": .coreTraining, "baile": .socialDance, "boxeo": .boxing]
+        let conf = HKWorkoutConfiguration()
+        conf.activityType = tipos[call.getString("tipo") ?? ""] ?? .traditionalStrengthTraining
+        conf.locationType = .indoor
+        let a = Date(timeIntervalSince1970: ini / 1000), b = Date(timeIntervalSince1970: fin / 1000)
+        salud.requestAuthorization(toShare: [HKObjectType.workoutType(), energia], read: nil) { _, _ in
+            guard self.salud.authorizationStatus(for: HKObjectType.workoutType()) == .sharingAuthorized else { call.resolve(["guardado": false, "permiso": false]); return }
+            let w = HKWorkoutBuilder(healthStore: self.salud, configuration: conf, device: .local())
+            let meta: [String: Any] = [HKMetadataKeyWorkoutBrandName: "PandarIA Fit", HKMetadataKeySyncIdentifier: "pandaria-" + id, HKMetadataKeySyncVersion: 1, "PandarIA": nombre]
+            let terminar = {
+                w.addMetadata(meta) { _, _ in
+                    w.endCollection(withEnd: b) { _, _ in
+                        w.finishWorkout { wk, err in call.resolve(["guardado": wk != nil, "error": err?.localizedDescription ?? ""]) }
+                    }
+                }
+            }
+            w.beginCollection(withStart: a) { ok, err in
+                guard ok else { call.resolve(["guardado": false, "error": err?.localizedDescription ?? ""]); return }
+                if kcal > 0 {
+                    w.add([HKQuantitySample(type: energia, quantity: HKQuantity(unit: .kilocalorie(), doubleValue: kcal), start: a, end: b)]) { _, _ in terminar() }
+                } else { terminar() }
+            }
+        }
     }
 
     // ---------- WCSessionDelegate ----------

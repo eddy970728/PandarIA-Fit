@@ -19,6 +19,7 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
     contexto: async o => { R.ctx.push(JSON.parse(o.json)); return {enviado: true}; },
     enVivo: async o => { R.vivo.push(JSON.parse(o.json)); return {enviado: true}; },
     abrirReloj: async () => { R.abrir++; return {abierto: true}; },
+    guardarEntreno: async o => { (R.salud = R.salud || []).push(o); return {guardado: true}; },
     addListener: (ev, fn) => { R.oyentes[ev] = fn; return {remove(){}}; }
   };
   const plug = new Proxy({}, {get: (t, k) => k === 'then' ? undefined : (...a) => Promise.resolve(k === 'addListener' ? {remove(){}} : {})});
@@ -141,6 +142,28 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   w.eval(`A.relojZTog()`); await espera(4200);
   ok('Apagar las zonas: el reloj deja de recibirlas', R.ctx[R.ctx.length - 1].zonas === null);
   w.eval(`A.relojZTog(); LAYERS.length=0; renderLayers();`);
+  // 1.13 · entrenos del iPhone a Salud como ENTRENO (Premium), y no si lo midió el reloj o vino de Salud
+  w.eval(`S.settings.hc=Object.assign(S.settings.hc||{},{on:true,writeWorkouts:true}); window.__pfRelojSesion=false; save();`);
+  const n0s = (R.salud || []).length, ahora = Date.now();
+  w.eval(`PF_guardarEnSalud({id:'s1', routineId:'r', routineName:'Pierna', start:${ahora - 3600e3}, end:${ahora}, intensity:7, items:[]});
+    PF_guardarEnSalud({id:'s2', routineId:'__int', routineName:'Mi PandarIA · Yoga', start:${ahora - 600e3}, end:${ahora}, intensity:5, mp:{k:'yoga'}, items:[]});
+    PF_guardarEnSalud({id:'s3', routineId:'__cardio', routineName:'Correr', start:${ahora - 1800e3}, end:${ahora}, intensity:6, cardio:{act:'correr_cinta'}, items:[]});
+    PF_guardarEnSalud({id:'s4', routineId:'r', routineName:'Reloj', start:${ahora - 3600e3}, end:${ahora}, reloj:true, items:[]});
+    PF_guardarEnSalud({id:'s5', routineId:'__cardio', routineName:'De Salud', start:${ahora - 3600e3}, end:${ahora}, ext:{src:'salud'}, items:[]});`);
+  await espera(200);
+  const gs = (R.salud || []).slice(n0s);
+  ok('Premium en iPhone: el entreno se guarda en Salud como entreno (fuerza, yoga, correr) con calorías', gs.length === 3 && gs[0].tipo === 'fuerza' && gs[0].kcal > 0 && gs[0].id === 's1' && gs[1].tipo === 'yoga' && gs[2].tipo === 'correr', JSON.stringify(gs).slice(0, 220));
+  ok('Lo que midió el Apple Watch o vino de Salud no se vuelve a guardar en Salud', !gs.some(x => x.id === 's4' || x.id === 's5'));
+  w.eval(`window.__pfRelojSesion=true; PF_guardarEnSalud({id:'s6', routineId:'r', routineName:'Con reloj', start:${ahora - 3600e3}, end:${ahora}, items:[]}); window.__pfRelojSesion=false;`); await espera(100);
+  ok('Con la sesión del reloj en marcha, el iPhone no guarda el entreno en Salud (lo guarda el reloj)', !(R.salud || []).some(x => x.id === 's6'));
+  // 1.13 · el ayuno en violeta, como en el reloj
+  w.eval(`const f=nut().fast; f.screened=true; f.blocked=false; f.active=null; save(); LAYERS.length=0; renderLayers(); A.tab('nutricion'); A.nseg('ayuno');`); await espera(400);
+  const bAy = w.document.querySelector('[data-a="fastStart"]');
+  ok('El ayuno usa el violeta (#B77AFF) en el botón de empezar', !!bAy && bAy.classList.contains('ayu') && /--ayu:#b77aff/.test(w.document.documentElement.outerHTML.slice(0, 20000)));
+  w.eval(`nut().fast.active={start:Date.now()-3600e3, goalH:16}; save(); render();`); await espera(300);
+  const ring = w.document.querySelector('.fring');
+  ok('El anillo del ayuno en curso es violeta', !!ring && /var\(--ayu\)/.test(ring.getAttribute('style') || ''), ring && ring.getAttribute('style'));
+  w.eval(`nut().fast.active=null; save(); A.tab('rutinas');`);
   // secciones del reloj (Premium): esconder y ordenar; Entreno siempre se ve
   w.eval(`A.reloj(); A.relojPro('secciones')`); await espera(300);
   ok('Ajustes › Apple Watch › Secciones del reloj: las 5 secciones con subir, bajar y mostrar', /Secciones del reloj/.test(w.document.getElementById('layers').textContent) && w.document.querySelectorAll('[data-a="relojSecMover"]').length === 10 && w.document.querySelectorAll('[data-a="relojSecVer"]').length === 4);
