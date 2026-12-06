@@ -26,7 +26,7 @@ async function app(lang, datos){
   try{ w.eval(nat); }catch(e){ errs.push('native ' + e.message); }
   try{ w.eval(prem); }catch(e){ errs.push('premium ' + e.message); }
   await espera(400);
-  w.eval(`window.confetti=()=>{}; S.settings.onboarded=true; S.settings.lang='${lang}'; try{ applyLang(); }catch(e){} MODALS.length=0; renderModals();`);
+  w.eval(`window.confetti=()=>{}; S.settings.onboarded=true; S.settings.notif=Object.assign(S.settings.notif||{},{asked:true}); S.settings.lang='${lang}'; try{ applyLang(); }catch(e){} MODALS.length=0; renderModals();`);
   return {w, H, errs};
 }
 const res = []; let fallos = 0;
@@ -45,7 +45,7 @@ for (const [lang, claves] of [['es', ['Pasos', 'Peso', 'Frecuencia cardíaca', '
   ok(`${lang}: el aviso nombra los 6 datos, lo que guarda y que no hay publicidad`, !falta.length, falta.join(', '));
   ok(`${lang}: sin texto cortado con «…»`, !/…/.test(t));
   await pulsa(w, '.modal [data-a="closeModal"]');
-  ok(`${lang}: «Ahora no» no pide permisos`, H.pedidos.length === 0 && !modal(w));
+  ok(`${lang}: «Ahora no» no pide permisos`, H.pedidos.length === 0 && w.eval('MODALS.length') === 0, 'pedidos=' + H.pedidos.length);   // 1.13: la ventana se cierra con animación; cuenta la lista, no el dibujo
   w.eval('A.hcConnect()'); await espera(300); await pulsa(w, '.modal [data-a="cbm"]'); await espera(500);
   const p = H.pedidos[0] || {};
   ok(`${lang}: «Continuar» pide los 6 de lectura y los 4 de escritura`, (p.read || []).length === 6 && (p.write || []).length === 4, JSON.stringify(p));

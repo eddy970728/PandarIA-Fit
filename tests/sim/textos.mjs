@@ -12,7 +12,9 @@ const espera = () => new Promise(r => setTimeout(r, 8));
 async function datos(a, lang) {
   a.ev(`S=DEF(); S.settings.onboarded=true; S.settings.cloudAsked=true; S.settings.lang='${lang}'; S.settings.checkin=true; S.settings.equip=EQUIP_GYM.slice();
     S.profile={name:'Eddy',age:30,height:178,weight:80,sex:'h',fitness:'activo',injuries:[]}; window.isPremium=()=>true;
-    for (let i=8;i>=0;i--) S.measures.push({id:'m'+i,date:Date.now()-i*7*DAY,peso:82-i*0.25,cintura:86-i*0.2});
+    for (let i=8;i>=0;i--) S.measures.push({id:'m'+i,date:Date.now()-i*7*DAY,peso:82-i*0.25,cintura:86-i*0.2,...(i%3===0?{grasa:18+i*0.2,pecho:100,brazo:36,cadera:98,muslo:58}:{})});
+    // 1.13: metas de peso y de fuerza (fechas de llegada) y ciclo, para revisar sus textos
+    S.goals=[{id:'g1',type:'peso',target:76,startVal:84,created:Date.now()-60*DAY,deadline:Date.now()+40*DAY},{id:'g2',type:'fuerza',ex:'press_banca',target:90,startVal:70,created:Date.now()-60*DAY,deadline:Date.now()+90*DAY}];
     save(true); applyLang(); MODALS.length=0; LAYERS.length=0; render();`);
   a.ev(`openLayer('wizPandaria',{step:0,goal:'musculo',days:4,minutes:55,level:'principiante',priorities:[],program:null})`);
   for (let i = 0; i < 4; i++) a.tocar('wpStep', '1');

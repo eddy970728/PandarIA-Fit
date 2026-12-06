@@ -86,8 +86,17 @@ const oraculo = t => { if (CACHE.has(t)) return CACHE.get(t); let r = null;
   // solo coincidencias exactas con una clave del diccionario (un texto en español conocido), sin patrones que confundan palabras iguales
   try{ r = w.eval(`(()=>{ const M=${OTRO === 'en' ? 'EN_MAP' : 'PT_MAP'}, k=${JSON.stringify(t.trim())}; const o=M&&M.get(k); return o!=null && o!==k ? o : null; })()`); }catch(e){}
   if (r && IGUAL.some(x => x.test(t))) r = null; CACHE.set(t, r); return r; };
+// Vocabulario: palabras de los textos en español del diccionario que no existen en el idioma de destino (ni en sus traducciones)
+w.eval(`TR['en'].build(); TR['pt'].build();`);
+const VOC = JSON.parse(w.eval(`(()=>{ const tok=s=>(String(s).toLowerCase().match(/[a-záéíóúüñç]{4,}/g)||[]); const es=new Set(), en=new Set(), pt=new Set();
+  for (const [k,v] of EN_MAP){ tok(k).forEach(x=>es.add(x)); tok(v).forEach(x=>en.add(x)); }
+  for (const [k,v] of PT_MAP){ tok(k).forEach(x=>es.add(x)); tok(v).forEach(x=>pt.add(x)); }
+  const dst=${JSON.stringify(LANG)}==='en'?en:pt; return JSON.stringify([...es].filter(x=>!dst.has(x))); })()`));
+const SOLO_ES = new Set(VOC);
+const palabraES = t => { const m = String(t).toLowerCase().match(/[a-záéíóúüñç]{4,}/g) || []; return m.find(x => SOLO_ES.has(x)); };
 const anotar = (t, donde) => { if (hall.has(t)) return; const m = esES(t); if (m){ hall.set(t, `${donde} «${m}»`); return; }
-  if (t.length > 3 && /[a-záéíóúñ]{3,}/i.test(t)){ const o = oraculo(t); if (o) hall.set(t, `${donde} (en ${OTRO}: ${String(o).slice(0, 60)})`); } };
+  if (t.length > 3 && /[a-záéíóúñ]{3,}/i.test(t)){ const o = oraculo(t); if (o){ hall.set(t, `${donde} (en ${OTRO}: ${String(o).slice(0, 60)})`); return; } }
+  if (!IGUAL.some(x => x.test(t))){ const p = palabraES(t); if (p) hall.set(t, `${donde} [palabra: ${p}]`); } };
 const mirar = donde => { for (const sel of ['#view', '#layers', '#modals', '.toast', '#nav']) w.document.querySelectorAll(sel).forEach(r => textos(r).forEach(t => anotar(t, donde))); };
 
 const snap = w.eval('JSON.stringify(S)');

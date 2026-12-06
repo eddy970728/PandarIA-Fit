@@ -1094,6 +1094,11 @@ if (fs.existsSync(COPIA07)) {
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./ejercicios-revision.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:300000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('1.12: revisión de ejercicios: todas las fichas se abren en es/en/pt, técnicas propias válidas y cada texto con su traducción exacta', /✓ Todo correcto/.test(out), out.split('\n').slice(-8).join(' | ').slice(0,600)); }
+  // 1.13 · nombres de rutinas traducidos enteros y todo lo que recibe el reloj, en inglés y portugués
+  for (const [f, n] of [['nombres-rutinas.mjs', '1.13: nombres de rutinas y sesiones traducidos enteros en inglés y portugués'], ['reloj-idiomas.mjs', '1.13: lo que recibe el Apple Watch llega en inglés o portugués (rutinas, agua, Mi PandarIA, entreno en vivo, avisos)'], ['hc-revision.mjs', '1.11.1: revisión de Health Connect (aviso antes del permiso, «Ahora no», panel)']]){
+    const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./' + f, import.meta.url).pathname],{encoding:'utf8',timeout:400000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar(n, /✓ Todo correcto|✓ todo correcto|Todo bien/i.test(out) && !/✗/.test(out), out.split('\n').slice(-8).join(' | ').slice(0,600)); }
   // 1.12 · recorrido de idiomas: todas las pestañas y pantallas en es/en/pt sin errores ni textos en español en inglés o portugués
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./idiomas-recorrido.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:400000}); }catch(e){ out=String(e.stdout||e.message); }
