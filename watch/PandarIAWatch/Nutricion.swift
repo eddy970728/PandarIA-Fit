@@ -183,7 +183,7 @@ struct CantidadView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 6) {
-                Text(f.n).font(.system(size: 13, weight: .semibold)).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.8)
+                Text(f.n).font(.system(size: 13, weight: .semibold)).lineLimit(1).multilineTextAlignment(.center).minimumScaleFactor(0.7)
                 if f.pors.count > 1 {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 4) {
@@ -213,13 +213,14 @@ struct CantidadView: View {
                                       sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true)
                 Text("≈ \(numero(Int((f.k * gramos / 100).rounded()))) kcal" + (bebida ? " · \(Int(aguaDe(gramos).rounded())) ml " + L("de agua", "of water", "de água") : ""))
                     .font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
+                // Guardar antes que la comida del día: ya viene la de esta hora y así cabe sin desplazar en 40 mm
+                BotonPrincipal(texto: L("Guardar", "Save", "Salvar"), icono: "checkmark", color: color) { guardar() }
                 if !bebida, let comidas = tienda.nutri?.comidas, !comidas.isEmpty {
                     Picker(L("Comida", "Meal", "Refeição"), selection: $m) {
                         ForEach(comidas) { c in Text(c.n).tag(c.k) }
                     }
                     .pickerStyle(.navigationLink)
                 }
-                BotonPrincipal(texto: L("Guardar", "Save", "Salvar"), icono: "checkmark", color: color) { guardar() }
             }
             .padding(.horizontal, 2)
         }
