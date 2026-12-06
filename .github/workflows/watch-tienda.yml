@@ -2,8 +2,12 @@ name: Apple Watch · capturas para la App Store
 
 # Rama apple-watch · Comprueba sin firmar ni subir nada que la app del reloj compila sola y dentro de la app de iPhone,
 # la abre en un Apple Watch simulado y deja capturas en el registro (líneas @@IMG) para revisarlas.
+# Se lanza al cambiar este archivo en la rama apple-watch (workflow_dispatch solo funciona si el archivo está en main)
 on:
   workflow_dispatch:
+  push:
+    branches: [apple-watch]
+    paths: ['.github/workflows/watch-tienda.yml']
 
 permissions:
   contents: read
