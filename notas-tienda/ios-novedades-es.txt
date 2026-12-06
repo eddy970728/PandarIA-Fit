@@ -1,5 +1,6 @@
 PandarIA llega al Apple Watch
 • Nueva app para Apple Watch: tus rutinas y el plan de hoy en la muñeca. Marca cada serie, descanso con vibración, pulso y calorías en vivo, y el entreno se guarda en Salud.
+• Intervalos (Tabata, HIIT, EMOM y AMRAP), cardio y clases guiadas de yoga, pilates y movilidad también en el reloj, con la cuenta atrás, pausa y saltar.
 • En el reloj también: agua, ayuno, calorías del día, Mi PandarIA y tus últimos entrenos.
 • Con Premium en el reloj: entrenar sin el iPhone, zonas de pulso, apuntar comidas, complicaciones en la esfera y el resumen completo al terminar.
 • Con Premium, tus entrenos del iPhone se guardan en Salud como entrenos.

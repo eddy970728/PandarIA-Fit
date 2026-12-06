@@ -1,8 +1,9 @@
 O que testar na 1.13
 1. Apple Watch: comece uma rotina no iPhone e confira se o relógio abre sozinho. Marque séries, espere o descanso com vibração e veja a frequência cardíaca e as calorias.
 2. Com Premium: comece um treino só pelo relógio, sem o iPhone por perto. Ao reconectar, ele deve aparecer no Meu histórico uma única vez.
-3. No relógio: água, jejum, calorias do dia e as complicações no mostrador (toque e segure o mostrador › Editar).
-4. iPhone › Ajustes › Saúde › Apple Watch: estado do relógio e suas opções.
-5. Idiomas: mude o app para inglês e português e percorra todas as abas, as notificações, os widgets e o relógio. Avise se vir algo em espanhol.
-6. Crie uma rotina nova: as de força vêm com 3 séries por exercício e, se seu objetivo é perder gordura, 1 minuto de descanso.
+3. Intervalos e aulas: comece um Tabata (Rotinas › + › Modo intervalado) e uma rotina de yoga no iPhone. O relógio deve mostrar a fase e a contagem regressiva; teste pausa, pular e +1 rodada no AMRAP.
+4. No relógio: água, jejum, calorias do dia e as complicações no mostrador (toque e segure o mostrador › Editar): cada uma aparece com seu ícone e nome.
+5. iPhone › Ajustes › Saúde › Apple Watch: estado do relógio e suas opções.
+6. Idiomas: mude o app para inglês e português e percorra todas as abas, as notificações, os widgets e o relógio. Avise se vir algo em espanhol.
+7. Crie uma rotina nova: as de força vêm com 3 séries por exercício e, se seu objetivo é perder gordura, 1 minuto de descanso.
 Se algo falhar, tire um print e envie pelo «Fale com o criador».

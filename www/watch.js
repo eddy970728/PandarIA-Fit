@@ -261,16 +261,68 @@
       prueba: typeof window.pfPuedePrueba === 'function' ? !!window.pfPuedePrueba() : true,
       zonas: (() => { const w = wsMigrar(); if (!prem() || !w.zonas) return null; const z = zonasCalc(); return {lim: z.lim, max: z.max}; })()};
   }
+  // 1.13 · Intervalos (Tabata, HIIT, EMOM, AMRAP y cardio libre) y clases guiadas (yoga, pilates, movilidad) en el reloj:
+  // el iPhone manda la fase actual con su hora de fin; el reloj cuenta solo, vibra al cambiar y puede pausar o saltar.
+  const segFin = (t0, dur, pausa) => pausa ? null : (t0 + dur * 1000) / 1000;
+  function fasesInt(){
+    if (typeof INT === 'undefined' || !INT) return null;
+    const p = INT.ph[INT.i]; if (!p) return null;
+    const c = INT.cfg, cdo = c.fmt === 'cardio', sig = INT.ph.slice(INT.i + 1).find(x => x.type === 'work');
+    const ahora = INT.paused || Date.now(), quedan = Math.max(0, p.dur - (ahora - INT.t0) / 1000);
+    const exN = id => id && getEx(id) ? trS(getEx(id).n) : '';
+    const etiqueta = p.type === 'work' ? (cdo ? (typeof cardioActN === 'function' ? trS(cardioActN(c.act)) : T('Cardio', 'Cardio', 'Cardio')) : p.amrap ? 'AMRAP' : p.emom ? 'EMOM' : T('TRABAJO', 'WORK', 'TRABALHO'))
+      : p.type === 'rest' ? (p.kind === 'tanda' ? T('DESCANSO ENTRE TANDAS', 'REST BETWEEN BLOCKS', 'DESCANSO ENTRE BLOCOS') : T('DESCANSO', 'REST', 'DESCANSO')) : T('PREPÁRATE', 'GET READY', 'PREPARE-SE');
+    const sub = p.amrap ? T(`${INT.rounds || 0} rondas`, `${INT.rounds || 0} rounds`, `${INT.rounds || 0} rodadas`)
+      : p.emom ? T(`Minuto ${p.round} de ${p.rounds}`, `Minute ${p.round} of ${p.rounds}`, `Minuto ${p.round} de ${p.rounds}`) + (c.emomReps ? ` · ${c.emomReps} reps` : '')
+      : p.round && !cdo ? T(`Ronda ${p.round} de ${p.rounds}`, `Round ${p.round} of ${p.rounds}`, `Rodada ${p.round} de ${p.rounds}`) + (p.sets > 1 ? ' · ' + T(`Tanda ${p.set} de ${p.sets}`, `Block ${p.set} of ${p.sets}`, `Bloco ${p.set} de ${p.sets}`) : '') : '';
+    const ver = p.type === 'work' ? p.ex : (sig && sig.ex);
+    return {tipo: 'intervalos', clase: cdo ? 'cardio:' + (c.act || 'otro') : 'hiit', id: INT.start + '-' + INT.i,
+      nombre: c.nombre ? trS(c.nombre) : (cdo ? T('Cardio', 'Cardio', 'Cardio') : (INT_FMT[c.fmt] || {}).n || 'HIIT'),
+      fase: p.type, etiqueta, sub, ex: ver ? exReloj(ver) : null, ejercicio: exN(ver), ahora: p.type === 'work',
+      sig: sig && p.type === 'work' ? exN(sig.ex) : '', fin: segFin(INT.t0, p.dur, INT.paused), dur: p.dur, pausa: INT.paused ? Math.round(quedan) : null,
+      inicio: INT.start / 1000, amrap: !!p.amrap, saltar: true};
+  }
+  function fasesGui(){
+    if (typeof GUI === 'undefined' || !GUI || !S.active || !LAYERS.some(l => l.t === 'guiado')) return null;
+    const p = GUI.pasos[GUI.k]; if (!p) return null;
+    const f = GUI.fase, sig = GUI.pasos[GUI.k + 1], n = GUI.pasos.length, idx = GUI.k + 1;
+    const r = findR(S.active.routineId) || {name: S.active.name, items: S.active.items}, tipo = typeof tipoRutina === 'function' ? tipoRutina(r) : 'yoga';
+    const postura = tipo === 'yoga', ahora = GUI.paused || Date.now(), quedan = Math.max(0, GUI.dur - (ahora - GUI.t0) / 1000);
+    const exN = id => id && getEx(id) ? trS(getEx(id).n) : '';
+    const etiqueta = f === 'prep' ? T('PREPÁRATE', 'GET READY', 'PREPARE-SE') : f === 'rest' ? T('DESCANSA', 'REST', 'DESCANSE')
+      : postura ? T(`POSTURA ${idx} DE ${n}`, `POSE ${idx} OF ${n}`, `POSTURA ${idx} DE ${n}`) : T(`EJERCICIO ${idx} DE ${n}`, `EXERCISE ${idx} OF ${n}`, `EXERCÍCIO ${idx} DE ${n}`);
+    const ver = f === 'rest' ? sig : p;
+    const vuelta = p.vueltas > 1 ? T(`Vuelta ${p.vuelta} de ${p.vueltas}`, `Round ${p.vuelta} of ${p.vueltas}`, `Volta ${p.vuelta} de ${p.vueltas}`) : '';
+    const reps = ver && ver.reps ? T(`${ver.reps} repeticiones`, `${ver.reps} reps`, `${ver.reps} repetições`) : '';
+    return {tipo: 'guiada', clase: tipo, id: S.active.start + '-' + GUI.k + '-' + f,
+      nombre: trS(S.active.name), fase: f === 'pose' ? 'work' : f, etiqueta, sub: [reps, vuelta].filter(Boolean).join(' · '),
+      ex: ver ? exReloj(ver.ex) : null, ejercicio: ver ? exN(ver.ex) : '', ahora: f !== 'rest',
+      sig: f !== 'rest' && sig ? exN(sig.ex) : '', fin: segFin(GUI.t0, GUI.dur, GUI.paused), dur: GUI.dur, pausa: GUI.paused ? Math.round(quedan) : null,
+      inicio: S.active.start / 1000, hecho: f === 'pose' && !!p.reps, saltar: true};
+  }
   function enVivo(){
-    const a = S.active; if (!a || !WS().envivo) return null;
-    return {rid: a.routineId, nombre: trS(a.name), inicio: a.start / 1000,
+    if (!WS().envivo) return null;
+    const fi = fasesInt(); if (fi) return {fases: fi};
+    // intervalos terminados que esperan «Guardar» o «Descartar» en el iPhone
+    if (ivInicio && S.intPend) return {fases: {tipo: 'intervalos', clase: 'hiit', id: 'fin-' + ivInicio, fase: 'fin', nombre: '', etiqueta: T('TERMINADO', 'DONE', 'CONCLUÍDO'),
+      sub: T('Guarda o descarta en el iPhone', 'Save or discard on your iPhone', 'Salve ou descarte no iPhone'), ex: null, ejercicio: '', ahora: false, sig: '', fin: null, dur: 0, pausa: null, inicio: ivInicio / 1000}};
+    const a = S.active; if (!a) return null;
+    return {fases: fasesGui(), rid: a.routineId, nombre: trS(a.name), inicio: a.start / 1000,
       ejercicios: a.items.filter(it => getEx(it.exId)).map(it => { const ex = getEx(it.exId), t = ex.mode === 't';
         return {id: it.uid, ex: ex.custom && ex.like ? ex.like : (ex.base || ex.id), nombre: trS(ex.n), descanso: +it.rest || 60, porTiempo: t,
           series: it.sets.map((s, i) => ({i, kg: +(s.kg ?? s.sk ?? s.tk ?? 0) || 0, reps: t ? (+(s.time ?? s.st ?? s.tt ?? 0) || 0) : (+(s.reps ?? s.sr ?? s.tr ?? 0) || 0), hecha: !!s.done, calent: s.t === 'c'}))}; }),
       descanso: a.rest && a.rest.end > Date.now() ? {fin: a.rest.end / 1000, total: a.rest.total} : null};
   }
-  let ultC = '', ultA = '', tC = null, tA = null, activoAntes = false, inicioAntes = 0, ptsAntes = 0, tC0 = 0;
+  let ultC = '', ultA = '', tC = null, tA = null, activoAntes = false, inicioAntes = 0, ptsAntes = 0, tC0 = 0, ivInicio = 0, ivPts = 0;
   function pedir(){
+    // 1.13 · intervalos: al guardar o descartar en el iPhone, el reloj guarda (o no) su sesión de Salud y enseña el resumen
+    const ivAhora = typeof INT !== 'undefined' && INT ? INT.start : 0;
+    if (ivAhora && ivAhora !== ivInicio){ ivInicio = ivAhora; ivPts = puntosHoy(); }
+    if (!ivAhora && ivInicio && !S.intPend){
+      const ses = S.sessions.find(x => x.start === ivInicio); let res = null;
+      if (ses){ try{ res = resumenSesion(ses, ivPts); }catch(e){} if (window.__pfRelojSesion) ses.reloj = true; }
+      const j = JSON.stringify(res ? {fin: 'guardado', res, ivFin: true} : {fin: ses ? 'guardado' : 'descartado', ivFin: true}); ultA = j; ivInicio = 0; safe(() => W.enVivo({json: j}));
+      setTimeout(() => { window.__pfRelojSesion = false; }, 3000); }
     // al terminar: ¿se guardó o se descartó? El reloj guarda su sesión de Salud solo si se guardó
     if (activoAntes && !S.active){ const guardado = S.sessions.some(x => x.start === inicioAntes);
       if (guardado && window.__pfRelojSesion){ const ss = S.sessions.find(x => x.start === inicioAntes); if (ss) ss.reloj = true; }
@@ -295,7 +347,7 @@
     // «empezar» viejo podía arrancar un entreno solo, horas después. Las sesiones hechas en el reloj sí llegan siempre.
     // Solo se descartan las que no tienen sentido tarde (empezar, +30 s, saltar descanso); las series marcadas en el reloj
     // sin cobertura sí se guardan aunque lleguen después.
-    if (o.t && ['empezar', 'mas30', 'saltarDescanso'].includes(o.c) && Date.now() - o.t * 1000 > 30000) return;
+    if (o.t && ['empezar', 'mas30', 'saltarDescanso', 'ivPausa', 'ivSaltar', 'ivRonda', 'guiPausa', 'guiSaltar', 'guiHecho'].includes(o.c) && Date.now() - o.t * 1000 > 30000) return;
     const a = S.active;
     const it = a && o.uid ? a.items.find(x => x.uid === o.uid) : null, s = it && o.i != null ? it.sets[o.i] : null;
     switch (o.c){
@@ -311,6 +363,13 @@
       case 'anadirSerie': if (it && prem()) A.wkAddSet(o.uid); break;
       case 'borrarSerie': if (it && prem() && s && it.sets.length > 1){ it.sets.splice(o.i, 1); if (a.rest && a.rest.uid === o.uid) a.rest = null; save(); refreshTop(); } break;
       case 'mas30': A.wkRestAdj('30'); break;
+      // 1.13 · intervalos y clases guiadas desde el reloj (para todos: es el mando del iPhone)
+      case 'ivPausa': if (typeof INT !== 'undefined' && INT && (o.pausa == null || !!o.pausa !== !!INT.paused)) A.intPause(); break;
+      case 'ivSaltar': if (typeof INT !== 'undefined' && INT && (o.id == null || o.id === INT.start + '-' + INT.i)) A.intSkip(); break;
+      case 'ivRonda': if (typeof INT !== 'undefined' && INT && INT.ph[INT.i] && INT.ph[INT.i].amrap) A.intRound(); break;
+      case 'guiPausa': if (typeof GUI !== 'undefined' && GUI && (o.pausa == null || !!o.pausa !== !!GUI.paused)) A.guiPausa(); break;
+      case 'guiSaltar': if (typeof GUI !== 'undefined' && GUI && (o.id == null || o.id === S.active.start + '-' + GUI.k + '-' + GUI.fase)) A.guiSaltar(); break;
+      case 'guiHecho': if (typeof GUI !== 'undefined' && GUI && GUI.fase === 'pose' && (o.id == null || o.id === S.active.start + '-' + GUI.k + '-' + GUI.fase)) A.guiHecho(); break;
       case 'saltarDescanso': A.wkRestAdj('skip'); break;
       // 1.13 · el reloj ya pregunta (Guardar / Guardar y actualizar la rutina / Descartar); sin modo, se abre la hoja del iPhone
       case 'terminar': if (a){
@@ -375,14 +434,14 @@
   SCREENS.reloj = () => {
     const w = WS(), pr = prem(), [t1, t2, ic] = estadoTxt();
     const tg = (k, l, d) => `<button class="srow" data-a="relojTog" data-v="${k}"><span class="grow"><div class="b">${l}</div>${d ? `<div class="xs mut">${d}</div>` : ''}</span><span class="toggle ${w[k] ? 'on' : ''}"></span></button>`;
-    // Premium: «Comidas en el reloj» es un interruptor; «Zonas de pulso» abre su ajuste; el resto llega en próximas fases
+    // Premium: «Comidas en el reloj» es un interruptor; «Zonas de pulso», «Secciones» y «Complicaciones» abren su pantalla
     const pro = (k, l, d) => `<button class="srow" data-a="${pr ? 'relojPro' : 'pfPay'}" data-v="${k}"><span class="grow"><div class="b">${l}${pr ? '' : ' 🔒'}</div><div class="xs mut">${d}</div></span>${pr ? (k === 'comidas' ? `<span class="toggle ${w.comidas !== false ? 'on' : ''}"></span>` : k === 'zonas' ? `<span class="xs mut">${wsMigrar().zonas ? T('Sí', 'On', 'Sim') : T('No', 'Off', 'Não')}</span>` + I('right', 16) : I('right', 16)) : ''}</button>`;
     return lhdr('Apple Watch') + `<div class="lbody">
       <div class="card row" style="gap:12px;align-items:center"><span style="font-size:30px">⌚</span><div class="grow"><div class="b">${t1}</div><div class="xs mut">${t2}</div></div>${I(ic, 20)}</div>
       <div class="sec">${T('Con el iPhone', 'With your iPhone', 'Com o iPhone')}</div><div class="card" style="padding:4px 12px">
         ${tg('envivo', T('Entreno en vivo en el reloj', 'Live workout on your watch', 'Treino ao vivo no relógio'), T('Ejercicio, series y descanso en la muñeca', 'Exercise, sets and rest on your wrist', 'Exercício, séries e descanso no pulso'))}
         ${tg('abrir', T('Abrir el reloj al empezar', 'Open the watch when you start', 'Abrir o relógio ao começar'), T('Se abre solo al empezar un entreno aquí', 'It opens by itself when you start a workout here', 'Abre sozinho ao começar um treino aqui'))}
-        ${tg('pulso', T('Pulso y calorías del reloj', 'Heart rate and calories from the watch', 'Pulso e calorias do relógio'), T('Se guardan en Salud con tu entreno (muy pronto)', 'Saved to Health with your workout (coming soon)', 'Salvos no Saúde com seu treino (em breve)'))}
+        ${tg('pulso', T('Pulso y calorías del reloj', 'Heart rate and calories from the watch', 'Pulso e calorias do relógio'), T('Se guardan en Salud con tu entreno', 'Saved to Health with your workout', 'Salvos no Saúde com seu treino'))}
         ${tg('aviso10', T('Aviso 10 s antes de acabar el descanso', 'Alert 10 s before rest ends', 'Aviso 10 s antes do fim do descanso'), T('Además de la vibración al terminar', 'Besides the vibration when it ends', 'Além da vibração ao terminar'))}
         ${tg('grandes', T('Números grandes', 'Large numbers', 'Números grandes'), T('Kilos y repeticiones más grandes durante el entreno', 'Bigger weight and reps during the workout', 'Quilos e repetições maiores durante o treino'))}</div>
       <div class="sec">Premium</div><div class="card" style="padding:4px 12px">
@@ -390,7 +449,7 @@
         ${pro('zonas', T('Zonas de pulso', 'Heart rate zones', 'Zonas de frequência cardíaca'), T('Cálculo y aviso al cambiar de zona', 'Calculation and alert when the zone changes', 'Cálculo e aviso ao mudar de zona'))}
         ${pro('comidas', T('Comidas en el reloj', 'Meals on the watch', 'Refeições no relógio'), T('Favoritas, recientes y más usadas', 'Favorites, recent and most used', 'Favoritas, recentes e mais usadas'))}
         ${pro('secciones', T('Secciones del reloj', 'Watch sections', 'Seções do relógio'), T('Cuáles se ven y en qué orden', 'Which ones show and in what order', 'Quais aparecem e em que ordem'))}
-        ${pro('complicaciones', T('Complicaciones', 'Complications', 'Complicações'), T('Qué muestra cada esfera', 'What each watch face shows', 'O que cada mostrador mostra'))}</div>
+        ${pro('complicaciones', T('Complicaciones', 'Complications', 'Complicações'), T('Cuáles hay y cómo ponerlas en la esfera', 'Which ones there are and how to add them', 'Quais existem e como colocar no mostrador'))}</div>
       <p class="xs mut" style="line-height:1.5;margin-top:14px">${T('El reloj recibe tus rutinas y el resumen del día desde el iPhone. Tus datos se quedan en tus dispositivos.', 'The watch gets your routines and today’s summary from your iPhone. Your data stays on your devices.', 'O relógio recebe suas rotinas e o resumo do dia do iPhone. Seus dados ficam nos seus dispositivos.')}</p></div>`;
   };
   A.reloj = () => { safe(() => W.estado().then(e => { EST = e || EST; if (LAYERS.some(l => l.t === 'reloj')) renderLayers(); })); openLayer('reloj'); };
@@ -400,8 +459,8 @@
     if (k === 'comidas'){ const w = WS(); w.comidas = w.comidas === false; save(); renderLayers(); ultC = ''; pedir(); return; }
     if (k === 'zonas') return openLayer('relojZonas');
     if (k === 'secciones') return openLayer('relojSecciones');
+    if (k === 'complicaciones') return openLayer('relojComplicaciones');
     if (k === 'sinIphone') return toast(T('Ya está activo: si el iPhone no está cerca, el reloj entrena solo y lo sincroniza al volver', 'Already on: if your iPhone isn’t nearby, the watch trains on its own and syncs later', 'Já está ativo: se o iPhone não estiver perto, o relógio treina sozinho e sincroniza depois'));
-    toast(T('Muy pronto en el reloj', 'Coming soon to the watch', 'Em breve no relógio'));
   };
   // Zonas de pulso (Premium): encendidas, pulso máximo (Tanaka o el tuyo) y pulso en reposo (Salud o el tuyo)
   const ZNOM = () => [T('Muy suave', 'Very light', 'Muito leve'), T('Suave', 'Light', 'Leve'), T('Moderada', 'Moderate', 'Moderada'), T('Intensa', 'Hard', 'Intensa'), T('Máxima', 'Maximum', 'Máxima')];
@@ -430,6 +489,25 @@
       <p class="sm mut" style="margin:0 4px 12px;line-height:1.45">${T('Elige qué secciones ves en el reloj y en qué orden. Entreno siempre está.', 'Choose which sections you see on the watch and in what order. Workout is always there.', 'Escolha quais seções aparecem no relógio e em que ordem. Treino sempre está.')}</p>
       <div class="card" style="padding:4px 12px">${filas}</div></div>`;
   };
+  // 1.13 · Complicaciones (Premium): cuáles hay y cómo ponerlas. Se eligen en el reloj, al editar la esfera.
+  SCREENS.relojComplicaciones = () => {
+    const L = [['🏋️', T('Entreno de hoy', 'Today’s workout', 'Treino de hoje'), T('La rutina que toca hoy y sus minutos, o ✓ si ya entrenaste', 'Today’s routine and its minutes, or ✓ if you already trained', 'A rotina de hoje e seus minutos, ou ✓ se já treinou')],
+      ['💧', T('Agua', 'Water', 'Água'), T('Anillo azul con lo que llevas de tu meta', 'Blue ring with your progress toward your goal', 'Anel azul com o quanto já bebeu da meta')],
+      ['🌙', T('Ayuno', 'Fasting', 'Jejum'), T('Anillo violeta con las horas de ayuno', 'Purple ring with your fasting hours', 'Anel violeta com as horas de jejum')],
+      ['⭐', T('Puntos de Mi PandarIA', 'Mi PandarIA points', 'Pontos do Mi PandarIA'), T('Tus puntos de hoy', 'Your points today', 'Seus pontos de hoje')],
+      ['🔥', T('Racha', 'Streak', 'Sequência'), T('Días seguidos cumpliendo', 'Days in a row', 'Dias seguidos')],
+      ['🐼', T('Resumen de PandarIA', 'PandarIA summary', 'Resumo do PandarIA'), T('Entreno, agua y puntos juntos (solo en el hueco grande)', 'Workout, water and points together (large slot only)', 'Treino, água e pontos juntos (só no espaço grande)')]];
+    const filas = L.map(([e, n, d], i) => `<div class="row" style="gap:10px;padding:8px 0;${i ? 'border-top:1px solid var(--line)' : ''}"><span style="font-size:20px;width:26px;text-align:center">${e}</span><span class="grow"><div class="b">${n}</div><div class="xs mut">${d}</div></span></div>`).join('');
+    const paso = (n, t) => `<div class="row" style="gap:10px;align-items:flex-start;padding:5px 0"><span class="tag" style="min-width:22px;text-align:center">${n}</span><span class="sm" style="line-height:1.45">${t}</span></div>`;
+    return lhdr(T('Complicaciones', 'Complications', 'Complicações')) + `<div class="lbody">
+      <div class="sec">${T('Cómo ponerlas', 'How to add them', 'Como colocar')}</div><div class="card">
+        ${paso(1, T('En el reloj, mantén pulsada la esfera y toca <b>Editar</b>.', 'On the watch, touch and hold the watch face and tap <b>Edit</b>.', 'No relógio, toque e segure o mostrador e toque em <b>Editar</b>.'))}
+        ${paso(2, T('Desliza hasta <b>Complicaciones</b> y toca el hueco que quieras.', 'Swipe to <b>Complications</b> and tap the slot you want.', 'Deslize até <b>Complicações</b> e toque no espaço que quiser.'))}
+        ${paso(3, T('Elige <b>PandarIA Fit</b>: cada una sale con su icono y su nombre.', 'Choose <b>PandarIA Fit</b>: each one shows its icon and name.', 'Escolha <b>PandarIA Fit</b>: cada uma aparece com seu ícone e nome.'))}
+        ${paso(4, T('Pulsa la corona para guardar. Al tocarla en la esfera se abre su sección.', 'Press the Digital Crown to save. Tapping it on the face opens its section.', 'Pressione a coroa para salvar. Ao tocar nela no mostrador, abre a seção.'))}</div>
+      <div class="sec">${T('Las que hay', 'Available', 'Disponíveis')}</div><div class="card" style="padding:4px 12px">${filas}</div>
+      <p class="xs mut" style="line-height:1.5;margin-top:12px">${T('Se actualizan solas unas pocas veces por hora y al cambiar algo en el reloj. También puedes elegirlas en la app Watch del iPhone › Galería de esferas.', 'They update on their own a few times an hour and when something changes on the watch. You can also choose them in the Watch app on your iPhone › Face Gallery.', 'Elas se atualizam sozinhas algumas vezes por hora e quando algo muda no relógio. Você também pode escolhê-las no app Watch do iPhone › Galeria de mostradores.')}</p></div>`;
+  };
   A.relojSecMover = v => { const [k, d] = String(v).split('|'), o = seccOrden(), i = o.indexOf(k), j = i + (+d || 0); if (i < 0 || j < 0 || j >= o.length) return;
     [o[i], o[j]] = [o[j], o[i]]; const w = WS(); w.seccOrden = o; w.secciones = seccVisibles(); save(); renderLayers(); ultC = ''; pedir(); };
   A.relojSecVer = k => { if (k === 'entreno') return; const w = WS(), oc = new Set(w.seccOcultas || []); oc.has(k) ? oc.delete(k) : oc.add(k); w.seccOcultas = [...oc]; w.secciones = seccVisibles(); save(); renderLayers(); ultC = ''; pedir(); };
@@ -453,6 +531,11 @@
     safe(() => W.addListener('estado', e => { const antes = EST.alcanzable; EST = e || EST; if (EST.alcanzable && !antes){ ultC = ''; ultA = ''; } pedir(); }));
     safe(() => W.estado().then(e => { EST = e || EST; ultC = ''; pedir(); }));
     if (typeof save === 'function'){ const s0 = save; save = function(){ const r = s0.apply(this, arguments); pedir(); return r; }; }
+    // 1.13 · cambios de fase, pausas y ajustes de los intervalos y de la clase guiada (no siempre pasan por save)
+    try{ if (typeof intNext === 'function'){ const f0 = intNext; intNext = function(){ const r = f0.apply(this, arguments); pedir(); return r; }; } }catch(e){}
+    ['intPause', 'intAdj', 'intRound', 'guiPausa', 'guiAdj', 'guiAbrir'].forEach(k => { const f0 = A[k]; if (typeof f0 === 'function') A[k] = function(){ const r = f0.apply(this, arguments); pedir(); return r; }; });
+    { const cl = closeLayer; if (typeof cl === 'function') closeLayer = function(){ const r = cl.apply(this, arguments); pedir(); return r; }; }
+    { const ol = openLayer; if (typeof ol === 'function') openLayer = function(){ const r = ol.apply(this, arguments); pedir(); return r; }; }
     setInterval(pedir, 30000);   // el resumen del día (agua, ayuno, puntos) aunque no cambie nada más
     document.addEventListener('visibilitychange', () => { ultC = ''; pedir(); });
   }

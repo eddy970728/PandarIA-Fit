@@ -1,0 +1,128 @@
+// 1.13 · Intervalos y clases guiadas en el Apple Watch, complicaciones con nombre, ajustes del reloj sin «muy pronto»
+// e historial de cambios propio en Android.
+// - Lo que el iPhone manda al reloj durante unos intervalos (Tabata, AMRAP) y una clase guiada de yoga, en es/en/pt.
+// - Las órdenes del reloj (pausa, saltar, +1 ronda, «Hecho») mueven la sesión del iPhone; las que llegan tarde no.
+// - Al guardar o descartar los intervalos, el reloj recibe «guardado»/«descartado» con ivFin.
+// Uso: node tests/reloj-fases.mjs
+import { JSDOM, VirtualConsole } from 'jsdom';
+import fs from 'node:fs';
+const leer = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const html = leer('www/index.html'), nat = leer('www/native.js'), rel = leer('www/watch.js');
+const espera = ms => new Promise(r => setTimeout(r, ms));
+let ok = 0; const mal = [];
+const t = (c, m) => { if (c) ok++; else mal.push(m); };
+
+async function app(lang, {premium = false, plat = 'ios'} = {}){
+  const errs = []; const vc = new VirtualConsole(); vc.on('jsdomError', e => { const m = String(e.message || e); if (!/Not implemented/.test(m)) errs.push(m.slice(0, 200)); });
+  const dom = new JSDOM(html, {runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w){
+    w.PF_REGION = 'UY'; w.HTMLCanvasElement.prototype.getContext = () => null; w.matchMedia = () => ({matches: false, addEventListener(){}, addListener(){}}); }});
+  const w = dom.window; await espera(300);
+  const R = {ctx: [], vivo: [], oyentes: {}};
+  const PFWatch = {
+    estado: async () => ({soportado: true, activo: true, emparejado: true, instalada: true, alcanzable: true}),
+    contexto: async o => { R.ctx.push(JSON.parse(o.json)); return {enviado: true}; },
+    enVivo: async o => { R.vivo.push(JSON.parse(o.json)); return {enviado: true}; },
+    abrirReloj: async () => ({abierto: true}), guardarEntreno: async () => ({guardado: true}),
+    addListener: (ev, fn) => { R.oyentes[ev] = fn; return {remove(){}}; }
+  };
+  const plug = new Proxy({}, {get: (tt, k) => k === 'then' ? undefined : (...a) => Promise.resolve(k === 'addListener' ? {remove(){}} : {})});
+  w.Capacitor = {isNativePlatform: () => true, getPlatform: () => plat,
+    Plugins: new Proxy({}, {get: (tt, k) => k === 'PFWatch' ? PFWatch : plug}), registerPlugin: k => k === 'PFWatch' ? PFWatch : plug};
+  w.eval(`window.confetti=()=>{}; window.speak=()=>{}; S.settings.onboarded=true; S.settings.notif=Object.assign(S.settings.notif||{},{asked:true}); S.settings.lang='${lang}'; S.settings.checkin=false;
+    S.profile=Object.assign(S.profile||{},{name:'E',age:29,height:178,weight:80,sex:'h',fitness:'activo',injuries:[]}); save(); applyLang&&applyLang(); render();`);
+  if (premium) w.eval(`window.isPremium=()=>true;`);
+  if (plat === 'ios') w.eval(nat);
+  w.eval(rel);
+  await espera(1200);
+  return {w, R, errs, ord: async o => { R.oyentes.mensaje && R.oyentes.mensaje({m: JSON.stringify(o)}); await espera(300); },
+    ult: () => R.vivo[R.vivo.length - 1]};
+}
+// palabras que solo son español (DESCANSO y POSTURA también se escriben así en portugués)
+const ESX = {en: /[ñ¿¡]|\b(TRABAJO|DESCANSO|PREPÁRATE|Ronda|Tanda|POSTURA|Vuelta|repeticiones|Guarda o descarta)\b/, pt: /[ñ¿¡]|\b(TRABAJO|PREPÁRATE|Ronda|Tanda|Vuelta|repeticiones|Guarda o descarta|DESCANSA)\b/};
+
+for (const lang of ['es', 'en', 'pt']){
+  // ---------- Intervalos: Tabata ----------
+  const {w, R, errs, ord, ult} = await app(lang);
+  w.eval(`A.openIntervals(); A.intStart();`); await espera(500);
+  let v = ult(), f = v && v.fases;
+  t(f && f.tipo === 'intervalos' && f.fase === 'prep' && f.fin > Date.now() / 1000 && f.dur === 10, `${lang}: al empezar Tabata el reloj recibe la fase «prepárate» con su fin (${JSON.stringify(f)})`);
+  t(f && f.ejercicio && f.ex && !f.ahora, `${lang}: en «prepárate» manda el primer ejercicio como siguiente`);
+  if (lang !== 'es') t(f && !ESX[lang].test(f.etiqueta + ' ' + f.sub), `${lang}: textos de los intervalos sin español (${f && f.etiqueta} · ${f && f.sub})`);
+  // saltar desde el reloj: pasa a trabajo
+  await ord({c: 'ivSaltar', id: f.id, t: Date.now() / 1000}); await espera(300);
+  f = ult().fases;
+  t(f && f.fase === 'work' && /Ronda 1 de 8|Round 1 of 8|Rodada 1 de 8/.test(f.sub) && f.ahora, `${lang}: «Saltar» del reloj pasa a la primera ronda de trabajo (${f && f.sub})`);
+  // una orden vieja (otra fase) no salta
+  const i0 = w.eval('INT.i'); await ord({c: 'ivSaltar', id: 'viejo-0', t: Date.now() / 1000}); t(w.eval('INT.i') === i0, `${lang}: un «Saltar» de otra fase no hace nada`);
+  await ord({c: 'ivSaltar', id: f.id, t: Date.now() / 1000 - 120}); t(w.eval('INT.i') === i0, `${lang}: un «Saltar» que llega tarde no hace nada`);
+  // pausa y seguir
+  await ord({c: 'ivPausa', pausa: true, id: f.id, t: Date.now() / 1000}); f = ult().fases;
+  t(w.eval('!!INT.paused') && f.pausa != null && f.fin == null, `${lang}: «Pausa» del reloj pausa el iPhone y el reloj recibe lo que queda`);
+  await ord({c: 'ivPausa', pausa: true, id: f.id, t: Date.now() / 1000}); t(w.eval('!!INT.paused'), `${lang}: una «Pausa» repetida no reanuda`);
+  await ord({c: 'ivPausa', pausa: false, id: f.id, t: Date.now() / 1000}); f = ult().fases;
+  t(!w.eval('!!INT.paused') && f.fin != null, `${lang}: «Seguir» reanuda`);
+  // el cambio de fase por tiempo también llega (sin save)
+  const n1 = R.vivo.length; w.eval(`INT.t0 = Date.now() - 25000;`); await espera(700);
+  f = ult().fases; t(R.vivo.length > n1 && f.fase === 'rest', `${lang}: al acabar el tiempo, el reloj recibe el descanso (${f && f.fase})`);
+  // terminar: espera a guardar → fin
+  w.eval(`intFinish();`); await espera(500); f = ult().fases;
+  t(f && f.fase === 'fin', `${lang}: al terminar, el reloj enseña «guarda o descarta en el iPhone»`);
+  w.eval(`saveIntSession(S.intPend.session);`); await espera(700);
+  v = R.vivo.find(x => x && x.ivFin); t(v && v.fin === 'guardado', `${lang}: al guardar, el reloj recibe «guardado» de los intervalos (${JSON.stringify(v)})`);
+  t(!R.vivo.slice(R.vivo.indexOf(v) + 1).some(x => x === null), `${lang}: después del «guardado» no llega un «null» que lo pise`);
+  // AMRAP: +1 ronda
+  w.eval(`A.openIntervals(); pkP().cfg.fmt='amrap'; pkP().cfg.prep=0; A.intStart();`); await espera(400);
+  f = ult().fases; t(f && f.amrap && f.fase === 'work', `${lang}: AMRAP llega con el botón de +1 ronda`);
+  await ord({c: 'ivRonda', t: Date.now() / 1000}); t(w.eval('INT.rounds') === 1, `${lang}: «+1» del reloj suma una ronda`);
+  // descartar: el reloj recibe «descartado»
+  const n2 = R.vivo.length;
+  w.eval(`intFinish(); delete S.intPend; save(true);`); await espera(600);
+  v = R.vivo.slice(n2).find(x => x && x.ivFin); t(v && v.fin === 'descartado', `${lang}: al descartar, el reloj recibe «descartado»`);
+
+  // ---------- Clase guiada de yoga ----------
+  w.eval(`const r=newRoutine({name:'Yoga suave',tipo:'yoga',items:['yoga_perro','yoga_cobra','yoga_nino'].filter(id=>getEx(id)).map(id=>({exId:id,uid:uid(),rest:10,sets:[{t:'n',time:30,st:30}]}))}); S.routines.push(r); save(); window.__ry=r.id;`);
+  w.eval(`_startWorkout(window.__ry); MODALS.length=0; renderModals();`); await espera(400);
+  w.eval(`GUI=null; openLayer('guiado',{});`); await espera(500);
+  v = ult(); f = v && v.fases;
+  t(f && f.tipo === 'guiada' && f.clase === 'yoga' && v.ejercicios, `${lang}: la clase guiada llega al reloj con su fase y el entreno debajo (${JSON.stringify(f)})`);
+  w.eval(`guiIr('pose', GUI.pasos[0].dur);`); await espera(300); f = ult().fases;
+  t(f && f.fase === 'work' && /POSTURA 1 DE|POSE 1 OF/.test(f.etiqueta) && f.ahora, `${lang}: en la postura, la etiqueta dice «postura 1 de N» (${f && f.etiqueta})`);
+  await ord({c: 'guiPausa', pausa: true, id: f.id, t: Date.now() / 1000}); t(w.eval('!!GUI.paused') && ult().fases.pausa != null, `${lang}: «Pausa» del reloj pausa la clase`);
+  await ord({c: 'guiPausa', pausa: false, id: f.id, t: Date.now() / 1000});
+  f = ult().fases; await ord({c: 'guiSaltar', id: f.id, t: Date.now() / 1000}); t(w.eval('GUI.k') === 1, `${lang}: «Saltar» del reloj pasa a la siguiente postura`);
+  if (lang !== 'es') t(!ESX[lang].test(ult().fases.etiqueta + ' ' + ult().fases.sub), `${lang}: textos de la clase sin español`);
+  // salir de la clase a la lista: el reloj vuelve al entreno normal (sin fases)
+  w.eval(`GUI=null; S.active.guiadoFuera=true; closeLayer();`); await espera(500);
+  v = ult(); t(v && v.ejercicios && !v.fases, `${lang}: al salir de la clase, el reloj vuelve al entreno de la lista`);
+  if (errs.length) mal.push(`${lang}: errores de JavaScript: ${errs.join(' | ')}`);
+}
+
+// ---------- Ajustes › Salud › Apple Watch (iPhone) ----------
+for (const lang of ['es', 'en', 'pt']){
+  const {w} = await app(lang, {premium: true});
+  w.eval(`openLayer('reloj');`); await espera(300);
+  const txt = w.document.querySelector('#layers').textContent;
+  t(!/muy pronto|coming soon|em breve/i.test(txt), `${lang}: la pantalla del reloj ya no dice «muy pronto»`);
+  w.eval(`A.relojPro('complicaciones');`); await espera(300);
+  const c = w.document.querySelector('#layers .layer:last-child'), ct = c ? c.textContent : '';
+  const nombres = {es: ['Entreno de hoy', 'Agua', 'Ayuno', 'Puntos de Mi PandarIA', 'Racha', 'Resumen de PandarIA'], en: ['Today’s workout', 'Water', 'Fasting', 'Mi PandarIA points', 'Streak', 'PandarIA summary'], pt: ['Treino de hoje', 'Água', 'Jejum', 'Pontos do Mi PandarIA', 'Sequência', 'Resumo do PandarIA']}[lang];
+  t(nombres.every(n => ct.includes(n)), `${lang}: «Complicaciones» abre la lista con las 6 y sus nombres`);
+  t(/Editar|Edit/.test(ct), `${lang}: explica cómo ponerlas (mantener pulsada la esfera › Editar)`);
+}
+
+// ---------- Historial de cambios: cada sistema ve lo suyo ----------
+for (const [plat, lang] of [['android', 'es'], ['android', 'en'], ['android', 'pt'], ['ios', 'es'], ['web', 'es']]){
+  const {w} = await app(lang, {plat});
+  w.eval(`openLayer('changelog',{});`); await espera(300);
+  const card = w.document.querySelector('#layers .layer:last-child .card'), tx = card ? card.textContent : '';
+  if (plat === 'ios') t(/Apple Watch/.test(tx), `ios: la 1.13 habla del Apple Watch`);
+  else {
+    t(!/Apple Watch|iPhone|relógio|reloj/.test(tx), `${plat} ${lang}: la 1.13 no habla del reloj ni del iPhone («${tx.slice(0, 120)}»)`);
+    t({es: /Ciencia al día/, en: /Up-to-date science/, pt: /Ciência em dia/}[lang].test(tx), `${plat} ${lang}: la 1.13 de Android tiene su título traducido («${tx.slice(0, 80)}»)`);
+  }
+  const todo = w.document.querySelector('#layers .layer:last-child').textContent;
+  if (plat !== 'ios') t(!/(^|•)\s*En iPhone|In iPhone|On iPhone|No iPhone/.test(todo), `${plat} ${lang}: el historial no enseña cosas «solo de iPhone»`);
+}
+
+if (mal.length){ console.log(`✗ ${mal.length} fallo(s) · ${ok} bien`); mal.forEach(m => console.log('  ' + m.slice(0, 300))); process.exit(1); }
+console.log(`✓ Todo correcto · ${ok} comprobaciones`); process.exit(0);

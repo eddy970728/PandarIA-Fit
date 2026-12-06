@@ -72,6 +72,9 @@ struct VistaComplicacion: View {
     let familia: FamiliaComp
     let d0: DatosComplicacion
     let ahora: Date
+    // 1.13 · En el selector de complicaciones (al editar la esfera) watchOS no enseña el nombre de cada una:
+    // la vista previa lleva su icono y su nombre para saber cuál es. En la esfera se ven los datos de siempre.
+    var muestra = false
 
     var d: DatosComplicacion { d0.para(ahora) }
     var litros: String {
@@ -87,6 +90,27 @@ struct VistaComplicacion: View {
         case .puntos: return "star.fill"
         case .racha: return "flame.fill"
         case .resumen: return "pawprint.fill"
+        }
+    }
+    // Nombre corto (cabe en una complicación redonda) y nombre completo (el de la galería de complicaciones)
+    var nombreCorto: String {
+        switch tipo {
+        case .entreno: return d.t("ENTRENO", "WORKOUT", "TREINO")
+        case .agua: return d.t("AGUA", "WATER", "ÁGUA")
+        case .ayuno: return d.t("AYUNO", "FASTING", "JEJUM")
+        case .puntos: return d.t("PUNTOS", "POINTS", "PONTOS")
+        case .racha: return d.t("RACHA", "STREAK", "SEQUÊNCIA")
+        case .resumen: return d.t("RESUMEN", "SUMMARY", "RESUMO")
+        }
+    }
+    var nombre: String {
+        switch tipo {
+        case .entreno: return d.t("Entreno de hoy", "Today’s workout", "Treino de hoje")
+        case .agua: return d.t("Agua", "Water", "Água")
+        case .ayuno: return d.t("Ayuno", "Fasting", "Jejum")
+        case .puntos: return d.t("Puntos de Mi PandarIA", "Mi PandarIA points", "Pontos do Mi PandarIA")
+        case .racha: return d.t("Racha", "Streak", "Sequência")
+        case .resumen: return d.t("Resumen de PandarIA", "PandarIA summary", "Resumo do PandarIA")
         }
     }
     var color: Color { switch tipo { case .agua: return cAgua; case .ayuno: return cVioleta; case .puntos, .racha: return cDorado; default: return cNaranja } }
@@ -120,13 +144,43 @@ struct VistaComplicacion: View {
     }
 
     var body: some View {
-        if !d.premium { bloqueada } else {
+        if muestra { vistaPrevia } else if !d.premium { bloqueada } else {
             switch familia {
             case .circular: circular
             case .rectangular: rectangular
             case .inline: Label(linea, systemImage: icono)
             case .esquina: esquina
             }
+        }
+    }
+
+    // Vista previa del selector: icono + nombre (sin candado, para saber qué se elige; en la esfera, si es gratis, sale el candado)
+    @ViewBuilder var vistaPrevia: some View {
+        switch familia {
+        case .inline: Label(tipo == .resumen ? nombre : nombre + " · " + linea, systemImage: icono)
+        case .rectangular:
+            VStack(alignment: .leading, spacing: 1) {
+                Label(nombre.uppercased(), systemImage: icono).font(.system(size: 12, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(color).widgetAccentable()
+                if tipo == .resumen {
+                    Label(litros, systemImage: "drop.fill").font(.system(size: 12)).lineLimit(1)
+                    Label("\(d.puntos)/\(d.puntosMax) · " + d.t("racha", "streak", "seq.") + " \(d.racha)", systemImage: "star.fill").font(.system(size: 12)).lineLimit(1)
+                } else {
+                    Text(linea).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        case .esquina:
+            Image(systemName: icono).font(.system(size: 18, weight: .semibold)).foregroundStyle(color).widgetAccentable()
+                .widgetLabel { Text(nombre) }
+        case .circular:
+            ZStack {
+                Circle().fill(Color.white.opacity(0.12))
+                VStack(spacing: 1) {
+                    Image(systemName: icono).font(.system(size: 15, weight: .semibold)).foregroundStyle(color).widgetAccentable()
+                    Text(nombreCorto).font(.system(size: 8.5, weight: .heavy, design: .rounded)).lineLimit(1).minimumScaleFactor(0.5).padding(.horizontal, 3)
+                }
+            }
+            .widgetLabel { Text(nombre) }
         }
     }
 
@@ -159,6 +213,7 @@ struct VistaComplicacion: View {
             }
             .gaugeStyle(.accessoryCircular)
             .tint(color)
+            .widgetLabel { Text(nombre) }      // en las esferas con texto alrededor (p. ej. Infograph) sale el nombre
         default:
             ZStack {
                 Circle().fill(Color.white.opacity(0.12))
@@ -167,6 +222,7 @@ struct VistaComplicacion: View {
                     Text(corto).font(.system(size: 13, weight: .semibold, design: .rounded)).minimumScaleFactor(0.6)
                 }
             }
+            .widgetLabel { Text(nombre) }
         }
     }
 
@@ -210,6 +266,21 @@ struct PruebaComplicaciones: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
                 Text(d.premium ? d.t("Complicaciones", "Complications", "Complicações") : d.t("Complicaciones · gratis", "Complications · free", "Complicações · grátis")).font(.system(size: 12, weight: .bold)).foregroundStyle(cDorado)
+                // 1.13: así se ven en el selector al editar la esfera (icono + nombre)
+                Text(d.t("En el selector", "In the picker", "No seletor")).font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary)
+                HStack(spacing: 6) {
+                    ForEach([TipoComp.entreno, .agua, .ayuno], id: \.self) { t in
+                        VistaComplicacion(tipo: t, familia: .circular, d0: d, ahora: Date(), muestra: true).frame(width: 50, height: 50)
+                    }
+                }
+                HStack(spacing: 6) {
+                    ForEach([TipoComp.puntos, .racha], id: \.self) { t in
+                        VistaComplicacion(tipo: t, familia: .circular, d0: d, ahora: Date(), muestra: true).frame(width: 50, height: 50)
+                    }
+                }
+                VistaComplicacion(tipo: .resumen, familia: .rectangular, d0: d, ahora: Date(), muestra: true).frame(height: 54).padding(6)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(Color.white.opacity(0.08)))
+                Text(d.t("En la esfera", "On the watch face", "No mostrador")).font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary)
                 HStack(spacing: 6) {
                     ForEach([TipoComp.entreno, .agua, .ayuno], id: \.self) { t in
                         VistaComplicacion(tipo: t, familia: .circular, d0: d, ahora: Date()).frame(width: 50, height: 50)

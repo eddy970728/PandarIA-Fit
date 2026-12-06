@@ -111,6 +111,8 @@ struct ContentView: View {
         // Con un entreno en marcha, el entreno ocupa la app (sin la X de cerrar: se termina desde Controles)
         if tienda.esDemo && ProcessInfo.processInfo.arguments.contains("-complicaciones") {
             PruebaComplicaciones(d: tienda.datosComplicacionDemo())
+        } else if let f = tienda.fasesVivo {
+            FasesVivoView(f: f)          // 1.13: intervalos o clase guiada del iPhone (en la clase, encima del entreno)
         } else if let e = tienda.enCurso {
             EnVivoView(e: e)
         } else if let i = tienda.intervalos {
@@ -241,19 +243,6 @@ struct FilaSeccion: View {
         }
         .tarjeta()
         .accessibilityElement(children: .combine)
-    }
-}
-
-struct ProximamenteView: View {
-    @EnvironmentObject var tienda: Tienda
-    let seccion: Seccion
-    var body: some View {
-        VStack(spacing: 8) {
-            Image(systemName: seccion.simbolo).font(.largeTitle).foregroundStyle(colorSeccion(seccion))
-            Text(tienda.dato(seccion)).font(.headline).multilineTextAlignment(.center)
-            Text(L("Muy pronto en el reloj", "Coming soon to the watch", "Em breve no relógio")).font(.footnote).foregroundStyle(.secondary)
-        }
-        .navigationTitle(seccion.nombre)
     }
 }
 

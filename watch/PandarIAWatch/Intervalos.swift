@@ -123,6 +123,91 @@ struct IntervalosView: View {
     func colorFase(_ t: String) -> Color { t == "work" ? .pfNaranja : (t == "rest" ? .pfAgua : .pfDorado) }
     func siguiente() -> String {
         guard let n = s.siguienteTrabajo else { return L("Última", "Last one", "Última") }
-        return L("Ahora:", "Next:", "Agora:") + " " + n.n
+        return L("Siguiente:", "Next:", "Próximo:") + " " + n.n
+    }
+}
+
+// 1.13 · Intervalos y clases guiadas que se hacen en el iPhone: el reloj enseña la fase, la cuenta atrás, el ejercicio
+// o la postura y lo que viene; vibra al cambiar de fase y hace de mando (pausa, saltar, +1 ronda, «Hecho»). Para todos.
+struct FasesVivoView: View {
+    @EnvironmentObject var tienda: Tienda
+    let f: FasesIPhone
+    @Environment(\.isLuminanceReduced) private var aod
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.25)) { ctx in
+            let q = f.quedan(ctx.date), color = colorFase
+            VStack(spacing: 3) {
+                HStack(spacing: 4) {
+                    Text(f.etiqueta).font(.system(size: 11, weight: .bold)).foregroundStyle(color).kerning(0.5).lineLimit(1).minimumScaleFactor(0.6)
+                    Spacer(minLength: 0)
+                    if tienda.salud.pulso > 0 && f.fase != "fin" {
+                        Label("\(tienda.salud.pulso)", systemImage: "heart.fill").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color(hex: 0xFF5A5A)).monospacedDigit().labelStyle(.titleAndIcon)
+                    }
+                }
+                ZStack {
+                    Anillo(progreso: f.fase == "fin" ? 1 : (f.dur > 0 ? 1 - q / f.dur : 1), color: aod ? color.opacity(0.45) : color, grosor: aod ? 4 : 7)
+                    VStack(spacing: 0) {
+                        if let ex = f.ex, f.fase != "fin" {
+                            Monigote(id: ex, animado: tienda.premium && !aod && f.pausa == nil).frame(width: 40, height: 40).clipShape(Circle()).opacity(aod ? 0.5 : (f.ahora ? 1 : 0.6))
+                        }
+                        if f.fase == "fin" {
+                            Image(systemName: "checkmark").font(.system(size: 30, weight: .bold)).foregroundStyle(color)
+                        } else {
+                            Text(tiempo(q)).font(.system(size: f.ex == nil ? 30 : 22, weight: .semibold, design: .rounded)).monospacedDigit()
+                                .opacity(f.pausa != nil && Int(ctx.date.timeIntervalSince1970 * 2) % 2 == 0 ? 0.35 : 1)
+                        }
+                    }
+                }
+                .frame(width: 96, height: 96)
+                if !linea.isEmpty {
+                    Text(linea).font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.65)
+                }
+                if !f.sub.isEmpty {
+                    Text(f.sub).font(.system(size: 10)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
+                }
+                if f.fase != "fin" {
+                    HStack(spacing: 6) {
+                        Button { tienda.ordenFases("pausa") } label: { Image(systemName: f.pausa == nil ? "pause.fill" : "play.fill").frame(maxWidth: .infinity) }
+                            .buttonStyle(.bordered).tint(color)
+                            .accessibilityLabel(f.pausa == nil ? L("Pausa", "Pause", "Pausar") : L("Seguir", "Resume", "Continuar"))
+                        if f.amrap == true {
+                            Button { tienda.ordenFases("ronda") } label: { Text("+1").font(.system(size: 14, weight: .bold)).frame(maxWidth: .infinity) }
+                                .buttonStyle(.bordered).tint(color)
+                                .accessibilityLabel(L("Una ronda más", "One more round", "Mais uma rodada"))
+                        } else if f.hecho == true {
+                            Button { tienda.ordenFases("hecho") } label: { Image(systemName: "checkmark").frame(maxWidth: .infinity) }
+                                .buttonStyle(.borderedProminent).tint(color)
+                                .accessibilityLabel(L("Hecho", "Done", "Feito"))
+                        } else if f.saltar != false {
+                            Button { tienda.ordenFases("saltar") } label: { Image(systemName: "forward.end.fill").frame(maxWidth: .infinity) }
+                                .buttonStyle(.bordered).tint(color)
+                                .accessibilityLabel(L("Saltar", "Skip", "Pular"))
+                        }
+                    }
+                    .font(.system(size: 14))
+                    .soloDespierto()
+                }
+            }
+            .padding(.horizontal, 4)
+        }
+        .background(Color.black.ignoresSafeArea())
+    }
+    var colorFase: Color {
+        switch f.fase {
+        case "work": return f.tipo == "guiada" ? Color.pfVioleta : .pfNaranja
+        case "rest": return .pfAgua
+        case "fin": return .pfVerde
+        default: return .pfDorado
+        }
+    }
+    // lo de ahora o, en descanso y al prepararse, lo que viene
+    var linea: String {
+        if f.fase == "fin" { return f.sub.isEmpty ? f.nombre : "" }
+        if f.ejercicio.isEmpty { return f.fase == "work" ? f.nombre : "" }
+        return f.ahora ? f.ejercicio : L("Siguiente:", "Next:", "Próximo:") + " " + f.ejercicio
+    }
+    func tiempo(_ q: Double) -> String {
+        let s = Int(q.rounded(.up))
+        return s >= 60 ? String(format: "%d:%02d", s / 60, s % 60) : "\(s)"
     }
 }

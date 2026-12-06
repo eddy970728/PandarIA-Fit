@@ -155,6 +155,32 @@ struct VivoIPhone: Decodable {
     let aviso: String?
     let fin: String?      // «guardado» o «descartado» al terminar
     let res: ResIPhone?   // 1.13: el resumen Premium (con «guardado» o suelto, para una actividad de Mi PandarIA)
+    let fases: FasesIPhone?   // 1.13: intervalos o clase guiada en el iPhone (fase actual)
+    let ivFin: Bool?          // 1.13: el «guardado»/«descartado» es de unos intervalos
+}
+
+// 1.13 · Intervalos (Tabata, HIIT, EMOM, AMRAP, cardio) y clases guiadas (yoga, pilates, movilidad) que se hacen en el iPhone:
+// la fase actual con su hora de fin (el reloj cuenta solo) y los textos ya en el idioma de la app.
+struct FasesIPhone: Decodable, Equatable {
+    let tipo: String          // intervalos | guiada
+    let clase: String         // hiit, cardio:<actividad>, yoga, pilates, movilidad
+    let id: String            // cambia con cada fase
+    let nombre: String
+    let fase: String          // work, rest, prep, fin
+    let etiqueta: String      // TRABAJO, DESCANSO, POSTURA 3 DE 12…
+    let sub: String           // ronda, tanda, repeticiones, vuelta
+    let ex: String?           // para el monigote
+    let ejercicio: String
+    let ahora: Bool           // el ejercicio es el de ahora (si no, es el siguiente)
+    let sig: String
+    let fin: Double?          // hora de fin (segundos); nil en pausa
+    let dur: Double
+    let pausa: Double?        // segundos que quedan, si está en pausa
+    let inicio: Double
+    let amrap: Bool?
+    let hecho: Bool?
+    let saltar: Bool?
+    func quedan(_ ahora: Date = Date()) -> Double { pausa ?? max(0, (fin ?? 0) - ahora.timeIntervalSince1970) }
 }
 
 extension DatosIPhone.R {

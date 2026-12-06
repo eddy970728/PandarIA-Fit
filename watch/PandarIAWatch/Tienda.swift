@@ -54,6 +54,8 @@ final class Tienda: ObservableObject {
     @Published var celebracion: MPIPhone.Rango?  // al subir de rango
     @Published var resumenFin: ResumenFin?
     @Published var intervalos: SesionIntervalos? // actividad de Mi PandarIA hecha en el reloj (Premium)
+    @Published var fasesVivo: FasesIPhone?       // 1.13: intervalos o clase guiada que se hacen en el iPhone
+    private var ivNombre = "", ivInicio = Date()
     private var vigilar: AnyCancellable?
     private var ultimaComp: DatosComplicacion?
     private var ultimaRecarga = Date.distantPast
@@ -113,6 +115,26 @@ final class Tienda: ObservableObject {
         }
         if esDemo && args.contains("-celebrar"), let r = mp?.rango { celebracion = MPIPhone.Rango(r: r.r, nivel: r.nivel + 1, txt: r.sig, color: r.color, pct: 0, falta: 0, sig: "") }
         if esDemo && args.contains("-actividad"), let a = mp?.actividades?.first { empezarActividad(a) }
+        // 1.13 · capturas: intervalos y clase guiada del iPhone en el reloj
+        if esDemo && (args.contains("-fasesHiit") || args.contains("-fasesYoga") || args.contains("-fasesFin")) {
+            let ahora = Date().timeIntervalSince1970, pausa = args.contains("-pausa")
+            if args.contains("-fasesHiit") {
+                fasesVivo = FasesIPhone(tipo: "intervalos", clase: "hiit", id: "d1", nombre: "Tabata", fase: args.contains("-descanso") ? "rest" : "work",
+                    etiqueta: args.contains("-descanso") ? L("DESCANSO", "REST", "DESCANSO") : L("TRABAJO", "WORK", "TRABALHO"),
+                    sub: L("Ronda 3 de 8", "Round 3 of 8", "Rodada 3 de 8"), ex: "burpees", ejercicio: L("Burpees", "Burpees", "Burpees"),
+                    ahora: !args.contains("-descanso"), sig: L("Sentadilla con salto", "Jump squat", "Agachamento com salto"),
+                    fin: pausa ? nil : ahora + 14, dur: 20, pausa: pausa ? 14 : nil, inicio: ahora - 95, amrap: false, hecho: false, saltar: true)
+            } else if args.contains("-fasesYoga") {
+                fasesVivo = FasesIPhone(tipo: "guiada", clase: "yoga", id: "d2", nombre: L("Yoga para empezar el día", "Morning yoga", "Yoga para começar o dia"), fase: "work",
+                    etiqueta: L("POSTURA 4 DE 12", "POSE 4 OF 12", "POSTURA 4 DE 12"), sub: L("Vuelta 1 de 2", "Round 1 of 2", "Volta 1 de 2"),
+                    ex: "yoga_perro", ejercicio: L("Perro boca abajo", "Downward dog", "Cachorro olhando para baixo"), ahora: true, sig: L("Cobra", "Cobra", "Cobra"),
+                    fin: ahora + 24, dur: 40, pausa: nil, inicio: ahora - 300, amrap: false, hecho: false, saltar: true)
+            } else {
+                fasesVivo = FasesIPhone(tipo: "intervalos", clase: "hiit", id: "d3", nombre: "Tabata", fase: "fin", etiqueta: L("TERMINADO", "DONE", "CONCLUÍDO"),
+                    sub: L("Guarda o descarta en el iPhone", "Save or discard on your iPhone", "Salve ou descarte no iPhone"), ex: nil, ejercicio: "", ahora: false, sig: "",
+                    fin: nil, dur: 0, pausa: nil, inicio: ahora - 480, amrap: nil, hecho: nil, saltar: nil)
+            }
+        }
         if esDemo && (args.contains("-resumen") || args.contains("-resumenGratis")) {
             resumenFin = ResumenFin(nombre: hoy?.nombre ?? L("Cuerpo completo A", "Full body A", "Corpo inteiro A"), segundos: 52 * 60 + 14, series: 18, kcal: 312, pulsoMedio: 128,
                                     zonas: premium ? [180, 640, 1020, 960, 330] : nil,
@@ -569,6 +591,68 @@ final class Tienda: ObservableObject {
         }
     }
 
+    // ---------- 1.13 · Intervalos y clases guiadas del iPhone en el reloj ----------
+    // Tipo de entreno de Salud según la clase (para los anillos y el cálculo de calorías)
+    func configuracion(_ clase: String?) -> HKWorkoutConfiguration? {
+        guard let clase else { return nil }
+        let c = HKWorkoutConfiguration()
+        c.locationType = .indoor
+        switch clase {
+        case "hiit": c.activityType = .highIntensityIntervalTraining
+        case "yoga": c.activityType = .yoga
+        case "pilates": c.activityType = .pilates
+        case "movilidad": c.activityType = .flexibility
+        default:
+            guard clase.hasPrefix("cardio:") else { return nil }
+            let act = String(clase.dropFirst(7))
+            let tipos: [String: HKWorkoutActivityType] = [
+                "correr": .running, "correr_cinta": .running, "cinta_inclinada": .walking, "cinta_curva": .running,
+                "caminar": .walking, "marcha": .walking, "bici": .cycling, "bici_estatica": .cycling, "spinning": .cycling,
+                "bici_reclinada": .cycling, "air_bike": .cycling, "eliptica": .elliptical, "arc_trainer": .elliptical,
+                "remo_ergometro": .rowing, "escaladora": .stairClimbing, "stepper": .stepTraining, "versaclimber": .stairClimbing,
+                "comba": .jumpRope, "boxeo": .boxing, "ergometro_brazos": .handCycling]
+            c.activityType = tipos[act] ?? .mixedCardio
+            if ["correr", "caminar", "bici"].contains(act) { c.locationType = .unknown }
+        }
+        return c
+    }
+    // El iPhone manda la fase actual: el reloj la enseña, vibra al cambiar y empieza la sesión de Salud
+    func aplicarFases(_ f: FasesIPhone?) {
+        guard let f else { if fasesVivo != nil { fasesVivo = nil }; return }
+        conectado = true
+        conectando = nil
+        let antes = fasesVivo
+        fasesVivo = f
+        if antes == nil {
+            ruta = NavigationPath()
+            WKInterfaceDevice.current().play(.start)
+        } else if antes?.id != f.id {
+            WKInterfaceDevice.current().play(f.fase == "fin" ? .success : (f.fase == "work" ? .start : .stop))
+        } else if (antes?.pausa == nil) != (f.pausa == nil) {
+            WKInterfaceDevice.current().play(.click)
+        }
+        // intervalos: no hay entreno de rutina, la sesión de Salud la lleva esto
+        if f.tipo == "intervalos" && f.fase != "fin" && enCurso == nil {
+            if antes == nil || antes?.inicio != f.inicio { ivNombre = f.nombre; ivInicio = Date(timeIntervalSince1970: f.inicio) }
+            if pulsoActivo && !salud.activa && !esDemo { salud.empezar(configuracion(f.clase)) }
+        }
+    }
+    // Pausa, saltar, +1 ronda y «Hecho» (son el mando del iPhone, para todos)
+    func ordenFases(_ c: String) {
+        guard let f = fasesVivo else { return }
+        let iv = f.tipo == "intervalos"
+        var o: [String: Any] = ["t": Date().timeIntervalSince1970, "id": f.id]
+        switch c {
+        case "pausa": o["c"] = iv ? "ivPausa" : "guiPausa"; o["pausa"] = f.pausa == nil
+        case "saltar": o["c"] = iv ? "ivSaltar" : "guiSaltar"
+        case "ronda": o["c"] = "ivRonda"
+        case "hecho": o["c"] = "guiHecho"
+        default: return
+        }
+        conexion.enviar(o)
+        WKInterfaceDevice.current().play(.click)
+    }
+
     // ---------- Lo que llega del iPhone ----------
     func aplicarDatos(_ d: Data, guardar: Bool = true) {
         guard let x = try? JSONDecoder().decode(DatosIPhone.self, from: d) else { return }
@@ -603,10 +687,24 @@ final class Tienda: ObservableObject {
         if String(data: d, encoding: .utf8)?.trimmingCharacters(in: .whitespaces) == "null" {
             // ya no hay entreno en el iPhone (los que el reloj lleva solo siguen)
             if let e = enCurso, e.conIPhone { enCurso = nil }
+            if fasesVivo != nil { fasesVivo = nil; if enCurso == nil && intervalos == nil && salud.activa { salud.terminar(guardar: false, nombre: nil) } }
             return
         }
         guard let v = try? JSONDecoder().decode(VivoIPhone.self, from: d) else { return }
         if let a = v.aviso { conectando = nil; ayunoLocal = nil; aviso = a; WKInterfaceDevice.current().play(.failure); return }
+        // 1.13 · unos intervalos del iPhone terminaron: «guardado» guarda la sesión de Salud del reloj y enseña el resumen
+        if let f = v.fin, v.ivFin == true {
+            if enCurso != nil { return }
+            if f == "guardado" && (fasesVivo != nil || salud.activa) {
+                resumenFin = ResumenFin(nombre: ivNombre, segundos: Int(Date().timeIntervalSince(ivInicio)), kcal: salud.kcal, pulsoMedio: salud.pulsoMedio,
+                                        zonas: zonas != nil ? salud.segZona : nil, res: v.res)
+                var o = datosSalud(); o["c"] = "sesionDatos"; o["inicio"] = ivInicio.timeIntervalSince1970
+                conexion.enviar(o)
+            }
+            if salud.activa { salud.terminar(guardar: f == "guardado", nombre: ivNombre) }
+            fasesVivo = nil
+            return
+        }
         // resumen Premium de una actividad de Mi PandarIA hecha en el reloj (llega después de guardarla en el iPhone)
         if v.fin == nil, let r = v.res {
             if var x = resumenFin, x.espera != nil, x.espera == r.para { x.res = r; x.espera = nil; resumenFin = x }
@@ -622,6 +720,13 @@ final class Tienda: ObservableObject {
             }
             if salud.activa { salud.terminar(guardar: f == "guardado", nombre: enCurso?.rutina.nombre) }
             enCurso = nil
+            fasesVivo = nil
+            return
+        }
+        // intervalos del iPhone (sin rutina): solo la fase
+        if v.ejercicios == nil, let f = v.fases {
+            if let e = enCurso, !e.conIPhone { return }
+            aplicarFases(f)
             return
         }
         guard let ejs = v.ejercicios, let rid = v.rid else { return }
@@ -635,6 +740,7 @@ final class Tienda: ObservableObject {
                       descanso: e.descanso, porTiempo: e.porTiempo)
         })
         let desc = v.descanso.map { (Date(timeIntervalSince1970: $0.fin), $0.total) }
+        defer { aplicarFases(v.fases) }   // 1.13: clase guiada (yoga, pilates, movilidad) encima del entreno
         if let e = enCurso, e.rutina.id == rid {
             e.aplicar(rutina, descanso: desc)
         } else {
@@ -645,7 +751,7 @@ final class Tienda: ObservableObject {
             enCurso = e
             ruta = NavigationPath()
             WKInterfaceDevice.current().play(.start)
-            if pulsoActivo && !salud.activa { salud.empezar() }
+            if pulsoActivo && !salud.activa { salud.empezar(configuracion(v.fases?.clase)) }
         }
     }
 }

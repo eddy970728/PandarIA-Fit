@@ -132,6 +132,14 @@ jobs:
           foto 66-complicaciones-gratis -demo -complicaciones
           foto 67-complicaciones-en -demo -premium -complicaciones -en
           foto 68-inicio-secciones -demo -premium -secciones agua,entreno,mipandaria
+          foto 69-complicaciones-pt -demo -premium -complicaciones -pt
+          foto 70-fases-hiit -demo -fasesHiit
+          foto 71-fases-hiit-descanso-en -demo -fasesHiit -descanso -en
+          foto 72-fases-hiit-pausa-premium -demo -premium -fasesHiit -pausa
+          foto 73-fases-yoga -demo -premium -fasesYoga
+          foto 74-fases-yoga-pt -demo -fasesYoga -pt
+          foto 75-fases-fin -demo -fasesFin
+          foto 76-fases-hiit-aod -demo -fasesHiit -aod
           # reloj pequeño (40/41/42 mm): lo que más se puede cortar
           P=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys

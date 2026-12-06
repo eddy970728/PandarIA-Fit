@@ -7,12 +7,14 @@ import WidgetKit
 struct Entrada: TimelineEntry {
     let date: Date
     let datos: DatosComplicacion
+    var muestra = false        // 1.13: vista previa del selector de complicaciones (icono + nombre)
 }
 
 struct Proveedor: TimelineProvider {
-    func placeholder(in context: Context) -> Entrada { Entrada(date: Date(), datos: .ejemplo) }
+    func placeholder(in context: Context) -> Entrada { Entrada(date: Date(), datos: .ejemplo, muestra: true) }
     func getSnapshot(in context: Context, completion: @escaping (Entrada) -> Void) {
-        completion(Entrada(date: Date(), datos: context.isPreview ? .ejemplo : (LlaveroComplicaciones.leer() ?? .ejemplo)))
+        completion(context.isPreview ? Entrada(date: Date(), datos: .ejemplo, muestra: true)
+                                     : Entrada(date: Date(), datos: LlaveroComplicaciones.leer() ?? .ejemplo))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entrada>) -> Void) {
         let d = LlaveroComplicaciones.leer() ?? DatosComplicacion()
@@ -39,7 +41,7 @@ struct VistaWidget: View {
     let tipo: TipoComp
     let e: Entrada
     var body: some View {
-        VistaComplicacion(tipo: tipo, familia: familiaDe(familia), d0: e.datos, ahora: e.date)
+        VistaComplicacion(tipo: tipo, familia: familiaDe(familia), d0: e.datos, ahora: e.date, muestra: e.muestra)
             .containerBackground(for: .widget) { Color.clear }
             .widgetURL(URL(string: "pandaria://" + tipo.seccion))
     }

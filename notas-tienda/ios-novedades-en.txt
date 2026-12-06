@@ -1,5 +1,6 @@
 PandarIA comes to Apple Watch
 • New Apple Watch app: your routines and today’s plan on your wrist. Mark each set, rest with vibration, live heart rate and calories, and the workout is saved to Health.
+• Intervals (Tabata, HIIT, EMOM and AMRAP), cardio and guided yoga, pilates and mobility classes on the watch too, with the countdown, pause and skip.
 • Also on the watch: water, fasting, today’s calories, Mi PandarIA and your recent workouts.
 • With Premium on the watch: train without your iPhone, heart rate zones, log meals, watch face complications and the full summary when you finish.
 • With Premium, your iPhone workouts are saved to Health as workouts.
