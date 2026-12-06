@@ -103,6 +103,22 @@ jobs:
           foto 38-nutricion-gratis-abajo -demo -ir nutricion -abajo
           ESPERA=3 foto 39-nutricion-deshacer-pt -demo -premium -ir nutricion -deshacerComida -pt
           foto 40-cantidad-abajo -demo -premium -ir nutricion -cantidad -abajo
+          foto 41-mipandaria-gratis -demo -ir mipandaria
+          foto 42-mipandaria-premium -demo -premium -ir mipandaria
+          foto 43-mipandaria-premium-abajo -demo -premium -ir mipandaria -abajo
+          foto 44-mipandaria-gratis-abajo -demo -ir mipandaria -abajo
+          foto 45-mipandaria-cerrada -demo -ir mipandaria -mpCerrada
+          ESPERA=2 foto 46-celebracion -demo -celebrar
+          foto 47-actividad -demo -premium -actividad
+          foto 48-resumen-premium -demo -premium -resumen
+          foto 49-resumen-premium-abajo -demo -premium -resumen -abajo
+          foto 50-resumen-gratis -demo -resumenGratis
+          foto 51-serie-zona -demo -premium -empezar -zona
+          foto 52-controles-zona -demo -premium -empezar -zona -controles
+          ESPERA=3 foto 53-aviso-sin-prueba -demo -empezar -avisoPremium -sinPrueba
+          foto 54-rutina-premium -demo -premium -ir rutina
+          foto 55-mipandaria-en -demo -premium -ir mipandaria -en
+          foto 56-nutricion-gratis-solo-kcal -demo -ir nutricion -abajo
           # reloj pequeño (40/41/42 mm): lo que más se puede cortar
           P=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys
@@ -133,6 +149,9 @@ jobs:
             foto p6-cantidad -demo -premium -ir nutricion -cantidad
             foto p7-descanso-pt -demo -empezar -descanso -pt
             foto p8-ayuno-parado -demo -premium -ir ayuno -sinAyuno -en
+            foto p9-mipandaria -demo -premium -ir mipandaria
+            foto p10-resumen -demo -premium -resumen
+            foto p11-actividad -demo -premium -actividad
           else
             echo "No hay reloj pequeño en este simulador"
           fi

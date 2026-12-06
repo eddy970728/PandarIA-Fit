@@ -36,7 +36,35 @@ final class Bucle: ObservableObject {
     deinit { if let f = fin { NotificationCenter.default.removeObserver(f) } }
 }
 
+// 1.13: animado (Premium y la ficha) o imagen quieta (gratis, y las miniaturas de las listas, que gastan menos batería)
 struct Monigote: View {
+    let id: String
+    var animado = true
+    var body: some View {
+        if animado { MonigoteVideo(id: id) } else { MonigoteQuieto(id: id) }
+    }
+}
+
+struct MonigoteQuieto: View {
+    let id: String
+    private static var cache: [String: UIImage] = [:]
+    private var imagen: UIImage? {
+        if let i = Self.cache[id] { return i }
+        guard let u = Bundle.main.url(forResource: id, withExtension: "jpg", subdirectory: "Anims"), let i = UIImage(contentsOfFile: u.path) else { return nil }
+        Self.cache[id] = i
+        return i
+    }
+    var body: some View {
+        Group {
+            if let i = imagen { Image(uiImage: i).resizable().scaledToFill() }
+            else { Image(systemName: "figure.strengthtraining.traditional").resizable().scaledToFit().padding(8).foregroundStyle(Color.pfNaranja) }
+        }
+        .aspectRatio(1, contentMode: .fit)
+        .background(Color(red: 0.07, green: 0.09, blue: 0.11))
+    }
+}
+
+struct MonigoteVideo: View {
     let id: String
     @StateObject private var b: Bucle
     init(id: String) { self.id = id; _b = StateObject(wrappedValue: Bucle(id)) }

@@ -43,6 +43,7 @@ struct EtiquetaPremium: View {
 
 // Aviso breve cuando un usuario gratis toca algo de Premium (sin ventanas de venta: se va solo en 2,5 s)
 struct AvisoPremium: ViewModifier {
+    @EnvironmentObject var tienda: Tienda
     @Binding var texto: String?
     func body(content: Content) -> some View {
         content.overlay(alignment: .bottom) {
@@ -50,7 +51,10 @@ struct AvisoPremium: ViewModifier {
                 VStack(spacing: 2) {
                     EtiquetaPremium()
                     Text(t).font(.caption2).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-                    Text(L("Se activa en el iPhone", "Turn it on in your iPhone", "Ative no iPhone")).font(.system(size: 10)).foregroundStyle(Color.pfGris)
+                    // 1.13: si aún puede usar la prueba, se ofrece; si ya la usó (o pagó y canceló), se dice cómo se desbloquea
+                    Text(tienda.prueba ? L("Pruébalo 3 días gratis en el iPhone", "Try it free for 3 days on your iPhone", "Experimente 3 dias grátis no iPhone")
+                                       : L("Se desbloquea con PandarIA Premium", "Unlock it with PandarIA Premium", "Desbloqueie com o PandarIA Premium"))
+                        .font(.system(size: 10, weight: .semibold)).foregroundStyle(tienda.prueba ? Color.pfDorado : Color.pfGris).multilineTextAlignment(.center)
                 }
                 .padding(8).frame(maxWidth: .infinity)
                 .background(RoundedRectangle(cornerRadius: 12).fill(Color.pfSuperficie))
@@ -84,6 +88,8 @@ struct ContentView: View {
     @EnvironmentObject var tienda: Tienda
     var body: some View {
         principal
+            // 1.13 · subir de rango en Mi PandarIA: celebración corta encima de todo (también en gratis)
+            .overlay { if let c = tienda.celebracion { CelebracionView(r: c).transition(.opacity) } }
             .alert(tienda.aviso ?? "", isPresented: Binding(get: { tienda.aviso != nil }, set: { if !$0 { tienda.aviso = nil } })) {
                 Button("OK", role: .cancel) { tienda.aviso = nil }
             }
@@ -103,6 +109,10 @@ struct ContentView: View {
         // Con un entreno en marcha, el entreno ocupa la app (sin la X de cerrar: se termina desde Controles)
         if let e = tienda.enCurso {
             EnVivoView(e: e)
+        } else if let i = tienda.intervalos {
+            IntervalosView(s: i)
+        } else if let r = tienda.resumenFin {
+            ResumenView(r: r)
         } else if tienda.conectado {
             NavigationStack(path: $tienda.ruta) { InicioView() }
         } else {
@@ -165,7 +175,7 @@ struct InicioView: View {
             case .agua: AguaView()
             case .ayuno: AyunoView()
             case .nutricion: NutricionView()
-            default: ProximamenteView(seccion: s)
+            case .mipandaria: MiPandariaView()
             }
         }
     }
@@ -198,8 +208,13 @@ struct TarjetaEntreno: View {
                 }
             }
             Spacer(minLength: 0)
-            Image(systemName: "play.fill").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.pfSobreNaranja)
-                .frame(width: 32, height: 32).background(Circle().fill(Color.pfNaranja))
+            if tienda.premium {
+                Image(systemName: "play.fill").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.pfSobreNaranja)
+                    .frame(width: 32, height: 32).background(Circle().fill(Color.pfNaranja))
+            } else {
+                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Color.pfNaranja)
+                    .frame(width: 28, height: 28).background(Circle().fill(Color.pfNaranja.opacity(0.16)))
+            }
         }
         .tarjeta(borde: .pfNaranja.opacity(0.85), grosor: 1.5)
         .accessibilityElement(children: .combine)
@@ -263,6 +278,7 @@ struct EntrenoView: View {
 }
 
 struct FilaRutina: View {
+    @EnvironmentObject var tienda: Tienda
     let r: Rutina
     let destacada: Bool
     var body: some View {
@@ -273,7 +289,7 @@ struct FilaRutina: View {
                     .font(.system(size: 11)).foregroundStyle(Color.pfGris)
             }
             Spacer(minLength: 0)
-            if destacada {
+            if destacada && tienda.premium {
                 Image(systemName: "play.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(Color.pfSobreNaranja)
                     .frame(width: 28, height: 28).background(Circle().fill(Color.pfNaranja))
             } else {
@@ -290,12 +306,13 @@ extension Rutina: Hashable { func hash(into h: inout Hasher) { h.combine(id) } }
 struct RutinaView: View {
     @EnvironmentObject var tienda: Tienda
     let r: Rutina
+    @State private var aviso: String?
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 5) {
                 ForEach(r.ejercicios) { e in
                     HStack(spacing: 8) {
-                        Monigote(id: e.ex).frame(width: 30, height: 30).clipShape(RoundedRectangle(cornerRadius: 7))
+                        Monigote(id: e.ex, animado: false).frame(width: 30, height: 30).clipShape(RoundedRectangle(cornerRadius: 7))
                         VStack(alignment: .leading, spacing: 0) {
                             Text(e.nombre).font(.system(size: 14, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.8)
                             Text(e.porTiempo ? "\(e.series.count) × \(textoTiempo(e.series.first?.reps ?? 0))"
@@ -305,13 +322,23 @@ struct RutinaView: View {
                     }
                     .tarjeta()
                 }
-                Button { tienda.empezar(r) } label: {
-                    Label(L("Empezar", "Start", "Começar"), systemImage: "play.fill").frame(maxWidth: .infinity).fontWeight(.semibold)
-                }
-                .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
-                .padding(.top, 4)
-                if !tienda.premium && !tienda.iphoneCerca {
-                    Text(L("Para empezar desde el reloj, abre PandarIA en el iPhone y tenlo cerca.", "To start from your watch, open PandarIA on your iPhone and keep it nearby.", "Para começar pelo relógio, abra o PandarIA no iPhone e mantenha-o perto."))
+                if tienda.premium {
+                    Button { tienda.empezar(r) } label: {
+                        Label(L("Empezar", "Start", "Começar"), systemImage: "play.fill").frame(maxWidth: .infinity).fontWeight(.semibold)
+                    }
+                    .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
+                    .padding(.top, 4)
+                } else {
+                    // 1.13 (6 dic): empezar desde el reloj es Premium. Gratis empieza en el iPhone y el reloj se abre solo.
+                    Button { aviso = L("Empezar desde el reloj es Premium", "Starting from the watch is Premium", "Começar pelo relógio é Premium") } label: {
+                        HStack(spacing: 6) {
+                            Label(L("Empezar", "Start", "Começar"), systemImage: "play.fill").fontWeight(.semibold).foregroundStyle(Color.pfGris)
+                            Spacer(minLength: 0)
+                            Image(systemName: "lock.fill").font(.system(size: 11)).foregroundStyle(Color.pfDorado)
+                        }
+                    }
+                    .padding(.top, 4)
+                    Label(L("Empieza en el iPhone: el reloj se abre solo", "Start on your iPhone: the watch opens by itself", "Comece no iPhone: o relógio abre sozinho"), systemImage: "iphone.gen3")
                         .font(.system(size: 10)).foregroundStyle(Color.pfGris).multilineTextAlignment(.center).frame(maxWidth: .infinity)
                 }
             }
@@ -319,5 +346,6 @@ struct RutinaView: View {
         }
         .background(Color.pfFondo.ignoresSafeArea())
         .navigationTitle(r.nombre)
+        .avisoPremium($aviso)
     }
 }

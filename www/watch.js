@@ -15,6 +15,19 @@
   const WS = () => (S.settings.watch = Object.assign({envivo: true, abrir: true, pulso: true, aviso10: true, grandes: false,
     sinIphone: false, rutinasReloj: 'plan', zonas: false, comidas: true, secciones: ['entreno','nutricion','agua','ayuno','mipandaria']}, S.settings.watch || {}));
   const prem = () => (typeof premOK === 'function' ? premOK() : false);
+  // 1.13 · zonas de pulso (Premium): encendidas por defecto una vez (antes se guardaba «false» sin poder cambiarlo)
+  function wsMigrar(){ const w = WS(); if (!w.zv){ w.zv = 1; w.zonas = true; } return w; }
+  // Pulso máximo: el tuyo si lo pusiste o la fórmula de Tanaka (2001): 208 − 0,7 × edad.
+  // Con pulso en reposo (el tuyo o el de Salud) las zonas salen por el método de Karvonen (reserva de frecuencia cardíaca).
+  const ZPCT = [0.5, 0.6, 0.7, 0.8, 0.9];
+  function zonasCalc(){
+    const w = WS(), edad = +((S.profile || {}).age) || 30;
+    const auto = Math.round(208 - 0.7 * edad), max = +w.fcMax > 100 ? Math.round(+w.fcMax) : auto;
+    const rSalud = typeof window.PF_pulsoReposo === 'function' ? window.PF_pulsoReposo() : null;
+    const reposo = +w.fcReposo > 25 ? Math.round(+w.fcReposo) : (rSalud || null);
+    const lim = ZPCT.map(p => Math.round(reposo && reposo < max - 20 ? reposo + p * (max - reposo) : p * max));
+    return {max, auto, reposo, rSalud, metodo: reposo && reposo < max - 20 ? 'karvonen' : 'max', lim};
+  }
   const T = (es, en, pt) => (typeof tx === 'function' ? tx(es, en, {pt}) : es);
 
   /* ---------- Lo que se manda al reloj ---------- */
@@ -74,7 +87,7 @@
     const o = {kcal: Math.round(T0.k), p: Math.round(T0.p), c: Math.round(T0.c), g: Math.round(T0.g),
       comidas: MEALS.map(([m, nom]) => { const L = items.filter(e => e.m === m); return {k: m, n: trS(nom), kcal: Math.round(L.reduce((a, e) => a + (+e.k || 0), 0)), num: L.length}; }),
       ahora: typeof mealNow === 'function' ? mealNow() : 'almuerzo', hechos: items.filter(e => e.w).map(e => e.w).slice(-20)};
-    if (prem()){
+    if (prem() && WS().comidas !== false){
       try{ const c = calcNutrition(); if (c && c.kcal) Object.assign(o, {meta: Math.round(c.kcal), metaP: Math.round(c.prot), metaC: Math.round(c.carbs), metaG: Math.round(c.fat)}); }catch(e){}
       // apuntar comidas desde el reloj (Premium): favoritas, recientes y más usadas (unas 30 en total, sin repetir)
       const n = nd(), cuenta = {}; Object.keys(n.diario || {}).filter(d => d >= dayKey(Date.now() - 60 * 864e5)).forEach(d => (n.diario[d] || []).forEach(e => { cuenta[e.fid] = (cuenta[e.fid] || 0) + 1; }));
@@ -130,6 +143,72 @@
     if (el >= (typeof FAST_MIN_H === 'number' ? FAST_MIN_H : 1)){ f.history.push({start: a.start, end, goalH: a.goalH, ok: !a.goalH || el >= a.goalH}); f.history = f.history.slice(-1100); }
     f.active = null; f.deshacer = {a: {start: a.start, goalH: a.goalH}, end, guardado: el >= 1}; marcar(o.id); save(); render.keep = true; render();
   }
+  /* ---------- 1.13 · Mi PandarIA en el reloj (fase 5) ---------- */
+  const mpTx = a => (typeof mpL === 'function' ? mpL(a) : a[0]);
+  function mpConfig(x){
+    const c = Object.assign(intDefaults(), {fmt: 'hiit', sets: 1, setRest: 60, prep: 10}, x.cfg, {ex: x.exOk.slice(0, x.cfg.rounds || 8)});
+    return c;
+  }
+  const exReloj = id => { const ex = getEx(id); return ex ? (ex.custom && ex.like ? ex.like : (ex.base || ex.id)) : id; };
+  function mpFases(x){
+    const c = mpConfig(x);
+    return intPhases(c).map(f => ({t: f.type, s: f.dur, ex: f.ex ? exReloj(f.ex) : null, n: f.ex && getEx(f.ex) ? trS(getEx(f.ex).n) : '', reps: f.emom ? c.emomReps : null}));
+  }
+  function mpReloj(){
+    if (typeof mpCalc !== 'function') return null;
+    const o = {visible: typeof mpVisible === 'function' ? mpVisible() : true, abierta: typeof mpAbierta === 'function' ? mpAbierta() : true};
+    if (!o.visible) return o;
+    if (!o.abierta){ const p = mpProgreso(); o.prog = {ent: p.ent, dias: p.dias}; return o; }
+    if (typeof mpTerminada === 'function' && mpTerminada()){ o.terminada = true; return o; }
+    const C = mpCalc(), R = mpRango(C.total), hoy = dayKey(), d = C.dias[hoy] || {total: 0, P: {}, acts: []}, Tp = mpTemp(hoy);
+    Object.assign(o, {rango: {r: R.r, nivel: R.nivel, txt: R.txt, color: R.color, pct: Math.max(0, Math.min(100, R.pct)), falta: R.falta, sig: R.sigTxt},
+      total: C.total, puntos: d.total || 0, max: MP_PTS.max, racha: C.racha || 0, mejor: C.mejor || 0,
+      temporada: Tp ? {n: mpTx(Tp.n), dias: Math.max(0, mpEntre(hoy, Tp.b))} : null});
+    // las actividades de hoy: gratis ve la suya (segura) con candado; Premium las 2 a su medida y las empieza en el reloj
+    let ex = []; try{ ex = mpExtrasDe(hoy); }catch(e){}
+    o.actividades = ex.map(x => { const a = {k: x.k, n: mpTx(x.n), min: x.min, hecha: (d.acts || []).includes(x.k)}; if (prem()) a.fases = mpFases(x); return a; });
+    // misiones con su progreso (Premium): lo de hoy y los retos de la semana, el mes y la temporada
+    if (prem()){
+      const P = d.P || {};
+      o.hoy = [['entreno', T('Entrenar', 'Work out', 'Treinar'), MP_PTS.entreno], ['agua', T('Meta de agua', 'Water goal', 'Meta de água'), MP_PTS.agua],
+        ['comida', T('Apuntar 2 comidas', 'Log 2 meals', 'Registrar 2 refeições'), MP_PTS.comida], ['extra', T('Actividad extra', 'Extra activity', 'Atividade extra'), MP_PTS.extra],
+        ['ayuno', T('Ayuno cumplido', 'Fast completed', 'Jejum cumprido'), MP_PTS.ayuno], ['checkin', T('¿Cómo llegas hoy?', 'How are you today?', 'Como você chega hoje?'), MP_PTS.checkin],
+        ['contenido', T('Contenido del día', 'Today’s content', 'Conteúdo do dia'), MP_PTS.contenido]]
+        .filter(([k]) => k !== 'ayuno' || C.usaAyuno).map(([k, n, pts]) => ({k, n, pts, ok: (P[k] || 0) > 0}));
+      o.retos = (C.retos || []).map(x => ({id: x.id, tipo: x.tipo, t: mpTx(x.t), v: x.v, meta: x.meta, ok: !!x.ok, bono: x.bono}));
+    }
+    return o;
+  }
+  const puntosHoy = () => { try{ const d = mpCalc().dias[dayKey()]; return d ? (d.total || 0) : 0; }catch(e){ return 0; } };
+  // Actividad de Mi PandarIA hecha en el reloj (Premium): llega con su id y se guarda una vez, como en el iPhone
+  function mpExtraDesdeReloj(o){
+    if (!o || !o.id || yaHecho(o.id) || !prem()) return;
+    const sid = 'w_' + o.id; if (S.sessions.some(x => x.id === sid || x.relojId === o.id)){ marcar(o.id); return; }
+    const x = mpExtrasPosibles().find(e => e.k === o.k); if (!x){ marcar(o.id); return; }
+    const c = mpConfig(x), plan = intPhases(c).filter(f => f.type === 'work').reduce((a, f) => a + f.dur, 0);
+    const start = Math.round((+o.inicio || Date.now() / 1000) * 1000), end = Math.max(start + 1000, Math.round((+o.fin || Date.now() / 1000) * 1000)), work = Math.max(0, Math.round(+o.work || 0));
+    const by = {}; (o.ejercicios || []).forEach(e => { const id = getEx(e.ex) ? e.ex : null; if (id && +e.s > 0) (by[id] = by[id] || []).push({t: 'n', time: Math.round(+e.s), done: true}); });
+    const antes = puntosHoy();
+    const ses = {id: sid, relojId: o.id, reloj: true, routineId: '__int', routineName: 'Mi PandarIA · ' + mpTx(x.n), start, end, intensity: 6,
+      items: Object.entries(by).map(([exId, sets]) => ({exId, note: '', sets})), prs: [], vol: 0, int: {fmt: c.fmt, rounds: null, work}, mp: {k: x.k, day: dayKey(start), ok: work >= plan * 0.8}};
+    S.sessions.push(ses); S.sessions.sort((p, q) => p.end - q.end); marcar(o.id); save(true);
+    try{ checkAch(); }catch(e){}
+    toast(T('Actividad de Mi PandarIA hecha en el Apple Watch', 'Mi PandarIA activity done on Apple Watch', 'Atividade do Mi PandarIA feita no Apple Watch'));
+    try{ render(); }catch(e){}
+    mandarRes({para: o.id, puntos: Math.max(0, puntosHoy() - antes), ok: ses.mp.ok});
+  }
+  // Resumen para el reloj al terminar (Premium): puntos ganados, récords y comparación con la última vez
+  function mandarRes(r){ safe(() => W.enVivo({json: JSON.stringify({res: r})})); }
+  function resumenSesion(ses, ptsAntes){
+    if (!ses || !prem()) return null;
+    const r = {para: 'rutina', puntos: Math.max(0, puntosHoy() - (ptsAntes || 0))};
+    r.prs = (ses.prs || []).slice(0, 6).map(p => { const ex = getEx(p.exId); return {n: ex ? trS(ex.n) : '', kg: +p.kg || 0, reps: +p.reps || 0, s: +p.time || 0}; }).filter(p => p.n);
+    const prev = S.sessions.filter(x => x !== ses && x.routineId && x.routineId === ses.routineId && x.end < ses.start).sort((a, b) => b.end - a.end)[0];
+    let vol = ses.vol; try{ if (vol == null) vol = sessionVolume(ses); }catch(e){}
+    r.comp = {vol: Math.round(vol || 0), min: Math.round((ses.end - ses.start) / 60000)};
+    if (prev){ let v0 = prev.vol; try{ if (v0 == null) v0 = sessionVolume(prev); }catch(e){} r.comp.volAntes = Math.round(v0 || 0); r.comp.minAntes = Math.round((prev.end - prev.start) / 60000); }
+    return r;
+  }
   function contexto(){
     const w = WS(), rs = S.routines.filter(r => !r.archived && r.items && r.items.length);
     let hoy = null; try{ hoy = rutinaHoyPendiente(); }catch(e){}
@@ -137,7 +216,10 @@
       secciones: prem() ? w.secciones : ['entreno','nutricion','agua','ayuno','mipandaria'],
       hoy: hoy ? hoy.id : null, rutinas: rs.slice(0, 40).map(rutinaReloj), resumen: resumen(),
       agua: (() => { try{ return aguaReloj(); }catch(e){ return null; } })(), ayuno: (() => { try{ return ayunoReloj(); }catch(e){ return null; } })(),
-      nutricion: (() => { try{ return nutricionReloj(); }catch(e){ return null; } })()};
+      nutricion: (() => { try{ return nutricionReloj(); }catch(e){ return null; } })(),
+      mipandaria: (() => { try{ return mpReloj(); }catch(e){ return null; } })(),
+      prueba: typeof window.pfPuedePrueba === 'function' ? !!window.pfPuedePrueba() : true,
+      zonas: (() => { const w = wsMigrar(); if (!prem() || !w.zonas) return null; const z = zonasCalc(); return {lim: z.lim, max: z.max}; })()};
   }
   function enVivo(){
     const a = S.active; if (!a || !WS().envivo) return null;
@@ -147,16 +229,20 @@
           series: it.sets.map((s, i) => ({i, kg: +(s.kg ?? s.sk ?? s.tk ?? 0) || 0, reps: t ? (+(s.time ?? s.st ?? s.tt ?? 0) || 0) : (+(s.reps ?? s.sr ?? s.tr ?? 0) || 0), hecha: !!s.done, calent: s.t === 'c'}))}; }),
       descanso: a.rest && a.rest.end > Date.now() ? {fin: a.rest.end / 1000, total: a.rest.total} : null};
   }
-  let ultC = '', ultA = '', tC = null, tA = null, activoAntes = false, inicioAntes = 0;
+  let ultC = '', ultA = '', tC = null, tA = null, activoAntes = false, inicioAntes = 0, ptsAntes = 0, tC0 = 0;
   function pedir(){
     // al terminar: ¿se guardó o se descartó? El reloj guarda su sesión de Salud solo si se guardó
     if (activoAntes && !S.active){ const guardado = S.sessions.some(x => x.start === inicioAntes);
       if (guardado && window.__pfRelojSesion){ const ss = S.sessions.find(x => x.start === inicioAntes); if (ss) ss.reloj = true; }
-      const j = JSON.stringify({fin: guardado ? 'guardado' : 'descartado'}); ultA = j; safe(() => W.enVivo({json: j}));
+      let res = null; if (guardado){ try{ res = resumenSesion(S.sessions.find(x => x.start === inicioAntes), ptsAntes); }catch(e){} }
+      const j = JSON.stringify(res ? {fin: 'guardado', res} : {fin: guardado ? 'guardado' : 'descartado'}); ultA = j; safe(() => W.enVivo({json: j}));
       setTimeout(() => { window.__pfRelojSesion = false; }, 3000); }
+    if (S.active && (!activoAntes || inicioAntes !== S.active.start)) ptsAntes = puntosHoy();
     if (S.active) inicioAntes = S.active.start;
     clearTimeout(tA); tA = setTimeout(() => { const j = JSON.stringify(enVivo()); if (j !== ultA && !(j === 'null' && /"fin"/.test(ultA))){ ultA = j; safe(() => W.enVivo({json: j})); } }, 120);
-    clearTimeout(tC); tC = setTimeout(() => { if (!EST.emparejado) return; const j = JSON.stringify(contexto()); if (j !== ultC){ ultC = j; safe(() => W.contexto({json: j})); } }, 1500);
+    // como mucho 4 s de espera aunque lleguen cambios seguidos (si no, guardados muy seguidos lo retrasaban sin fin)
+    clearTimeout(tC); if (!tC0) tC0 = Date.now();
+    tC = setTimeout(() => { tC0 = 0; if (!EST.emparejado) return; const j = JSON.stringify(contexto()); if (j !== ultC){ ultC = j; safe(() => W.contexto({json: j})); } }, Math.max(0, Math.min(1500, 4000 - (Date.now() - tC0))));
     const ahora = !!S.active;
     if (ahora && !activoAntes && !window.__pfDesdeReloj && WS().abrir && EST.instalada) safe(() => W.abrirReloj({}));
     window.__pfDesdeReloj = false; activoAntes = ahora;
@@ -195,14 +281,15 @@
       case 'sesionReloj': guardarSesionReloj(o.s); break;
       case 'empezar': {
         const r = findR(o.rid); if (!r) break;
-        // Gratis: solo con la app abierta en el iPhone (y el reloj conectado, que es por donde llega la orden)
-        if (!prem() && document.visibilityState !== 'visible'){ safe(() => W.enVivo({json: JSON.stringify({aviso: T('Abre PandarIA en tu iPhone para empezar desde el reloj', 'Open PandarIA on your iPhone to start from your watch', 'Abra o PandarIA no iPhone para começar pelo relógio')})})); ultA = ''; break; }
+        // 1.13 (decidido el 6 dic): empezar desde el reloj es Premium. Gratis empieza en el iPhone y el reloj se abre solo.
+        if (!prem()){ safe(() => W.enVivo({json: JSON.stringify({aviso: T('Empezar desde el reloj es Premium. Empieza en el iPhone y el reloj se abre solo.', 'Starting from the watch is Premium. Start on your iPhone and the watch opens by itself.', 'Começar pelo relógio é Premium. Comece no iPhone e o relógio abre sozinho.')})})); ultA = ''; break; }
         if (a && a.routineId !== o.rid){ ultA = ''; break; }      // ya hay otro entreno: el reloj lo vuelve a recibir
         // Seguridad: si PandarIA tiene que preguntar por una molestia antes de calcular los pesos, se responde en el iPhone
         const dolor = typeof dolorPendiente === 'function' ? (r.items || []).map(i => i.exId).find(dolorPendiente) : null;
         if (dolor){ safe(() => W.enVivo({json: JSON.stringify({aviso: T('PandarIA quiere preguntarte por una molestia: respóndele en el iPhone para empezar', 'PandarIA wants to ask about a discomfort: answer on your iPhone to start', 'O PandarIA quer perguntar sobre um incômodo: responda no iPhone para começar')})})); ultA = ''; break; }
         // Desde el reloj se empieza sin el «¿Cómo llegas hoy?» (es opcional y no se puede contestar en la muñeca)
         window.__pfDesdeReloj = true; (typeof _startWorkout === 'function' ? _startWorkout : A.startWorkout)(o.rid); break; }
+      case 'mpExtraHecho': mpExtraDesdeReloj(o); break;
       case 'agua': aguaDesdeReloj(o); break;
       case 'aguaDeshacer': aguaDeshacerReloj(o); break;
       case 'diaCalor': if (prem() && !!o.on !== !!((nut().waterExtra || {})[dayKey()])) A.wCalor(); break;
@@ -246,7 +333,8 @@
   SCREENS.reloj = () => {
     const w = WS(), pr = prem(), [t1, t2, ic] = estadoTxt();
     const tg = (k, l, d) => `<button class="srow" data-a="relojTog" data-v="${k}"><span class="grow"><div class="b">${l}</div>${d ? `<div class="xs mut">${d}</div>` : ''}</span><span class="toggle ${w[k] ? 'on' : ''}"></span></button>`;
-    const pro = (k, l, d) => `<button class="srow" data-a="${pr ? 'relojPro' : 'pfPay'}" data-v="${k}"><span class="grow"><div class="b">${l}${pr ? '' : ' 🔒'}</div><div class="xs mut">${d}</div></span>${pr ? I('right', 16) : ''}</button>`;
+    // Premium: «Comidas en el reloj» es un interruptor; «Zonas de pulso» abre su ajuste; el resto llega en próximas fases
+    const pro = (k, l, d) => `<button class="srow" data-a="${pr ? 'relojPro' : 'pfPay'}" data-v="${k}"><span class="grow"><div class="b">${l}${pr ? '' : ' 🔒'}</div><div class="xs mut">${d}</div></span>${pr ? (k === 'comidas' ? `<span class="toggle ${w.comidas !== false ? 'on' : ''}"></span>` : k === 'zonas' ? `<span class="xs mut">${wsMigrar().zonas ? T('Sí', 'On', 'Sim') : T('No', 'Off', 'Não')}</span>` + I('right', 16) : I('right', 16)) : ''}</button>`;
     return lhdr('Apple Watch') + `<div class="lbody">
       <div class="card row" style="gap:12px;align-items:center"><span style="font-size:30px">⌚</span><div class="grow"><div class="b">${t1}</div><div class="xs mut">${t2}</div></div>${I(ic, 20)}</div>
       <div class="sec">${T('Con el iPhone', 'With your iPhone', 'Com o iPhone')}</div><div class="card" style="padding:4px 12px">
@@ -265,7 +353,35 @@
   };
   A.reloj = () => { safe(() => W.estado().then(e => { EST = e || EST; if (LAYERS.some(l => l.t === 'reloj')) renderLayers(); })); openLayer('reloj'); };
   A.relojTog = k => { const w = WS(); w[k] = !w[k]; save(); renderLayers(); ultC = ''; pedir(); };
-  A.relojPro = () => toast(T('Muy pronto en el reloj', 'Coming soon to the watch', 'Em breve no relógio'));
+  A.relojPro = k => {
+    if (!prem()) return window.pfPay && pfPay('reloj');
+    if (k === 'comidas'){ const w = WS(); w.comidas = w.comidas === false; save(); renderLayers(); ultC = ''; pedir(); return; }
+    if (k === 'zonas') return openLayer('relojZonas');
+    if (k === 'sinIphone') return toast(T('Ya está activo: si el iPhone no está cerca, el reloj entrena solo y lo sincroniza al volver', 'Already on: if your iPhone isn’t nearby, the watch trains on its own and syncs later', 'Já está ativo: se o iPhone não estiver perto, o relógio treina sozinho e sincroniza depois'));
+    toast(T('Muy pronto en el reloj', 'Coming soon to the watch', 'Em breve no relógio'));
+  };
+  // Zonas de pulso (Premium): encendidas, pulso máximo (Tanaka o el tuyo) y pulso en reposo (Salud o el tuyo)
+  const ZNOM = () => [T('Muy suave', 'Very light', 'Muito leve'), T('Suave', 'Light', 'Leve'), T('Moderada', 'Moderate', 'Moderada'), T('Intensa', 'Hard', 'Intensa'), T('Máxima', 'Maximum', 'Máxima')];
+  const ZCOL = ['#9099A8', '#4AA8FF', '#2FD27A', '#FF7A1A', '#FF5A5A'];
+  SCREENS.relojZonas = () => {
+    const w = wsMigrar(), z = zonasCalc(), N = ZNOM();
+    const filas = z.lim.map((a, i) => `<div class="row" style="gap:10px;padding:7px 0"><span style="width:12px;height:12px;border-radius:4px;background:${ZCOL[i]}"></span><span class="grow"><b>Z${i + 1}</b> · ${N[i]}</span><span class="sm mut">${a}${i < 4 ? '–' + (z.lim[i + 1] - 1) : '+'} ${T('lpm', 'bpm', 'bpm')}</span></div>`).join('');
+    const inp = (k, ph) => `<input class="inp" style="width:90px;text-align:right" inputmode="numeric" placeholder="${ph}" data-in="relojZ" data-k="${k}" value="${+w[k] > 0 ? Math.round(+w[k]) : ''}">`;
+    return lhdr(T('Zonas de pulso', 'Heart rate zones', 'Zonas de frequência cardíaca')) + `<div class="lbody">
+      <div class="card" style="padding:4px 12px"><button class="srow" data-a="relojZTog"><span class="grow"><div class="b">${T('Zonas en el reloj', 'Zones on the watch', 'Zonas no relógio')}</div><div class="xs mut">${T('Color de la zona en el entreno, vibración al cambiar y tiempo en cada zona al terminar', 'Zone color during the workout, a tap when it changes and time in each zone at the end', 'Cor da zona no treino, vibração ao mudar e tempo em cada zona no final')}</div></span><span class="toggle ${w.zonas ? 'on' : ''}"></span></button></div>
+      <div class="sec">${T('Tus pulsaciones', 'Your heart rate', 'Seus batimentos')}</div><div class="card" style="padding:4px 12px">
+        <div class="row" style="gap:8px;padding:8px 0"><span class="grow"><div class="b">${T('Pulso máximo', 'Max heart rate', 'Frequência máxima')}</div><div class="xs mut">${T('Vacío: estimado por tu edad', 'Empty: estimated from your age', 'Vazio: estimada pela sua idade')} (${z.auto})</div></span>${inp('fcMax', String(z.auto))}</div>
+        <div class="row" style="gap:8px;padding:8px 0"><span class="grow"><div class="b">${T('Pulso en reposo', 'Resting heart rate', 'Frequência em repouso')}</div><div class="xs mut">${z.rSalud ? T('Vacío: el de Salud', 'Empty: from Health', 'Vazio: o do Saúde') + ` (${z.rSalud})` : T('Opcional: hace las zonas más personales', 'Optional: makes the zones more personal', 'Opcional: deixa as zonas mais pessoais')}</div></span>${inp('fcReposo', z.rSalud ? String(z.rSalud) : '—')}</div></div>
+      <div class="sec">${T('Tus zonas', 'Your zones', 'Suas zonas')}</div><div class="card" style="padding:4px 12px">${filas}</div>
+      <p class="xs mut" style="line-height:1.5;margin-top:12px">${T('Pulso máximo estimado con la fórmula de Tanaka (2001): 208 − 0,7 × edad. Con pulso en reposo se usa el método de Karvonen (reserva de frecuencia cardíaca). Las zonas son del 50 al 100 % en tramos de 10. Es una estimación: si un médico te dio otras cifras, usa esas.', 'Max heart rate estimated with the Tanaka (2001) formula: 208 − 0.7 × age. With a resting heart rate, the Karvonen method (heart rate reserve) is used. Zones go from 50 to 100 % in steps of 10. It is an estimate: if a doctor gave you other numbers, use those.', 'Frequência máxima estimada com a fórmula de Tanaka (2001): 208 − 0,7 × idade. Com a frequência em repouso usa-se o método de Karvonen (reserva de frequência cardíaca). As zonas vão de 50 a 100 % em faixas de 10. É uma estimativa: se um médico te deu outros números, use esses.')}</p></div>`;
+  };
+  A.relojZTog = () => { const w = wsMigrar(); w.zonas = !w.zonas; save(); renderLayers(); ultC = ''; pedir(); };
+  if (typeof IN === 'object') IN.relojZ = el => {
+    const w = WS(), k = el.dataset.k, v = parseInt(String(el.value).replace(/\D/g, ''), 10);
+    const ok = k === 'fcMax' ? v >= 120 && v <= 230 : v >= 30 && v <= 120;
+    if (!el.value.trim()) delete w[k]; else if (ok) w[k] = v; else return;
+    save(); ultC = ''; pedir(); clearTimeout(IN.relojZ.t); IN.relojZ.t = setTimeout(() => { if (LAYERS.some(l => l.t === 'relojZonas')) renderLayers(); }, 900);
+  };
   // fila «Apple Watch» en Ajustes › Salud, debajo de lo de Salud
   if (SCREENS.hcMenu){ const o = SCREENS.hcMenu, MARCA = '<p class="xs mut" style="line-height:1.5;margin-top:16px">';
     SCREENS.hcMenu = p => { const h = o(p), i = h.lastIndexOf(MARCA); if (i < 0) return h;

@@ -1,5 +1,6 @@
 import Foundation
 import HealthKit
+import WatchKit
 
 // Sesión de entreno del reloj: pulso y calorías en vivo con el sistema de medición de Apple
 // (usa tu edad, peso, sexo y el pulso en tiempo real) y, al terminar, el entreno se guarda en Salud y en Fitness
@@ -13,6 +14,34 @@ final class Salud: NSObject, ObservableObject, HKWorkoutSessionDelegate, HKLiveW
     private var builder: HKLiveWorkoutBuilder?
     private var pulsos: [Double] = []
     var alEmpezar: (() -> Void)?
+
+    // 1.13 · Zonas de pulso (Premium): zona actual, tiempo en cada una y vibración al cambiar (tras 8 s estable)
+    var limites: [Int]?
+    var avisarZona = false
+    @Published var zona = 0                 // 0 = por debajo de Z1
+    @Published var segZona: [Double] = Array(repeating: 0, count: 5)
+    private var ultimaMuestra: Date?
+    private var zonaDesde = Date()
+    private var zonaAvisada = 0
+    func zonaDe(_ p: Int) -> Int {
+        guard let L = limites, L.count == 5, p > 0 else { return 0 }
+        return L.filter { p >= $0 }.count
+    }
+    func procesarPulso(_ v: Double, _ ahora: Date = Date()) {
+        if let u = ultimaMuestra, zona > 0 { segZona[zona - 1] += min(15, max(0, ahora.timeIntervalSince(u))) }
+        ultimaMuestra = ahora
+        let z = zonaDe(Int(v.rounded()))
+        if z != zona { zona = z; zonaDesde = ahora }
+        guard avisarZona, zona > 0 else { return }
+        if zonaAvisada == 0 { zonaAvisada = zona; return }      // la primera zona no vibra
+        if zona != zonaAvisada && ahora.timeIntervalSince(zonaDesde) >= 8 {
+            WKInterfaceDevice.current().play(zona > zonaAvisada ? .directionUp : .directionDown)
+            zonaAvisada = zona
+        }
+    }
+    private func reiniciarZonas() { zona = 0; segZona = Array(repeating: 0, count: 5); ultimaMuestra = nil; zonaAvisada = 0 }
+    // capturas del simulador
+    func demo(pulso p: Int) { pulso = p; zona = zonaDe(p) }
 
     var pulsoMedio: Int { pulsos.isEmpty ? 0 : Int(pulsos.reduce(0, +) / Double(pulsos.count)) }
     var pulsoMax: Int { Int(pulsos.max() ?? 0) }
@@ -34,7 +63,7 @@ final class Salud: NSObject, ObservableObject, HKWorkoutSessionDelegate, HKLiveW
                 let b = s.associatedWorkoutBuilder()
                 b.dataSource = HKLiveWorkoutDataSource(healthStore: self.store, workoutConfiguration: c)
                 s.delegate = self; b.delegate = self
-                self.sesion = s; self.builder = b; self.pulsos = []; self.pulso = 0; self.kcal = 0
+                self.sesion = s; self.builder = b; self.pulsos = []; self.pulso = 0; self.kcal = 0; self.reiniciarZonas()
                 let ahora = Date()
                 s.startActivity(with: ahora)
                 b.beginCollection(withStart: ahora) { _, _ in }
@@ -69,7 +98,7 @@ final class Salud: NSObject, ObservableObject, HKWorkoutSessionDelegate, HKLiveW
         for t in collectedTypes {
             guard let q = t as? HKQuantityType, let st = workoutBuilder.statistics(for: q) else { continue }
             if q == HKQuantityType(.heartRate), let v = st.mostRecentQuantity()?.doubleValue(for: HKUnit.count().unitDivided(by: .minute())) {
-                DispatchQueue.main.async { self.pulso = Int(v.rounded()); self.pulsos.append(v) }
+                DispatchQueue.main.async { self.pulso = Int(v.rounded()); self.pulsos.append(v); self.procesarPulso(v) }
             } else if q == HKQuantityType(.activeEnergyBurned), let v = st.sumQuantity()?.doubleValue(for: .kilocalorie()) {
                 DispatchQueue.main.async { self.kcal = Int(v.rounded()) }
             }

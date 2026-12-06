@@ -71,7 +71,7 @@ struct ListaEjerciciosView: View {
             let i = par.offset, x = par.element
             NavigationLink(value: i) {
                 HStack(spacing: 6) {
-                    Monigote(id: x.ex).frame(width: 28, height: 28).clipShape(RoundedRectangle(cornerRadius: 7))
+                    Monigote(id: x.ex, animado: false).frame(width: 28, height: 28).clipShape(RoundedRectangle(cornerRadius: 7))
                     VStack(alignment: .leading, spacing: 1) {
                         Text(x.nombre).font(.system(size: 14, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.8).foregroundStyle(i == e.ej ? Color.pfNaranja : .white)
                         Text("\(x.series.filter(\.hecha).count) " + L("de", "of", "de") + " \(x.series.count) " + L("series", "sets", "séries"))
@@ -166,16 +166,24 @@ struct SerieView: View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(alignment: .top, spacing: 6) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("\(e.ej + 1)/\(e.totalEjercicios) · " + L("Serie", "Set", "Série") + " \(e.serie + 1)/\(x.series.count)" + (s.calent ? " · " + L("calent.", "warm-up", "aquec.") : ""))
-                        .font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+                    HStack(spacing: 4) {
+                        Text("\(e.ej + 1)/\(e.totalEjercicios) · " + L("Serie", "Set", "Série") + " \(e.serie + 1)/\(x.series.count)" + (s.calent ? " · " + L("calent.", "warm-up", "aquec.") : ""))
+                            .font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+                        if tienda.premium && tienda.zonas != nil { ZonaPulso(salud: tienda.salud).font(.system(size: 10)) }
+                    }
                     Text(x.nombre).font(.headline).lineLimit(2).minimumScaleFactor(0.7)
                 }
                 Spacer(minLength: 0)
-                Monigote(id: x.ex)
+                // 1.13: gratis ve la imagen quieta; la animación y la técnica a pantalla completa son Premium
+                Monigote(id: x.ex, animado: e.premium)
                     .frame(width: 40, height: 40)
                     .clipShape(RoundedRectangle(cornerRadius: 9))
-                    .overlay(RoundedRectangle(cornerRadius: 9).stroke(Color.white.opacity(0.25), lineWidth: 0.5))
-                    .onTapGesture { e.verFicha = true }
+                    .overlay(RoundedRectangle(cornerRadius: 9).stroke(e.premium ? Color.white.opacity(0.25) : Color.pfDorado.opacity(0.5), lineWidth: 0.5))
+                    .overlay(alignment: .bottomTrailing) { if !e.premium { Image(systemName: "lock.fill").font(.system(size: 8)).foregroundStyle(Color.pfDorado).padding(2) } }
+                    .onTapGesture {
+                        if e.premium { e.verFicha = true }
+                        else { aviso = L("La animación y la técnica a pantalla completa son Premium", "The animation and full-screen technique are Premium", "A animação e a técnica em tela cheia são Premium") }
+                    }
                     .accessibilityLabel(L("Ver cómo se hace", "See how to do it", "Ver como fazer"))
                     .id(x.ex)
             }
@@ -379,10 +387,11 @@ struct CorregirSerieView: View {
 struct PulsoLinea: View {
     @ObservedObject var salud: Salud
     var body: some View {
-        if salud.activa && salud.pulso > 0 {
+        // 1.13: con zonas (Premium) el pulso sale con el color y el nombre de su zona
+        if (salud.activa && salud.pulso > 0) || ProcessInfo.processInfo.arguments.contains("-zona") {
             HStack(spacing: 4) {
-                Image(systemName: "heart.fill").foregroundStyle(.red)
-                Text("\(salud.pulso) " + L("lpm", "bpm", "bpm") + " · \(numero(salud.kcal)) kcal").foregroundStyle(Color.pfGris)
+                ZonaPulso(salud: salud, conNombre: true)
+                Text("· \(numero(salud.kcal)) kcal").foregroundStyle(Color.pfGris)
             }
             .font(.system(size: 11))
         }

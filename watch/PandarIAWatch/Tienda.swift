@@ -1,5 +1,6 @@
 import SwiftUI
 import WatchKit
+import HealthKit
 
 // Estado de la app del reloj. Paso 1: datos de demostración; en el siguiente paso llegan del iPhone.
 final class Tienda: ObservableObject {
@@ -42,6 +43,26 @@ final class Tienda: ObservableObject {
     @Published var planLocal: String? { didSet { guardarOps() } }
     @Published var calorLocal: Bool? { didSet { guardarOps() } }
     @Published var ultimaComida: Op?       // para «Deshacer» unos segundos después de apuntar
+
+    // 1.13 · Mi PandarIA, zonas de pulso, resumen al terminar y aviso del candado
+    @Published var mp: MPIPhone?
+    @Published var prueba = true                 // ¿ofrecer «Pruébalo 3 días gratis»?
+    @Published var zonas: ZonasIPhone? { didSet { salud.limites = zonas?.lim; salud.avisarZona = premium && zonas != nil } }
+    @Published var celebracion: MPIPhone.Rango?  // al subir de rango
+    @Published var resumenFin: ResumenFin?
+    @Published var intervalos: SesionIntervalos? // actividad de Mi PandarIA hecha en el reloj (Premium)
+    struct ResumenFin: Equatable {
+        var nombre: String
+        var segundos: Int
+        var series: Int? = nil        // entreno de rutina
+        var trabajo: Int? = nil       // actividad de Mi PandarIA: segundos de trabajo
+        var kcal: Int
+        var pulsoMedio: Int
+        var zonas: [Double]? = nil    // Premium con zonas
+        var res: ResIPhone? = nil     // lo que manda el iPhone al guardar (Premium)
+        var espera: String? = nil     // de quién esperamos ese resumen («rutina» o el id de la actividad)
+        var t = Date()
+    }
     private var planLocalT = Date.distantPast, calorLocalT = Date.distantPast
     func nuevoId(_ p: String) -> String { p + String(UUID().uuidString.prefix(10)) }
 
@@ -74,6 +95,14 @@ final class Tienda: ObservableObject {
         if !args.contains("-demo") { cargarOps() }
         // las rutinas del último contacto con el iPhone se guardan: así Premium puede entrenar sin el iPhone cerca
         if !args.contains("-demo"), let d = UserDefaults.standard.data(forKey: "datos") { aplicarDatos(d, guardar: false) }
+        if esDemo && args.contains("-celebrar"), let r = mp?.rango { celebracion = MPIPhone.Rango(r: r.r, nivel: r.nivel + 1, txt: r.sig, color: r.color, pct: 0, falta: 0, sig: "") }
+        if esDemo && args.contains("-actividad"), let a = mp?.actividades?.first { empezarActividad(a) }
+        if esDemo && (args.contains("-resumen") || args.contains("-resumenGratis")) {
+            resumenFin = ResumenFin(nombre: hoy?.nombre ?? "Cuerpo completo A", segundos: 52 * 60 + 14, series: 18, kcal: 312, pulsoMedio: 128,
+                                    zonas: premium ? [180, 640, 1020, 960, 330] : nil,
+                                    res: premium ? ResIPhone(para: "rutina", puntos: 40, ok: true, prs: [.init(n: L("Press de banca", "Bench press", "Supino"), kg: 62.5, reps: 8, s: 0), .init(n: L("Sentadilla", "Squat", "Agachamento"), kg: 80, reps: 6, s: 0)],
+                                                             comp: .init(vol: 4250, min: 52, volAntes: 3930, minAntes: 55)) : nil)
+        }
         if let i = args.firstIndex(of: "-ir"), i + 1 < args.count {
             let a = args[i + 1]
             if let sec = Seccion(rawValue: a) { ruta.append(sec) }
@@ -96,6 +125,7 @@ final class Tienda: ObservableObject {
                 if args.contains("-crono") { e.empezarCrono() }
                 if args.contains("-terminar") { e.preguntarFin = true }
                 if args.contains("-lista") { self.paginaDemo = 2 }
+                if args.contains("-controles") { self.paginaDemo = 0 }
                 if args.contains("-hecha") || args.contains("-descanso") { e.serieHecha() }
                 if args.contains("-descanso") { e.empezarDescanso() }
                 if args.contains("-ficha") { e.verFicha = true }
@@ -140,6 +170,27 @@ final class Tienda: ObservableObject {
             .init(k: "desayuno", n: L("Desayuno", "Breakfast", "Café da manhã"), kcal: 420, num: 3), .init(k: "almuerzo", n: L("Almuerzo", "Lunch", "Almoço"), kcal: 690, num: 4),
             .init(k: "merienda", n: L("Merienda", "Afternoon snack", "Lanche da tarde"), kcal: 130, num: 1), .init(k: "cena", n: L("Cena", "Dinner", "Jantar"), kcal: 0, num: 0),
             .init(k: "snack", n: L("Snacks", "Snacks", "Lanches"), kcal: 0, num: 0)]
+        // Mi PandarIA, zonas y prueba (capturas)
+        var fasesCore: [MPIPhone.Fase] = [MPIPhone.Fase(t: "prep", s: 10, ex: nil, n: "", reps: nil)]
+        let exsCore: [(String, String)] = [("plancha", L("Plancha", "Plank", "Prancha")), ("dead_bug", "Dead bug"), ("bird_dog", "Bird dog")]
+        for i in 0..<6 {
+            fasesCore.append(MPIPhone.Fase(t: "work", s: 40, ex: exsCore[i % 3].0, n: exsCore[i % 3].1, reps: nil))
+            if i < 5 { fasesCore.append(MPIPhone.Fase(t: "rest", s: 20, ex: nil, n: "", reps: nil)) }
+        }
+        var acts: [MPIPhone.Actividad] = [.init(k: "core", n: L("Core exprés", "Express core", "Core expresso"), min: 6, hecha: false, fases: premium ? fasesCore : nil)]
+        if premium { acts.append(.init(k: "movilidad", n: L("Movilidad completa", "Full mobility", "Mobilidade completa"), min: 7, hecha: true, fases: fasesCore)) }
+        mp = MPIPhone(visible: !args.contains("-mpOculta"), abierta: !args.contains("-mpCerrada"), prog: .init(ent: 2, dias: 5), terminada: nil,
+                      rango: .init(r: 1, nivel: 1, txt: L("Explorador II", "Explorer II", "Explorador II"), color: "#3ecf8e", pct: 64, falta: 214, sig: L("Explorador III", "Explorer III", "Explorador III")),
+                      total: 1186, puntos: 85, max: 150, racha: 5, mejor: 9, temporada: .init(n: L("Temporada 0", "Season 0", "Temporada 0"), dias: 56), actividades: acts,
+                      hoy: premium ? [.init(k: "entreno", n: L("Entrenar", "Work out", "Treinar"), pts: 40, ok: true), .init(k: "agua", n: L("Meta de agua", "Water goal", "Meta de água"), pts: 10, ok: false),
+                                      .init(k: "comida", n: L("Apuntar 2 comidas", "Log 2 meals", "Registrar 2 refeições"), pts: 10, ok: true), .init(k: "extra", n: L("Actividad extra", "Extra activity", "Atividade extra"), pts: 15, ok: true),
+                                      .init(k: "checkin", n: L("¿Cómo llegas hoy?", "How are you today?", "Como você chega hoje?"), pts: 5, ok: true)] : nil,
+                      retos: premium ? [.init(id: "sem", tipo: "semana", t: L("3 entrenos", "3 workouts", "3 treinos"), v: 2, meta: 3, ok: false, bono: 20),
+                                        .init(id: "mes", tipo: "mes", t: L("Días con tu meta de agua", "Days with your water goal", "Dias com sua meta de água"), v: 4, meta: 15, ok: false, bono: 30),
+                                        .init(id: "tem", tipo: "temporada", t: L("20 entrenos en la temporada", "20 workouts this season", "20 treinos na temporada"), v: 7, meta: 20, ok: false, bono: 50)] : nil)
+        prueba = !args.contains("-sinPrueba")
+        zonas = premium ? ZonasIPhone(lim: [94, 113, 132, 150, 169], max: 188) : nil
+        if args.contains("-zona") { salud.demo(pulso: 141) }
         nutri = NutriIPhone(kcal: 1240, p: 86, c: 132, g: 41, comidas: comidas, ahora: "merienda", hechos: [],
                             meta: premium ? 2100 : nil, metaP: premium ? 150 : nil, metaC: premium ? 230 : nil, metaG: premium ? 65 : nil,
                             alimentos: premium ? alim : nil, fav: premium ? ["09040", "01123"] : nil, rec: premium ? ["08121", "05062", "09040"] : nil, mas: premium ? ["20044", "01256", "01123"] : nil)
@@ -164,7 +215,13 @@ final class Tienda: ObservableObject {
             guard let ini = ayunoInicio else { return L("Sin ayuno en curso", "No fast in progress", "Sem jejum em curso") + (ayuno.map { " · " + $0.planN } ?? "") }
             let s = Int(Date().timeIntervalSince(ini)), h = ayunoMetaH
             return String(format: "%d:%02d", s / 3600, (s % 3600) / 60) + (h > 0 ? " " + L("de", "of", "de") + " \(decimal(h)) h" : " h")
-        case .mipandaria: return "\(resumen.puntos) " + L("de", "of", "de") + " \(resumen.puntosObjetivo) " + L("puntos", "points", "pontos") + " · " + L("racha", "streak", "sequência") + " \(resumen.racha)"
+        case .mipandaria:
+            if let m = mp {
+                if !m.visible { return L("Oculta en el iPhone", "Hidden on iPhone", "Oculta no iPhone") }
+                if !m.abierta { return L("Se abre con 3 entrenos", "Opens after 3 workouts", "Abre com 3 treinos") }
+                if let r = m.rango { return r.txt + " · \(m.puntos ?? 0)/\(m.max ?? 150) " + L("puntos", "points", "pontos") }
+            }
+            return "\(resumen.puntos) " + L("de", "of", "de") + " \(resumen.puntosObjetivo) " + L("puntos", "points", "pontos") + " · " + L("racha", "streak", "sequência") + " \(resumen.racha)"
         }
     }
 
@@ -330,6 +387,8 @@ final class Tienda: ObservableObject {
     // Empezar desde el reloj. Con el iPhone al alcance, lo empieza el iPhone y lo devuelve en vivo (gratis: solo con la app
     // abierta en el iPhone). Si el iPhone no está o no contesta en 6 s: Premium entrena solo con el reloj; gratis, un aviso.
     func empezar(_ r: Rutina) {
+        // 1.13 (6 dic): empezar desde el reloj es Premium; gratis empieza en el iPhone y el reloj se abre solo
+        guard premium else { WKInterfaceDevice.current().play(.failure); return }
         if esDemo { enCurso = EntrenoEnCurso(rutina: r, premium: premium); WKInterfaceDevice.current().play(.start); return }
         WKInterfaceDevice.current().play(.click)
         if conexion.alcanzable {
@@ -358,6 +417,7 @@ final class Tienda: ObservableObject {
         e.alTerminarLocal = { [weak self, weak e] modo in
             guard let self, let e else { return }
             let guardar = modo != "descartar"
+            if guardar { self.resumenFin = self.resumenDe(e, espera: nil) }
             if self.salud.activa { self.salud.terminar(guardar: guardar, nombre: e.rutina.nombre) }
             if guardar { self.guardarLocal(e, actualizar: modo == "actualizar") }
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { if self.enCurso === e { self.enCurso = nil } }
@@ -394,6 +454,54 @@ final class Tienda: ObservableObject {
 
     var esDemo: Bool { ProcessInfo.processInfo.arguments.contains("-demo") }
 
+    // ---------- 1.13 · Resumen al terminar ----------
+    // Gratis: tiempo, series y calorías. Premium además: zonas, puntos ganados, récords y comparación (del iPhone).
+    func resumenDe(_ e: EntrenoEnCurso, espera: String?) -> ResumenFin {
+        ResumenFin(nombre: e.rutina.nombre, segundos: Int(Date().timeIntervalSince(e.inicio)), series: e.seriesHechas, kcal: salud.kcal,
+                   pulsoMedio: salud.pulsoMedio, zonas: premium && zonas != nil ? salud.segZona : nil, espera: espera)
+    }
+
+    // ---------- 1.13 · Mi PandarIA: celebración al subir de rango (una vez por rango y nivel) ----------
+    private func comprobarRango(_ r: MPIPhone.Rango) {
+        let v = r.r * 10 + r.nivel, d = UserDefaults.standard
+        if d.object(forKey: "mpRango") != nil, v > d.integer(forKey: "mpRango") {
+            celebracion = r
+            WKInterfaceDevice.current().play(.success)
+        }
+        d.set(v, forKey: "mpRango")
+    }
+
+    // ---------- 1.13 · Actividades de Mi PandarIA hechas en el reloj (Premium) ----------
+    func empezarActividad(_ a: MPIPhone.Actividad) {
+        guard premium, let f = a.fases, !f.isEmpty, enCurso == nil, intervalos == nil else { return }
+        let s = SesionIntervalos(act: a, fases: f, premium: premium)
+        s.alTerminar = { [weak self, weak s] guardar in
+            guard let self, let s else { return }
+            let nombre = "Mi PandarIA · " + a.n
+            if guardar {
+                let id = self.nuevoId("mp")
+                self.resumenFin = ResumenFin(nombre: nombre, segundos: Int(Date().timeIntervalSince(s.inicio)), trabajo: Int(s.trabajo), kcal: self.salud.kcal,
+                                             pulsoMedio: self.salud.pulsoMedio, zonas: self.zonas != nil ? self.salud.segZona : nil, espera: id)
+                let ejs: [[String: Any]] = s.porEjercicio.map { ["ex": $0.key, "s": Int($0.value.rounded())] }
+                self.conexion.enviar(["c": "mpExtraHecho", "k": a.k, "id": id, "inicio": s.inicio.timeIntervalSince1970,
+                                      "fin": Date().timeIntervalSince1970, "work": Int(s.trabajo.rounded()), "ejercicios": ejs])
+                if var m = self.mp, let i = m.actividades?.firstIndex(where: { $0.k == a.k }) { m.actividades?[i].hecha = true; self.mp = m }
+            }
+            if self.salud.activa { self.salud.terminar(guardar: guardar, nombre: nombre) }
+            self.intervalos = nil
+        }
+        intervalos = s
+        ruta = NavigationPath()
+        WKInterfaceDevice.current().play(.start)
+        if pulsoActivo && !salud.activa && !esDemo {
+            let c = HKWorkoutConfiguration()
+            let tipos: [String: HKWorkoutActivityType] = ["yoga": .yoga, "movilidad": .flexibility, "estira": .flexibility, "core": .coreTraining]
+            c.activityType = tipos[a.k] ?? .highIntensityIntervalTraining
+            c.locationType = .indoor
+            salud.empezar(c)
+        }
+    }
+
     // ---------- Lo que llega del iPhone ----------
     func aplicarDatos(_ d: Data, guardar: Bool = true) {
         guard let x = try? JSONDecoder().decode(DatosIPhone.self, from: d) else { return }
@@ -413,6 +521,10 @@ final class Tienda: ObservableObject {
         agua = x.agua
         ayuno = x.ayuno
         nutri = x.nutricion
+        mp = x.mipandaria
+        prueba = x.prueba ?? true
+        zonas = x.premium ? x.zonas : nil
+        if guardar, let r = x.mipandaria?.rango { comprobarRango(r) }
         conciliar(vivo: guardar)
         resumen = Resumen(kcalQuedan: r.kcalQuedan, kcalHoy: r.kcalHoy, agua: r.agua, aguaObjetivo: r.aguaObjetivo,
                           ayunoInicio: r.ayunoInicio.map { Date(timeIntervalSince1970: $0) }, ayunoHoras: r.ayunoHoras,
@@ -427,8 +539,14 @@ final class Tienda: ObservableObject {
         }
         guard let v = try? JSONDecoder().decode(VivoIPhone.self, from: d) else { return }
         if let a = v.aviso { conectando = nil; ayunoLocal = nil; aviso = a; WKInterfaceDevice.current().play(.failure); return }
+        // resumen Premium de una actividad de Mi PandarIA hecha en el reloj (llega después de guardarla en el iPhone)
+        if v.fin == nil, let r = v.res {
+            if var x = resumenFin, x.espera != nil, x.espera == r.para { x.res = r; x.espera = nil; resumenFin = x }
+            return
+        }
         if let f = v.fin {
             if let e = enCurso, !e.conIPhone { return }
+            if f == "guardado", let e = enCurso { var x = resumenDe(e, espera: nil); x.res = v.res; resumenFin = x }
             if salud.activa { salud.terminar(guardar: f == "guardado", nombre: enCurso?.rutina.nombre) }
             enCurso = nil
             return

@@ -25,6 +25,11 @@
   let NPQ = Promise.resolve();
   const npCall = fn => { const r = NPQ.then(() => fn()); NPQ = r.catch(() => {}); return r; };
   const saveSub = () => { try{ localStorage.setItem(LSS, JSON.stringify(SUB)); }catch(e){} };
+  // 1.13 · prueba de 3 días: Apple y Google solo la dan a quien nunca tuvo una suscripción ni una prueba de la app
+  const huboSub = () => { try{ return localStorage.getItem('pf-hubo-sub') === '1'; }catch(e){ return false; } };
+  const huboSubMarcar = () => { try{ localStorage.setItem('pf-hubo-sub', '1'); }catch(e){} };
+  if (SUB && SUB.active) huboSubMarcar();
+  window.pfPuedePrueba = () => { if (huboSub()) return false; const P = PRODS && Object.values(PRODS); return P && P.length ? P.some(x => x.trial) : true; };
   // 1.1: la suscripción comprobada vale 7 días sin conexión. Después hay que volver a comprobarla con Google Play.
   // Si la fecha del teléfono va hacia atrás respecto a la última comprobación, también se pide comprobar.
   const SUB_DAYS = 7;
@@ -35,6 +40,8 @@
     try{
       const r = await npCall(() => NP.getPurchases({productType:'subs'}));
       const p = (r.purchases || []).find(x => IOS ? iosActiva(x) : (x.productIdentifier === SUB_ID && String(x.purchaseState) === '1'));
+      // 1.13: ¿ya tuvo una suscripción o una prueba alguna vez? (en iPhone llegan también las caducadas) → sin «3 días gratis»
+      if (p || (r.purchases || []).some(x => IOS ? Object.values(IOS_IDS).includes(x.productIdentifier) : x.productIdentifier === SUB_ID)) huboSubMarcar();
       const was = subOk();
       SUB = {active: !!p, at: Date.now()}; saveSub();
       if (was !== subOk() && typeof render === 'function'){ render.keep = true; render(); if (LAYERS.length) refreshTop(); if (typeof scheduleNotifs === 'function') scheduleNotifs(); }

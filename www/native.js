@@ -921,6 +921,7 @@
   // 1.12: en iPhone también se leen los entrenos de Salud (Apple Watch, Strava, Mi Fitness…). En Android, más adelante (pide otra declaración en Play)
   const HC_READ_WK = IOS ? [...HC_READ, 'workouts'] : HC_READ;
   const HD = {available: null, reason: '', steps: null, steps7: null, weight: null, weightAt: 0, hr: null, hrKind: '', sleep: null, hrv: null, lastSync: 0};
+  window.PF_pulsoReposo = () => (HD.hrKind === 'en reposo' && +HD.hr > 25 ? Math.round(HD.hr) : null);   // 1.13: zonas de pulso del reloj (Karvonen)
   const isPrem = () => typeof isPremium === 'function' ? isPremium() : true;
   async function hcAvail(){ try{ const r = await HC.isAvailable(); HD.available = !!r.available; HD.reason = r.reason || ''; }catch(e){ HD.available = false; } return HD.available; }
   // 1.11.1 · Aviso destacado (política de Health Connect de Google Play): antes del diálogo del sistema, cada dato que la app lee

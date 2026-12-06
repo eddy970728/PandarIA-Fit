@@ -1,5 +1,5 @@
 // PandarIA Fit · rama apple-watch · Graba la animación de cada ejercicio (el mismo monigote del iPhone) en vídeos
-// pequeños para el reloj: watch/PandarIAWatch/Anims/<id>.mp4 (240×240, H.264, en bucle) + anims.json con los datos.
+// pequeños para el reloj: watch/PandarIAWatch/Anims/<id>.mp4 (240×240, H.264, en bucle) + <id>.jpg (imagen quieta, 180×180) + anims.json.
 // Uso: node scripts/watch-anims.mjs [id1,id2,...]   (necesita Chrome y ffmpeg; se ejecuta a mano cuando cambian las animaciones)
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)(process.env.PW || 'playwright');
 import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process';
@@ -49,6 +49,9 @@ for (const id of ids) {
     await caja.screenshot({ path: `${tmp}/${String(i).padStart(3, '0')}.png` });
   }
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-framerate', String(FPS), '-i', `${tmp}/%03d.png`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '30', '-preset', 'veryfast', '-movflags', '+faststart', path.join(OUT, id + '.mp4')]);
+  // 1.13: imagen quieta (gratis) del momento más reconocible, hacia el 42 % del vídeo: Anims/<id>.jpg
+  { const pngs = fs.readdirSync(tmp).filter(f => f.endsWith('.png')).sort(), q = pngs[Math.floor(pngs.length * 0.42)] || pngs[0];
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(tmp, q), '-vf', 'scale=180:180', '-q:v', '5', path.join(OUT, id + '.jpg')]); }
   datos[id] = { s: +(dur / 1000).toFixed(2) };
   if (++n % 25 === 0) console.log(n, '/', ids.length, Math.round((Date.now() - t0) / 1000) + ' s');
 }

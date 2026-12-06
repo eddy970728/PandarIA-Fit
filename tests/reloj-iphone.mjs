@@ -68,11 +68,10 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   ok('Al descartar, el reloj recibe «descartado» (no guarda nada en Salud)', R.vivo.some(x => x && x.fin === 'descartado'), JSON.stringify(R.vivo.slice(-2)));
   Object.defineProperty(w.document, 'visibilityState', {get: () => 'hidden', configurable: true});
   await ord({c: 'empezar', rid});
-  ok('Gratis con el iPhone en segundo plano: no empieza desde el reloj y avisa', w.eval('!S.active') && R.vivo.some(x => x && /iPhone/.test(x.aviso || '')), JSON.stringify(R.vivo.slice(-3)));
+  ok('Gratis con el iPhone en segundo plano: no empieza desde el reloj y avisa', w.eval('!S.active') && R.vivo.some(x => x && /Premium/.test(x.aviso || '')), JSON.stringify(R.vivo.slice(-3)));
   Object.defineProperty(w.document, 'visibilityState', {get: () => 'visible', configurable: true});
-  w.eval('S.settings.checkin=true'); const antes = R.abrir; await ord({c: 'empezar', rid});
-  ok('Desde el reloj se empieza sin el «¿Cómo llegas hoy?» del iPhone', !/Cómo llegas hoy/.test(w.document.getElementById('modals').textContent), w.document.getElementById('modals').textContent.slice(0, 120));
-  ok('Gratis con la app abierta: empieza desde el reloj (sin volver a abrir el reloj)', w.eval('!!S.active') && R.abrir === antes, 'abrir ' + antes + '→' + R.abrir);
+  const nAv = R.vivo.length; await ord({c: 'empezar', rid});
+  ok('1.13 · Gratis: tampoco empieza desde el reloj con la app abierta (empieza en el iPhone y el reloj se abre solo)', w.eval('!S.active') && R.vivo.slice(nAv).some(x => x && /iPhone/.test(x.aviso || '')));
   // Ajustes
   w.eval('A.hcMenu ? A.hcMenu() : openLayer("hcMenu")'); await espera(300);
   ok('Ajustes › Salud tiene la fila «Apple Watch»', /Apple Watch/.test(w.document.getElementById('layers').textContent));
@@ -82,6 +81,17 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   ok('Pantalla Apple Watch: lo Premium con candado', (t.match(/🔒/g) || []).length >= 5);
   w.eval(`A.relojTog('grandes')`); await espera(1800);
   ok('Cambiar un ajuste lo manda al reloj', R.ctx[R.ctx.length - 1].numerosGrandes === true);
+  // 1.13 · aviso del candado y lo que no llega en gratis
+  try{ w.eval(leer('www/premium.js')); }catch(e){ errs.push('premium.js ' + e.message); }
+  w.eval(`S.settings.lang='es'; save();`); await espera(4200);
+  const cg = R.ctx[R.ctx.length - 1];
+  ok('Gratis: el reloj sabe que puede ofrecer la prueba de 3 días', cg.prueba === true);
+  ok('Gratis: sin zonas de pulso en el reloj', cg.zonas === null);
+  w.eval(`localStorage.setItem('pf-hubo-sub','1'); S.settings.lang='es'; save();`); await espera(4200);
+  ok('Si ya tuvo una suscripción o una prueba, el reloj ya no ofrece los 3 días gratis', R.ctx[R.ctx.length - 1].prueba === false);
+  w.eval(`localStorage.removeItem('pf-hubo-sub')`);
+  await ord({c: 'mpExtraHecho', k: 'core', id: 'mpx-free', inicio: Date.now() / 1000 - 400, fin: Date.now() / 1000, work: 240, ejercicios: [{ex: 'plancha', s: 120}]});
+  ok('Gratis: una actividad de Mi PandarIA del reloj no se guarda (es Premium)', !w.eval(`S.sessions.some(x=>x.relojId==='mpx-free')`));
   ok('Sin errores de JavaScript (iPhone gratis)', !errs.length, errs.join(' | ')); }
 
 // 2) Premium: editar desde el reloj y empezar con el iPhone en segundo plano
@@ -90,6 +100,7 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   Object.defineProperty(w.document, 'visibilityState', {get: () => 'hidden', configurable: true});
   await ord({c: 'empezar', rid});
   ok('Premium: empieza desde el reloj aunque el iPhone esté en segundo plano', w.eval('!!S.active') && R.abrir === 0);
+  ok('Desde el reloj se empieza sin el «¿Cómo llegas hoy?» del iPhone', !/Cómo llegas hoy/.test(w.document.getElementById('modals').textContent), w.document.getElementById('modals').textContent.slice(0, 120));
   const v = ult(), e = v.ejercicios.find(x => !x.porTiempo), s = e.series.find(x => !x.calent);
   await ord({c: 'hecha', uid: e.id, i: s.i, kg: 42.5, reps: 7});
   ok('Premium: kilos y repeticiones del reloj se guardan', w.eval(`(()=>{ const x=S.active.items.find(y=>y.uid==='${e.id}'); const q=x.sets[${s.i}]; return q.done && q.reps===7 && (getEx(x.exId).mode!=='p' || q.kg===42.5); })()`));
@@ -102,7 +113,46 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   ok('El reloj avisa de su sesión de Salud: el iPhone no escribirá calorías estimadas', w.eval('window.__pfRelojSesion === true && S.active.reloj === true'));
   w.eval(`S.active.items.forEach(it=>it.sets.forEach(s=>{ s.done=true; if(s.reps==null) s.reps=s.sr||8; if(s.time==null) s.time=s.st||30; if(s.kg==null) s.kg=s.sk||0; })); finishWorkout('normal'); LAYERS.length=0; MODALS.length=0; renderLayers(); renderModals();`); await espera(600);
   ok('Al guardar el entreno, el reloj recibe «guardado» (guarda su sesión en Salud)', R.vivo.some(x => x && x.fin === 'guardado'), JSON.stringify(R.vivo.slice(-2)));
+  const fin = R.vivo.find(x => x && x.fin === 'guardado');
+  ok('Premium: con «guardado» llega el resumen (puntos ganados, récords y comparación)', fin && fin.res && typeof fin.res.puntos === 'number' && Array.isArray(fin.res.prs) && fin.res.comp && fin.res.comp.min >= 0, JSON.stringify(fin && fin.res).slice(0, 200));
+  // zonas de pulso: Tanaka (2001) por la edad y Karvonen con pulso en reposo
+  const z0 = R.ctx[R.ctx.length - 1].zonas;
+  ok('Premium: zonas de pulso por la edad (Tanaka: 208 − 0,7 × 29 = 188; Z1 desde el 50 %)', z0 && z0.max === 188 && z0.lim.length === 5 && z0.lim[0] === 94 && z0.lim[4] === 169, JSON.stringify(z0));
+  w.eval(`S.settings.watch.fcReposo=60; save();`); await espera(4200);
+  const z1 = R.ctx[R.ctx.length - 1].zonas;
+  ok('Premium: con pulso en reposo, zonas por Karvonen (60 + 50 % × 128 = 124)', z1 && z1.lim[0] === 124 && z1.lim[4] === 175, JSON.stringify(z1));
+  w.eval(`A.reloj(); A.relojPro('zonas')`); await espera(300);
+  const tz = w.document.getElementById('layers').textContent;
+  ok('Ajustes › Apple Watch › Zonas de pulso: interruptor, pulsos, las 5 zonas y la fuente', /Zonas en el reloj/.test(tz) && /Z5/.test(tz) && /Tanaka/.test(tz) && /Karvonen/.test(tz), tz.slice(0, 160));
+  w.eval(`A.relojZTog()`); await espera(4200);
+  ok('Apagar las zonas: el reloj deja de recibirlas', R.ctx[R.ctx.length - 1].zonas === null);
+  w.eval(`A.relojZTog(); LAYERS.length=0; renderLayers();`);
   ok('Sin errores de JavaScript (Premium)', !errs.length, errs.join(' | ')); }
+
+// 2d) 1.13 · Mi PandarIA en el reloj (fase 5): lo que llega en gratis y en Premium, y actividades hechas en el reloj
+for (const premium of [false, true]){
+  const {w, R, errs, ord} = await app('ios', {premium});
+  const pre = premium ? 'Premium' : 'Gratis';
+  w.eval(`mpS().unl=dayKey(); MP_MEMO=null; save();`); await espera(4200);
+  const m = R.ctx[R.ctx.length - 1].mipandaria || {};
+  ok(`${pre}: Mi PandarIA llega al reloj con rango, escudo, progreso, puntos de hoy y racha`, m.abierta && m.rango && m.rango.txt && /^#/.test(m.rango.color) && m.rango.pct >= 0 && typeof m.puntos === 'number' && m.max === 150 && typeof m.racha === 'number', JSON.stringify(m).slice(0, 220));
+  ok(`${pre}: las actividades de hoy llegan ${premium ? 'con sus fases para hacerlas en el reloj' : 'sin fases (se ven con candado)'}`, Array.isArray(m.actividades) && m.actividades.length >= 1 && m.actividades.every(a => premium ? Array.isArray(a.fases) && a.fases.some(f => f.t === 'work' && f.ex) : a.fases === undefined), String(JSON.stringify(m.actividades)).slice(0, 200));
+  ok(`${pre}: misiones con su progreso ${premium ? 'llegan' : 'no llegan (Premium)'}`, premium ? (Array.isArray(m.retos) && m.retos.length >= 2 && Array.isArray(m.hoy) && m.hoy.some(x => x.k === 'entreno')) : (m.retos === undefined && m.hoy === undefined));
+  if (premium){
+    const a = m.actividades[0], work = a.fases.filter(f => f.t === 'work').reduce((x, f) => x + f.s, 0), n0 = w.eval('S.sessions.length'), nV = R.vivo.length;
+    const ejs = a.fases.filter(f => f.t === 'work').map(f => ({ex: f.ex, s: f.s}));
+    await ord({c: 'mpExtraHecho', k: a.k, id: 'mpx-1', inicio: Date.now() / 1000 - work - 60, fin: Date.now() / 1000, work, ejercicios: ejs});
+    await ord({c: 'mpExtraHecho', k: a.k, id: 'mpx-1', inicio: Date.now() / 1000 - work - 60, fin: Date.now() / 1000, work, ejercicios: ejs});
+    ok('Premium: la actividad hecha en el reloj entra una sola vez en el historial y cuenta para Mi PandarIA', w.eval('S.sessions.length') === n0 + 1 && w.eval(`(()=>{ const s=S.sessions.find(x=>x.relojId==='mpx-1'); return !!s && s.routineId==='__int' && s.mp && s.mp.ok && s.mp.k==='${a.k}' && s.items.length>0; })()`));
+    ok('Premium: el reloj recibe los puntos ganados con la actividad', R.vivo.slice(nV).some(x => x && x.res && x.res.para === 'mpx-1' && x.res.puntos > 0), JSON.stringify(R.vivo.slice(nV)).slice(0, 200));
+    w.eval(`MP_MEMO=null; save();`); await espera(4200);
+    const m2 = R.ctx[R.ctx.length - 1].mipandaria;
+    ok('Premium: la actividad sale como hecha en el reloj', m2.actividades.some(x => x.k === a.k && x.hecha), JSON.stringify(m2.actividades));
+  }
+  w.eval(`S.settings.mpOff=true; save();`); await espera(4200);
+  ok(`${pre}: con Mi PandarIA oculta, el reloj lo sabe`, (R.ctx[R.ctx.length - 1].mipandaria || {}).visible === false);
+  ok(`Sin errores de JavaScript (Mi PandarIA, ${pre})`, !errs.length, errs.join(' | '));
+}
 
 // 2b) 1.13 · terminar desde el reloj (con modo), órdenes viejas en cola y entrenos hechos solo con el reloj
 { const {w, R, errs, ord, ult} = await app('ios', {premium: true});

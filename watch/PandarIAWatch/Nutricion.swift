@@ -37,7 +37,7 @@ struct NutricionView: View {
                     if tienda.ultimaComida?.id == u.id { withAnimation { tienda.ultimaComida = nil } }
                 }
         }
-        if let meta = n.meta, meta > 0 {
+        if tienda.premium, let meta = n.meta, meta > 0 {
             ZStack {
                 Anillo(progreso: Double(k) / Double(meta), color: .pfNutricion, grosor: 8)
                 VStack(spacing: 0) {
@@ -57,12 +57,26 @@ struct NutricionView: View {
             }
             .frame(maxWidth: .infinity).padding(.vertical, 4)
         }
+        // 1.13 (6 dic): gratis ve solo las calorías del día; macros, comidas del día, objetivo y apuntar son Premium
+        if !tienda.premium {
+            FilaAccion(icono: "chart.pie.fill", texto: L("Macros y comidas del día", "Macros and today’s meals", "Macros e refeições do dia"), color: .pfNutricion, bloqueada: true, valor: PasoNutri.alimentos) {
+                aviso = L("Los macros y las comidas del día en el reloj son Premium", "Macros and today’s meals on the watch are Premium", "Os macros e as refeições do dia no relógio são Premium")
+            }
+            FilaAccion(icono: "plus", texto: L("Apuntar comida", "Log food", "Registrar comida"), color: .pfNutricion, bloqueada: true, valor: PasoNutri.alimentos) {
+                aviso = L("Apuntar comidas desde el reloj es Premium", "Logging food on the watch is Premium", "Registrar comidas no relógio é Premium")
+            }
+        } else {
+            premium(n, mac)
+        }
+    }
+
+    @ViewBuilder func premium(_ n: NutriIPhone, _ mac: (p: Int, c: Int, g: Int)) -> some View {
         HStack(spacing: 4) {
             macro(L("Prot.", "Prot.", "Prot."), mac.p, n.metaP, Color(hex: 0xFF6B6B))
             macro(L("Carb.", "Carbs", "Carb."), mac.c, n.metaC, Color.pfDorado)
             macro(L("Grasa", "Fat", "Gord."), mac.g, n.metaG, Color.pfAgua)
         }
-        if tienda.premium && !(n.alimentos ?? []).isEmpty {
+        if !(n.alimentos ?? []).isEmpty {
             NavigationLink(value: PasoNutri.alimentos) {
                 Label(L("Apuntar comida", "Log food", "Registrar comida"), systemImage: "plus").font(.system(size: 15, weight: .semibold))
                     .frame(maxWidth: .infinity).padding(.vertical, 9).foregroundStyle(Color.black)
@@ -71,9 +85,7 @@ struct NutricionView: View {
             .buttonStyle(.plain)
         } else {
             FilaAccion(icono: "plus", texto: L("Apuntar comida", "Log food", "Registrar comida"), color: .pfNutricion, bloqueada: true, valor: PasoNutri.alimentos) {
-                aviso = tienda.premium
-                    ? L("Apunta algo en el iPhone y aparecerá aquí para repetirlo", "Log something on your iPhone and it will show up here", "Registre algo no iPhone e aparecerá aqui")
-                    : L("Apuntar comidas desde el reloj es Premium", "Logging food on the watch is Premium", "Registrar comidas no relógio é Premium")
+                aviso = L("Apunta algo en el iPhone y aparecerá aquí para repetirlo", "Log something on your iPhone and it will show up here", "Registre algo no iPhone e aparecerá aqui")
             }
         }
         Rotulo(t: L("Comidas de hoy", "Today’s meals", "Refeições de hoje"))

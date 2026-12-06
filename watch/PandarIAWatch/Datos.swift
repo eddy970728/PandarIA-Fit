@@ -21,6 +21,48 @@ struct DatosIPhone: Decodable {
     let agua: AguaIPhone?
     let ayuno: AyunoIPhone?
     let nutricion: NutriIPhone?
+    let mipandaria: MPIPhone?
+    let prueba: Bool?            // ¿puede usar todavía la prueba de 3 días? (para el aviso del candado)
+    let zonas: ZonasIPhone?      // Premium con las zonas encendidas: dónde empieza cada zona (lpm)
+}
+
+// 1.13 · Zonas de pulso: Z1…Z5 empiezan en estos lpm (50, 60, 70, 80 y 90 % del máximo o de la reserva)
+struct ZonasIPhone: Codable, Equatable { let lim: [Int]; let max: Int }
+
+// 1.13 · Mi PandarIA (fase 5). Gratis: rango, progreso, puntos de hoy y racha. Premium: misiones y actividades con sus fases.
+struct MPIPhone: Codable, Equatable {
+    struct Rango: Codable, Equatable { let r: Int; let nivel: Int; let txt: String; let color: String; let pct: Double; let falta: Int; let sig: String }
+    struct Temp: Codable, Equatable { let n: String; let dias: Int }
+    struct Prog: Codable, Equatable { let ent: Int; let dias: Int }
+    struct Fase: Codable, Equatable, Hashable { let t: String; let s: Double; let ex: String?; let n: String; let reps: Int? }
+    struct Actividad: Codable, Equatable, Hashable, Identifiable { let k: String; let n: String; let min: Int; var hecha: Bool; let fases: [Fase]?; var id: String { k } }
+    struct Hoy: Codable, Equatable, Identifiable { let k: String; let n: String; let pts: Int; let ok: Bool; var id: String { k } }
+    struct Reto: Codable, Equatable, Identifiable { let id: String; let tipo: String; let t: String; let v: Int; let meta: Int; let ok: Bool; let bono: Int }
+    var visible: Bool
+    var abierta: Bool
+    var prog: Prog?
+    var terminada: Bool?
+    var rango: Rango?
+    var total: Int?
+    var puntos: Int?
+    var max: Int?
+    var racha: Int?
+    var mejor: Int?
+    var temporada: Temp?
+    var actividades: [Actividad]?
+    var hoy: [Hoy]?
+    var retos: [Reto]?
+}
+
+// 1.13 · Resumen del iPhone al guardar (Premium): puntos ganados, récords y comparación con la última vez
+struct ResIPhone: Codable, Equatable {
+    struct PR: Codable, Equatable, Hashable { let n: String; let kg: Double; let reps: Int; let s: Int }
+    struct Comp: Codable, Equatable { let vol: Int; let min: Int; let volAntes: Int?; let minAntes: Int? }
+    let para: String?
+    let puntos: Int?
+    let ok: Bool?
+    let prs: [PR]?
+    let comp: Comp?
 }
 
 // 1.13 · Agua del día (ml, meta, vaso configurado). «hechos» = ids de lo que el iPhone ya apuntó desde el reloj.
@@ -94,6 +136,7 @@ struct VivoIPhone: Decodable {
     let descanso: D?
     let aviso: String?
     let fin: String?      // «guardado» o «descartado» al terminar
+    let res: ResIPhone?   // 1.13: el resumen Premium (con «guardado» o suelto, para una actividad de Mi PandarIA)
 }
 
 extension DatosIPhone.R {

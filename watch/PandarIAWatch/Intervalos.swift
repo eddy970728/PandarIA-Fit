@@ -1,0 +1,126 @@
+import SwiftUI
+import WatchKit
+
+// 1.13 · Actividad de Mi PandarIA hecha en el reloj (Premium): las mismas fases que en el iPhone
+// (prepárate, trabajo, descanso), con cuenta atrás, vibración al cambiar y el monigote del ejercicio.
+// Al terminar se manda al iPhone, que la guarda una sola vez y cuenta para Mi PandarIA.
+final class SesionIntervalos: ObservableObject {
+    let act: MPIPhone.Actividad
+    let fases: [MPIPhone.Fase]
+    let premium: Bool
+    let inicio = Date()
+    @Published var i = 0
+    @Published var fin: Date
+    @Published var pausa: TimeInterval?          // segundos que quedaban al pausar
+    @Published var preguntar = false
+    var trabajo: Double = 0                       // segundos de trabajo hechos
+    var porEjercicio: [String: Double] = [:]
+    var alTerminar: ((Bool) -> Void)?
+    private var timer: Timer?
+    private var ultimoAviso = -1
+
+    init(act: MPIPhone.Actividad, fases: [MPIPhone.Fase], premium: Bool) {
+        self.act = act; self.fases = fases; self.premium = premium
+        fin = Date().addingTimeInterval(fases.first?.s ?? 10)
+        timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in self?.tic() }
+    }
+    deinit { timer?.invalidate() }
+
+    var fase: MPIPhone.Fase { fases[min(i, fases.count - 1)] }
+    var siguienteTrabajo: MPIPhone.Fase? { fases.dropFirst(i + 1).first { $0.t == "work" } }
+    var rondaTexto: String {
+        let w = fases.enumerated().filter { $0.element.t == "work" }
+        guard let k = w.firstIndex(where: { $0.offset >= i }) else { return "" }
+        return "\(k + 1)/\(w.count)"
+    }
+    func quedan(_ ahora: Date = Date()) -> Double { pausa ?? max(0, fin.timeIntervalSince(ahora)) }
+
+    private func tic() {
+        guard pausa == nil else { return }
+        let q = quedan()
+        let s = Int(q.rounded(.up))
+        if s <= 3 && s > 0 && s != ultimoAviso { ultimoAviso = s; WKInterfaceDevice.current().play(.click) }
+        if q <= 0 { avanzar() }
+    }
+    private func contar(_ f: MPIPhone.Fase, _ seg: Double) {
+        guard f.t == "work", seg > 0 else { return }
+        trabajo += seg
+        if let ex = f.ex { porEjercicio[ex, default: 0] += seg }
+    }
+    func avanzar() {
+        contar(fase, fase.s - quedan())
+        if i + 1 >= fases.count { terminar(true); return }
+        i += 1
+        pausa = nil
+        fin = Date().addingTimeInterval(fase.s)
+        ultimoAviso = -1
+        WKInterfaceDevice.current().play(fase.t == "work" ? .start : .stop)
+    }
+    func pausarOSeguir() {
+        if let p = pausa { fin = Date().addingTimeInterval(p); pausa = nil } else { pausa = quedan() }
+        WKInterfaceDevice.current().play(.click)
+    }
+    func terminar(_ guardar: Bool) {
+        timer?.invalidate(); timer = nil
+        if guardar && i < fases.count && fase.t == "work" && quedan() > 0 { contar(fase, fase.s - quedan()) }
+        WKInterfaceDevice.current().play(guardar ? .success : .failure)
+        alTerminar?(guardar)
+    }
+}
+
+struct IntervalosView: View {
+    @EnvironmentObject var tienda: Tienda
+    @ObservedObject var s: SesionIntervalos
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.25)) { ctx in
+            let f = s.fase, q = s.quedan(ctx.date), color = colorFase(f.t)
+            VStack(spacing: 4) {
+                HStack(spacing: 4) {
+                    Text(titulo(f.t)).font(.system(size: 11, weight: .bold)).foregroundStyle(color).kerning(0.6)
+                    Spacer(minLength: 0)
+                    Text(s.rondaTexto).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.pfGris).monospacedDigit()
+                }
+                ZStack {
+                    Anillo(progreso: f.s > 0 ? 1 - q / f.s : 1, color: color, grosor: 7)
+                    VStack(spacing: 0) {
+                        if f.t == "work", let ex = f.ex {
+                            Monigote(id: ex, animado: s.premium).frame(width: 46, height: 46).clipShape(Circle())
+                        }
+                        Text("\(Int(q.rounded(.up)))").font(.system(size: f.t == "work" ? 26 : 34, weight: .semibold, design: .rounded)).monospacedDigit()
+                    }
+                }
+                .frame(width: 104, height: 104)
+                Text(f.t == "work" ? f.n + (f.reps.map { " · \($0) reps" } ?? "") : siguiente())
+                    .font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                HStack(spacing: 6) {
+                    Button { s.pausarOSeguir() } label: { Image(systemName: s.pausa == nil ? "pause.fill" : "play.fill").frame(maxWidth: .infinity) }
+                        .buttonStyle(.bordered).tint(.pfNaranja)
+                    Button { s.avanzar() } label: { Image(systemName: "forward.end.fill").frame(maxWidth: .infinity) }
+                        .buttonStyle(.bordered).tint(.pfNaranja)
+                    Button { s.preguntar = true } label: { Image(systemName: "xmark").frame(maxWidth: .infinity) }
+                        .buttonStyle(.bordered).tint(.red)
+                }
+                .font(.system(size: 14))
+            }
+            .padding(.horizontal, 4)
+        }
+        .background(Color.black.ignoresSafeArea())
+        .confirmationDialog(L("¿Terminar la actividad?", "End the activity?", "Terminar a atividade?"), isPresented: $s.preguntar, titleVisibility: .visible) {
+            if s.trabajo > 0 || s.i > 1 { Button(L("Guardar", "Save", "Salvar")) { s.terminar(true) } }
+            Button(L("Descartar", "Discard", "Descartar"), role: .destructive) { s.terminar(false) }
+            Button(L("Seguir", "Keep going", "Continuar"), role: .cancel) {}
+        }
+    }
+    func titulo(_ t: String) -> String {
+        switch t {
+        case "work": return L("TRABAJO", "WORK", "TRABALHO")
+        case "rest": return L("DESCANSO", "REST", "DESCANSO")
+        default: return L("PREPÁRATE", "GET READY", "PREPARE-SE")
+        }
+    }
+    func colorFase(_ t: String) -> Color { t == "work" ? .pfNaranja : (t == "rest" ? .pfAgua : .pfDorado) }
+    func siguiente() -> String {
+        guard let n = s.siguienteTrabajo else { return L("Última", "Last one", "Última") }
+        return L("Ahora:", "Next:", "Agora:") + " " + n.n
+    }
+}
