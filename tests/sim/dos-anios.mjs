@@ -290,7 +290,9 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         // ciencia en cada vuelta
         const N = JSON.parse(a.ev(`JSON.stringify(calcNutrition())`));
         if (N) { const gk = N.prot / (N.wr || N.w);
-          if (gk < 1.2 || gk > 2.4) f.ciencia.add(`proteína ${N.prot} g (${gk.toFixed(2)} g/kg de referencia)`);
+          // 1.13: con enfermedad del riñón marcada, 0,8 g/kg es lo que pide la guía KDIGO 2024 (no es un fallo)
+          const rinon = (N.notes || []).some(n => /KDIGO/.test(n));
+          if (!rinon && (gk < 1.2 || gk > 2.4)) f.ciencia.add(`proteína ${N.prot} g (${gk.toFixed(2)} g/kg de referencia)`);
           if (N.goal === 'bajar' && N.kcal < N.bmr - 10) f.ciencia.add(`meta ${N.kcal} kcal bajo el basal ${N.bmr}`);
           if (N.kcal < (p.sexo === 'h' ? 1500 : 1200) && N.goal !== 'mantener') f.ciencia.add(`meta de ${N.kcal} kcal con objetivo ${N.goal}`);
           if (N.carbs < 60) f.ciencia.add(`solo ${N.carbs} g de carbohidratos (${N.kcal} kcal, ${N.w} kg)`);

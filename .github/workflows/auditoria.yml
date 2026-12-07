@@ -51,6 +51,28 @@ jobs:
         if: always()
         with: { name: 'sim-${{ strategy.job-index }}', path: out, retention-days: 14 }
 
+  # 3 personas × 2 años (pasa por el fin de la Temporada 0 y un segundo año entero), una por máquina
+  simulacion-2anios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        u: [3, 19, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --ignore-scripts jsdom@26.1.0
+      - run: |
+          set +e; mkdir -p out; s=$(date +%s)
+          AUDIT=1 REGIONES=UY,MX,BR,AR,US,ES,CU,CO INICIO=$INICIO MPDIARIO=1 LISTA=${{ matrix.u }} OUTF=$GITHUB_WORKSPACE/out/res-u${{ matrix.u }}-2a.jsonl \
+            timeout 6000 node --max-old-space-size=6000 tests/sim/dos-anios.mjs 730 > out/log2-u${{ matrix.u }}.txt 2>&1
+          echo "2a u${{ matrix.u }} rc=$? $(( $(date +%s)-s ))s" >> out/estado.txt; cat out/estado.txt; tail -n 15 out/log2-u${{ matrix.u }}.txt; exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'sim2-${{ strategy.job-index }}', path: out, retention-days: 14 }
+
   # Batería completa de siempre
   bateria:
     runs-on: ubuntu-latest
@@ -155,7 +177,7 @@ jobs:
         with: { name: 'capturas-${{ strategy.job-index }}', path: out, retention-days: 14 }
 
   informe:
-    needs: [simulacion, bateria, pruebas, idiomas, capturas]
+    needs: [simulacion, simulacion-2anios, bateria, pruebas, idiomas, capturas]
     if: always()
     runs-on: ubuntu-latest
     steps:
