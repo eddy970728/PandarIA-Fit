@@ -152,7 +152,7 @@ button.link::after,[data-a=kbOpen]::after{content:'';position:absolute;left:-8px
 .cal .d::before{content:'';position:absolute;left:0;right:0;top:-4px;bottom:-4px}
 /* 1.13 (auditoría): más zonas táctiles de 44 px sin cambiar el dibujo: subir/bajar y descanso en el editor, controles de la animación, filas de alimentos */
 button[data-a=edMove]::after{inset:-9px -5px}
-button[data-a=edRest]{position:relative}button[data-a=edRest]::after{content:'';position:absolute;left:-6px;right:-6px;top:-12px;bottom:-12px}
+button[data-a=edRest],button[data-a=openPlan]{position:relative}button[data-a=edRest]::after,button[data-a=openPlan]::after{content:'';position:absolute;left:-6px;right:-6px;top:-12px;bottom:-12px}
 .exctl .exb::before{content:'';position:absolute;left:-4px;right:-4px;top:-8px;bottom:-8px}
 button[data-a=alPick]{min-height:44px}
 .exctl .exb::before{content:'';position:absolute;left:-3px;right:-3px;top:-8px;bottom:-8px}
@@ -12172,7 +12172,8 @@ function bubArrastre(b){ let st=null;
 // (sigue visible y se puede tocar); al moverla o cuando ya no tapa nada vuelve entera
 function bubTapa(b){ if (!b||b.hidden||b.classList.contains('drag')) return;
   // se mide con la posición de diseño (sin la transformación del modo «a medias» ni su animación)
-  const q={left:b.offsetLeft,top:b.offsetTop,right:b.offsetLeft+b.offsetWidth,bottom:b.offsetTop+b.offsetHeight,width:b.offsetWidth}; if (!q.width) return;
+  // 1.13 (auditoría 2): con letra grande la app usa zoom, y offsetLeft no está escalado como getBoundingClientRect: se escala igual (z)
+  const z=(b.getBoundingClientRect().height/(b.offsetHeight||1))||1, q={left:b.offsetLeft*z,top:b.offsetTop*z,right:(b.offsetLeft+b.offsetWidth)*z,bottom:(b.offsetTop+b.offsetHeight)*z,width:b.offsetWidth*z}; if (!q.width) return;
   const raiz=MODALS.length?null:LAYERS.length?document.querySelector('#layers .layer:last-child'):document.getElementById('view'); if (!raiz) return;
   const tapa=[...raiz.querySelectorAll('button,[data-a],input,select,a')].some(el=>{ if (el===b||b.contains(el)) return false; const r=el.getBoundingClientRect(); if (r.width<4||r.height<4) return false;
     const ix=Math.min(r.right,q.right)-Math.max(r.left,q.left), iy=Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top);

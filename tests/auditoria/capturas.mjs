@@ -102,7 +102,11 @@ for (const lang of (process.env.LANGS ? process.env.LANGS.split(',') : ['es', 'e
           if (ix * iy > Math.min(r.width * r.height, q.width * q.height) * 0.35 && c.id === 'pfBub') out.push(['tapado por el panda', txt(b).slice(0, 40) || b.dataset.a]); } });
       // botones demasiado pequeños para el dedo (menos de 32 × 32 px de zona táctil); solo con TAP=1
       if (window.__TAP) raiz.querySelectorAll('button,[data-a],a[href],input[type=checkbox],select').forEach(b => { if (!vis(b)) return; const r = b.getBoundingClientRect(); if (r.width < 1 || r.bottom < 0 || r.top > H) return;
-        if (b.closest('#nav')) return; if (r.width < 32 || r.height < 32) out.push(['pequeño', `${Math.round(r.width)}×${Math.round(r.height)} ${(txt(b) || b.getAttribute('aria-label') || b.dataset.a || b.tagName).slice(0, 36)}`]); });
+        if (b.closest('#nav')) return;
+        // auditoría 2: la zona táctil incluye el ::before/::after invisible que la agranda (sin cambiar el dibujo)
+        let ew = 0, eh = 0; for (const ps of ['::before', '::after']){ const c2 = getComputedStyle(b, ps); if (c2.content === 'none' || c2.position !== 'absolute') continue;
+          const n = v => { const x = parseFloat(v); return isNaN(x) ? 0 : x; }; ew = Math.max(ew, -Math.min(0, n(c2.left)) - Math.min(0, n(c2.right))); eh = Math.max(eh, -Math.min(0, n(c2.top)) - Math.min(0, n(c2.bottom))); }
+        if (r.width + ew < 32 || r.height + eh < 32) out.push(['pequeño', `${Math.round(r.width)}×${Math.round(r.height)} ${(txt(b) || b.getAttribute('aria-label') || b.dataset.a || b.tagName).slice(0, 36)}`]); });
       // la burbuja del panda fuera de la pantalla
       const bub = document.getElementById('pfBub'); if (bub && vis(bub) && !bub.classList.contains('peek')){ const q = bub.getBoundingClientRect(); if (q.right > W + 2 || q.left < -2 || q.bottom > H + 2) out.push(['panda fuera de la pantalla', '']); }
       return out;
