@@ -60,7 +60,9 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
   const t0 = Date.now(), r = rng(7000 + p.i);
   const f = { errores: new Set(), raros: new Set(), ciencia: new Set(), identidad: new Set(), datos: new Set(), lento: {}, reaperturas: 0, toques: 0 };
   const borrados = new Set();
-  const abrir = async (storage, t) => { const x = await abrirApp({ t0: t, storage, seed: 7000 + p.i, antes: w => { if (p.us) w.PF_REGION = 'US'; } });
+  // Auditoría 1.13: REGIONES=UY,MX,BR,… reparte países (coma o punto decimal) y la persona escribe los números con el separador de su teléfono
+  const REGS = process.env.REGIONES ? process.env.REGIONES.split(',') : null, reg = REGS ? REGS[p.i % REGS.length] : null;
+  const abrir = async (storage, t) => { const x = await abrirApp({ t0: t, storage, seed: 7000 + p.i, antes: w => { if (p.us) w.PF_REGION = 'US'; if (reg) w.PF_REGION = reg; } });
     // entrenos que el usuario simulado intentó borrar (toque al azar en «Eliminar entreno»): si faltan al final, no cuentan como pérdida
     x.w.__borrado = id => borrados.add(id); x.ev(`(()=>{ const o=A.delSession; A.delSession=id=>{ window.__borrado(id); return o(id); }; const l=A.lpBorrar; A.lpBorrar=()=>{ (LP_SEL?[...LP_SEL]:[]).filter(k=>k.indexOf('s:')===0).forEach(k=>window.__borrado(k.slice(2))); return l(); }; })()`); return x; }; // 1.12: «Limpiar datos de prueba» también es un borrado del usuario
   let a = await abrir({}, T0);
@@ -107,6 +109,17 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
   for (let dia = 0; dia < DIAS; dia++) {
     const b0 = T0 + dia * D; a.w.__T = Math.max(a.w.__T, b0);
     const dow = new Date(b0).getUTCDay();
+    // Auditoría 1.13 (AUDIT=1): cada 3 días, el mismo dato en pantallas distintas tiene que coincidir y no hay porcentajes imposibles
+    if (process.env.AUDIT && dia % 3 === 2) try {
+      const c = JSON.parse(a.ev(`(()=>{ try{ const C=typeof mpCalc==='function'?mpCalc():null, d=C&&C.dias[dayKey()], x=C&&C.semanas[C.semanas.length-1];
+        return JSON.stringify({anillo:Math.round(waterToday()), mp:d?Math.round(d.agua):null, liga:x&&x.media?Math.round((x.pts/x.media-1)*100):null, pts:d?d.total:0}); }catch(e){ return JSON.stringify({err:String(e.message)}); } })()`));
+      if (c.err) f.datos.add('auditoría: error al calcular · ' + c.err);
+      else {
+        if (c.mp != null && c.mp !== c.anillo) f.datos.add(`auditoría: agua de Mi PandarIA ${c.mp} ≠ anillo ${c.anillo}`);
+        if (c.liga != null && c.liga >= 1000) f.datos.add(`auditoría: Liga ${c.liga} % (semana con media muy baja)`);
+        if (c.pts > 400) f.datos.add(`auditoría: ${c.pts} puntos en un día`);
+      }
+    } catch (e) {}
     try {
       // cambios de vida
       for (const [k, v] of p.eventos[dia] || []) {
@@ -214,7 +227,8 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
           peso = Math.max(38, Math.min(220, peso + tend + (r() - 0.5) * 0.6));
           const enLb = a.ev(`S.settings.unit==='lb'`); // escribe en la unidad que ve en pantalla (un toque al azar en Ajustes puede cambiarla)
           const v = p.datosRaros && r() < 0.2 ? ['0', '-5', '999', '72,5', ' 70 ', 'abc', ''][Math.floor(r() * 7)] : (enLb ? (peso * 2.20462).toFixed(1) : peso.toFixed(1));
-          a.w.__T = b0 + H; limpiar(); a.tocar('addMeasure'); a.ev(`(()=>{ const i=document.querySelector('#m_peso'); if (i) i.value='${v}'; const c=document.querySelector('#m_cintura'); if (c && ${new Date(b0).getUTCDate() <= 7}) c.value='${((cintura += (st.meta === 'grasa' ? -0.4 : 0.05)) / (p.us ? 2.54 : 1)).toFixed(1)}'; })()`); a.tocar('mSave'); const trasGuardar = a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals')||{}).textContent||'').replace(/\\s+/g,' ').slice(0,160)`); limpiar();
+          const dec = reg ? a.ev(`typeof decSep==='function'?decSep():'.'`) : '.', vv = reg && /^\d+\.\d+$/.test(v) ? v.replace('.', dec) : v;
+          a.w.__T = b0 + H; limpiar(); a.tocar('addMeasure'); a.ev(`(()=>{ const i=document.querySelector('#m_peso'); if (i) i.value='${vv}'; const c=document.querySelector('#m_cintura'); if (c && ${new Date(b0).getUTCDate() <= 7}) c.value='${((cintura += (st.meta === 'grasa' ? -0.4 : 0.05)) / (p.us ? 2.54 : 1)).toFixed(1)}'; })()`); a.tocar('mSave'); const trasGuardar = a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals')||{}).textContent||'').replace(/\\s+/g,' ').slice(0,160)`); limpiar();
           const ult = a.ev(`(S.measures.filter(m=>m.peso).slice(-1)[0]||{}).peso`);
           if (process.env.DBGP) console.log('lunes', dia, v, ult, a.ev(`S.settings.unit+'/'+S.settings.uLong`), trasGuardar.slice(0,120), a.ev(`[...document.querySelectorAll('.toast')].map(t=>t.textContent).join('|')`));
           if (!(ult > 25 && ult < 400)) f.datos.add(`peso guardado ${ult} al escribir «${v}»`);
