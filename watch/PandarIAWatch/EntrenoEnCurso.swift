@@ -301,8 +301,18 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
 let sepDecimal: String = Locale.current.decimalSeparator ?? "."
 let sepMiles: String = { let g = Locale.current.groupingSeparator ?? ","; return g.isEmpty || g == "\u{00A0}" || g == "\u{202F}" ? " " : g }()
 
+// 1.13 (auditoría) · Unidades de la app del iPhone: con libras y onzas el reloj muestra y edita en lb y oz (por dentro todo sigue en kg y ml)
+enum Unidad {
+    static var lb = UserDefaults.standard.string(forKey: "uPeso") == "lb"
+    static var oz = UserDefaults.standard.string(forKey: "uAgua") == "oz"
+    static var peso: String { lb ? "lb" : "kg" }
+    // paso de la corona para el peso, en kg: 0,5 kg o 2,5 lb
+    static var pasoKg: Double { lb ? 2.5 / 2.20462 : 0.5 }
+}
+
 func textoKg(_ kg: Double) -> String {
-    let t = kg.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(kg)) : String(format: "%.1f", kg)
+    let v = Unidad.lb ? (kg * 2.20462 * 10).rounded() / 10 : kg
+    let t = v.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(v)) : String(format: "%.1f", v)
     return t.replacingOccurrences(of: ".", with: sepDecimal)
 }
 
@@ -321,6 +331,9 @@ func decimal(_ x: Double, _ max: Int = 2) -> String {
     return t.replacingOccurrences(of: ".", with: sepDecimal)
 }
 // Agua: 750 ml · 1,25 L
-func textoML(_ ml: Double) -> String { ml < 1000 ? "\(Int(ml.rounded())) ml" : decimal(ml / 1000) + " L" }
+func textoML(_ ml: Double) -> String {
+    if Unidad.oz { return "\(Int((ml / 29.5735).rounded())) oz" }
+    return ml < 1000 ? "\(Int(ml.rounded())) ml" : decimal(ml / 1000) + " L"
+}
 
 func textoTiempo(_ s: Int) -> String { String(format: "%d:%02d", max(0, s) / 60, max(0, s) % 60) }

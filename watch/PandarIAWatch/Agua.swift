@@ -89,7 +89,7 @@ struct OtraCantidadView: View {
         ScrollView {
             VStack(spacing: 7) {
                 VStack(spacing: 0) {
-                    Text("\(Int(ml.rounded())) ml").font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit()
+                    Text(Unidad.oz ? textoML(ml) : "\(Int(ml.rounded())) ml").font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit()
                     Text(L("Gira la corona", "Turn the crown", "Gire a coroa")).font(.system(size: 11)).foregroundStyle(Color.pfAgua)
                 }
                 .frame(maxWidth: .infinity).padding(.vertical, 8)
@@ -97,13 +97,13 @@ struct OtraCantidadView: View {
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.pfAgua, lineWidth: 1.5))
                 .focusable()
                 .focused($foco)
-                .digitalCrownRotation($ml, from: 25, through: 2000, by: 25, sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true)
+                .digitalCrownRotation($ml, from: 25, through: 2000, by: Unidad.oz ? 29.5735 : 25, sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true)
                 if let recs = tienda.agua?.recipientes, !recs.isEmpty {
                     HStack(spacing: 4) {
                         ForEach(Array(recs.prefix(3)), id: \.self) { r in
-                            Button { ml = r.ml } label: { Text("\(Int(r.ml))").font(.system(size: 13, weight: .semibold)).monospacedDigit().frame(maxWidth: .infinity) }
+                            Button { ml = r.ml } label: { Text(Unidad.oz ? "\(Int((r.ml / 29.5735).rounded()))" : "\(Int(r.ml))").font(.system(size: 13, weight: .semibold)).monospacedDigit().frame(maxWidth: .infinity) }
                                 .buttonStyle(.bordered).tint(Int(ml) == Int(r.ml) ? Color.pfAgua : Color.gray)
-                                .accessibilityLabel("\(r.n) \(Int(r.ml)) ml")
+                                .accessibilityLabel("\(r.n) " + textoML(r.ml))
                         }
                     }
                 }

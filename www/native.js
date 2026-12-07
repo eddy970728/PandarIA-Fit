@@ -75,7 +75,10 @@
   /* ---------- 1. Datos a prueba de borrados ---------- */
   // Si el WebView perdió sus datos pero existe la copia nativa, la recupera y recarga.
   async function restoreIfNeeded(){
-    if (localStorage.getItem(KEY)) return false;
+    // 1.13 (auditoría): también si los datos están dañados (no se pueden leer), no solo si faltan; el texto dañado queda en «-rescate»
+    let danado = false; const cur = localStorage.getItem(KEY);
+    if (cur){ try{ JSON.parse(cur); return false; }catch(e){ danado = true; try{ if (!localStorage.getItem(KEY + '-rescate')){ localStorage.setItem(KEY + '-rescate', cur); localStorage.setItem(KEY + '-rescate-fecha', String(Date.now())); } }catch(_){} } }
+    if (danado) window.PF_DANADO = true;
     for (const path of [BACKUP, BACKUP_PREV]){
       try{
         const r = await FS.readFile({path, directory:'DATA', encoding:'utf8'});
@@ -94,6 +97,7 @@
   async function writeBackup(){
     clearTimeout(bkT);
     if (!localStorage.getItem(KEY)) return;
+    if (window.PF_DANADO && !(S && S.sessions && S.sessions.length)) return;   // 1.13: no pisar la copia interna buena con datos vacíos
     // 1.1: las fotos están en IndexedDB; la copia interna se escribe con las fotos completas, cuando ya se cargaron
     if (typeof window.fotosListo === 'function') await window.fotosListo();
     const data = typeof window.datosCompletosJSON === 'function' ? window.datosCompletosJSON() : localStorage.getItem(KEY);
@@ -107,6 +111,12 @@
       await FS.writeFile({path:BACKUP, directory:'DATA', encoding:'utf8', data});
     }catch(e){}
   }
+  // 1.13 (auditoría): «Borrar todos los datos» también borra las copias internas y las de antes de cada actualización
+  window.PF_borrarCopias = async () => {
+    lastPrevDay = new Date().toDateString();   // que la próxima copia no rote la vieja a «anterior»
+    for (const path of [BACKUP, BACKUP_PREV]) { try{ await FS.deleteFile({path, directory:'DATA'}); }catch(e){} }
+    try{ const r = await FS.readdir({path:'', directory:'DATA'}); for (const f of (r.files || [])){ const n = typeof f === 'string' ? f : f.name; if (/^pandaria-antes-v\d+\.json$/.test(n || '')) try{ await FS.deleteFile({path:n, directory:'DATA'}); }catch(e){} } }catch(e){}
+  };
   const scheduleBackup = () => { clearTimeout(bkT); bkT = setTimeout(writeBackup, 3000); };
   const _save = save;
   save = function(now){ _save(now); if (now) setTimeout(writeBackup, 50); else scheduleBackup(); if (scheduleNotifs) scheduleNotifs(); if (window.pushWidgets) window.pushWidgets(); };
@@ -399,7 +409,7 @@
         const t = atTime(now + d * DAYMS, remTime); t.setMinutes(t.getMinutes() - (+n.trainLead || 0));
         if (!remDays.includes(atTime(now + d * DAYMS, remTime).getDay())) continue;
         if (d === 0 && trainedToday().length) continue;
-        const title = LANG() === 'pt' ? (r ? `${userName() ? cap(userName()) + 'hoje é dia de ' : 'Hoje é dia de '}${trS(r.name)}!` : `${userName() ? cap(userName()) + 'hoje é dia de treino!' : 'Hoje é dia de treino!'}`) : EN_LANG() ? (r ? `${userName()}${userName() ? 'time' : 'Time'} for ${r.name}!` : `${userName()}${userName() ? 'time' : 'Time'} to train!`) : r ? `${userName() ? userName() + '¡hoy toca ' : '¡Hoy toca '}${r.name}!` : `${userName() ? userName() + '¡hoy toca entrenar!' : '¡Hoy toca entrenar!'}`;
+        const title = LANG() === 'pt' ? (r ? `${userName() ? cap(userName()) + 'hoje é dia de ' : 'Hoje é dia de '}${trS(r.name)}!` : `${userName() ? cap(userName()) + 'hoje é dia de treino!' : 'Hoje é dia de treino!'}`) : EN_LANG() ? (r ? `${userName()}${userName() ? 'time' : 'Time'} for ${trS(r.name)}!` : `${userName()}${userName() ? 'time' : 'Time'} to train!`) : r ? `${userName() ? userName() + '¡hoy toca ' : '¡Hoy toca '}${r.name}!` : `${userName() ? userName() + '¡hoy toca entrenar!' : '¡Hoy toca entrenar!'}`;
         push(mk(ID.train + k++, title, r ? tx(`${routineMinutes(r)} min. Tu rutina te espera: toca Empezar y a darle.`, `${routineMinutes(r)} min. Your routine is waiting: tap Start and go for it.`,{pt:`${routineMinutes(r)} min. Sua rotina espera você: toque em Começar e bora.`}) : tx('Elige una rutina y dale. Unos minutos ya cuentan.', 'Pick a routine and go. A few minutes still count.'), t, 'recordatorios', {go:'train', rid: r && r.id}, r ? 'EMPEZAR' : null), 'none');
       }
     }
@@ -407,23 +417,26 @@
     if (n.water){
       const goal = waterGoal(), last = (S.nutri && S.nutri.waterLast) || 0;
       let k = 0;
-      for (let d = 0; d < 2 && k < 40; d++){
+      // 1.13 (auditoría): el horario puede cruzar la medianoche (p. ej. 14:00 a 01:00, turno de noche), como las horas de silencio;
+      // entonces la ventana de ayer sigue abierta pasada la medianoche (d = −1)
+      const cruza = String(n.waterTo) <= String(n.waterFrom);
+      for (let d = cruza ? -1 : 0; d < 2 && k < 40; d++){
         const base = now + d * DAYMS, day = new Date(base);
         if (!n.waterDays.includes(day.getDay())) continue;
-        const drank = d === 0 ? (typeof waterToday === 'function' ? waterToday() : (nut().water[dayKey()] || 0)) : 0, done = drank >= goal;
+        const drank = d <= 0 ? (typeof waterToday === 'function' ? waterToday(dayKey(base)) : (nut().water[dayKey(base)] || 0)) : 0, done = drank >= goal;
         if (done && !n.waterAfterGoal) continue;
-        const st = atTime(base, n.waterFrom).getTime(), en = atTime(base, n.waterTo).getTime();
+        const st = atTime(base, n.waterFrom).getTime(), en = atTime(base, n.waterTo).getTime() + (cruza ? DAYMS : 0);
         const step = (done ? n.waterEvery * 2 : n.waterEvery) * 60000;
         for (let t = st, i = 0; t <= en && k < 40; t += step, i++){
           if (t <= now + 60000) continue;
-          if (n.waterSmart && d === 0 && last && t - last < 60 * 60000) continue;
+          if (n.waterSmart && d <= 0 && last && t - last < 60 * 60000) continue;
           let title, body;
           if (done){ title = tx('¿Un extra? 💧', 'One more? 💧'); body = tx(`Ya cumpliste tu meta de hoy (${litros(drank)}${uW()}). Un vaso más si tienes sed.`, `You already reached today's goal (${litros(drank)}${uW()}). Have another glass if you're thirsty.`,{pt:`Você já cumpriu sua meta de hoje (${litros(drank)}${uW()}). Mais um copo se tiver sede.`}); }
-          else if (i === 0 && !(d === 0 && drank > 0)){ title = LANG() === 'pt' ? `${userName() ? 'Bom dia, ' + userName().replace(/, $/, '') + '!' : 'Bom dia!'} 💧` : EN_LANG() ? `${userName() ? 'Good morning, ' + userName().replace(/, $/, '') + '!' : 'Good morning!'} 💧` : `${userName() ? cap(userName()) + '¡buenos días!' : '¡Buenos días!'} 💧`; body = tx('Empieza el día con un vaso de agua.', 'Start the day with a glass of water.'); }
+          else if (i === 0 && !(d <= 0 && drank > 0)){ title = LANG() === 'pt' ? `${userName() ? 'Bom dia, ' + userName().replace(/, $/, '') + '!' : 'Bom dia!'} 💧` : EN_LANG() ? `${userName() ? 'Good morning, ' + userName().replace(/, $/, '') + '!' : 'Good morning!'} 💧` : `${userName() ? cap(userName()) + '¡buenos días!' : '¡Buenos días!'} 💧`; body = tx('Empieza el día con un vaso de agua.', 'Start the day with a glass of water.'); }
           else {
             { const WM = ({en:WATER_MSG_EN, pt:WATER_MSG_PT})[LANG()] || WATER_MSG_ES; title = WM[(i + d) % WM.length]; }
             const expected = goal * Math.min(1, (t - st) / Math.max(1, en - st));
-            body = d === 0 ? (drank < expected - 250 ? tx(`Vas un poco atrasado: llevas ${litros(drank)} de ${litros(goal)}${uW()}.`, `You're a little behind: ${litros(drank)} of ${litros(goal)}${uW()} so far.`,{pt:`Você está um pouco atrasado: está com ${litros(drank)} de ${litros(goal)}${uW()}.`}) : tx(`Vas bien: llevas ${litros(drank)} de ${litros(goal)}${uW()}.`, `You're on track: ${litros(drank)} of ${litros(goal)}${uW()} so far.`,{pt:`Vai bem: está com ${litros(drank)} de ${litros(goal)}${uW()}.`})) : tx(`Tu meta de hoy: ${litros(goal)}${uW()}.`, `Today's goal: ${litros(goal)}${uW()}.`,{pt:`Sua meta de hoje: ${litros(goal)}${uW()}.`});
+            body = d <= 0 ? (drank < expected - 250 ? tx(`Vas un poco atrasado: llevas ${litros(drank)} de ${litros(goal)}${uW()}.`, `You're a little behind: ${litros(drank)} of ${litros(goal)}${uW()} so far.`,{pt:`Você está um pouco atrasado: está com ${litros(drank)} de ${litros(goal)}${uW()}.`}) : tx(`Vas bien: llevas ${litros(drank)} de ${litros(goal)}${uW()}.`, `You're on track: ${litros(drank)} of ${litros(goal)}${uW()} so far.`,{pt:`Vai bem: está com ${litros(drank)} de ${litros(goal)}${uW()}.`})) : tx(`Tu meta de hoy: ${litros(goal)}${uW()}.`, `Today's goal: ${litros(goal)}${uW()}.`,{pt:`Sua meta de hoje: ${litros(goal)}${uW()}.`});
           }
           push(mk(ID.water + k++, title, body, new Date(t), 'agua', {go:'water'}, 'AGUA'), 'skip');
         }
@@ -455,7 +468,7 @@
     // Racha en riesgo
     if (n.streak){
       const t = atTime(now, n.streakTime); t.setDate(t.getDate() + ((+n.streakDay - t.getDay() + 7) % 7));
-      const wk = weekKey(now), days = new Set(S.sessions.filter(s => weekKey(s.end) === wk).map(s => new Date(s.end).toDateString())).size;
+      const wk = weekKey(now), days = new Set(S.sessions.filter(s => weekKey(s.start||s.end) === wk).map(s => new Date(s.start||s.end).toDateString())).size;
       const target = S.plan && S.plan.days.length ? S.plan.days.length : 1, st = streakWeeks(), falt = target - days;
       if (falt > 0 && weekKey(t.getTime()) === wk)
         push(mk(ID.streak, days === 0 && st > 0 ? tx(`🔥 Tu racha de ${plural(st,'semana','semanas')} está en riesgo`, `🔥 Your ${plural(st,'week','weeks')} streak is at risk`,{pt:`🔥 Sua sequência de ${plural(st,'semana','semanas')} está em risco`}) : tx('Se acaba la semana', 'The week is ending'),
@@ -797,7 +810,7 @@
     const water = {ml: typeof waterToday === 'function' ? waterToday() : ((S.nutri && S.nutri.water && S.nutri.water[dayKey()]) || 0), goal: waterGoal(), day: dayKey(),
       v1: V[0] || {n:'', ml:250}, v2: V[1] || V[0] || {n:'', ml:500}, lastMl: L0.length ? L0[L0.length - 1].ml : 0};
     const wk = weekKey(Date.now());
-    const doneW = new Set(S.sessions.filter(s => weekKey(s.end) === wk).map(s => new Date(s.end).toDateString())).size;
+    const doneW = new Set(S.sessions.filter(s => weekKey(s.start||s.end) === wk).map(s => new Date(s.start||s.end).toDateString())).size;
     const streak = prem ? {weeks: streakWeeks(), done: doneW, target: S.plan && S.plan.days.length ? S.plan.days.length : 1} : {locked: true};
     const cd = S.checkinDia && S.checkinDia.day === dayKey() ? S.checkinDia : null;
     const checkin = prem ? Object.assign({day: dayKey()}, cd ? {sleep: cd.sleep, energy: cd.energy, sore: cd.sore} : {}) : {locked: true};
@@ -805,6 +818,9 @@
     let kcal = {locked: true};
     try{ if (prem && typeof calcNutrition === 'function' && typeof dayTotals === 'function'){ const N = calcNutrition(), T = dayTotals(dayKey());
       if (N && N.kcal) kcal = {day: dayKey(), k: Math.round(T.k), kGoal: Math.round(N.kcal), p: Math.round(T.p), pGoal: Math.round(N.prot), c: Math.round(T.c), cGoal: Math.round(N.carbs), g: Math.round(T.g), gGoal: Math.round(N.fat)}; } }catch(e){}
+    // modo hábitos: el widget de calorías no da cifras (Mi día oculta la fila porque kGoal = 0)
+    const hab = typeof habitos === 'function' && habitos();
+    if (hab && !kcal.locked) kcal = {day: dayKey(), k: 0, kGoal: 0, p: 0, pGoal: 0, c: 0, cGoal: 0, g: 0, gGoal: 0, hab: true};
     const L = {dec: (1.5).toLocaleString(window.NLOC ? NLOC() : 'es').charAt(1) === '.' ? '.' : ',', lockSub: tx('Toca para ver PandarIA Fit Premium', 'Tap to see PandarIA Fit Premium'), tTitle: tx('Hoy toca', 'Up today'), tStart: tx('Empezar', 'Start'),
       fActive: tx('AYUNANDO', 'FASTING'), fIdle: tx('AYUNO', 'FAST'), fNone: tx('Sin ayuno en curso', 'No fast running'), fPlan: tx('Plan {x}', '{x} plan'), fGoal: tx('meta {x} h', 'goal {x} h'),
       fStart: tx('Empezar', 'Start'), fEnd: tx('Terminar', 'End'), fFrom: tx('Desde {x}', 'From {x}'),
@@ -816,6 +832,8 @@
       c20: tx('Muchas', 'A lot'), c21: tx('Algunas', 'Some'), c22: tx('Nada', 'None'),
       kLabel: tx('CALORÍAS DE HOY', "TODAY'S CALORIES"), kLeft: tx('{x} kcal restantes', '{x} kcal left'), kOver: tx('{x} kcal de más', '{x} kcal over'),
       kMac: tx('Quedan P {p} g · C {c} g · G {g} g', 'Left P {p} g · C {c} g · F {g} g')};
+    if (hab && !kcal.locked) Object.assign(L, {kLabel: tx('DIARIO DE HOY', "TODAY'S DIARY", {pt: 'DIÁRIO DE HOJE'}), kLeft: tx('Modo hábitos', 'Habits mode', {pt: 'Modo hábitos'}),
+      kMac: tx('Sin calorías ni cifras · toca para abrir tu diario', 'No calories or figures · tap to open your diary', {pt: 'Sem calorias nem números · toque para abrir seu diário'})});
     return {today, fast, water, streak, checkin, kcal, L};
   }
   function pushWidgets(now){
@@ -860,7 +878,7 @@
   const PAGES = 'https://eddy970728.github.io/PandarIA-Fit/';
   function importRoutineCode(code){
     try{ const d = decodeRoutine(code); const r = newRoutine({name:tx('Rutina compartida', 'Shared routine', {pt: 'Rotina compartilhada'}), items: d.items, pandaria: true, goal: d.goal, source:'enlace'}); openEditor(r, true); toast('Rutina importada: revísala y guarda'); }
-    catch(e){ toast('El enlace de la rutina no es válido'); }
+    catch(e){ toast(e === 'cambiado' ? tx('El código está incompleto o cambiado. Pide que te lo vuelvan a enviar.','The code is incomplete or changed. Ask for it to be sent again.',{pt:'O código está incompleto ou alterado. Peça para enviarem de novo.'}) : 'El enlace de la rutina no es válido'); }
   }
   function openUrl(url){
     if (!url || !/^pandariafit:/i.test(url)) return;
@@ -972,7 +990,7 @@
         tx('las horas que dormiste anoche; con Premium, las noches cortas cuentan en tu Estado del día y en la intensidad que te sugiere.',
           'the hours you slept last night; with Premium, short nights count in your State of the day and in the intensity it suggests.',
           {pt:'as horas que você dormiu ontem à noite; com o Premium, as noites curtas contam no seu Estado do dia e na intensidade que ele sugere.'})],
-      [tx('Variabilidad de la frecuencia cardíaca (RMSSD)','Heart rate variability (RMSSD)',{pt:'Variabilidade da frequência cardíaca (RMSSD)'}),
+      [IOS ? tx('Variabilidad de la frecuencia cardíaca (SDNN, del Apple Watch)','Heart rate variability (SDNN, from Apple Watch)',{pt:'Variabilidade da frequência cardíaca (SDNN, do Apple Watch)'}) : tx('Variabilidad de la frecuencia cardíaca (RMSSD)','Heart rate variability (RMSSD)',{pt:'Variabilidade da frequência cardíaca (RMSSD)'}),
         tx('se muestra en milisegundos y, con Premium, tu Estado del día compara tu media de 7 días con tu línea base para tener en cuenta tu recuperación.',
           'shown in milliseconds and, with Premium, your State of the day compares your 7-day average with your baseline to take your recovery into account.',
           {pt:'aparece em milissegundos e, com o Premium, seu Estado do dia compara sua média de 7 dias com sua linha de base para levar em conta sua recuperação.'})]
@@ -1021,7 +1039,8 @@
       HD.steps7 = arr.length ? Math.round(arr.reduce((a, b) => a + (b.value || 0), 0) / 7) : 0;
     }catch(e){}
     if (s.weight) try{
-      const r = await HC.readSamples({dataType:'weight', startDate: iso(now - 90 * 86400000), endDate: iso(now), limit: 30});
+      // 1.13 (auditoría): Health Connect da primero lo más VIEJO y corta en el límite → se pide en tramos de ≤30 días, del más nuevo al más viejo, con límite alto
+      const r = {samples: await leerTramos('weight', now - 90 * 86400000, now, 1)};
       const last = (r.samples || []).filter(x => x.value > 20).sort((a, b) => Date.parse(b.startDate) - Date.parse(a.startDate))[0];
       if (last){
         HD.weight = Math.round(last.value * 10) / 10; HD.weightAt = Date.parse(last.startDate);
@@ -1032,14 +1051,14 @@
       }
     }catch(e){}
     if (s.hr) try{
-      let r = await HC.readSamples({dataType:'restingHeartRate', startDate: iso(now - 28 * 86400000), endDate: iso(now), limit: 40});
+      let r = {samples: await leerTramos('restingHeartRate', now - 28 * 86400000, now)};
       const L = (r.samples || []).filter(y => +y.value > 25 && +y.value < 150).sort((a, b) => Date.parse(b.startDate) - Date.parse(a.startDate));
       let x = L[0];
       if (x){ HD.hr = Math.round(x.value); HD.hrKind = 'en reposo';
         // 1.0.1: PandarIA compara el pulso en reposo de hoy con tu media (señal de cansancio, Premium)
         const prev = L.slice(1), at = Date.parse(x.startDate);
         window.PF_RHR = prev.length && now - at < 36 * 3600000 ? {last: Math.round(+x.value), avg: Math.round(prev.reduce((a, y) => a + (+y.value), 0) / prev.length), n: prev.length, at} : null; }
-      else { r = await HC.readSamples({dataType:'heartRate', startDate: iso(now - 86400000), endDate: iso(now), limit: 1}); x = (r.samples || [])[0]; if (x){ HD.hr = Math.round(x.value); HD.hrKind = 'última medida'; } }
+      else { r = {samples: await leerTramos('heartRate', now - 86400000, now, 1, 3600000)}; x = (r.samples || []).sort((a, b) => Date.parse(b.startDate) - Date.parse(a.startDate))[0]; if (x){ HD.hr = Math.round(x.value); HD.hrKind = 'última medida'; } }
     }catch(e){}
     // 1.3: sueño (minutos por noche) y variabilidad del pulso (RMSSD, ms) para la recuperación de PandarIA (Premium)
     if (s.sleep) try{
@@ -1052,7 +1071,7 @@
     }catch(e){}
     if (s.hrv) try{
       // 1.9.5.2: 60 días, para comparar la media de 7 días con la línea base
-      const r = await HC.readSamples({dataType:'heartRateVariability', startDate: iso(now - 60 * 86400000), endDate: iso(now), limit: 200});
+      const r = {samples: await leerTramos('heartRateVariability', now - 60 * 86400000, now)};
       const L = (r.samples || []).filter(y => +y.value > 5 && +y.value < 300).sort((a, b) => Date.parse(b.startDate) - Date.parse(a.startDate));
       const x = L[0];
       if (x){ HD.hrv = Math.round(+x.value); const prev = L.slice(1), at = Date.parse(x.startDate);
@@ -1061,16 +1080,30 @@
       else { HD.hrv = null; window.PF_HRV = null; }
     }catch(e){}
   }
+  // 1.13 (auditoría): lectura en tramos de como mucho 30 días (Health Connect no deja leer más de 30 días antes del permiso
+  // si no hay permiso de historial), del más reciente al más viejo y con límite alto (en Android llegan primero los más viejos).
+  // «basta»: parar en cuanto un tramo trae al menos esa cantidad (p. ej. el último peso). «paso»: largo de cada tramo.
+  async function leerTramos(dataType, desde, hasta, basta, paso){
+    const P = paso || 30 * 86400000, out = [];
+    for (let b = hasta; b > desde; b -= P){
+      const a = Math.max(desde, b - P);
+      try{ const r = await HC.readSamples({dataType, startDate: iso(a), endDate: iso(b), limit: 1000}); out.push(...(r.samples || [])); }catch(e){}
+      if (basta && out.length >= basta) break;
+    }
+    return out;
+  }
   // 1.9 · Datos del reloj: pulso y pasos del rato que duró cada entreno (Health Connect / Salud ya los tiene con los permisos de siempre).
   // El reloj sincroniza con retraso, así que se reintenta: a los 30 s, a los 3 min y cada vez que la app sincroniza, hasta 4 veces en 24 h.
   async function relojLeer(sess){
     const t0 = sess.start, t1 = sess.end + 60000; let hrs = [], pasos = 0;
     try{ const r = await HC.readSamples({dataType:'heartRate', startDate: iso(t0), endDate: iso(t1), limit: 5000});
       hrs = (r.samples || []).filter(x => { const t = Date.parse(x.startDate); return t >= t0 - 30000 && t <= t1; }).map(x => +x.value); }catch(e){}
-    try{ const r = await HC.readSamples({dataType:'steps', startDate: iso(t0), endDate: iso(t1), limit: 2000});
-      (r.samples || []).forEach(x => { const a = Date.parse(x.startDate), b = Date.parse(x.endDate || x.startDate), v = +x.value || 0;
-        if (b <= a){ if (a >= t0 && a <= t1) pasos += v; return; }
-        const ov = Math.max(0, Math.min(b, t1) - Math.max(a, t0)); pasos += v * ov / (b - a); }); }catch(e){}
+    // 1.13 (auditoría): teléfono y reloj (o pulsera) cuentan los mismos pasos → se suma por fuente y se usa la que más contó, no la suma de todas
+    try{ const r = await HC.readSamples({dataType:'steps', startDate: iso(t0), endDate: iso(t1), limit: 2000}), por = {};
+      (r.samples || []).forEach(x => { const a = Date.parse(x.startDate), b = Date.parse(x.endDate || x.startDate), v = +x.value || 0, f = x.sourceId || x.sourceName || x.source || '?';
+        if (b <= a){ if (a >= t0 && a <= t1) por[f] = (por[f] || 0) + v; return; }
+        const ov = Math.max(0, Math.min(b, t1) - Math.max(a, t0)); por[f] = (por[f] || 0) + v * ov / (b - a); });
+      pasos = Math.max(0, ...Object.values(por)); }catch(e){}
     return {hrs, pasos};
   }
   let relojOcupado = false;
@@ -1190,17 +1223,21 @@
     const s = HCS();
     if (!HC || !s.on || !s.writeWorkouts || !isPrem() || !sess || !(sess.end > sess.start)) return;
     if (window.__pfRelojSesion || sess.relojAW || sess.reloj === true || sess.relojId || sess.ext) return;
-    const hours = Math.max(0.05, (sess.end - sess.start) / 3600000), met = 3 + (sess.intensity || 6) * 0.45, kcal = Math.round(met * bodyWeight() * hours);
-    const muestra = () => HC.saveSample({dataType:'calories', value: kcal, startDate: iso(sess.start), endDate: iso(sess.end), metadata: {source:'PandarIA Fit', workout: sess.routineName}}).catch(() => {});
+    // 1.13 (auditoría): la misma regla de la app (gasto.sesion, Compendio 2024) restando el reposo; nada si dura más de 4 h
+    let kcal = 0; try{ kcal = typeof gastoActivo === 'function' ? (gastoActivo(sess) || 0) : 0; }catch(e){}
+    const nombre = sess.routineName ? (typeof trS === 'function' ? trS(sess.routineName) : sess.routineName) : 'PandarIA Fit';
+    const muestra = () => kcal > 0 ? HC.saveSample({dataType:'calories', value: kcal, startDate: iso(sess.start), endDate: iso(sess.end), metadata: {source:'PandarIA Fit', workout: nombre}}).catch(() => {}) : null;
     if (PFW && typeof PFW.guardarEntreno === 'function'){
-      PFW.guardarEntreno({id: String(sess.id), inicio: sess.start, fin: sess.end, kcal, tipo: tipoSalud(sess), nombre: sess.routineName || 'PandarIA Fit'})
+      PFW.guardarEntreno({id: String(sess.id), inicio: sess.start, fin: sess.end, kcal, tipo: tipoSalud(sess), nombre})
         .then(r => { if (!(r && r.guardado)) muestra(); }).catch(muestra);
     } else muestra();
   }
   window.PF_guardarEnSalud = guardarEnSalud;   // para las pruebas
   const _fw = finishWorkout;
   finishWorkout = function(mode){
+    const n0 = S.sessions.length;
     _fw.apply(this, arguments);
+    if (S.sessions.length === n0) return;   // 1.13: preguntó la hora de fin (entreno olvidado) y aún no guardó
     relojTras();
     guardarEnSalud(S.sessions[S.sessions.length - 1]);
   };
@@ -1256,9 +1293,9 @@
         ${IOS && !s.wkPerm ? `<div class="banner blue"><span class="ic">${I('spark',20)}</span><div class="grow sm" style="line-height:1.45">${tx('Nuevo: tus entrenos del Apple Watch u otras apps (Strava, Mi Fitness…) aparecen en Mi historial y cuentan para tu racha y tu recuperación.','New: your workouts from Apple Watch or other apps (Strava, Mi Fitness…) show up in My history and count for your streak and recovery.',{pt:'Novo: seus treinos do Apple Watch ou de outros apps (Strava, Mi Fitness…) aparecem no Meu histórico e contam para sua sequência e sua recuperação.'})}<br><button class="link sm" style="margin-top:8px" data-a="hcWkActivar">${tx('Activar','Turn on',{pt:'Ativar'})}</button></div></div>` : ''}
         ${s.perm13 ? '' : `<div class="banner blue"><span class="ic">${I('spark',20)}</span><div class="grow sm" style="line-height:1.45">${tx('Nuevo: PandarIA puede tener en cuenta tu sueño y la variabilidad del pulso para tu recuperación.','New: PandarIA can take your sleep and heart rate variability into account for your recovery.')}<br><button class="link sm" style="margin-top:8px" data-a="hcPerm13">${tx('Dar permiso','Allow')}</button></div></div>`}
         <button class="btn wide" data-a="hcSyncNow">${I('refresh',18)} Actualizar ahora</button>
-        <div class="sec">Leer de Health Connect</div><div class="card" style="padding:4px 12px">${tg('steps','Pasos',tx('Hoy y media de 7 días, pasos de cada entreno y, con Premium, tus calorías diarias','Today and 7-day average, steps of each workout and, with Premium, your daily calories',{pt:'Hoje e média de 7 dias, passos de cada treino e, com o Premium, suas calorias diárias'}))}${tg('weight','Peso','Se añade solo a Mi historial › Cuerpo')}${tg('hr','Pulso',tx('Pulso medio, máximo y zona en el resumen de cada entreno; en reposo, para tu Estado del día (Premium)','Average and max heart rate and zone in each workout summary; at rest, for your State of the day (Premium)',{pt:'Pulso médio, máximo e zona no resumo de cada treino; em repouso, para o seu Estado do dia (Premium)'}))}${tg('sleep',tx('Sueño','Sleep'),tx('Horas de la última noche; con Premium, cuentan en tu Estado del día','Hours last night; with Premium, they count in your State of the day',{pt:'Horas da última noite; com o Premium, contam no seu Estado do dia'}))}${tg('hrv',tx('Variabilidad del pulso','Heart rate variability'),tx('RMSSD en milisegundos; con Premium, se compara con tu línea base en el Estado del día','RMSSD in milliseconds; with Premium, compared with your baseline in the State of the day',{pt:'RMSSD em milissegundos; com o Premium, comparada com sua linha de base no Estado do dia'}))}${IOS && s.wkPerm ? tg('wk',tx('Entrenos','Workouts',{pt:'Treinos'}),tx('Los de tu Apple Watch u otras apps entran en Mi historial: cuentan para la racha, tus minutos de la semana y la recuperación','Those from your Apple Watch or other apps go into My history: they count for your streak, your weekly minutes and recovery',{pt:'Os do seu Apple Watch ou de outros apps entram no Meu histórico: contam para a sequência, seus minutos da semana e a recuperação'})) : ''}</div>
+        <div class="sec">Leer de Health Connect</div><div class="card" style="padding:4px 12px">${tg('steps','Pasos',tx('Hoy y media de 7 días, pasos de cada entreno y, con Premium, tus calorías diarias','Today and 7-day average, steps of each workout and, with Premium, your daily calories',{pt:'Hoje e média de 7 dias, passos de cada treino e, com o Premium, suas calorias diárias'}))}${tg('weight','Peso','Se añade solo a Mi historial › Cuerpo')}${tg('hr','Pulso',tx('Pulso medio, máximo y zona en el resumen de cada entreno; en reposo, para tu Estado del día (Premium)','Average and max heart rate and zone in each workout summary; at rest, for your State of the day (Premium)',{pt:'Pulso médio, máximo e zona no resumo de cada treino; em repouso, para o seu Estado do dia (Premium)'}))}${tg('sleep',tx('Sueño','Sleep'),tx('Horas de la última noche; con Premium, cuentan en tu Estado del día','Hours last night; with Premium, they count in your State of the day',{pt:'Horas da última noite; com o Premium, contam no seu Estado do dia'}))}${tg('hrv',tx('Variabilidad del pulso','Heart rate variability'),(IOS ? tx('SDNN del Apple Watch en milisegundos; con Premium, se compara con tu propia línea base en el Estado del día','SDNN from Apple Watch in milliseconds; with Premium, compared with your own baseline in the State of the day',{pt:'SDNN do Apple Watch em milissegundos; com o Premium, comparada com sua própria linha de base no Estado do dia'}) : tx('RMSSD en milisegundos; con Premium, se compara con tu línea base en el Estado del día','RMSSD in milliseconds; with Premium, compared with your baseline in the State of the day',{pt:'RMSSD em milissegundos; com o Premium, comparada com sua linha de base no Estado do dia'})))}${IOS && s.wkPerm ? tg('wk',tx('Entrenos','Workouts',{pt:'Treinos'}),tx('Los de tu Apple Watch u otras apps entran en Mi historial: cuentan para la racha, tus minutos de la semana y la recuperación','Those from your Apple Watch or other apps go into My history: they count for your streak, your weekly minutes and recovery',{pt:'Os do seu Apple Watch ou de outros apps entram no Meu histórico: contam para a sequência, seus minutos da semana e a recuperação'})) : ''}</div>
         <div class="sec">Guardar en Health Connect</div><div class="card" style="padding:4px 12px">${tg('writeWorkouts','Entrenos',IOS?'Como entreno de Salud, con calorías estimadas; si usas el Apple Watch, lo guarda el reloj':'Como calorías activas estimadas por duración e intensidad', true)}${tg('writeWeight','Peso','Cuando registras tu peso en Cuerpo', true)}${tg('writeFood','Comidas','Las calorías de lo que añades hoy a tu diario', true)}${tg('writeWater','Agua','Cada vaso o botella que sumas', true)}</div>
-        <div class="xs mut" style="margin:-4px 4px 8px;line-height:1.4">Si quitas algo del diario o del agua, bórralo también en Health Connect: PandarIA solo añade.</div>
+        <div class="xs mut" style="margin:-4px 4px 8px;line-height:1.4">Si corriges o borras una comida, un vaso de agua, un peso o un entreno, cámbialo también en Health Connect: PandarIA solo añade, no puede corregir ni borrar lo que ya guardó allí.</div>
         <div class="sec">PandarIA</div><div class="card" style="padding:4px 12px">${tg('useInPandaria','Usar mis pasos en las recomendaciones','Ajusta tus calorías diarias según tu actividad', true)}<button class="srow" data-a="estadoVer"><span class="grow"><div class="b">${tx('Estado del día','State of the day')}${prem ? '' : ' 🔒'}</div><div class="xs mut">${tx('Tu pulso en reposo, tu sueño y tu variabilidad del pulso frente a tu propia media','Your resting heart rate, sleep and heart rate variability against your own average',{pt:'Seu pulso em repouso, seu sono e sua variabilidade do pulso frente à sua própria média'})}</div></span>${I('right',16)}</button></div>
         <div class="row" style="gap:8px;margin-top:14px"><button class="btn grow sm" data-a="hcSettings">Permisos en Health Connect</button><button class="btn grow sm danger" data-a="hcOff">Desconectar</button></div>`;
     }

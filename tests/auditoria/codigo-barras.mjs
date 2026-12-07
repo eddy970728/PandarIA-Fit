@@ -19,7 +19,7 @@ for (const lang of ['es', 'en', 'pt']){
   w.Capacitor = {isNativePlatform: () => true, getPlatform: () => 'android', Plugins: {CapacitorHttp: {get: async o => { if (w.__resp === 'red') throw new Error('offline'); return {status: 200, data: w.__resp}; }}}};
   w.eval(`A.setLang('${lang}')`);
   const out = [];
-  for (const [k, prod] of Object.entries(P)){ w.__resp = {status: 1, product: prod}; const r = await w.eval('offBuscar("7790000000001")'); out.push(`${k}: ${r.none ? 'no encontrado' : r.error ? 'error ' + r.error : `«${r.d.n}» ${r.d.k} kcal/${r.d.porl}${r.d.bebida ? ' · cuenta como agua' : ''}`}`); }
+  for (const [k, prod] of Object.entries(P)){ w.__resp = {status: 1, product: prod}; const r = await w.eval('offBuscar("7790000000001")'); out.push(`${k}: ${r.none ? 'no encontrado' : r.sinKcal ? 'sin calorías en la ficha' : r.error ? 'error ' + r.error : `«${r.d.n}» ${r.d.k} kcal/${r.d.porl}${r.d.bebida ? ' · cuenta como agua' : ''}`}`); }
   w.__resp = 'texto que no es JSON'; let r = await w.eval('offBuscar("1")'); out.push('respuesta rota: ' + JSON.stringify(r));
   w.__resp = 'red'; r = await w.eval('offBuscar("1")'); out.push('sin red: ' + JSON.stringify(r));
   console.log(lang + '\n  ' + out.join('\n  '));

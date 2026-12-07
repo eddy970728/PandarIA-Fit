@@ -642,7 +642,9 @@ if (fs.existsSync(COPIA07)) {
     out.f5racha=JSON.stringify(fastRachas());
     out.f5sens=/energía suele ser más baja/.test(fastSensInsight()||'');
     const cbOk=(s,e)=>{ A.fastEdit('nuevo'); const k=document.querySelector('#modals .scrim:last-child [data-a="cbm"]').dataset.v; MODALS.length=0; renderModals(); MV={feS:toLocalInput(s),feE:toLocalInput(e)}; CB[k](); };
-    cbOk(Date.now()-40*3600000, Date.now()-20*3600000); out.f5anade=f5.history.length===9 && f5.history.some(x=>Math.round((x.end-x.start)/3600000)===20);
+    // 1.13 (auditoría): el ayuno olvidado no puede cruzarse con otro guardado → se añade en un hueco (9 h) y uno que se cruza se rechaza
+    cbOk(Date.now()-40*3600000, Date.now()-20*3600000); const f5cruza=f5.history.length===8;
+    cbOk(Date.now()-34*3600000, Date.now()-25*3600000); out.f5anade=f5cruza && f5.history.length===9 && f5.history.some(x=>Math.round((x.end-x.start)/3600000)===9);
     cbOk(Date.now()-2*3600000, Date.now()-5*3600000); out.f5rechaza=f5.history.length===9; MODALS.length=0; renderModals();
     LAYERS.push({t:'fastStats',p:{y:new Date().getFullYear(),m:new Date().getMonth()}}); renderLayers(); out.f5stats=/Racha actual/.test(document.querySelector('.layer:last-child').textContent) && document.querySelectorAll('.layer:last-child .cal .d').length>=28; LAYERS.length=0; renderLayers();
     f5.horario={on:true,hora:'00:00'}; const ini=fastHorarioIni(); A.fastDesdeHorario(); out.f5horario=!!f5.active && f5.active.start===ini && ini<=Date.now(); f5.active=null; f5.horario={on:false,hora:'20:00'};
@@ -712,7 +714,7 @@ if (fs.existsSync(COPIA07)) {
   comprobar('retos con amigos: el progreso PFP de un amigo se actualiza (no se repite)', r.rival === '[["Ana",9]]', r.rival);
   comprobar('ayuno 1.5: línea de fases en el anillo (una sola vez) y plan 23:1', r.f5linea && r.f5omad);
   comprobar('ayuno 1.5: rachas, y PandarIA compara cómo te sientan los ayunos largos', r.f5racha === '{"act":1,"mej":1}' && r.f5sens, r.f5racha);
-  comprobar('ayuno 1.5: añadir un ayuno olvidado y rechazar uno que termina antes de empezar', r.f5anade && r.f5rechaza);
+  comprobar('ayuno 1.5: añadir un ayuno olvidado y rechazar uno que termina antes de empezar o que se cruza con otro (1.13)', r.f5anade && r.f5rechaza);
   comprobar('ayuno 1.5: estadísticas con calendario y empezar desde el horario fijo', r.f5stats && r.f5horario);
   comprobar('progreso: un día aligerado no hace retroceder (sube desde los 100 kg, no desde 90; si solo hay días aligerados vuelve a 100)', r.ajNormal === 102.5 && r.ajSolo === 100, JSON.stringify([r.ajNormal, r.ajSolo]));
   comprobar('ayuno 1.5: terminar pregunta antes; uno de menos de 1 h no se guarda; se puede reanudar (y se quita del historial)', r.dzPregunta && r.dzCorto && r.dzReanuda && r.dzLargo, JSON.stringify([r.dzPregunta,r.dzCorto,r.dzReanuda,r.dzLargo]));
@@ -1584,7 +1586,7 @@ if (fs.existsSync(COPIA07)) {
   const a = abrir();
   await espera(900);
   a.w.eval(AYUDAS());
-  const r = JSON.parse(a.w.eval(`(()=>{ __reset(HOMBRE); S.profile.age=30; S.profile.weight=75; S.profile.sex='h'; window.isPremium=()=>true; const out={}; const t=Date.now()-3600e3;
+  const r = JSON.parse(a.w.eval(`(()=>{ __reset(HOMBRE); S.profile.age=30; S.profile.weight=75; S.profile.sex='h'; S.measures=(S.measures||[]).filter(m=>!m.peso); /* 1.13: el peso es el último de Cuerpo; aquí, el del perfil */ window.isPremium=()=>true; const out={}; const t=Date.now()-3600e3;
     S.sessions.push({id:'c1',routineId:'__cardio',routineName:'Cardio · Correr',start:t,end:t+30*60000,intensity:8,items:[],prs:[],vol:0,cardio:{act:'correr',int:'fuerte',work:1800}});
     S.sessions.push({id:'f1',routineId:'r',routineName:'Fuerza',start:t,end:t+60*60000,intensity:7,items:[],prs:[],vol:1000});
     out.fc=fcMax();

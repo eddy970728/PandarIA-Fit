@@ -89,8 +89,10 @@
     const o = {kcal: Math.round(T0.k), p: Math.round(T0.p), c: Math.round(T0.c), g: Math.round(T0.g),
       comidas: MEALS.map(([m, nom]) => { const L = items.filter(e => e.m === m); return {k: m, n: trS(nom), kcal: Math.round(L.reduce((a, e) => a + (+e.k || 0), 0)), num: L.length}; }),
       ahora: typeof mealNow === 'function' ? mealNow() : 'almuerzo', hechos: items.filter(e => e.w).map(e => e.w).slice(-20)};
+    // modo hábitos: el reloj no recibe calorías ni macros (solo qué se comió)
+    if (typeof habitos === 'function' && habitos()){ Object.assign(o, {habitos: true, kcal: 0, p: 0, c: 0, g: 0}); o.comidas.forEach(c => { c.kcal = 0; }); }
     if (prem() && WS().comidas !== false){
-      try{ const c = calcNutrition(); if (c && c.kcal) Object.assign(o, {meta: Math.round(c.kcal), metaP: Math.round(c.prot), metaC: Math.round(c.carbs), metaG: Math.round(c.fat)}); }catch(e){}
+      if (!o.habitos) try{ const c = calcNutrition(); if (c && c.kcal) Object.assign(o, {meta: Math.round(c.kcal), metaP: Math.round(c.prot), metaC: Math.round(c.carbs), metaG: Math.round(c.fat)}); }catch(e){}
       // apuntar comidas desde el reloj (Premium): favoritas, recientes y más usadas (unas 30 en total, sin repetir)
       const n = nd(), cuenta = {}; Object.keys(n.diario || {}).filter(d => d >= dayKey(Date.now() - 60 * 864e5)).forEach(d => (n.diario[d] || []).forEach(e => { cuenta[e.fid] = (cuenta[e.fid] || 0) + 1; }));
       const fav = (n.fav || []).map(alimGet).filter(Boolean).slice(0, 12);
@@ -249,10 +251,27 @@
     const d = datosReloj(o); if (!x || !d) return;
     x.relojDatos = Object.assign({}, x.relojDatos || {}, d); save(true);
   }
+  // 1.13 (auditoría): el contexto de la app tiene un tamaño máximo que Apple no publica; con muchas rutinas el envío fallaba en silencio.
+  // Las rutinas van ordenadas (la de hoy, las del plan, las usadas hace poco, el resto) y se recortan si el total pasa de ~48 KB.
+  const MAX_CTX = 48000;
   function contexto(){
-    const w = WS(), rs = S.routines.filter(r => !r.archived && r.items && r.items.length);
+    const w = WS(); let rs = S.routines.filter(r => !r.archived && r.items && r.items.length);
     let hoy = null; try{ hoy = rutinaHoyPendiente(); }catch(e){}
-    return {v: 1, idioma: (typeof LANG === 'function' ? LANG() : 'es'), premium: prem(), numerosGrandes: !!w.grandes, aviso10: !!w.aviso10, pulso: !!w.pulso,
+    const usada = {}; S.sessions.forEach(x => { if (x.routineId) usada[x.routineId] = Math.max(usada[x.routineId] || 0, x.end || 0); });
+    const enPlan = new Set(((S.plan || {}).order || []).map(String));
+    const peso = r => (hoy && r.id === hoy.id ? 4e13 : 0) + (enPlan.has(String(r.id)) ? 2e13 : 0) + (usada[r.id] || 0);
+    // se elige por prioridad, pero se mandan en el orden de siempre (el de Mis rutinas)
+    const pri = rs.slice().sort((a, b) => peso(b) - peso(a)).slice(0, 40), orden = r => rs.indexOf(r);
+    const o = contexto0(w, pri.slice().sort((a, b) => orden(a) - orden(b)), hoy), todas = o.rutinas;
+    if (JSON.stringify(o).length > MAX_CTX){
+      const tam = todas.map(x => JSON.stringify(x).length + 1); let total = JSON.stringify(o).length, n = pri.length;
+      while (n > 3 && total > MAX_CTX){ n--; const id = String(pri[n].id), i = todas.findIndex(x => String(x.id) === id); if (i >= 0){ total -= tam[i]; tam.splice(i, 1); todas.splice(i, 1); } }
+    }
+    return o;
+  }
+  function contexto0(w, rs, hoy){
+    return {v: 1, idioma: (typeof LANG === 'function' ? LANG() : 'es'), premium: prem(),
+      unidades: {peso: typeof uP === 'function' ? uP() : 'kg', agua: typeof uA === 'function' ? uA() : 'ml'}, numerosGrandes: !!w.grandes, aviso10: !!w.aviso10, pulso: !!w.pulso,
       secciones: prem() ? seccVisibles() : SECC.slice(),
       hoy: hoy ? hoy.id : null, rutinas: rs.slice(0, 40).map(rutinaReloj), resumen: resumen(),
       agua: (() => { try{ return aguaReloj(); }catch(e){ return null; } })(), ayuno: (() => { try{ return ayunoReloj(); }catch(e){ return null; } })(),

@@ -37,7 +37,16 @@ struct NutricionView: View {
                     if tienda.ultimaComida?.id == u.id { withAnimation { tienda.ultimaComida = nil } }
                 }
         }
-        if tienda.premium, let meta = n.meta, meta > 0 {
+        if n.habitos == true {
+            // modo hábitos: sin calorías ni gramos, como en el iPhone
+            VStack(spacing: 0) {
+                Text("\(tienda.numHoy)").font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit()
+                Text(tienda.numHoy == 1 ? L("alimento hoy", "item today", "alimento hoje") : L("alimentos hoy", "items today", "alimentos hoje")).font(.system(size: 12)).foregroundStyle(Color.pfGris)
+                Text(L("Modo hábitos", "Habits mode", "Modo hábitos")).font(.system(size: 10)).foregroundStyle(Color.pfNutricion)
+            }
+            .frame(maxWidth: .infinity).padding(.vertical, 4)
+            .accessibilityElement(children: .combine)
+        } else if tienda.premium, let meta = n.meta, meta > 0 {
             ZStack {
                 Anillo(progreso: Double(k) / Double(meta), color: .pfNutricion, grosor: 8)
                 VStack(spacing: 0) {
@@ -71,10 +80,12 @@ struct NutricionView: View {
     }
 
     @ViewBuilder func premium(_ n: NutriIPhone, _ mac: (p: Int, c: Int, g: Int)) -> some View {
-        HStack(spacing: 4) {
-            macro(L("Prot.", "Prot.", "Prot."), mac.p, n.metaP, Color(hex: 0xFF6B6B))
-            macro(L("Carb.", "Carbs", "Carb."), mac.c, n.metaC, Color.pfDorado)
-            macro(L("Grasa", "Fat", "Gord."), mac.g, n.metaG, Color.pfAgua)
+        if n.habitos != true {
+            HStack(spacing: 4) {
+                macro(L("Prot.", "Prot.", "Prot."), mac.p, n.metaP, Color(hex: 0xFF6B6B))
+                macro(L("Carb.", "Carbs", "Carb."), mac.c, n.metaC, Color.pfDorado)
+                macro(L("Grasa", "Fat", "Gord."), mac.g, n.metaG, Color.pfAgua)
+            }
         }
         if !(n.alimentos ?? []).isEmpty {
             NavigationLink(value: PasoNutri.alimentos) {
@@ -98,7 +109,7 @@ struct NutricionView: View {
                         .font(.system(size: 11)).foregroundStyle(Color.pfGris)
                 }
                 Spacer(minLength: 0)
-                Text(kc > 0 ? "\(numero(kc))" : "—").font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit().foregroundStyle(kc > 0 ? .white : Color.pfGris)
+                if n.habitos != true { Text(kc > 0 ? "\(numero(kc))" : "—").font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit().foregroundStyle(kc > 0 ? .white : Color.pfGris) }
             }
             .tarjeta(borde: c.k == n.ahora ? .pfNutricion.opacity(0.7) : .pfBorde)
             .accessibilityElement(children: .combine)
@@ -127,6 +138,7 @@ struct NutricionView: View {
 
 // Fila de un alimento o bebida: nombre y su primera ración con sus kcal
 struct FilaAlimento: View {
+    @EnvironmentObject var tienda: Tienda
     let f: Alim
     let color: Color
     var body: some View {
@@ -134,7 +146,7 @@ struct FilaAlimento: View {
         HStack(spacing: 6) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(f.n).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.8)
-                Text("\(p.l) · \(numero(Int((f.k * p.g / 100).rounded()))) kcal").font(.system(size: 11)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.8)
+                Text(tienda.habitos ? p.l : "\(p.l) · \(numero(Int((f.k * p.g / 100).rounded()))) kcal").font(.system(size: 11)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
             Image(systemName: "plus.circle.fill").font(.system(size: 16)).foregroundStyle(color)
@@ -223,7 +235,8 @@ struct CantidadView: View {
                 .focused($foco)
                 .digitalCrownRotation(por.es100 ? $gr : $q, from: por.es100 ? 5 : 0.25, through: por.es100 ? 1500 : 20, by: por.es100 ? 5 : 0.25,
                                       sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true)
-                Text("≈ \(numero(Int((f.k * gramos / 100).rounded()))) kcal" + (bebida ? " · \(Int(aguaDe(gramos).rounded())) ml " + L("de agua", "of water", "de água") : ""))
+                Text(tienda.habitos ? (bebida ? textoML(aguaDe(gramos)) + " " + L("de agua", "of water", "de água") : "\(Int(gramos.rounded())) g")
+                     : "≈ \(numero(Int((f.k * gramos / 100).rounded()))) kcal" + (bebida ? " · " + textoML(aguaDe(gramos)) + " " + L("de agua", "of water", "de água") : ""))
                     .font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
                 // Guardar antes que la comida del día: ya viene la de esta hora y así cabe sin desplazar en 40 mm
                 BotonPrincipal(texto: L("Guardar", "Save", "Salvar"), icono: "checkmark", color: color) { guardar() }

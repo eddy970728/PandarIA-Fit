@@ -78,7 +78,7 @@ struct UltimoView: View {
                     if let k = u.kcal, k > 0 { cuadro(numero(k), "kcal") }
                 }
                 if let v = u.vol, v > 0 {
-                    Text(L("Volumen", "Volume", "Volume") + ": \(numero(v)) kg" + ((u.pulso ?? 0) > 0 ? " · ♥ \(u.pulso!) " + L("lpm", "bpm", "bpm") : ""))
+                    Text(L("Volumen", "Volume", "Volume") + ": \(numero(Unidad.lb ? Int((Double(v) * 2.20462).rounded()) : v)) \(Unidad.peso)" + ((u.pulso ?? 0) > 0 ? " · ♥ \(u.pulso!) " + L("lpm", "bpm", "bpm") : ""))
                         .font(.system(size: 11)).foregroundStyle(Color.pfGris)
                 } else if let p = u.pulso, p > 0 {
                     Text(L("Pulso medio", "Average heart rate", "Frequência média") + ": \(p) " + L("lpm", "bpm", "bpm")).font(.system(size: 11)).foregroundStyle(Color.pfGris)

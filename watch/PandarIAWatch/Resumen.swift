@@ -90,7 +90,7 @@ struct ResumenView: View {
                     Image(systemName: "trophy.fill").font(.system(size: 12)).foregroundStyle(Color.pfDorado)
                     VStack(alignment: .leading, spacing: 0) {
                         Text(p.n).font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
-                        Text(p.s > 0 ? textoTiempo(p.s) : (p.kg > 0 ? "\(textoKg(p.kg)) kg × \(p.reps)" : "\(p.reps) reps")).font(.system(size: 11)).foregroundStyle(Color.pfGris)
+                        Text(p.s > 0 ? textoTiempo(p.s) : (p.kg > 0 ? "\(textoKg(p.kg)) \(Unidad.peso) × \(p.reps)" : "\(p.reps) reps")).font(.system(size: 11)).foregroundStyle(Color.pfGris)
                     }
                     Spacer(minLength: 0)
                 }
@@ -101,7 +101,7 @@ struct ResumenView: View {
             Rotulo(t: L("Frente a la última vez", "Compared to last time", "Comparado à última vez"))
             let d = Int((Double(c.vol - va) / Double(va) * 100).rounded())
             HStack(spacing: 4) {
-                dato("\(numero(c.vol)) kg", L("volumen", "volume", "volume") + " " + (d >= 0 ? "+\(d) %" : "−\(abs(d)) %"))
+                dato("\(numero(Unidad.lb ? Int((Double(c.vol) * 2.20462).rounded()) : c.vol)) \(Unidad.peso)", L("volumen", "volume", "volume") + " " + (d >= 0 ? "+\(d) %" : "−\(abs(d)) %"))
                 if let ma = c.minAntes { dato("\(c.min) min", (c.min <= ma ? "−\(ma - c.min)" : "+\(c.min - ma)") + " min") }
             }
         }

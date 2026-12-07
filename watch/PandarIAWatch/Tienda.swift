@@ -251,6 +251,7 @@ final class Tienda: ObservableObject {
         case .entreno: return hoy.map { L("Hoy", "Today", "Hoje") + ": \($0.nombre)" } ?? L("Tus rutinas", "Your routines", "Suas rotinas")
         case .nutricion:
             if let n = nutri {
+                if n.habitos == true { let c = numHoy; return c == 0 ? L("Diario de hoy", "Today’s diary", "Diário de hoje") : "\(c) " + (c == 1 ? L("alimento hoy", "item today", "alimento hoje") : L("alimentos hoy", "items today", "alimentos hoje")) }
                 let k = kcalHoy
                 if let m = n.meta { return m >= k ? L("Quedan", "Left:", "Restam") + " \(numero(m - k)) kcal" : "\(numero(k - m)) kcal " + L("de más", "over", "a mais") }
                 return "\(numero(k)) kcal " + L("hoy", "today", "hoje")
@@ -369,6 +370,8 @@ final class Tienda: ObservableObject {
         let base = nutri?.comidas.first { $0.k == m }?.kcal ?? 0
         return max(0, base + Int(sumaComida { $0.m == m ? $0.kcal : 0 }.rounded()))
     }
+    var habitos: Bool { nutri?.habitos == true }
+    var numHoy: Int { (nutri?.comidas ?? []).reduce(0) { $0 + numComida($1.k) } }
     func numComida(_ m: String) -> Int {
         let base = nutri?.comidas.first { $0.k == m }?.num ?? 0
         return max(0, base + Int(sumaComida { $0.m == m ? 1 : 0 }.rounded()))
@@ -662,6 +665,10 @@ final class Tienda: ObservableObject {
         premium = x.premium
         UserDefaults.standard.set(x.idioma, forKey: "idioma")
         UserDefaults.standard.set(x.premium, forKey: "premium")
+        if let u = x.unidades {
+            Unidad.lb = u.peso == "lb"; Unidad.oz = u.agua == "oz"
+            UserDefaults.standard.set(u.peso ?? "kg", forKey: "uPeso"); UserDefaults.standard.set(u.agua ?? "ml", forKey: "uAgua")
+        }
         numerosGrandes = x.numerosGrandes ?? false
         aviso10 = x.aviso10 ?? true
         pulsoActivo = x.pulso ?? true

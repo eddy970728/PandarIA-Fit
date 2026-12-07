@@ -25,6 +25,8 @@ struct DatosIPhone: Decodable {
     let ultimos: [Ultimo]?       // 1.13 · últimos entrenos: gratis 1 sin detalle; Premium 10 con detalle
     let prueba: Bool?            // ¿puede usar todavía la prueba de 3 días? (para el aviso del candado)
     let zonas: ZonasIPhone?      // Premium con las zonas encendidas: dónde empieza cada zona (lpm)
+    struct Uni: Decodable { let peso: String?; let agua: String? }
+    let unidades: Uni?           // 1.13 · kg o lb, ml u oz (las de la app del iPhone)
 }
 
 // 1.13 · Un entreno reciente (fase 7). Las series: [kg, reps, segundos].
@@ -141,6 +143,8 @@ struct NutriIPhone: Codable, Equatable {
     var fav: [String]?
     var rec: [String]?
     var mas: [String]?
+    // modo hábitos del iPhone: sin calorías ni macros en pantalla, solo qué se comió
+    var habitos: Bool? = nil
 }
 
 struct VivoIPhone: Decodable {

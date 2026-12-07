@@ -12,7 +12,7 @@ w.eval(`window.isPremium=()=>true; S.settings.onboarded=true; S.profile=Object.a
   S.routines=[newRoutine({name:'Fuerza A',pandaria:true,items:[buildItem('press_banca','musculo',3)]})];
   S.sessions=[{id:'s1',routineId:S.routines[0].id,routineName:'Fuerza A',start:${ini},end:${fin},intensity:6,items:[{exId:'press_banca',sets:[{kg:60,reps:8,done:true},{kg:60,reps:8,done:true}]}],prs:[]}];
   save(); MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers(); render();`);
-const r = JSON.parse(w.eval(`JSON.stringify({ hoyEntrene: trainedToday().length, historial: fmtDateL(S.sessions[0].end), csv: buildCSV().split('\\n')[1].split(',').slice(0,2).join(' '),
+const r = JSON.parse(w.eval(`JSON.stringify({ hoyEntrene: trainedToday().length, historial: fmtDateL(S.sessions[0].end), csv: buildCSV().split('\\n')[1].split(/[,;]/).slice(0,2).join(' '),
   mpLunes: (()=>{ try{ const c=mpCalc(); const d=c.dias||{}; return JSON.stringify({lunes:d['2026-12-14']&&d['2026-12-14'].pts, martes:d['2026-12-15']&&d['2026-12-15'].pts}); }catch(e){ return 'err '+e.message; } })() })`));
 console.log('Entreno lunes 14 23:20 → martes 15 00:40. A las 8:00 del martes:');
 console.log(' «entrenaste hoy» (martes):', r.hoyEntrene, '· historial muestra:', r.historial, '· CSV:', r.csv);

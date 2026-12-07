@@ -13,13 +13,13 @@ const w = dom.window; await espera(300);
 const r = JSON.parse(w.eval(`(()=>{ window.isPremium=()=>true; S.settings.onboarded=true;
   // calendario real de los últimos 10 días (paso por el mediodía, que no se ve afectado por el cambio de hora)
   const real=[]; for (let i=0;i<10;i++){ const t=new Date(); t.setHours(12,0,0,0); t.setDate(t.getDate()-i); real.push(dayKey(t.getTime())); }
-  const ingenuo=[...Array(10).keys()].map(i=>dayKey(Date.now()-i*DAY));
+  const ingenuo=[...Array(10).keys()].map(i=>typeof diaMenos==='function'?diaMenos(i):dayKey(Date.now()-i*DAY));   // 1.13: lo que usa la app
   // agua: objetivo cumplido todos los días menos el de hace 1 día (real[1]) y hoy
   const n=nut(); real.forEach((k,i)=>{ n.water[k]= (i===0||i===1)?200:4000; }); save();
   const wr=wRachas();
   // semana de agua (7 barras) y «Ayer»
-  const sem=[...Array(7).keys()].reverse().map(i=>dayKey(Date.now()-i*DAY));
-  return JSON.stringify({ahora:new Date().toString().slice(0,24), real, ingenuo, rachaAgua:wr.act, semanaAgua:sem, ayer:dayKey(Date.now()-DAY), semanaKey:new Date(weekKey(Date.now())).toDateString()});
+  const sem=[...Array(7).keys()].reverse().map(i=>typeof diaMenos==='function'?diaMenos(i):dayKey(Date.now()-i*DAY));
+  return JSON.stringify({ahora:new Date().toString().slice(0,24), real, ingenuo, rachaAgua:wr.act, semanaAgua:sem, ayer:typeof diaMenos==='function'?diaMenos(1):dayKey(Date.now()-DAY), semanaKey:new Date(weekKey(Date.now())).toDateString()});
 })()`));
 const faltan = r.real.filter(k => !r.ingenuo.includes(k)), dobles = r.ingenuo.filter((k, i) => r.ingenuo.indexOf(k) !== i);
 console.log(`${process.env.TZ} · ${r.ahora}`);
