@@ -8089,7 +8089,7 @@ function intTick(){
 }
 setInterval(intTick,200);
 function intFinish(fin){
-  const c=INT.cfg; const end=fin||Date.now();
+  const c=INT.cfg; let end=fin||Date.now();
   // 1.9: si terminas con la X a mitad de un tramo de trabajo, ese tramo también cuenta
   const pc=intCur(); if (pc && pc.type==='work'){ const el=Math.round(((INT.paused||end)-INT.t0)/1000); if (el>=1) INT.done.push({ex:pc.ex,time:Math.min(pc.dur,el)}); }
   if (!INT.done.length && !INT.rounds){ INT=null; delete S.intActivo; save(true); releaseAwake(); closeLayer(); toast('No se registró ningún intervalo'); return; }
@@ -8099,6 +8099,9 @@ function intFinish(fin){
   const name = c.nombre || (cdo?`Cardio · ${cardioActN(c.act)}`:`Intervalos · ${INT_FMT[c.fmt].n}`);
   const items = Object.entries(by).filter(([k])=>k!=='_t').map(([exId,sets])=>({exId,note:'',sets}));
   const work=INT.done.reduce((a,d)=>a+d.time,0);
+  // auditoría 2: intervalos o cardio que se quedaron en pausa durante horas o días (la app abierta en segundo plano): no se guardan
+  // como una sesión de 115 h; se cuenta lo que dura el plan (o el trabajo hecho, si es más) desde que empezó
+  { const plan=(INT.ph||[]).reduce((a,f)=>a+(+f.dur||0),0)*1000; if (end-INT.start>Math.max(6*3600e3,plan*3)) end=INT.start+Math.max(plan,work*1000,60000); }
   const session=cdo?{id:uid(),routineId:'__cardio',routineName:name,start:INT.start,end,intensity:CARDIO_INT[c.int].v,items,prs:[],vol:0,cardio:{act:c.act,int:c.int,work}}
     :{id:uid(),routineId:'__int',routineName:name,start:INT.start,end,intensity:7,items,prs:[],vol:0,int:{fmt:c.fmt,rounds:INT.rounds||null,work}};
   if (cdo && work<60){ INT=null; delete S.intActivo; save(true); releaseAwake(); closeLayer(); toast(tx('Menos de un minuto: no se guardó','Under a minute: not saved')); return; }

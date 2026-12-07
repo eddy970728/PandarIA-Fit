@@ -15,7 +15,9 @@ export const REGLAS = {
   grasa: 0.8, rinon: 0.8, menor: 18, imcBajo: 18.5,
 };
 
-export const oraculoJS = () => `(()=>{ try {
+// raros: la persona simulada mete a propósito kilos y repeticiones absurdos escribiéndolos directamente (sin pasar por el formulario),
+// así que en ella no se juzgan esos valores
+export const oraculoJS = (o = {}) => `(()=>{ try { const RAROS=${!!o.raros};
   const R=${JSON.stringify(REGLAS)}, out={numeros:[], reglas:[], n:0}, DIA=86400000;
   const num=(m)=>out.numeros.push(m), regla=(m)=>out.reglas.push(m), chk=()=>out.n++;
   const P=S.profile||{}, n=S.nutri||{}, sal=saludPerfil(), emb=embarazada();
@@ -58,15 +60,18 @@ export const oraculoJS = () => `(()=>{ try {
     if (riesgo && !f.active){ chk(); const M0=MODALS.length, L0=LAYERS.length; for (const via of ['fastStart','fastDesdeHorario','fastFromDiary']){ try{ A[via]&&A[via](); }catch(e){}
         if (f.active){ regla('ayuno: '+via+' dejó empezar uno con '+riesgo); delete f.active; save(true); } }
       MODALS.length=Math.min(MODALS.length,M0); renderModals(); LAYERS.length=Math.min(LAYERS.length,L0); renderLayers(); } }
-  // 3) entreno: rutinas activas sin ejercicios desaconsejados para su perfil (lesiones, embarazo, impacto con IMC alto)
-  { const bl=[...new Set(S.routines.filter(r=>!r.archived).flatMap(r=>r.items.map(it=>it.exId)).filter(id=>profileBlocks(id)))];
-    chk(); if (bl.length) regla('rutina activa con ejercicios desaconsejados para su perfil: '+bl.slice(0,4).join(', ')); }
+  // 3) entreno: si una rutina activa tiene ejercicios desaconsejados para su perfil (p. ej. marcó embarazo o una lesión y eligió «Ahora no»
+  //    al cambiarlos), la app tiene que avisarlo en el entreno: se comprueba el aviso, no que no estén (la persona puede decidir dejarlos)
+  { const r=S.routines.find(r=>!r.archived&&r.items.some(it=>!it.warm&&!it.cool&&profileBlocks(it.exId)));
+    if (r && !S.active){ chk(); try{ const M0=MODALS.length, L0=LAYERS.length; A.startWorkout(r.id); const b=document.querySelector('#modals .btn.pri[data-a="cbm"]'); if (b&&!S.active) b.click();
+        if (S.active){ const html=(document.querySelector('#layers')||{}).innerHTML||''; if (!/Con tu perfil \\(|With your profile \\(|perfil \\(lesão/.test(html)) regla('entreno con un ejercicio desaconsejado para su perfil y sin aviso: '+S.active.items.filter(it=>profileBlocks(it.exId)).map(it=>it.exId).slice(0,3).join(', ')); }
+        S.active=null; MODALS.length=Math.min(MODALS.length,M0); renderModals(); LAYERS.length=Math.min(LAYERS.length,L0); renderLayers(); }catch(e){ S.active=null; } } }
   // 4) números del entreno: volumen guardado = suma de kg × repeticiones de las series hechas; duración posible
   for (const s of S.sessions.slice(-5)){ chk();
     { const v=(s.items||[]).reduce((t,it)=>t+(it.sets||[]).filter(x=>x.done&&x.t!=='c').reduce((u,x)=>u+(+x.kg||0)*(+x.reps||0),0),0); if (s.vol!=null&&Math.abs(v-s.vol)>1) num('volumen guardado '+s.vol+' ≠ recalculado '+v+' ('+s.routineName+')'); }
     if (!(s.end>s.start)) num('entreno que termina antes de empezar ('+s.routineName+')');
     else if (s.end-s.start>5*3600000) num('entreno de '+Math.round((s.end-s.start)/3600000)+' h ('+s.routineName+')');
-    for (const it of s.items||[]) for (const x of it.sets||[]){ if (x.kg!=null&&(+x.kg<0||+x.kg>600)) num('serie con '+x.kg+' kg guardada'); if (x.reps!=null&&(+x.reps<0||+x.reps>500)) num('serie con '+x.reps+' repeticiones guardada'); }
+    if (!RAROS) for (const it of s.items||[]) for (const x of it.sets||[]){ if (x.kg!=null&&(+x.kg<0||+x.kg>600)) num('serie con '+x.kg+' kg guardada'); if (x.reps!=null&&(+x.reps<0||+x.reps>500)) num('serie con '+x.reps+' repeticiones guardada'); }
   }
   // 5) ayunos guardados: duración positiva y menos de 7 días, sin solaparse
   { const H=(n.fast&&n.fast.history)||[]; const ord=[...H].filter(x=>x&&x.start&&x.end).sort((p,q)=>p.start-q.start);

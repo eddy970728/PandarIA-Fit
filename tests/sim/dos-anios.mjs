@@ -141,7 +141,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     } catch (e) {}
     try {
       // Auditoría 2: cada semana, el oráculo recalcula aparte las cifras y comprueba todas las reglas de salud que le tocan
-      if (dia % 7 === 3) { limpiar(); const o = JSON.parse(a.ev(oraculoJS())); f.oraculo += o.n; o.numeros.forEach(x => f.numeros.add(x)); o.reglas.forEach(x => f.reglas.add(x)); erroresDe('oráculo'); }
+      if (dia % 7 === 3) { limpiar(); const o = JSON.parse(a.ev(oraculoJS({ raros: p.datosRaros }))); f.oraculo += o.n; o.numeros.forEach(x => f.numeros.add(x)); o.reglas.forEach(x => f.reglas.add(x)); erroresDe('oráculo'); }
       // cambios de vida
       for (const [k, v] of p.eventos[dia] || []) {
         limpiar();
