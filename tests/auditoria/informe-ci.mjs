@@ -80,6 +80,12 @@ const aceptado = x => ACEPT.some(r => r.test(String(x)));
       const malas = res.filter(x => !aceptado(x)); if (ex !== '0' || malas.length) alertas.push(`${n}: ${malas.length} hallazgos${ex !== '0' ? ' (salida ' + ex + ')' : ''}`); }
     P('Capturas de la pantalla real: artefactos «emulador-android» y «simulador-iphone».'); P(''); } }
 
+// 7. Mutaciones: ¿las pruebas notan un cambio pequeño en el código de salud y de números?
+{ const L = todos.filter(f => /mut-\d+\.log$/.test(f)).sort(); let det = 0, viv = 0; const vivas = [];
+  for (const f of L){ const t = lee(f); const m = t.match(/(\d+) detectadas · (\d+) sobreviven/); if (m){ det += +m[1]; viv += +m[2]; } t.split('\n').filter(l => /^\s*- sobrevive/.test(l)).forEach(l => vivas.push(l.replace(/^\s*-\s*sobrevive \(ninguna prueba lo nota\):\s*/, ''))); if (!/exit 0\s*$/.test(t)) alertas.push(`mutaciones ${path.basename(f)}: no terminó`); }
+  if (L.length){ P('## 7. Romper la app a propósito (mutaciones)'); P(`${det} cambios detectados por las pruebas · ${viv} que ninguna prueba notó · puntuación ${det + viv ? Math.round(det / (det + viv) * 100) : 0} %`);
+    if (vivas.length){ P('\nSitios sin prueba de verdad (para añadir una):'); vivas.slice(0, 20).forEach(x => P(`  · ${x.slice(0, 220)}`)); } P(''); } }
+
 // 5. Mapa de lo que nunca se probó (cobertura de las personas simuladas)
 { const C = todos.filter(f => /cob-u\d+\.json$/.test(f)); const todas = new Set(), hechas = new Set();
   for (const f of C){ try{ const d = JSON.parse(lee(f)); d.todas.forEach(x => todas.add(x)); d.hechas.forEach(x => hechas.add(x)); }catch(e){} }
@@ -91,7 +97,7 @@ const aceptado = x => ACEPT.some(r => r.test(String(x)));
 
 // Lo nuevo, lo ya conocido y lo arreglado frente a la revisión anterior; tests/auditoria/aceptados.txt = avisos revisados que no son fallo
 const norm = x => x.replace(/^\s*-\s*/, '').replace(/\d+([.,]\d+)?/g, '#').replace(/\s+/g, ' ').trim().slice(0, 200);
-const items = out.filter(l => /^\s*-\s/.test(l) && !/^\s*- \*\*/.test(l) && !/^\s*- (cambió|nueva|ya no está): /.test(l)).map(norm).filter(Boolean); // los cambios de capturas no son fallos
+const items = out.filter(l => /^\s*-\s/.test(l) && !/^\s*- \*\*/.test(l) && !/^\s*- (cambió|nueva|ya no está|sobrevive)/.test(l)).map(norm).filter(Boolean); // los cambios de capturas no son fallos
 const actuales = [...new Set(items)], aceptados = actuales.filter(aceptado), reales = actuales.filter(x => !aceptado(x));
 let previos = null; try{ previos = JSON.parse(fs.readFileSync(process.env.ANTERIOR || 'anterior/hallazgos.json', 'utf8')); }catch(e){}
 const cab = ['## 0. Qué cambió desde la revisión anterior'];
