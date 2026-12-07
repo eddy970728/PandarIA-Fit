@@ -8,4 +8,5 @@ What to test in 1.13
 7. Create a new routine: strength routines come with 3 sets per exercise, and 1-minute rests if your goal is losing fat.
 8. Health: do a workout with another app or with the watch's Workout app (a walk is fine). When you open PandarIA it must show up in My history. In a workout done with the app and the watch, “Your watch” must show heart rate, steps and kcal.
 9. Decimals: in Body, workout weights and your profile, type 72.5 (or 72,5 if your iPhone uses a comma). It must save correctly and show your phone's separator.
+10. Mi PandarIA: the Water mission must show the same as the Water ring (drinks from your diary too). Turn the iPhone sideways: the app must fill the whole screen.
 If something fails, take a screenshot and send it with “Contact the creator”.

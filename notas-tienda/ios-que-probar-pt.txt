@@ -8,4 +8,5 @@ O que testar na 1.13
 7. Crie uma rotina nova: as de força vêm com 3 séries por exercício e, se seu objetivo é perder gordura, 1 minuto de descanso.
 8. Saúde: faça um treino com outro app ou com o app Treino do relógio (uma caminhada serve). Ao abrir o PandarIA ele tem que aparecer no Meu histórico. Num treino feito com o app e o relógio, «Seu relógio» tem que mostrar pulso, passos e kcal.
 9. Números com vírgula: em Corpo, nos quilos do treino e no perfil, escreva 72,5. Tem que salvar certo e aparecer com vírgula (ou ponto, se o seu iPhone usa ponto).
+10. Mi PandarIA: a missão Água tem que marcar o mesmo que o anel de Água (também as bebidas do diário). Gire o iPhone: o app tem que ocupar a tela toda.
 Se algo falhar, tire um print e envie pelo «Fale com o criador».
