@@ -135,6 +135,9 @@
     if (yaHecho(o.id)) return; const f = nut().fast;
     if (!f.screened || f.blocked){ avisoReloj(T('Configura el ayuno en el iPhone para poder empezarlo desde el reloj', 'Set up fasting on your iPhone to start it from your watch', 'Configure o jejum no iPhone para começar pelo relógio')); return; }
     if (f.active){ marcar(o.id); return; }
+    // auditoría 2: menor de 18, embarazo, TCA o IMC bajo → no se empieza desde el reloj
+    let veto = null; try{ veto = typeof ayunoVetado === 'function' ? ayunoVetado() : null; }catch(e){}
+    if (veto){ avisoReloj(veto === 'menor' ? T('El ayuno no se recomienda en menores de 18 años', 'Fasting is not recommended for under-18s', 'O jejum não é recomendado para menores de 18 anos') : veto === 'emb' ? T('En el embarazo o la lactancia no se recomienda ayunar', 'Fasting is not recommended during pregnancy or breastfeeding', 'Na gravidez ou na amamentação não se recomenda jejuar') : T('Por tu perfil, el ayuno no es recomendable sin supervisión', 'Given your profile, fasting is not advisable without supervision', 'Pelo seu perfil, o jejum não é recomendável sem supervisão')); marcar(o.id); return; }
     // si PandarIA tiene que avisar antes (embarazo o poco peso / comer poco), se responde en el iPhone
     let riesgo = false; try{ riesgo = (typeof embarazada === 'function' && embarazada()) || (typeof riesgoPeso === 'function' && !!riesgoPeso()); }catch(e){}
     if (riesgo){ avisoReloj(T('PandarIA quiere comentarte algo antes de ayunar: ábrelo en el iPhone', 'PandarIA wants to tell you something before fasting: open it on your iPhone', 'O PandarIA quer te dizer algo antes do jejum: abra no iPhone')); return; }

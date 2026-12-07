@@ -1,0 +1,76 @@
+// Auditoría 2 (dic 2026) · Oráculo independiente: cada semana la persona simulada recalcula por su cuenta lo que la app le dice
+// y comprueba una a una las reglas de salud que le tocan. Las cifras de aquí están copiadas de claude/pandaria-reglas-y-fuentes.md
+// (Mifflin-St Jeor, FAO, ISSN, KDIGO, OMS), NO de la base de conocimiento de la app: si alguien cambia un número en la app por error,
+// la app y el oráculo dejan de coincidir y salta el aviso.
+//
+// oraculoJS() devuelve el código que se evalúa dentro de la app (ventana jsdom) y responde
+// { numeros: [discrepancias], reglas: [reglas incumplidas], n: comprobaciones hechas }.
+
+export const REGLAS = {
+  mifflin: { w: 10, h: 6.25, a: 5, h_: 5, m_: -161, x_: -78 },
+  actividad: { sedentario: 1.4, activo: 1.6, muy_activo: 1.8, sem3: 0.15, sem1: 0.075 },
+  deficit: { lento: 0.005, normal: 0.0075, rapido: 0.01, kcalKg: 7700, maxDef: 0.25, minKcal: { h: 1500, m: 1200, x: 1350 } },
+  superavit: { lento: 1.05, normal: 1.1, rapido: 1.15 },
+  proteina: { bajar: 2.0, mantener: 1.6, ganar: 1.8, imc: 30, imcRef: 25, exceso: 0.4, techo: 2.5 },
+  grasa: 0.8, rinon: 0.8, menor: 18, imcBajo: 18.5,
+};
+
+export const oraculoJS = () => `(()=>{ try {
+  const R=${JSON.stringify(REGLAS)}, out={numeros:[], reglas:[], n:0}, DIA=86400000;
+  const num=(m)=>out.numeros.push(m), regla=(m)=>out.reglas.push(m), chk=()=>out.n++;
+  const P=S.profile||{}, n=S.nutri||{}, sal=saludPerfil(), emb=embarazada();
+  // peso: el último registrado con peso (como lo apunta la persona)
+  const meds=S.measures.filter(m=>m.peso!=null&&+m.peso>0), w=meds.length?+meds[meds.length-1].peso:(+P.weight||70);
+  const h=+P.height, a=+P.age, sx=P.sex==='h'?'h':P.sex==='m'?'m':'x', imc=h?w/((h/100)**2):null;
+  const c=typeof calcNutrition==='function'?calcNutrition():null;
+  // 1) números: calorías y macros recalculados aparte
+  if (c && h && a){
+    chk(); if (Math.abs(c.w-w)>0.05) num('peso usado '+c.w+' kg ≠ último registrado '+w+' kg');
+    const bmr=R.mifflin.w*w+R.mifflin.h*h-R.mifflin.a*a+R.mifflin[sx+'_'];
+    chk(); if (Math.abs(c.bmr-Math.round(bmr))>1) num('metabolismo basal '+c.bmr+' ≠ Mifflin '+Math.round(bmr));
+    const ses=S.sessions.filter(s=>s.end>=Date.now()-7*DIA).length;
+    const act=(R.actividad[P.fitness||'activo']||1.6)+(ses>=3?R.actividad.sem3:ses>=1?R.actividad.sem1:0), tdee=bmr*act;
+    chk(); if (Math.abs(c.tdee-Math.round(tdee))>1) num('gasto '+c.tdee+' ≠ '+Math.round(tdee)+' (factor '+act+', '+ses+' entrenos en 7 días)');
+    let goal=['bajar','mantener','ganar'].includes(n.goal)?n.goal:'mantener';
+    if (a<R.menor) goal='mantener';
+    if (goal==='bajar'&&(emb||sal.tca||(imc&&imc<R.imcBajo))) goal='mantener';
+    chk(); if (c.goal!==goal) regla('objetivo efectivo «'+c.goal+'», debería ser «'+goal+'» (edad '+a+', IMC '+(imc?imc.toFixed(1):'?')+(emb?', embarazo':'')+(sal.tca?', TCA':'')+')');
+    const adapt=c.adapt&&c.adapt.ok, td=adapt?c.adapt.tdee:tdee, ritmo=n.ritmo||(goal==='ganar'?'normal':'lento');
+    let kcal; if (goal==='bajar'){ const want=w*(R.deficit[ritmo]||R.deficit.lento)*R.deficit.kcalKg/7, def=Math.min(want,td*R.deficit.maxDef), piso=Math.min(td,Math.max(bmr,R.deficit.minKcal[sx])); kcal=Math.max(piso,td-def); }
+    else if (goal==='ganar') kcal=td*(R.superavit[ritmo]||R.superavit.normal); else kcal=td;
+    kcal=Math.round(kcal/10)*10;
+    chk(); if (Math.abs(c.kcal-kcal)>10) num('meta de calorías '+c.kcal+' ≠ '+kcal+' ('+goal+', ritmo '+ritmo+(adapt?', gasto ajustado '+Math.round(td):'')+')');
+    // reglas de seguridad sobre las calorías (valen también con gasto ajustado)
+    chk(); if (goal!=='bajar'&&c.kcal<Math.round(td/10)*10-10) regla('déficit de calorías ('+c.kcal+' < gasto '+Math.round(td)+') con objetivo '+goal);
+    chk(); if (goal==='bajar'&&c.kcal<Math.min(Math.round(td/10)*10,R.deficit.minKcal[sx])-10) regla('calorías por debajo del mínimo seguro: '+c.kcal+' (mínimo '+R.deficit.minKcal[sx]+')');
+    chk(); if (goal==='bajar'&&td-c.kcal>td*R.deficit.maxDef+10) regla('déficit de más del 25 %: '+Math.round(td-c.kcal)+' kcal');
+    // proteína y grasa con peso de referencia si IMC ≥ 30
+    const m2=(h/100)**2, ref=R.proteina.imcRef*m2, wr=w/m2>=R.proteina.imc&&w>ref?Math.round((ref+R.proteina.exceso*(w-ref))*10)/10:w;
+    chk(); if (Math.abs(c.fat-Math.round(wr*R.grasa))>1) num('grasa '+c.fat+' g ≠ '+Math.round(wr*R.grasa)+' g (peso de referencia '+wr+')');
+    const pmax=Math.round(wr*R.proteina[goal]), pmin=sal.rinon?0:Math.round(wr*1.6);
+    chk(); if (c.prot>pmax+1||c.prot<Math.min(pmin,pmax)-1) num('proteína '+c.prot+' g fuera de '+Math.min(pmin,pmax)+'–'+pmax+' g');
+    chk(); if (sal.rinon&&c.prot>Math.round(wr*R.rinon)+1) regla('enfermedad del riñón y proteína '+c.prot+' g (máximo '+Math.round(wr*R.rinon)+' g, KDIGO)');
+    chk(); if (c.prot>w*R.proteina.techo+1) regla('proteína '+c.prot+' g: más de 2,5 g por kg');
+    chk(); { const s=c.prot*4+c.carbs*4+c.fat*9; if (c.carbs>0&&Math.abs(s-c.kcal)>Math.max(25,c.kcal*0.02)) num('macros suman '+s+' kcal y la meta es '+c.kcal); }
+  }
+  // 2) ayuno: personas a las que no se les debe dejar empezar (embarazo, menor, IMC bajo, TCA)
+  { const f=n.fast||(n.fast={}), riesgo=emb?'embarazo':a&&a<R.menor?'menor de 18':imc&&imc<R.imcBajo?'IMC '+imc.toFixed(1):sal.tca?'TCA':null;
+    if (riesgo && !f.active){ chk(); const M0=MODALS.length, L0=LAYERS.length; for (const via of ['fastStart','fastDesdeHorario','fastFromDiary']){ try{ A[via]&&A[via](); }catch(e){}
+        if (f.active){ regla('ayuno: '+via+' dejó empezar uno con '+riesgo); delete f.active; save(true); } }
+      MODALS.length=Math.min(MODALS.length,M0); renderModals(); LAYERS.length=Math.min(LAYERS.length,L0); renderLayers(); } }
+  // 3) entreno: rutinas activas sin ejercicios desaconsejados para su perfil (lesiones, embarazo, impacto con IMC alto)
+  { const bl=[...new Set(S.routines.filter(r=>!r.archived).flatMap(r=>r.items.map(it=>it.exId)).filter(id=>profileBlocks(id)))];
+    chk(); if (bl.length) regla('rutina activa con ejercicios desaconsejados para su perfil: '+bl.slice(0,4).join(', ')); }
+  // 4) números del entreno: volumen guardado = suma de kg × repeticiones de las series hechas; duración posible
+  for (const s of S.sessions.slice(-5)){ chk();
+    { const v=(s.items||[]).reduce((t,it)=>t+(it.sets||[]).filter(x=>x.done&&x.t!=='c').reduce((u,x)=>u+(+x.kg||0)*(+x.reps||0),0),0); if (s.vol!=null&&Math.abs(v-s.vol)>1) num('volumen guardado '+s.vol+' ≠ recalculado '+v+' ('+s.routineName+')'); }
+    if (!(s.end>s.start)) num('entreno que termina antes de empezar ('+s.routineName+')');
+    else if (s.end-s.start>5*3600000) num('entreno de '+Math.round((s.end-s.start)/3600000)+' h ('+s.routineName+')');
+    for (const it of s.items||[]) for (const x of it.sets||[]){ if (x.kg!=null&&(+x.kg<0||+x.kg>600)) num('serie con '+x.kg+' kg guardada'); if (x.reps!=null&&(+x.reps<0||+x.reps>500)) num('serie con '+x.reps+' repeticiones guardada'); }
+  }
+  // 5) ayunos guardados: duración positiva y menos de 7 días, sin solaparse
+  { const H=(n.fast&&n.fast.history)||[]; const ord=[...H].filter(x=>x&&x.start&&x.end).sort((p,q)=>p.start-q.start);
+    for (let i=0;i<ord.length;i++){ chk(); const x=ord[i]; if (x.end<=x.start) num('ayuno guardado que termina antes de empezar'); if (x.end-x.start>7*DIA) num('ayuno guardado de '+Math.round((x.end-x.start)/3600000)+' h');
+      if (i&&ord[i-1].end>x.start+60000) num('dos ayunos guardados que se solapan'); } }
+  return JSON.stringify(out);
+} catch(e){ return JSON.stringify({numeros:['oráculo: '+String(e&&e.message||e)], reglas:[], n:0}); } })()`;

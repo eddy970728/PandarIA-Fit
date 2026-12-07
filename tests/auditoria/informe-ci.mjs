@@ -12,7 +12,7 @@ const alertas = [];
 // 1. Simulación
 { const res = todos.filter(f => /res-u\d+(-2a)?\.jsonl$/.test(f)); let n = 0, secs = 0; const tot = {}, ej = {}, lento = {};
   for (const f of res) for (const l of lee(f).split('\n').filter(Boolean)){ let d; try{ d = JSON.parse(l); }catch(e){ continue; } n++; secs += d.s || 0;
-    for (const k of ['errores', 'raros', 'ciencia', 'identidad', 'datos']){ const L = d[k] || []; tot[k] = (tot[k] || 0) + L.length; (ej[k] = ej[k] || []); L.forEach(x => { if (ej[k].length < 15) ej[k].push(`${String(d.p || '').slice(0, 30)} · ${String(x).slice(0, 220)}`); }); }
+    for (const k of ['errores', 'raros', 'ciencia', 'identidad', 'datos', 'numeros', 'reglas']){ const L = d[k] || []; tot[k] = (tot[k] || 0) + L.length; (ej[k] = ej[k] || []); L.forEach(x => { if (ej[k].length < 15) ej[k].push(`${String(d.p || '').slice(0, 30)} · ${String(x).slice(0, 220)}`); }); }
     for (const [s, v] of Object.entries(d.lento || {})) lento[s] = Math.max(lento[s] || 0, (v && v.max) || 0); }
   const estado = todos.filter(f => /estado\.txt$/.test(f)).map(lee).join('').trim().split('\n').filter(Boolean);
   const fallidas = estado.filter(l => !/rc=0\b/.test(l));
@@ -20,7 +20,7 @@ const alertas = [];
   P(`Totales: ${Object.entries(tot).map(([k, v]) => `${k} ${v}`).join(' · ') || '—'}`);
   if (fallidas.length){ P(`\nPersonas que no terminaron: ${fallidas.join(' · ')}`); alertas.push(`simulación: ${fallidas.length} personas no terminaron`); }
   P(`\nPantallas más lentas (ms): ${Object.entries(lento).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => `${k} ${v}`).join(' · ') || '—'}`);
-  for (const [k, L] of Object.entries(ej)) if (L.length){ P(`\n**${k}** (${tot[k]})`); L.forEach(x => P(`- ${x}`)); if (k === 'errores') alertas.push(`simulación: ${tot[k]} errores`); }
+  for (const [k, L] of Object.entries(ej)) if (L.length){ P(`\n**${k}** (${tot[k]})`); L.forEach(x => P(`- ${x}`)); if (['errores', 'ciencia', 'datos', 'numeros', 'reglas'].includes(k)) alertas.push(`simulación: ${tot[k]} ${k}`); }
   P(''); }
 
 // 2. Batería y pruebas sueltas

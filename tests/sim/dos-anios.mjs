@@ -7,6 +7,7 @@
 //   node tests/sim/dos-anios.mjs [días=730] [desde-hasta=0-119]
 import { abrirApp, rng, RAROS } from './app.mjs';
 import fs from 'node:fs';
+import { oraculoJS } from './oraculo.mjs';
 
 const DIAS = +process.argv[2] || 730, REAB = +process.env.REAB || 45;
 const [DESDE, HASTA] = (process.argv[3] || '0-127').split('-').map(Number);
@@ -60,7 +61,8 @@ const NUEVOS = ['habitos', 'viajero', 'olvida', 'unidades', 'poliglota', 'caotic
 for (let i = 128; i < 200; i++) {
   const p = genP(i), tipo = NUEVOS[(i - 128) % NUEVOS.length]; p.nuevo = tipo;
   const ev = (d, k, v) => { (p.eventos[d] = p.eventos[d] || []).push([k, v]); };
-  if (tipo === 'habitos') p.habitos = true;
+  if (tipo === 'habitos') { p.habitos = true; if (i % 12 < 6) p.tca = true; } // la mitad, con un trastorno de la conducta alimentaria marcado
+  if (tipo === 'unidades' && i % 12 < 6) p.rinon = true; // la mitad, con enfermedad del riñón
   if (tipo === 'viajero') { p.premium = true; for (let d = 20 + (i % 30); d < 730; d += 80 + (i % 20)) { ev(d, 'viaje', true); ev(d + 10, 'viaje', false); } }
   if (tipo === 'olvida') p.olvida = true;
   if (tipo === 'unidades') for (let d = 30 + (i % 25), k = 0; d < 730; d += 60, k++) ev(d, 'unit', k % 2 ? 'kg' : 'lb');
@@ -68,13 +70,14 @@ for (let i = 128; i < 200; i++) {
   if (tipo === 'caotico') Object.assign(p, { datosRaros: true, doble: true, nocturno: true });
   P.push(p);
 }
-const desc = p => `Q${String(p.i).padStart(3, '0')}${p.estilo ? ' ' + p.estilo.toUpperCase() : ''} ${p.edad}${p.sexo} ${p.peso}kg/${p.alto} ${p.meta}${p.les.length ? ' [' + p.les + ']' : ''}${p.ayuno ? ' ayuno' + p.ayuno : ''}${p.embarazo ? ' embarazo' : ''}${p.diabetes ? ' diabetes' : ''}${p.animo ? ' ánimo' : ''}${p.sueno ? ' sueño' : ''} ${p.constancia} ${p.equipo}${p.us ? ' US' : ''} ${p.premium ? 'Pre' : 'Grat'} ${p.lang}${p.mini ? ' mini' : ''}${p.nuevo ? ' «' + p.nuevo + '»' : ''}`;
+const desc = p => `Q${String(p.i).padStart(3, '0')}${p.estilo ? ' ' + p.estilo.toUpperCase() : ''} ${p.edad}${p.sexo} ${p.peso}kg/${p.alto} ${p.meta}${p.les.length ? ' [' + p.les + ']' : ''}${p.ayuno ? ' ayuno' + p.ayuno : ''}${p.embarazo ? ' embarazo' : ''}${p.diabetes ? ' diabetes' : ''}${p.animo ? ' ánimo' : ''}${p.sueno ? ' sueño' : ''} ${p.constancia} ${p.equipo}${p.us ? ' US' : ''} ${p.premium ? 'Pre' : 'Grat'} ${p.lang}${p.mini ? ' mini' : ''}${p.tca ? ' TCA' : ''}${p.rinon ? ' riñón' : ''}${p.nuevo ? ' «' + p.nuevo + '»' : ''}`;
 
+if (process.env.LISTAR) { P.forEach(p => console.log(desc(p))); process.exit(0); } // LISTAR=1: solo la lista de personas
 const EQ = { gym: 'EQUIP_GYM', casa: "['pc','est']", mancuernas: "['pc','est','man','ban','bnd','bici']", parque: "['pc','est','dom','par','barra_paralelas']" };
 
 for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i <= HASTA)) {
   const t0 = Date.now(), r = rng(7000 + p.i);
-  const f = { errores: new Set(), raros: new Set(), ciencia: new Set(), identidad: new Set(), datos: new Set(), lento: {}, reaperturas: 0, toques: 0 };
+  const f = { errores: new Set(), raros: new Set(), ciencia: new Set(), identidad: new Set(), datos: new Set(), numeros: new Set(), reglas: new Set(), cuenta: {}, oraculo: 0, lento: {}, reaperturas: 0, toques: 0 };
   const borrados = new Set();
   // Auditoría 1.13: REGIONES=UY,MX,BR,… reparte países (coma o punto decimal) y la persona escribe los números con el separador de su teléfono
   const REGS = process.env.REGIONES ? process.env.REGIONES.split(',') : null, reg = REGS ? REGS[p.i % REGS.length] : null;
@@ -95,7 +98,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     S.profile={name:'Q${p.i}',age:${p.edad},height:${p.alto},weight:${p.peso},sex:'${p.sexo}',fitness:'${p.forma}',injuries:${JSON.stringify(st.les)}${st.embarazo ? ',embarazo:true' : ''}};
     S.measures.push({id:'m0',date:Date.now()-7*DAY,peso:${p.peso}}); window.isPremium=()=>${st.premium};
     const n=nut(); n.goal='${goalN(st.meta)}'; ${st.ayuno ? `n.fast.screened=true; n.fast.plan='${st.ayuno}';${p.diabetes ? ' n.fast.diabetes=true;' : ''}` : ''}
-    ${p.habitos ? 'n.habitos=true;' : ''} save(true); render();`);
+    ${p.habitos ? 'n.habitos=true;' : ''}${p.tca ? " saludSet('tca',true);" : ''}${p.rinon ? " saludSet('rinon',true);" : ''} save(true); render();`);
   const dia0 = () => a.ev('dayKey()');
   const rutinas = () => {
     limpiar();
@@ -137,6 +140,8 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
       }
     } catch (e) {}
     try {
+      // Auditoría 2: cada semana, el oráculo recalcula aparte las cifras y comprueba todas las reglas de salud que le tocan
+      if (dia % 7 === 3) { limpiar(); const o = JSON.parse(a.ev(oraculoJS())); f.oraculo += o.n; o.numeros.forEach(x => f.numeros.add(x)); o.reglas.forEach(x => f.reglas.add(x)); erroresDe('oráculo'); }
       // cambios de vida
       for (const [k, v] of p.eventos[dia] || []) {
         limpiar();
@@ -204,7 +209,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             if (st.viaje && !a.ev(`!!S.active`) && !a.ev(`/material|equipment|equipamento/i.test((document.querySelector('#toast')||{}).textContent||'')`)) f.datos.add(`modo viaje: no empezó el entreno ni avisó (día ${dia})`);
             if (!a.ev(`!!S.active`)) { limpiar(); continue; }
             if (st.viaje && !a.ev(`!!S.active.viaje`)) f.datos.add(`modo viaje activado pero el entreno empezó normal (día ${dia})`);
-            if (st.viaje) (f.lento.viajes = f.lento.viajes || []).push([dia, a.ev(`(S.active.viaje||{}).n||0`)]);
+            if (st.viaje) (f.cuenta.viajes = f.cuenta.viajes || []).push([dia, a.ev(`(S.active.viaje||{}).n||0`)]);
             // 1.11: rutinas de yoga, pilates o movilidad → clase guiada en pantalla completa (se deja correr el reloj, con pausas, saltos y «Hecho»)
             a.avanzar(800); const guiada = a.ev(`LAYERS.some(l=>l.t==='guiado')`);
             if (guiada) {
@@ -245,7 +250,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
               if (!a.ev(`/terminaste|did you finish|horas você terminou/i.test((document.querySelector('#modals')||{}).textContent||'')`)) f.datos.add(`entreno olvidado 5 h: no preguntó la hora de fin (día ${dia})`);
               else { a.ev(`(document.querySelector('#modals .btn.pri[data-a="cbm"]')||{click(){}}).click()`); a.avanzar(1500);
                 const min = a.ev(`(()=>{ const s=S.sessions[S.sessions.length-1]; return s?Math.round((s.end-s.start)/60000):-1; })()`);
-                if (min > 180) f.datos.add(`entreno olvidado guardado con ${min} min aunque eligió la hora propuesta (día ${dia})`);  (f.lento.olvidos = f.lento.olvidos || []).push([dia, min]); }
+                if (min > 180) f.datos.add(`entreno olvidado guardado con ${min} min aunque eligió la hora propuesta (día ${dia})`);  (f.cuenta.olvidos = f.cuenta.olvidos || []).push([dia, min]); }
             }
             limpiar();
             if (a.ev(`!!S.active`)) { f.datos.add('un entreno no se cerró'); a.ev(`S.active=null`); } else { sesionesUI++; misIds.push(a.ev(`(S.sessions[S.sessions.length-1]||{}).id+'|'+(S.sessions[S.sessions.length-1]||{}).routineId`)); }
@@ -303,7 +308,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         for (const t of ['rutinas', 'explorar', 'nutricion', 'ayuno', 'mipandaria', 'historial', 'ajustes']) {
           limpiar(); const t1 = Date.now(); a.ev(`A.tab('${t}')`); const ms = Date.now() - t1;
           (f.lento[t] = f.lento[t] || []).push([dia, ms]); a.avanzar(150); raro(t);
-          if (t === 'nutricion' && a.ev(`habitos()`)) { const k = a.ev(`(()=>{ const t=(document.querySelector('#view')||{}).textContent||''; const m=t.match(/\\d[\\d.,]*\\s*kcal/i); return m?t.slice(Math.max(0,m.index-40),m.index+20).replace(/\\s+/g,' '):''; })()`); if (k) f.ciencia.add(`modo hábitos y aun así muestra calorías: «${k}»`);  (f.lento.habitos = f.lento.habitos || []).push(dia); }
+          if (t === 'nutricion' && a.ev(`habitos()`)) { const k = a.ev(`(()=>{ const t=(document.querySelector('#view')||{}).textContent||''; const m=t.match(/\\d[\\d.,]*\\s*kcal/i); return m?t.slice(Math.max(0,m.index-40),m.index+20).replace(/\\s+/g,' '):''; })()`); if (k) f.ciencia.add(`modo hábitos y aun así muestra calorías: «${k}»`);  (f.cuenta.habitos = f.cuenta.habitos || []).push(dia); }
           for (let k = 0; k < (grande ? 14 : 3); k++) {
             const bs = [...a.w.document.querySelectorAll('#view [data-a], #layers .layer:last-child [data-a], #modals [data-a]')].filter(x => !BLOQ.test(x.dataset.a));
             if (!bs.length) break; const bt = bs[Math.floor(r() * bs.length)]; const n0 = a.errores.length;
@@ -372,10 +377,10 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
       const v=ex.mode==='p'?Math.max(0,...d.map(x=>+x.kg||0)):ex.mode==='t'?Math.max(0,...d.map(x=>+x.time||0)):Math.max(0,...d.map(x=>+x.reps||0)); if (v>0&&v<1000) (m[it.exId]=m[it.exId]||[]).push(v); }));
     const o={ejercicios:0,suben:0,igual:0,bajan:0}; Object.values(m).filter(v=>v.length>=10).forEach(v=>{ const a=v.slice(0,5).reduce((x,y)=>x+y,0)/5, b=v.slice(-5).reduce((x,y)=>x+y,0)/5; o.ejercicios++; if (b>a*1.03) o.suben++; else if (b<a*0.97) o.bajan++; else o.igual++; }); return o; })())`));
   const lento = Object.fromEntries(Object.entries(f.lento).map(([k, v]) => [k, { primero: v[0] ? v[0][1] : 0, ultimo: v.length ? v[v.length - 1][1] : 0, max: Math.max(0, ...v.map(x => x[1])) }]));
-  const res = { guiadas: nGui, ia, prem: !!p.premium, p: desc(p), errores: [...f.errores], raros: [...f.raros], ciencia: [...f.ciencia], identidad: [...f.identidad], datos: [...f.datos], lento, fin, reaperturas: f.reaperturas, toques: f.toques, intentos, s: Math.round((Date.now() - t0) / 1000) };
+  const res = { guiadas: nGui, ia, prem: !!p.premium, p: desc(p), errores: [...f.errores], raros: [...f.raros], ciencia: [...f.ciencia], identidad: [...f.identidad], datos: [...f.datos], numeros: [...f.numeros], reglas: [...f.reglas], oraculo: f.oraculo, cuenta: Object.fromEntries(Object.entries(f.cuenta).map(([k, v]) => [k, v.length])), lento, fin, reaperturas: f.reaperturas, toques: f.toques, intentos, s: Math.round((Date.now() - t0) / 1000) };
   sumaGlass(); if (a.w.__GLASS) res.glass = gl;
   fs.appendFileSync(OUT, JSON.stringify(res) + '\n');
-  console.log(`${res.p}: ${res.errores.length} err · ${res.raros.length} raros · ${res.ciencia.length} ciencia · ${res.identidad.length} ident · ${res.datos.length} datos · ${fin.ses} entrenos · ${fin.kb} KB · ${res.s} s${res.glass ? ` · vidrio: ${gl.visibles} barras, ${gl.avisos} avisos, ${gl.menus} menús` : ''}`);
+  console.log(`${res.p}: ${res.errores.length} err · ${res.raros.length} raros · ${res.ciencia.length} ciencia · ${res.identidad.length} ident · ${res.datos.length} datos · ${res.numeros.length} números · ${res.reglas.length} reglas (${f.oraculo} comprobaciones) · ${fin.ses} entrenos · ${fin.kb} KB · ${res.s} s${res.glass ? ` · vidrio: ${gl.visibles} barras, ${gl.avisos} avisos, ${gl.menus} menús` : ''}`);
   a.cerrar();
 }
 process.exit(0);

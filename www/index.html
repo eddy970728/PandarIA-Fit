@@ -10747,12 +10747,20 @@ A.fast52=d=>{ const a=nut().fast.days52; d=+d; const i=a.indexOf(d); if(i>=0) a.
 // 1.8.2: con peso bajo o comiendo muy poco, antes de empezar se pregunta (la decisión sigue siendo tuya)
 // 1.9.3: embarazo o lactancia (casilla del perfil, solo con sexo mujer): sin dietas para bajar ni ayunos
 const embarazada=()=>{ const P=S.profile||{}, o=(S.nutri&&S.nutri.salud)||{}; return P.sex!=='h' && (!!P.embarazo || (P.embarazo==null && !!o.embarazo)); };
-function fastRiesgoAntes(fn){ const r=riesgoPeso();
+// Auditoría 2 (dic 2026): un solo veto para todas las entradas al ayuno (botón, notificación, widget, reloj, enlace, «desde mi horario»).
+// Antes la tarjeta escondía el botón, pero la notificación «Hora de empezar tu ayuno» o el widget podían empezarlo igual.
+function ayunoVetado(){ const p=S.profile||{}, f=(S.nutri&&S.nutri.fast)||{}, sp=saludPerfil(), im=typeof bmi==='function'?bmi():null;
+  return p.age&&+p.age<kb('nut.menores').edad?'menor':embarazada()?'emb':sp.tca?'tca':(im&&im<kb('nut.imc_bajo').imc)?'imc':f.blocked?'bloq':null; }
+function ayunoVetoTexto(v){ return v==='menor'?tx('El ayuno intermitente no se recomienda en menores de 18 años','Intermittent fasting is not recommended for under-18s',{pt:'O jejum intermitente não é recomendado para menores de 18 anos'})
+  :v==='emb'?tx('En el embarazo o la lactancia no se recomienda ayunar','Fasting is not recommended during pregnancy or breastfeeding',{pt:'Na gravidez ou na amamentação não se recomenda jejuar'})
+  :tx('Por tu perfil, el ayuno no es recomendable sin supervisión profesional','Given your profile, fasting is not advisable without professional supervision',{pt:'Pelo seu perfil, o jejum não é recomendável sem supervisão profissional'}); }
+function ayunoVetoAviso(){ const v=ayunoVetado(); if (!v) return false; toast(ayunoVetoTexto(v)); render.keep=true; render(); return true; }
+function fastRiesgoAntes(fn){ if (ayunoVetoAviso()) return; const r=riesgoPeso();
   if (embarazada()) return confirmBox({title:tx('¿Ayunar ahora?','Fast now?'),text:esc(tx('Durante el embarazo o la lactancia no se recomienda ayunar. Si aun así quieres hacerlo, háblalo antes con tu médico.','Fasting is not recommended during pregnancy or breastfeeding. If you still want to, talk to your doctor first.')),okText:tx('Empezar igualmente','Start anyway'),noText:tx('Ahora no','Not now'),ok:fn});
   if (!r) return fn();
   confirmBox({title:tx('¿Ayunar ahora?','Fast now?'),text:esc(r.nivel?tx('Con tu peso actual no recomendamos ayunar: tu cuerpo necesita comer con regularidad.','At your current weight we do not recommend fasting: your body needs to eat regularly.'):tx('Estos días comes menos de lo que tu cuerpo gasta en reposo: ahora no es buen momento para ayunar.','These days you eat less than your body burns at rest: now is not a good time to fast.')),okText:tx('Empezar igualmente','Start anyway'),noText:tx('Ahora no','Not now'),ok:fn}); }
 A.fastStart=()=>fastRiesgoAntes(fastStartYa);
-function fastStartYa(){ const f=nut().fast; delete f.deshacer; f.active={start:Date.now(),goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast('Ayuno iniciado'); };
+function fastStartYa(){ if (ayunoVetoAviso()) return; const f=nut().fast; delete f.deshacer; f.active={start:Date.now(),goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast('Ayuno iniciado'); };
 A.fastStartPast=()=>fastTimePicker(false);
 A.fastAdjust=()=>fastTimePicker(true);
 const toLocalInput = ts => { const d=new Date(ts - new Date(ts).getTimezoneOffset()*60000); return d.toISOString().slice(0,16); };
@@ -10761,7 +10769,7 @@ function fastTimePicker(adjust){
   const cur = adjust&&f.active ? f.active.start : now-2*3600000;
   const y=new Date(now-DAY); const ystr=d=>{ const x=new Date(y); x.setHours(d,0,0,0); return x.getTime(); };
   const quick=[['Hace 1 h',now-3600000],['Hace 2 h',now-2*3600000],['Hace 4 h',now-4*3600000],['Ayer 20:00',ystr(20)],['Ayer 21:00',ystr(21)],['Ayer 22:00',ystr(22)]].filter(q=>now-q[1]<48*3600000);
-  const set=ts=>{ ts=Math.min(Date.now(),ts); if (f.active) f.active.start=ts; else f.active={start:ts,goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast(`Ayuno desde las ${new Date(ts).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}`); };
+  const set=ts=>{ if (!f.active&&ayunoVetoAviso()) return; ts=Math.min(Date.now(),ts); if (f.active) f.active.start=ts; else f.active={start:ts,goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast(`Ayuno desde las ${new Date(ts).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}`); };
   A.ftQuick=v=>{ const el=document.getElementById('ftdt'); if(el) el.value=toLocalInput(+v); document.querySelectorAll('[data-a=ftQuick]').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); };
   const okK=cb(()=>{ const v=MV.ftdt; const ts=v?new Date(v).getTime():NaN; if (isNaN(ts)){ toast('Elige una fecha y hora válidas'); return; } if (ts>Date.now()){ toast('La hora de inicio no puede ser futura'); return; } set(ts); });
   openModal(`<div class="sheet"><div class="grab"></div><h3>${adjust?'Cambiar hora de inicio':'¿Cuándo empezaste a ayunar?'}</h3>
@@ -10830,7 +10838,7 @@ function fastHorarioHtml(plan){ const f=nut().fast, hz=f.horario; if (!plan.h) r
   if (dentro) h+=`<button class="btn ayu big" style="margin-bottom:10px" data-a="fastDesdeHorario">${I('play',18)} ${tx(`Empezar desde las ${hhmm(fastHorarioIni())}`,`Start from ${hhmm(fastHorarioIni())}`,{pt:`Começar a partir das ${hhmm(fastHorarioIni())}`})}</button>`;
   return h; }
 function fastHorarioIni(){ const f=nut().fast, ini=fastUltHora(f.horario&&f.horario.hora), lm=lastMealTs(); return lm&&lm>ini&&lm<=Date.now()?lm:ini; }
-A.fastDesdeHorario=()=>{ const f=nut().fast; if (f.active) return; const s=fastHorarioIni(); f.active={start:s,goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast(tx(`Ayuno desde las ${hhmm(s)}`,`Fasting since ${hhmm(s)}`,{pt:`Jejum desde as ${hhmm(s)}`})); };
+A.fastDesdeHorario=()=>{ const f=nut().fast; if (f.active||ayunoVetoAviso()) return; const s=fastHorarioIni(); f.active={start:s,goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast(tx(`Ayuno desde las ${hhmm(s)}`,`Fasting since ${hhmm(s)}`,{pt:`Jejum desde as ${hhmm(s)}`})); };
 A.fastHorario=()=>{ const f=nut().fast, hz=f.horario||{on:false,hora:'20:00'};
   const ok=cb(()=>{ const v=MV.fhH; if (!/^\d\d:\d\d$/.test(v||'')) return toast(tx('Elige una hora','Pick a time')); f.horario={on:true,hora:v};
     S.settings.notif=Object.assign(S.settings.notif||{},{fastDaily:true,fastDailyTime:v}); save(); render.keep=true; render(); toast(tx(`Horario guardado: te avisamos cada día a las ${v}`,`Schedule saved: we will remind you every day at ${v}`,{pt:`Horário salvo: avisamos todo dia às ${v}`})); });
