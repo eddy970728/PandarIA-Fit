@@ -187,8 +187,99 @@ jobs:
         if: always()
         with: { name: 'capturas-${{ strategy.job-index }}', path: out, retention-days: 14 }
 
+  # Auditoría 2 · la APK real (de depuración, sin firmas ni secretos) en un emulador de Android 14 con Health Connect de serie
+  android-emulador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Compilar la APK de depuración
+        run: |
+          set +e; mkdir -p out
+          ( npm install && node scripts/parche-compras.mjs \
+            && sed -i 's#</body>#<script src="native.js"></script><script src="premium.js"></script></body>#' www/index.html \
+            && npx cap add android && npx @capacitor/assets generate --android --iconBackgroundColor '#12151a' --iconBackgroundColorDark '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a' \
+            && npx cap sync android && node scripts/android-extra.mjs \
+            && cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q ) > out/emu-compilar.log 2>&1
+          echo "exit $?" >> out/emu-compilar.log; tail -n 30 out/emu-compilar.log
+          ls -la android/app/build/outputs/apk/debug/ || true
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: npm install --no-save --ignore-scripts playwright@1.49.1
+      - name: Emulador
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk > out/emu-instalar.log 2>&1 || echo "no se instaló" >> out/emu-instalar.log
+            PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 1800 node tests/auditoria/emulador-android.mjs out/emu-android > out/emu-android.log 2>&1; echo "exit $?" >> out/emu-android.log; cat out/emu-android.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: emulador-android, path: out, retention-days: 14 }
+
+  # Auditoría 2 · la app de iPhone compilada para el simulador: abre, sin cierres ni errores de JavaScript, en claro, oscuro y letra grande
+  iphone-simulador:
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Compilar para el simulador
+        run: |
+          set +e; mkdir -p out
+          ( npm install \
+            && node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"premium.js\"></script></body>');fs.writeFileSync('www/index.html',h)" \
+            && node scripts/version-play.mjs www/index.html && node scripts/version-ios.mjs \
+            && { npx cap add ios --packagemanager CocoaPods || true; } \
+            && npx @capacitor/assets generate --ios --iconBackgroundColor '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a' \
+            && node scripts/ios-extra.mjs && npx cap sync ios \
+            && xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+               -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 40 ) > out/sim-compilar.log 2>&1
+          echo "exit $?" >> out/sim-compilar.log; tail -n 30 out/sim-compilar.log
+      - name: Abrir en el simulador
+        run: |
+          set +e; mkdir -p out/sim-iphone; L=out/sim-iphone.log
+          APP=build/Build/Products/Debug-iphonesimulator/App.app
+          [ -d "$APP" ] || { echo " - no se compiló la app para el simulador" > $L; echo "1 hallazgos" >> $L; echo "exit 0" >> $L; exit 0; }
+          D=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for rt,L in d.items() if 'iOS' in rt for x in L if x['name'].startswith('iPhone')]
+          p=[x for x in c if 'Pro' not in x['name'] and 'Plus' not in x['name']] or c
+          print(p[-1]['udid'])")
+          xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b >/dev/null
+          xcrun simctl status_bar "$D" override --time "9:41" >/dev/null 2>&1
+          xcrun simctl install "$D" "$APP"
+          : > $L; n=0
+          for modo in claro oscuro grande; do
+            [ $modo = oscuro ] && xcrun simctl ui "$D" appearance dark; [ $modo = claro ] && xcrun simctl ui "$D" appearance light
+            [ $modo = grande ] && xcrun simctl ui "$D" content_size accessibility-extra-large
+            xcrun simctl terminate "$D" com.pandaria.fit >/dev/null 2>&1
+            ( xcrun simctl launch --console-pty "$D" com.pandaria.fit > out/sim-iphone/consola-$modo.txt 2>&1 & ); sleep 25
+            xcrun simctl io "$D" screenshot out/sim-iphone/$modo.png >/dev/null 2>&1
+            xcrun simctl spawn "$D" launchctl list | grep -q com.pandaria.fit || { echo " - $modo: la app se cerró sola" >> $L; n=$((n+1)); }
+            grep -aE "⚡️  \[error\]|ERROR MESSAGE|Uncaught|JS Eval error|TypeError|ReferenceError" out/sim-iphone/consola-$modo.txt | head -5 | while read -r x; do echo " - $modo: ${x:0:200}" >> $L; done
+          done
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i "App\|pandaria" | head -3 | while read -r x; do echo " - informe de cierre: $x" >> $L; done
+          echo "$(grep -c '^ - ' $L) hallazgos · consola $(wc -l < out/sim-iphone/consola-claro.txt) líneas" >> $L; echo "exit 0" >> $L; cat $L
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: simulador-iphone, path: out, retention-days: 14 }
+
   informe:
-    needs: [simulacion, simulacion-2anios, bateria, pruebas, idiomas, capturas]
+    needs: [simulacion, simulacion-2anios, bateria, pruebas, idiomas, capturas, android-emulador, iphone-simulador]
     if: always()
     runs-on: ubuntu-latest
     steps:

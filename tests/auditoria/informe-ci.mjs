@@ -63,6 +63,16 @@ const aceptado = x => ACEPT.some(r => r.test(String(x)));
       P(`- **${path.basename(f, '.log').slice(4)}**: ${t.slice(-1)[0] || '—'}`); res.slice(0, 20).forEach(x => P(`  - ${x.replace(/^\s*-\s*/, '')}`)); }
     P('Para verlas: Actions › esta revisión › artefacto «capturas-N» › carpeta cmp-… › index.html (antes, ahora y diferencias en rojo).'); P(''); } }
 
+// 6. Teléfonos simulados: la APK en un emulador de Android y la app de iPhone en el simulador de Xcode
+{ const L = todos.filter(f => /(emu-android|sim-iphone|emu-compilar|sim-compilar)\.log$/.test(f)).sort();
+  if (L.length){ P('## 6. Emulador de Android y simulador de iPhone');
+    for (const f of L){ const n = path.basename(f, '.log'), t = lee(f).trim().split('\n'), ex = ((t.join('\n').match(/exit (\d+)\s*$/) || [, '?'])[1]);
+      if (/compilar/.test(n)){ if (ex !== '0'){ P(`- **${n}**: no compiló (salida ${ex}) · ${t.filter(l => /error|ERROR|FAIL/.test(l)).slice(-2).join(' / ').slice(0, 200)}`); alertas.push(`${n}: no compiló`); } continue; }
+      const res = t.filter(l => /^\s*-\s/.test(l)), dat = t.filter(l => /^\s*·\s/.test(l)), sum = t.filter(l => /hallazgos/.test(l) && !/^\s*-\s/.test(l)).slice(-1)[0] || '—';
+      P(`- **${n}**: ${sum}`); dat.slice(0, 10).forEach(x => P(`  · ${x.replace(/^\s*·\s*/, '').slice(0, 200)}`)); res.slice(0, 15).forEach(x => P(`  - ${x.replace(/^\s*-\s*/, '').slice(0, 200)}${aceptado(x) ? ' _(aceptado)_' : ''}`));
+      const malas = res.filter(x => !aceptado(x)); if (ex !== '0' || malas.length) alertas.push(`${n}: ${malas.length} hallazgos${ex !== '0' ? ' (salida ' + ex + ')' : ''}`); }
+    P('Capturas de la pantalla real: artefactos «emulador-android» y «simulador-iphone».'); P(''); } }
+
 // 5. Mapa de lo que nunca se probó (cobertura de las personas simuladas)
 { const C = todos.filter(f => /cob-u\d+\.json$/.test(f)); const todas = new Set(), hechas = new Set();
   for (const f of C){ try{ const d = JSON.parse(lee(f)); d.todas.forEach(x => todas.add(x)); d.hechas.forEach(x => hechas.add(x)); }catch(e){} }
