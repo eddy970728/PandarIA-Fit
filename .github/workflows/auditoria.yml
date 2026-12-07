@@ -101,6 +101,7 @@ jobs:
         parte: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # versiones-viejas.mjs saca versiones publicadas de las etiquetas de git
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-save --ignore-scripts jsdom@26.1.0

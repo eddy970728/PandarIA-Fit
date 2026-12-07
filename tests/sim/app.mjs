@@ -23,7 +23,9 @@ const FUENTE = IOS ? htmlIos() : null;
 // para comprobar que con la barra y los avisos nativos todo lo demás sigue funcionando igual
 export const GLASS = IOS && process.env.GLASS === '1';
 const GLASS_JS = GLASS ? fs.readFileSync(new URL('../../www/glass.js', import.meta.url), 'utf8') : '';
-const HTML = (FUENTE ? FUENTE.idx : fs.readFileSync(new URL('../../www/index.html', import.meta.url), 'utf8')).replace(/<\/body>(?![\s\S]*<\/body>)/, () => `<script>${FUENTE ? FUENTE.pre : fs.readFileSync(new URL('../../www/premium.js', import.meta.url), 'utf8')}</script>${GLASS ? `<script>${GLASS_JS}</script>` : ''}</body>`);
+// Auditoría 2: PF_WWW=<carpeta> abre otra versión de la app (por ejemplo una vieja sacada de git) en vez de www/
+const WWW = process.env.PF_WWW ? path.resolve(process.env.PF_WWW) + '/' : new URL('../../www/', import.meta.url).pathname;
+const HTML = (FUENTE ? FUENTE.idx : fs.readFileSync(WWW + 'index.html', 'utf8')).replace(/<\/body>(?![\s\S]*<\/body>)/, () => `<script>${FUENTE ? FUENTE.pre : fs.readFileSync(WWW + 'premium.js', 'utf8')}</script>${GLASS ? `<script>${GLASS_JS}</script>` : ''}</body>`);
 
 export function rng(seed) { let s = seed >>> 0 || 1; return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 

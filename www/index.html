@@ -8356,7 +8356,7 @@ function histResumen(){
 function sessionCard(s){
   const r=findR(s.routineId);
   return `<div class="card tap" data-a="openSession" data-v="${s.id}"><div class="row"><div class="grow"><div class="ttl ell">${esc(s.routineName)}</div><div class="xs mut" style="margin-top:3px">${fmtDateL(s.start||s.end)}${r&&r.archived?' · archivada':''}</div></div>${s.prs&&s.prs.length?`<span class="tag" style="background:rgba(255,200,61,.15);color:var(--goldt)">★ ${s.prs.length}</span>`:''}</div>
-    <div class="row xs mut" style="gap:14px;margin-top:10px"><span>${I('timer',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtDur(s.end-s.start)}</span><span>${I('weight',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtNum(toUnit(s.vol||0))} ${S.settings.unit}</span><span>${INT_EMO[s.intensity]} ${s.intensity}/10</span></div>
+    <div class="row xs mut" style="gap:14px;margin-top:10px"><span>${I('timer',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtDur(s.end-s.start)}</span><span>${I('weight',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtNum(toUnit(s.vol||0))} ${S.settings.unit}</span>${s.intensity!=null&&INT_EMO[s.intensity]!=null?`<span>${INT_EMO[s.intensity]} ${s.intensity}/10</span>`:''}</div>
     <div class="exs sm mut" style="margin-top:8px">${s.int?`${s.int.rounds?`${s.int.rounds} rondas · `:''}${fmtTime(s.int.work||0)} de trabajo${s.items.length?'<br>':''}`:''}${s.items.map(i=>`${i.sets.length} × ${esc(getEx(i.exId).n)}`).join('<br>')}</div></div>`;
 }
 A.calNav=v=>{ HM.m+=(+v); if(HM.m<0){HM.m=11;HM.y--;} if(HM.m>11){HM.m=0;HM.y++;} render.keep=true; render(); };
@@ -8365,7 +8365,7 @@ A.openSession=id=>openLayer('session',{id,key:id});
 SCREENS.session = p => {
   const s=S.sessions.find(x=>x.id===p.id); if(!s) return lhdr('Entreno')+'<div class="empty">No encontrado</div>';
   let b=`<div style="font-size:22px;font-weight:800">${esc(s.routineName)}</div><div class="mut sm" style="margin:4px 0 14px">${fmtDateL(s.start||s.end)} · ${new Date(s.start).toTimeString().slice(0,5)}</div>
-  <div class="stats"><div class="stat"><div class="v">${fmtDur(s.end-s.start)}</div><div class="l">Duración</div></div><div class="stat"><div class="v">${fmtNum(toUnit(s.vol||0))}</div><div class="l">${tx('Volumen','Volume',{pt:'Volume'})} (${S.settings.unit})</div></div><div class="stat"><div class="v">${s.intensity}/10</div><div class="l">${INT_LBL[s.intensity]}</div></div></div>`;
+  <div class="stats"><div class="stat"><div class="v">${fmtDur(s.end-s.start)}</div><div class="l">Duración</div></div><div class="stat"><div class="v">${fmtNum(toUnit(s.vol||0))}</div><div class="l">${tx('Volumen','Volume',{pt:'Volume'})} (${S.settings.unit})</div></div>${s.intensity!=null&&INT_LBL[s.intensity]!=null?`<div class="stat"><div class="v">${s.intensity}/10</div><div class="l">${INT_LBL[s.intensity]}</div></div>`:''}</div>`; /* auditoría 2: entrenos sin intensidad (del reloj, de Salud o de copias viejas) no muestran «undefined/10» */
   b+=relojHtml(s);
   s.items.forEach(it=>{ const ex=getEx(it.exId);
     b+=`<div class="card"><div class="row" data-a="openEx" data-v="${ex.id}">${exIcon(ex)}<div class="grow b">${esc(ex.n)}</div>${I('right',18)}</div>${it.note?`<div class="note sm mut" style="margin-top:8px">📝 ${esc(it.note)}</div>`:''}
@@ -12655,7 +12655,7 @@ function shareCardCanvas(s,fmt){
   // 1.13 (auditoría): en el formato historia, el récord va debajo de la lista (antes, a la altura fija del post, encima de los ejercicios)
   const yRec=fmt==='historia'?Math.min(H-150,yy+10):1205;
   if ((s.prs||[]).length){ const pr=s.prs[0], pe=getEx(pr.exId); g.globalAlpha=1; g.font='800 38px system-ui,Roboto,sans-serif'; { const txt=`★ ${tx('Récord','Record',{pt:'Recorde'})}: ${trS(pe.n)}${pr.kg?' · '+fmtNum(toUnit(pr.kg))+' '+S.settings.unit:''}`; let fs=38; while (g.measureText(txt).width>920 && fs>22){ fs-=2; g.font=`800 ${fs}px system-ui,Roboto,sans-serif`; } g.fillText(txt,80,yRec,920); } }
-  g.globalAlpha=.85; g.font='600 30px system-ui,Roboto,sans-serif'; { const sw=streakWeeks(); g.fillText(tx(`Intensidad ${s.intensity}/10 · racha de ${plural(sw,'semana','semanas')}`,`Intensity ${s.intensity}/10 · ${sw}-week streak`,{pt:`Intensidade ${s.intensity}/10 · sequência de ${sw} ${sw===1?'semana':'semanas'}`}),80,H-80); }
+  g.globalAlpha=.85; g.font='600 30px system-ui,Roboto,sans-serif'; { const sw=streakWeeks(); g.fillText(s.intensity!=null?tx(`Intensidad ${s.intensity}/10 · racha de ${plural(sw,'semana','semanas')}`,`Intensity ${s.intensity}/10 · ${sw}-week streak`,{pt:`Intensidade ${s.intensity}/10 · sequência de ${sw} ${sw===1?'semana':'semanas'}`}):tx(`Racha de ${plural(sw,'semana','semanas')}`,`${sw}-week streak`,{pt:`Sequência de ${sw} ${sw===1?'semana':'semanas'}`}),80,H-80); }
   return c;
 }
 function wrapText(g,t,x,y,mw,lh){ const w=t.split(' '); let line=''; let n=0; for (const word of w){ const test=line?line+' '+word:word; if (g.measureText(test).width>mw && line){ g.fillText(line,x,y+n*lh); line=word; n++; if(n>=2) return 2; } else line=test; } g.fillText(line,x,y+n*lh); return n+1; }
