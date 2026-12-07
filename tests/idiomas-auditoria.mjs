@@ -85,7 +85,10 @@ w.eval(`TR['${OTRO}'].build()`);
 const oraculo = t => { if (CACHE.has(t)) return CACHE.get(t); let r = null;
   // solo coincidencias exactas con una clave del diccionario (un texto en español conocido), sin patrones que confundan palabras iguales
   try{ r = w.eval(`(()=>{ const M=${OTRO === 'en' ? 'EN_MAP' : 'PT_MAP'}, k=${JSON.stringify(t.trim())}; const o=M&&M.get(k); return o!=null && o!==k ? o : null; })()`); }catch(e){}
-  if (r && IGUAL.some(x => x.test(t))) r = null; CACHE.set(t, r); return r; };
+  if (r && IGUAL.some(x => x.test(t))) r = null;
+  // auditoría 2: en portugués, si su diccionario da la misma palabra (Alta, Fácil, Explorar…), está bien así
+  if (r && LANG === 'pt'){ try{ if (w.eval(`(()=>{ const k=${JSON.stringify(t.trim())}; return PT_MAP&&PT_MAP.get(k)===k; })()`)) r = null; }catch(e){} }
+  CACHE.set(t, r); return r; };
 // Vocabulario: palabras de los textos en español del diccionario que no existen en el idioma de destino (ni en sus traducciones)
 w.eval(`TR['en'].build(); TR['pt'].build();`);
 const VOC = JSON.parse(w.eval(`(()=>{ const tok=s=>(String(s).toLowerCase().match(/[a-záéíóúüñç]{4,}/g)||[]); const es=new Set(), en=new Set(), pt=new Set();

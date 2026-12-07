@@ -88,7 +88,9 @@ for (const lang of (process.env.LANGS ? process.env.LANGS.split(',') : ['es', 'e
       const txt = el => (el.innerText || '').replace(/\s+/g, ' ').trim();
       // textos que se salen por los lados
       raiz.querySelectorAll('*').forEach(el => { if (!vis(el) || el.children.length > 2) return; const b = el.getBoundingClientRect(); const t = txt(el);
-        if (t && b.width > 0 && (b.right > W + 1 || b.left < -1)) out.push(['fuera', t.slice(0, 60)]); });
+        // auditoría 2: lo que está dentro de una fila que se desliza de lado (carruseles de Explorar, pestañas del buscador) no cuenta: se ve al deslizar
+        const enCarrusel = (() => { for (let p = el.parentElement; p && p !== raiz.parentElement; p = p.parentElement){ const cs = getComputedStyle(p); if (/(auto|scroll)/.test(cs.overflowX) && p.scrollWidth > p.clientWidth + 2) return true; } return false; })();
+        if (t && b.width > 0 && !enCarrusel && (b.right > W + 1 || b.left < -1)) out.push(['fuera', t.slice(0, 60)]); });
       // textos cortados (con «…» o recortados sin poder leerse)
       raiz.querySelectorAll('*').forEach(el => { if (!vis(el)) return; const cs = getComputedStyle(el); const t = txt(el); if (!t || el.children.length > 3) return;
         if (el.scrollWidth > el.clientWidth + 2 && (cs.textOverflow === 'ellipsis' || cs.overflow === 'hidden' || cs.overflowX === 'hidden') && cs.whiteSpace !== 'normal') out.push(['cortado', t.slice(0, 60)]); });
