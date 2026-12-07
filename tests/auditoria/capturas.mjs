@@ -22,6 +22,8 @@ await pag.addInitScript(p => { window.PF_REGION = 'UY'; if (p === 'ios') documen
   // que en el navegador no se cargan: así también se ven Salud, el reloj y Premium
   const plug = n => new Proxy({}, {get: (t, m) => m === 'then' ? undefined : m === 'addListener' ? (() => Promise.resolve({remove(){}})) : (() => Promise.resolve({}))});
   window.Capacitor = {isNativePlatform: () => true, getPlatform: () => p, Plugins: new Proxy({}, {get: (t, n) => plug(n)}), registerPlugin: n => plug(n)}; }, PLAT);
+// Auditoría 2: fecha fija (lunes 7 dic 2026, 10:00) para que las capturas de una revisión y la siguiente se puedan comparar píxel a píxel
+if (pag.clock && process.env.FECHA !== 'real') await pag.clock.setFixedTime(new Date(process.env.FECHA || '2026-12-07T10:00:00'));
 await pag.goto('file://' + path.join(RAIZ, 'www/index.html'));
 await pag.waitForFunction(() => typeof S === 'object' && typeof generateProgram === 'function' && document.getElementById('nav'));
 for (const f of ['premium.js', 'native.js', 'watch.js']) await pag.addScriptTag({path: path.join(RAIZ, 'www', f)}).catch(e => errores.push('cargar ' + f + ': ' + e.message));

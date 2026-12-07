@@ -56,6 +56,13 @@ const aceptado = x => ACEPT.some(r => r.test(String(x)));
     const malas = t.filter(l => /^\s*-\s/.test(l) && !aceptado(l)); if (!/exit 0\s*$/.test(lee(f)) || malas.length) alertas.push(`capturas ${path.basename(f, '.log').slice(4)}: ${malas.length} hallazgos`); }
   P(''); }
 
+// 4b. Capturas que cambiaron frente a la revisión anterior (la página con antes y después va en el artefacto capturas-N, carpeta cmp-…)
+{ const L = todos.filter(f => /cmp-[^/]+\.log$/.test(f)).sort();
+  if (L.length){ P('## 4b. Capturas que cambiaron desde la revisión anterior');
+    for (const f of L){ const t = lee(f).trim().split('\n').filter(l => !/^exit/.test(l)); const res = t.filter(l => /^\s*-\s/.test(l));
+      P(`- **${path.basename(f, '.log').slice(4)}**: ${t.slice(-1)[0] || '—'}`); res.slice(0, 20).forEach(x => P(`  - ${x.replace(/^\s*-\s*/, '')}`)); }
+    P('Para verlas: Actions › esta revisión › artefacto «capturas-N» › carpeta cmp-… › index.html (antes, ahora y diferencias en rojo).'); P(''); } }
+
 // 5. Mapa de lo que nunca se probó (cobertura de las personas simuladas)
 { const C = todos.filter(f => /cob-u\d+\.json$/.test(f)); const todas = new Set(), hechas = new Set();
   for (const f of C){ try{ const d = JSON.parse(lee(f)); d.todas.forEach(x => todas.add(x)); d.hechas.forEach(x => hechas.add(x)); }catch(e){} }
@@ -67,7 +74,7 @@ const aceptado = x => ACEPT.some(r => r.test(String(x)));
 
 // Lo nuevo, lo ya conocido y lo arreglado frente a la revisión anterior; tests/auditoria/aceptados.txt = avisos revisados que no son fallo
 const norm = x => x.replace(/^\s*-\s*/, '').replace(/\d+([.,]\d+)?/g, '#').replace(/\s+/g, ' ').trim().slice(0, 200);
-const items = out.filter(l => /^\s*-\s/.test(l) && !/^\s*- \*\*/.test(l)).map(norm).filter(Boolean);
+const items = out.filter(l => /^\s*-\s/.test(l) && !/^\s*- \*\*/.test(l) && !/^\s*- (cambió|nueva|ya no está): /.test(l)).map(norm).filter(Boolean); // los cambios de capturas no son fallos
 const actuales = [...new Set(items)], aceptados = actuales.filter(aceptado), reales = actuales.filter(x => !aceptado(x));
 let previos = null; try{ previos = JSON.parse(fs.readFileSync(process.env.ANTERIOR || 'anterior/hallazgos.json', 'utf8')); }catch(e){}
 const cab = ['## 0. Qué cambió desde la revisión anterior'];
