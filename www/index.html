@@ -6008,7 +6008,8 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
   if (d.profile&&typeof d.profile==='object'){ ['weight','height','age'].forEach(k=>{ if (k in d.profile) d.profile[k]=num(d.profile[k]); }); if ('injuries' in d.profile&&!Array.isArray(d.profile.injuries)) d.profile.injuries=[]; }
   return d; }
 function premigList(){ const out=[]; for (let v=1; v<DATA_VER; v++){ try{ const raw=localStorage.getItem(premigKey(v)); if (raw) out.push({v, date:+localStorage.getItem(premigKey(v)+'-fecha')||null, size:raw.length}); }catch(e){} } return out; }
-function premigCleanup(){ premigList().forEach(p=>{ if (p.date && Date.now()-p.date>PREMIG_DAYS*DAY){ try{ localStorage.removeItem(premigKey(p.v)); localStorage.removeItem(premigKey(p.v)+'-fecha'); }catch(e){} } }); }
+// 1.13 (auditoría 2): la copia de rescate de datos dañados ocupa espacio del navegador: se borra a los 30 días
+function premigCleanup(){ try{ const f=+localStorage.getItem(KEY+'-rescate-fecha')||0; if (f&&Date.now()-f>30*DAY){ localStorage.removeItem(KEY+'-rescate'); localStorage.removeItem(KEY+'-rescate-fecha'); } }catch(e){} premigList().forEach(p=>{ if (p.date && Date.now()-p.date>PREMIG_DAYS*DAY){ try{ localStorage.removeItem(premigKey(p.v)); localStorage.removeItem(premigKey(p.v)+'-fecha'); }catch(e){} } }); }
 const DEF = () => ({
   v:DATA_VER,
   settings:{equip:EQUIP_DEFAULT.slice(), level:'principiante', unit:'kg', rest:90, restSmart:true, sound:true, voice:false, vibrate:true,
@@ -6121,7 +6122,7 @@ function save(now){
 // (nunca la primera), hasta que los datos se puedan guardar. Los entrenos no se pierden.
 function liberarEspacio(){
   const intenta=()=>{ try{ localStorage.setItem(KEY, datosJSON()); return true; }catch(e){ return false; } };
-  try{ Object.keys(localStorage).filter(k=>/^pandaria-fit-antes-v/.test(k)).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+  try{ Object.keys(localStorage).filter(k=>/^pandaria-fit-antes-v/.test(k)||k.startsWith(KEY+'-rescate')).forEach(k=>localStorage.removeItem(k)); }catch(e){}   // 1.13: también la copia de rescate, antes que las fotos
   if (intenta()) return toast(tx('Memoria casi llena: se borró la copia de antes de actualizar.','Memory almost full: the pre-update copy was deleted.'));
   let n=0; const ph=()=>S.measures.filter(x=>x.foto).sort((a,b)=>a.date-b.date);
   while (ph().length>1){ delete ph()[1].foto; n++; if (intenta()) return toast(tx(`Memoria llena: se ${n===1?'borró la foto más antigua':'borraron las '+n+' fotos más antiguas'} para guardar tus datos.`,`Memory full: ${n===1?'the oldest photo was':'the '+n+' oldest photos were'} deleted to save your data.`,{pt:`Memória cheia: ${n===1?'a foto mais antiga foi apagada':'as '+n+' fotos mais antigas foram apagadas'} para salvar seus dados.`})); }
@@ -7404,6 +7405,7 @@ A.startWorkout=rid=>{
     const rec=records(); const snap={}; r.items.forEach(i=>{ if(rec[i.exId]) snap[i.exId]=Object.assign({},rec[i.exId]); });
     const vj=viajeActivo(r), vUsed=[], vEq=vj?VIAJE_EQ[vj.eq]||VIAJE_EQ.pc:null;
     const base=vj?r.items.map(it=>travelItem(it,vEq,vUsed)):r.items, quitados=vj?r.items.filter((it,i)=>!base[i]).map(it=>getEx(it.exId)).filter(Boolean):[];
+    if (vj && !base.some(Boolean)) return toast(tx('Con ese material no hay ningún ejercicio de esta rutina que se pueda hacer. Prueba con otra opción de material.','With that equipment none of this routine’s exercises can be done. Try another equipment option.',{pt:'Com esse material nenhum exercício desta rotina pode ser feito. Tente outra opção de material.'}));   // 1.13 (auditoría 2)
     S.active={routineId:r.id, name:r.name, start:Date.now(), items:base.filter(Boolean).map(it=>activeItemFrom(it,r)), rest:null, rec:snap, intensity:6};
     if (vj){ S.active.viaje={eq:vj.eq, n:S.active.items.filter(x=>x.viajeDe).length}; WK_VIAJE=null;
       if (quitados.length) setTimeout(()=>toast(tx(`Sin el material de ${quitados.map(e=>e.n).join(', ')}: lo quitamos de la sesión de hoy`,`Without the equipment for ${quitados.map(e=>trS(e.n)).join(', ')}: removed from today's session`,{pt:`Sem o material de ${quitados.map(e=>trS(e.n)).join(', ')}: tiramos da sessão de hoje`})),1200); }
