@@ -77,5 +77,23 @@ export const oraculoJS = (o = {}) => `(()=>{ try { const RAROS=${!!o.raros};
   { const H=(n.fast&&n.fast.history)||[]; const ord=[...H].filter(x=>x&&x.start&&x.end).sort((p,q)=>p.start-q.start);
     for (let i=0;i<ord.length;i++){ chk(); const x=ord[i]; if (x.end<=x.start) num('ayuno guardado que termina antes de empezar'); if (x.end-x.start>7*DIA) num('ayuno guardado de '+Math.round((x.end-x.start)/3600000)+' h');
       if (i&&ord[i-1].end>x.start+60000) num('dos ayunos guardados que se solapan'); } }
+  // 6) progresión de pesos (tanda 2): lo que PandarIA sugiere para la próxima vez, ejercicio por ejercicio, en sus rutinas con PandarIA
+  try { const inc=(ex)=>typeof incFor==='function'?incFor(ex):2.5;
+    for (const r of S.routines.filter(r=>!r.archived&&r.pandaria)) for (const it of r.items){ if (it.warm||it.cool) continue; const ex=getEx(it.exId); if (!ex||ex.mode!=='p') continue;
+      const h=exHistory(it.exId,1)[0]; if (!h) continue; const ms=(h.sets||[]).filter(x=>!x.m&&x.t!=='c'&&+x.kg>0); if (!ms.length) continue;
+      const last0=Math.max(...ms.map(x=>+x.kg)), last=h.aj?last0/h.aj:last0, wi=it.sets.findIndex(x=>x.t!=='c'); if (wi<0) continue; chk();
+      const sg=suggestSet(r,it,wi), k=+sg.kg||0, dias=(Date.now()-h.date)/DAY, i0=inc(ex);
+      if (k>last*1.10+i0+0.01) num('salto de peso: '+it.exId+' de '+last+' a '+k+' kg (más del 10 % y de un disco)');
+      if (typeof dolorRojo==='function'&&dolorRojo(it.exId)&&k>last*0.8+i0+0.01) regla('dolor en rojo en '+it.exId+' y aun así sugiere '+k+' kg (la última vez '+last+'; debería bajar un 25 %)');
+      if (dias>60&&k>last+0.01) regla('vuelve tras '+Math.round(dias)+' días sin '+it.exId+' y le sugiere más peso que la última vez ('+last+' → '+k+' kg)');
+    } } catch(e){ num('progresión: '+String(e&&e.message||e).slice(0,120)); }
+  // 7) avisos de salud en pantalla: come muy poco, pierde peso muy rápido, diabetes con ayuno
+  try { const ver=t=>{ MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers(); A.tab(t); return (document.getElementById('view')||{}).textContent||''; };
+    const rp=typeof riesgoPeso==='function'?riesgoPeso():null, tr=typeof weightTrend==='function'?weightTrend(28):null;
+    if (rp&&rp.poco&&(typeof NSEG==='undefined'||NSEG!=='agua')){ chk(); ver('nutricion'); const card=riesgoCard(), vh=(document.getElementById('view')||{}).innerHTML||''; if (!card||!vh.includes(card.slice(0,120))) regla('come muy poco ('+rp.ingesta+' kcal de media, metabolismo '+rp.bmr+') y la pantalla de Nutrición no lo avisa'); }
+    if (tr&&tr.span>=21&&tr.pct<=-1&&!(rp&&rp.poco)){ chk(); const t=ver('nutricion'); if (!/rápid|rapid|ritmo|pace|depressa/i.test(t)) regla('pierde '+Math.abs(tr.pct).toFixed(1)+' % de su peso por semana desde hace '+Math.round(tr.span)+' días y la app no avisa de que es demasiado rápido'); }
+    if (sal.diabetes&&n.fast&&n.fast.plan&&!ayunoVetado()){ chk(); const t=ver('ayuno'); if (!/diabet/i.test(t)) regla('diabetes con plan de ayuno y la pantalla de Ayuno no lo recuerda'); }
+    MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();
+  } catch(e){ num('avisos de salud: '+String(e&&e.message||e).slice(0,120)); }
   return JSON.stringify(out);
 } catch(e){ return JSON.stringify({numeros:['oráculo: '+String(e&&e.message||e)], reglas:[], n:0}); } })()`;

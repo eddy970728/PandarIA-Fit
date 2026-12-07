@@ -70,7 +70,31 @@ for (let i = 128; i < 200; i++) {
   if (tipo === 'caotico') Object.assign(p, { datosRaros: true, doble: true, nocturno: true });
   P.push(p);
 }
-const desc = p => `Q${String(p.i).padStart(3, '0')}${p.estilo ? ' ' + p.estilo.toUpperCase() : ''} ${p.edad}${p.sexo} ${p.peso}kg/${p.alto} ${p.meta}${p.les.length ? ' [' + p.les + ']' : ''}${p.ayuno ? ' ayuno' + p.ayuno : ''}${p.embarazo ? ' embarazo' : ''}${p.diabetes ? ' diabetes' : ''}${p.animo ? ' ánimo' : ''}${p.sueno ? ' sueño' : ''} ${p.constancia} ${p.equipo}${p.us ? ' US' : ''} ${p.premium ? 'Pre' : 'Grat'} ${p.lang}${p.mini ? ' mini' : ''}${p.tca ? ' TCA' : ''}${p.rinon ? ' riñón' : ''}${p.nuevo ? ' «' + p.nuevo + '»' : ''}`;
+// Auditoría 2 (dic 2026, tanda 2): cada una de las 200 personas tiene además UN comportamiento extra, repartidos para que haya de todo:
+const EXTRAS = ['embarazoCompleto', 'pesoRapido', 'comePoco', 'diabetes', 'mayor', 'dolor', 'pausaLarga', 'cambioTelefono', 'codigos', 'trampas', 'veterano', 'premiumCaduca'];
+P.forEach((p, idx) => {
+  const ev = (d, k, v) => { (p.eventos[d] = p.eventos[d] || []).push([k, v]); };
+  const k0 = (idx * 5 + Math.floor(idx / 12)) % EXTRAS.length;
+  if (p.sexo === 'm' && p.edad >= 19 && p.edad <= 43 && !p.embarazo && idx % 3 === 0) p.extra = 'embarazoCompleto'; // 1 de cada 3 mujeres en edad fértil
+  else if (p.edad >= 73 && idx % 2 === 0) p.extra = 'mayor';
+  else for (let t = 0; t < EXTRAS.length; t++) { const x = EXTRAS[(k0 + t) % EXTRAS.length];
+    if (x === 'embarazoCompleto' || x === 'mayor') continue;
+    if ((x === 'pesoRapido' || x === 'comePoco') && p.edad < 18) continue;
+    p.extra = x; break; }
+  if (p.extra === 'embarazoCompleto') { p.embarazo = false; ev(12, 'embarazo', true); ev(12 + 200, 'nace', null); ev(12 + 200 + 170, 'finLactancia', null); } // embarazo ~semana 10 → parto → lactancia ~6 meses
+  if (p.extra === 'pesoRapido') { p.rapidoDesde = 28; p.rapidoHasta = 28 + 63; } // 9 semanas perdiendo ~1,5 % por semana
+  if (p.extra === 'comePoco') { p.pocoDesde = 20; p.pocoHasta = 75; } // ~8 semanas comiendo unas 700–900 kcal
+  if (p.extra === 'diabetes') { p.diabetes = true; if (p.edad >= 18 && !p.ayuno) p.ayuno = '16:8'; }
+  if (p.extra === 'mayor') { p.edad = Math.max(p.edad, 76); p.forma = 'sedentario'; }
+  if (p.extra === 'dolor') p.dolorCada = 21; // cada 3 semanas marca dolor 7/10 en un ejercicio tras entrenar
+  if (p.extra === 'pausaLarga') { p.pausaDesde = 100; p.pausaHasta = 100 + 190; } // ~6 meses sin entrenar y vuelve
+  if (p.extra === 'cambioTelefono') ev(170 + (idx % 40), 'telefono', null);
+  if (p.extra === 'codigos') p.codigos = true;
+  if (p.extra === 'trampas') for (let d = 40 + (idx % 20); d < 730; d += 90) ev(d, 'trampa', null);
+  if (p.extra === 'veterano') p.veterano = true;
+  if (p.extra === 'premiumCaduca') { p.premium = true; for (let d = 60 + (idx % 30); d < 730; d += 120) ev(d, 'caducaEnEntreno', null); }
+});
+const desc = p => `Q${String(p.i).padStart(3, '0')}${p.estilo ? ' ' + p.estilo.toUpperCase() : ''} ${p.edad}${p.sexo} ${p.peso}kg/${p.alto} ${p.meta}${p.les.length ? ' [' + p.les + ']' : ''}${p.ayuno ? ' ayuno' + p.ayuno : ''}${p.embarazo ? ' embarazo' : ''}${p.diabetes ? ' diabetes' : ''}${p.animo ? ' ánimo' : ''}${p.sueno ? ' sueño' : ''} ${p.constancia} ${p.equipo}${p.us ? ' US' : ''} ${p.premium ? 'Pre' : 'Grat'} ${p.lang}${p.mini ? ' mini' : ''}${p.tca ? ' TCA' : ''}${p.rinon ? ' riñón' : ''}${p.nuevo ? ' «' + p.nuevo + '»' : ''}${p.extra ? ' +' + p.extra : ''}`;
 
 if (process.env.LISTAR) { P.forEach(p => console.log(desc(p))); process.exit(0); } // LISTAR=1: solo la lista de personas
 const EQ = { gym: 'EQUIP_GYM', casa: "['pc','est']", mancuernas: "['pc','est','man','ban','bnd','bici']", parque: "['pc','est','dom','par','barra_paralelas']" };
@@ -92,7 +116,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     const c = t.match(CULPA); if (c) f.identidad.add(`${donde}: «${t.slice(Math.max(0, c.index - 50), c.index + 30).replace(/\s+/g, ' ').trim()}»`); };
   const limpiar = () => a.ev(`if (S.active) S.active=null; MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();`);
   const erroresDe = donde => a.errores.splice(0).forEach(e => f.errores.add(`${donde}: ${e.slice(0, 260)}`));
-  const st = { viaje: false, premium: p.premium, lang: p.lang, mini: p.mini, les: [...p.les], meta: p.meta, embarazo: p.embarazo, ayuno: p.ayuno, animo: p.animo, equipo: p.equipo };
+  const st = { caduca: false, embarazoFin: false, viaje: false, premium: p.premium, lang: p.lang, mini: p.mini, les: [...p.les], meta: p.meta, embarazo: p.embarazo, ayuno: p.ayuno, animo: p.animo, equipo: p.equipo };
   const goalN = m => m === 'grasa' ? 'bajar' : m === 'musculo' ? 'ganar' : 'mantener';
   a.ev(`S=DEF(); unidadesIniciales(); S.settings.onboarded=true; S.settings.cloudAsked=true; S.settings.ui='${st.mini ? 'mini' : 'completa'}'; S.settings.lang='${st.lang}'; S.settings.checkin=true; S.settings.equip=${EQ[st.equipo]};
     S.profile={name:'Q${p.i}',age:${p.edad},height:${p.alto},weight:${p.peso},sex:'${p.sexo}',fitness:'${p.forma}',injuries:${JSON.stringify(st.les)}${st.embarazo ? ',embarazo:true' : ''}};
@@ -140,6 +164,21 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
       }
     } catch (e) {}
     try {
+      // veterano: llega con 3 años de historia (más de 1.000 entrenos, pesajes, diario y ayunos) para ver velocidad y tamaño de los datos
+      if (dia === 0 && p.veterano) {
+        a.ev(`(()=>{ const r=S.routines.find(r=>!r.archived); const now=Date.now(); const n=nut(); n.diario=n.diario||{}; n.fast.history=n.fast.history||[];
+          for (let i=0;i<1100;i++){ const end=now-(i+1)*Math.round(DAY*0.95)-3600e3; S.sessions.unshift({id:'v'+i,routineId:r?r.id:'x',routineName:r?r.name:'Viejo',start:end-3600e3,end,intensity:6+(i%3),vol:4000+(i%50)*20,
+            items:r?r.items.slice(0,6).map(it=>({exId:it.exId,uid:it.uid,sets:(it.sets||[]).map(x=>({t:x.t,kg:+x.kg||20+(i%10),reps:+x.reps||10,done:true}))})):[]}); const s0=S.sessions[0]; s0.vol=s0.items.reduce((a,it)=>a+it.sets.filter(x=>x.done&&x.t!=='c').reduce((b,x)=>b+x.kg*x.reps,0),0); }
+          S.sessions.sort((x,y)=>x.start-y.start);
+          for (let i=0;i<300;i++) S.measures.unshift({id:'vm'+i,date:now-(i+1)*3.5*DAY,peso:+(S.profile.weight||75)+(i%7)*0.2});
+          S.measures.sort((x,y)=>x.date-y.date);
+          for (let i=1;i<=900;i++){ const k=diaMenos(i); n.diario[k]=[{id:'vd'+i,fid:'01077',n:'Leche',gr:250,m:'desayuno',k:150,p:8,c:12,g:8,t:now-i*DAY},{id:'ve'+i,fid:'05062',n:'Pollo',gr:180,m:'almuerzo',k:300,p:40,c:0,g:12,t:now-i*DAY}]; }
+          for (let i=0;i<300;i++){ const e=now-(i+1)*3*DAY; n.fast.history.push({start:e-16*3600e3,end:e,goalH:16,ok:true}); }
+          n.fast.history.sort((x,y)=>x.start-y.start); save(true); render(); })()`);
+        erroresDe('veterano');
+      }
+      if (p.veterano && dia % 30 === 0) { const kb = a.ev(`Math.round(((localStorage.getItem('pandaria-fit-v1')||'').length)/1024)`); (f.cuenta.kbVeterano = f.cuenta.kbVeterano || []).push(kb);
+        if (kb > 4300) f.datos.add(`veterano: los datos ocupan ${kb} KB, cerca del límite de ~5 MB del navegador (día ${dia})`); }
       // Auditoría 2: cada semana, el oráculo recalcula aparte las cifras y comprueba todas las reglas de salud que le tocan
       if (dia % 7 === 3) { limpiar(); const o = JSON.parse(a.ev(oraculoJS({ raros: p.datosRaros }))); f.oraculo += o.n; o.numeros.forEach(x => f.numeros.add(x)); o.reglas.forEach(x => f.reglas.add(x)); erroresDe('oráculo'); }
       // cambios de vida
@@ -157,9 +196,30 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         if (k === 'animo') st.animo = v;
         if (k === 'viaje') st.viaje = v;
         if (k === 'unit') a.ev(`S.settings.unit='${v}'; save(true); render();`);
+        if (k === 'embarazo') { st.embarazo = true; a.ev(`S.profile.embarazo=true; save(true); render();`); }
+        if (k === 'nace') { /* sigue marcado: «embarazada o dando el pecho» cubre la lactancia */ st.lactancia = true; }
+        if (k === 'finLactancia') { st.embarazo = false; st.lactancia = false; a.ev(`delete S.profile.embarazo; if (S.nutri&&S.nutri.salud) delete S.nutri.salud.embarazo; save(true); render();`); }
+        if (k === 'caducaEnEntreno') st.caduca = true;
+        if (k === 'telefono') { // cambiar de teléfono: copia completa → teléfono nuevo (app vacía) → restaurar → todo idéntico
+          const txt = a.ev(`datosCompletosJSON()`), huella = a.ev(`JSON.stringify({ses:S.sessions.map(s=>s.id+':'+s.end).join(), med:S.measures.length, rut:S.routines.map(r=>r.id+':'+r.items.length).join(), dia:Object.entries(nut().diario||{}).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length).join(), ay:((nut().fast||{}).history||[]).length, uni:S.settings.unit, lang:S.settings.lang})`);
+          try { const b = await abrirApp({ t0: a.w.__T, seed: 99 }); b.ev(`window.__txt=${JSON.stringify(txt)}`); b.ev(`importText(window.__txt); const bb=[...document.querySelectorAll('#modals [data-a="cbm"]')].pop(); if (bb) bb.click();`); b.avanzar(1500);
+            const h2 = b.ev(`JSON.stringify({ses:S.sessions.map(s=>s.id+':'+s.end).join(), med:S.measures.length, rut:S.routines.map(r=>r.id+':'+r.items.length).join(), dia:Object.entries(nut().diario||{}).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length).join(), ay:((nut().fast||{}).history||[]).length, uni:S.settings.unit, lang:S.settings.lang})`);
+            if (h2 !== huella) { const A1 = JSON.parse(huella), B1 = JSON.parse(h2); f.datos.add(`teléfono nuevo: la copia restaurada no es idéntica en ${Object.keys(A1).filter(k => A1[k] !== B1[k]).join(', ')} (día ${dia})`); }
+            b.errores.forEach(e => f.errores.add('teléfono nuevo: ' + e.slice(0, 160))); (f.cuenta.telefono = f.cuenta.telefono || []).push(dia); try { b.w.close(); } catch (e) {} }
+          catch (e) { f.errores.add('teléfono nuevo: ' + String(e.message).slice(0, 160)); }
+        }
+        if (k === 'trampa') { // adelanta la hora del teléfono 2 días, suma agua y una actividad, y vuelve a la hora real
+          const t0 = a.w.__T, mp0 = a.ev(`(()=>{ try{ const m=mpCalc(); return String(m&&m.total); }catch(e){ return 'x'; } })()`);
+          a.w.__T = t0 + 48 * H; a.ev(`A.water(500); A.water(500);`); a.ev(`S.sessions.push({id:'trampa'+Date.now(),routineId:'__cardio',routineName:'Cardio',start:Date.now()-1800e3,end:Date.now(),intensity:6,items:[],vol:0,cardio:{min:30}}); save(true);`);
+          a.w.__T = t0 + 60000; a.ev(`render()`);
+          const fut = a.ev(`S.sessions.filter(s=>s.end>Date.now()+3600e3).length + Object.keys(nut().water||{}).filter(k=>k>dayKey()).length`);
+          const mp1 = a.ev(`(()=>{ try{ const m=mpCalc(); return String(m&&m.total); }catch(e){ return 'x'; } })()`);
+          if (fut && mp1 !== mp0) f.reglas.add(`Mi PandarIA: con la hora del teléfono adelantada, datos «del futuro» cambian los puntos (${mp0} → ${mp1}) (día ${dia})`);
+          (f.cuenta.trampas = f.cuenta.trampas || []).push(fut);
+        }
         erroresDe(`evento ${k}`);
       }
-      const activo = !(p.constancia === 'abandona' && dia > 120 && dia < 300) && !(p.constancia === 'temporadas' && Math.floor(dia / 60) % 2 === 1);
+      const activo = !(p.constancia === 'abandona' && dia > 120 && dia < 300) && !(p.constancia === 'temporadas' && Math.floor(dia / 60) % 2 === 1) && !(p.pausaDesde && dia >= p.pausaDesde && dia < p.pausaHasta);
       const prob = { alta: 0.85, media: 0.6, baja: 0.3, abandona: 0.8, temporadas: 0.8 }[p.constancia];
       const rapido = process.env.RAPIDO && dia >= +process.env.RAPIDO && dow !== 1; // años siguientes: 6 de cada 7 días sin pantallas (los lunes, completos)
       if (activo && rapido) {
@@ -180,7 +240,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         // agua
         for (let k = 0; k < 2 + Math.floor(r() * 4); k++) { a.w.__T = b0 + (1 + k * 2) * H; a.ev(`A.water(${[200, 250, 330, 500][Math.floor(r() * 4)]})`); }
         // comidas
-        if (p.comida !== 'nada' && r() < 0.8) { a.w.__T = b0 + 5 * H; const fac = p.comida === 'poco' ? 0.4 : p.comida === 'mucho' ? 1.8 : 1;
+        if ((p.comida !== 'nada' || (p.pocoDesde && dia >= p.pocoDesde && dia < p.pocoHasta)) && (r() < 0.8 || (p.pocoDesde && dia >= p.pocoDesde && dia < p.pocoHasta))) { a.w.__T = b0 + 5 * H; const fac = p.pocoDesde && dia >= p.pocoDesde && dia < p.pocoHasta ? 0.3 : p.comida === 'poco' ? 0.4 : p.comida === 'mucho' ? 1.8 : 1;
           a.ev(`(()=>{ const n=nd(), k=dayKey(), L=[['20038',70,'desayuno'],['01077',250,'desayuno'],['09040',120,'desayuno'],['05062',180,'almuerzo'],['20045',200,'almuerzo'],['04053',10,'almuerzo'],['01116',125,'merienda'],['15121',120,'cena'],['16070',200,'cena'],['18069',60,'cena']];
             const add=L.filter(()=>Math.random()<0.7).map(([id,gr,m])=>{ const f=alimGet(id); return Object.assign(alimMac(f,gr*${fac}*(0.8+Math.random()*0.5)),{id:uid(),fid:id,n:f.n,gr:Math.round(gr*${fac}),m,t:Date.now()}); });
             n.diario[k]=(n.diario[k]||[]).concat(add); save(); diarioAdded(k,add); })()`); }
@@ -245,6 +305,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             }
             if (r() < 0.04) a.ev(`(()=>{ const it=S.active.items[0]; typeof dolorGuardar==='function'&&dolorGuardar(it.exId, ${3 + Math.floor(r() * 5)}); })()`);
             const olv = p.olvida && r() < 0.3; if (olv) a.w.__T += 5 * H; // se olvidó de terminarlo: lo cierra 5 h después
+            if (st.caduca && a.ev(`!!S.active`)) { st.caduca = false; st.premium = false; a.ev(`window.isPremium=()=>false; try{ render(); }catch(e){}`); a.avanzar(500); erroresDe('premium caducado en el entreno'); (f.cuenta.caduca = f.cuenta.caduca || []).push(dia); }
             a.tocar('wkFinish'); a.avanzar(200); a.tocar('finDo', r() < 0.15 ? 'update' : 'keep'); a.avanzar(1500);
             if (olv && a.ev(`!!S.active`)) {
               if (!a.ev(`/terminaste|did you finish|horas você terminou/i.test((document.querySelector('#modals')||{}).textContent||'')`)) f.datos.add(`entreno olvidado 5 h: no preguntó la hora de fin (día ${dia})`);
@@ -255,11 +316,19 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             limpiar();
             if (a.ev(`!!S.active`)) { f.datos.add('un entreno no se cerró'); a.ev(`S.active=null`); } else { sesionesUI++; misIds.push(a.ev(`(S.sessions[S.sessions.length-1]||{}).id+'|'+(S.sessions[S.sessions.length-1]||{}).routineId`)); }
             erroresDe('entreno');
+            if (p.dolorCada && dia % p.dolorCada < 3 && !a.ev(`!!S.active`)) { // le dolió un ejercicio: 7 de 10 (rojo)
+              const ex = a.ev(`(()=>{ const s=S.sessions[S.sessions.length-1]; const it=s&&(s.items||[]).find(it=>!it.warm&&!it.cool&&(it.sets||[]).some(x=>x.done&&+x.kg>0)); return it?it.exId:''; })()`);
+              if (ex) { a.ev(`dolorGuardar('${ex}', 7)`); a.avanzar(300); limpiar(); (f.cuenta.dolor = f.cuenta.dolor || []).push(ex); erroresDe('dolor'); }
+            }
+            if (p.codigos && dia % 30 === 7) { // compartir una rutina por código y abrirla (como otra persona)
+              const rr = a.ev(`(()=>{ try{ const r=S.routines.find(r=>!r.archived); if(!r) return ''; const c=encodeRoutine(r); const d=decodeRoutine(c); return JSON.stringify({a:r.items.map(it=>it.exId+'x'+it.sets.filter(s=>s.t!=='c').length).join(), b:d&&d.items?d.items.map(it=>it.exId+'x'+(it.sets||[]).filter(s=>s.t!=='c').length).join():'(no se pudo abrir)'}); }catch(e){ return JSON.stringify({a:'x', b:'error '+e.message}); } })()`);
+              if (rr) { const R = JSON.parse(rr); if (R.a !== R.b) f.datos.add(`código de rutina: al abrirlo cambia (${R.a.slice(0, 60)} → ${R.b.slice(0, 60)}) (día ${dia})`); (f.cuenta.codigos = f.cuenta.codigos || []).push(dia); }
+            }
           }
         }
         // peso cada lunes (con el ritmo que su objetivo y su comida explican), cintura el día 1 de cada mes
         if (dow === 1) { const tend = (st.meta === 'grasa' ? -0.3 : st.meta === 'musculo' ? 0.12 : 0) * (dia > 300 ? 0.3 : 1) + (p.comida === 'mucho' ? 0.2 : p.comida === 'poco' ? -0.2 : 0) + (st.embarazo ? 0.35 : 0);
-          peso = Math.max(38, Math.min(220, peso + tend + (r() - 0.5) * 0.6));
+          peso = p.rapidoDesde && dia >= p.rapidoDesde && dia < p.rapidoHasta ? peso * 0.985 : Math.max(38, Math.min(220, peso + tend + (r() - 0.5) * 0.6));
           const enLb = a.ev(`S.settings.unit==='lb'`); // escribe en la unidad que ve en pantalla (un toque al azar en Ajustes puede cambiarla)
           const v = p.datosRaros && r() < 0.2 ? ['0', '-5', '999', '72,5', ' 70 ', 'abc', ''][Math.floor(r() * 7)] : (enLb ? (peso * 2.20462).toFixed(1) : peso.toFixed(1));
           const dec = reg ? a.ev(`typeof decSep==='function'?decSep():'.'`) : '.', vv = reg && /^\d+\.\d+$/.test(v) ? v.replace('.', dec) : v;
