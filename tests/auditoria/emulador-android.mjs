@@ -3,7 +3,8 @@
 // notificaciones programadas, botón atrás, pantalla girada, 1.500 toques al azar (monkey) y errores en el registro del sistema.
 //   PW=<ruta de playwright> node tests/auditoria/emulador-android.mjs <carpeta de capturas>
 import fs from 'node:fs'; import path from 'node:path';
-const { _android } = await import(process.env.PW || 'playwright');
+import { createRequire } from 'node:module';
+const { _android } = createRequire(import.meta.url)(process.env.PW || 'playwright');
 const OUT = process.argv[2] || 'out/emu-android'; fs.mkdirSync(OUT, { recursive: true });
 const PKG = 'com.pandaria.fit', hall = [], info = [];
 const mal = m => { hall.push(m); console.log(' - ' + m); }, dato = m => { info.push(m); console.log('   · ' + m); };

@@ -23,11 +23,24 @@ function cuerpo(src, nombre) {
 }
 const OPS = [[/(?<![<>=!])<(?![=<])/g, '<='], [/<=/g, '<'], [/(?<![=>-])>(?![=>])/g, '>='], [/>=/g, '>'], [/&&/g, '||'], [/\|\|/g, '&&'], [/===/g, '!=='], [/!==/g, '==='],
   [/(?<![\w.])(1[0-9]|[2-9])(?![\w.])/g, n => String(+n + 1)], [/(?<![\w.])0\.(\d)(?!\d)/g, n => '0.' + Math.min(9, +n.slice(2) + 1)]];
+// máscara de código: true donde hay código, false dentro de textos ('…', "…", `…` fuera de ${…}), comentarios y expresiones regulares simples
+function mascara(t) {
+  const m = new Array(t.length).fill(true), pila = []; let i = 0;
+  const texto = (q) => { const ini = i++; while (i < t.length && t[i] !== q) { if (t[i] === '\\') i++; if (q === '`' && t[i] === '$' && t[i + 1] === '{') { for (let k = ini; k <= i + 1; k++) m[k] = false; pila.push('`'); i += 2; return 'abre'; } i++; } for (let k = ini; k <= i && k < t.length; k++) m[k] = false; i++; return 'cierra'; };
+  while (i < t.length) { const c = t[i];
+    if (c === '/' && t[i + 1] === '/') { const j = t.indexOf('\n', i); const f = j < 0 ? t.length : j; for (let k = i; k < f; k++) m[k] = false; i = f; continue; }
+    if (c === '/' && t[i + 1] === '*') { const j = t.indexOf('*/', i + 2); const f = j < 0 ? t.length : j + 2; for (let k = i; k < f; k++) m[k] = false; i = f; continue; }
+    if (c === "'" || c === '"' || c === '`') { texto(c); continue; }
+    if (c === '{' && pila.length) { pila.push('{'); i++; continue; }
+    if (c === '}' && pila.length) { const x = pila.pop(); if (x === '`') { m[i] = false; i++; const ini = i - 1; while (i < t.length && t[i] !== '`') { if (t[i] === '\\') i++; if (t[i] === '$' && t[i + 1] === '{') { pila.push('`'); i += 2; break; } m[i] = false; i++; } if (t[i] === '`') { m[i] = false; i++; } continue; } i++; continue; }
+    i++; }
+  return m;
+}
 const cand = [];
 for (const f of FUNCIONES) {
-  const r = cuerpo(ORIG, f); if (!r) continue; const [a, b] = r, txt = ORIG.slice(a, b);
+  const r = cuerpo(ORIG, f); if (!r) continue; const [a, b] = r, txt = ORIG.slice(a, b), MK = mascara(txt);
   for (const [re, to] of OPS) { re.lastIndex = 0; let m; while ((m = re.exec(txt))) {
-    const linea = txt.slice(txt.lastIndexOf('\n', m.index) + 1, m.index); if ((linea.match(/'/g) || []).length % 2 || (linea.match(/`/g) || []).length % 2 || /<\/?[a-z]/i.test(txt.slice(m.index - 3, m.index + 5))) continue;
+    if (!MK[m.index] || !MK[m.index + m[0].length - 1]) continue; // dentro de un texto o un comentario: no cambia nada del cálculo
     cand.push({ f, pos: a + m.index, de: m[0], a: typeof to === 'function' ? to(m[0]) : to }); } }
 }
 // semilla = fecha: cada noche, otras mutaciones

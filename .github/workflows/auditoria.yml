@@ -272,7 +272,8 @@ jobs:
             ( xcrun simctl launch --console-pty "$D" com.pandaria.fit > out/sim-iphone/consola-$modo.txt 2>&1 & ); sleep 25
             xcrun simctl io "$D" screenshot out/sim-iphone/$modo.png >/dev/null 2>&1
             xcrun simctl spawn "$D" launchctl list | grep -q com.pandaria.fit || { echo " - $modo: la app se cerró sola" >> $L; n=$((n+1)); }
-            grep -aE "⚡️  \[error\]|ERROR MESSAGE|Uncaught|JS Eval error|TypeError|ReferenceError" out/sim-iphone/consola-$modo.txt | head -5 | while read -r x; do echo " - $modo: ${x:0:200}" >> $L; done
+            # cada error con la llamada nativa que lo provocó (línea «To Native -> Plugin método» anterior)
+            awk '/To Native ->/{u=$0} /⚡️  \[error\]|Uncaught|JS Eval error|TypeError|ReferenceError/{print substr(u,1,120) " ⇒ " substr($0,1,260)}' out/sim-iphone/consola-$modo.txt | sort -u | head -6 | while read -r x; do echo " - $modo: $x" >> $L; done
           done
           ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i "App\|pandaria" | head -3 | while read -r x; do echo " - informe de cierre: $x" >> $L; done
           echo "$(grep -c '^ - ' $L) hallazgos · consola $(wc -l < out/sim-iphone/consola-claro.txt) líneas" >> $L; echo "exit 0" >> $L; cat $L
