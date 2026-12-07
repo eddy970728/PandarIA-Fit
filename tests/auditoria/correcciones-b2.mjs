@@ -69,7 +69,7 @@ ok('#56 aviso de que corregir o borrar no llega a Salud', /Si corriges o borras 
   const t = w.eval(`(()=>{ const d=new Date(S.active.start+45*60e3); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); })()`);
   w.document.getElementById('finHora').value = t; clic(w, '#modals [data-a="cbm"]', /Guardar con esa hora/); await espera(250);
   const m = w.eval(`Math.round((S.sessions[S.sessions.length-1].end-S.sessions[S.sessions.length-1].start)/60000)`);
-  ok('#25 la hora que escribes es la que se guarda', m === 45, m + ' min'); }
+  ok('#25 la hora que escribes es la que se guarda', m >= 44 && m <= 45, m + ' min'); }   // los segundos del inicio cuentan
 // --- #17 bonos de retos de semanas pasadas
 { const w = await app({now: new Date(2026, 11, 28, 10).getTime()}); w.eval(`S.plan={days:[1,3,5],order:[]};
     for (let d=new Date(2026,10,30,9);d<new Date(2026,11,28);d.setDate(d.getDate()+1)) if ([1,3,5].includes(d.getDay())) S.sessions.push({id:uid(),routineId:'x',routineName:'X',start:d.getTime(),end:d.getTime()+3600e3,items:[{exId:'sentadilla',sets:[{t:'n',kg:50,reps:8,done:true}]}],intensity:6,prs:[]});

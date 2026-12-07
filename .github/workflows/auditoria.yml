@@ -42,7 +42,7 @@ jobs:
           set +e; mkdir -p out
           for u in ${{ matrix.grupo }}; do
             s=$(date +%s)
-            AUDIT=1 REGIONES=UY,MX,BR,AR,US,ES,CU,CO INICIO=$INICIO MPDIARIO=1 LISTA=$u OUTF=out/res-u$u.jsonl \
+            AUDIT=1 REGIONES=UY,MX,BR,AR,US,ES,CU,CO INICIO=$INICIO MPDIARIO=1 LISTA=$u OUTF=$GITHUB_WORKSPACE/out/res-u$u.jsonl \
               timeout 1700 node --max-old-space-size=5000 tests/sim/dos-anios.mjs $DIAS > out/log-u$u.txt 2>&1
             echo "u$u rc=$? $(( $(date +%s)-s ))s" >> out/estado.txt
           done
