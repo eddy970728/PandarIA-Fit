@@ -19,7 +19,8 @@ if (idx.includes('/*@GITHUB-INICIO*/') || idx.includes('api.github.com')) fallo(
 nat = cambiar(nat, "confirmBox({title:tx('Falta Health Connect', 'Health Connect missing', {pt: 'Falta o Health Connect'}), text:tx('Instala <b>Health Connect</b> de Google desde Play Store (en Android 14 o superior ya viene incluido) y vuelve a intentarlo.', 'Install Google’s <b>Health Connect</b> from the Play Store (it comes built in on Android 14 or later) and try again.', {pt: 'Instale o <b>Health Connect</b> do Google pela Play Store (no Android 14 ou superior ele já vem incluído) e tente de novo.'})",
   "confirmBox({title:tx('Apple Health no está disponible', 'Apple Health is not available', {pt: 'O Apple Health não está disponível'}), text:tx('Este dispositivo no tiene la app Salud de Apple (algunos iPad no la tienen).', 'This device does not have Apple’s Health app (some iPads do not).', {pt: 'Este dispositivo não tem o app Saúde da Apple (alguns iPads não têm).'})", 'aviso de Health Connect');
 nat = cambiar(nat, 'A.hcSettings = () => { try{ HC.openHealthConnectSettings(); }catch(e){} };',
-  "A.hcSettings = () => confirmBox({title:'Permisos de Apple Health', text:'Abre la app <b>Salud</b> › tu foto (arriba a la derecha) › <b>Apps</b> › <b>PandarIA Fit</b> y elige qué datos compartes.', okText:'Entendido', ok:() => {}});", 'permisos de Health Connect');
+  // auditoría 1.13: el aviso va en los 3 idiomas y con un solo botón
+  "A.hcSettings = () => confirmBox({title:tx('Permisos de Apple Health', 'Apple Health permissions', {pt: 'Permissões do Apple Health'}), text:tx('Abre la app <b>Salud</b> › tu foto (arriba a la derecha) › <b>Apps</b> › <b>PandarIA Fit</b> y elige qué datos compartes.', 'Open the <b>Health</b> app › your photo (top right) › <b>Apps</b> › <b>PandarIA Fit</b> and choose which data you share.', {pt: 'Abra o app <b>Saúde</b> › sua foto (no canto superior direito) › <b>Apps</b> › <b>PandarIA Fit</b> e escolha quais dados compartilha.'}), okText:tx('Entendido', 'Got it', {pt: 'Entendi'}), sinNo:true, ok:() => {}});", 'permisos de Health Connect');
 for (const [a, b] of [
   ['de Samsung Health u otras apps', 'del iPhone, del Apple Watch u otras apps'],
   ['Samsung Health or other apps', 'your iPhone, Apple Watch or other apps'],
@@ -49,6 +50,8 @@ nat = cambiar(nat, 'Se guarda en Documentos › PandarIA Fit.', 'Se guarda en Ar
 // Nombre general
 idx = cambiar(idx, 'Health Connect', 'Apple Health', 'Health Connect (index.html)');
 nat = cambiar(nat, 'Health Connect', 'Apple Health', 'Health Connect (native.js)');
+// auditoría 1.13: en portugués «a App Store» es femenino (na, da, pela); premium.js lleva sus textos en portugués ({pt:…})
+for (const [x, y] of [['no Google Play', 'na App Store'], ['do Google Play', 'da App Store'], ['pelo Google Play', 'pela App Store']]) pre = cambiar(pre, x, y, '«' + x + '» (premium.js)');
 pre = cambiar(pre, 'Google Play', 'App Store', 'Google Play (premium.js)');
 
 for (const [n, h] of [['index.html', idx], ['native.js', nat]]) for (const x of ['Health Connect', 'Samsung Health', 'Play Store'])

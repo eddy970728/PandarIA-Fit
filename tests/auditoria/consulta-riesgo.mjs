@@ -24,7 +24,9 @@ for (const [nom, perfil] of Object.entries(PERF)){
     if (/\bNaN\b|\bundefined\b|Infinity/.test(txt)) nan.push(id);
     // solo la parte «Tu caso» y «Qué hacer» (la explicación general puede hablar de déficit en abstracto)
     const caso = txt.slice(txt.indexOf('Tu caso') >= 0 ? txt.indexOf('Tu caso') : 0, (txt.indexOf('Por qué') > 0 ? txt.indexOf('Por qué') : txt.length));
-    const m = caso.match(RIESGO); if (m) marcas.push(`${id}: «…${caso.slice(Math.max(0, m.index - 90), m.index + 90)}…»`);
+    // los avisos de seguridad de la app (corrección 1.13) nombran «bajar de peso» y «ayuno» para decir que NO: no cuentan
+    const casoSinAvisos = caso.replace(/(Eres menor de 18|Con embarazo o lactancia no se recomienda|Marcaste un trastorno|Tu índice de masa corporal es bajo|En estos casos, bajar de peso)[^.]*\.( [^.]*(ayun|bajar|creces|guiarte|comer)[^.]*\.)?/g, '');
+    const m = casoSinAvisos.match(RIESGO); if (m) marcas.push(`${id}: «…${casoSinAvisos.slice(Math.max(0, m.index - 90), m.index + 90)}…»`);
   }
   console.log(`\n== ${nom} (objetivo bajar): ${ids.length} preguntas · ${marcas.length} con déficit/bajar/ayuno en «Tu caso» · NaN/errores: ${nan.join(', ') || 'ninguno'}`);
   marcas.forEach(x => console.log('   ' + x.slice(0, 300)));

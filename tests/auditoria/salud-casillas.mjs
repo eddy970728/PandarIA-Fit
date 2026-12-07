@@ -15,10 +15,10 @@ const ver = w => JSON.parse(w.eval(`(()=>{ const c=calcNutrition(); MODALS.lengt
 const casos = [
   ['Sin marcar nada', ''],
   ['Perfil › «Estoy embarazada»', `S.profile.embarazo=true;`],
-  ['Suplementos › «Estoy embarazada o en lactancia»', `nutSalud().embarazo=true;`],
-  ['Ayuno › «Antes de empezar» › embarazo', `Object.assign(nut().fast,{screened:true,motivos:['embarazo'],blocked:true});`],
-  ['Suplementos › «Tengo una enfermedad del riñón»', `nutSalud().rinon=true;`],
+  ['Suplementos › «Estoy embarazada o en lactancia»', `A.supSalud('embarazo');`],
+  ['Ayuno › «Antes de empezar» › embarazo', `A.fastScreen(); A.fsTog('embarazo'); document.querySelector('#modals [data-a="cbm"]').click();`],
+  ['Suplementos › «Tengo una enfermedad del riñón»', `A.supSalud('rinon');`],
 ];
-for (const [n, js] of casos){ const w = await app(); w.eval(js + ' save();'); const r = ver(w);
+for (const [n, js] of casos){ const w = await app(); w.eval(js + ' save();'); await espera(400); const r = ver(w);
   console.log(`${n.padEnd(48)} → objetivo ${r.goal}, ${r.kcal} kcal, proteína ${r.prot} g${r.notas ? ' · nota: ' + r.notas : ''} · Suplementos avisa embarazo: ${r.supEmb ? 'sí' : 'no'} · riñón: ${r.supRinon ? 'sí' : 'no'} · cafeína máx ${r.cafe} mg · ayuno bloqueado: ${r.ayunoBloq ? 'sí' : 'no'}`); }
 process.exit(0);
