@@ -72,7 +72,7 @@ const YO = /[a-zà-ÿ] (y|o) [a-zà-ÿ]/;
 const PT_IGUAL = /^(este|esta|esto|ese|esa|nada|cada|desde|até|todos|todas|pulso|meta|série|séries|nunca|semana|semanas|minutos|medidas|ajustes|reto|retos|toca|horas|hora)$/i;
 // nombres propios, títulos de libros, marcas y textos que se escriben igual
 const IGUAL = [/^Español$/, /^Português/, /^English$/, /pão de queijo/i, /Y-T-W/, /^(www\.|doi\.org|https?:)/, /Jordi Wild/, /Eddy/, /PandarIA/, /^Mi PandarIA$/, /^(Tabata|EMOM|AMRAP|HIIT|Pilates|Yoga|Core|Cardio|Full body)/, /Musculação no Verão|Calor del Atardecer/, /Report Series|Exploring the dose|et al\./];
-const hall = new Map();
+const hall = new Map(), VISTOS = new Map(); // auditoría 2: todos los textos vistos, para revisar plurales, glosario y mezcla de idiomas
 const textos = root => { const out = []; if (!root) return out; const it = w.document.createTreeWalker(root, 4); let n;
   while ((n = it.nextNode())){ if (n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue; if (n.parentNode && n.parentNode.closest && n.parentNode.closest('[translate="no"]')) continue;
     const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (t.length > 2 && !/^[\d\s.,:%+\-–—/·×()kgcmlbsoz]+$/i.test(t)) out.push(t); }
@@ -97,7 +97,7 @@ const VOC = JSON.parse(w.eval(`(()=>{ const tok=s=>(String(s).toLowerCase().matc
   const dst=${JSON.stringify(LANG)}==='en'?en:pt; return JSON.stringify([...es].filter(x=>!dst.has(x))); })()`));
 const SOLO_ES = new Set(VOC);
 const palabraES = t => { const m = String(t).toLowerCase().match(/[a-záéíóúüñç]{4,}/g) || []; return m.find(x => SOLO_ES.has(x)); };
-const anotar = (t, donde) => { if (hall.has(t)) return; const m = esES(t); if (m){ hall.set(t, `${donde} «${m}»`); return; }
+const anotar = (t, donde) => { if (!VISTOS.has(t) && VISTOS.size < 30000) VISTOS.set(t, donde); if (hall.has(t)) return; const m = esES(t); if (m){ hall.set(t, `${donde} «${m}»`); return; }
   if (t.length > 3 && /[a-záéíóúñ]{3,}/i.test(t)){ const o = oraculo(t); if (o){ hall.set(t, `${donde} (en ${OTRO}: ${String(o).slice(0, 60)})`); return; } }
   if (!IGUAL.some(x => x.test(t))){ const p = palabraES(t); if (p) hall.set(t, `${donde} [palabra: ${p}]`); } };
 const mirar = donde => { for (const sel of ['#view', '#layers', '#modals', '.toast', '#nav']) w.document.querySelectorAll(sel).forEach(r => textos(r).forEach(t => anotar(t, donde))); };
@@ -193,7 +193,7 @@ if (NATIVO.acciones) strings(NATIVO.acciones).forEach(t => anotar(t, 'nativo:acc
 // Lo que el traductor no supo traducir y parece español (aunque no lo haya pillado la lista de palabras)
 const nulos = [...NULOS].filter(([t]) => esES(t) && /[a-záéíóúñ]{3,}/i.test(t));
 const res = {plat: PLAT, lang: LANG, gratis: !!process.env.GRATIS, botones: n, sitios: sitios.length, total: todos.length, visitados: VIS, segundos: Math.round((Date.now() - t0) / 1000),
-  enPantalla: [...hall].map(([t, d]) => ({t, d})), sinTraduccion: nulos.map(([t, d]) => ({t, d})), errores: [...new Set(errs)].slice(0, 40),
+  enPantalla: [...hall].map(([t, d]) => ({t, d})), todos: [...VISTOS].map(([t, d]) => ({t, d: String(d).slice(0, 60)})), sinTraduccion: nulos.map(([t, d]) => ({t, d})), errores: [...new Set(errs)].slice(0, 40),
   notif: NATIVO.notif.length, widgets: NATIVO.widget.length, servicio: NATIVO.svc.length};
 if (SALIDA) fs.writeFileSync(SALIDA, JSON.stringify(res, null, 1));
 console.log(`${PLAT} ${LANG}: ${n} botones en ${sitios.length} sitios, ${res.segundos} s · ${res.enPantalla.length} en pantalla · ${res.sinTraduccion.length} sin traducción · notif ${res.notif}, widgets ${res.widgets}, servicio ${res.servicio}`);

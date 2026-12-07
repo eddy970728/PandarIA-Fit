@@ -1,6 +1,7 @@
 // Auditoría en GitHub (auditoria.yml) · junta los resultados de todas las máquinas en un solo informe en Markdown.
 // Uso: node tests/auditoria/informe-ci.mjs <carpeta con los artefactos> <informe.md>
 import fs from 'node:fs'; import path from 'node:path';
+import { revisar } from './traduccion-calidad.mjs';
 const RAIZ = process.argv[2] || 'res', SAL = process.argv[3] || 'informe.md';
 const todos = []; (function walk(d){ for (const f of fs.readdirSync(d)){ const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else todos.push(p); } })(RAIZ);
 const lee = p => { try{ return fs.readFileSync(p, 'utf8'); }catch(e){ return ''; } };
@@ -45,6 +46,12 @@ const aceptado = x => ACEPT.some(r => r.test(String(x)));
     (Array.isArray(pan) ? pan : []).slice(0, 8).forEach(x => P(`  - ${JSON.stringify(x).slice(0, 200)}`)); }
   // exit 1 = encontró textos (se listan arriba); otra salida = la prueba no terminó
   todos.filter(f => /idi-[^/]+\.log$/.test(f)).forEach(f => { const t = lee(f); if (!/exit [01]\s*$/.test(t)) alertas.push(`${path.basename(f)}: no terminó bien`); });
+  // calidad de la traducción: plurales, glosario y palabras de otro idioma en todos los textos vistos
+  { const vistos = new Set(); let n = 0; for (const f of J){ let d; try{ d = JSON.parse(lee(f)); }catch(e){ continue; } const lang = /-pt/.test(f) ? 'pt' : 'en';
+      for (const o of revisar(lang, d.todos || [])){ const k = lang + o.t; if (vistos.has(k)) continue; vistos.add(k); if (!n++) P('\n**Calidad de la traducción** (plurales, glosario, palabras de otro idioma)'); if (n <= 30) P(`  - ${lang} · ${o.por}: ${o.t.slice(0, 150)}${aceptado(o.t) ? ' _(aceptado)_' : ''}`); }
+    }
+    const malas = [...vistos].filter(k => !aceptado(k.slice(2))).length; if (malas) alertas.push(`traducción: ${malas} textos con plurales, glosario o mezcla de idiomas`); }
+  { const T = todos.find(f => /t-textos-nuevos\.txt$/.test(f)); if (T){ const L = lee(T).trim().split('\n'); P(`\n**${(L.filter(l => /textos nuevos/.test(l))[0] || 'Textos nuevos').trim()}** (para revisar su traducción)`); L.filter(l => /^\s*·/.test(l)).slice(0, 40).forEach(l => P(`  · ${l.replace(/^\s*·\s*/, '').slice(0, 220)}`)); } }
   J.forEach(f => { try{ const d = JSON.parse(lee(f)), q = (d.enPantalla || []).filter(x => !aceptado(JSON.stringify(x))); if (q.length) alertas.push(`idiomas ${path.basename(f, '.json').slice(4)}: ${q.length} textos para revisar`); }catch(e){} });
   P(''); }
 
