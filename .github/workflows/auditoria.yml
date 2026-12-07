@@ -39,13 +39,14 @@ jobs:
       - run: npm install --no-save --ignore-scripts jsdom@26.1.0
       - name: Simular
         run: |
-          mkdir -p out
+          set +e; mkdir -p out
           for u in ${{ matrix.grupo }}; do
             s=$(date +%s)
             AUDIT=1 REGIONES=UY,MX,BR,AR,US,ES,CU,CO INICIO=$INICIO MPDIARIO=1 LISTA=$u OUTF=out/res-u$u.jsonl \
               timeout 1700 node --max-old-space-size=5000 tests/sim/dos-anios.mjs $DIAS > out/log-u$u.txt 2>&1
             echo "u$u rc=$? $(( $(date +%s)-s ))s" >> out/estado.txt
           done
+          cat out/estado.txt; for f in out/log-u*.txt; do echo "== $f"; tail -n 15 $f; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'sim-${{ strategy.job-index }}', path: out, retention-days: 14 }
@@ -60,8 +61,8 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-save --ignore-scripts jsdom@26.1.0
       - run: |
-          mkdir -p out
-          node tests/pruebas.mjs > out/t-bateria.txt 2>&1; echo "exit $?" >> out/t-bateria.txt
+          set +e; mkdir -p out
+          node tests/pruebas.mjs > out/t-bateria.txt 2>&1; echo "exit $?" >> out/t-bateria.txt; tail -n 30 out/t-bateria.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: bateria, path: out, retention-days: 14 }
@@ -85,7 +86,7 @@ jobs:
           (cd /tmp/aud/iosv && node scripts/version-play.mjs && node scripts/version-ios.mjs)
       - name: Pruebas
         run: |
-          mkdir -p out
+          set +e; mkdir -p out
           i=0
           for f in tests/auditoria/*.mjs tests/correcciones-113.mjs tests/reloj-iphone.mjs tests/reloj-idiomas.mjs tests/hc-revision.mjs tests/salud-entrenos.mjs tests/reloj-fases.mjs tests/sueno.mjs tests/navegacion.mjs tests/nombres-rutinas.mjs tests/numeros-region.mjs tests/mayores-deficit.mjs tests/valoracion.mjs tests/rutina-archivar.mjs tests/gesto-atras.mjs tests/guia-busqueda.mjs tests/ejercicios-revision.mjs; do
             t=$(basename $f .mjs)
@@ -103,7 +104,8 @@ jobs:
             for r in "es UY kg" "es MX lb" "pt BR kg" "en US lb"; do set -- $r; timeout 600 node tests/auditoria/consistencia.mjs $1 $2 $3 >> out/t-consistencia-regiones.txt 2>&1; done
             echo "exit 0" >> out/t-consistencia-regiones.txt
           fi
-          cp /tmp/aud/*.json out/ 2>/dev/null || true
+          cp /tmp/aud/*.json out/ 2>/dev/null
+          for f in out/t-*.txt; do echo "== $f"; tail -n 6 $f; done; exit 0
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'pruebas-${{ matrix.parte }}', path: out, retention-days: 14 }
@@ -122,8 +124,8 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-save --ignore-scripts jsdom@26.1.0
       - run: |
-          mkdir -p out; set -- ${{ matrix.caso }}; n="$1-$2${3:+-gratis}"
-          LIM_MS=600000 GRATIS=$3 timeout 900 node tests/idiomas-auditoria.mjs $1 $2 out/idi-$n.json > out/idi-$n.log 2>&1; echo "exit $?" >> out/idi-$n.log
+          set +e; mkdir -p out; set -- ${{ matrix.caso }}; n="$1-$2${3:+-gratis}"
+          LIM_MS=600000 GRATIS=$3 timeout 900 node tests/idiomas-auditoria.mjs $1 $2 out/idi-$n.json > out/idi-$n.log 2>&1; echo "exit $?" >> out/idi-$n.log; tail -n 25 out/idi-$n.log; exit 0
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'idiomas-${{ strategy.job-index }}', path: out, retention-days: 14 }
@@ -143,10 +145,11 @@ jobs:
       - run: npm install --no-save --ignore-scripts jsdom@26.1.0 playwright@1.49.1
       - run: npx playwright install --with-deps chromium
       - run: |
-          mkdir -p out; set -- ${{ matrix.caso }}; n="$1-$2${3:+-$3}"
+          set +e; mkdir -p out; set -- ${{ matrix.caso }}; n="$1-$2${3:+-$3}"
           T=""; [ "$3" = "mg" ] && T=mg; P=""; [ "$3" = "tap" ] && P=1
           PW=$GITHUB_WORKSPACE/node_modules/playwright TEXTO=$T TAP=$P LANGS=es,en,pt timeout 2400 node tests/auditoria/capturas.mjs out/cap-$n $1 $2 > out/cap-$n.log 2>&1; echo "exit $?" >> out/cap-$n.log
-          [ "${{ strategy.job-index }}" = "0" ] && for l in en pt; do PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 600 node tests/auditoria/bienvenida.mjs $l out/bienvenida > out/t-bienvenida-$l.txt 2>&1 || true; done
+          [ "${{ strategy.job-index }}" = "0" ] && for l in en pt; do PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 600 node tests/auditoria/bienvenida.mjs $l out/bienvenida > out/t-bienvenida-$l.txt 2>&1; echo "exit $?" >> out/t-bienvenida-$l.txt; done
+          for f in out/cap-*.log out/t-*.txt; do [ -f $f ] && { echo "== $f"; tail -n 25 $f; }; done; exit 0
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'capturas-${{ strategy.job-index }}', path: out, retention-days: 14 }
@@ -161,6 +164,9 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/download-artifact@v4
         with: { path: res }
-      - run: node tests/auditoria/informe-ci.mjs res informe.md && cat informe.md >> $GITHUB_STEP_SUMMARY
+      - run: |
+          node tests/auditoria/informe-ci.mjs res informe.md
+          cat informe.md >> $GITHUB_STEP_SUMMARY
+          echo "@@INFORME-INICIO"; cat informe.md; echo "@@INFORME-FIN"
       - uses: actions/upload-artifact@v4
         with: { name: informe-auditoria, path: 'informe.md', retention-days: 30 }
