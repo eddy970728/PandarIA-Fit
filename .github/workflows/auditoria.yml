@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: read
+  actions: read   # para bajar el informe de la revisión anterior (sin secretos: el token propio de la ejecución)
 
 env:
   DIAS: ${{ github.event.inputs.dias || '365' }}
@@ -42,9 +43,10 @@ jobs:
           set +e; mkdir -p out
           for u in ${{ matrix.grupo }}; do
             s=$(date +%s)
-            AUDIT=1 REGIONES=UY,MX,BR,AR,US,ES,CU,CO INICIO=$INICIO MPDIARIO=1 LISTA=$u OUTF=$GITHUB_WORKSPACE/out/res-u$u.jsonl \
+            AUDIT=1 REGIONES=UY,MX,BR,AR,US,ES,CU,CO INICIO=$INICIO MPDIARIO=1 LISTA=$u OUTF=$GITHUB_WORKSPACE/out/res-u$u.jsonl NODE_V8_COVERAGE=/tmp/cov-u$u \
               timeout 2400 node --max-old-space-size=5000 tests/sim/dos-anios.mjs $DIAS > out/log-u$u.txt 2>&1
             echo "u$u rc=$? $(( $(date +%s)-s ))s" >> out/estado.txt
+            node tests/auditoria/cobertura.mjs /tmp/cov-u$u out/cob-u$u.json; rm -rf /tmp/cov-u$u
           done
           cat out/estado.txt; for f in out/log-u*.txt; do echo "== $f"; tail -n 15 $f; done
       - uses: actions/upload-artifact@v4
@@ -186,9 +188,21 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/download-artifact@v4
         with: { path: res }
+      # la última revisión que terminó bien, para separar lo nuevo de lo ya conocido y de lo arreglado
+      - name: Revisión anterior
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set +e; mkdir -p anterior
+          R=$(gh run list -R ${{ github.repository }} --workflow auditoria.yml --status success -L 1 --json databaseId --jq '.[0].databaseId')
+          [ -n "$R" ] && gh run download $R -R ${{ github.repository }} -n informe-auditoria -D anterior; ls anterior; exit 0
       - run: |
-          node tests/auditoria/informe-ci.mjs res informe.md
+          ANTERIOR=anterior/hallazgos.json node tests/auditoria/informe-ci.mjs res informe.md
           cat informe.md >> $GITHUB_STEP_SUMMARY
           echo "@@INFORME-INICIO"; cat informe.md; echo "@@INFORME-FIN"
       - uses: actions/upload-artifact@v4
-        with: { name: informe-auditoria, path: 'informe.md', retention-days: 30 }
+        with:
+          name: informe-auditoria
+          retention-days: 30
+          path: |
+            informe.md
+            hallazgos.json

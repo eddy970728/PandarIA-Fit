@@ -8,6 +8,8 @@ const out = []; const P = s => out.push(s);
 P(`# Informe de la auditoría · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`);
 P(`Commit ${process.env.GITHUB_SHA ? process.env.GITHUB_SHA.slice(0, 7) : '—'} · rama ${process.env.GITHUB_REF_NAME || '—'}\n`);
 const alertas = [];
+const ACEPT = lee(new URL('./aceptados.txt', import.meta.url).pathname).split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => { try{ return new RegExp(l, 'i'); }catch(e){ return null; } }).filter(Boolean);
+const aceptado = x => ACEPT.some(r => r.test(String(x)));
 
 // 1. Simulación
 { const res = todos.filter(f => /res-u\d+(-2a)?\.jsonl$/.test(f)); let n = 0, secs = 0; const tot = {}, ej = {}, lento = {};
@@ -43,16 +45,41 @@ const alertas = [];
     (Array.isArray(pan) ? pan : []).slice(0, 8).forEach(x => P(`  - ${JSON.stringify(x).slice(0, 200)}`)); }
   // exit 1 = encontró textos (se listan arriba); otra salida = la prueba no terminó
   todos.filter(f => /idi-[^/]+\.log$/.test(f)).forEach(f => { const t = lee(f); if (!/exit [01]\s*$/.test(t)) alertas.push(`${path.basename(f)}: no terminó bien`); });
-  J.forEach(f => { try{ const d = JSON.parse(lee(f)); if ((d.enPantalla || []).length) alertas.push(`idiomas ${path.basename(f, '.json').slice(4)}: ${(d.enPantalla || []).length} textos para revisar`); }catch(e){} });
+  J.forEach(f => { try{ const d = JSON.parse(lee(f)), q = (d.enPantalla || []).filter(x => !aceptado(JSON.stringify(x))); if (q.length) alertas.push(`idiomas ${path.basename(f, '.json').slice(4)}: ${q.length} textos para revisar`); }catch(e){} });
   P(''); }
 
 // 4. Capturas
 { const L = todos.filter(f => /cap-[^/]+\.log$/.test(f)).sort(); const imgs = todos.filter(f => /\.(png|jpe?g)$/i.test(f));
   P(`## 4. Capturas (${imgs.length} imágenes en el artefacto)`);
-  for (const f of L){ const t = lee(f).trim().split('\n'); const res = t.filter(l => /hallazgo|error|cortad|tapad|sale|español/i.test(l)).slice(0, 12);
-    P(`- **${path.basename(f, '.log').slice(4)}**: ${t.filter(l => !/^exit/.test(l)).slice(-1)[0] || '—'}`); res.forEach(x => P(`  - ${x.slice(0, 200)}`));
-    if (!/exit 0\s*$/.test(lee(f)) || /[1-9]\d* hallazgos/.test(t.join(' '))) alertas.push(`capturas ${path.basename(f, '.log').slice(4)}`); }
+  for (const f of L){ const t = lee(f).trim().split('\n'); const res = t.filter(l => /^\s*-\s/.test(l)).slice(0, 25), sum = t.filter(l => /hallazgos?|errores JS/.test(l) && !/^\s*-\s/.test(l)).slice(-1)[0] || t.filter(l => !/^exit/.test(l)).slice(-1)[0] || '—';
+    P(`- **${path.basename(f, '.log').slice(4)}**: ${sum}`); res.forEach(x => P(`  - ${x.replace(/^\s*-\s*/, '').slice(0, 200)}${aceptado(x) ? ' _(aceptado)_' : ''}`));
+    const malas = t.filter(l => /^\s*-\s/.test(l) && !aceptado(l)); if (!/exit 0\s*$/.test(lee(f)) || malas.length) alertas.push(`capturas ${path.basename(f, '.log').slice(4)}: ${malas.length} hallazgos`); }
   P(''); }
+
+// 5. Mapa de lo que nunca se probó (cobertura de las personas simuladas)
+{ const C = todos.filter(f => /cob-u\d+\.json$/.test(f)); const todas = new Set(), hechas = new Set();
+  for (const f of C){ try{ const d = JSON.parse(lee(f)); d.todas.forEach(x => todas.add(x)); d.hechas.forEach(x => hechas.add(x)); }catch(e){} }
+  if (todas.size){ const nunca = [...todas].filter(x => !hechas.has(x)).sort(), acc = nunca.filter(x => /^A\./.test(x));
+    P(`## 5. Código que ninguna persona simulada usó`);
+    P(`${hechas.size} de ${todas.size} funciones con nombre se ejecutaron (${Math.round(hechas.size / todas.size * 100)} %). Acciones de botones nunca tocadas: ${acc.length}.`);
+    if (acc.length) P(`\n<details><summary>Acciones nunca tocadas</summary>\n\n${acc.map(x => '`' + x.slice(2) + '`').join(' · ')}\n</details>`);
+    P(''); } }
+
+// Lo nuevo, lo ya conocido y lo arreglado frente a la revisión anterior; tests/auditoria/aceptados.txt = avisos revisados que no son fallo
+const norm = x => x.replace(/^\s*-\s*/, '').replace(/\d+([.,]\d+)?/g, '#').replace(/\s+/g, ' ').trim().slice(0, 200);
+const items = out.filter(l => /^\s*-\s/.test(l) && !/^\s*- \*\*/.test(l)).map(norm).filter(Boolean);
+const actuales = [...new Set(items)], aceptados = actuales.filter(aceptado), reales = actuales.filter(x => !aceptado(x));
+let previos = null; try{ previos = JSON.parse(fs.readFileSync(process.env.ANTERIOR || 'anterior/hallazgos.json', 'utf8')); }catch(e){}
+const cab = ['## 0. Qué cambió desde la revisión anterior'];
+if (previos){ const pv = new Set(previos), cu = new Set(reales);
+  const nuevos = reales.filter(x => !pv.has(x)), arreglados = previos.filter(x => !cu.has(x) && !aceptado(x));
+  cab.push(`Nuevos: **${nuevos.length}** · ya conocidos: ${reales.length - nuevos.length} · arreglados: ${arreglados.length} · aceptados (revisados, no son fallo): ${aceptados.length}`);
+  if (nuevos.length){ cab.push('\n**Nuevos**'); nuevos.slice(0, 40).forEach(x => cab.push(`- ${x}`)); alertas.unshift(`${nuevos.length} hallazgos nuevos desde la revisión anterior`); }
+  if (arreglados.length){ cab.push('\n**Ya no aparecen**'); arreglados.slice(0, 25).forEach(x => cab.push(`- ${x}`)); }
+} else cab.push(`Primera revisión con comparación: ${reales.length} hallazgos guardados como punto de partida · ${aceptados.length} aceptados.`);
+cab.push('');
+out.splice(2, 0, ...cab);
+fs.writeFileSync(path.join(path.dirname(path.resolve(SAL)), 'hallazgos.json'), JSON.stringify(reales));
 
 P('## Resumen'); P(alertas.length ? alertas.map(a => `- ${a}`).join('\n') : 'Sin alertas.');
 fs.writeFileSync(SAL, out.join('\n') + '\n'); console.log(`Informe: ${SAL} · ${alertas.length} alertas`);

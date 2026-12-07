@@ -1,0 +1,10 @@
+# Avisos de la auditoría ya revisados que NO son fallos (una expresión regular por línea; sin distinguir mayúsculas).
+# Lo que coincide sale en el informe como «aceptado» y no cuenta como nuevo ni como alerta. Añadir solo tras revisarlo.
+# La pantalla del Apple Watch no existe en Android: vacía es lo correcto
+v-(es|en|pt)-reloj: pantalla vacía
+# Títulos de estudios científicos y nombres de autores (van en su idioma original)
+scr:ciencia
+# Pantalla interna de revisión de animaciones (solo para el equipo)
+scr:animRev
+# Nombres propios de apps
+\[palabra: whatsapp\]
