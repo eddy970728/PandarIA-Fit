@@ -159,7 +159,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        caso: ['ios vertical', 'android vertical', 'ios horizontal', 'ios vertical mg', 'android vertical tap']
+        caso: ['ios vertical', 'android vertical', 'ios horizontal', 'ios vertical mg', 'android vertical tap', 'ios vertical claro']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -168,8 +168,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: |
           set +e; mkdir -p out; set -- ${{ matrix.caso }}; n="$1-$2${3:+-$3}"
-          T=""; [ "$3" = "mg" ] && T=mg; P=""; [ "$3" = "tap" ] && P=1
-          PW=$GITHUB_WORKSPACE/node_modules/playwright TEXTO=$T TAP=$P LANGS=es,en,pt timeout 2400 node tests/auditoria/capturas.mjs out/cap-$n $1 $2 > out/cap-$n.log 2>&1; echo "exit $?" >> out/cap-$n.log
+          T=""; [ "$3" = "mg" ] && T=mg; P=""; [ "$3" = "tap" ] && P=1; TE=""; C=""; [ "$3" = "claro" ] && { TE=light; C=1; }
+          PW=$GITHUB_WORKSPACE/node_modules/playwright TEXTO=$T TAP=$P TEMA=$TE CONTRASTE=$C LANGS=es,en,pt timeout 2400 node tests/auditoria/capturas.mjs out/cap-$n $1 $2 > out/cap-$n.log 2>&1; echo "exit $?" >> out/cap-$n.log
           [ "${{ strategy.job-index }}" = "0" ] && for l in en pt; do PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 600 node tests/auditoria/bienvenida.mjs $l out/bienvenida > out/t-bienvenida-$l.txt 2>&1; echo "exit $?" >> out/t-bienvenida-$l.txt; done
           for f in out/cap-*.log out/t-*.txt; do [ -f $f ] && { echo "== $f"; tail -n 25 $f; }; done; exit 0
       - uses: actions/upload-artifact@v4

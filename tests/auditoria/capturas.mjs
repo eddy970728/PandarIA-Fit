@@ -44,6 +44,9 @@ await pag.evaluate(() => {
 await pag.waitForTimeout(500);
 // TEXTO=g|mg: el tamaño de letra de Ajustes (Grande o Muy grande)
 if (process.env.TAP) await pag.evaluate(() => { window.__TAP = true; });
+// TEMA=light|dark: tema de la app; CONTRASTE=1: textos con poco contraste con su fondo (WCAG: 4,5 a 1; 3 a 1 si la letra es grande)
+if (process.env.TEMA) await pag.evaluate(t => { S.settings.theme = t; applyTheme(); render(); }, process.env.TEMA);
+if (process.env.CONTRASTE) await pag.evaluate(() => { window.__CONTRASTE = true; });
 if (process.env.TEXTO) { await pag.evaluate(t => { try{ A.setTexto(t); }catch(e){} }, process.env.TEXTO); await pag.waitForTimeout(300); }
 const rId = await pag.evaluate(() => S.routines[0].id);
 const SITIOS = [['tab', 'rutinas'], ['tab', 'nutricion'], ['tab', 'historial'], ['tab', 'mipandaria'], ['tab', 'ajustes'],
@@ -100,6 +103,14 @@ for (const lang of (process.env.LANGS ? process.env.LANGS.split(',') : ['es', 'e
         for (const c of tapan){ if (c.contains(b) || b.contains(c)) continue; const q = c.getBoundingClientRect();
           const ix = Math.max(0, Math.min(r.right, q.right) - Math.max(r.left, q.left)), iy = Math.max(0, Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top));
           if (ix * iy > Math.min(r.width * r.height, q.width * q.height) * 0.35 && c.id === 'pfBub') out.push(['tapado por el panda', txt(b).slice(0, 40) || b.dataset.a]); } });
+      // contraste del texto con el fondo opaco más cercano; solo con CONTRASTE=1
+      if (window.__CONTRASTE){ const rgb = c => { const m = String(c).match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(',').map(x => parseFloat(x)); return {r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1}; };
+        const lum = c => { const f = x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+        const fondo = el => { for (let p = el; p; p = p.parentElement){ const c = rgb(getComputedStyle(p).backgroundColor); if (c && c.a > 0.9) return c; if (getComputedStyle(p).backgroundImage !== 'none') return null; } return rgb(getComputedStyle(document.body).backgroundColor); };
+        raiz.querySelectorAll('*').forEach(el => { if (!vis(el)) return; const own = [...el.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim().length > 1); if (!own) return;
+          const cs = getComputedStyle(el), c = rgb(cs.color), f = fondo(el); if (!c || !f || +cs.opacity < 0.99 || c.a < 0.99) return;
+          const L1 = lum(c), L2 = lum(f), cr = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05), fs = parseFloat(cs.fontSize), grande = fs >= 24 || (fs >= 18.66 && +cs.fontWeight >= 700);
+          if (cr < (grande ? 3 : 4.5)) out.push(['contraste', `${cr.toFixed(1)}:1 ${cs.color} sobre ${getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)' ? 'fondo' : cs.backgroundColor} · ${txt(el).slice(0, 40)}`]); }); }
       // botones demasiado pequeños para el dedo (menos de 32 × 32 px de zona táctil); solo con TAP=1
       if (window.__TAP) raiz.querySelectorAll('button,[data-a],a[href],input[type=checkbox],select').forEach(b => { if (!vis(b)) return; const r = b.getBoundingClientRect(); if (r.width < 1 || r.bottom < 0 || r.top > H) return;
         if (b.closest('#nav')) return;
