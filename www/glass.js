@@ -58,6 +58,7 @@
   async function glassInit(){
     if (!GL || !GL.info) return finEspera();
     let r = null; try{ r = await GL.info(); }catch(e){ return finEspera(); }
+    try{ if (r && typeof window.aplicarFmtDisp === 'function') window.aplicarFmtDisp(r.region, r.decimal); }catch(e){}   // 1.13: coma o punto como el iPhone
     if (!r || !r.glass) return finEspera();
     window.PF_GLASS = true; document.documentElement.classList.add('glass-ios'); finEspera();
     glassAccent = glassHex();

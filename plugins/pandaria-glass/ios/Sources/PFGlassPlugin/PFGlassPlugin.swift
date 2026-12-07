@@ -49,7 +49,9 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func info(_ call: CAPPluginCall) {
-        call.resolve(["glass": glassOK(), "os": UIDevice.current.systemVersion, "barHeight": barHeight])
+        // 1.13: región y separador decimal del teléfono (Ajustes › General › Idioma y región), para mostrar y escribir números como el iPhone
+        call.resolve(["glass": glassOK(), "os": UIDevice.current.systemVersion, "barHeight": barHeight,
+                      "region": (Locale.current as NSLocale).countryCode ?? "", "decimal": Locale.current.decimalSeparator ?? ""])
     }
 
     // ---------- Barra de pestañas ----------

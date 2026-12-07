@@ -190,7 +190,7 @@
     const start = Math.round((+o.inicio || Date.now() / 1000) * 1000), end = Math.max(start + 1000, Math.round((+o.fin || Date.now() / 1000) * 1000)), work = Math.max(0, Math.round(+o.work || 0));
     const by = {}; (o.ejercicios || []).forEach(e => { const id = getEx(e.ex) ? e.ex : null; if (id && +e.s > 0) (by[id] = by[id] || []).push({t: 'n', time: Math.round(+e.s), done: true}); });
     const antes = puntosHoy();
-    const ses = {id: sid, relojId: o.id, reloj: true, routineId: '__int', routineName: 'Mi PandarIA · ' + mpTx(x.n), start, end, intensity: 6,
+    const ses = {id: sid, relojId: o.id, relojAW: true, routineId: '__int', routineName: 'Mi PandarIA · ' + mpTx(x.n), start, end, intensity: 6,
       items: Object.entries(by).map(([exId, sets]) => ({exId, note: '', sets})), prs: [], vol: 0, int: {fmt: c.fmt, rounds: null, work}, mp: {k: x.k, day: dayKey(start), ok: work >= plan * 0.8}};
     const dr = datosReloj(o.datos); if (dr) ses.relojDatos = dr;
     S.sessions.push(ses); S.sessions.sort((p, q) => p.end - q.end); marcar(o.id); save(true);
@@ -235,7 +235,7 @@
       if (Array.isArray(d.zonas) && d.zonas.some(v => v > 0)) o.zonas = d.zonas.slice(0, 5).map(v => Math.round(v));
       o.prs = (x.prs || []).slice(0, 4).map(p => { const ex = getEx(p.exId); return {n: ex ? trS(ex.n) : '', kg: +p.kg || 0, reps: +p.reps || 0, s: +p.time || 0}; }).filter(p => p.n);
       o.ej = its.slice(0, 8).map(it => { const ex = getEx(it.exId); return {n: ex ? trS(ex.n) : '', s: hechas(it).slice(0, 6).map(z => [+z.kg || 0, +z.reps || 0, +z.time || 0])}; }).filter(e => e.n);
-      if (x.reloj) o.reloj = true;
+      if (x.relojAW || x.relojId || x.reloj === true) o.reloj = true;   // para el reloj: hecho con el Apple Watch
       return o;
     });
   }
@@ -320,12 +320,12 @@
     if (ivAhora && ivAhora !== ivInicio){ ivInicio = ivAhora; ivPts = puntosHoy(); }
     if (!ivAhora && ivInicio && !S.intPend){
       const ses = S.sessions.find(x => x.start === ivInicio); let res = null;
-      if (ses){ try{ res = resumenSesion(ses, ivPts); }catch(e){} if (window.__pfRelojSesion) ses.reloj = true; }
+      if (ses){ try{ res = resumenSesion(ses, ivPts); }catch(e){} if (window.__pfRelojSesion) ses.relojAW = true; }
       const j = JSON.stringify(res ? {fin: 'guardado', res, ivFin: true} : {fin: ses ? 'guardado' : 'descartado', ivFin: true}); ultA = j; ivInicio = 0; safe(() => W.enVivo({json: j}));
       setTimeout(() => { window.__pfRelojSesion = false; }, 3000); }
     // al terminar: ¿se guardó o se descartó? El reloj guarda su sesión de Salud solo si se guardó
     if (activoAntes && !S.active){ const guardado = S.sessions.some(x => x.start === inicioAntes);
-      if (guardado && window.__pfRelojSesion){ const ss = S.sessions.find(x => x.start === inicioAntes); if (ss) ss.reloj = true; }
+      if (guardado && window.__pfRelojSesion){ const ss = S.sessions.find(x => x.start === inicioAntes); if (ss) ss.relojAW = true; }
       let res = null; if (guardado){ try{ res = resumenSesion(S.sessions.find(x => x.start === inicioAntes), ptsAntes); }catch(e){} }
       const j = JSON.stringify(res ? {fin: 'guardado', res} : {fin: guardado ? 'guardado' : 'descartado'}); ultA = j; safe(() => W.enVivo({json: j}));
       setTimeout(() => { window.__pfRelojSesion = false; }, 3000); }
@@ -400,7 +400,7 @@
       case 'ayunoPlan': if (prem() && o.plan !== '5:2' && FAST_PLANS[o.plan] && (FAST_PLANS[o.plan].h == null || FAST_PLANS[o.plan].h < 20) && !nut().fast.active){ nut().fast.plan = o.plan; save(); render.keep = true; render(); } break;
       case 'hola': ultC = ''; ultA = ''; pedir(); break;
       // el reloj empezó su sesión de entreno: el pulso y las calorías los guarda él en Salud (el iPhone no escribe calorías estimadas)
-      case 'sesion': window.__pfRelojSesion = !!o.on; if (a) a.reloj = true; break;
+      case 'sesion': window.__pfRelojSesion = !!o.on; if (a) a.relojAW = true; break;
     }
     pedir();
   }
@@ -416,7 +416,7 @@
       return {exId, note: '', sets: (e.series || []).filter(z => z.hecha).map(z => t ? {t: 'n', time: +z.reps || 0, done: true} : {t: z.calent ? 'c' : 'n', kg: +z.kg || 0, reps: +z.reps || 0, done: true})};
     }).filter(i => i && i.sets.length);
     if (!items.length) return;
-    const ses = {id, relojId: x.id, reloj: true, routineId: r ? r.id : (x.rid || null), routineName: r ? r.name : (x.nombre || 'Apple Watch'), start: x.inicio * 1000, end: x.fin * 1000, intensity: 6, checkin: null, items, planned: items.map(i => i.exId), prs: []};
+    const ses = {id, relojId: x.id, relojAW: true, routineId: r ? r.id : (x.rid || null), routineName: r ? r.name : (x.nombre || 'Apple Watch'), start: x.inicio * 1000, end: x.fin * 1000, intensity: 6, checkin: null, items, planned: items.map(i => i.exId), prs: []};
     try{ ses.vol = sessionVolume(ses); }catch(e){ ses.vol = 0; }
     const dr = datosReloj(x.datos); if (dr) ses.relojDatos = dr;
     S.sessions.push(ses); S.sessions.sort((p, q) => p.end - q.end); save(true);

@@ -5,7 +5,7 @@ const leer = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const html = leer('www/index.html'), nat = leer('www/native.js');
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const ahora = Date.now(), iso = t => new Date(t).toISOString(), H = h => ahora - h * 3600000;
-async function app(plataforma, wks, hc){
+async function app(plataforma, wks, hc, nHr){
   const errs = []; const vc = new VirtualConsole(); vc.on('jsdomError', e => errs.push(String(e.message || e).slice(0, 200)));
   const dom = new JSDOM(html, {runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w){
     w.PF_REGION = 'UY'; w.HTMLCanvasElement.prototype.getContext = () => null; w.matchMedia = () => ({matches: false, addEventListener(){}, addListener(){}}); }});
@@ -15,7 +15,7 @@ async function app(plataforma, wks, hc){
     isAvailable: async () => ({available: true}),
     requestAuthorization: async o => { P.pedidos.push(o); return {}; },
     queryAggregated: async () => ({samples: []}),
-    readSamples: async o => o.dataType === 'heartRate' ? ({samples: [150, 152, 148, 151].map(v => ({startDate: o.startDate, endDate: o.startDate, value: v}))}) : ({samples: []}),
+    readSamples: async o => o.dataType === 'heartRate' ? ({samples: (nHr ? Array.from({length: nHr}, (_, i) => 98 + (i % 9)) : [150, 152, 148, 151]).map(v => ({startDate: o.startDate, endDate: o.startDate, value: v}))}) : ({samples: []}),
     queryWorkouts: async o => { P.consultas++; const a = Date.parse(o.startDate), b = Date.parse(o.endDate); return {workouts: (wks || []).filter(x => Date.parse(x.startDate) >= a && Date.parse(x.endDate) <= b)}; }
   };
   const plug = new Proxy({}, {get: (t, k) => k === 'then' ? undefined : (...a) => Promise.resolve(k === 'addListener' ? {remove(){}} : {})});
@@ -81,6 +81,46 @@ const WKS = [
   w.eval(`A.hcPerm13 && A.hcPerm13()`); await espera(300);
   const b = w.document.querySelector('.modal .btn.pri'); if (b){ b.dispatchEvent(new w.MouseEvent('click', {bubbles: true})); await espera(400); }
   ok('Android: nunca pide «workouts» ni muestra el aviso de entrenos', !P.pedidos.some(o => o.read.includes('workouts')) && !w.document.querySelector('[data-a="hcWkActivar"]'), JSON.stringify(P.pedidos)); }
+
+// 7) 1.13 · El fallo de Eddy: si la pantalla se redibuja con el aviso abierto, «Añadirlos» se perdía y no entraba ningún entreno nuevo
+{ const L = [wk('running', 72, 40, 'Apple Watch de Eddy')];
+  const {w, errs} = await app('ios', L, {on: true, perm13: true});
+  w.eval(`A.hcWkActivar()`); await espera(500);
+  w.eval('render.keep=true; render(); calcNutrition(); A.hcMenu && A.hcMenu();'); await espera(300);
+  w.eval(`renderModals()`); const b = [...w.document.querySelectorAll('.modal .btn.pri')].find(x => /Añadirlos/.test(x.textContent));
+  b.dispatchEvent(new w.MouseEvent('click', {bubbles: true})); await espera(800);
+  ok('Redibujar con el aviso abierto: la fecha «desde» se guarda igual', +w.eval('S.settings.hc.wkDesde') > 0, String(w.eval('S.settings.hc.wkDesde')));
+  // después de conectar: carrera con otra app, entreno de fuerza en la app Entrenamiento del reloj y caminata larga de hoy
+  L.push(wk('running', 30, 50, 'Strava'), wk('traditionalStrengthTraining', 26, 35, 'Apple Watch de Eddy'), wk('walking', 3, 95, 'Apple Watch de Eddy'));
+  w.eval('window.PF_wk.hcWorkouts(Date.now())'); await espera(600);
+  const N = JSON.parse(w.eval(`JSON.stringify(S.sessions.map(x=>x.routineName))`));
+  ok('Los entrenos hechos después de conectar entran: carrera de Strava, fuerza del reloj y caminata de hoy', N.length === 4 && N.some(n => /Strava/.test(n)) && N.some(n => /Fuerza/.test(n)) && N.some(n => /Caminar/i.test(n)), JSON.stringify(N));
+  ok('Sin errores (7)', !errs.length, errs.join(' | ')); }
+// 8) Quien ya tenía la fecha perdida (instaló la 1.12 o la 1.13 anterior): se recupera solo, sin repetir lo ya visto
+{ const L = [wk('running', 24 * 20, 30, 'Apple Watch de Eddy'), wk('running', 48, 45, 'Apple Watch de Eddy'), wk('walking', 2, 90, 'Apple Watch de Eddy')];
+  const {w, errs} = await app('ios', L, {on: true, perm13: true, wkPerm: true, wk: true, wkDesde: 0});
+  w.eval(`S.hkVistos=['${L[0].platformId}']; window.PF_wk.hcWorkouts(Date.now())`); await espera(600);
+  const N = JSON.parse(w.eval(`JSON.stringify(S.sessions.map(x=>x.ext&&x.ext.pid))`));
+  ok('Fecha perdida y aviso ya respondido: entran los nuevos (carrera de hace 2 días y caminata de hoy), no el ya visto', N.length === 2 && !N.includes(L[0].platformId), JSON.stringify(N));
+  ok('…y la fecha queda guardada', +w.eval('S.settings.hc.wkDesde') > 0);
+  ok('Sin errores (8)', !errs.length, errs.join(' | ')); }
+// 9) Fecha perdida sin haber respondido nunca: se le vuelve a preguntar, una sola vez aunque se sincronice varias veces
+{ const {w} = await app('ios', [wk('walking', 5, 60, 'Apple Watch de Eddy')], {on: true, perm13: true, wkPerm: true, wk: true, wkDesde: 0});
+  w.eval('window.PF_wk.hcWorkouts(Date.now()); window.PF_wk.hcWorkouts(Date.now()); window.PF_wk.hcWorkouts(Date.now())'); await espera(600);
+  const n = w.document.querySelectorAll('.modal').length, m = (w.document.querySelector('.modal') || {}).textContent || '';
+  ok('Sin respuesta previa: pregunta otra vez por los últimos 30 días, con un solo aviso', n === 1 && /Encontramos 1 entreno/.test(m), n + ' · ' + m.slice(0, 80)); }
+// 10) Entreno hecho con la app y el Apple Watch (marca antigua reloj:true): «Tu reloj» ya no sale vacío
+{ const {w, errs} = await app('ios', [], {on: true, perm13: true, hr: true}, 40);
+  w.eval(`S.sessions.push({id:'t1',routineId:'r1',routineName:'Tirón A',start:${H(34)},end:${H(34) + 40 * 60000},intensity:4,items:[],prs:[],vol:600,reloj:true,relojDatos:{kcal:226}}); relojMarcaMigrar(S.sessions);`);
+  const m0 = JSON.parse(w.eval(`JSON.stringify(S.sessions[0])`));
+  ok('Migración: la marca pasa a relojAW y se vuelve a leer de Salud aunque tenga más de 24 h', m0.relojAW === true && !('reloj' in m0) && m0.relojBack === 1, JSON.stringify(m0).slice(0, 160));
+  w.eval('A.hcSyncNow()'); await espera(900);
+  const x = JSON.parse(w.eval(`JSON.stringify(S.sessions[0])`));
+  ok('Lee el pulso de Salud del rato del entreno (medio y máximo)', x.reloj && x.reloj.hr >= 98 && x.reloj.hr <= 106 && x.reloj.max === 106 && !x.relojBack, JSON.stringify(x.reloj));
+  const h = w.eval(`relojHtml(S.sessions[0])`);
+  ok('«Tu reloj» muestra pulso medio, máximo y las kcal que midió el reloj', /Pulso medio/.test(h) && /Pulso máximo/.test(h) && /226/.test(h) && /Kcal activas/.test(h), h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 160));
+  ok('Con la marca relojAW no se escriben en Salud calorías estimadas (ya las guardó el reloj)', w.eval(`(()=>{ let n=0; const o=Capacitor.Plugins.Health.saveSample; Capacitor.Plugins.Health.saveSample=async()=>{n++;}; PF_guardarEnSalud({id:'z',routineId:'r',routineName:'R',start:${H(2)},end:${H(1)},relojAW:true,items:[]}); return n===0; })()`));
+  ok('Sin errores (10)', !errs.length, errs.join(' | ')); }
 console.log(res.join('\n'));
 console.log(mal ? `✗ ${mal} fallos` : '✓ Todo correcto');
 process.exit(0);

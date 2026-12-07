@@ -296,25 +296,29 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     }
 }
 
+// 1.13 · Separadores según la región del reloj (la misma del iPhone: Ajustes › General › Idioma y región), no según el idioma:
+// Uruguay 22,5 kg y 1.240 · México 22.5 kg y 1,240. Antes el español siempre ponía coma.
+let sepDecimal: String = Locale.current.decimalSeparator ?? "."
+let sepMiles: String = { let g = Locale.current.groupingSeparator ?? ","; return g.isEmpty || g == "\u{00A0}" || g == "\u{202F}" ? " " : g }()
+
 func textoKg(_ kg: Double) -> String {
-    let coma = Idioma.actual != "en"
     let t = kg.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(kg)) : String(format: "%.1f", kg)
-    return coma ? t.replacingOccurrences(of: ".", with: ",") : t
+    return t.replacingOccurrences(of: ".", with: sepDecimal)
 }
 
-// Números con separador de miles según el idioma: 1.240 (es, pt) · 1,240 (en)
+// Números con separador de miles según la región: 1.240 (Uruguay, Brasil) · 1,240 (México, EE. UU.)
 func numero(_ n: Int) -> String {
-    let sep = Idioma.actual == "en" ? "," : "."
+    let sep = sepMiles
     let neg = n < 0, d = String(abs(n))
     var out = ""
     for (k, ch) in d.reversed().enumerated() { if k > 0 && k % 3 == 0 { out.append(contentsOf: sep) }; out.append(ch) }
     return (neg ? "−" : "") + String(out.reversed())
 }
-// Decimales con coma (es, pt) o punto (en), sin ceros de sobra: 1,5 · 2 · 0,25
+// Decimales con el separador de la región, sin ceros de sobra: 1,5 · 2 · 0,25 (o 1.5 · 2 · 0.25)
 func decimal(_ x: Double, _ max: Int = 2) -> String {
     var t = String(format: "%.\(max)f", x)
     while t.contains(".") && (t.hasSuffix("0") || t.hasSuffix(".")) { t.removeLast() }
-    return Idioma.actual == "en" ? t : t.replacingOccurrences(of: ".", with: ",")
+    return t.replacingOccurrences(of: ".", with: sepDecimal)
 }
 // Agua: 750 ml · 1,25 L
 func textoML(_ ml: Double) -> String { ml < 1000 ? "\(Int(ml.rounded())) ml" : decimal(ml / 1000) + " L" }

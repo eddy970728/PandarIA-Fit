@@ -115,7 +115,7 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   ok('Premium: añadir una serie desde el reloj', w.eval(`S.active.items.find(y=>y.uid==='${e.id}').sets.length`) === n + 1);
   ok('Premium: el reloj sabe que es Premium', R.ctx[R.ctx.length - 1].premium === true);
   await ord({c: 'sesion', on: true});
-  ok('El reloj avisa de su sesión de Salud: el iPhone no escribirá calorías estimadas', w.eval('window.__pfRelojSesion === true && S.active.reloj === true'));
+  ok('El reloj avisa de su sesión de Salud: el iPhone no escribirá calorías estimadas', w.eval('window.__pfRelojSesion === true && S.active.relojAW === true'));
   w.eval(`S.active.items.forEach(it=>it.sets.forEach(s=>{ s.done=true; if(s.reps==null) s.reps=s.sr||8; if(s.time==null) s.time=s.st||30; if(s.kg==null) s.kg=s.sk||0; })); finishWorkout('normal'); LAYERS.length=0; MODALS.length=0; renderLayers(); renderModals();`); await espera(600);
   ok('Al guardar el entreno, el reloj recibe «guardado» (guarda su sesión en Salud)', R.vivo.some(x => x && x.fin === 'guardado'), JSON.stringify(R.vivo.slice(-2)));
   const fin = R.vivo.find(x => x && x.fin === 'guardado');
@@ -148,7 +148,7 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   w.eval(`PF_guardarEnSalud({id:'s1', routineId:'r', routineName:'Pierna', start:${ahora - 3600e3}, end:${ahora}, intensity:7, items:[]});
     PF_guardarEnSalud({id:'s2', routineId:'__int', routineName:'Mi PandarIA · Yoga', start:${ahora - 600e3}, end:${ahora}, intensity:5, mp:{k:'yoga'}, items:[]});
     PF_guardarEnSalud({id:'s3', routineId:'__cardio', routineName:'Correr', start:${ahora - 1800e3}, end:${ahora}, intensity:6, cardio:{act:'correr_cinta'}, items:[]});
-    PF_guardarEnSalud({id:'s4', routineId:'r', routineName:'Reloj', start:${ahora - 3600e3}, end:${ahora}, reloj:true, items:[]});
+    PF_guardarEnSalud({id:'s4', routineId:'r', routineName:'Reloj', start:${ahora - 3600e3}, end:${ahora}, relojAW:true, items:[]});
     PF_guardarEnSalud({id:'s5', routineId:'__cardio', routineName:'De Salud', start:${ahora - 3600e3}, end:${ahora}, ext:{src:'salud'}, items:[]});`);
   await espera(200);
   const gs = (R.salud || []).slice(n0s);
@@ -216,7 +216,7 @@ for (const premium of [false, true]){
   const ses = {id: 'abc-123', rid: RR.id, nombre: 'X', inicio: Date.now() / 1000 - 3000, fin: Date.now() / 1000 - 600,
     ejercicios: RR.it.map(i => ({id: i.uid, ex: i.ex, nombre: i.ex, porTiempo: i.t === 't', series: [{kg: 20, reps: i.t === 't' ? 45 : 10, hecha: true, calent: false}, {kg: 20, reps: 10, hecha: false, calent: false}]}))};
   await ord({c: 'sesionReloj', s: ses, t: Date.now() / 1000 - 7200});
-  ok('Entreno hecho solo con el reloj: llega aunque sea horas después y entra en el historial', w.eval('S.sessions.length') === n0 + 2 && w.eval(`S.sessions.some(x=>x.relojId==='abc-123' && x.reloj && x.items.every(i=>i.sets.length===1))`));
+  ok('Entreno hecho solo con el reloj: llega aunque sea horas después y entra en el historial', w.eval('S.sessions.length') === n0 + 2 && w.eval(`S.sessions.some(x=>x.relojId==='abc-123' && x.relojAW && !x.reloj && x.items.every(i=>i.sets.length===1))`));
   await ord({c: 'sesionReloj', s: ses});
   ok('El mismo entreno del reloj no se guarda dos veces', w.eval('S.sessions.length') === n0 + 2);
   await ord({c: 'empezar', rid, t: Date.now() / 1000});
@@ -241,9 +241,11 @@ for (const premium of [false, true]){
   ok(`${pre}: otras bebidas para el reloj ${premium ? 'llegan (café, té…)' : 'no llegan (Premium)'}`, premium ? (Array.isArray(c0.agua.bebidas) && c0.agua.bebidas.length >= 4 && c0.agua.bebidas.every(b => b.id && b.n && b.pors.length)) : c0.agua.bebidas === undefined);
   ok(`${pre}: lo que se manda al reloj cabe holgado (menos de 48 KB)`, JSON.stringify(c0).length < 48000, String(JSON.stringify(c0).length));
   const ml0 = w.eval('waterToday()'), vaso = c0.agua.vaso.ml;
-  await ord({c: 'agua', ml: vaso, id: 'a1', t: Date.now() / 1000 - 1800});
-  await ord({c: 'agua', ml: vaso, id: 'a1', t: Date.now() / 1000 - 1800});
-  ok(`${pre}: un vaso desde el reloj suma una sola vez aunque llegue repetido, con la hora en que se apuntó`, w.eval('waterToday()') === ml0 + vaso && w.eval(`(nut().waterLog[dayKey()]||[]).some(x=>x.w==='a1' && Date.now()-x.t>1700000)`));
+  // apuntado hace 30 min; cerca de la medianoche, menos (si no, cuenta para ayer, que es lo correcto, y la prueba fallaba de noche)
+  const sm = +w.eval('(Date.now()-new Date(new Date().setHours(0,0,0,0)).getTime())/1000'), off = sm > 2000 ? 1800 : Math.max(5, Math.floor(sm / 2));
+  await ord({c: 'agua', ml: vaso, id: 'a1', t: Date.now() / 1000 - off});
+  await ord({c: 'agua', ml: vaso, id: 'a1', t: Date.now() / 1000 - off});
+  ok(`${pre}: un vaso desde el reloj suma una sola vez aunque llegue repetido, con la hora en que se apuntó`, w.eval('waterToday()') === ml0 + vaso && w.eval(`(nut().waterLog[dayKey()]||[]).some(x=>x.w==='a1' && Date.now()-x.t>${off * 1000 - 100000})`));
   await ord({c: 'agua', ml: 333, id: 'a2', t: Date.now() / 1000});
   ok(`${pre}: otra cantidad desde el reloj ${premium ? 'sí se suma' : 'no se suma (es Premium)'}`, w.eval('waterToday()') === ml0 + vaso + (premium ? 333 : 0));
   await ord({c: 'aguaDeshacer', ref: 'a1', id: 'd1', t: Date.now() / 1000});

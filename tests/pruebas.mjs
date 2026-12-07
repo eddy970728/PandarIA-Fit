@@ -622,7 +622,7 @@ if (fs.existsSync(COPIA07)) {
     MODALS.length=0; renderModals();
     // escáner: el nombre de un alimento nuevo abre el teclado de letras
     const an=SCREENS.alimNuevo({d:{n:'',porl:'',porg:'',k:'',p:'',c:'',g:'',f:'',a:'',na:'',fl:'',codigo:'123',fuente:''}});
-    out.teclado=/id="an_n" class="inp" type="text" inputmode="text"/.test(an) && /id="an_k" class="inp" type="number" inputmode="decimal"/.test(an);
+    out.teclado=/id="an_n" class="inp" type="text" inputmode="text"/.test(an) && /id="an_k" class="inp" type="text" inputmode="decimal"/.test(an);
     // Retos del mes y con amigos
     S.plan={days:[1,3,5],order:['r']};
     const rm=retosMes(); out.retosMes=rm.map(x=>x.id+':'+x.meta+':'+x.v).join(' ');
@@ -1095,7 +1095,7 @@ if (fs.existsSync(COPIA07)) {
     try{ out=ef(process.execPath,[new URL('./ejercicios-revision.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:300000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('1.12: revisión de ejercicios: todas las fichas se abren en es/en/pt, técnicas propias válidas y cada texto con su traducción exacta', /✓ Todo correcto/.test(out), out.split('\n').slice(-8).join(' | ').slice(0,600)); }
   // 1.13 · nombres de rutinas traducidos enteros y todo lo que recibe el reloj, en inglés y portugués
-  for (const [f, n] of [['nombres-rutinas.mjs', '1.13: nombres de rutinas y sesiones traducidos enteros en inglés y portugués'], ['reloj-idiomas.mjs', '1.13: lo que recibe el Apple Watch llega en inglés o portugués (rutinas, agua, Mi PandarIA, entreno en vivo, avisos)'], ['hc-revision.mjs', '1.11.1: revisión de Health Connect (aviso antes del permiso, «Ahora no», panel)'], ['reloj-fases.mjs', '1.13: intervalos y clases guiadas en el Apple Watch (fases, pausa, saltar, +1 ronda, guardar/descartar), complicaciones con nombre en Ajustes y el historial de cambios propio de Android']]){
+  for (const [f, n] of [['nombres-rutinas.mjs', '1.13: nombres de rutinas y sesiones traducidos enteros en inglés y portugués'], ['reloj-idiomas.mjs', '1.13: lo que recibe el Apple Watch llega en inglés o portugués (rutinas, agua, Mi PandarIA, entreno en vivo, avisos)'], ['hc-revision.mjs', '1.11.1: revisión de Health Connect (aviso antes del permiso, «Ahora no», panel)'], ['reloj-fases.mjs', '1.13: intervalos y clases guiadas en el Apple Watch (fases, pausa, saltar, +1 ronda, guardar/descartar), complicaciones con nombre en Ajustes y el historial de cambios propio de Android'], ['numeros-region.mjs', '1.13: números con coma o punto según la región del teléfono en todos los campos (Cuerpo, entreno, perfil, comidas) y en el reloj']]){
     const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./' + f, import.meta.url).pathname],{encoding:'utf8',timeout:400000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar(n, /✓ Todo correcto|✓ todo correcto|Todo bien/i.test(out) && !/✗/.test(out), out.split('\n').slice(-8).join(' | ').slice(0,600)); }

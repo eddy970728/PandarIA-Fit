@@ -6,4 +6,6 @@ Qué probar en la 1.13
 5. iPhone › Ajustes › Salud › Apple Watch: estado del reloj y sus opciones.
 6. Idiomas: cambia la app a inglés y a portugués y recorre todas las pestañas, las notificaciones, los widgets y el reloj. Avisa si ves algo en español.
 7. Crea una rutina nueva: las de fuerza traen 3 series por ejercicio, y si tu objetivo es bajar grasa, 1 minuto de descanso.
+8. Salud: haz un entreno con otra app o con Entrenamiento del reloj (una caminata vale). Al abrir PandarIA tiene que aparecer en Mi historial. En un entreno hecho con la app y el reloj, «Tu reloj» tiene que enseñar pulso, pasos y kcal.
+9. Números con coma: en Cuerpo, en los kilos del entreno y en el perfil escribe 72,5. Tiene que guardarse bien y verse con coma (o con punto, si tu iPhone usa punto).
 Si algo falla, haz una captura y envíala con «Contacta al creador».

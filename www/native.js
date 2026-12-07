@@ -320,7 +320,7 @@
   const fmtEvery = m => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m/60)} h ${m%60} min` : `${m/60} h`;
   // 1.9.2: el agua en litros u onzas según las unidades de la app
   const aguaOz = () => typeof uA === 'function' && uA() === 'oz';
-  const litros = ml => aguaOz() ? Math.round(ml/29.5735).toLocaleString(window.LOC?LOC():'es') : (ml/1000).toLocaleString(window.LOC?LOC():'es', {maximumFractionDigits: 2});
+  const litros = ml => aguaOz() ? Math.round(ml/29.5735).toLocaleString(window.NLOC ? NLOC() : 'es') : (ml/1000).toLocaleString(window.NLOC ? NLOC() : 'es', {maximumFractionDigits: 2});
   const uW = () => aguaOz() ? ' oz' : ' L';
   const WATER_MSG_ES = ['¡Hora de hidratarse! 💧', 'Tu cuerpo te pide un vaso de agua', 'Un sorbo más cerca de tu meta', 'Pausa de agua: tus músculos lo agradecen', '¿Un vasito? El panda también tiene sed 🐼', 'Hidratarte mejora tu energía y tu rendimiento'];
   const WATER_MSG_PT = ['Hora de se hidratar! 💧', 'Seu corpo está pedindo um copo de água', 'Um gole mais perto da sua meta', 'Pausa para a água: seus músculos agradecem', 'Um copinho? O panda também está com sede 🐼', 'Se hidratar melhora sua energia e seu desempenho'];
@@ -805,7 +805,7 @@
     let kcal = {locked: true};
     try{ if (prem && typeof calcNutrition === 'function' && typeof dayTotals === 'function'){ const N = calcNutrition(), T = dayTotals(dayKey());
       if (N && N.kcal) kcal = {day: dayKey(), k: Math.round(T.k), kGoal: Math.round(N.kcal), p: Math.round(T.p), pGoal: Math.round(N.prot), c: Math.round(T.c), cGoal: Math.round(N.carbs), g: Math.round(T.g), gGoal: Math.round(N.fat)}; } }catch(e){}
-    const L = {dec: (1.5).toLocaleString(window.LOC ? LOC() : 'es').charAt(1) === '.' ? '.' : ',', lockSub: tx('Toca para ver PandarIA Fit Premium', 'Tap to see PandarIA Fit Premium'), tTitle: tx('Hoy toca', 'Up today'), tStart: tx('Empezar', 'Start'),
+    const L = {dec: (1.5).toLocaleString(window.NLOC ? NLOC() : 'es').charAt(1) === '.' ? '.' : ',', lockSub: tx('Toca para ver PandarIA Fit Premium', 'Tap to see PandarIA Fit Premium'), tTitle: tx('Hoy toca', 'Up today'), tStart: tx('Empezar', 'Start'),
       fActive: tx('AYUNANDO', 'FASTING'), fIdle: tx('AYUNO', 'FAST'), fNone: tx('Sin ayuno en curso', 'No fast running'), fPlan: tx('Plan {x}', '{x} plan'), fGoal: tx('meta {x} h', 'goal {x} h'),
       fStart: tx('Empezar', 'Start'), fEnd: tx('Terminar', 'End'), fFrom: tx('Desde {x}', 'From {x}'),
       wDone: tx('¡Meta cumplida! 💧', 'Goal reached! 💧'), wLeft: tx('Faltan {x}' + uW(), '{x}' + uW() + ' to go', {pt: 'Faltam {x}' + uW()}), wDiv: aguaOz() ? '29.5735' : '1000', wU: aguaOz() ? 'oz' : 'L',
@@ -935,7 +935,10 @@
     return {rec, siesta: Math.round(sies.reduce((a, e) => a + e.min, 0))};
   }
   window.PF_suenoFn = {episodiosSueno, nochesSueno, suenoReciente};
-  const HCS = () => (S.settings.hc = Object.assign({on:false, steps:true, weight:true, hr:true, sleep:true, hrv:true, writeWeight:true, writeWorkouts:true, writeFood:false, writeWater:false, useInPandaria:true, lastWeightTs:0, wk:true, wkPerm:false, wkDesde:0}, S.settings.hc || {}));
+  // 1.13 · arreglo: los valores por defecto se rellenan en el MISMO objeto. Antes cada llamada creaba uno nuevo y lo que se
+  // escribía en una copia guardada (por ejemplo «Añadirlos» en el aviso de entrenos de Salud) se perdía si la pantalla se redibujaba.
+  const HC_DEF = {on:false, steps:true, weight:true, hr:true, sleep:true, hrv:true, writeWeight:true, writeWorkouts:true, writeFood:false, writeWater:false, useInPandaria:true, lastWeightTs:0, wk:true, wkPerm:false, wkDesde:0};
+  const HCS = () => { const h = (S.settings.hc && typeof S.settings.hc === 'object') ? S.settings.hc : (S.settings.hc = {}); for (const k in HC_DEF) if (!(k in h)) h[k] = HC_DEF[k]; return h; };
   const HC_READ = ['steps','weight','heartRate','restingHeartRate','sleep','heartRateVariability'], HC_WRITE = ['weight','calories','dietaryEnergyConsumed','dietaryWater'];
   // 1.12: en iPhone también se leen los entrenos de Salud (Apple Watch, Strava, Mi Fitness…). En Android, más adelante (pide otra declaración en Play)
   const HC_READ_WK = IOS ? [...HC_READ, 'workouts'] : HC_READ;
@@ -1007,6 +1010,9 @@
     if (!force && Date.now() - HD.lastSync < 10 * 60000) return;
     HD.lastSync = Date.now();
     const now = Date.now(), d0 = new Date(); d0.setHours(0, 0, 0, 0); const start7 = d0.getTime() - 6 * 86400000;
+    // 1.13: primero los entrenos y los datos del reloj, sin esperar a pasos, peso, sueño… (si una lectura tarda, no los frena)
+    relojPend();
+    hcWorkouts(now);
     if (s.steps) try{
       const r = await HC.queryAggregated({dataType:'steps', startDate: iso(start7), endDate: iso(now), bucket:'day', aggregation:'sum'});
       const arr = (r.samples || []).slice().sort((a, b) => Date.parse(a.startDate) - Date.parse(b.startDate));
@@ -1044,8 +1050,6 @@
       const prev = L.filter(n => n !== rec && n.fin !== (rec && rec.fin) && n.min >= 120).slice(0, 14);
       window.PF_SUENO = HD.sleep != null || HD.siesta ? {last: HD.sleep || 0, siesta: HD.siesta, avg: prev.length ? Math.round(prev.reduce((a, y) => a + y.min, 0) / prev.length) : null, n: prev.length, at: rec ? rec.fin : now} : null;
     }catch(e){}
-    relojPend();
-    hcWorkouts(now);
     if (s.hrv) try{
       // 1.9.5.2: 60 días, para comparar la media de 7 días con la línea base
       const r = await HC.readSamples({dataType:'heartRateVariability', startDate: iso(now - 60 * 86400000), endDate: iso(now), limit: 200});
@@ -1073,7 +1077,10 @@
   async function relojPend(){
     const s = HCS(); window.PF_HC_ON = !!(HC && s.on && s.hr !== false);
     if (!window.PF_HC_ON || relojOcupado || typeof relojGuardar !== 'function') return;
-    const now = Date.now(), L = S.sessions.filter(x => !x.reloj && x.end && x.start && now - x.end > 20000 && now - x.end < 24 * 3600000 && (x.relojN || 0) < 4).slice(-3);
+    // 1.13: «reloj» es solo el objeto con los datos; la marca de «hecho con el Apple Watch» es relojAW. Los entrenos que
+    // quedaron sin datos por la marca antigua (relojBack) se leen aunque tengan más de 24 h (Salud los guarda).
+    const now = Date.now(), L = S.sessions.filter(x => !(x.reloj && typeof x.reloj === 'object') && x.end && x.start && now - x.end > 20000
+      && (now - x.end < 24 * 3600000 || (x.relojBack && now - x.end < 60 * 86400000)) && (x.relojN || 0) < 4).slice(-6);
     if (!L.length) return; relojOcupado = true; let cambio = false;
     try{ for (const x of L){ const d = await relojLeer(x); relojGuardar(x.id, d.hrs, d.pasos); cambio = true; } }catch(e){}
     relojOcupado = false;
@@ -1129,11 +1136,21 @@
     S.hkVistos = [...vistos].slice(-1500);
     return n;
   }
-  let wkOcupado = false;
+  let wkOcupado = false, wkPreguntando = false;
+  // Si Salud no contesta, no se queda bloqueado para siempre
+  const conLimite = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('tiempo')), ms))]);
   async function hcWorkouts(now){
-    const s = HCS(); if (!IOS || !HC || !s.on || !s.wk || !s.wkPerm || !s.wkDesde || wkOcupado) return; wkOcupado = true;
+    const s = HCS(); if (!IOS || !HC || !s.on || !s.wk || !s.wkPerm || wkOcupado) return;
+    let dias = 14;
+    // 1.13 · arreglo: a quien se le perdió la fecha «desde» (fallo de HCS) no le entraba ningún entreno nuevo.
+    // Si ya respondió el aviso (hay entrenos vistos), se recupera lo de los últimos 30 días que no estaba; si no, se le pregunta.
+    if (!s.wkDesde){
+      if ((S.hkVistos || []).length){ s.wkDesde = now - 30 * 86400000; dias = 30; save(); }
+      else { wkPrimera(); return; }
+    }
+    wkOcupado = true;
     try{
-      const r = await HC.queryWorkouts({startDate: iso(Math.max(s.wkDesde, now - 14 * 86400000)), endDate: iso(now), limit: 300, ascending: true});
+      const r = await conLimite(HC.queryWorkouts({startDate: iso(Math.max(s.wkDesde, now - dias * 86400000)), endDate: iso(now), limit: 300, ascending: true}), 25000);
       const n = await wkImportar(wkFiltrar(r.workouts, now).filter(c => c.ini >= s.wkDesde));
       if (n){ save(); toast(n === 1 ? tx('Se añadió 1 entreno de Salud a Mi historial','1 workout from Health was added to My history',{pt:'1 treino do Saúde foi adicionado ao Meu histórico'}) : tx(`Se añadieron ${n} entrenos de Salud a Mi historial`,`${n} workouts from Health were added to My history`,{pt:`${n} treinos do Saúde foram adicionados ao Meu histórico`})); render.keep = true; render(); }
       else save();
@@ -1142,16 +1159,19 @@
   }
   // La primera vez: ofrece los últimos 30 días para que no entre todo el historial sin preguntar
   async function wkPrimera(){
-    const s = HCS(), now = Date.now(); if (!IOS || !HC || !s.on || !s.wkPerm || s.wkDesde) return;
+    const s0 = HCS(), now = Date.now(); if (!IOS || !HC || !s0.on || !s0.wkPerm || s0.wkDesde || wkPreguntando) return;
+    wkPreguntando = true;   // una sola pregunta a la vez (si no, cada sincronización abría otra)
     let C = [];
-    try{ const r = await HC.queryWorkouts({startDate: iso(now - 30 * 86400000), endDate: iso(now), limit: 300, ascending: true}); C = wkFiltrar(r.workouts, now); }catch(e){}
+    try{ const r = await conLimite(HC.queryWorkouts({startDate: iso(now - 30 * 86400000), endDate: iso(now), limit: 300, ascending: true}), 25000); C = wkFiltrar(r.workouts, now); }catch(e){ wkPreguntando = false; return; }
     const vistos = new Set(S.hkVistos || []); C = C.filter(c => !vistos.has(c.w.platformId || String(c.ini)));
-    if (!C.length){ s.wkDesde = now - 30 * 86400000; save(); return; }
+    // Siempre sobre el objeto de ajustes actual (HCS()), nunca sobre una copia guardada antes de preguntar
+    const s = () => HCS();
+    if (!C.length){ s().wkDesde = now - 30 * 86400000; save(); wkPreguntando = false; return; }
     const fila = c => `<li style="margin:0 0 6px">${esc(wkNombre(c.w.workoutType))} · ${esc(c.w.sourceName || '')} · ${fmtDate(c.ini)} · ${Math.round(c.dur / 60)} min</li>`;
     confirmBox({title: tx('Tus entrenos de Salud','Your workouts from Health',{pt:'Seus treinos do Saúde'}),
       text: tx(`Encontramos ${C.length} ${C.length === 1 ? 'entreno' : 'entrenos'} de los últimos 30 días (Apple Watch u otras apps). ¿Los añadimos a Mi historial?`,`We found ${C.length} ${C.length === 1 ? 'workout' : 'workouts'} from the last 30 days (Apple Watch or other apps). Add them to My history?`,{pt:`Encontramos ${C.length} ${C.length === 1 ? 'treino' : 'treinos'} dos últimos 30 dias (Apple Watch ou outros apps). Adicionamos ao Meu histórico?`}) + `<ul class="sm" style="margin:10px 0 0;padding-left:18px;max-height:200px;overflow:auto">${C.slice(-20).map(fila).join('')}</ul>`,
-      okText: tx('Añadirlos','Add them',{pt:'Adicionar'}), ok: async () => { s.wkDesde = now - 30 * 86400000; const n = await wkImportar(C); save(); toast(tx(`Se añadieron ${n} entrenos`,`${n} workouts added`,{pt:`${n} treinos adicionados`})); render.keep = true; render(); },
-      noText: tx('Solo desde hoy','Only from today',{pt:'Só a partir de hoje'}), no: () => { s.wkDesde = now; S.hkVistos = [...new Set([...(S.hkVistos || []), ...C.map(c => c.w.platformId || String(c.ini))])].slice(-1500); save(); }});
+      okText: tx('Añadirlos','Add them',{pt:'Adicionar'}), ok: async () => { s().wkDesde = now - 30 * 86400000; save(); const n = await wkImportar(C); save(); wkPreguntando = false; toast(tx(`Se añadieron ${n} entrenos`,`${n} workouts added`,{pt:`${n} treinos adicionados`})); render.keep = true; render(); },
+      noText: tx('Solo desde hoy','Only from today',{pt:'Só a partir de hoje'}), no: () => { s().wkDesde = now; S.hkVistos = [...new Set([...(S.hkVistos || []), ...C.map(c => c.w.platformId || String(c.ini))])].slice(-1500); save(); wkPreguntando = false; }});
   }
   // Para quien ya tenía Salud conectada: pide el permiso de entrenos
   A.hcWkActivar = async () => { const s = HCS(); try{ await HC.requestAuthorization({read: HC_READ_WK, write: HC_WRITE}); s.wkPerm = true; s.wk = true; save(); refreshHc(); wkPrimera(); }catch(e){ toast(tx('Falta el permiso en Salud','Missing permission in Health',{pt:'Falta a permissão no Saúde'})); } };
@@ -1169,7 +1189,7 @@
   function guardarEnSalud(sess){
     const s = HCS();
     if (!HC || !s.on || !s.writeWorkouts || !isPrem() || !sess || !(sess.end > sess.start)) return;
-    if (window.__pfRelojSesion || sess.reloj || sess.relojId || sess.ext) return;
+    if (window.__pfRelojSesion || sess.relojAW || sess.reloj === true || sess.relojId || sess.ext) return;
     const hours = Math.max(0.05, (sess.end - sess.start) / 3600000), met = 3 + (sess.intensity || 6) * 0.45, kcal = Math.round(met * bodyWeight() * hours);
     const muestra = () => HC.saveSample({dataType:'calories', value: kcal, startDate: iso(sess.start), endDate: iso(sess.end), metadata: {source:'PandarIA Fit', workout: sess.routineName}}).catch(() => {});
     if (PFW && typeof PFW.guardarEntreno === 'function'){
@@ -1218,7 +1238,7 @@
     if (c && s.on && s.useInPandaria && isPrem() && HD.steps7){
       const f = HD.steps7 >= 12000 ? 1.08 : HD.steps7 >= 9000 ? 1.04 : HD.steps7 < 4000 ? 0.96 : 1;
       if (f !== 1){ c.tdee = Math.round(c.tdee * f); c.kcal = Math.round(c.kcal * f / 10) * 10; c.carbs = Math.max(0, Math.round((c.kcal - c.prot * 4 - c.fat * 9) / 4)); }
-      { const m = HD.steps7.toLocaleString(window.LOC?LOC():'es'); c.notes.push(tx(`Ajustado con tus pasos de Health Connect (media de ${m} al día).`, `Adjusted with your Health Connect steps (average of ${m} a day).`, {pt:`Ajustado com seus passos do Health Connect (média de ${m} por dia).`})); }
+      { const m = HD.steps7.toLocaleString(window.NLOC ? NLOC() : 'es'); c.notes.push(tx(`Ajustado con tus pasos de Health Connect (media de ${m} al día).`, `Adjusted with your Health Connect steps (average of ${m} a day).`, {pt:`Ajustado com seus passos do Health Connect (média de ${m} por dia).`})); }
     }
     return c;
   };
@@ -1228,7 +1248,7 @@
     let b = `<p class="sm mut" style="margin-top:0;line-height:1.5">${tx('Conecta PandarIA Fit con Health Connect para leer tus pasos, tu peso, tu pulso (también en reposo), tu sueño y la variabilidad de tu pulso de Samsung Health u otras apps, y guardar allí tus entrenos, tu peso, tus comidas y tu agua.','Connect PandarIA Fit with Health Connect to read your steps, weight, heart rate (also at rest), sleep and heart rate variability from Samsung Health or other apps, and to save your workouts, weight, meals and water there.',{pt:'Conecte o PandarIA Fit ao Health Connect para ler seus passos, seu peso, seu pulso (também em repouso), seu sono e a variabilidade do seu pulso do Samsung Health ou de outros apps, e salvar lá seus treinos, seu peso, suas refeições e sua água.'})}</p>`;
     if (!s.on) b += `<div class="card" style="text-align:center"><div style="font-size:38px">❤️</div><div class="b" style="margin:6px 0 4px">Health Connect no está conectado</div><div class="xs mut" style="margin-bottom:14px">Tú eliges qué datos compartir. Puedes desconectarlo cuando quieras.</div><button class="btn pri wide" data-a="hcConnect">Conectar Health Connect</button></div>`;
     else {
-      const fmtN = n => n == null ? '—' : n.toLocaleString(window.LOC?LOC():'es');
+      const fmtN = n => n == null ? '—' : n.toLocaleString(window.NLOC ? NLOC() : 'es');
       b += `<div class="stats"><div class="stat"><div class="v">${fmtN(HD.steps)}</div><div class="l">Pasos hoy</div></div><div class="stat"><div class="v">${fmtN(HD.steps7)}</div><div class="l">Media 7 días</div></div></div>
         <div class="stats"><div class="stat"><div class="v">${HD.weight ? fmtNum(HD.weight) + ' kg' : '—'}</div><div class="l">Peso${HD.weightAt ? ' · ' + fmtDate(HD.weightAt) : ''}</div></div><div class="stat"><div class="v">${HD.hr ? HD.hr + ' ' + tx('lpm', 'bpm', {pt: 'bpm'}) : '—'}</div><div class="l">${tx('Pulso', 'Heart rate', {pt: 'Pulso'})}${HD.hrKind ? ' ' + (HD.hrKind === 'en reposo' ? tx('en reposo', 'at rest', {pt: 'em repouso'}) : HD.hrKind === 'última medida' ? tx('última medida', 'latest reading', {pt: 'última medida'}) : HD.hrKind) : ''}</div></div></div>
         <div class="stats"><div class="stat"><div class="v">${HD.sleep != null ? Math.floor(HD.sleep / 60) + ' h ' + String(HD.sleep % 60).padStart(2, '0') : '—'}</div><div class="l">${tx('Sueño anoche','Sleep last night')}</div>${HD.siesta ? `<div class="xs mut">+ ${tx('siesta','nap',{pt:'cochilo'})} ${Math.floor(HD.siesta / 60) ? Math.floor(HD.siesta / 60) + ' h ' + String(HD.siesta % 60).padStart(2, '0') : HD.siesta + ' min'}</div>` : ''}</div><div class="stat"><div class="v">${HD.hrv ? HD.hrv + ' ms' : '—'}</div><div class="l">${tx('Variabilidad del pulso','Heart rate variability')}</div></div></div>
@@ -1266,7 +1286,7 @@
   viewAjustes = function(){
     let h = _vaN.apply(this, arguments);
     const s = HCS();
-    const row = `<div class="sec">${tx('Salud', 'Health', {pt: 'Saúde'})}</div><div class="card" style="padding:0 12px"><button class="srow" data-a="hcMenu"><span class="si">${I('flame',20)}</span><span class="grow"><div class="b">Health Connect</div><div class="xs mut">${s.on ? tx('Conectado', 'Connected', {pt: 'Conectado'}) + (HD.steps != null ? ' · ' + (n => tx(`${n} pasos hoy`, `${n} steps today`, {pt: `${n} passos hoje`}))(HD.steps.toLocaleString(window.LOC?LOC():'es')) : '') : 'Pasos, peso y pulso de Samsung Health'}</div></span>${I('right',18)}</button></div>`;
+    const row = `<div class="sec">${tx('Salud', 'Health', {pt: 'Saúde'})}</div><div class="card" style="padding:0 12px"><button class="srow" data-a="hcMenu"><span class="si">${I('flame',20)}</span><span class="grow"><div class="b">Health Connect</div><div class="xs mut">${s.on ? tx('Conectado', 'Connected', {pt: 'Conectado'}) + (HD.steps != null ? ' · ' + (n => tx(`${n} pasos hoy`, `${n} steps today`, {pt: `${n} passos hoje`}))(HD.steps.toLocaleString(window.NLOC ? NLOC() : 'es')) : '') : 'Pasos, peso y pulso de Samsung Health'}</div></span>${I('right',18)}</button></div>`;
     h = h.replace('<div class="sec">Notificaciones</div>', row + '<div class="sec">Notificaciones</div>');
     if (APPV) h = h.replace(/versión 2\.0[^<]*/, `versión ${APPV}`);
     h = h.replace(/<div class="sec">Recordatorios<\/div><div class="card">[\s\S]*?<\/div>\s*(?=<div class="sec">Tus datos<\/div>)/, '');
@@ -1278,7 +1298,7 @@
     let h = _vhN.apply(this, arguments);
     if (HSEG === 'resumen' && HCS().on && HD.steps != null){
       // 1.6: los pasos en una tarjeta baja
-      const card = `<div class="card row" data-a="hcMenu" style="gap:10px;cursor:pointer;padding:10px 14px"><span style="color:var(--bad)">${I('flame',18)}</span><div class="grow sm"><b>${(n => tx(`${n} pasos hoy`, `${n} steps today`, {pt: `${n} passos hoje`}))(HD.steps.toLocaleString(window.LOC?LOC():'es'))}</b> <span class="mut">· ${tx('media', 'average', {pt: 'média'})} ${(HD.steps7 || 0).toLocaleString(window.LOC?LOC():'es')}${HD.hr ? ` · ${tx('pulso', 'heart rate', {pt: 'pulso'})} ${HD.hr} ${tx('lpm', 'bpm', {pt: 'bpm'})}` : ''}</span>${typeof pasosMeta === 'function' ? (m => `<div class="xs mut" style="margin-top:2px">${tx(`Tu meta: ${m[0].toLocaleString(LOC())} pasos al día (${m[1].toLocaleString(LOC())} si quieres más)`, `Your goal: ${m[0].toLocaleString(LOC())} steps a day (${m[1].toLocaleString(LOC())} if you want more)`,{pt:`Sua meta: ${m[0].toLocaleString(LOC())} passos por dia (${m[1].toLocaleString(LOC())} se quiser mais)`})}${(HD.steps7 || 0) > 0 && HD.steps7 < kb('pasos.meta').bajo ? ' · ' + tx('sube 500–1.000 pasos al día cada semana', 'add 500–1,000 steps a day each week', {pt:'suba 500–1.000 passos por dia a cada semana'}) : ''}</div>`)(pasosMeta()) : ''}</div>${I('right',16)}</div>`;
+      const card = `<div class="card row" data-a="hcMenu" style="gap:10px;cursor:pointer;padding:10px 14px"><span style="color:var(--bad)">${I('flame',18)}</span><div class="grow sm"><b>${(n => tx(`${n} pasos hoy`, `${n} steps today`, {pt: `${n} passos hoje`}))(HD.steps.toLocaleString(window.NLOC ? NLOC() : 'es'))}</b> <span class="mut">· ${tx('media', 'average', {pt: 'média'})} ${(HD.steps7 || 0).toLocaleString(window.NLOC ? NLOC() : 'es')}${HD.hr ? ` · ${tx('pulso', 'heart rate', {pt: 'pulso'})} ${HD.hr} ${tx('lpm', 'bpm', {pt: 'bpm'})}` : ''}</span>${typeof pasosMeta === 'function' ? (m => `<div class="xs mut" style="margin-top:2px">${tx(`Tu meta: ${m[0].toLocaleString(LOC())} pasos al día (${m[1].toLocaleString(LOC())} si quieres más)`, `Your goal: ${m[0].toLocaleString(LOC())} steps a day (${m[1].toLocaleString(LOC())} if you want more)`,{pt:`Sua meta: ${m[0].toLocaleString(LOC())} passos por dia (${m[1].toLocaleString(LOC())} se quiser mais)`})}${(HD.steps7 || 0) > 0 && HD.steps7 < kb('pasos.meta').bajo ? ' · ' + tx('sube 500–1.000 pasos al día cada semana', 'add 500–1,000 steps a day each week', {pt:'suba 500–1.000 passos por dia a cada semana'}) : ''}</div>`)(pasosMeta()) : ''}</div>${I('right',16)}</div>`;
       h = h.replace('<div class="stats">', card + '<div class="stats">');
     }
     return h;
@@ -1294,6 +1314,8 @@
     }
     if (S.settings.theme === 'system') applyTheme();
     consumeWidget(); pushWidgets(true); svcResync(); svcSync(true);
+    // 1.13: región y separador decimal del teléfono Android (coma o punto), para mostrar y escribir números como el teléfono
+    if (PN) safe(() => PN.formato().then(r => { if (r && typeof window.aplicarFmtDisp === 'function') window.aplicarFmtDisp(r.region, r.decimal); }).catch(() => {}));
     setTimeout(() => hcSync(false).then(() => { if (HD.steps != null){ render.keep = true; render(); } }), 2500);
   }
 

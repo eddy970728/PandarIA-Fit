@@ -78,7 +78,7 @@ struct VistaComplicacion: View {
 
     var d: DatosComplicacion { d0.para(ahora) }
     var litros: String {
-        func l(_ ml: Double) -> String { let s = String(format: ml >= 10000 ? "%.0f" : "%.1f", ml / 1000); return d.idioma == "en" ? s : s.replacingOccurrences(of: ".", with: ",") }
+        func l(_ ml: Double) -> String { let s = String(format: ml >= 10000 ? "%.0f" : "%.1f", ml / 1000); return s.replacingOccurrences(of: ".", with: Locale.current.decimalSeparator ?? ".") }   // 1.13: separador de la región
         return "\(l(d.aguaML))/\(l(d.aguaMeta)) L"
     }
     var horasAyuno: Double { d.ayunoInicio.map { max(0, ahora.timeIntervalSince1970 - $0) / 3600 } ?? 0 }
