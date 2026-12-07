@@ -7767,15 +7767,17 @@ A.finDo=v=>{
 // se pregunta la hora real de fin y se propone la de la última serie (+2 min). Sin hora de serie, la de inicio + lo previsto.
 function finPreguntar(mode){ const a=S.active; if (!a) return false; const now=Date.now(), dur=now-a.start, r=findR(a.routineId);
   const prev=r&&r.items?routineMinutes(r)*60000:0; if (!(dur>3*3600000||(prev&&dur>Math.max(2*3600000,prev*3)))) return false;
-  const ult=Math.max(0,...a.items.flatMap(it=>(it.sets||[]).filter(x=>x.done&&x.at).map(x=>x.at)));
+  const ats=a.items.flatMap(it=>(it.sets||[]).filter(x=>x.done&&x.at).map(x=>x.at)), ult=Math.max(0,...ats);
+  // auditoría 2: entreno abierto días antes y hecho hoy (series marcadas mucho después de empezarlo): se cuenta desde la primera serie
+  const pri=ats.length?Math.min(...ats):0, ini=pri&&pri-a.start>3*3600000?pri-120000:null;
   const prop=Math.min(now,ult>a.start?ult+120000:a.start+(prev||3600000)), d=new Date(prop), hv=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   const durTxt=h=>{ const m=Math.round(h/60000); return m>=60?`${Math.floor(m/60)} h ${m%60?String(m%60).padStart(2,'0')+' min':''}`.trim():`${m} min`; };
   confirmBox({title:tx('¿A qué hora terminaste?','What time did you finish?',{pt:'A que horas você terminou?'}),
-    text:esc(tx(`Este entreno lleva abierto ${durTxt(dur)}. Si te olvidaste de terminarlo, pon la hora real: así tu historial, tus minutos y Salud no cuentan horas de más.`,`This workout has been open for ${durTxt(dur)}. If you forgot to end it, enter the real time so your history, your minutes and Health don't count extra hours.`,{pt:`Este treino está aberto há ${durTxt(dur)}. Se você esqueceu de terminá-lo, coloque a hora real: assim seu histórico, seus minutos e o Saúde não contam horas a mais.`}))+(ult>a.start?`<br><span class="xs">${esc(tx('Tu última serie fue a las','Your last set was at',{pt:'Sua última série foi às'}))} ${hhmm(ult)}.</span>`:''),
+    text:esc(tx(`Este entreno lleva abierto ${durTxt(dur)}. Si te olvidaste de terminarlo, pon la hora real: así tu historial, tus minutos y Salud no cuentan horas de más.`,`This workout has been open for ${durTxt(dur)}. If you forgot to end it, enter the real time so your history, your minutes and Health don't count extra hours.`,{pt:`Este treino está aberto há ${durTxt(dur)}. Se você esqueceu de terminá-lo, coloque a hora real: assim seu histórico, seus minutos e o Saúde não contam horas a mais.`}))+(ult>a.start?`<br><span class="xs">${esc(tx('Tu última serie fue a las','Your last set was at',{pt:'Sua última série foi às'}))} ${hhmm(ult)}.</span>`:'')+(ini?' '+esc(tx(`Lo contamos desde tu primera serie (${new Date(ini).toLocaleString(LOC(),{weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}).`,`We count it from your first set (${new Date(ini).toLocaleString(LOC(),{weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}).`,{pt:`Contamos a partir da sua primeira série (${new Date(ini).toLocaleString(LOC(),{weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}).`})):''),
     extra:`<input type="time" id="finHora" value="${hv}" style="font-size:20px;text-align:center" aria-label="${esc(tx('Hora de fin','End time',{pt:'Hora de término'}))}">`,
     okText:tx('Guardar con esa hora','Save with that time',{pt:'Salvar com essa hora'}),
     ok:()=>{ const v=(MV.finHora||($('#finHora')||{}).value||hv).split(':'); const e=new Date(prop); e.setHours(+v[0]||0,+v[1]||0,0,0);
-      let t=e.getTime(); if (t<a.start) t+=86400000; if (t>now) t=now; finishWorkout(mode,Math.max(a.start+60000,t)); },
+      if (ini) a.start=ini; let t=e.getTime(); if (t<a.start) t+=86400000; if (t>now) t=now; finishWorkout(mode,Math.max(a.start+60000,t)); },
     noText:tx(`No, duró ${durTxt(dur)}`,`No, it lasted ${durTxt(dur)}`,{pt:`Não, durou ${durTxt(dur)}`}), no:()=>finishWorkout(mode,now),
     cancelar:tx('Seguir entrenando','Keep training',{pt:'Continuar treinando'})});
   return true; }
@@ -8358,7 +8360,7 @@ function histResumen(){
 function sessionCard(s){
   const r=findR(s.routineId);
   return `<div class="card tap" data-a="openSession" data-v="${s.id}"><div class="row"><div class="grow"><div class="ttl ell">${esc(s.routineName)}</div><div class="xs mut" style="margin-top:3px">${fmtDateL(s.start||s.end)}${r&&r.archived?' · archivada':''}</div></div>${s.prs&&s.prs.length?`<span class="tag" style="background:rgba(255,200,61,.15);color:var(--goldt)">★ ${s.prs.length}</span>`:''}</div>
-    <div class="row xs mut" style="gap:14px;margin-top:10px"><span>${I('timer',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtDur(s.end-s.start)}</span><span>${I('weight',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtNum(toUnit(s.vol||0))} ${S.settings.unit}</span><span>${INT_EMO[s.intensity]} ${s.intensity}/10</span></div>
+    <div class="row xs mut" style="gap:14px;margin-top:10px"><span>${I('timer',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtDur(s.end-s.start)}</span><span>${I('weight',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtNum(toUnit(s.vol||0))} ${S.settings.unit}</span>${s.intensity!=null&&INT_EMO[s.intensity]!=null?`<span>${INT_EMO[s.intensity]} ${s.intensity}/10</span>`:''}</div>
     <div class="exs sm mut" style="margin-top:8px">${s.int?`${s.int.rounds?`${s.int.rounds} rondas · `:''}${fmtTime(s.int.work||0)} de trabajo${s.items.length?'<br>':''}`:''}${s.items.map(i=>`${i.sets.length} × ${esc(getEx(i.exId).n)}`).join('<br>')}</div></div>`;
 }
 A.calNav=v=>{ HM.m+=(+v); if(HM.m<0){HM.m=11;HM.y--;} if(HM.m>11){HM.m=0;HM.y++;} render.keep=true; render(); };
@@ -8367,7 +8369,7 @@ A.openSession=id=>openLayer('session',{id,key:id});
 SCREENS.session = p => {
   const s=S.sessions.find(x=>x.id===p.id); if(!s) return lhdr('Entreno')+'<div class="empty">No encontrado</div>';
   let b=`<div style="font-size:22px;font-weight:800">${esc(s.routineName)}</div><div class="mut sm" style="margin:4px 0 14px">${fmtDateL(s.start||s.end)} · ${new Date(s.start).toTimeString().slice(0,5)}</div>
-  <div class="stats"><div class="stat"><div class="v">${fmtDur(s.end-s.start)}</div><div class="l">Duración</div></div><div class="stat"><div class="v">${fmtNum(toUnit(s.vol||0))}</div><div class="l">${tx('Volumen','Volume',{pt:'Volume'})} (${S.settings.unit})</div></div><div class="stat"><div class="v">${s.intensity}/10</div><div class="l">${INT_LBL[s.intensity]}</div></div></div>`;
+  <div class="stats"><div class="stat"><div class="v">${fmtDur(s.end-s.start)}</div><div class="l">Duración</div></div><div class="stat"><div class="v">${fmtNum(toUnit(s.vol||0))}</div><div class="l">${tx('Volumen','Volume',{pt:'Volume'})} (${S.settings.unit})</div></div>${s.intensity!=null&&INT_LBL[s.intensity]!=null?`<div class="stat"><div class="v">${s.intensity}/10</div><div class="l">${INT_LBL[s.intensity]}</div></div>`:''}</div>`; /* auditoría 2: entrenos sin intensidad (del reloj, de Salud o de copias viejas) no muestran «undefined/10» */
   b+=relojHtml(s);
   s.items.forEach(it=>{ const ex=getEx(it.exId);
     b+=`<div class="card"><div class="row" data-a="openEx" data-v="${ex.id}">${exIcon(ex)}<div class="grow b">${esc(ex.n)}</div>${I('right',18)}</div>${it.note?`<div class="note sm mut" style="margin-top:8px">📝 ${esc(it.note)}</div>`:''}
@@ -10667,7 +10669,7 @@ function fastCard(enNut){
   h+=`<button class="card row tap" style="width:100%;gap:10px;padding:11px 14px;text-align:left" data-a="fastPlanPick"><span style="color:var(--ayut)">${I('timer',20)}</span><div class="grow"><div class="b">${tx('Plan','Plan')} ${esc(plan.n)}</div><div class="xs mut">${esc(fpDesc(plan.d))}</div></div><span class="xs mut b">${tx('Cambiar','Change')}</span></button>`;
   if (f.plan==='5:2'){
     const low=f.days52.includes(new Date().getDay());
-    h+=`<div class="card"><div class="b">${low?'Hoy es día bajo en calorías':'Hoy es día normal'}</div><div class="sm mut" style="margin-top:4px;line-height:1.45">${low?'Apunta a 500–600 kcal, priorizando proteína y verduras. Evita entrenos intensos hoy.':'Come de forma equilibrada según tu objetivo.'}</div>
+    h+=`<div class="card"><div class="b">${low?'Hoy es día bajo en calorías':'Hoy es día normal'}</div><div class="sm mut" style="margin-top:4px;line-height:1.45">${low?(habitos()?tx('Hoy toca comer muy ligero, priorizando proteína y verduras. Evita entrenos intensos hoy.','Today is a very light eating day: prioritise protein and vegetables. Avoid intense workouts today.',{pt:'Hoje é dia de comer bem leve, priorizando proteína e verduras. Evite treinos intensos hoje.'}):'Apunta a 500–600 kcal, priorizando proteína y verduras. Evita entrenos intensos hoy.'):'Come de forma equilibrada según tu objetivo.'}</div>
       <div class="xs mut b" style="margin-top:12px">Días bajos</div><div class="chips" style="margin-top:6px">${[1,2,3,4,5,6,0].map(d=>`<button class="chip ${f.days52.includes(d)?'on':''}" style="width:40px;justify-content:center;padding:0" data-a="fast52" data-v="${d}">${DAYS_SHORT[d]}</button>`).join('')}</div></div>`;
     return h+fastAdvice()+fastHistory();
   }
@@ -10736,7 +10738,8 @@ function tcaOfrecer(){ if ((S.settings.objetivo||'')==='salud' && nut().goal!=='
     text:esc(tx('Marcaste un trastorno de la conducta alimentaria. Te proponemos entrenar para la salud y el bienestar, sin objetivo de bajar de peso. Tus rutinas se quedan como están.','You marked an eating disorder. We suggest training for health and wellbeing, without a weight-loss goal. Your routines stay as they are.',{pt:'Você marcou um transtorno alimentar. Sugerimos treinar para a saúde e o bem-estar, sem objetivo de perder peso. Suas rotinas continuam como estão.'})),
     okText:tx('Sí, cambiar','Yes, switch',{pt:'Sim, mudar'}),noText:tx('Ahora no','Not now',{pt:'Agora não'}),ok:()=>{ S.settings.objetivo='salud'; if (nut().goal==='bajar') nut().goal='mantener'; save(); render.keep=true; render(); toast(tx('Objetivo: Salud y bienestar','Goal: Health and wellbeing',{pt:'Objetivo: Saúde e bem-estar'})); }});
 }
-const fpDesc=d=>trS(d);
+// auditoría 2: en modo hábitos (sin cifras) el plan 5:2 se describe sin calorías
+const fpDesc=d=>habitos()&&/kcal/.test(d)?tx('5 días normales y 2 días de comida muy ligera.','5 normal days and 2 days of very light eating.',{pt:'5 dias normais e 2 dias de alimentação bem leve.'}):trS(d);
 A.fastPlanPick=()=>{ const f=nut().fast; sheet(tx('Plan de ayuno','Fasting plan'),Object.entries(FAST_PLANS).map(([k,v])=>({icon:f.plan===k?'check':'timer',label:(k==='libre'?tx('Libre','Free'):v.n)+(f.plan===k?tx(' · el tuyo',' · yours'):''),desc:fpDesc(v.d),fn:()=>A.fastPlan(k)}))); };
 A.fastPlan=v=>{ const f=nut().fast, P=FAST_PLANS[v]||{}, set=()=>{ f.plan=v; save(); render.keep=true; render(); };
   // 1.5: los planes muy exigentes (20 h o más) avisan antes de elegirse
@@ -10749,12 +10752,20 @@ A.fast52=d=>{ const a=nut().fast.days52; d=+d; const i=a.indexOf(d); if(i>=0) a.
 // 1.8.2: con peso bajo o comiendo muy poco, antes de empezar se pregunta (la decisión sigue siendo tuya)
 // 1.9.3: embarazo o lactancia (casilla del perfil, solo con sexo mujer): sin dietas para bajar ni ayunos
 const embarazada=()=>{ const P=S.profile||{}, o=(S.nutri&&S.nutri.salud)||{}; return P.sex!=='h' && (!!P.embarazo || (P.embarazo==null && !!o.embarazo)); };
-function fastRiesgoAntes(fn){ const r=riesgoPeso();
+// Auditoría 2 (dic 2026): un solo veto para todas las entradas al ayuno (botón, notificación, widget, reloj, enlace, «desde mi horario»).
+// Antes la tarjeta escondía el botón, pero la notificación «Hora de empezar tu ayuno» o el widget podían empezarlo igual.
+function ayunoVetado(){ const p=S.profile||{}, f=(S.nutri&&S.nutri.fast)||{}, sp=saludPerfil(), im=typeof bmi==='function'?bmi():null;
+  return p.age&&+p.age<kb('nut.menores').edad?'menor':embarazada()?'emb':sp.tca?'tca':(im&&im<kb('nut.imc_bajo').imc)?'imc':f.blocked?'bloq':null; }
+function ayunoVetoTexto(v){ return v==='menor'?tx('El ayuno intermitente no se recomienda en menores de 18 años','Intermittent fasting is not recommended for under-18s',{pt:'O jejum intermitente não é recomendado para menores de 18 anos'})
+  :v==='emb'?tx('En el embarazo o la lactancia no se recomienda ayunar','Fasting is not recommended during pregnancy or breastfeeding',{pt:'Na gravidez ou na amamentação não se recomenda jejuar'})
+  :tx('Por tu perfil, el ayuno no es recomendable sin supervisión profesional','Given your profile, fasting is not advisable without professional supervision',{pt:'Pelo seu perfil, o jejum não é recomendável sem supervisão profissional'}); }
+function ayunoVetoAviso(){ const v=ayunoVetado(); if (!v) return false; toast(ayunoVetoTexto(v)); render.keep=true; render(); return true; }
+function fastRiesgoAntes(fn){ if (ayunoVetoAviso()) return; const r=riesgoPeso();
   if (embarazada()) return confirmBox({title:tx('¿Ayunar ahora?','Fast now?'),text:esc(tx('Durante el embarazo o la lactancia no se recomienda ayunar. Si aun así quieres hacerlo, háblalo antes con tu médico.','Fasting is not recommended during pregnancy or breastfeeding. If you still want to, talk to your doctor first.')),okText:tx('Empezar igualmente','Start anyway'),noText:tx('Ahora no','Not now'),ok:fn});
   if (!r) return fn();
   confirmBox({title:tx('¿Ayunar ahora?','Fast now?'),text:esc(r.nivel?tx('Con tu peso actual no recomendamos ayunar: tu cuerpo necesita comer con regularidad.','At your current weight we do not recommend fasting: your body needs to eat regularly.'):tx('Estos días comes menos de lo que tu cuerpo gasta en reposo: ahora no es buen momento para ayunar.','These days you eat less than your body burns at rest: now is not a good time to fast.')),okText:tx('Empezar igualmente','Start anyway'),noText:tx('Ahora no','Not now'),ok:fn}); }
 A.fastStart=()=>fastRiesgoAntes(fastStartYa);
-function fastStartYa(){ const f=nut().fast; delete f.deshacer; f.active={start:Date.now(),goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast('Ayuno iniciado'); };
+function fastStartYa(){ if (ayunoVetoAviso()) return; const f=nut().fast; delete f.deshacer; f.active={start:Date.now(),goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast('Ayuno iniciado'); };
 A.fastStartPast=()=>fastTimePicker(false);
 A.fastAdjust=()=>fastTimePicker(true);
 const toLocalInput = ts => { const d=new Date(ts - new Date(ts).getTimezoneOffset()*60000); return d.toISOString().slice(0,16); };
@@ -10763,7 +10774,7 @@ function fastTimePicker(adjust){
   const cur = adjust&&f.active ? f.active.start : now-2*3600000;
   const y=new Date(now-DAY); const ystr=d=>{ const x=new Date(y); x.setHours(d,0,0,0); return x.getTime(); };
   const quick=[['Hace 1 h',now-3600000],['Hace 2 h',now-2*3600000],['Hace 4 h',now-4*3600000],['Ayer 20:00',ystr(20)],['Ayer 21:00',ystr(21)],['Ayer 22:00',ystr(22)]].filter(q=>now-q[1]<48*3600000);
-  const set=ts=>{ ts=Math.min(Date.now(),ts); if (f.active) f.active.start=ts; else f.active={start:ts,goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast(`Ayuno desde las ${new Date(ts).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}`); };
+  const set=ts=>{ if (!f.active&&ayunoVetoAviso()) return; ts=Math.min(Date.now(),ts); if (f.active) f.active.start=ts; else f.active={start:ts,goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast(`Ayuno desde las ${new Date(ts).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}`); };
   A.ftQuick=v=>{ const el=document.getElementById('ftdt'); if(el) el.value=toLocalInput(+v); document.querySelectorAll('[data-a=ftQuick]').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); };
   const okK=cb(()=>{ const v=MV.ftdt; const ts=v?new Date(v).getTime():NaN; if (isNaN(ts)){ toast('Elige una fecha y hora válidas'); return; } if (ts>Date.now()){ toast('La hora de inicio no puede ser futura'); return; } set(ts); });
   openModal(`<div class="sheet"><div class="grab"></div><h3>${adjust?'Cambiar hora de inicio':'¿Cuándo empezaste a ayunar?'}</h3>
@@ -10832,7 +10843,7 @@ function fastHorarioHtml(plan){ const f=nut().fast, hz=f.horario; if (!plan.h) r
   if (dentro) h+=`<button class="btn ayu big" style="margin-bottom:10px" data-a="fastDesdeHorario">${I('play',18)} ${tx(`Empezar desde las ${hhmm(fastHorarioIni())}`,`Start from ${hhmm(fastHorarioIni())}`,{pt:`Começar a partir das ${hhmm(fastHorarioIni())}`})}</button>`;
   return h; }
 function fastHorarioIni(){ const f=nut().fast, ini=fastUltHora(f.horario&&f.horario.hora), lm=lastMealTs(); return lm&&lm>ini&&lm<=Date.now()?lm:ini; }
-A.fastDesdeHorario=()=>{ const f=nut().fast; if (f.active) return; const s=fastHorarioIni(); f.active={start:s,goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast(tx(`Ayuno desde las ${hhmm(s)}`,`Fasting since ${hhmm(s)}`,{pt:`Jejum desde as ${hhmm(s)}`})); };
+A.fastDesdeHorario=()=>{ const f=nut().fast; if (f.active||ayunoVetoAviso()) return; const s=fastHorarioIni(); f.active={start:s,goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast(tx(`Ayuno desde las ${hhmm(s)}`,`Fasting since ${hhmm(s)}`,{pt:`Jejum desde as ${hhmm(s)}`})); };
 A.fastHorario=()=>{ const f=nut().fast, hz=f.horario||{on:false,hora:'20:00'};
   const ok=cb(()=>{ const v=MV.fhH; if (!/^\d\d:\d\d$/.test(v||'')) return toast(tx('Elige una hora','Pick a time')); f.horario={on:true,hora:v};
     S.settings.notif=Object.assign(S.settings.notif||{},{fastDaily:true,fastDailyTime:v}); save(); render.keep=true; render(); toast(tx(`Horario guardado: te avisamos cada día a las ${v}`,`Schedule saved: we will remind you every day at ${v}`,{pt:`Horário salvo: avisamos todo dia às ${v}`})); });
@@ -12649,7 +12660,7 @@ function shareCardCanvas(s,fmt){
   // 1.13 (auditoría): en el formato historia, el récord va debajo de la lista (antes, a la altura fija del post, encima de los ejercicios)
   const yRec=fmt==='historia'?Math.min(H-150,yy+10):1205;
   if ((s.prs||[]).length){ const pr=s.prs[0], pe=getEx(pr.exId); g.globalAlpha=1; g.font='800 38px system-ui,Roboto,sans-serif'; { const txt=`★ ${tx('Récord','Record',{pt:'Recorde'})}: ${trS(pe.n)}${pr.kg?' · '+fmtNum(toUnit(pr.kg))+' '+S.settings.unit:''}`; let fs=38; while (g.measureText(txt).width>920 && fs>22){ fs-=2; g.font=`800 ${fs}px system-ui,Roboto,sans-serif`; } g.fillText(txt,80,yRec,920); } }
-  g.globalAlpha=.85; g.font='600 30px system-ui,Roboto,sans-serif'; { const sw=streakWeeks(); g.fillText(tx(`Intensidad ${s.intensity}/10 · racha de ${plural(sw,'semana','semanas')}`,`Intensity ${s.intensity}/10 · ${sw}-week streak`,{pt:`Intensidade ${s.intensity}/10 · sequência de ${sw} ${sw===1?'semana':'semanas'}`}),80,H-80); }
+  g.globalAlpha=.85; g.font='600 30px system-ui,Roboto,sans-serif'; { const sw=streakWeeks(); g.fillText(s.intensity!=null?tx(`Intensidad ${s.intensity}/10 · racha de ${plural(sw,'semana','semanas')}`,`Intensity ${s.intensity}/10 · ${sw}-week streak`,{pt:`Intensidade ${s.intensity}/10 · sequência de ${sw} ${sw===1?'semana':'semanas'}`}):tx(`Racha de ${plural(sw,'semana','semanas')}`,`${sw}-week streak`,{pt:`Sequência de ${sw} ${sw===1?'semana':'semanas'}`}),80,H-80); }
   return c;
 }
 function wrapText(g,t,x,y,mw,lh){ const w=t.split(' '); let line=''; let n=0; for (const word of w){ const test=line?line+' '+word:word; if (g.measureText(test).width>mw && line){ g.fillText(line,x,y+n*lh); line=word; n++; if(n>=2) return 2; } else line=test; } g.fillText(line,x,y+n*lh); return n+1; }

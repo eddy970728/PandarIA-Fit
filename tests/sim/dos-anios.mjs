@@ -206,7 +206,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
               const emp = [...a.w.document.querySelectorAll('#modals .btn.pri[data-a="cbm"]')].find(x => /^(Empezar|Start|Começar|Iniciar|Entrenar|Train|Treinar|Seguir|Continue|Continuar)/.test(x.textContent.trim()));
               if (emp) { emp.click(); a.avanzar(200); } else break;
             }
-            if (st.viaje && !a.ev(`!!S.active`) && !a.ev(`/material|equipment|equipamento/i.test((document.querySelector('#toast')||{}).textContent||'')`)) f.datos.add(`modo viaje: no empezó el entreno ni avisó (día ${dia})`);
+            if (st.viaje && !a.ev(`!!S.active`) && !a.ev(`/material|equipment|equipamento/i.test((document.querySelector('.toast')||{}).textContent||'')`)) f.datos.add(`modo viaje: no empezó el entreno ni avisó (día ${dia})`);
             if (!a.ev(`!!S.active`)) { limpiar(); continue; }
             if (st.viaje && !a.ev(`!!S.active.viaje`)) f.datos.add(`modo viaje activado pero el entreno empezó normal (día ${dia})`);
             if (st.viaje) (f.cuenta.viajes = f.cuenta.viajes || []).push([dia, a.ev(`(S.active.viaje||{}).n||0`)]);
@@ -250,7 +250,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
               if (!a.ev(`/terminaste|did you finish|horas você terminou/i.test((document.querySelector('#modals')||{}).textContent||'')`)) f.datos.add(`entreno olvidado 5 h: no preguntó la hora de fin (día ${dia})`);
               else { a.ev(`(document.querySelector('#modals .btn.pri[data-a="cbm"]')||{click(){}}).click()`); a.avanzar(1500);
                 const min = a.ev(`(()=>{ const s=S.sessions[S.sessions.length-1]; return s?Math.round((s.end-s.start)/60000):-1; })()`);
-                if (min > 180) f.datos.add(`entreno olvidado guardado con ${min} min aunque eligió la hora propuesta (día ${dia})`);  (f.cuenta.olvidos = f.cuenta.olvidos || []).push([dia, min]); }
+                if (min > 180) f.datos.add(`entreno olvidado guardado con ${min} min aunque eligió la hora propuesta (día ${dia}) · ${a.ev(`(()=>{ const s=S.sessions[S.sessions.length-1]; return new Date(s.start).toISOString().slice(0,16)+' → '+new Date(s.end).toISOString().slice(0,16)+' · '+s.routineName; })()`)}`);  (f.cuenta.olvidos = f.cuenta.olvidos || []).push([dia, min]); }
             }
             limpiar();
             if (a.ev(`!!S.active`)) { f.datos.add('un entreno no se cerró'); a.ev(`S.active=null`); } else { sesionesUI++; misIds.push(a.ev(`(S.sessions[S.sessions.length-1]||{}).id+'|'+(S.sessions[S.sessions.length-1]||{}).routineId`)); }

@@ -44,7 +44,7 @@ jobs:
           for u in ${{ matrix.grupo }}; do
             s=$(date +%s)
             AUDIT=1 REGIONES=UY,MX,BR,AR,US,ES,CU,CO INICIO=$INICIO MPDIARIO=1 LISTA=$u OUTF=$GITHUB_WORKSPACE/out/res-u$u.jsonl NODE_V8_COVERAGE=/tmp/cov-u$u \
-              timeout 2400 node --max-old-space-size=5000 tests/sim/dos-anios.mjs $DIAS > out/log-u$u.txt 2>&1
+              timeout 2400 node --max-old-space-size=7000 tests/sim/dos-anios.mjs $DIAS > out/log-u$u.txt 2>&1
             echo "u$u rc=$? $(( $(date +%s)-s ))s" >> out/estado.txt
             node tests/auditoria/cobertura.mjs /tmp/cov-u$u out/cob-u$u.json; rm -rf /tmp/cov-u$u
           done
