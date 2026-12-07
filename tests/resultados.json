@@ -1453,7 +1453,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 60
   },
   {
    "name": "Cuerpo completo B",
@@ -1730,7 +1731,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 60
   },
   {
    "name": "Cuerpo completo C",
@@ -2004,7 +2006,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 60
   }
  ],
  "plan_fuerza_4d": [
@@ -2220,7 +2223,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 75
   },
   {
    "name": "Pierna A",
@@ -2464,7 +2468,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 75
   },
   {
    "name": "Torso B",
@@ -2675,7 +2680,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 75
   },
   {
    "name": "Pierna B",
@@ -2919,7 +2925,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 75
   }
  ],
  "plan_grasa_2d": [
@@ -3189,7 +3196,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 45
   },
   {
    "name": "Cuerpo completo B",
@@ -3439,7 +3447,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 45
   }
  ],
  "plan_flexibilidad_3d": [
@@ -3630,7 +3639,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 30
   },
   {
    "name": "Movilidad y flexibilidad B",
@@ -3861,7 +3871,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 30
   },
   {
    "name": "Movilidad y flexibilidad C",
@@ -4050,7 +4061,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 30
   }
  ],
  "plan_salud_5d": [
@@ -4179,7 +4191,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 30
   },
   {
    "name": "Tirón",
@@ -4309,7 +4322,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 30
   },
   {
    "name": "Pierna",
@@ -4436,7 +4450,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 30
   },
   {
    "name": "Torso",
@@ -4563,7 +4578,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 30
   },
   {
    "name": "Pierna",
@@ -4690,7 +4706,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 30
   }
  ],
  "plan_casa_prioridad_gluteos": [
@@ -4879,7 +4896,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 50
   },
   {
    "name": "Cuerpo completo B",
@@ -5036,7 +5054,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 50
   },
   {
    "name": "Cuerpo completo C",
@@ -5223,7 +5242,8 @@
      "sticky": "",
      "cool": true
     }
-   ]
+   ],
+   "minPedidos": 50
   }
  ],
  "grupo_pecho_triceps": [

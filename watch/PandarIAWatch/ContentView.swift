@@ -59,7 +59,9 @@ struct AvisoPremium: ViewModifier {
                 .padding(8).frame(maxWidth: .infinity)
                 .background(RoundedRectangle(cornerRadius: 12).fill(Color.pfSuperficie))
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.pfDorado.opacity(0.5), lineWidth: 1))
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+                // 1.13 (auditoría): solo opacidad (con el desplazamiento, a mitad de la animación el texto se veía dos veces)
+                .transition(.opacity)
+                .id(t)
                 .onTapGesture { texto = nil }
                 .task(id: t) { try? await Task.sleep(nanoseconds: 2_500_000_000); withAnimation { texto = nil } }
             }
