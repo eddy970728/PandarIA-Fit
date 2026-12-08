@@ -60,7 +60,7 @@ for (const [lang, claves] of [['es', ['Pasos', 'Peso', 'Frecuencia cardíaca', '
   const txt = w.document.querySelector('#layers .layer:last-child') ? w.document.querySelector('#layers .layer:last-child').textContent.replace(/\s+/g, ' ') : '';
   ok('panel: muestra los pasos, el peso y el pulso en reposo', /4[.,]?200/.test(txt) && /81[.,]5 kg/.test(txt) && /58 lpm/.test(txt), txt.slice(0, 200));
   ok('panel: sin sueño ni variabilidad explica qué quiere decir «—»', /quiere decir que Health Connect aún no tiene ese dato/.test(txt));
-  ok('panel: el texto de arriba nombra sueño y variabilidad', /tu sueño y la variabilidad de tu pulso/.test(txt));
+  ok('panel: el texto de arriba nombra sueño, variabilidad y (1.13.1) entrenos', /tu sueño, la variabilidad de tu pulso y tus entrenos/.test(txt));
   ok('panel: la variabilidad dice RMSSD', /RMSSD en milisegundos/.test(txt));
 }
 {

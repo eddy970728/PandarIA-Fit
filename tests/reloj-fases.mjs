@@ -114,9 +114,12 @@ for (const lang of ['es', 'en', 'pt']){
 for (const [plat, lang] of [['android', 'es'], ['android', 'en'], ['android', 'pt'], ['ios', 'es'], ['web', 'es']]){
   const {w} = await app(lang, {plat});
   w.eval(`openLayer('changelog',{});`); await espera(300);
-  const card = w.document.querySelector('#layers .layer:last-child .card'), tx = card ? card.textContent : '';
-  if (plat === 'ios') t(/Apple Watch/.test(tx), `ios: la 1.13 habla del Apple Watch`);
+  // 1.13.1: en Android la primera tarjeta es la 1.13.1 (entrenos de Health Connect) y la 1.13 va segunda; en iPhone la 1.13.1 no sale (es solo de Android)
+  const cards = [...w.document.querySelectorAll('#layers .layer:last-child .card')], c0 = cards[0] ? cards[0].textContent : '';
+  const card = plat === 'ios' ? cards[0] : cards.find(c => /v1\.13(?!\.)/.test(c.textContent)), tx = card ? card.textContent : '';
+  if (plat === 'ios') t(/Apple Watch/.test(tx) && !/1\.13\.1/.test(c0), `ios: la 1.13 habla del Apple Watch y la 1.13.1 (solo Android) no sale`);
   else {
+    t(/v1\.13\.1/.test(c0) && {es: /Entrenos de otras apps en tu historial/, en: /Workouts from other apps in your history/, pt: /Treinos de outros apps no seu histórico/}[lang].test(c0) && /Health Connect/.test(c0), `${plat} ${lang}: la 1.13.1 va primero, traducida, con los entrenos de Health Connect («${c0.slice(0, 100)}»)`);
     t(!/Apple Watch|iPhone|relógio|reloj/.test(tx), `${plat} ${lang}: la 1.13 no habla del reloj ni del iPhone («${tx.slice(0, 120)}»)`);
     t({es: /Ciencia al día/, en: /Up-to-date science/, pt: /Ciência em dia/}[lang].test(tx), `${plat} ${lang}: la 1.13 de Android tiene su título traducido («${tx.slice(0, 80)}»)`);
   }
