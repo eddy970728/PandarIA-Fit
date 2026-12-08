@@ -647,7 +647,7 @@ if (fs.existsSync(COPIA07)) {
     cbOk(Date.now()-34*3600000, Date.now()-25*3600000); out.f5anade=f5cruza && f5.history.length===9 && f5.history.some(x=>Math.round((x.end-x.start)/3600000)===9);
     cbOk(Date.now()-2*3600000, Date.now()-5*3600000); out.f5rechaza=f5.history.length===9; MODALS.length=0; renderModals();
     LAYERS.push({t:'fastStats',p:{y:new Date().getFullYear(),m:new Date().getMonth()}}); renderLayers(); out.f5stats=/Racha actual/.test(document.querySelector('.layer:last-child').textContent) && document.querySelectorAll('.layer:last-child .cal .d').length>=28; LAYERS.length=0; renderLayers();
-    f5.horario={on:true,hora:'00:00'}; const ini=fastHorarioIni(); A.fastDesdeHorario(); out.f5horario=!!f5.active && f5.active.start===ini && ini<=Date.now(); f5.active=null; f5.horario={on:false,hora:'20:00'};
+    f5.horario={on:true,hora:'00:00'}; const ini=fastHorarioIni(); A.fastDesdeHorario(); out.f5horario=!!f5.active && f5.active.start===ayunoInicioLibre(ini) && f5.active.start<=Date.now() /* auditoría 2: nunca antes de que terminara el ayuno anterior */; f5.active=null; f5.horario={on:false,hora:'20:00'};
     // 1.5 · un día aligerado (poco descanso) no se usa como referencia para subir
     { const ex=EX.press_banca, rr={id:'simAj',name:'x',pandaria:true,goal:'musculo',items:[buildItem('press_banca','musculo',2)]}; const S0=S.sessions; S.sessions=[]; const ip=window.isPremium; window.isPremium=()=>true;
       const mk=(d,kg,aj)=>Object.assign({id:'a'+d,routineId:'simAj',start:Date.now()-d*DAY-3600000,end:Date.now()-d*DAY,intensity:7,items:[{exId:'press_banca',sets:[0,1,2].map(()=>({t:'n',kg,reps:12,done:true}))}]},aj?{ajuste:{f:0.9}}:{});

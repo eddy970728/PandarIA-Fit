@@ -307,7 +307,7 @@
   A.pfRestore = async () => {
     if (!NP) return; toast(tx('Buscando tus compras…','Looking for your purchases…'));
     try{ await npCall(() => NP.restorePurchases()); }catch(e){}
-    await subRefresh(); toast(subOk() ? tx('Premium restaurado','Premium restored') : tx('No encontramos una suscripción activa en esta cuenta de Google Play','We found no active subscription on this Google Play account',{pt:'Não encontramos uma assinatura ativa nesta conta do Google Play'}));
+    await subRefresh(); toast(subOk() ? tx('Premium restaurado','Premium restored',{pt:'Premium restaurado'}) : tx('No encontramos una suscripción activa en esta cuenta de Google Play','We found no active subscription on this Google Play account',{pt:'Não encontramos uma assinatura ativa nesta conta do Google Play'}));
   };
   A.pfManage = () => { if (NP) NP.manageSubscriptions().catch(() => {}); };
   const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);

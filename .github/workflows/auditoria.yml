@@ -250,6 +250,7 @@ jobs:
             && xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
                -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 40 ) > out/sim-compilar.log 2>&1
           echo "exit $?" >> out/sim-compilar.log; tail -n 30 out/sim-compilar.log
+          echo '--- plugins nativos registrados en la app de iPhone:'; python3 -c "import json;print(json.load(open('ios/App/App/capacitor.config.json')).get('packageClassList'))" 2>&1 | tee -a out/sim-compilar.log
       - name: Abrir en el simulador
         run: |
           set +e; mkdir -p out/sim-iphone; L=out/sim-iphone.log

@@ -11,10 +11,10 @@ const mal = m => { hall.push(m); console.log(' - ' + m); }, dato = m => { info.p
 const [dev] = await _android.devices(); if (!dev) { console.log(' - no hay emulador conectado'); console.log('1 hallazgos'); process.exit(1); }
 const sh = async c => { try { return String(await dev.shell(c)); } catch (e) { return 'ERROR ' + e.message; } };
 const foto = async n => { try { fs.writeFileSync(path.join(OUT, n + '.png'), await dev.screenshot()); } catch (e) {} };
-await sh('logcat -c');
+await sh('logcat -c'); await sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`); // como si la persona aceptara las notificaciones
 const t0 = Date.now(); dato('arranque: ' + (await sh(`am start -W -n ${PKG}/.MainActivity`)).match(/TotalTime: \d+/)?.[0]);
 let page; const errores = [];
-const conectar = async () => { const wv = await dev.webView({ pkg: PKG }, { timeout: 90000 }); page = await wv.page(); page.on('pageerror', e => errores.push('JS: ' + String(e.message).slice(0, 200))); page.on('console', m => { if (m.type() === 'error') errores.push('consola: ' + m.text().slice(0, 200)); }); await page.waitForFunction(() => typeof S === 'object' && document.getElementById('nav'), null, { timeout: 60000 }); };
+const conectar = async () => { const wv = await dev.webView({ pkg: PKG }, { timeout: 90000 }); page = await wv.page(); page.on('pageerror', e => errores.push('JS: ' + String(e.message).slice(0, 200))); page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errores.push('consola: ' + m.text().slice(0, 200)); }); page.on('response', r => { if (r.status() >= 400) errores.push(`recurso ${r.status()}: ${r.url().slice(0, 160)}`); }); await page.waitForFunction(() => typeof S === 'object' && document.getElementById('nav'), null, { timeout: 60000 }); };
 try { await conectar(); } catch (e) { mal('no se pudo abrir la app o su WebView: ' + e.message.slice(0, 200)); }
 if (page) {
   dato(`abierta en ${Math.round((Date.now() - t0) / 1000)} s`); await page.waitForTimeout(2500); await foto('01-bienvenida');
