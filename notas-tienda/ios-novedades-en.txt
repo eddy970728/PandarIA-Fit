@@ -13,4 +13,5 @@ Also since the last version:
 • Sleep now matches what your watch measures.
 • Share card in your language, as a post or story, with a button to save it to Photos.
 • Swiping back is smoother and fasting gets a new violet color.
+• More care for your health: pregnancy and breastfeeding with the calories FAO and WHO recommend, a warning if you lose weight too fast and, with strong pain, you choose between lowering the load or swapping the exercise.
 • Everything in English and Portuguese, including notifications, widgets and the watch, plus many fixes.

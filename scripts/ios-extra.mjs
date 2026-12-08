@@ -23,6 +23,8 @@ let extra = '';
 for (const [k, v] of Object.entries(claves)) if (!pl.includes(`<key>${k}</key>`)) extra += `\t<key>${k}</key>\n\t<string>${esc(v)}</string>\n`;
 for (const k of ['UIFileSharingEnabled', 'LSSupportsOpeningDocumentsInPlace']) if (!pl.includes(`<key>${k}</key>`)) extra += `\t<key>${k}</key>\n\t<true/>\n`;
 if (!pl.includes('<key>ITSAppUsesNonExemptEncryption</key>')) extra += '\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>\n';
+// 1.13 · idiomas de la app: la App Store solo listaba «English» (el proyecto no declaraba ninguno); la app está en español, inglés y portugués
+if (!pl.includes('<key>CFBundleLocalizations</key>')) extra += '\t<key>CFBundleLocalizations</key>\n\t<array>\n\t\t<string>es</string>\n\t\t<string>en</string>\n\t\t<string>pt-BR</string>\n\t</array>\n';
 if (!pl.includes('pandariafit')) extra += '\t<key>CFBundleURLTypes</key>\n\t<array>\n\t\t<dict>\n\t\t\t<key>CFBundleURLName</key>\n\t\t\t<string>com.pandaria.fit</string>\n\t\t\t<key>CFBundleURLSchemes</key>\n\t\t\t<array>\n\t\t\t\t<string>pandariafit</string>\n\t\t\t</array>\n\t\t</dict>\n\t</array>\n';
 // 1.10 · Copia en Google Drive: con el ID de cliente de iOS en native.js, se añade el esquema que Google usa para volver a la app
 { const m = readFileSync('www/native.js', 'utf8').match(/GOOGLE_IOS_ID = '([^']*)'/); const id = m ? m[1] : '';
