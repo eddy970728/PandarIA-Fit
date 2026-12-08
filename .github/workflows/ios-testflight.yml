@@ -21,9 +21,9 @@ jobs:
     env:
       TEAM_ID: B7QA53SPD9
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
         with:
           node-version: 22
 
@@ -69,6 +69,7 @@ jobs:
           fs.writeFileSync('www/index.html',h);"
           node scripts/version-play.mjs www/index.html
           node scripts/version-ios.mjs
+          npm install --prefix /tmp/terser --no-save --no-package-lock --ignore-scripts terser@5.31.6 >/dev/null && TERSER_DIR=/tmp/terser node scripts/minificar.mjs www   # código comprimido solo en la copia para la tienda
 
       - name: Crear proyecto iOS (CocoaPods)
         run: |
@@ -129,8 +130,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
         with:
           node-version: 22
       - name: Poner «Qué probar» y «Novedades»
