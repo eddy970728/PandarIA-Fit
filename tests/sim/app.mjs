@@ -115,6 +115,8 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}
   };
   const texto = () => ['#view', '#layers', '#modals', '#nav'].map(s => { const e = w.document.querySelector(s); return e ? e.textContent : ''; }).join(' \n ');
   return { w, ev, avanzar, tocar, texto, errores, pendientes: () => cola.length,
+    // auditoría 4: el recorrido de botones guarda qué temporizadores había y, al volver atrás, quita los que dejaron los botones
+    timers: () => new Set(cola.map(x => x.id)), soloTimers: ids => { cola = cola.filter(x => ids.has(x.id)); },
     // jsdom (nwsapi) guarda los resultados de hasta 1000 selectores con su árbol aunque ya no esté en pantalla (los navegadores no): se vacía de vez en cuando
     purgar: () => { const d = idl.implForWrapper(w.document); for (const n of [d._nwsapi, d._nwsapiDontThrow]) if (n) { n.selectResolvers && n.selectResolvers.clear(); n.matchResolvers && n.matchResolvers.clear(); } }, cerrar: () => w.close() };
 }

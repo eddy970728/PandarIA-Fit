@@ -9,8 +9,9 @@ const RAIZ = new URL('../../', import.meta.url).pathname, IDX = path.join(RAIZ, 
 const [PARTE = 0, PARTES = 1, N = 10] = process.argv.slice(2).map(Number);
 const ORIG = fs.readFileSync(IDX, 'utf8');
 const FUNCIONES = ['calcNutrition', 'ayunoVetado', 'fastCard', 'fastRiesgoAntes', 'waterGoal', 'pesoRefNut', 'profileBlocks', 'finPreguntar', 'sessionVolume', 'bmi', 'embarazada', 'saludPerfil',
-  'riesgoPeso', 'mayorSinObesidad', 'derivaPeso', 'streakWeeks', 'weekKey', 'dayKey', 'diaMenos', 'nutAdapt', 'bodyWeight', 'fastStartYa', 'dia52Bajo', 'ingestaMedia'];
-const PRUEBAS = ['tests/auditoria/ayuno-seguridad.mjs', 'tests/auditoria/macros-suma.mjs', 'tests/auditoria/salud-casillas.mjs', 'tests/auditoria/embarazo-rutinas.mjs', 'tests/auditoria/consistencia.mjs',
+  'riesgoPeso', 'mayorSinObesidad', 'derivaPeso', 'streakWeeks', 'weekKey', 'dayKey', 'diaMenos', 'nutAdapt', 'bodyWeight', 'fastStartYa', 'dia52Bajo', 'ingestaMedia',
+  'embEtapa', 'embExtraKcal', 'rapidoCard', 'riesgoCard', 'waterGoalBase', 'weightTrend', 'subeA'];
+const PRUEBAS = ['tests/auditoria/nutricion-casos.mjs', 'tests/auditoria/correcciones-t3.mjs', 'tests/auditoria/ayuno-seguridad.mjs', 'tests/auditoria/macros-suma.mjs', 'tests/auditoria/salud-casillas.mjs', 'tests/auditoria/embarazo-rutinas.mjs', 'tests/auditoria/consistencia.mjs',
   'tests/auditoria/perfil-peso.mjs', 'tests/auditoria/lesiones-explorar.mjs', 'tests/auditoria/impacto-explorar.mjs', 'tests/auditoria/calorias-salud.mjs', 'tests/auditoria/notas-nutricion.mjs',
   'tests/auditoria/entreno-medianoche.mjs', 'tests/mayores-deficit.mjs', 'tests/auditoria/tiempo-raro.mjs', 'tests/auditoria/correcciones-b2.mjs',
   ['oráculo', 'tests/sim/dos-anios.mjs', ['21'], { LISTA: '1,31,134,137', AUDIT: '1', INICIO: '2026-12-07', OUTF: '/tmp/mut-oraculo.jsonl' }]];

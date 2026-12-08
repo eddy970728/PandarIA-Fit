@@ -26,6 +26,8 @@ const aceptado = x => ACEPT.some(r => r.test(String(x)));
   { const LIM = 1500, lentas = Object.entries(lento).filter(([k, v]) => v > LIM); if (lentas.length) alertas.push(`pantallas lentas (más de ${LIM} ms en el simulador, que es varias veces más lento que un teléfono): ${lentas.map(([k, v]) => k + ' ' + v).join(', ')}`); }
   { const ex = {}; for (const f of res) for (const l of lee(f).trim().split('\n')){ try{ const d = JSON.parse(l); const m = (d.p || '').match(/\+(\w+)/); if (m) ex[m[1]] = (ex[m[1]] || 0) + 1; }catch(e){} }
     if (Object.keys(ex).length) P(`\nComportamientos extra repartidos: ${Object.entries(ex).map(([k, v]) => k + ' ' + v).join(' · ')}`); }
+  { let t = 0, di = 0; for (const f of res) for (const l of lee(f).trim().split('\n')){ try{ const d = JSON.parse(l); t += (d.cuenta || {}).accTocadas || 0; di += (d.cuenta || {}).accDirectas || 0; }catch(e){} }
+    if (t + di) P(`\nBotones probados a propósito por las personas (repartidos, 3 personas por botón): ${t} tocando el botón en su pantalla · ${di} sin encontrar el botón (se llamó a la acción directamente)`); }
   for (const [k, L] of Object.entries(ej)) if (L.length){ P(`\n**${k}** (${tot[k]})`); L.forEach(x => P(`- ${x}`)); if (['errores', 'ciencia', 'datos', 'numeros', 'reglas'].includes(k)) alertas.push(`simulación: ${tot[k]} ${k}`); }
   P(''); }
 

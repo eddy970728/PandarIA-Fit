@@ -8,6 +8,11 @@
 import { abrirApp, rng, RAROS } from './app.mjs';
 import fs from 'node:fs';
 import { oraculoJS } from './oraculo.mjs';
+// Auditoría 4: botones que nadie tocaba, repartidos entre las 200 personas (cada acción la prueban 3 personas distintas)
+import { probarAcciones, RUTAS_F } from './acciones.mjs';
+const RUTAS = fs.existsSync(RUTAS_F) ? JSON.parse(fs.readFileSync(RUTAS_F, 'utf8')) : {};
+const hashTxt = t => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const accionesDe = (todas, i) => todas.filter(k => [0, 67, 133].some(d => (hashTxt(k) + SEM) % 200 === (i + d) % 200));
 
 const DIAS = +process.argv[2] || 730, REAB = +process.env.REAB || 45;
 const [DESDE, HASTA] = (process.argv[3] || '0-127').split('-').map(Number);
@@ -181,6 +186,10 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
       if (p.veterano && dia % 30 === 0) { const kb = a.ev(`Math.round(((localStorage.getItem('pandaria-fit-v1')||'').length)/1024)`); (f.cuenta.kbVeterano = f.cuenta.kbVeterano || []).push(kb);
         if (kb > 4300) f.datos.add(`veterano: los datos ocupan ${kb} KB, cerca del límite de ~5 MB del navegador (día ${dia})`); }
       // Auditoría 2: cada semana, el oráculo recalcula aparte las cifras y comprueba todas las reglas de salud que le tocan
+      // Auditoría 4: un día (entre el 30 y el 69, y otra vez un año después) prueba los botones que le tocaron
+      if (DIAS >= 60 && !process.env.SIN_ACCIONES && (dia === Math.min(DIAS - 1, 30 + (p.i + SEM) % 40) || dia === 30 + (p.i + SEM) % 40 + 365)) { limpiar();
+        const todas = JSON.parse(a.ev(`JSON.stringify(Object.keys(A).filter(k=>typeof A[k]==='function').sort())`)), mias = accionesDe(todas, p.i);
+        const ra = probarAcciones(a, mias, RUTAS); (f.cuenta.accTocadas = f.cuenta.accTocadas || []).push(...ra.tocadas); (f.cuenta.accDirectas = f.cuenta.accDirectas || []).push(...ra.directas); ra.errores.forEach(e => f.errores.add(`acciones › ${e.slice(0, 260)}`)); a.errores.splice(0); limpiar(); }
       if (dia % 7 === 3) { limpiar(); const o = JSON.parse(a.ev(oraculoJS({ raros: p.datosRaros }))); f.oraculo += o.n; o.numeros.forEach(x => f.numeros.add(x)); o.reglas.forEach(x => f.reglas.add(x)); erroresDe('oráculo'); }
       // cambios de vida
       for (const [k, v] of p.eventos[dia] || []) {
