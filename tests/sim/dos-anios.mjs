@@ -197,8 +197,8 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         if (k === 'animo') st.animo = v;
         if (k === 'viaje') st.viaje = v;
         if (k === 'unit') a.ev(`S.settings.unit='${v}'; save(true); render();`);
-        if (k === 'embarazo') { st.embarazo = true; a.ev(`S.profile.embarazo=true; save(true); render();`); }
-        if (k === 'nace') { /* sigue marcado: «embarazada o dando el pecho» cubre la lactancia */ st.lactancia = true; }
+        if (k === 'embarazo') { st.embarazo = true; a.ev(`S.profile.embarazo=true; ${p.i % 2 === 0 ? "S.profile.etapa='emb'; S.profile.embIni=Date.now()-10*7*864e5;" : ''} save(true); render();`); } // auditoría 3: la mitad indica la semana (regla nut.embarazo); la otra mitad solo marca la casilla
+        if (k === 'nace') { /* sigue marcado: «embarazada o dando el pecho» cubre la lactancia */ st.lactancia = true; if (p.i % 2 === 0) a.ev(`S.profile.etapa='lac'; S.profile.lacIni=Date.now(); S.profile.lacExc=${p.i % 4 === 0}; delete S.profile.embIni; save(true);`); }
         if (k === 'finLactancia') { st.embarazo = false; st.lactancia = false; a.ev(`delete S.profile.embarazo; if (S.nutri&&S.nutri.salud) delete S.nutri.salud.embarazo; save(true); render();`); }
         if (k === 'caducaEnEntreno') st.caduca = true;
         if (k === 'telefono') { // cambiar de teléfono: copia completa → teléfono nuevo (app vacía) → restaurar → todo idéntico
@@ -380,7 +380,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
           (f.lento[t] = f.lento[t] || []).push([dia, ms]); a.avanzar(150); raro(t);
           if (t === 'nutricion' && a.ev(`habitos()`)) { const k = a.ev(`(()=>{ const t=(document.querySelector('#view')||{}).textContent||''; const m=t.match(/\\d[\\d.,]*\\s*kcal/i); return m?t.slice(Math.max(0,m.index-40),m.index+20).replace(/\\s+/g,' '):''; })()`); if (k) f.ciencia.add(`modo hábitos y aun así muestra calorías: «${k}»`);  (f.cuenta.habitos = f.cuenta.habitos || []).push(dia); }
           for (let k = 0; k < (grande ? 14 : 3); k++) {
-            const bs = [...a.w.document.querySelectorAll('#view [data-a], #layers .layer:last-child [data-a], #modals [data-a]')].filter(x => !BLOQ.test(x.dataset.a));
+            const bs = [...a.w.document.querySelectorAll('#view [data-a], #layers .layer:last-child [data-a], #modals [data-a]')].filter(x => !BLOQ.test(x.dataset.a) && !/embarazo/.test(x.dataset.v || '')); // auditoría 3: un toque al azar desmarcaba el embarazo y la simulación seguía creyéndola embarazada
             if (!bs.length) break; const bt = bs[Math.floor(r() * bs.length)]; const n0 = a.errores.length;
             try { bt.click(); } catch (e) { f.errores.add(`${t} › ${bt.dataset.a}: ${String(e).slice(0, 160)}`); }
             a.avanzar(400); f.toques++;

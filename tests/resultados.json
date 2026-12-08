@@ -6124,52 +6124,52 @@
         {
          "t": "n",
          "reps": 8,
-         "kg": 35,
+         "kg": 32.5,
          "time": null
         },
         {
          "t": "n",
          "reps": 8,
-         "kg": 35,
+         "kg": 32.5,
          "time": null
         },
         {
          "t": "n",
          "reps": 8,
-         "kg": 35,
+         "kg": 32.5,
          "time": null
         }
        ],
-       "line": "Remo con barra 35 kg × 8"
+       "line": "Remo con barra 32,5 kg × 8"
       },
       {
        "progress": true,
        "sets": [
         {
          "t": "n",
-         "reps": 16,
-         "kg": 21.5,
+         "reps": 10,
+         "kg": 22.5,
          "time": null
         },
         {
          "t": "n",
-         "reps": 16,
-         "kg": 21.5,
+         "reps": 10,
+         "kg": 22.5,
          "time": null
         },
         {
          "t": "n",
-         "reps": 16,
-         "kg": 21.5,
+         "reps": 10,
+         "kg": 22.5,
          "time": null
         }
        ],
-       "line": "Curl con barra 21,5 kg × 16"
+       "line": "Curl con barra 22,5 kg × 10"
       }
      ]
     },
     "why": "La sobrecarga progresiva es la base de las ganancias de fuerza y músculo.",
-    "text": "Progresaste en 3 ejercicios. Actualizo la rutina con tus nuevos números: Press de banca con barra 35 kg × 8 · Remo con barra 35 kg × 8 · Curl con barra 21,5 kg × 16."
+    "text": "Progresaste en 3 ejercicios. Actualizo la rutina con tus nuevos números: Press de banca con barra 35 kg × 8 · Remo con barra 32,5 kg × 8 · Curl con barra 22,5 kg × 10."
    }
   ],
   "completions": 6

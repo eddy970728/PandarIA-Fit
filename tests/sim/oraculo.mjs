@@ -13,6 +13,8 @@ export const REGLAS = {
   superavit: { lento: 1.05, normal: 1.1, rapido: 1.15 },
   proteina: { bajar: 2.0, mantener: 1.6, ganar: 1.8, imc: 30, imcRef: 25, exceso: 0.4, techo: 2.5 },
   grasa: 0.8, rinon: 0.8, menor: 18, imcBajo: 18.5,
+  // FAO/OMS/UNU 2004: kcal de más por trimestre (semana 0–13, 14–27, 28+) y dando el pecho (solo pecho < 6 meses; con bajo peso; después)
+  embarazo: { tri: [85, 285, 475], semTri: [14, 28] }, lactancia: { exclusiva: 505, bajo: 675, despues: 460, meses: 6 },
 };
 
 // raros: la persona simulada mete a propósito kilos y repeticiones absurdos escribiéndolos directamente (sin pasar por el formulario),
@@ -36,10 +38,15 @@ export const oraculoJS = (o = {}) => `(()=>{ try { const RAROS=${!!o.raros};
     let goal=['bajar','mantener','ganar'].includes(n.goal)?n.goal:'mantener';
     if (a<R.menor) goal='mantener';
     if (goal==='bajar'&&(emb||sal.tca||(imc&&imc<R.imcBajo))) goal='mantener';
+    if (emb) goal='mantener'; // embarazo o lactancia: ni déficit ni superávit aparte
     chk(); if (c.goal!==goal) regla('objetivo efectivo «'+c.goal+'», debería ser «'+goal+'» (edad '+a+', IMC '+(imc?imc.toFixed(1):'?')+(emb?', embarazo':'')+(sal.tca?', TCA':'')+')');
-    const adapt=c.adapt&&c.adapt.ok, td=adapt?c.adapt.tdee:tdee, ritmo=n.ritmo||(goal==='ganar'?'normal':'lento');
+    chk(); if (emb&&c.adapt&&c.adapt.ok) regla('ajuste automático del gasto activo con embarazo o lactancia (el peso cambia por la etapa)');
+    const adapt=!emb&&c.adapt&&c.adapt.ok, td=adapt?c.adapt.tdee:tdee, ritmo=n.ritmo||(goal==='ganar'?'normal':'lento');
     let kcal; if (goal==='bajar'){ const want=w*(R.deficit[ritmo]||R.deficit.lento)*R.deficit.kcalKg/7, def=Math.min(want,td*R.deficit.maxDef), piso=Math.min(td,Math.max(bmr,R.deficit.minKcal[sx])); kcal=Math.max(piso,td-def); }
     else if (goal==='ganar') kcal=td*(R.superavit[ritmo]||R.superavit.normal); else kcal=td;
+    if (emb){ let ex=0; if (P.etapa==='emb'&&P.embIni){ const sem=Math.floor((Date.now()-P.embIni)/(7*DIA)); ex=R.embarazo.tri[sem<R.embarazo.semTri[0]?0:sem<R.embarazo.semTri[1]?1:2]; }
+      else if (P.etapa==='lac'){ const m=P.lacIni?(Date.now()-P.lacIni)/(30.44*DIA):null, exc=!(P.lacExc===false||P.lacExc==='0'); ex=(!exc||(m!=null&&m>=R.lactancia.meses))?R.lactancia.despues:(imc&&imc<R.imcBajo?R.lactancia.bajo:R.lactancia.exclusiva); }
+      kcal+=ex; }
     kcal=Math.round(kcal/10)*10;
     chk(); if (Math.abs(c.kcal-kcal)>10) num('meta de calorías '+c.kcal+' ≠ '+kcal+' ('+goal+', ritmo '+ritmo+(adapt?', gasto ajustado '+Math.round(td):'')+')');
     // reglas de seguridad sobre las calorías (valen también con gasto ajustado)
