@@ -15,6 +15,10 @@ on:
         required: false
         default: 'https://www.gstatic.com/play-apps-publisher-rapid/signing-tool/prod/pepk.jar'
 
+# solo lectura: el token de la ejecución no puede cambiar nada del repositorio
+permissions:
+  contents: read
+
 jobs:
   llave:
     runs-on: ubuntu-latest
@@ -55,4 +59,4 @@ jobs:
         with:
           name: llave-para-play
           path: llave-para-play.zip
-          retention-days: 7
+          retention-days: 1   # va cifrada con la clave de Google; no hace falta guardarla más

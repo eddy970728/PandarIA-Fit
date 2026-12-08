@@ -6,6 +6,10 @@ name: Huella de la firma
 on:
   workflow_dispatch:
 
+# solo lectura: el token de la ejecución no puede cambiar nada del repositorio
+permissions:
+  contents: read
+
 jobs:
   huella:
     runs-on: ubuntu-latest
