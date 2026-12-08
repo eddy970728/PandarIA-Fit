@@ -321,7 +321,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
               if (ex) { a.ev(`dolorGuardar('${ex}', 7)`); a.avanzar(300); limpiar(); (f.cuenta.dolor = f.cuenta.dolor || []).push(ex); erroresDe('dolor'); }
             }
             if (p.codigos && dia % 30 === 7) { // compartir una rutina por código y abrirla (como otra persona)
-              const rr = a.ev(`(()=>{ try{ const r=S.routines.find(r=>!r.archived); if(!r) return ''; const c=encodeRoutine(r); const d=decodeRoutine(c); return JSON.stringify({a:r.items.map(it=>it.exId+'x'+it.sets.filter(s=>s.t!=='c').length).join(), b:d&&d.items?d.items.map(it=>it.exId+'x'+(it.sets||[]).filter(s=>s.t!=='c').length).join():'(no se pudo abrir)'}); }catch(e){ return JSON.stringify({a:'x', b:'error '+e.message}); } })()`);
+              const rr = a.ev(`(()=>{ try{ const r=S.routines.find(r=>!r.archived); if(!r) return ''; const c=encodeRoutine(r).code; const d=decodeRoutine(c); const va=r.items.filter(it=>{ const e=getEx(it.exId); return e&&CODE_IDS.indexOf(e.base||it.exId)>=0; }); return JSON.stringify({a:va.map(it=>{ const e=getEx(it.exId); return (e.base||it.exId)+'x'+Math.max(1,Math.min(8,it.sets.filter(s=>s.t!=='c').length)); }).join(), b:d&&d.items?d.items.map(it=>it.exId+'x'+(it.sets||[]).filter(s=>s.t!=='c').length).join():'(no se pudo abrir)'}); }catch(e){ return JSON.stringify({a:'x', b:'error '+e.message}); } })()`);
               if (rr) { const R = JSON.parse(rr); if (R.a !== R.b) f.datos.add(`código de rutina: al abrirlo cambia (${R.a.slice(0, 60)} → ${R.b.slice(0, 60)}) (día ${dia})`); (f.cuenta.codigos = f.cuenta.codigos || []).push(dia); }
             }
           }

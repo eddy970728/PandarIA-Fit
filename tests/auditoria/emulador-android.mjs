@@ -53,8 +53,8 @@ if (page) {
   await page.evaluate(() => { A.tab('ajustes'); }); await page.waitForTimeout(500);
   await page.evaluate(() => { const b = document.querySelector('#view [data-a]'); if (b) b.click(); }); await page.waitForTimeout(800);
   const capas = await page.evaluate(() => LAYERS.length + MODALS.length); await sh('input keyevent 4'); await page.waitForTimeout(1000);
-  const capas2 = await page.evaluate(() => LAYERS.length + MODALS.length).catch(() => -1), delante = /com\.pandaria\.fit/.test(await sh('dumpsys activity activities | grep -i "mResumedActivity\\|topResumedActivity"'));
-  dato(`atrás: capas ${capas} → ${capas2}`); if (capas > 0 && capas2 >= capas) mal('el botón atrás no cerró la pantalla abierta'); if (!delante) mal('el botón atrás sacó de la app con una pantalla abierta');
+  const capas2 = await page.evaluate(() => LAYERS.length + MODALS.length).catch(() => -1), foco = await sh('dumpsys window | grep -E "mCurrentFocus|mFocusedApp"'), delante = /com\.pandaria\.fit/.test(foco);
+  dato(`atrás: capas ${capas} → ${capas2}`); if (capas > 0 && capas2 >= capas) mal('el botón atrás no cerró la pantalla abierta'); if (!delante) mal('el botón atrás sacó de la app con una pantalla abierta (foco: ' + foco.replace(/\s+/g, ' ').slice(0, 140) + ')'); await foto('15-tras-atras');
   // pantalla girada
   await sh('settings put system accelerometer_rotation 0'); await sh('settings put system user_rotation 1'); await page.waitForTimeout(2000); await foto('20-horizontal');
   const ancho = await page.evaluate(() => [innerWidth, innerHeight, document.documentElement.scrollWidth]).catch(() => null); dato('horizontal: ' + JSON.stringify(ancho));
