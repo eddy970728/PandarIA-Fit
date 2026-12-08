@@ -8,6 +8,7 @@ struct Serie: Identifiable, Codable, Equatable {
     var hecha = false
     var i = -1                 // posición de la serie en el iPhone (para mandarle «serie hecha»)
     var calent = false         // serie de calentamiento
+    var d: Int? = nil          // 1.13 · descanso tras esta serie según el iPhone (0 = sin descanso, p. ej. superserie)
 }
 
 struct Ejercicio: Identifiable, Codable, Equatable {

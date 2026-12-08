@@ -149,7 +149,7 @@ struct NutriIPhone: Codable, Equatable {
 
 struct VivoIPhone: Decodable {
     struct E: Decodable { let id: String; let ex: String; let nombre: String; let descanso: Int; let porTiempo: Bool; let series: [S] }
-    struct S: Decodable { let i: Int; let kg: Double; let reps: Int; let hecha: Bool; let calent: Bool? }
+    struct S: Decodable { let i: Int; let kg: Double; let reps: Int; let hecha: Bool; let calent: Bool?; let d: Int? }
     struct D: Decodable { let fin: Double; let total: Int }
     let rid: String?
     let nombre: String?

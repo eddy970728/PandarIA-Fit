@@ -743,7 +743,7 @@ final class Tienda: ObservableObject {
         if let e = enCurso, !e.conIPhone { return }
         let rutina = Rutina(id: rid, nombre: v.nombre ?? "", minutos: 0, ultima: "", ejercicios: ejs.map { e in
             Ejercicio(id: e.id, ex: e.ex, nombre: e.nombre,
-                      series: e.series.map { Serie(kg: $0.kg, reps: $0.reps, hecha: $0.hecha, i: $0.i, calent: $0.calent ?? false) },
+                      series: e.series.map { Serie(kg: $0.kg, reps: $0.reps, hecha: $0.hecha, i: $0.i, calent: $0.calent ?? false, d: $0.d) },
                       descanso: e.descanso, porTiempo: e.porTiempo)
         })
         let desc = v.descanso.map { (Date(timeIntervalSince1970: $0.fin), $0.total) }

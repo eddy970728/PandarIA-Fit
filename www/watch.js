@@ -333,7 +333,7 @@
     return {fases: fasesGui(), rid: a.routineId, nombre: trS(a.name), inicio: a.start / 1000,
       ejercicios: a.items.filter(it => getEx(it.exId)).map(it => { const ex = getEx(it.exId), t = ex.mode === 't';
         return {id: it.uid, ex: ex.custom && ex.like ? ex.like : (ex.base || ex.id), nombre: trS(ex.n), descanso: +it.rest || 60, porTiempo: t,
-          series: it.sets.map((s, i) => ({i, kg: +(s.kg ?? s.sk ?? s.tk ?? 0) || 0, reps: t ? (+(s.time ?? s.st ?? s.tt ?? 0) || 0) : (+(s.reps ?? s.sr ?? s.tr ?? 0) || 0), hecha: !!s.done, calent: s.t === 'c'}))}; }),
+          series: it.sets.map((s, i) => ({i, kg: +(s.kg ?? s.sk ?? s.tk ?? 0) || 0, reps: t ? (+(s.time ?? s.st ?? s.tt ?? 0) || 0) : (+(s.reps ?? s.sr ?? s.tr ?? 0) || 0), hecha: !!s.done, calent: s.t === 'c', d: descansoTras(a, it, i)}))}; }),
       descanso: a.rest && a.rest.end > Date.now() ? {fin: a.rest.end / 1000, total: a.rest.total} : null};
   }
   let ultC = '', ultA = '', tC = null, tA = null, activoAntes = false, inicioAntes = 0, ptsAntes = 0, tC0 = 0, ivInicio = 0, ivPts = 0;
@@ -363,6 +363,10 @@
     window.__pfDesdeReloj = false; activoAntes = ahora;
   }
 
+  // 1.13 · descanso que el iPhone pondría tras esa serie (0 dentro de una superserie): el reloj lo usa si el iPhone tarda en contestar
+  function descansoTras(a, it, i){ try{ const k = a.items.indexOf(it), sig = a.items[k + 1];
+    if (it.superset && sig && sig.superset === it.superset) return 0; return Math.max(0, Math.round(restFor(it, i))); }catch(e){ return null; } }
+
   /* ---------- Órdenes del reloj ---------- */
   function orden(m){
     let o; try{ o = JSON.parse(m); }catch(e){ return; }
@@ -380,7 +384,14 @@
         // el tiempo que midió la cuenta atrás del reloj cuenta también en gratis (no es editar la serie)
         if (o.reps != null){ const ex = getEx(it.exId); if (ex.mode === 't') s.time = +o.reps; else if (prem()) s.reps = +o.reps; }
         if (a.timer && a.timer.uid === o.uid && a.timer.i === o.i) a.timer = null;
-        completeSet(o.uid, o.i, true); break;
+        completeSet(o.uid, o.i, true);
+        // 1.13 · si la orden llegó tarde (iPhone con la pantalla apagada), el descanso cuenta desde que se marcó en el reloj,
+        // igual que el que el reloj ya empezó por su cuenta
+        if (o.t && S.active && S.active.rest && S.active.rest.uid === o.uid && S.active.rest.i === +o.i){
+          const tarde = Date.now() - o.t * 1000;
+          if (tarde > 1500){ const r = S.active.rest; r.end -= tarde; r.start = (r.start || Date.now()) - tarde;
+            if (r.end <= Date.now()){ S.active.rest = null; try{ closeRestOv(); }catch(e){} } save(); refreshTop(); } }
+        break;
       case 'deshacer': if (s && s.done) A.wkCheck(o.uid + '|' + o.i); break;
       case 'corregir': if (s && prem()){ const ex = getEx(it.exId); if (o.kg != null && ex.mode === 'p') s.kg = +o.kg; if (o.reps != null){ if (ex.mode === 't') s.time = +o.reps; else s.reps = +o.reps; } save(); refreshTop(); } break;
       case 'anadirSerie': if (it && prem()) A.wkAddSet(o.uid); break;

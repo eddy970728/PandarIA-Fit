@@ -33,6 +33,11 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     var alTerminarLocal: ((String) -> Void)?   // sin iPhone: «guardar», «actualizar» o «descartar»
     private var forzado: Int?
     private var descansoIPhone: (Date, Int)?
+    // 1.13 · descanso que el reloj empieza solo si el iPhone tarda en contestar (con la pantalla del iPhone apagada su app
+    // puede tardar en recibir la serie): antes el reloj pasaba directo a la serie siguiente y el descanso solo aparecía al
+    // abrir el iPhone. En cuanto llega el descanso del iPhone, manda el del iPhone.
+    private var descansoLocal: (Date, Int)?
+    private var horaHecha = Date()
     private var ultimaHecha: (Int, Int)?
 
     var conIPhone: Bool { enviar != nil }
@@ -48,6 +53,9 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
 
     // Estado que manda el iPhone: series hechas y descanso
     func aplicar(_ r: Rutina, descanso: (Date, Int)?) {
+        // el iPhone ya procesó la última serie (la manda como hecha): manda su descanso, aunque sea ninguno
+        if descanso != nil { descansoLocal = nil }
+        else if let (e, s) = ultimaHecha, r.ejercicios.indices.contains(e), r.ejercicios[e].series.indices.contains(s), r.ejercicios[e].series[s].hecha { descansoLocal = nil }
         rutina = r
         descansoIPhone = descanso
         if case let .hecha(hasta) = fase, hasta > Date() { return }
@@ -57,7 +65,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     }
 
     private func colocar() {
-        if let (fin, total) = descansoIPhone, fin > Date() {
+        if let (fin, total) = descansoIPhone ?? descansoLocal, fin > Date() {
             if case .descanso = fase {} else { avisado = false }
             fase = .descanso(fin: fin, total: total)
             return
@@ -99,6 +107,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
         let s = serieActual
         rutina.ejercicios[ej].series[serie].hecha = true
         ultimaHecha = (ej, serie)
+        horaHecha = Date()
         WKInterfaceDevice.current().play(.success)
         if let enviar {
             var o: [String: Any] = ["c": "hecha", "uid": ejercicio.id, "i": s.i]
@@ -129,6 +138,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
         guard rutina.ejercicios.indices.contains(e), rutina.ejercicios[e].series.indices.contains(s) else { return }
         rutina.ejercicios[e].series[s].hecha = false
         ej = e; serie = s
+        descansoLocal = nil
         if let enviar { enviar(["c": "deshacer", "uid": rutina.ejercicios[e].id, "i": rutina.ejercicios[e].series[s].i]); descansoIPhone = nil }
         ultimaHecha = nil
         fase = .serie
@@ -205,6 +215,18 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     }
 
     // ---------- Descanso ----------
+    // Con iPhone: si su descanso no llegó al acabar los 5 s de «Deshacer», el reloj lo empieza solo, contando desde que
+    // marcaste la serie y con el descanso que el iPhone tiene para esa serie (0 en superseries)
+    private func descansoPropio() {
+        if let (fin, _) = descansoIPhone, fin > Date() { return }
+        guard let (e, s) = ultimaHecha, rutina.ejercicios.indices.contains(e), rutina.ejercicios[e].series.indices.contains(s),
+              primeraPendiente() != nil else { return }
+        let t = rutina.ejercicios[e].series[s].d ?? rutina.ejercicios[e].descanso
+        guard t > 0 else { return }
+        let fin = horaHecha.addingTimeInterval(TimeInterval(t))
+        if fin > Date() { descansoLocal = (fin, t); avisado = false }
+    }
+
     func empezarDescanso() {
         guard siguiente() != nil else { fase = .fin; return }
         let t = ejercicio.descanso
@@ -214,11 +236,13 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
 
     func masTreinta() {
         if case let .descanso(fin, total) = fase { fase = .descanso(fin: fin.addingTimeInterval(30), total: total + 30); avisado = false
-            if let d = descansoIPhone { descansoIPhone = (d.0.addingTimeInterval(30), d.1 + 30) } }
+            if let d = descansoIPhone { descansoIPhone = (d.0.addingTimeInterval(30), d.1 + 30) }
+            if let d = descansoLocal { descansoLocal = (d.0.addingTimeInterval(30), d.1 + 30) } }
         enviar?(["c": "mas30"])
     }
 
     func saltarDescanso() {
+        descansoLocal = nil
         if let enviar { enviar(["c": "saltarDescanso"]); descansoIPhone = nil; colocar(); return }
         avanzar()
     }
@@ -270,7 +294,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
         if let b = borrando, ahora >= b.hasta { confirmarBorrado() }
         switch fase {
         case let .hecha(hasta) where ahora >= hasta:
-            if conIPhone { colocar() } else { empezarDescanso() }
+            if conIPhone { descansoPropio(); colocar() } else { empezarDescanso() }
         case let .crono(fin, _):
             let queda = Int(fin.timeIntervalSince(ahora).rounded(.up))
             if queda <= 3, queda > 0, queda != ultimoTic { ultimoTic = queda; WKInterfaceDevice.current().play(.click) }
@@ -279,7 +303,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
             let queda = fin.timeIntervalSince(ahora)
             if avisoAntes, !avisado, queda <= 10, queda > 9 { avisado = true; WKInterfaceDevice.current().play(.directionDown) }
             if queda <= 0 {
-                if conIPhone { descansoIPhone = nil; WKInterfaceDevice.current().play(.notification); colocar() } else { avanzar() }
+                if conIPhone { descansoIPhone = nil; descansoLocal = nil; WKInterfaceDevice.current().play(.notification); colocar() } else { avanzar() }
             }
         default:
             break

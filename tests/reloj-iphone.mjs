@@ -293,6 +293,23 @@ for (const l of ['en', 'pt']){ const {w, R, errs} = await app('ios', {lang: l});
   ok('Android: no usa el complemento del reloj', !R.usado && !R.ctx.length);
   ok('Android: sin errores', !errs.length, errs.join(' | ')); }
 
+// 5b) 1.13 · serie marcada en el reloj con el iPhone dormido: el descanso de cada serie viaja al reloj y, si la orden llega tarde,
+// el descanso del iPhone cuenta desde que se marcó en el reloj (antes el reloj pasaba a la serie siguiente sin descanso)
+{ const {w, R, errs, ord, ult} = await app('ios', {premium: true});
+  const rid = w.eval('S.routines[0].id'); w.eval(`A.startWorkout('${rid}')`); await espera(500);
+  let v = ult(); const e0 = v.ejercicios.find(e => e.series.filter(s => !s.calent).length >= 2), s0 = e0.series.find(s => !s.calent);
+  const plan = w.eval(`restFor(S.active.items.find(x=>x.uid==='${e0.id}'), ${s0.i})`);
+  ok('Cada serie lleva su descanso para el reloj (d)', v.ejercicios.every(e => e.series.every(s => typeof s.d === 'number')) && s0.d === plan, JSON.stringify(s0) + ' plan ' + plan);
+  w.eval(`(()=>{ const it=S.active.items[0], sig=S.active.items[1]; if (sig){ it.superset='g1'; sig.superset='g1'; } save(); refreshTop(); })()`); await espera(400);
+  v = ult(); ok('Dentro de una superserie el descanso para el reloj es 0', v.ejercicios[0].series.every(s => s.d === 0), JSON.stringify(v.ejercicios[0].series.map(s => s.d)));
+  w.eval(`S.active.items.forEach(it=>delete it.superset); save(); refreshTop();`); await espera(400);
+  const t0 = Date.now() / 1000 - 40; await ord({c: 'hecha', uid: e0.id, i: s0.i, t: t0});
+  v = ult(); const queda = v.descanso ? v.descanso.fin - Date.now() / 1000 : null;
+  ok('Orden «hecha» que llega 40 s tarde: el descanso cuenta desde que se marcó en el reloj', plan > 45 && v.descanso && Math.abs(queda - (plan - 40)) < 3, `plan ${plan} · queda ${queda}`);
+  const s1 = e0.series.filter(s => !s.calent)[1]; await ord({c: 'hecha', uid: e0.id, i: s1.i, t: Date.now() / 1000 - plan - 60});
+  ok('Si llega más tarde que todo el descanso, no queda descanso en el iPhone', ult().descanso === null, JSON.stringify(ult().descanso));
+  ok('Sin errores', !errs.length, errs.join(' | ')); }
+
 // 6) Complemento nativo
 const sw = leer('plugins/pandaria-watch/ios/Sources/PFWatchPlugin/PFWatchPlugin.swift'), pk = JSON.parse(leer('package.json'));
 ok('Complemento: WatchConnectivity + abrir el reloj con HealthKit', /WCSession/.test(sw) && /startWatchApp/.test(sw) && /@objc\(PFWatchPlugin\)/.test(sw));
