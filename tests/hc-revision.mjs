@@ -34,21 +34,22 @@ const ok = (n, c, info) => { res.push(`${c ? 'OK ' : 'MAL'} ${n}${info ? ' · ' 
 const modal = w => { const m = w.document.querySelector('.modal'); return m ? m.textContent.replace(/\s+/g, ' ').trim() : ''; };
 const pulsa = async (w, sel) => { const b = w.document.querySelector(sel); if (!b) return false; b.dispatchEvent(new w.MouseEvent('click', {bubbles: true})); await espera(300); return true; };
 
-for (const [lang, claves] of [['es', ['Pasos', 'Peso', 'Frecuencia cardíaca', 'en reposo', 'Sueño', 'RMSSD', 'GUARDA', 'publicidad']],
-                              ['en', ['Steps', 'Weight', 'Heart rate', 'Resting heart rate', 'Sleep', 'RMSSD', 'SAVES', 'advertising']],
-                              ['pt', ['Passos', 'Peso', 'Frequência cardíaca', 'em repouso', 'Sono', 'RMSSD', 'SALVA', 'publicidade']]]){
+// 1.13.1: + entrenos (leer los de otras apps y guardar los de PandarIA como sesión de ejercicio)
+for (const [lang, claves] of [['es', ['Pasos', 'Peso', 'Frecuencia cardíaca', 'en reposo', 'Sueño', 'RMSSD', 'Entrenos (sesiones de ejercicio)', 'GUARDA', 'sesión de ejercicio', 'publicidad']],
+                              ['en', ['Steps', 'Weight', 'Heart rate', 'Resting heart rate', 'Sleep', 'RMSSD', 'Workouts (exercise sessions)', 'SAVES', 'exercise session', 'advertising']],
+                              ['pt', ['Passos', 'Peso', 'Frequência cardíaca', 'em repouso', 'Sono', 'RMSSD', 'Treinos (sessões de exercício)', 'SALVA', 'sessão de exercício', 'publicidade']]]){
   const {w, H, errs} = await app(lang);
   w.eval('A.hcConnect()'); await espera(300);
   const t = modal(w);
   ok(`${lang}: el aviso sale antes del permiso del sistema`, t && H.pedidos.length === 0, t.slice(0, 60));
   const falta = claves.filter(k => !t.includes(k));
-  ok(`${lang}: el aviso nombra los 6 datos, lo que guarda y que no hay publicidad`, !falta.length, falta.join(', '));
+  ok(`${lang}: el aviso nombra los 7 datos (con los entrenos), lo que guarda y que no hay publicidad`, !falta.length, falta.join(', '));
   ok(`${lang}: sin texto cortado con «…»`, !/…/.test(t));
   await pulsa(w, '.modal [data-a="closeModal"]');
   ok(`${lang}: «Ahora no» no pide permisos`, H.pedidos.length === 0 && w.eval('MODALS.length') === 0, 'pedidos=' + H.pedidos.length);   // 1.13: la ventana se cierra con animación; cuenta la lista, no el dibujo
   w.eval('A.hcConnect()'); await espera(300); await pulsa(w, '.modal [data-a="cbm"]'); await espera(500);
   const p = H.pedidos[0] || {};
-  ok(`${lang}: «Continuar» pide los 6 de lectura y los 4 de escritura`, (p.read || []).length === 6 && (p.write || []).length === 4, JSON.stringify(p));
+  ok(`${lang}: «Continuar» pide los 6 de lectura, los entrenos y los 4 de escritura`, (p.read || []).length === 7 && (p.read || []).includes('workouts') && (p.write || []).length === 4, JSON.stringify(p));
   ok(`${lang}: sin errores`, !errs.length, errs.join(' | '));
 }
 // Panel con datos parciales: explica los «—»; con todo, no

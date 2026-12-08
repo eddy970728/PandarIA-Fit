@@ -206,7 +206,7 @@ jobs:
       - name: Compilar la APK de depuración
         run: |
           set +e; mkdir -p out
-          ( npm install && node scripts/parche-compras.mjs \
+          ( npm install && node scripts/parche-compras.mjs && node scripts/parche-health.mjs \
             && sed -i 's#</body>#<script src="native.js"></script><script src="premium.js"></script></body>#' www/index.html \
             && npx cap add android && npx @capacitor/assets generate --android --iconBackgroundColor '#12151a' --iconBackgroundColorDark '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a' \
             && npx cap sync android && node scripts/android-extra.mjs \

@@ -53,6 +53,9 @@ jobs:
       - name: Parche del plugin de compras (respetar la prueba gratis elegida)
         run: node scripts/parche-compras.mjs
 
+      - name: Parche del plugin de Health Connect (guardar entrenos como sesión de ejercicio, 1.13.1)
+        run: node scripts/parche-health.mjs
+
       - name: Leer la version de la app
         run: |
           VER=$(grep -oP "const APP_VERSION='\K[^']+" www/index.html)
@@ -123,13 +126,13 @@ jobs:
           $BT/aapt2 dump permissions PandarIA-Fit.apk | grep -o "android[.a-z]*\.permission[.a-z]*\.[A-Z0-9_]*" | sort -u > permisos.txt
           echo "Permisos de la app:"; cat permisos.txt
           MAL=$(grep -E "REQUEST_INSTALL_PACKAGES|QUERY_ALL_PACKAGES|USE_EXACT_ALARM|AD_ID|ADSERVICES|permission\.CAMERA" permisos.txt || true)
-          SALUD_OK="READ_STEPS READ_WEIGHT READ_HEART_RATE READ_RESTING_HEART_RATE READ_SLEEP READ_HEART_RATE_VARIABILITY WRITE_WEIGHT WRITE_ACTIVE_CALORIES_BURNED WRITE_NUTRITION WRITE_HYDRATION"
+          SALUD_OK="READ_STEPS READ_WEIGHT READ_HEART_RATE READ_RESTING_HEART_RATE READ_SLEEP READ_HEART_RATE_VARIABILITY READ_EXERCISE WRITE_EXERCISE WRITE_WEIGHT WRITE_ACTIVE_CALORIES_BURNED WRITE_NUTRITION WRITE_HYDRATION"
           for p in $(grep "permission.health." permisos.txt | sed 's/.*permission\.health\.//'); do
             echo " $SALUD_OK " | grep -q " $p " || MAL="$MAL android.permission.health.$p"
           done
           N=$(grep -c "permission.health." permisos.txt || true)
-          if [ -n "$MAL" ] || [ "$N" != "10" ]; then echo "ERROR: permisos que no deben estar: $MAL (salud: $N de 10)"; exit 1; fi
-          echo "Permisos correctos: 10 de salud y ninguno prohibido"
+          if [ -n "$MAL" ] || [ "$N" != "12" ]; then echo "ERROR: permisos que no deben estar: $MAL (salud: $N de 12)"; exit 1; fi
+          echo "Permisos correctos: 12 de salud (1.13.1: + leer y guardar entrenos) y ninguno prohibido"
           node scripts/control-permisos.mjs permisos.txt
 
       - name: Control de funciones de hardware (ninguna obligatoria, para que Play no excluya dispositivos)

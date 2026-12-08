@@ -78,7 +78,8 @@ for (const [rel, content] of Object.entries(FILES)) {
 // 3) Manifiesto
 const mf = `${APP}/AndroidManifest.xml`;
 let m = readFileSync(mf, 'utf8');
-const perms = ['FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_SPECIAL_USE', 'WAKE_LOCK', 'VIBRATE', 'POST_NOTIFICATIONS'];
+// 1.13.1: health.WRITE_EXERCISE (guardar los entrenos de PandarIA como sesión de ejercicio); el complemento solo declara el de leer
+const perms = ['FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_SPECIAL_USE', 'WAKE_LOCK', 'VIBRATE', 'POST_NOTIFICATIONS', 'health.WRITE_EXERCISE'];
 for (const p of perms) {
   if (!m.includes(`android.permission.${p}"`)) m = m.replace('</manifest>', `    <uses-permission android:name="android.permission.${p}" />\n</manifest>`);
 }
@@ -105,9 +106,11 @@ m = m.replace('</application>', `
         <receiver android:name=".WidgetActionReceiver" android:exported="false" />${widget('WidgetToday', 'today')}${widget('WidgetFast', 'fast')}${widget('WidgetWater', 'water')}${widget('WidgetStreak', 'streak')}${widget('WidgetCheckin', 'checkin')}${widget('WidgetDia', 'dia')}${widget('WidgetKcal', 'kcal')}
     </application>`);
 // Health Connect: el complemento declara 47 permisos de salud; Google Play rechaza los que la app no usa.
-// Se quitan todos menos los 10 que usa PandarIA (native.js: HC_READ y HC_WRITE). 1.3: + sueño y variabilidad del pulso.
+// Se quitan todos menos los 12 que usa PandarIA (native.js: HC_READ, HC_WRITE y los entrenos). 1.3: + sueño y variabilidad del pulso.
+// 1.13.1: + leer entrenos (Samsung Health, Strava… entran en Mi historial) y guardar los de PandarIA como sesión de ejercicio
+// (scripts/parche-health.mjs). Hay que declararlos en Play Console (claude/health-connect-justificacion.md).
 const HC_USA = ['READ_STEPS', 'READ_WEIGHT', 'READ_HEART_RATE', 'READ_RESTING_HEART_RATE', 'READ_SLEEP', 'READ_HEART_RATE_VARIABILITY',
-  'WRITE_WEIGHT', 'WRITE_ACTIVE_CALORIES_BURNED', 'WRITE_NUTRITION', 'WRITE_HYDRATION'];
+  'READ_EXERCISE', 'WRITE_EXERCISE', 'WRITE_WEIGHT', 'WRITE_ACTIVE_CALORIES_BURNED', 'WRITE_NUTRITION', 'WRITE_HYDRATION'];
 const HC_TIPOS = ['STEPS', 'DISTANCE', 'ACTIVE_CALORIES_BURNED', 'HEART_RATE', 'WEIGHT', 'SLEEP', 'RESPIRATORY_RATE',
   'OXYGEN_SATURATION', 'RESTING_HEART_RATE', 'HEART_RATE_VARIABILITY', 'VO2_MAX', 'BLOOD_PRESSURE', 'BLOOD_GLUCOSE',
   'BODY_TEMPERATURE', 'HEIGHT', 'FLOORS_CLIMBED', 'BODY_FAT', 'BASAL_BODY_TEMPERATURE', 'BASAL_METABOLIC_RATE',

@@ -28,7 +28,12 @@ for (const [a, b] of [
   ['Steps, weight and heart rate from Samsung Health', 'Steps, weight and heart rate from your iPhone or Apple Watch'],
   // 1.9.5: portugués (PT_DATA)
   ['do Samsung Health ou de outros apps', 'do iPhone, do Apple Watch ou de outros apps'],
-  ['Passos, peso e frequência cardíaca do Samsung Health', 'Passos, peso e frequência cardíaca do iPhone ou do Apple Watch']
+  ['Passos, peso e frequência cardíaca do Samsung Health', 'Passos, peso e frequência cardíaca do iPhone ou do Apple Watch'],
+  // 1.13.1: entrenos de Health Connect (solo Android; en iPhone estos textos no se ven, pero no puede quedar el nombre)
+  ["'com.sec.android.app.shealth':'Samsung Health', ", ''],
+  ['o Samsung Health, o Strava', 'o Strava'],
+  ['do Samsung Health, do Strava', 'do Strava'],
+  ['Samsung Health, ', '']
 ]){ const n = (idx.includes(a) ? 1 : 0) + (nat.includes(a) ? 1 : 0); if (!n) fallo('no se encontró «' + a + '»'); idx = idx.split(a).join(b); nat = nat.split(a).join(b); }
 // 1.10: en iPhone, Google solo guarda la copia en Drive (no es una cuenta de la app): así no se confunde con un inicio de sesión
 // y no hace falta «Iniciar sesión con Apple» (norma 4.8 de la App Store).

@@ -446,9 +446,14 @@ if (fs.existsSync(COPIA07)) {
   const nat = fs.readFileSync(path.join(DIR, '..', 'www', 'native.js'), 'utf8'), ext = fs.readFileSync(path.join(DIR, '..', 'scripts', 'android-extra.mjs'), 'utf8');
   const lista = re => (nat.match(re) || ['', ''])[1].match(/'([a-zA-Z]+)'/g).map(x => x.slice(1, -1));
   const TIPO = { steps: 'STEPS', weight: 'WEIGHT', heartRate: 'HEART_RATE', restingHeartRate: 'RESTING_HEART_RATE', sleep: 'SLEEP', heartRateVariability: 'HEART_RATE_VARIABILITY', calories: 'ACTIVE_CALORIES_BURNED', dietaryEnergyConsumed: 'NUTRITION', dietaryWater: 'HYDRATION' };
-  const usa = [...lista(/HC_READ = \[([^\]]*)\]/).map(t => 'READ_' + TIPO[t]), ...lista(/HC_WRITE = \[([^\]]*)\]/).map(t => 'WRITE_' + TIPO[t])].sort();
+  // 1.13.1: «workouts» (en HC_READ_WK, para iPhone y Android) pide leer y guardar sesiones de ejercicio (scripts/parche-health.mjs)
+  const wkAndroid = /const HC_READ_WK = \[\.\.\.HC_READ, 'workouts'\];/.test(nat);
+  const usa = [...lista(/HC_READ = \[([^\]]*)\]/).map(t => 'READ_' + TIPO[t]), ...lista(/HC_WRITE = \[([^\]]*)\]/).map(t => 'WRITE_' + TIPO[t]), ...(wkAndroid ? ['READ_EXERCISE', 'WRITE_EXERCISE'] : [])].sort();
   const deja = ((ext.match(/HC_USA = \[([^\]]*)\]/) || ['', ''])[1].match(/'([A-Z_]+)'/g) || []).map(x => x.slice(1, -1)).sort();
-  comprobar('Health Connect: el manifiesto deja solo los 10 permisos que usa la app', usa.length === 10 && JSON.stringify(usa) === JSON.stringify(deja), `usa ${usa.join(',')} · deja ${deja.join(',')}`);
+  comprobar('Health Connect: el manifiesto deja solo los 12 permisos que usa la app (1.13.1: + leer y guardar entrenos)', usa.length === 12 && JSON.stringify(usa) === JSON.stringify(deja), `usa ${usa.join(',')} · deja ${deja.join(',')}`);
+  const par = fs.readFileSync(path.join(DIR, '..', 'scripts', 'parche-health.mjs'), 'utf8'), wf = fs.readFileSync(path.join(DIR, '..', '.github', 'workflows', 'android.yml'), 'utf8');
+  comprobar('1.13.1: el parche de Health Connect añade guardar entrenos y se aplica al compilar Android, y el manifiesto declara WRITE_EXERCISE',
+    /getWritePermission\(ExerciseSessionRecord::class\)/.test(par) && /fun saveWorkout\(call: PluginCall\)/.test(par) && /recordingMethod/.test(par) && /node scripts\/parche-health\.mjs/.test(wf) && /'health\.WRITE_EXERCISE'/.test(ext) && /READ_EXERCISE WRITE_EXERCISE/.test(wf) && /"\$N" != "12"/.test(wf));
 }
 
 /* ---------- 1.1: base sólida (Google Play, seguridad, fotos, Premium sin conexión, legibilidad) ---------- */

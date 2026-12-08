@@ -76,11 +76,50 @@ const WKS = [
   w.eval(`S.sessions.push({id:'p1',routineId:'r1',routineName:'Pierna',start:${H(5) + 120000},end:${H(5) + 48 * 60000},intensity:7,items:[],prs:[],vol:0}); window.PF_wk.hcWorkouts(Date.now())`); await espera(500);
   const S = JSON.parse(w.eval(`JSON.stringify(S.sessions)`));
   ok('Si coincide con un entreno de PandarIA no se duplica y se le añaden las calorías del reloj', S.length === 1 && S[0].hk && S[0].hk.kcal === 500, JSON.stringify(S).slice(0, 200)); }
-// 6) Android: no se pide el permiso de entrenos (pide otra declaración en Play)
-{ const {w, P} = await app('android', WKS, {on: true, perm13: true});
-  w.eval(`A.hcPerm13 && A.hcPerm13()`); await espera(300);
-  const b = w.document.querySelector('.modal .btn.pri'); if (b){ b.dispatchEvent(new w.MouseEvent('click', {bubbles: true})); await espera(400); }
-  ok('Android: nunca pide «workouts» ni muestra el aviso de entrenos', !P.pedidos.some(o => o.read.includes('workouts')) && !w.document.querySelector('[data-a="hcWkActivar"]'), JSON.stringify(P.pedidos)); }
+// 6) 1.13.1 · Android: entrenos de Health Connect (Samsung Health, Strava…), con el aviso destacado antes del permiso
+const wa = (tipo, hIni, min, pkg, extra) => Object.assign({workoutType: tipo, startDate: iso(H(hIni)), endDate: iso(H(hIni) + min * 60000), duration: min * 60, sourceName: pkg, sourceId: pkg, platformId: 'hc-' + tipo + '-' + hIni + '-' + pkg, metadata: {recordingMethod: '1'}}, extra || {});
+const WKA = [
+  wa('running', 24, 45, 'com.sec.android.app.shealth', {sourceName: 'samsung SM-R960'}),   // Samsung Health desde el reloj: entra, como «Samsung Health»
+  wa('running', 24, 44, 'com.strava'),                                                       // la misma carrera desde Strava: no se duplica
+  wa('strengthTraining', 50, 40, 'com.pandaria.fit'),                                        // la que guardó PandarIA: fuera
+  wa('yoga', 70, 30, 'com.google.android.apps.fitness'),                                      // Google Fit: entra
+  wa('biking', 100, 60, 'com.sec.android.app.shealth', {workoutType: 'cycling', metadata: {recordingMethod: '3'}}),   // escrito a mano: entra, sin puntos
+];
+{ const {w, P, errs} = await app('android', WKA, {on: true, perm13: true});
+  // Health Connect dice qué permisos dio: aquí, el de entrenos sí
+  w.Capacitor.Plugins.Health.requestAuthorization = async o => { P.pedidos.push(o); return {readAuthorized: [...o.read], readDenied: [], writeAuthorized: [...o.write], writeDenied: []}; };
+  w.eval(`A.hcMenu ? A.hcMenu() : openLayer('hcMenu')`); await espera(200);
+  const txt = w.document.body.textContent;
+  ok('Android: el panel ofrece activar los entrenos de Samsung Health, Strava…', /tus entrenos de Samsung Health, Strava u otras apps/.test(txt) && !!w.document.querySelector('[data-a="hcWkActivar"]'), txt.slice(0, 160));
+  w.eval(`A.hcWkActivar()`); await espera(300);
+  const aviso = (w.document.querySelector('.modal') || {}).textContent || '';
+  ok('Android: antes del permiso sale el aviso destacado, con los entrenos (leer) y la sesión de ejercicio (guardar)', /Datos de salud que usará PandarIA Fit/.test(aviso) && /Entrenos \(sesiones de ejercicio\)/.test(aviso) && /cada entreno como sesión de ejercicio/.test(aviso) && !P.pedidos.length, aviso.slice(0, 200));
+  w.document.querySelector('.modal .btn.pri').dispatchEvent(new w.MouseEvent('click', {bubbles: true})); await espera(700);
+  ok('Android: tras «Continuar» pide «workouts» (leer y guardar entrenos) junto al resto', P.pedidos.some(o => o.read.includes('workouts') && o.read.includes('sleep')), JSON.stringify(P.pedidos));
+  const m = (w.document.querySelector('.modal') || {}).textContent || '';
+  ok('Android: pregunta por los de los últimos 30 días, con el nombre de cada app', /Tus entrenos de Health Connect/.test(m) && /Encontramos 3 entrenos/.test(m) && /Samsung Health/.test(m) && /Google Fit/.test(m) && !/com\.sec/.test(m), m.slice(0, 260));
+  w.document.querySelector('.modal .btn.pri').dispatchEvent(new w.MouseEvent('click', {bubbles: true})); await espera(800);
+  const S = JSON.parse(w.eval(`JSON.stringify(S.sessions)`));
+  ok('Android: entran 3 (carrera de Samsung Health, yoga de Google Fit y bici a mano); ni el duplicado de Strava ni el de PandarIA', S.length === 3 && S.some(x => x.routineName === 'Correr · Samsung Health') && S.some(x => /Google Fit/.test(x.routineName)), JSON.stringify(S.map(x => x.routineName)));
+  ok('Android: la bici escrita a mano en Health Connect queda marcada como manual (sin puntos de Mi PandarIA)', S.some(x => x.ext.tipo === 'cycling' && x.ext.manual) && S.filter(x => x.ext.manual).length === 1);
+  w.eval(`window.PF_wk.hcWorkouts(Date.now())`); await espera(500);
+  ok('Android: al volver a sincronizar no se repite ninguno', JSON.parse(w.eval(`S.sessions.length`)) === 3);
+  // guardar un entreno de PandarIA (Premium) como sesión de ejercicio + calorías
+  const G = JSON.parse(await w.eval(`(async()=>{ const g=[], c=[]; const H=Capacitor.Plugins.Health; H.saveWorkout=async o=>{g.push(o);return {guardado:true};}; H.saveSample=async o=>{c.push(o);};
+    window.isPremium=()=>true; PF_guardarEnSalud({id:'s9',routineId:'r1',routineName:'Pierna',start:${H(3)},end:${H(3) + 50 * 60000},intensity:7,items:[],prs:[],vol:0});
+    await new Promise(r=>setTimeout(r,50)); return JSON.stringify({g,c}); })()`));
+  ok('Android con Premium: el entreno de PandarIA se guarda como sesión de ejercicio (fuerza, con su nombre e id) y sus calorías aparte', G.g.length === 1 && G.g[0].workoutType === 'strengthTraining' && G.g[0].title === 'Pierna' && G.g[0].id === 's9' && G.c.length === 1 && G.c[0].dataType === 'calories', JSON.stringify(G));
+  ok('Sin errores (Android)', !errs.length, errs.join(' | ')); }
+// 6b) Android: si no da el permiso de entrenos, no se activa ni se pregunta nada, y los entrenos siguen yendo como calorías
+{ const {w, P} = await app('android', WKA, {on: true, perm13: true});
+  w.Capacitor.Plugins.Health.requestAuthorization = async o => { P.pedidos.push(o); return {readAuthorized: o.read.filter(x => x !== 'workouts'), readDenied: ['workouts'], writeAuthorized: [...o.write], writeDenied: []}; };
+  w.eval(`A.hcWkActivar()`); await espera(300);
+  w.document.querySelector('.modal .btn.pri').dispatchEvent(new w.MouseEvent('click', {bubbles: true})); await espera(600);
+  ok('Android sin permiso de entrenos: no lo da por activado ni pregunta por los 30 días', !JSON.parse(w.eval('S.settings.hc.wkPerm')) && !/Encontramos/.test((w.document.querySelector('.modal') || {}).textContent || ''));
+  const G = JSON.parse(await w.eval(`(async()=>{ const g=[], c=[]; const H=Capacitor.Plugins.Health; H.saveWorkout=async o=>{g.push(o);return {guardado:true};}; H.saveSample=async o=>{c.push(o);};
+    window.isPremium=()=>true; PF_guardarEnSalud({id:'s8',routineId:'r1',routineName:'Pierna',start:${H(3)},end:${H(3) + 50 * 60000},intensity:7,items:[],prs:[],vol:0});
+    await new Promise(r=>setTimeout(r,50)); return JSON.stringify({g,c}); })()`));
+  ok('…y el entreno de PandarIA se guarda solo como calorías activas, como antes', G.g.length === 0 && G.c.length === 1, JSON.stringify(G)); }
 
 // 7) 1.13 · El fallo de Eddy: si la pantalla se redibuja con el aviso abierto, «Añadirlos» se perdía y no entraba ningún entreno nuevo
 { const L = [wk('running', 72, 40, 'Apple Watch de Eddy')];
