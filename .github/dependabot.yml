@@ -1,0 +1,12 @@
+# Avisos y propuestas de actualización de seguridad (Dependabot). Las propuestas llegan como «pull requests»
+# que no se aplican solas: se revisan y se aceptan a mano. Ninguna revisión de GitHub se ejecuta con ellas.
+version: 2
+updates:
+  - package-ecosystem: github-actions   # las herramientas fijadas en los flujos (.github/workflows)
+    directory: /
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 3
+  - package-ecosystem: npm               # librerías de la app (Capacitor y plugins)
+    directory: /
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 3
