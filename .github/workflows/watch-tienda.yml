@@ -71,7 +71,8 @@ jobs:
           # Capturas para la App Store: Premium, reloj de 46 mm (416×496), en español, inglés y portugués
           xcrun simctl status_bar "$W" override --time "9:41" >/dev/null 2>&1 || true
           for L in es en pt; do
-            A=""; [ "$L" = "en" ] && A="-en"; [ "$L" = "pt" ] && A="-pt"
+            # región de cada ficha (separadores de números): es-MX 1.25 L, en-US 1.25 L, pt-BR 1,25 L y 1.240 kcal
+            A="-AppleLocale es_MX"; [ "$L" = "en" ] && A="-en -AppleLocale en_US"; [ "$L" = "pt" ] && A="-pt -AppleLocale pt_BR"
             foto tienda-$L-1-inicio -demo -premium $A
             foto tienda-$L-2-serie -demo -premium -empezar -zona $A
             foto tienda-$L-3-descanso -demo -premium -empezar -descanso $A
