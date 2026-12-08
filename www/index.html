@@ -2004,12 +2004,17 @@ function suggestSet(routine, item, idx){
     const KP=kb('regreso.pausa'), PD=(+(S.profile||{}).age||0)>=KP.edadMayor?KP.diasMayor:KP.dias; if (days>=PD[0]){ const f=days>=PD[2]?KP.f[2]:days>=PD[1]?KP.f[1]:KP.f[0]; kg=roundTo(kg*f,incFor(ex)); if (+ref.kg>0 && kg>+ref.kg) kg=+ref.kg; /* auditoría 3: con pesos muy ligeros el redondeo no puede subir tras una pausa */ res.why=`Volviste tras ${Math.round(days)} días: ajustamos el peso`; }
     const AJ=wkAjuste(routine);
     if (AJ && !deloadActive() && ph!=='descarga'){ kg=roundTo(kg*AJ.f,incFor(ex)); res.why=AJ.why; }
-    if (dolorRojo(item.exId)){ kg=roundTo(kg*kb('dolor.semaforo').baja,incFor(ex)); res.why=tx('Te dolía: −25 % de carga','It hurt: −25 % load',{pt:'Doía: −25 % de carga'}); }
+    // auditoría 4: con dolor rojo, −25 % sobre el peso de la última vez (sin progresar), redondeando hacia abajo: con mancuernas
+    // ligeras el redondeo normal podía dejarlo igual o subirlo (2 → 4 kg)
+    const dolorR=dolorRojo(item.exId);
+    if (dolorR){ const st=incFor(ex), t=(+ref.kg||kg)*kb('dolor.semaforo').baja; kg=Math.floor(t/st+1e-6)*st; if (kg<st) kg=Math.min(+ref.kg||st, st); res.why=tx('Te dolía: −25 % de carga','It hurt: −25 % load',{pt:'Doía: −25 % de carga'}); }
     if (deloadActive()){ kg=roundTo(kg*kb('descarga').f,incFor(ex)); res.why='Semana de descarga: más liviano'; }
     else if (ph==='descarga'){ kg=roundTo(kg*kb('descarga').f,incFor(ex)); res.why='Semana de descarga del bloque: más liviano'; }
     // 1.8: los ajustes que bajan el peso se multiplican; nunca más de un 40 % de una vez
-    if (base0>0 && kg<base0*kb('carga.tope').min) kg=roundTo(base0*kb('carga.tope').min,incFor(ex));
+    if (base0>0 && kg<base0*kb('carga.tope').min && !dolorR) kg=roundTo(base0*kb('carga.tope').min,incFor(ex));
     else if (ph==='intensidad') res.why+=' · bloque de intensidad (menos reps, más peso)';
+    // auditoría 4: tras una pausa larga o con dolor, nunca más que la última vez (en libras, el peso más pequeño de la escala podía subirlo: 2 kg → 5 lb)
+    if ((days>=PD[0] || dolorR) && +ref.kg>0 && kg>+ref.kg) kg=+ref.kg;
     res.kg=kg||null; res.reps=reps;
   } else if (ex.mode==='r'){
     let reps=+ref.reps||range[0];
@@ -9393,6 +9398,8 @@ function riesgoCard(){ const r=riesgoPeso(); if (!r) return ''; const hab=habito
     tx('Si comer te genera angustia o culpa, pedir ayuda es un buen paso.','If eating makes you anxious or guilty, asking for help is a good step.'));
   else if (r.nivel===1) partes.push(hab?tx('Tu peso está por debajo de lo saludable.','Your weight is below a healthy range.'):tx(`Tu índice de masa corporal (${imc}) está por debajo de 18,5, lo que se considera bajo peso.`,`Your body mass index (${imc}) is below 18.5, which is considered underweight.`,{pt:`Seu índice de massa corporal (${imc}) está abaixo de 18,5, o que é considerado baixo peso.`}),
     tx('PandarIA no te propone déficit ni ayuno: te muestra tu mantenimiento.','PandarIA does not suggest a deficit or fasting: it shows your maintenance.'));
+  // auditoría 4: con bajo peso y además bajando rápido (1 % por semana durante 3 semanas) el aviso lo dice; antes esta tarjeta tapaba el de pérdida rápida
+  { const tr=weightTrend(), KD=kb('nut.deficit'); if (r.rapido && tr && tr.span>=(KD.rapidoDias||21) && tr.pct<-KD.ritmo.rapido*100) partes.push(hab?tx('Además, tu peso está bajando deprisa: coméntalo pronto con un profesional.','Also, your weight is dropping fast: talk to a professional soon.',{pt:'Além disso, seu peso está caindo rápido: fale logo com um profissional.'}):tx(`Además, estás bajando un ${fmtNum(-tr.pct)} % de tu peso por semana: con bajo peso, coméntalo pronto con un profesional.`,`Also, you are losing ${fmtNum(-tr.pct)} % of your weight a week: with a low weight, talk to a professional soon.`,{pt:`Além disso, você está perdendo ${fmtNum(-tr.pct)} % do seu peso por semana: com baixo peso, fale logo com um profissional.`})); }
   if (r.poco) partes.push(hab?tx('Estos días comes muy poco para lo que tu cuerpo necesita.','These days you are eating very little for what your body needs.'):tx(`En tus últimos ${r.dias} días con diario comiste de media ${fmtK(r.ingesta)}, menos de lo que tu cuerpo gasta en reposo (${fmtK(r.bmr)}).`,`Over your last ${r.dias} days with a diary you ate ${fmtK(r.ingesta)} on average, less than your body burns at rest (${fmtK(r.bmr)}).`,{pt:`Nos seus últimos ${r.dias} dias com diário você comeu em média ${fmtK(r.ingesta)}, menos do que seu corpo gasta em repouso (${fmtK(r.bmr)}).`}),
     tx('Comer tan poco seguido cuesta músculo, energía y salud.','Eating this little for long costs muscle, energy and health.'));
   return `<div class="card row" style="align-items:flex-start;gap:12px;border:1px solid var(--bad)"><span style="color:var(--bad)">${I('alert',22)}</span><div class="grow sm" style="line-height:1.45">${partes.map(esc).join(' ')}${kbLink('seguridad.peso_bajo')}</div></div>`; }

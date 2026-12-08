@@ -91,6 +91,18 @@ const calc = a => JSON.parse(a.ev(`JSON.stringify(calcNutrition())`));
     const d=decodeRoutine(encodeRoutine({goal:'musculo',items:[it]}).code); return JSON.stringify([n, d.items[0].sets.filter(x=>x.t!=='c').length]); })()`));
   ok(r[0] === r[1] && r[1] > 0, `código de rutina: curl con mancuernas conserva sus series (${r[0]} → ${r[1]})`); }
 
+// 13) bajo peso y además bajando rápido: la tarjeta de bajo peso también avisa de la pérdida rápida (antes la tapaba)
+{ const a = await nueva({ prem: true, peso: 50, alto: 168 }); a.ev(`nut().goal='bajar'; for (let i=0;i<4;i++) S.measures.push({id:'b'+i,date:Date.now()-(21-i*7)*DAY,peso:50*Math.pow(0.986,i)}); save(true); NSEG='comida'; A.tab('nutricion');`);
+  const t = a.ev(`document.getElementById('view').textContent`);
+  ok(/bajo peso/.test(t) && /estás bajando un 1[.,]\d+ % de tu peso por semana/.test(t), 'bajo peso y pérdida rápida: el aviso dice las dos cosas'); }
+
+// 14) dolor en rojo con mancuernas ligeras (2 kg) y tras una pausa en libras: nunca más que la última vez
+{ const a = await nueva(); const r = JSON.parse(a.ev(`(()=>{ const out={}; const R=newRoutine({name:'L',pandaria:true,items:[buildItem('remo_kroc','musculo',2)]}); S.routines=[R]; const IT=R.items[0], rg=IT.range||[8,12], wi=IT.sets.findIndex(x=>x.t!=='c');
+    S.sessions=[{id:'s1',start:Date.now()-3*DAY-3600e3,end:Date.now()-3*DAY,intensity:6,routineId:R.id,items:[{exId:'remo_kroc',sets:[{t:'n',kg:2,reps:rg[1],done:true},{t:'n',kg:2,reps:rg[1],done:true}]}]}];
+    S.settings.dolor={remo_kroc:[{d:Date.now()-DAY,v:7,n:2}]}; out.dolor=suggestSet(R,IT,wi).kg; S.settings.dolor={};
+    S.settings.unit='lb'; S.sessions[0].end=Date.now()-100*DAY; S.sessions[0].start=S.sessions[0].end-3600e3; out.pausa=suggestSet(R,IT,wi).kg; return JSON.stringify(out); })()`));
+  ok(r.dolor <= 2 && r.pausa <= 2, `2 kg con dolor rojo → ${r.dolor} kg; tras 100 días en libras → ${r.pausa} kg (ninguno sube)`); }
+
 // 12) sin embarazo, el aviso «tu peso se aleja de tu objetivo» sigue funcionando (y no rompe el cálculo)
 { const a = await nueva({ peso: 80 }); const r = a.ev(`(()=>{ try { nut().goal='mantener'; for (let i=0;i<5;i++) S.measures.push({id:'d'+i,date:Date.now()-(28-i*7)*DAY,peso:80*Math.pow(1.01,i)}); return JSON.stringify(calcNutrition().notes); } catch(e){ return 'ERROR '+e.message; } })()`);
   ok(/Tu objetivo es mantener, pero tu peso sube/.test(r), `mantener y el peso sube 1 % por semana: aviso de deriva (${r.slice(0, 90)})`);

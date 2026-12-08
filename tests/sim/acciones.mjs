@@ -94,7 +94,7 @@ export function probarAcciones(a, lista, RUTAS) {
     let ok = false;
     if (r) { repetir(a, r.camino); a.errores.splice(0); ok = paso(a, [acc, r.v]); }
     // sin camino o sin el botón en pantalla: se llama a la acción sin datos (cuenta para la cobertura; sus errores no son de la app)
-    if (!ok) { volver(a); try { a.ev(`try{ typeof A[${JSON.stringify(acc)}]==='function' && A[${JSON.stringify(acc)}](); }catch(e){}`); } catch (e) {} }
+    if (!ok) { volver(a); try { a.ev(`try{ if (typeof A[${JSON.stringify(acc)}]==='function') Promise.resolve(A[${JSON.stringify(acc)}]()).catch(()=>{}); }catch(e){}`); } catch (e) {} }
     const n0 = ok ? 0 : a.errores.length;
     a.avanzar(600);
     // si abrió una confirmación, también se toca su botón principal (es el camino que haría la persona)

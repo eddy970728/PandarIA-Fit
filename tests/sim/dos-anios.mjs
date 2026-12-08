@@ -11,6 +11,8 @@ import { oraculoJS } from './oraculo.mjs';
 // Auditoría 4: botones que nadie tocaba, repartidos entre las 200 personas (cada acción la prueban 3 personas distintas)
 import { probarAcciones, RUTAS_F } from './acciones.mjs';
 const RUTAS = fs.existsSync(RUTAS_F) ? JSON.parse(fs.readFileSync(RUTAS_F, 'utf8')) : {};
+// una promesa rechazada sin capturar dentro de la app ya no tumba a la persona entera: se apunta como error de la app
+const RECH = []; process.on('unhandledRejection', e => RECH.push('promesa sin capturar: ' + String(e && (e.stack || e.message) || e).slice(0, 300)));
 const hashTxt = t => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 const accionesDe = (todas, i) => todas.filter(k => [0, 67, 133].some(d => (hashTxt(k) + SEM) % 200 === (i + d) % 200));
 
@@ -121,7 +123,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
   const raro = donde => { const t = a.texto(); const m = t.match(RAROS); if (m) f.raros.add(`${donde}: «${t.slice(Math.max(0, m.index - 50), m.index + 30).replace(/\s+/g, ' ').trim()}»`);
     const c = t.match(CULPA); if (c) f.identidad.add(`${donde}: «${t.slice(Math.max(0, c.index - 50), c.index + 30).replace(/\s+/g, ' ').trim()}»`); };
   const limpiar = () => a.ev(`if (S.active) S.active=null; MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();`);
-  const erroresDe = donde => a.errores.splice(0).forEach(e => f.errores.add(`${donde}: ${e.slice(0, 260)}`));
+  const erroresDe = donde => { a.errores.splice(0).forEach(e => f.errores.add(`${donde}: ${e.slice(0, 260)}`)); RECH.splice(0).forEach(e => f.errores.add(`${donde}: ${e.slice(0, 260)}`)); };
   const st = { caduca: false, embarazoFin: false, viaje: false, premium: p.premium, lang: p.lang, mini: p.mini, les: [...p.les], meta: p.meta, embarazo: p.embarazo, ayuno: p.ayuno, animo: p.animo, equipo: p.equipo };
   const goalN = m => m === 'grasa' ? 'bajar' : m === 'musculo' ? 'ganar' : 'mantener';
   a.ev(`S=DEF(); unidadesIniciales(); S.settings.onboarded=true; S.settings.cloudAsked=true; S.settings.ui='${st.mini ? 'mini' : 'completa'}'; S.settings.lang='${st.lang}'; S.settings.checkin=true; S.settings.equip=${EQ[st.equipo]};
