@@ -7,7 +7,7 @@ const todos = []; (function walk(d){ for (const f of fs.readdirSync(d)){ const p
 const lee = p => { try{ return fs.readFileSync(p, 'utf8'); }catch(e){ return ''; } };
 const out = []; const P = s => out.push(s);
 P(`# Informe de la auditoría · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`);
-P(`Commit ${process.env.GITHUB_SHA ? process.env.GITHUB_SHA.slice(0, 7) : '—'} · rama ${process.env.GITHUB_REF_NAME || '—'}\n`);
+P(`Commit ${process.env.GITHUB_SHA ? process.env.GITHUB_SHA.slice(0, 7) : '—'} · rama ${process.env.GITHUB_REF_NAME || '—'} · semilla ${process.env.SEMILLA || '0'} · inicio ${process.env.INICIO || '—'}\n`);
 const alertas = [];
 const ACEPT = lee(new URL('./aceptados.txt', import.meta.url).pathname).split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => { try{ return new RegExp(l, 'i'); }catch(e){ return null; } }).filter(Boolean);
 const aceptado = x => ACEPT.some(r => r.test(String(x)));

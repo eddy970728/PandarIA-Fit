@@ -22,8 +22,9 @@ const OUT = new URL(process.env.OUTF || `./resultado-2anios.jsonl`, import.meta.
 
 // 120 personas: combinaciones deterministas con mucha variedad
 const P = [];
+const SEM = +process.env.SEMILLA || 0; // SEMILLA=n: otras personas (otras edades, pesos, lesiones, idiomas…) con el mismo número de cada tipo
 const genP = i => {
-  const r = rng(5000 + i), pick = a => a[Math.floor(r() * a.length)];
+  const r = rng(5000 + i + SEM * 100003), pick = a => a[Math.floor(r() * a.length)];
   const sexo = i % 7 === 6 ? 'x' : i % 2 ? 'm' : 'h';
   const edad = [16, 17, 19, 22, 25, 28, 31, 34, 37, 40, 43, 46, 49, 52, 55, 58, 61, 64, 67, 70, 73, 77, 81, 85][i % 24];
   const alto = Math.round((sexo === 'h' ? 176 : sexo === 'm' ? 163 : 170) + (r() - 0.5) * 24);
@@ -74,7 +75,7 @@ for (let i = 128; i < 200; i++) {
 const EXTRAS = ['embarazoCompleto', 'pesoRapido', 'comePoco', 'diabetes', 'mayor', 'dolor', 'pausaLarga', 'cambioTelefono', 'codigos', 'trampas', 'veterano', 'premiumCaduca'];
 P.forEach((p, idx) => {
   const ev = (d, k, v) => { (p.eventos[d] = p.eventos[d] || []).push([k, v]); };
-  const k0 = (idx * 5 + Math.floor(idx / 12)) % EXTRAS.length;
+  const k0 = (idx * 5 + Math.floor(idx / 12) + SEM * 7) % EXTRAS.length;
   if (p.sexo === 'm' && p.edad >= 19 && p.edad <= 43 && !p.embarazo && idx % 3 === 0) p.extra = 'embarazoCompleto'; // 1 de cada 3 mujeres en edad fértil
   else if (p.edad >= 73 && idx % 2 === 0) p.extra = 'mayor';
   else for (let t = 0; t < EXTRAS.length; t++) { const x = EXTRAS[(k0 + t) % EXTRAS.length];
@@ -100,12 +101,12 @@ if (process.env.LISTAR) { P.forEach(p => console.log(desc(p))); process.exit(0);
 const EQ = { gym: 'EQUIP_GYM', casa: "['pc','est']", mancuernas: "['pc','est','man','ban','bnd','bici']", parque: "['pc','est','dom','par','barra_paralelas']" };
 
 for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i <= HASTA)) {
-  const t0 = Date.now(), r = rng(7000 + p.i);
+  const t0 = Date.now(), r = rng(7000 + p.i + SEM * 100003);
   const f = { errores: new Set(), raros: new Set(), ciencia: new Set(), identidad: new Set(), datos: new Set(), numeros: new Set(), reglas: new Set(), cuenta: {}, oraculo: 0, lento: {}, reaperturas: 0, toques: 0 };
   const borrados = new Set();
   // Auditoría 1.13: REGIONES=UY,MX,BR,… reparte países (coma o punto decimal) y la persona escribe los números con el separador de su teléfono
   const REGS = process.env.REGIONES ? process.env.REGIONES.split(',') : null, reg = REGS ? REGS[p.i % REGS.length] : null;
-  const abrir = async (storage, t) => { const x = await abrirApp({ t0: t, storage, seed: 7000 + p.i, antes: w => { if (p.us) w.PF_REGION = 'US'; if (reg) w.PF_REGION = reg; } });
+  const abrir = async (storage, t) => { const x = await abrirApp({ t0: t, storage, seed: 7000 + p.i + SEM * 100003, antes: w => { if (p.us) w.PF_REGION = 'US'; if (reg) w.PF_REGION = reg; } });
     // entrenos que el usuario simulado intentó borrar (toque al azar en «Eliminar entreno»): si faltan al final, no cuentan como pérdida
     x.w.__borrado = id => borrados.add(id); x.ev(`(()=>{ const o=A.delSession; A.delSession=id=>{ window.__borrado(id); return o(id); }; const l=A.lpBorrar; A.lpBorrar=()=>{ (LP_SEL?[...LP_SEL]:[]).filter(k=>k.indexOf('s:')===0).forEach(k=>window.__borrado(k.slice(2))); return l(); }; })()`); return x; }; // 1.12: «Limpiar datos de prueba» también es un borrado del usuario
   let a = await abrir({}, T0);

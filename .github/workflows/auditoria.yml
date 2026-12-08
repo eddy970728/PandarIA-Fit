@@ -13,6 +13,9 @@ on:
       inicio:
         description: 'Fecha de inicio de la simulación (AAAA-MM-DD)'
         default: '2026-12-07'
+      semilla:
+        description: 'Semilla de las personas simuladas (0 = las de siempre; otro número = otras personas y otro reparto de comportamientos)'
+        default: '0'
   push:
     branches: [auditoria]
 
@@ -23,6 +26,7 @@ permissions:
 env:
   DIAS: ${{ github.event.inputs.dias || '365' }}
   INICIO: ${{ github.event.inputs.inicio || '2026-12-07' }}
+  SEMILLA: ${{ github.event.inputs.semilla || '0' }}
 
 jobs:
   # 200 personas × 1 año, 5 por máquina (0–127: perfiles al azar y yoga/pilates; 128–199: hábitos, viajero, olvidadizo, unidades, políglota y caótico)
