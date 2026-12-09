@@ -25,6 +25,8 @@ const BLOQ = /^(wipeData|cloud|exportFile|exportCSV|exportCopy|importData|import
 const LES = ['rodilla', 'lumbar', 'hombro', 'muneca', 'tobillo', 'codo', 'cadera', 'cuello'];
 const METAS = ['fuerza', 'musculo', 'grasa', 'salud'];
 const AYUNOS = [null, null, null, '14:10', '16:8', '18:6', '20:4', 'OMAD', '5:2'];
+// avisos nativos (Liquid Glass): la respuesta del aviso llega en una promesa y luego un temporizador; se deja correr antes de seguir
+const confirmarNativo = async x => { for (let k = 0; k < 6; k++) await new Promise(z => setImmediate(z)); x.avanzar(100); for (let k = 0; k < 3; k++) await new Promise(z => setImmediate(z)); };
 const OUT = new URL(process.env.OUTF || `./resultado-2anios.jsonl`, import.meta.url);
 
 // 120 personas: combinaciones deterministas con mucha variedad
@@ -285,7 +287,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         if (k === 'caducaEnEntreno') st.caduca = true;
         if (k === 'telefono') { // cambiar de teléfono: copia completa → teléfono nuevo (app vacía) → restaurar → todo idéntico
           const txt = a.ev(`datosCompletosJSON()`), huella = a.ev(`JSON.stringify({ses:S.sessions.map(s=>s.id+':'+s.end).join(), med:S.measures.length, rut:S.routines.map(r=>r.id+':'+r.items.length).join(), dia:Object.entries(nut().diario||{}).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length).join(), ay:((nut().fast||{}).history||[]).length, uni:S.settings.unit, lang:S.settings.lang})`);
-          try { const b = await abrirApp({ t0: a.w.__T, seed: 99 }); b.ev(`window.__txt=${JSON.stringify(txt)}`); b.ev(`importText(window.__txt); const bb=[...document.querySelectorAll('#modals [data-a="cbm"]')].pop(); if (bb) bb.click();`); b.avanzar(1500);
+          try { const b = await abrirApp({ t0: a.w.__T, seed: 99 }); b.ev(`window.__txt=${JSON.stringify(txt)}`); b.ev(`importText(window.__txt); const bb=[...document.querySelectorAll('#modals [data-a="cbm"]')].pop(); if (bb) bb.click();`); await confirmarNativo(b); b.avanzar(1500);
             const h2 = b.ev(`JSON.stringify({ses:S.sessions.map(s=>s.id+':'+s.end).join(), med:S.measures.length, rut:S.routines.map(r=>r.id+':'+r.items.length).join(), dia:Object.entries(nut().diario||{}).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length).join(), ay:((nut().fast||{}).history||[]).length, uni:S.settings.unit, lang:S.settings.lang})`);
             if (h2 !== huella) { const A1 = JSON.parse(huella), B1 = JSON.parse(h2); f.datos.add(`teléfono nuevo: la copia restaurada no es idéntica en ${Object.keys(A1).filter(k => A1[k] !== B1[k]).join(', ')} (día ${dia})`); }
             b.errores.forEach(e => f.errores.add('teléfono nuevo: ' + e.slice(0, 160))); (f.cuenta.telefono = f.cuenta.telefono || []).push(dia); try { b.w.close(); } catch (e) {} }
@@ -506,7 +508,9 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
           LAYERS.length=0; openLayer('consultaQ',{id:q.id,p:pp}); const h=document.querySelector('#layers .layer:last-child'); if (h){ const m2=h.textContent.match(${RAROS}); if (m2) o.raros.push('pantalla '+q.id+': '+h.textContent.slice(Math.max(0,m2.index-50),m2.index+20)); } }catch(e){ o.err.push(q.id+': '+String(e.message||e).slice(0,140)); } }); LAYERS.length=0; renderLayers(); return o; })())`));
         C.err.forEach(e => f.errores.add('consulta ' + e)); C.raros.forEach(e => f.raros.add('consulta ' + e)); C.vacias.forEach(e => f.datos.add('consulta sin respuesta: ' + e)); C.culpa.forEach(e => f.identidad.add('consulta con culpa: ' + e));
         // copia de seguridad: exportar e importar sin perder nada
-        const bk = a.ev(`(()=>{ try{ const txt=datosCompletosJSON(); const n0=S.sessions.length, m0=S.measures.length; importText(txt); const b=[...document.querySelectorAll('#modals [data-a="cbm"]')].pop(); if (b) b.click(); return JSON.stringify({ok:S.sessions.length===n0&&S.measures.length===m0,n0,n1:S.sessions.length,kb:Math.round(txt.length/1024)}); }catch(e){ return JSON.stringify({ok:false,e:String(e)}); } })()`);
+        a.ev(`window.__bkE=(()=>{ try{ const txt=datosCompletosJSON(); window.__bkN={n0:S.sessions.length,m0:S.measures.length,kb:Math.round(txt.length/1024)}; importText(txt); const b=[...document.querySelectorAll('#modals [data-a="cbm"]')].pop(); if (b) b.click(); return ''; }catch(e){ return String(e); } })()`);
+        await confirmarNativo(a); // con Liquid Glass el «Importar» llega por el aviso nativo: hay que dejar que se resuelva antes de comprobar
+        const bk = a.ev(`JSON.stringify(window.__bkE ? {ok:false,e:window.__bkE} : {ok:S.sessions.length===__bkN.n0&&S.measures.length===__bkN.m0,n0:__bkN.n0,n1:S.sessions.length,kb:__bkN.kb})`);
         const B = JSON.parse(bk); if (!B.ok) f.datos.add('copia de seguridad: ' + bk); limpiar(); a.avanzar(1000);
         erroresDe('día grande');
       }

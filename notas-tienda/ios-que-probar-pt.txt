@@ -1,12 +1,7 @@
-O que testar na 1.13
-1. Apple Watch: comece uma rotina no iPhone e confira se o relógio abre sozinho. Marque séries, espere o descanso com vibração e veja a frequência cardíaca e as calorias.
-2. Com Premium: comece um treino só pelo relógio, sem o iPhone por perto. Ao reconectar, ele deve aparecer no Meu histórico uma única vez.
-3. Intervalos e aulas: comece um Tabata (Rotinas › + › Modo intervalado) e uma rotina de yoga no iPhone. O relógio deve mostrar a fase e a contagem regressiva; teste pausa, pular e +1 rodada no AMRAP.
-4. No relógio: água, jejum, calorias do dia e as complicações no mostrador (toque e segure o mostrador › Editar): cada uma aparece com seu ícone e nome.
-5. iPhone › Ajustes › Saúde › Apple Watch: estado do relógio e suas opções.
-6. Idiomas: mude o app para inglês e português e percorra todas as abas, as notificações, os widgets e o relógio. Avise se vir algo em espanhol.
-7. Crie uma rotina nova: as de força vêm com 3 séries por exercício e, se seu objetivo é perder gordura, 1 minuto de descanso.
-8. Saúde: faça um treino com outro app ou com o app Treino do relógio (uma caminhada serve). Ao abrir o PandarIA ele tem que aparecer no Meu histórico. Num treino feito com o app e o relógio, «Seu relógio» tem que mostrar pulso, passos e kcal.
-9. Números com vírgula: em Corpo, nos quilos do treino e no perfil, escreva 72,5. Tem que salvar certo e aparecer com vírgula (ou ponto, se o seu iPhone usa ponto).
-10. Mi PandarIA: a missão Água tem que marcar o mesmo que o anel de Água (também as bebidas do diário). Gire o iPhone: o app tem que ocupar a tela toda.
+O que testar na 1.13.2
+1. Nota fixa: comece uma rotina, abra o menu de um exercício › Adicionar nota fixa e escreva algo. Antes de salvar, termine o treino pelo relógio. Ao salvar não pode aparecer nenhum erro, e a nota tem que aparecer na próxima vez que você fizer essa rotina.
+2. Jejum: comece um jejum com o horário de início de mais de 3 dias atrás, termine, corrija o horário de fim quando o app perguntar e toque em «Retomar». Ao terminar de novo, o seu histórico de jejuns tem que ter um só.
+3. Nutrição: com uma meta de calorias baixa, os carboidratos do dia têm que ficar perto de 130 g ou mais.
+4. Mi PandarIA: faça o check-in de hoje antes de treinar e depois faça um treino com o relógio ou com outro app. O check-in de hoje tem que continuar somando seus pontos.
+5. Apple Watch: comece uma rotina no iPhone e confira se o relógio abre sozinho. Marque séries e espere o descanso com vibração.
 Se algo falhar, tire um print e envie pelo «Fale com o criador».

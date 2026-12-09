@@ -1,4 +1,10 @@
-PandarIA comes to Apple Watch
+Fixes for workouts, fasting and Mi PandarIA
+• If the workout ends while you are writing a pinned note, the note is still saved in your routine.
+• With a low calorie goal, your macros try to keep at least 130 g of carbohydrates a day.
+• A fast you resume after correcting its end time is no longer saved twice.
+• In Mi PandarIA, points from past days no longer change over time and your check-in today always counts.
+
+If you are coming from an earlier version, with 1.13 PandarIA came to Apple Watch:
 • New Apple Watch app: your routines and today’s plan on your wrist. Mark each set, rest with vibration, live heart rate and calories, and the workout is saved to Health.
 • Intervals (Tabata, HIIT, EMOM and AMRAP), cardio and guided yoga, pilates and mobility classes on the watch too, with the countdown, pause and skip.
 • Also on the watch: water, fasting, today’s calories, Mi PandarIA and your recent workouts.

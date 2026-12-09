@@ -114,12 +114,15 @@ for (const lang of ['es', 'en', 'pt']){
 for (const [plat, lang] of [['android', 'es'], ['android', 'en'], ['android', 'pt'], ['ios', 'es'], ['web', 'es']]){
   const {w} = await app(lang, {plat});
   w.eval(`openLayer('changelog',{});`); await espera(300);
-  // 1.13.1: en Android la primera tarjeta es la 1.13.1 (entrenos de Health Connect) y la 1.13 va segunda; en iPhone la 1.13.1 no sale (es solo de Android)
-  const cards = [...w.document.querySelectorAll('#layers .layer:last-child .card')], c0 = cards[0] ? cards[0].textContent : '';
-  const card = plat === 'ios' ? cards[0] : cards.find(c => /v1\.13(?!\.)/.test(c.textContent)), tx = card ? card.textContent : '';
-  if (plat === 'ios') t(/Apple Watch/.test(tx) && !/1\.13\.1/.test(c0), `ios: la 1.13 habla del Apple Watch y la 1.13.1 (solo Android) no sale`);
+  // 1.13.2: la primera tarjeta es la 1.13.2 (arreglos, en los dos sistemas). En Android la 1.13.1 (entrenos de Health Connect) va segunda;
+  // en iPhone la 1.13.1 no sale (es solo de Android) y la 1.13 (Apple Watch) va segunda
+  const cards = [...w.document.querySelectorAll('#layers .layer:last-child .card')], c0 = cards[0] ? cards[0].textContent : '', c1 = cards[1] ? cards[1].textContent : '';
+  const todoCards = cards.map(c => c.textContent).join(' ');
+  t(/v1\.13\.2/.test(c0) && {es: /Arreglos en entrenos, ayuno y Mi PandarIA/, en: /Fixes for workouts, fasting and Mi PandarIA/, pt: /Correções em treinos, jejum e Mi PandarIA/}[lang].test(c0), `${plat} ${lang}: la 1.13.2 va primero, traducida («${c0.slice(0, 100)}»)`);
+  const card = cards.find(c => /v1\.13(?!\.)/.test(c.textContent)), tx = card ? card.textContent : '';
+  if (plat === 'ios') t(/Apple Watch/.test(tx) && /v1\.13(?!\.)/.test(c1) && !/v1\.13\.1/.test(todoCards), `ios: la 1.13 va segunda y habla del Apple Watch; la 1.13.1 (solo Android) no sale`);
   else {
-    t(/v1\.13\.1/.test(c0) && {es: /Entrenos de otras apps en tu historial/, en: /Workouts from other apps in your history/, pt: /Treinos de outros apps no seu histórico/}[lang].test(c0) && /Health Connect/.test(c0), `${plat} ${lang}: la 1.13.1 va primero, traducida, con los entrenos de Health Connect («${c0.slice(0, 100)}»)`);
+    t(/v1\.13\.1/.test(c1) && {es: /Entrenos de otras apps en tu historial/, en: /Workouts from other apps in your history/, pt: /Treinos de outros apps no seu histórico/}[lang].test(c1) && /Health Connect/.test(c1), `${plat} ${lang}: la 1.13.1 va segunda, traducida, con los entrenos de Health Connect («${c1.slice(0, 100)}»)`);
     t(!/Apple Watch|iPhone|relógio|reloj/.test(tx), `${plat} ${lang}: la 1.13 no habla del reloj ni del iPhone («${tx.slice(0, 120)}»)`);
     t({es: /Ciencia al día/, en: /Up-to-date science/, pt: /Ciência em dia/}[lang].test(tx), `${plat} ${lang}: la 1.13 de Android tiene su título traducido («${tx.slice(0, 80)}»)`);
   }

@@ -1,2 +1,4 @@
-• Your workouts from Samsung Health, Strava, Google Fit or other apps go into My history from Health Connect and count for your streak, your weekly minutes and your recovery.
-• With Premium, your PandarIA workouts are saved to Health Connect as workouts, with their type, time, duration and calories.
+• If the workout ends while you are writing a pinned note, the note is still saved in your routine.
+• With a low calorie goal, your macros try to keep at least 130 g of carbohydrates a day.
+• A fast you resume after correcting its end time is no longer saved twice.
+• In Mi PandarIA, points from past days no longer change over time and your check-in today always counts.

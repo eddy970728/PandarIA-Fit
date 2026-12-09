@@ -1,12 +1,7 @@
-Qué probar en la 1.13
-1. Apple Watch: empieza una rutina en el iPhone y comprueba que el reloj se abre solo. Marca series, espera el descanso con vibración y mira el pulso y las calorías.
-2. Con Premium: empieza un entreno solo desde el reloj, sin el iPhone cerca. Al volver a conectarlo, tiene que aparecer en Mi historial una sola vez.
-3. Intervalos y clases: empieza un Tabata (Rutinas › + › Modo intervalos) y una rutina de yoga en el iPhone. El reloj tiene que enseñar la fase y la cuenta atrás; prueba pausa, saltar y +1 ronda en AMRAP.
-4. En el reloj: agua, ayuno, calorías del día y las complicaciones en la esfera (mantén pulsada la esfera › Editar): cada una sale con su icono y su nombre.
-5. iPhone › Ajustes › Salud › Apple Watch: estado del reloj y sus opciones.
-6. Idiomas: cambia la app a inglés y a portugués y recorre todas las pestañas, las notificaciones, los widgets y el reloj. Avisa si ves algo en español.
-7. Crea una rutina nueva: las de fuerza traen 3 series por ejercicio, y si tu objetivo es bajar grasa, 1 minuto de descanso.
-8. Salud: haz un entreno con otra app o con Entrenamiento del reloj (una caminata vale). Al abrir PandarIA tiene que aparecer en Mi historial. En un entreno hecho con la app y el reloj, «Tu reloj» tiene que enseñar pulso, pasos y kcal.
-9. Números con coma: en Cuerpo, en los kilos del entreno y en el perfil escribe 72,5. Tiene que guardarse bien y verse con coma (o con punto, si tu iPhone usa punto).
-10. Mi PandarIA: la misión Agua tiene que marcar lo mismo que el anillo de Agua (también las bebidas del diario). Gira el iPhone: la app tiene que ocupar toda la pantalla.
+Qué probar en la 1.13.2
+1. Nota fija: empieza una rutina, abre el menú de un ejercicio › Añadir nota fija y escribe algo. Antes de guardar, termina el entreno desde el reloj. Al guardar no tiene que salir ningún error, y la nota tiene que aparecer la próxima vez que hagas esa rutina.
+2. Ayuno: empieza un ayuno con la hora de inicio de hace más de 3 días, termínalo, corrige la hora de fin cuando la app te lo pregunte y toca «Reanudar». Al terminarlo otra vez, en tu historial de ayunos tiene que haber uno solo.
+3. Nutrición: con una meta de calorías baja, los carbohidratos del día tienen que quedar cerca de 130 g o más.
+4. Mi PandarIA: haz el check-in de hoy antes de entrenar y después haz un entreno con el reloj o con otra app. El check-in de hoy tiene que seguir sumando sus puntos.
+5. Apple Watch: empieza una rutina en el iPhone y comprueba que el reloj se abre solo. Marca series y espera el descanso con vibración.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

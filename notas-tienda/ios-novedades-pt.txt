@@ -1,4 +1,10 @@
-O PandarIA chega ao Apple Watch
+Correções em treinos, jejum e Mi PandarIA
+• Se o treino terminar enquanto você escreve uma nota fixa, a nota é salva do mesmo jeito na sua rotina.
+• Com uma meta de calorias baixa, seus macros procuram manter pelo menos 130 g de carboidratos por dia.
+• Um jejum que você retoma depois de corrigir o horário de fim não é mais salvo duas vezes.
+• No Mi PandarIA, os pontos de dias passados não mudam mais com o tempo e o seu check-in de hoje sempre conta.
+
+Se você vem de uma versão anterior, na 1.13 o PandarIA chegou ao Apple Watch:
 • Novo app para Apple Watch: suas rotinas e o plano de hoje no pulso. Marque cada série, descanso com vibração, frequência cardíaca e calorias ao vivo, e o treino é salvo no Saúde.
 • Intervalos (Tabata, HIIT, EMOM e AMRAP), cardio e aulas guiadas de yoga, pilates e mobilidade também no relógio, com contagem regressiva, pausa e pular.
 • No relógio também: água, jejum, calorias do dia, Mi PandarIA e seus últimos treinos.

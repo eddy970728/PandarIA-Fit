@@ -1,12 +1,7 @@
-What to test in 1.13
-1. Apple Watch: start a routine on the iPhone and check that the watch opens by itself. Mark sets, wait for the rest timer with vibration and check heart rate and calories.
-2. With Premium: start a workout from the watch alone, without the iPhone nearby. When it reconnects, it should appear in My history only once.
-3. Intervals and classes: start a Tabata (Routines › + › Interval mode) and a yoga routine on the iPhone. The watch should show the phase and countdown; try pause, skip and +1 round in AMRAP.
-4. On the watch: water, fasting, today’s calories and the watch face complications (touch and hold the watch face › Edit): each one shows its icon and name.
-5. iPhone › Settings › Health › Apple Watch: watch status and options.
-6. Languages: switch the app to English and Portuguese and go through every tab, notifications, widgets and the watch. Report anything still in Spanish.
-7. Create a new routine: strength routines come with 3 sets per exercise, and 1-minute rests if your goal is losing fat.
-8. Health: do a workout with another app or with the watch's Workout app (a walk is fine). When you open PandarIA it must show up in My history. In a workout done with the app and the watch, “Your watch” must show heart rate, steps and kcal.
-9. Decimals: in Body, workout weights and your profile, type 72.5 (or 72,5 if your iPhone uses a comma). It must save correctly and show your phone's separator.
-10. Mi PandarIA: the Water mission must show the same as the Water ring (drinks from your diary too). Turn the iPhone sideways: the app must fill the whole screen.
+What to test in 1.13.2
+1. Pinned note: start a routine, open an exercise's menu › Add pinned note and type something. Before saving, end the workout from the watch. Saving must not show any error, and the note must appear the next time you do that routine.
+2. Fasting: start a fast with a start time more than 3 days ago, end it, correct the end time when the app asks and tap “Resume”. When you end it again, your fasting history must have only one.
+3. Nutrition: with a low calorie goal, the day's carbohydrates must stay close to 130 g or more.
+4. Mi PandarIA: do today's check-in before training, then do a workout with the watch or another app. Today's check-in must still add its points.
+5. Apple Watch: start a routine on the iPhone and check that the watch opens by itself. Mark sets and wait for the rest timer with vibration.
 If something fails, take a screenshot and send it with “Contact the creator”.
