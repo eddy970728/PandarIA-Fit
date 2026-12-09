@@ -176,7 +176,9 @@ function explicar(e) {
     // Confirmar
     try {
       if (BORRADOR){
-        await api('POST', `${E}:commit`, { query: '?changesNotSentForReview=true' });
+        // Un borrador no se publica ni va a revisión. Play decide si el parámetro hace falta: primero sin él y, si lo pide, con él.
+        try { await api('POST', `${E}:commit`); }
+        catch (e) { if (/changesNotSentForReview/i.test(e.msg || '') && !/must not be set/i.test(e.msg || '')) await api('POST', `${E}:commit`, { query: '?changesNotSentForReview=true' }); else throw e; }
         console.log('Listo: la versión está como BORRADOR en la prueba interna. Completa en Play Console lo que pida (Apps de salud) y publícala desde allí.');
         return;
       }
