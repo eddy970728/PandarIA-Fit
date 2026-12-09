@@ -17,7 +17,10 @@
   // mientras la app no esté publicada en el App Store no hay productos que cargar y se muestra un aviso.
   const IOS = native && C.getPlatform && C.getPlatform() === 'ios';
   const IOS_IDS = {mensual: 'com.pandaria.fit.premium.mensual', trimestral: 'com.pandaria.fit.premium.trimestral'};
-  const iosActiva = x => Object.values(IOS_IDS).includes(x.productIdentifier) && (x.isActive === true || (!!x.expirationDate && Date.parse(x.expirationDate) > Date.now()));
+  // 1.13.2: periodo de gracia de facturación (activado en App Store Connect). Si Apple no puede cobrar la renovación,
+  // la suscripción sigue en «inGracePeriod» unos días con la fecha de fin ya pasada, y Premium debe seguir abierto.
+  // En Android no hace falta: durante la gracia Google Play mantiene la compra como pagada.
+  const iosActiva = x => Object.values(IOS_IDS).includes(x.productIdentifier) && (x.isActive === true || x.subscriptionState === 'inGracePeriod' || (!!x.expirationDate && Date.parse(x.expirationDate) > Date.now()));
   let SUB = null; try{ SUB = JSON.parse(localStorage.getItem(LSS) || 'null'); }catch(e){}
   let PRODS = null, BUSY = false;
   // 1.9.1: el plugin de compras de Android cierra la conexión con Google Play al empezar cada llamada, así que dos llamadas

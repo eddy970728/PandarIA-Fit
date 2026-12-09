@@ -9,7 +9,7 @@ GRATIS
 • Control de agua y peso, y ayuno intermitente con planes 12:12, 14:10, 16:8, 18:6, 20:4, 23:1 (OMAD), 5:2 y libre, con fases, avisos y filtro de seguridad.
 • Mi PandarIA: misiones diarias, puntos, rachas y rangos para mantener la constancia.
 • Historial, récords y tarjetas para compartir tus entrenos como post o historia.
-• Conexión opcional con Health Connect (sueño, pasos, pulso y peso) y copia de seguridad en tu propio Google Drive.
+• Conexión opcional con Health Connect (sueño, pasos, pulso, peso y entrenos de otras apps) y copia de seguridad en tu propio Google Drive.
 
 PREMIUM
 • PandarIA completo: sube pesos y repeticiones por ti, detecta estancamientos, propone descargas y renueva tus rutinas.
@@ -18,6 +18,7 @@ PREMIUM
 • Calidad de la dieta y ejemplos de menú.
 • Gráficas, informes semanales, mapa muscular de recuperación y fotos de progreso.
 • HIIT, EMOM y AMRAP personalizados.
+• Tus entrenos de PandarIA se guardan en Health Connect.
 • Escáner de códigos de barras para alimentos envasados.
 • Rutinas, ejercicios y alimentos propios sin límite.
 

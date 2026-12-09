@@ -737,6 +737,16 @@ if (fs.existsSync(COPIA07)) {
   const prem = fs.readFileSync(path.join(DIR, '..', 'www', 'premium.js'), 'utf8');
   comprobar('iPhone: native.js salta en iOS el servicio del entreno, el botón atrás y los canales de Android', /const PN = IOS \? null/.test(nat) && /if \(!IOS\) App\.addListener\('backButton'/.test(nat) && /if \(!IOS\)\{ if \(!notifTextos\.hecho\) for \(const old/.test(nat));   // 1.13: los canales se rehacen al cambiar de idioma
   comprobar('iPhone: las compras del App Store usan un producto por plan', /IOS_IDS = \{mensual: 'com\.pandaria\.fit\.premium\.mensual'/.test(prem));
+  { // 1.13.2: periodo de gracia de facturación en iPhone (la función real de premium.js)
+    const IOS_IDS = {mensual: 'com.pandaria.fit.premium.mensual', trimestral: 'com.pandaria.fit.premium.trimestral'};
+    const m = prem.match(/const iosActiva = (x => [^\n]+);\n/); const f = m ? eval(m[1]) : () => null;
+    const ayer = new Date(Date.now() - 864e5).toISOString(), manana = new Date(Date.now() + 864e5).toISOString(), id = IOS_IDS.mensual;
+    const casos = [f({productIdentifier: id, isActive: true, expirationDate: manana, subscriptionState: 'subscribed'}) === true,
+      f({productIdentifier: id, isActive: false, expirationDate: ayer, subscriptionState: 'inGracePeriod'}) === true,
+      f({productIdentifier: id, isActive: false, expirationDate: ayer, subscriptionState: 'inBillingRetryPeriod'}) === false,
+      f({productIdentifier: id, isActive: false, expirationDate: ayer, subscriptionState: 'expired'}) === false,
+      f({productIdentifier: 'otro', isActive: false, expirationDate: ayer, subscriptionState: 'inGracePeriod'}) === false];
+    comprobar('1.13.2: en iPhone Premium sigue abierto durante el periodo de gracia de facturación (y no después ni en reintento de cobro)', casos.every(Boolean), JSON.stringify(casos)); }
   const ex = fs.readFileSync(path.join(DIR, '..', 'scripts', 'android-extra.mjs'), 'utf8');
   comprobar('widgets 1.5: Check-in, Mi día y Calorías registrados, con sus diseños y toques sin abrir la app',
     ['WidgetCheckin', 'WidgetDia', 'WidgetKcal'].every(c => ex.includes(`widget('${c}'`) && ex.includes(`"java/${c}.java"`)) &&
