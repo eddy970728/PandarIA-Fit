@@ -26,6 +26,7 @@ const PISTAS = (arg('pistas', 'interna,cerrada') || '').split(',').map(s => s.tr
 const DIR_NOTAS = arg('notas', 'notas-tienda');
 const SOLO_COMPROBAR = process.argv.includes('--comprobar');
 const PROBAR = process.argv.includes('--probar');   // prueba de conexión: abre una edición, lee y la descarta
+const BORRADOR = process.argv.includes('--borrador');   // 1.13.1: la versión queda como borrador (no se publica ni va a revisión)
 
 const fallo = m => { console.error('ERROR: ' + m); process.exit(1); };
 
@@ -168,12 +169,17 @@ function explicar(e) {
     }
     const releaseNotes = idiomasFicha.map(l => ({ language: l, text: notas[l] }));
     for (const t of destino) {
-      await api('PUT', `${E}/tracks/${encodeURIComponent(t)}`, { cuerpo: { track: t, releases: [{ name: NOMBRE, versionCodes: [VC], status: 'completed', releaseNotes }] } });
-      console.log(`Pista ${t === 'internal' ? 'interna' : t + ' (cerrada)'}: ${NOMBRE} con notas en ${idiomasFicha.join(', ')}`);
+      await api('PUT', `${E}/tracks/${encodeURIComponent(t)}`, { cuerpo: { track: t, releases: [{ name: NOMBRE, versionCodes: [VC], status: BORRADOR ? 'draft' : 'completed', releaseNotes }] } });
+      console.log(`Pista ${t === 'internal' ? 'interna' : t + ' (cerrada)'}: ${NOMBRE} con notas en ${idiomasFicha.join(', ')}${BORRADOR ? ' (BORRADOR: no se publica)' : ''}`);
     }
 
     // Confirmar
     try {
+      if (BORRADOR){
+        await api('POST', `${E}:commit`, { query: '?changesNotSentForReview=true' });
+        console.log('Listo: la versión está como BORRADOR en la prueba interna. Completa en Play Console lo que pida (Apps de salud) y publícala desde allí.');
+        return;
+      }
       await api('POST', `${E}:commit`);
       console.log('Listo: Google Play tiene la versión. La interna llega en minutos; la cerrada pasa por la revisión de Google.');
     } catch (e) {

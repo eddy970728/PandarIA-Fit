@@ -8,7 +8,7 @@ on:
       play:
         description: 'Subir a Google Play: el AAB a prueba interna/cerrada (nunca a producción) o solo la ficha (textos y capturas)'
         type: choice
-        options: ['no', interna, interna-y-cerrada, ficha]
+        options: ['no', interna, interna-y-cerrada, interna-borrador, ficha]
         default: 'no'
 
 permissions:
@@ -65,7 +65,7 @@ jobs:
           echo "VNOM=$VER${PARCHE:+.$PARCHE}" >> $GITHUB_ENV
 
       - name: Notas de Google Play (de esta versión y de 500 caracteres o menos)
-        if: github.event_name == 'workflow_dispatch' && (inputs.play == 'interna' || inputs.play == 'interna-y-cerrada')
+        if: github.event_name == 'workflow_dispatch' && (inputs.play == 'interna' || inputs.play == 'interna-y-cerrada' || inputs.play == 'interna-borrador')
         run: |
           VN=$(cat notas-tienda/version.txt | tr -d ' \r\n')
           [ "$VN" = "$VNOM" ] || { echo "ERROR: las notas de notas-tienda/ son de la $VN y la app es la $VNOM: actualízalas antes de subir"; exit 1; }
@@ -203,10 +203,13 @@ jobs:
       # 1.13 · Subida a Google Play: solo si se lanza a mano eligiendo «interna» o «interna-y-cerrada».
       # El robot (cuenta de servicio) no tiene permiso de producción y el script tiene una lista cerrada de llamadas.
       - name: Subir a Google Play (prueba interna / cerrada) con las notas
-        if: github.event_name == 'workflow_dispatch' && (inputs.play == 'interna' || inputs.play == 'interna-y-cerrada')
+        if: github.event_name == 'workflow_dispatch' && (inputs.play == 'interna' || inputs.play == 'interna-y-cerrada' || inputs.play == 'interna-borrador')
         env:
           PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
           [ -n "$PLAY_JSON" ] || { echo "ERROR: falta el secreto PLAY_SERVICE_ACCOUNT_JSON"; exit 1; }
           PISTAS=interna; [ "${{ inputs.play }}" = "interna-y-cerrada" ] && PISTAS=interna,cerrada
-          node scripts/subir-play.mjs --aab PandarIA-Fit.aab --vc ${{ github.run_number }} --nombre "${{ env.VNOM }}.${{ github.run_number }}" --pistas $PISTAS
+          # 1.13.1: «interna-borrador» deja la versión como BORRADOR en la interna (no se publica). Sirve para que Play Console vea
+          # los permisos nuevos de Health Connect y deje declararlos en «Apps de salud»; luego se publica desde Play Console.
+          BORR=""; [ "${{ inputs.play }}" = "interna-borrador" ] && BORR="--borrador"
+          node scripts/subir-play.mjs --aab PandarIA-Fit.aab --vc ${{ github.run_number }} --nombre "${{ env.VNOM }}.${{ github.run_number }}" --pistas $PISTAS $BORR
