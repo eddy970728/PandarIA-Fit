@@ -14,7 +14,9 @@ const RUTAS = fs.existsSync(RUTAS_F) ? JSON.parse(fs.readFileSync(RUTAS_F, 'utf8
 // una promesa rechazada sin capturar dentro de la app ya no tumba a la persona entera: se apunta como error de la app
 const RECH = []; process.on('unhandledRejection', e => RECH.push('promesa sin capturar: ' + String(e && (e.stack || e.message) || e).slice(0, 300)));
 const hashTxt = t => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
-const accionesDe = (todas, i) => todas.filter(k => [0, 67, 133].some(d => (hashTxt(k) + SEM) % 200 === (i + d) % 200));
+// 1.13.2 (auditoría de 500): «Borrar todo» (wipeData) no se toca en la simulación larga: deja a la persona sin perfil ni entrenos y todo lo
+// que sigue sale como fallo. Tiene su propia prueba (tests/auditoria/borrar-todo.mjs)
+const accionesDe = (todas, i) => todas.filter(k => k !== 'wipeData' && [0, 67, 133].some(d => (hashTxt(k) + SEM) % 200 === (i + d) % 200));
 
 const DIAS = +process.argv[2] || 730, REAB = +process.env.REAB || 45;
 const [DESDE, HASTA] = (process.argv[3] || '0-127').split('-').map(Number);
@@ -340,7 +342,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         const toca = a.ev(`!!(S.plan&&S.plan.days.includes(new Date().getDay()))`);
         if (!p.noEntrena && (toca || (p.doble && r() < 0.3)) && r() < prob) {
           for (let vez = 0; vez < (p.doble && r() < 0.4 ? 2 : 1); vez++) {
-            a.w.__T = b0 + (p.nocturno ? 16 : 10 + vez * 6) * H; limpiar();
+            a.w.__T = b0 + (p.nocturno ? 16 : 10 + vez * 6) * H; a.monotono(); limpiar();
             if (p.cardio && (p.soloCardio || r() < 0.4)) { // cardio ahora, de verdad, con su temporizador
               a.ev(`try{ A.cardioAhora && A.cardioAhora(); }catch(e){}`); a.avanzar(300);
               const cb = a.w.document.querySelector('#modals .btn.pri[data-a="cbm"], #layers .layer:last-child .btn.pri[data-a]'); if (cb) { cb.click(); a.avanzar(300); }
@@ -395,7 +397,9 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
                 const tarde = r() < 0.2 ? 4 + Math.floor(r() * 20) : 0;
                 a.ev(`window.__WL.mensaje({m: JSON.stringify({c:'hecha', uid:'${s.u}', i:${s.i}, t: Date.now()/1000 - ${tarde}})})`); a.avanzar(500);
                 f.cuenta.relojOrdenes = (f.cuenta.relojOrdenes || 0) + 1;
-                if (!a.ev(`!!(S.active && (wkItem('${s.u}')||{sets:[]}).sets[${s.i}] && wkItem('${s.u}').sets[${s.i}].done)`) && a.ev(`!!S.active`)) f.datos.add(`Apple Watch: una serie marcada en el reloj no quedó hecha en el iPhone (día ${dia})`);
+                // 1.13.2 (auditoría de 500): si la persona metió a propósito un peso absurdo (-5, 0 o 999), la app no deja dar la serie por hecha
+                // («los números no pueden ser negativos»): es lo correcto, no un fallo del reloj
+                if (kg === s.kg && !a.ev(`!!(S.active && (wkItem('${s.u}')||{sets:[]}).sets[${s.i}] && wkItem('${s.u}').sets[${s.i}].done)`) && a.ev(`!!S.active`)) { f.datos.add(`Apple Watch: una serie marcada en el reloj no quedó hecha en el iPhone (día ${dia})`); }
                 if (r() < 0.15) a.ev(`window.__WL.mensaje({m: JSON.stringify({c:'${r() < 0.5 ? 'mas30' : 'saltarDescanso'}', t: Date.now()/1000})})`);
                 a.avanzar(3000);
               } else { a.tocar('wkCheck', `${s.u}|${s.i}`); a.ev(`document.querySelector('#modals [data-a="cbm"]')&&MODALS.filter(m=>!m.locked).length&&document.querySelector('#modals [data-a="cbm"]').click()`); a.avanzar(3000); }

@@ -17,3 +17,5 @@ Share canceled
 # Simulación (9 dic, 1.13.2): al «reabrir» la prueba cierra la ventana de JSDOM y las promesas que quedaban de la ventana vieja
 # (aviso de copia, inicio de sesión, render) fallan porque su document ya no existe. En el teléfono, al cerrar la app no queda nada vivo
 reabrir: promesa sin capturar: TypeError: Cannot read properties of undefined \(reading 'querySelector(All)?'\)
+# Emulador de Android de GitHub sin Google Play: la facturación no está disponible ahí (en un teléfono real sí)
+BILLING_SETUP_FAILED

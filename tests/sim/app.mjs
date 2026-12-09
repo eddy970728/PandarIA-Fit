@@ -79,7 +79,7 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}
       class FD extends RD { constructor(...a) { if (a.length === 0) super(w.__T); else super(...a); } static now() { return w.__T; } }
       w.Date = FD;
       // temporizadores con el reloj simulado
-      w.setTimeout = (fn, ms, ...a) => { const id = sig++; cola.push({ id, t: w.__T + Math.max(0, +ms || 0), fn, a }); return id; };
+      w.setTimeout = (fn, ms, ...a) => { const id = sig++; cola.push({ id, t: w.__T + Math.max(0, +ms || 0), fn, a, d: Math.max(0, +ms || 0) }); return id; };
       w.setInterval = (fn, ms, ...a) => { const id = sig++; cola.push({ id, t: w.__T + Math.max(1, +ms || 1), fn, a, p: Math.max(1, +ms || 1) }); return id; };
       w.clearTimeout = w.clearInterval = id => { cola = cola.filter(x => x.id !== id); };
       w.requestAnimationFrame = fn => w.setTimeout(() => fn(w.__T), 16);
@@ -148,6 +148,10 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}
   return { w, ev, avanzar, tocar, texto, errores, pendientes: () => cola.length,
     // auditoría 4: el recorrido de botones guarda qué temporizadores había y, al volver atrás, quita los que dejaron los botones
     timers: () => new Set(cola.map(x => x.id)), soloTimers: ids => { cola = cola.filter(x => ids.has(x.id)); },
+    // 1.13.2 (auditoría de 500): la simulación mueve la hora del día hacia atrás (agua a las 11 h y el entreno a las 10 h). En el teléfono
+    // los temporizadores siguen un reloj que nunca retrocede; aquí quedaban «en el futuro» y, por ejemplo, la clase guiada no avanzaba sola.
+    // Esto los vuelve a poner a su distancia normal de la hora actual.
+    monotono: () => { for (const x of cola) { const lim = w.__T + (x.p || x.d || 0); if (x.t > lim) x.t = lim; } },
     // jsdom (nwsapi) guarda los resultados de hasta 1000 selectores con su árbol aunque ya no esté en pantalla (los navegadores no): se vacía de vez en cuando
     purgar: () => { const d = idl.implForWrapper(w.document); for (const n of [d._nwsapi, d._nwsapiDontThrow]) if (n) { n.selectResolvers && n.selectResolvers.clear(); n.matchResolvers && n.matchResolvers.clear(); } }, cerrar: () => w.close() };
 }
