@@ -94,7 +94,8 @@ const comboDe = i => { const uso = USOS[i % USOS.length], salud = SALUDES[(i * 7
   return { uso, salud, plat, reloj, saludApp: salud_app, glass: plat === 'ios' && i % 10 !== 4 }; };
 if (process.env.COMBOS === '1') {
   P.length = 0;
-  for (let i = 0; i < 300; i++) {
+  const N = +process.env.COMBOS_N || 300;   // 9 dic 2026: cuántas personas (300 de siempre; el flujo de GitHub lo elige al lanzar)
+  for (let i = 0; i < N; i++) {
     const p = genP(1000 + i); p.i = i; const c = comboDe(i), rr = rng(31000 + i + SEM * 7919), pick = a => a[Math.floor(rr() * a.length)];
     const ev = (d, k, v) => { (p.eventos[d] = p.eventos[d] || []).push([k, v]); };
     Object.assign(p, { uso: c.uso, salud: c.salud, plat: c.plat, reloj: c.reloj, saludApp: c.saludApp, glass: c.glass, nuevo: null, estilo: null, habitos: false, tca: false, rinon: false, embarazo: false, diabetes: false, animo: null, sueno: null });
