@@ -78,12 +78,66 @@ for (let i = 128; i < 200; i++) {
   if (tipo === 'caotico') Object.assign(p, { datosRaros: true, doble: true, nocturno: true });
   P.push(p);
 }
+// Auditoría 5 (8 dic 2026, pedida por Eddy) · COMBOS=1: 300 personas que cubren las combinaciones de uso de la app
+// (solo entrena, solo come, solo ayuna, entrena y come, todo…, cardio, clases guiadas, en casa, hábitos, mínimo), cada una con
+// un estado de salud (la mayoría sanas; lesiones, diabetes, embarazo y lactancia, mayores, menores, TCA, riñón, IMC bajo,
+// dolor, ánimo bajo, poco sueño, pérdida rápida, come poco), en iPhone o Android; en iPhone, algunas con Apple Watch (minoría) y
+// casi todas con Liquid Glass; la mitad con Salud / Health Connect conectado (entrenos de otras apps que entran en Mi historial
+// y, con Premium, los de PandarIA que se guardan como entreno).
+const USOS = ['entrena', 'come', 'ayuna', 'entrena+come', 'entrena+ayuna', 'come+ayuna', 'todo', 'cardio', 'clases', 'casa', 'habitos', 'minimo'];
+const SALUDES = ['sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano', 'sano',
+  'lesion', 'lesion', 'diabetes', 'embarazoCompleto', 'mayor', 'menor', 'tca', 'rinon', 'imcBajo', 'dolor', 'animo', 'sueno', 'pesoRapido', 'comePoco'];
+const comboDe = i => { const uso = USOS[i % USOS.length], salud = SALUDES[(i * 7 + Math.floor(i / USOS.length)) % SALUDES.length];
+  const plat = i % 2 === 0 ? 'ios' : 'android', reloj = plat === 'ios' && i % 8 === 0, salud_app = reloj || i % 4 === 0 || i % 4 === 1;
+  return { uso, salud, plat, reloj, saludApp: salud_app, glass: plat === 'ios' && i % 10 !== 4 }; };
+if (process.env.COMBOS === '1') {
+  P.length = 0;
+  for (let i = 0; i < 300; i++) {
+    const p = genP(1000 + i); p.i = i; const c = comboDe(i), rr = rng(31000 + i + SEM * 7919), pick = a => a[Math.floor(rr() * a.length)];
+    const ev = (d, k, v) => { (p.eventos[d] = p.eventos[d] || []).push([k, v]); };
+    Object.assign(p, { uso: c.uso, salud: c.salud, plat: c.plat, reloj: c.reloj, saludApp: c.saludApp, glass: c.glass, nuevo: null, estilo: null, habitos: false, tca: false, rinon: false, embarazo: false, diabetes: false, animo: null, sueno: null });
+    const has = k => c.uso.includes(k) || c.uso === 'todo';
+    p.noEntrena = !(has('entrena') || ['cardio', 'clases', 'casa', 'todo'].includes(c.uso));
+    p.comida = has('come') || c.uso === 'habitos' ? (p.comida === 'nada' ? 'bien' : p.comida) : 'nada';
+    p.ayuno = has('ayuna') ? pick(['14:10', '16:8', '16:8', '18:6', '20:4', 'OMAD', '5:2']) : null;
+    if (c.uso === 'cardio') { p.cardio = true; p.soloCardio = true; }
+    if (c.uso === 'todo') { p.cardio = true; p.constancia = 'alta'; }
+    if (c.uso === 'clases') p.estilo = pick(['yoga', 'pilates', 'movilidad', 'mixto']);
+    if (c.uso === 'casa') p.equipo = pick(['casa', 'mancuernas', 'parque']);
+    if (c.uso === 'habitos') { p.habitos = true; p.comida = 'bien'; }
+    if (c.uso === 'minimo') { p.constancia = 'baja'; p.comida = rr() < 0.5 ? 'nada' : 'poco'; }
+    // estado de salud
+    const S0 = c.salud; p.extraFijo = true; p.extra = null;
+    if (S0 === 'lesion') p.les = [pick(LES)].concat(rr() < 0.3 ? [pick(LES)] : []).filter((x, k, a) => a.indexOf(x) === k); else if (S0 === 'sano') p.les = [];
+    if (S0 === 'diabetes') p.extra = 'diabetes';
+    if (S0 === 'embarazoCompleto') { p.sexo = 'm'; p.edad = [24, 28, 31, 34, 37][i % 5]; p.extra = 'embarazoCompleto'; }
+    if (S0 === 'mayor') p.extra = 'mayor';
+    if (S0 === 'menor') { p.edad = i % 3 ? 16 : 17; }
+    if (S0 === 'tca') p.tca = true;
+    if (S0 === 'rinon') p.rinon = true;
+    if (S0 === 'imcBajo') { p.peso = Math.round(16.8 * (p.alto / 100) ** 2 * 10) / 10; }
+    if (S0 === 'dolor') p.extra = 'dolor';
+    if (S0 === 'animo') p.animo = 'bajo';
+    if (S0 === 'sueno') p.sueno = 'poco';
+    if (S0 === 'pesoRapido' && p.edad >= 18) p.extra = 'pesoRapido';
+    if (S0 === 'comePoco' && p.edad >= 18) { p.extra = 'comePoco'; if (p.comida === 'nada') p.comida = 'poco'; }
+    // la app no deja ayunar a menores, embarazo, TCA ni IMC bajo: esas personas no lo «fuerzan» por dentro
+    if (p.ayuno && (p.edad < 18 || S0 === 'tca' || S0 === 'imcBajo' || S0 === 'embarazoCompleto')) p.ayuno = null;
+    // los sanos llevan además, a veces, un comportamiento de uso (pausa larga, cambio de teléfono, códigos, trampas, Premium que caduca…)
+    if (S0 === 'sano' && rr() < 0.45) p.extra = pick(['pausaLarga', 'cambioTelefono', 'codigos', 'trampas', 'veterano', 'premiumCaduca']);
+    if (c.reloj && rr() < 0.7) p.premium = true; // quien tiene reloj suele ser Premium (para entrenar sin el iPhone)
+    P.push(p);
+  }
+}
+if (process.argv[2] === '--entorno') { // para el flujo de GitHub: PLAT, NATIVO, RELOJ y GLASS de esa persona
+  const c = comboDe(+process.argv[3]); console.log(`PLAT=${c.plat} NATIVO=1${c.reloj ? ' RELOJ=1' : ''}${c.glass ? ' GLASS=1' : ''}`); process.exit(0); }
 // Auditoría 2 (dic 2026, tanda 2): cada una de las 200 personas tiene además UN comportamiento extra, repartidos para que haya de todo:
 const EXTRAS = ['embarazoCompleto', 'pesoRapido', 'comePoco', 'diabetes', 'mayor', 'dolor', 'pausaLarga', 'cambioTelefono', 'codigos', 'trampas', 'veterano', 'premiumCaduca'];
 P.forEach((p, idx) => {
   const ev = (d, k, v) => { (p.eventos[d] = p.eventos[d] || []).push([k, v]); };
   const k0 = (idx * 5 + Math.floor(idx / 12) + SEM * 7) % EXTRAS.length;
-  if (p.sexo === 'm' && p.edad >= 19 && p.edad <= 43 && !p.embarazo && idx % 3 === 0) p.extra = 'embarazoCompleto'; // 1 de cada 3 mujeres en edad fértil
+  if (p.extraFijo) {} // COMBOS: el estado de salud ya está elegido
+  else if (p.sexo === 'm' && p.edad >= 19 && p.edad <= 43 && !p.embarazo && idx % 3 === 0) p.extra = 'embarazoCompleto'; // 1 de cada 3 mujeres en edad fértil
   else if (p.edad >= 73 && idx % 2 === 0) p.extra = 'mayor';
   else for (let t = 0; t < EXTRAS.length; t++) { const x = EXTRAS[(k0 + t) % EXTRAS.length];
     if (x === 'embarazoCompleto' || x === 'mayor') continue;
@@ -102,7 +156,7 @@ P.forEach((p, idx) => {
   if (p.extra === 'veterano') p.veterano = true;
   if (p.extra === 'premiumCaduca') { p.premium = true; for (let d = 60 + (idx % 30); d < 730; d += 120) ev(d, 'caducaEnEntreno', null); }
 });
-const desc = p => `Q${String(p.i).padStart(3, '0')}${p.estilo ? ' ' + p.estilo.toUpperCase() : ''} ${p.edad}${p.sexo} ${p.peso}kg/${p.alto} ${p.meta}${p.les.length ? ' [' + p.les + ']' : ''}${p.ayuno ? ' ayuno' + p.ayuno : ''}${p.embarazo ? ' embarazo' : ''}${p.diabetes ? ' diabetes' : ''}${p.animo ? ' ánimo' : ''}${p.sueno ? ' sueño' : ''} ${p.constancia} ${p.equipo}${p.us ? ' US' : ''} ${p.premium ? 'Pre' : 'Grat'} ${p.lang}${p.mini ? ' mini' : ''}${p.tca ? ' TCA' : ''}${p.rinon ? ' riñón' : ''}${p.nuevo ? ' «' + p.nuevo + '»' : ''}${p.extra ? ' +' + p.extra : ''}`;
+const desc = p => `Q${String(p.i).padStart(3, '0')}${p.estilo ? ' ' + p.estilo.toUpperCase() : ''} ${p.edad}${p.sexo} ${p.peso}kg/${p.alto} ${p.meta}${p.les.length ? ' [' + p.les + ']' : ''}${p.ayuno ? ' ayuno' + p.ayuno : ''}${p.embarazo ? ' embarazo' : ''}${p.diabetes ? ' diabetes' : ''}${p.animo ? ' ánimo' : ''}${p.sueno ? ' sueño' : ''} ${p.constancia} ${p.equipo}${p.us ? ' US' : ''} ${p.premium ? 'Pre' : 'Grat'} ${p.lang}${p.mini ? ' mini' : ''}${p.tca ? ' TCA' : ''}${p.rinon ? ' riñón' : ''}${p.nuevo ? ' «' + p.nuevo + '»' : ''}${p.extra ? ' +' + p.extra : ''}${p.uso ? ` ·${p.uso}· ${p.salud} ${p.plat}${p.reloj ? '+reloj' : ''}${p.glass ? '+vidrio' : ''}${p.saludApp ? '+salud' : ''}` : ''}`;
 
 if (process.env.LISTAR) { P.forEach(p => console.log(desc(p))); process.exit(0); } // LISTAR=1: solo la lista de personas
 const EQ = { gym: 'EQUIP_GYM', casa: "['pc','est']", mancuernas: "['pc','est','man','ban','bnd','bici']", parque: "['pc','est','dom','par','barra_paralelas']" };
@@ -113,10 +167,26 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
   const borrados = new Set();
   // Auditoría 1.13: REGIONES=UY,MX,BR,… reparte países (coma o punto decimal) y la persona escribe los números con el separador de su teléfono
   const REGS = process.env.REGIONES ? process.env.REGIONES.split(',') : null, reg = REGS ? REGS[p.i % REGS.length] : null;
-  const abrir = async (storage, t) => { const x = await abrirApp({ t0: t, storage, seed: 7000 + p.i + SEM * 100003, antes: w => { if (p.us) w.PF_REGION = 'US'; if (reg) w.PF_REGION = reg; } });
+  // COMBOS · entrenos que graban otras apps durante los 3 años (Salud en iPhone, Health Connect en Android): carreras, bici, yoga…,
+  // a veces el mismo desde dos apps, algunos de la propia PandarIA (no deben entrar), escritos a mano (sin puntos) y cortos (fuera)
+  const WKS = [];
+  if (p.saludApp) { const rw = rng(41000 + p.i), iso = t => new Date(t).toISOString();
+    const FU = p.plat === 'ios' ? [['Apple Watch', 'com.apple.health.watch'], ['Strava', 'com.strava'], ['Mi Fitness', 'com.xiaomi.wearable']] : [['samsung SM-R960', 'com.sec.android.app.shealth'], ['com.strava', 'com.strava'], ['com.google.android.apps.fitness', 'com.google.android.apps.fitness']];
+    const TIP = ['running', 'walking', 'cycling', 'yoga', 'swimming', 'hiking', 'elliptical', 'highIntensityIntervalTraining'];
+    for (let d = 1 + Math.floor(rw() * 3); d < DIAS; d += 2 + Math.floor(rw() * 4)) {
+      const ini = T0 + d * D + (7 + Math.floor(rw() * 12)) * H, min = rw() < 0.08 ? 3 : 20 + Math.floor(rw() * 60), tipo = TIP[Math.floor(rw() * TIP.length)], [fn, fid] = FU[Math.floor(rw() * FU.length)];
+      const man = rw() < 0.07, base = { workoutType: tipo, startDate: iso(ini), endDate: iso(ini + min * 60000), duration: min * 60, sourceName: fn, sourceId: fid, platformId: `w${p.i}-${d}`,
+        metadata: man ? (p.plat === 'ios' ? { HKWasUserEntered: '1' } : { recordingMethod: '3' }) : (p.plat === 'ios' ? {} : { recordingMethod: '1' }), totalEnergyBurned: p.plat === 'ios' ? min * 9 : undefined };
+      WKS.push(base);
+      if (rw() < 0.12) { const [fn2, fid2] = FU[(FU.findIndex(x => x[1] === fid) + 1) % FU.length]; WKS.push(Object.assign({}, base, { sourceName: fn2, sourceId: fid2, platformId: `w${p.i}-${d}b`, startDate: iso(ini + 60000), endDate: iso(ini + (min - 1) * 60000) })); }
+      if (rw() < 0.06) WKS.push(Object.assign({}, base, { workoutType: 'traditionalStrengthTraining', sourceName: 'PandarIA Fit', sourceId: 'com.pandaria.fit', platformId: `w${p.i}-${d}p`, startDate: iso(ini + 3 * H), endDate: iso(ini + 3 * H + 45 * 60000) }));
+    } }
+  const hcGuardados = { wk: 0, cal: 0, reloj: 0 }, sumaHc = () => { const w = a && a.w; if (!w || !w.__HCWK) return; hcGuardados.wk += w.__HCWK.length; hcGuardados.cal += w.__HCS.filter(x => x.dataType === 'calories').length; hcGuardados.reloj += (w.__PFW || {}).contexto || 0; w.__HCWK.length = 0; w.__HCS.length = 0; if (w.__PFW) w.__PFW.contexto = 0; };
+  let a = null;
+  const abrir = async (storage, t) => { const x = await abrirApp({ t0: t, storage, seed: 7000 + p.i + SEM * 100003, antes: w => { if (p.us) w.PF_REGION = 'US'; if (reg) w.PF_REGION = reg; if (WKS.length) w.__WKS = WKS; } });
     // entrenos que el usuario simulado intentó borrar (toque al azar en «Eliminar entreno»): si faltan al final, no cuentan como pérdida
     x.w.__borrado = id => borrados.add(id); x.ev(`(()=>{ const o=A.delSession; A.delSession=id=>{ window.__borrado(id); return o(id); }; const l=A.lpBorrar; A.lpBorrar=()=>{ (LP_SEL?[...LP_SEL]:[]).filter(k=>k.indexOf('s:')===0).forEach(k=>window.__borrado(k.slice(2))); return l(); }; })()`); return x; }; // 1.12: «Limpiar datos de prueba» también es un borrado del usuario
-  let a = await abrir({}, T0);
+  a = await abrir({}, T0);
   // GLASS=1: cuántas veces se usó la barra, los avisos y los menús nativos simulados (prueba de que el modo vidrio estaba activo)
   const gl = { barras: 0, visibles: 0, avisos: 0, menus: 0 }; const sumaGlass = () => { const g = a.w.__GLASS; if (g) for (const k in gl) gl[k] += g[k]; };
   const misIds = [];
@@ -130,7 +200,8 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     S.profile={name:'Q${p.i}',age:${p.edad},height:${p.alto},weight:${p.peso},sex:'${p.sexo}',fitness:'${p.forma}',injuries:${JSON.stringify(st.les)}${st.embarazo ? ',embarazo:true' : ''}};
     S.measures.push({id:'m0',date:Date.now()-7*DAY,peso:${p.peso}}); window.isPremium=()=>${st.premium};
     const n=nut(); n.goal='${goalN(st.meta)}'; ${st.ayuno ? `n.fast.screened=true; n.fast.plan='${st.ayuno}';${p.diabetes ? ' n.fast.diabetes=true;' : ''}` : ''}
-    ${p.habitos ? 'n.habitos=true;' : ''}${p.tca ? " saludSet('tca',true);" : ''}${p.rinon ? " saludSet('rinon',true);" : ''} save(true); render();`);
+    ${p.habitos ? 'n.habitos=true;' : ''}${p.tca ? " saludSet('tca',true);" : ''}${p.rinon ? " saludSet('rinon',true);" : ''}
+    ${p.saludApp ? "S.settings.hc=Object.assign(S.settings.hc||{},{on:true,perm13:true,wkPerm:true,wk:true,wkDesde:Date.now()-DAY,writeWorkouts:true,writeFood:true,writeWater:true});" : ''} save(true); render();`);
   const dia0 = () => a.ev('dayKey()');
   const rutinas = () => {
     limpiar();
@@ -231,6 +302,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         }
         erroresDe(`evento ${k}`);
       }
+      if (p.saludApp && dia % 3 === 1) { a.w.__T = Math.max(a.w.__T, b0 + 0.5 * H); a.ev(`try{ window.PF_wk && PF_wk.hcWorkouts(Date.now()); }catch(e){ window.__hcErr=String(e); }`); for (let k = 0; k < 6; k++) await new Promise(z => setImmediate(z)); a.avanzar(2000); for (let k = 0; k < 4; k++) await new Promise(z => setImmediate(z)); const he = a.ev(`window.__hcErr||''`); if (he) { f.errores.add('entrenos de Salud/Health Connect: ' + he); a.ev(`window.__hcErr=''`); } a.ev(`MODALS.length&&MODALS.some(m=>/entrenos de|workouts from|treinos do/i.test(JSON.stringify(m)))&&(MODALS.length=0,renderModals())`); erroresDe('entrenos de otras apps'); }
       const activo = !(p.constancia === 'abandona' && dia > 120 && dia < 300) && !(p.constancia === 'temporadas' && Math.floor(dia / 60) % 2 === 1) && !(p.pausaDesde && dia >= p.pausaDesde && dia < p.pausaHasta);
       const prob = { alta: 0.85, media: 0.6, baja: 0.3, abandona: 0.8, temporadas: 0.8 }[p.constancia];
       const rapido = process.env.RAPIDO && dia >= +process.env.RAPIDO && dow !== 1; // años siguientes: 6 de cada 7 días sin pantallas (los lunes, completos)
@@ -238,7 +310,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         a.w.__T = b0 + 3 * H; for (let k = 0; k < 3; k++) a.ev(`A.water(${[250, 330, 500][k]})`);
         if (p.comida !== 'nada' && r() < 0.7) a.ev(`(()=>{ const f=alimGet('05062'), k=dayKey(), n=nd(); const it=Object.assign(alimMac(f,180),{id:uid(),fid:'05062',n:f.n,gr:180,m:'almuerzo',t:Date.now()}); n.diario[k]=(n.diario[k]||[]).concat([it]); save(); })()`);
         a.w.__T = b0 + 11 * H;
-        if (a.ev(`!!(S.plan&&S.plan.days.includes(new Date().getDay()))`) && r() < prob) {
+        if (!p.noEntrena && a.ev(`!!(S.plan&&S.plan.days.includes(new Date().getDay()))`) && r() < prob) {
           const ok = a.ev(`(()=>{ try{ const x=nextInPlan(); if (!x||!x.r) return 0; const it=x.r.items.map(i=>{ const o=activeItemFrom(i,x.r); o.uid=uid(); o.sets.forEach(s=>{ s.kg=s.sk??s.tk??null; s.reps=s.sr??s.tr??null; s.time=s.st??s.tt??null; s.done=true; }); return o; }); S.sessions.push({id:uid(),routineId:x.r.id,routineName:x.r.name,start:Date.now()-50*60000,end:Date.now(),intensity:7,items:it,prs:[]}); save(); return 1; }catch(e){ return String(e); } })()`);
           if (ok !== 1 && ok !== 0) f.errores.add('entreno rápido: ' + ok); else if (ok) { sesionesUI++; misIds.push(a.ev(`(S.sessions[S.sessions.length-1]||{}).id+'|'+(S.sessions[S.sessions.length-1]||{}).routineId`)); }
         }
@@ -260,10 +332,10 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         if (st.ayuno && st.ayuno !== '5:2') { a.w.__T = b0 + 5 * H; a.ev(`if (nut().fast.active) A.fastEndNow();`); a.avanzar(500); limpiar(); }
         // entreno
         const toca = a.ev(`!!(S.plan&&S.plan.days.includes(new Date().getDay()))`);
-        if ((toca || (p.doble && r() < 0.3)) && r() < prob) {
+        if (!p.noEntrena && (toca || (p.doble && r() < 0.3)) && r() < prob) {
           for (let vez = 0; vez < (p.doble && r() < 0.4 ? 2 : 1); vez++) {
             a.w.__T = b0 + (p.nocturno ? 16 : 10 + vez * 6) * H; limpiar();
-            if (p.cardio && r() < 0.4) { // cardio ahora, de verdad, con su temporizador
+            if (p.cardio && (p.soloCardio || r() < 0.4)) { // cardio ahora, de verdad, con su temporizador
               a.ev(`try{ A.cardioAhora && A.cardioAhora(); }catch(e){}`); a.avanzar(300);
               const cb = a.w.document.querySelector('#modals .btn.pri[data-a="cbm"], #layers .layer:last-child .btn.pri[data-a]'); if (cb) { cb.click(); a.avanzar(300); }
               a.avanzar(25 * 60000); a.ev(`(document.querySelector('#modals .btn.pri[data-a="cbm"]')||{click(){}}).click()`); a.avanzar(500); limpiar(); erroresDe('cardio'); continue;
@@ -313,7 +385,14 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
               if (r() < 0.05) continue;
               const kg = p.datosRaros && r() < 0.03 ? [0, 999, -5][Math.floor(r() * 3)] : s.kg;
               a.ev(`(()=>{ const s=wkItem('${s.u}').sets[${s.i}]; ${s.m === 'p' ? `s.kg=${kg == null ? 'null' : kg}; s.reps=${Math.max(1, (s.reps || 8) - (r() < 0.15 ? 2 : 0))};` : s.m === 'r' ? `s.reps=${Math.max(1, s.reps || 10)};` : `s.time=${s.time || 30};`} })()`);
-              a.tocar('wkCheck', `${s.u}|${s.i}`); a.ev(`document.querySelector('#modals [data-a="cbm"]')&&MODALS.filter(m=>!m.locked).length&&document.querySelector('#modals [data-a="cbm"]').click()`); a.avanzar(3000);
+              if (p.reloj && r() < 0.6 && a.ev(`!!(window.__WL&&window.__WL.mensaje)`)) { // la serie se marca en el Apple Watch (a veces la orden llega tarde)
+                const tarde = r() < 0.2 ? 4 + Math.floor(r() * 20) : 0;
+                a.ev(`window.__WL.mensaje({m: JSON.stringify({c:'hecha', uid:'${s.u}', i:${s.i}, t: Date.now()/1000 - ${tarde}})})`); a.avanzar(500);
+                f.cuenta.relojOrdenes = (f.cuenta.relojOrdenes || 0) + 1;
+                if (!a.ev(`!!(S.active && (wkItem('${s.u}')||{sets:[]}).sets[${s.i}] && wkItem('${s.u}').sets[${s.i}].done)`) && a.ev(`!!S.active`)) f.datos.add(`Apple Watch: una serie marcada en el reloj no quedó hecha en el iPhone (día ${dia})`);
+                if (r() < 0.15) a.ev(`window.__WL.mensaje({m: JSON.stringify({c:'${r() < 0.5 ? 'mas30' : 'saltarDescanso'}', t: Date.now()/1000})})`);
+                a.avanzar(3000);
+              } else { a.tocar('wkCheck', `${s.u}|${s.i}`); a.ev(`document.querySelector('#modals [data-a="cbm"]')&&MODALS.filter(m=>!m.locked).length&&document.querySelector('#modals [data-a="cbm"]').click()`); a.avanzar(3000); }
             }
             if (r() < 0.04) a.ev(`(()=>{ const it=S.active.items[0]; typeof dolorGuardar==='function'&&dolorGuardar(it.exId, ${3 + Math.floor(r() * 5)}); })()`);
             const olv = p.olvida && r() < 0.3; if (olv) a.w.__T += 5 * H; // se olvidó de terminarlo: lo cierra 5 h después
@@ -435,7 +514,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
       if (dia % REAB === REAB - 1) {
         const antes = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, rut:S.routines.length, dia:Object.values(nd().diario).filter(x=>x&&x.length).length})`)); const kAntes = JSON.parse(a.ev(`JSON.stringify(Object.entries(nd().diario).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length))`));
         a.ev(`save(true)`); const storage = {}; for (let k = 0; k < a.w.localStorage.length; k++) { const key = a.w.localStorage.key(k); storage[key] = a.w.localStorage.getItem(key); }
-        const tt = a.w.__T; if (process.env.DBGK) console.log('LS tiene', process.env.DBGK, JSON.parse(storage['pandaria-fit-v1']||'{}').nutri?.diario?.[process.env.DBGK]?.length, 'mem', a.ev(`(nd().diario['${process.env.DBGK}']||[]).length`), 'pend', a.pendientes()); sumaGlass(); a.cerrar(); a = await abrir(storage, tt + 6 * H); f.reaperturas++;
+        const tt = a.w.__T; if (process.env.DBGK) console.log('LS tiene', process.env.DBGK, JSON.parse(storage['pandaria-fit-v1']||'{}').nutri?.diario?.[process.env.DBGK]?.length, 'mem', a.ev(`(nd().diario['${process.env.DBGK}']||[]).length`), 'pend', a.pendientes()); sumaGlass(); sumaHc(); a.cerrar(); a = await abrir(storage, tt + 6 * H); f.reaperturas++;
         a.ev(`window.isPremium=()=>${st.premium}; MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers(); render();`);
         const desp = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, rut:S.routines.length, dia:Object.values(nd().diario).filter(x=>x&&x.length).length})`));
         if (JSON.stringify(antes) !== JSON.stringify(desp)) { const kD = JSON.parse(a.ev(`JSON.stringify(Object.entries(nd().diario).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length))`)); f.datos.add(`al reabrir cambió: ${JSON.stringify(antes)} → ${JSON.stringify(desp)} · perdidos ${kAntes.filter(k=>!kD.includes(k)).join(',')} · nuevos ${kD.filter(k=>!kAntes.includes(k)).join(',')} · hoy ${a.ev('dayKey()')}`); }
@@ -453,12 +532,31 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     const sinRutina = faltan.filter(([, rid]) => !R.rut.includes(rid)).length, sueltos = faltan.length - sinRutina;
     if (faltan.length) f.datos.add(`faltan ${faltan.length} de ${misIds.length} entrenos: ${sinRutina} por rutina eliminada (con aviso) y ${sueltos} sueltos`); }
   const nGui = (f.lento.guiada || []).length;
+  // COMBOS · entrenos de otras apps: qué entró en Mi historial, sin lo de PandarIA, sin duplicados ni cortos; lo escrito a mano, marcado
+  let salud = null;
+  if (p.saludApp) { sumaHc();
+    const E = JSON.parse(a.ev(`JSON.stringify(S.sessions.filter(s=>s.ext).map(s=>({st:s.start,en:s.end,f:s.ext.fuente||'',m:!!s.ext.manual,id:s.ext.id||s.ext.pid||''})))`));
+    const hs = JSON.parse(a.ev(`JSON.stringify(S.settings.hc||{})`));
+    const panda = E.filter(x => /pandaria/i.test(x.f)), cortos = E.filter(x => x.en - x.st < 4 * 60000);
+    const dup = E.filter((x, k) => E.some((y, j) => j < k && Math.abs(y.st - x.st) < 5 * 60000));
+    const esperados = WKS.filter(x => !/pandaria/i.test(x.sourceId) && Date.parse(x.endDate) - Date.parse(x.startDate) >= 5 * 60000 && Date.parse(x.endDate) < T0 + DIAS * D).length;
+    const fuentesRaras = E.filter(x => /^com\.|^samsung SM/.test(x.f) && p.plat === 'android' && !/^samsung SM/.test(x.f));
+    salud = { importados: E.length, posibles: esperados, manuales: E.filter(x => x.m).length, guardadosComoEntreno: hcGuardados.wk, calorias: hcGuardados.cal, wkPerm: !!hs.wkPerm, wkDesde: hs.wkDesde || 0 };
+    if (panda.length) f.datos.add(`Salud/Health Connect: ${panda.length} entrenos de la propia PandarIA entraron en Mi historial`);
+    if (cortos.length) f.datos.add(`Salud/Health Connect: ${cortos.length} entrenos de menos de 5 min entraron en Mi historial`);
+    if (dup.length) f.datos.add(`Salud/Health Connect: ${dup.length} entrenos duplicados (misma hora desde dos apps)`);
+    if (fuentesRaras.length) f.datos.add(`Health Connect: ${fuentesRaras.length} entrenos con el paquete en vez del nombre de la app (${fuentesRaras[0].f})`);
+    if (hs.wkPerm && hs.wk && esperados > 20 && E.length < esperados * 0.3) f.datos.add(`Salud/Health Connect: solo entraron ${E.length} de ~${esperados} entrenos de otras apps`);
+    if (!p.premium && hcGuardados.wk) f.reglas.add(`sin Premium se guardaron ${hcGuardados.wk} entrenos en Health Connect`);
+  }
+  const reloj = p.reloj ? { contextos: hcGuardados.reloj, ordenes: f.cuenta.relojOrdenes || 0 } : null;
+  if (p.reloj && !hcGuardados.reloj) f.datos.add('Apple Watch emparejado: el iPhone nunca le mandó el resumen del día');
   // 1.11: ¿PandarIA hace progresar? por ejercicio con 10+ sesiones: carga (o tiempo) media de las 5 primeras frente a las 5 últimas
   const ia = JSON.parse(a.ev(`JSON.stringify((()=>{ const m={}; S.sessions.forEach(s=>(s.items||[]).forEach(it=>{ const ex=getEx(it.exId); if (!ex) return; const d=(it.sets||[]).filter(x=>x.done&&x.t!=='c');
       const v=ex.mode==='p'?Math.max(0,...d.map(x=>+x.kg||0)):ex.mode==='t'?Math.max(0,...d.map(x=>+x.time||0)):Math.max(0,...d.map(x=>+x.reps||0)); if (v>0&&v<1000) (m[it.exId]=m[it.exId]||[]).push(v); }));
     const o={ejercicios:0,suben:0,igual:0,bajan:0}; Object.values(m).filter(v=>v.length>=10).forEach(v=>{ const a=v.slice(0,5).reduce((x,y)=>x+y,0)/5, b=v.slice(-5).reduce((x,y)=>x+y,0)/5; o.ejercicios++; if (b>a*1.03) o.suben++; else if (b<a*0.97) o.bajan++; else o.igual++; }); return o; })())`));
   const lento = Object.fromEntries(Object.entries(f.lento).map(([k, v]) => [k, { primero: v[0] ? v[0][1] : 0, ultimo: v.length ? v[v.length - 1][1] : 0, max: Math.max(0, ...v.map(x => x[1])) }]));
-  const res = { guiadas: nGui, ia, prem: !!p.premium, p: desc(p), errores: [...f.errores], raros: [...f.raros], ciencia: [...f.ciencia], identidad: [...f.identidad], datos: [...f.datos], numeros: [...f.numeros], reglas: [...f.reglas], oraculo: f.oraculo, cuenta: Object.fromEntries(Object.entries(f.cuenta).map(([k, v]) => [k, v.length])), lento, fin, reaperturas: f.reaperturas, toques: f.toques, intentos, s: Math.round((Date.now() - t0) / 1000) };
+  const res = { guiadas: nGui, ia, prem: !!p.premium, p: desc(p), combo: p.uso ? { uso: p.uso, salud: p.salud, plat: p.plat, reloj: !!p.reloj, glass: !!p.glass, saludApp: !!p.saludApp } : undefined, saludApp: salud, relojRes: reloj, errores: [...f.errores], raros: [...f.raros], ciencia: [...f.ciencia], identidad: [...f.identidad], datos: [...f.datos], numeros: [...f.numeros], reglas: [...f.reglas], oraculo: f.oraculo, cuenta: Object.fromEntries(Object.entries(f.cuenta).map(([k, v]) => [k, v.length])), lento, fin, reaperturas: f.reaperturas, toques: f.toques, intentos, s: Math.round((Date.now() - t0) / 1000) };
   sumaGlass(); if (a.w.__GLASS) res.glass = gl;
   fs.appendFileSync(OUT, JSON.stringify(res) + '\n');
   console.log(`${res.p}: ${res.errores.length} err · ${res.raros.length} raros · ${res.ciencia.length} ciencia · ${res.identidad.length} ident · ${res.datos.length} datos · ${res.numeros.length} números · ${res.reglas.length} reglas (${f.oraculo} comprobaciones) · ${fin.ses} entrenos · ${fin.kb} KB · ${res.s} s${res.glass ? ` · vidrio: ${gl.visibles} barras, ${gl.avisos} avisos, ${gl.menus} menús` : ''}`);

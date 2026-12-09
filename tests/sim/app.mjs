@@ -14,7 +14,8 @@ function htmlIos() {
   fs.cpSync(path.join(raiz, 'www'), path.join(d, 'www'), { recursive: true });
   execFileSync(process.execPath, [path.join(raiz, 'scripts', 'version-play.mjs'), path.join(d, 'www', 'index.html')], { stdio: 'pipe' });
   execFileSync(process.execPath, [path.join(raiz, 'scripts', 'version-ios.mjs')], { cwd: d, stdio: 'pipe' });
-  return { idx: fs.readFileSync(path.join(d, 'www', 'index.html'), 'utf8'), pre: fs.readFileSync(path.join(d, 'www', 'premium.js'), 'utf8') };
+  return { idx: fs.readFileSync(path.join(d, 'www', 'index.html'), 'utf8'), pre: fs.readFileSync(path.join(d, 'www', 'premium.js'), 'utf8'),
+    nat: fs.readFileSync(path.join(d, 'www', 'native.js'), 'utf8'), wat: fs.readFileSync(path.join(d, 'www', 'watch.js'), 'utf8') };
 }
 export const IOS = process.env.PLAT === 'ios';
 const FUENTE = IOS ? htmlIos() : null;
@@ -25,7 +26,14 @@ export const GLASS = IOS && process.env.GLASS === '1';
 const GLASS_JS = GLASS ? fs.readFileSync(new URL('../../www/glass.js', import.meta.url), 'utf8') : '';
 // Auditoría 2: PF_WWW=<carpeta> abre otra versión de la app (por ejemplo una vieja sacada de git) en vez de www/
 const WWW = process.env.PF_WWW ? path.resolve(process.env.PF_WWW) + '/' : new URL('../../www/', import.meta.url).pathname;
-const HTML = (FUENTE ? FUENTE.idx : fs.readFileSync(WWW + 'index.html', 'utf8')).replace(/<\/body>(?![\s\S]*<\/body>)/, () => `<script>${FUENTE ? FUENTE.pre : fs.readFileSync(WWW + 'premium.js', 'utf8')}</script>${GLASS ? `<script>${GLASS_JS}</script>` : ''}</body>`);
+// Auditoría 5 (1.13 / 1.13.1) · NATIVO=1: como la app instalada (Capacitor nativo) con native.js y, en iPhone, watch.js.
+// Complementos simulados: Health (Salud / Health Connect: entrenos de otras apps en window.__WKS, lo que guarda la app en
+// __HCS / __HCWK), PFWatch (reloj emparejado si RELOJ=1; las órdenes del reloj se mandan con window.__WL.mensaje) y el resto
+// responde vacío.
+export const NATIVO = process.env.NATIVO === '1', RELOJ = IOS && NATIVO && process.env.RELOJ === '1';
+const NAT_JS = NATIVO ? (FUENTE ? FUENTE.nat : fs.readFileSync(WWW + 'native.js', 'utf8')) : '';
+const WAT_JS = NATIVO && IOS ? (FUENTE ? FUENTE.wat : fs.readFileSync(WWW + 'watch.js', 'utf8')) : '';
+const HTML = (FUENTE ? FUENTE.idx : fs.readFileSync(WWW + 'index.html', 'utf8')).replace(/<\/body>(?![\s\S]*<\/body>)/, () => `<script>${FUENTE ? FUENTE.pre : fs.readFileSync(WWW + 'premium.js', 'utf8')}</script>${GLASS ? `<script>${GLASS_JS}</script>` : ''}${WAT_JS ? `<script>${WAT_JS}</script>` : ''}${NAT_JS ? `<script>${NAT_JS}</script>` : ''}</body>`);
 
 export function rng(seed) { let s = seed >>> 0 || 1; return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -86,6 +94,29 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}
       w.addEventListener('error', e => errores.push('error: ' + (e.message || e.error)));
       w.addEventListener('unhandledrejection', e => errores.push('promesa: ' + String(e.reason && (e.reason.stack || e.reason)).slice(0, 300)));
       for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
+      if (NATIVO) {
+        const prev = (w.Capacitor && w.Capacitor.Plugins) || {};
+        w.__WKS = []; w.__HCS = []; w.__HCWK = []; w.__PFW = { contexto: 0, enVivo: 0, abrir: 0, guardar: 0 }; w.__WL = {};
+        const Health = {
+          isAvailable: async () => ({ available: true }),
+          requestAuthorization: async o => ({ readAuthorized: [...(o.read || [])], readDenied: [], writeAuthorized: [...(o.write || [])], writeDenied: [] }),
+          checkAuthorization: async o => ({ readAuthorized: [...((o && o.read) || [])], readDenied: [], writeAuthorized: [...((o && o.write) || [])], writeDenied: [] }),
+          queryAggregated: async () => ({ samples: [] }),
+          readSamples: async o => ({ samples: o && o.dataType === 'heartRate' ? [140, 146, 151, 148].map(v => ({ startDate: o.startDate, endDate: o.startDate, value: v })) : [] }),
+          queryWorkouts: async o => { const a = Date.parse(o.startDate), b = Date.parse(o.endDate); return { workouts: w.__WKS.filter(x => Date.parse(x.startDate) >= a && Date.parse(x.endDate) <= b) }; },
+          saveSample: async o => { w.__HCS.push(o); return {}; },
+          saveWorkout: async o => { w.__HCWK.push(o); return { guardado: true }; }
+        };
+        const EST = { soportado: true, emparejado: RELOJ, instalada: RELOJ, alcanzable: RELOJ };
+        const PFWatch = {
+          estado: async () => EST, contexto: async () => { w.__PFW.contexto++; return {}; }, enVivo: async () => { w.__PFW.enVivo++; return {}; },
+          abrirReloj: async () => { w.__PFW.abrir++; return {}; }, guardarEntreno: async () => { w.__PFW.guardar++; return { guardado: RELOJ }; },
+          addListener: (k, fn) => { w.__WL[k] = fn; return { remove() {} }; }
+        };
+        const vacio = new Proxy({}, { get: (t, k) => k === 'then' ? undefined : (...x) => Promise.resolve(k === 'addListener' ? { remove() {} } : {}) });
+        const plug = k => prev[k] || (k === 'Health' ? Health : k === 'PFWatch' ? PFWatch : vacio);
+        w.Capacitor = { isNativePlatform: () => true, getPlatform: () => IOS ? 'ios' : 'android', Plugins: new Proxy({}, { get: (t, k) => plug(k) }), registerPlugin: k => plug(k) };
+      }
       if (antes) antes(w);
     }
   });
