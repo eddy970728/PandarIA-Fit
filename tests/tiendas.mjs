@@ -21,6 +21,9 @@ t(!permitidaPlay('PUT', '/edits/a1/tracks/beta', rel('beta')), 'Play: prueba abi
 t(!permitidaPlay('PUT', '/edits/a1/tracks/wear:production', rel('wear:production')), 'Play: producción de reloj bloqueada');
 t(!permitidaPlay('PUT', '/edits/a1/tracks/internal', rel('production')), 'Play: cuerpo que no coincide con la pista');
 t(!permitidaPlay('PUT', '/edits/a1/tracks/alpha', rel('alpha', { status: 'inProgress', userFraction: 0.1 })), 'Play: lanzamiento por fases bloqueado');
+t(permitidaPlay('PUT', '/edits/a1/tracks/internal', rel('internal', { status: 'draft' })), 'Play: borrador en la interna permitido (1.13.1)');
+t(!permitidaPlay('PUT', '/edits/a1/tracks/production', rel('production', { status: 'draft' })), 'Play: ni siquiera un borrador en producción');
+t(!permitidaPlay('PUT', '/edits/a1/tracks/internal', rel('internal', { status: 'halted' })), 'Play: versión detenida bloqueada');
 t(!permitidaPlay('PATCH', '/edits/a1/details', {}), 'Play: datos de la app bloqueados');
 t(!permitidaPlay('POST', '/inappproducts', {}), 'Play: productos bloqueados');
 t(!permitidaPlay('PUT', '/edits/a1/testers/alpha', {}), 'Play: testers bloqueados');

@@ -17,7 +17,8 @@ export function permitidaPlay(metodo, ruta, cuerpo) {
     const pista = decodeURIComponent(ruta.split('/tracks/')[1] || '');
     if (/^(production|beta)$|^[a-z]+:production$/i.test(pista)) return false;   // ni producción ni prueba abierta
     if (cuerpo && cuerpo.track !== pista) return false;
-    if ((cuerpo?.releases || []).some(r => r.userFraction != null || r.status !== 'completed')) return false;
+    // completa o, desde la 1.13.1 (autorizado por Eddy el 8 dic 2026), borrador (no se publica: se termina en Play Console). Nunca por fases ni detenida.
+    if ((cuerpo?.releases || []).some(r => r.userFraction != null || !['completed', 'draft'].includes(r.status))) return false;
   }
   return true;
 }
