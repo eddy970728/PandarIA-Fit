@@ -105,7 +105,7 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}
           readSamples: async o => ({ samples: o && o.dataType === 'heartRate' ? [140, 146, 151, 148].map(v => ({ startDate: o.startDate, endDate: o.startDate, value: v })) : [] }),
           queryWorkouts: async o => { const a = Date.parse(o.startDate), b = Date.parse(o.endDate); return { workouts: w.__WKS.filter(x => Date.parse(x.startDate) >= a && Date.parse(x.endDate) <= b) }; },
           saveSample: async o => { w.__HCS.push(o); return {}; },
-          saveWorkout: async o => { w.__HCWK.push(o); return { guardado: true }; }
+          saveWorkout: async o => { w.__HCWK.push(Object.assign({}, o, { __prem: typeof w.isPremium === 'function' ? !!w.isPremium() : null })); return { guardado: true }; }
         };
         const EST = { soportado: true, emparejado: RELOJ, instalada: RELOJ, alcanzable: RELOJ };
         const PFWatch = {

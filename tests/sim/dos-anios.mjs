@@ -183,7 +183,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
       if (rw() < 0.12) { const [fn2, fid2] = FU[(FU.findIndex(x => x[1] === fid) + 1) % FU.length]; WKS.push(Object.assign({}, base, { sourceName: fn2, sourceId: fid2, platformId: `w${p.i}-${d}b`, startDate: iso(ini + 60000), endDate: iso(ini + (min - 1) * 60000) })); }
       if (rw() < 0.06) WKS.push(Object.assign({}, base, { workoutType: 'traditionalStrengthTraining', sourceName: 'PandarIA Fit', sourceId: 'com.pandaria.fit', platformId: `w${p.i}-${d}p`, startDate: iso(ini + 3 * H), endDate: iso(ini + 3 * H + 45 * 60000) }));
     } }
-  const hcGuardados = { wk: 0, cal: 0, reloj: 0 }, sumaHc = () => { const w = a && a.w; if (!w || !w.__HCWK) return; hcGuardados.wk += w.__HCWK.length; hcGuardados.cal += w.__HCS.filter(x => x.dataType === 'calories').length; hcGuardados.reloj += (w.__PFW || {}).contexto || 0; w.__HCWK.length = 0; w.__HCS.length = 0; if (w.__PFW) w.__PFW.contexto = 0; };
+  const hcGuardados = { wk: 0, wkGratis: 0, cal: 0, reloj: 0 }, sumaHc = () => { const w = a && a.w; if (!w || !w.__HCWK) return; hcGuardados.wk += w.__HCWK.length; hcGuardados.wkGratis += w.__HCWK.filter(x => x.__prem === false).length; hcGuardados.cal += w.__HCS.filter(x => x.dataType === 'calories').length; hcGuardados.reloj += (w.__PFW || {}).contexto || 0; w.__HCWK.length = 0; w.__HCS.length = 0; if (w.__PFW) w.__PFW.contexto = 0; };
   let a = null;
   const abrir = async (storage, t) => { const x = await abrirApp({ t0: t, storage, seed: 7000 + p.i + SEM * 100003, antes: w => { if (p.us) w.PF_REGION = 'US'; if (reg) w.PF_REGION = reg; if (WKS.length) w.__WKS = WKS; } });
     // entrenos que el usuario simulado intentó borrar (toque al azar en «Eliminar entreno»): si faltan al final, no cuentan como pérdida
@@ -206,7 +206,10 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     ${p.saludApp ? "S.settings.hc=Object.assign(S.settings.hc||{},{on:true,perm13:true,wkPerm:true,wk:true,wkDesde:Date.now()-DAY,writeWorkouts:true,writeFood:true,writeWater:true});" : ''} save(true); render();`);
   const dia0 = () => a.ev('dayKey()');
   const rutinas = () => {
-    limpiar();
+    // 1.13.2: primero deja terminar lo que estaba en marcha. El «Empezar» del check-in abre el entreno 90 ms después y, si quedaba
+    // en la cola, el entreno salía encima del asistente y sus toques iban al entreno (sin rutinas nuevas). En el teléfono nadie abre
+    // el asistente en esos 90 ms
+    a.avanzar(500); limpiar();
     a.ev(`S.routines.forEach(r=>r.archived=true); S.plan=null; save(true);`);
     if (p.estilo) {
       const TPL = { yoga: ['yoga|0', 'yoga|1', 'movilidad|0'], pilates: ['pilates|0', 'pilates|1', 'yoga|0'], movilidad: ['movilidad|0', 'movilidad|1', 'yoga|0'], mixto: [st.equipo === 'gym' ? 'gym|3' : 'casa|0', 'yoga|0', 'pilates|0'] }[p.estilo];
@@ -490,7 +493,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         if (N) { const gk = N.prot / (N.wr || N.w);
           // 1.13: con enfermedad del riñón marcada, 0,8 g/kg es lo que pide la guía KDIGO 2024 (no es un fallo)
           const rinon = (N.notes || []).some(n => /KDIGO/.test(n));
-          if (!rinon && (gk < 1.2 || gk > 2.4)) f.ciencia.add(`proteína ${N.prot} g (${gk.toFixed(2)} g/kg de referencia)`);
+          if (!rinon && (N.prot < Math.round((N.wr || N.w) * 1.2) || gk > 2.4)) f.ciencia.add(`proteína ${N.prot} g (${gk.toFixed(2)} g/kg de referencia)`);   // 1.13.2: 1,2 g/kg redondeado al gramo
           if (N.goal === 'bajar' && N.kcal < N.bmr - 10) f.ciencia.add(`meta ${N.kcal} kcal bajo el basal ${N.bmr}`);
           if (N.kcal < (p.sexo === 'h' ? 1500 : 1200) && N.goal !== 'mantener') f.ciencia.add(`meta de ${N.kcal} kcal con objetivo ${N.goal}`);
           if (N.carbs < 60) f.ciencia.add(`solo ${N.carbs} g de carbohidratos (${N.kcal} kcal, ${N.w} kg)`);
@@ -550,8 +553,10 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     if (cortos.length) f.datos.add(`Salud/Health Connect: ${cortos.length} entrenos de menos de 5 min entraron en Mi historial`);
     if (dup.length) f.datos.add(`Salud/Health Connect: ${dup.length} entrenos duplicados (misma hora desde dos apps)`);
     if (fuentesRaras.length) f.datos.add(`Health Connect: ${fuentesRaras.length} entrenos con el paquete en vez del nombre de la app (${fuentesRaras[0].f})`);
-    if (hs.wkPerm && hs.wk && esperados > 20 && E.length < esperados * 0.3) f.datos.add(`Salud/Health Connect: solo entraron ${E.length} de ~${esperados} entrenos de otras apps`);
-    if (!p.premium && hcGuardados.wk) f.reglas.add(`sin Premium se guardaron ${hcGuardados.wk} entrenos en Health Connect`);
+    // 1.13.2: si la persona desconectó Salud/Health Connect (toca «Desconectar» a propósito), lo de después no tiene por qué entrar
+    if (hs.on && hs.wkPerm && hs.wk && esperados > 20 && E.length < esperados * 0.3) f.datos.add(`Salud/Health Connect: solo entraron ${E.length} de ~${esperados} entrenos de otras apps`);
+    // 1.13.2: se mira si era Premium al guardarse (hay personas que se pasan a Premium o lo dejan a mitad de la simulación)
+    if (hcGuardados.wkGratis) f.reglas.add(`sin Premium se guardaron ${hcGuardados.wkGratis} entrenos en Health Connect`);
   }
   const reloj = p.reloj ? { contextos: hcGuardados.reloj, ordenes: f.cuenta.relojOrdenes || 0 } : null;
   if (p.reloj && !hcGuardados.reloj) f.datos.add('Apple Watch emparejado: el iPhone nunca le mandó el resumen del día');

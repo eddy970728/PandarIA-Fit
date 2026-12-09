@@ -55,8 +55,11 @@ export const oraculoJS = (o = {}) => `(()=>{ try { const RAROS=${!!o.raros};
     chk(); if (goal==='bajar'&&td-c.kcal>td*R.deficit.maxDef+10) regla('déficit de más del 25 %: '+Math.round(td-c.kcal)+' kcal');
     // proteína y grasa con peso de referencia si IMC ≥ 30
     const m2=(h/100)**2, ref=R.proteina.imcRef*m2, wr=w/m2>=R.proteina.imc&&w>ref?Math.round((ref+R.proteina.exceso*(w-ref))*10)/10:w;
-    chk(); if (Math.abs(c.fat-Math.round(wr*R.grasa))>1) num('grasa '+c.fat+' g ≠ '+Math.round(wr*R.grasa)+' g (peso de referencia '+wr+')');
-    const pmax=Math.round(wr*R.proteina[goal]), pmin=sal.rinon?0:Math.round(wr*1.6);
+    // 1.13.2 · nut.carb_min (IOM 2005, ESPEN 2022): si los carbohidratos no llegan a 130 g, la grasa puede bajar hasta 0,6 g/kg
+    // o el 20 % de las calorías (lo mayor) y, desde los 65 años, la proteína hasta 1,2 g/kg; entonces los carbohidratos quedan en ~130 g o menos
+    const fatBase=Math.round(wr*R.grasa), fMin=Math.max(Math.round(wr*0.6), Math.round(c.kcal*0.2/9)), carbMin=c.carbs-Math.max(0,fatBase-c.fat)*9/4<131;   // sin bajar la grasa, ¿faltaban carbohidratos?
+    chk(); if (Math.abs(c.fat-fatBase)>1 && !(carbMin && c.fat<fatBase && c.fat>=fMin-1)) num('grasa '+c.fat+' g ≠ '+fatBase+' g (peso de referencia '+wr+')'+(c.fat<fMin-1?' · por debajo del mínimo '+fMin+' g':''));
+    const pmax=Math.round(wr*R.proteina[goal]), pmin=sal.rinon?0:(carbMin&&a>=65?Math.round(wr*1.2):Math.round(wr*1.6));
     chk(); if (c.prot>pmax+1||c.prot<Math.min(pmin,pmax)-1) num('proteína '+c.prot+' g fuera de '+Math.min(pmin,pmax)+'–'+pmax+' g');
     chk(); if (sal.rinon&&c.prot>Math.round(wr*R.rinon)+1) regla('enfermedad del riñón y proteína '+c.prot+' g (máximo '+Math.round(wr*R.rinon)+' g, KDIGO)');
     chk(); if (c.prot>w*R.proteina.techo+1) regla('proteína '+c.prot+' g: más de 2,5 g por kg');
