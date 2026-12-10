@@ -130,6 +130,14 @@ if (process.env.COMBOS === '1') {
     if (p.ayuno && (p.edad < 18 || S0 === 'tca' || S0 === 'imcBajo' || S0 === 'embarazoCompleto')) p.ayuno = null;
     // los sanos llevan además, a veces, un comportamiento de uso (pausa larga, cambio de teléfono, códigos, trampas, Premium que caduca…)
     if (S0 === 'sano' && rr() < 0.45) p.extra = pick(['pausaLarga', 'cambioTelefono', 'codigos', 'trampas', 'veterano', 'premiumCaduca']);
+    // 10 dic 2026 (Eddy: «todas las combinaciones de uso»): los comportamientos de la auditoría de 200 también en las de 500.
+    // Cualquiera (sana o no) puede además cambiar de unidades o de idioma, viajar, olvidarse entrenos abiertos o meter datos caóticos.
+    if (rr() < 0.4) { const hab = pick(['unidades', 'poliglota', 'viajero', 'olvida', 'caotico', 'unidades', 'poliglota']); p.nuevo = hab;
+      if (hab === 'unidades') for (let d = 30 + (i % 25), k = 0; d < 730; d += 60, k++) ev(d, 'unit', k % 2 ? 'kg' : 'lb');
+      if (hab === 'poliglota') for (let d = 15, k = 0; d < 730; d += 40, k++) ev(d, 'lang', ['en', 'pt', 'es'][(k + i) % 3]);
+      if (hab === 'viajero') { p.premium = true; for (let d = 20 + (i % 30); d < 730; d += 80 + (i % 20)) { ev(d, 'viaje', true); ev(d + 10, 'viaje', false); } }
+      if (hab === 'olvida') p.olvida = true;
+      if (hab === 'caotico') Object.assign(p, { datosRaros: true, doble: true, nocturno: true }); }
     if (c.reloj && rr() < 0.7) p.premium = true; // quien tiene reloj suele ser Premium (para entrenar sin el iPhone)
     P.push(p);
   }
