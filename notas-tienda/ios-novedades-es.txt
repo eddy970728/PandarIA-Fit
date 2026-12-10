@@ -4,6 +4,7 @@ Arreglos en entrenos, ayuno y Mi PandarIA
 • Con una meta de calorías baja, tus macros procuran dejar al menos 130 g de carbohidratos al día.
 • Un ayuno que reanudas después de corregir su hora de fin ya no queda guardado dos veces.
 • En Mi PandarIA, los puntos de días pasados ya no cambian con el tiempo y tu check-in de hoy siempre cuenta.
+• Otras correcciones de errores menores.
 
 Si vienes de una versión anterior, con la 1.13 PandarIA llegó al Apple Watch:
 • Nueva app para Apple Watch: tus rutinas y el plan de hoy en la muñeca. Marca cada serie, descanso con vibración, pulso y calorías en vivo, y el entreno se guarda en Salud.

@@ -1,5 +1,6 @@
 • Cada exercício pode usar kg ou lb: troque no menu ⋯ e o peso é convertido sozinho.
-• Se o treino terminar enquanto você escreve uma nota fixa, a nota é salva do mesmo jeito na sua rotina.
+• Sua nota fixa é salva mesmo se o treino terminar enquanto você escreve.
 • Com uma meta de calorias baixa, seus macros procuram manter pelo menos 130 g de carboidratos por dia.
-• Um jejum que você retoma depois de corrigir o horário de fim não é mais salvo duas vezes.
+• Um jejum retomado após corrigir o horário de fim não é mais salvo duas vezes.
 • No Mi PandarIA, os pontos de dias passados não mudam mais com o tempo e o seu check-in de hoje sempre conta.
+• Outras correções de erros menores.
