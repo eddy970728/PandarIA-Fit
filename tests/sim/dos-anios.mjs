@@ -389,8 +389,25 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             const sets = guiada ? [] : JSON.parse(a.ev(`JSON.stringify(S.active.items.flatMap(it=>it.sets.map((s,i)=>({u:it.uid,i,m:getEx(it.exId).mode,kg:s.kg??s.sk??s.tk,reps:s.reps??s.sr??s.tr}))))`));
             const ui = intentos % (+process.env.UICADA || 3) === 1; // 1 de cada 3 entrenos serie a serie en pantalla; el resto se marcan y se terminan
             if (!ui && !guiada) a.ev(`S.active.items.forEach(it=>it.sets.forEach(s=>{ if (Math.random()<0.95){ if (s.kg==null&&s.sk!=null) s.kg=s.sk; if (s.reps==null&&s.sr!=null) s.reps=s.sr; if (s.time==null&&s.st!=null) s.time=s.st; s.done=true; } }))`);
+            // 1.13.2 (pedido de Eddy): kilos o libras por ejercicio. 1 de cada 5 personas cambia a veces un ejercicio de peso (o con lastre)
+            // a la otra unidad desde el menú ⋯ del entreno y escribe el peso en la casilla, en esa unidad y con la coma de su región.
+            const exLbUid = ui && !guiada && p.i % 5 === 2 && r() < 0.5 ? a.ev(`(()=>{ const it=S.active.items.find(it=>exUnitOpt(it.exId)); if(!it) return ''; exUnitOpt(it.exId).fn(); return it.uid; })()`) : '';
+            if (exLbUid) (f.cuenta.exUnidad = f.cuenta.exUnidad || []).push(dia);
             for (const s of ui ? sets : []) {
               if (r() < 0.05) continue;
+              if (s.u === exLbUid && s.m === 'p' && s.kg > 0 && !p.datosRaros) { // la escribe en pantalla, como lo haría la persona
+                const u = a.ev(`exUnit(wkItem('${s.u}').exId)`), vis = u === 'lb' ? Math.round(s.kg * 2.20462 * 2) / 2 : Math.round(s.kg * 4) / 4;
+                const dec = a.ev(`typeof decSep==='function'?decSep():'.'`), txt = String(vis).replace('.', dec);
+                a.ev(`(()=>{ render(); const i=document.querySelector('[data-in="wk"][data-u="${s.u}"][data-i="${s.i}"][data-f="kg"]'); if(!i) return; i.value='${txt}'; i.dispatchEvent(new Event('input',{bubbles:true})); })()`);
+                const g = a.ev(`wkItem('${s.u}').sets[${s.i}].kg`), esp = u === 'lb' ? vis / 2.20462 : vis;
+                if (g == null || Math.abs(g - esp) > 0.05) f.datos.add(`kilos/libras por ejercicio: escribió «${txt}» ${u} y se guardó ${g} kg (esperado ${esp.toFixed(2)}) · día ${dia}`);
+                const cab = a.ev(`(()=>{ const i=document.querySelector('[data-in="wk"][data-u="${s.u}"][data-i="${s.i}"][data-f="kg"]'); return i?i.value:'(sin casilla)'; })()`);
+                if (cab !== '(sin casilla)' && cab !== txt.replace(',', '.')) f.datos.add(`kilos/libras por ejercicio: la casilla muestra «${cab}» tras escribir «${txt}» · día ${dia}`);
+                a.tocar('wkCheck', `${s.u}|${s.i}`); a.ev(`document.querySelector('#modals [data-a="cbm"]')&&MODALS.filter(m=>!m.locked).length&&document.querySelector('#modals [data-a="cbm"]').click()`); a.avanzar(3000);
+                const g2 = a.ev(`(()=>{ const it=S.active&&wkItem('${s.u}'); return it?it.sets[${s.i}].kg:null; })()`);
+                if (g2 != null && Math.abs(g2 - esp) > 0.05) f.datos.add(`kilos/libras por ejercicio: al dar la serie por hecha el peso pasó de ${esp.toFixed(2)} a ${g2} kg («${txt}» ${u}) · día ${dia}`);
+                continue;
+              }
               const kg = p.datosRaros && r() < 0.03 ? [0, 999, -5][Math.floor(r() * 3)] : s.kg;
               a.ev(`(()=>{ const s=wkItem('${s.u}').sets[${s.i}]; ${s.m === 'p' ? `s.kg=${kg == null ? 'null' : kg}; s.reps=${Math.max(1, (s.reps || 8) - (r() < 0.15 ? 2 : 0))};` : s.m === 'r' ? `s.reps=${Math.max(1, s.reps || 10)};` : `s.time=${s.time || 30};`} })()`);
               if (p.reloj && r() < 0.6 && a.ev(`!!(window.__WL&&window.__WL.mensaje)`)) { // la serie se marca en el Apple Watch (a veces la orden llega tarde)

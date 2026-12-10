@@ -48,5 +48,10 @@ ok('Ejercicios sin peso ni lastre no muestran la opción', w.eval(`exUnitOpt(Obj
   ok('Un ejercicio al que se le puede añadir lastre ofrece la opción', !!w.eval(`exUnitOpt('${base}')`), base);
   w.eval(`S.settings.unit='kg'; S.settings.exUnit={}; exUnitOpt('${base}').fn()`);
   ok('Su versión con lastre usa la misma unidad (lb)', w.eval(`exUnit(lastreDe('${base}'))==='lb' && fmtKg(10, lastreDe('${base}')).endsWith('lb')`), w.eval(`fmtKg(10, lastreDe('${base}'))`)); }
+{ w.eval(`S.settings.unit='kg'; S.settings.exUnit={}`);
+  ok('Con coma decimal (es-UY, pt-BR): «22,5» se guarda como 22,5 kg', Math.abs(w.eval(`fromUnit('22,5')`) - 22.5) < 1e-9, w.eval(`fromUnit('22,5')`));
+  w.eval(`S.settings.exUnit={'${ex}':'lb'}`);
+  ok('Con coma y el ejercicio en lb: «50,5» lb → 22,9 kg', Math.abs(w.eval(`fromUnit('50,5','${ex}')`) - 50.5 / 2.20462) < 1e-9);
+  ok('Texto sin número no guarda nada', w.eval(`fromUnit('abc')===null && fromUnit(' ')===null`)); w.eval(`S.settings.exUnit={}`); }
 ok('Sin errores', !errs.length, errs.join(' | '));
 console.log(res.join('\n')); console.log(mal ? `✗ ${mal} mal` : '✓ Todo correcto'); process.exit(mal ? 1 : 0);
