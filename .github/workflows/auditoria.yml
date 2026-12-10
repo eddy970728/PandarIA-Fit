@@ -175,7 +175,7 @@ jobs:
           set +e; mkdir -p out
           export BASE=$(gh run list -R ${{ github.repository }} --workflow auditoria.yml --status success -L 1 --json headSha --jq '.[0].headSha')
           i=0
-          for f in tests/auditoria/*.mjs tests/correcciones-113.mjs tests/correcciones-1132.mjs tests/unidad-ejercicio.mjs tests/reloj-iphone.mjs tests/reloj-idiomas.mjs tests/hc-revision.mjs tests/salud-entrenos.mjs tests/reloj-fases.mjs tests/sueno.mjs tests/navegacion.mjs tests/nombres-rutinas.mjs tests/numeros-region.mjs tests/mayores-deficit.mjs tests/valoracion.mjs tests/rutina-archivar.mjs tests/gesto-atras.mjs tests/guia-busqueda.mjs tests/ejercicios-revision.mjs; do
+          for f in tests/auditoria/*.mjs tests/correcciones-113.mjs tests/correcciones-1132.mjs tests/unidad-ejercicio.mjs tests/toques-azar.mjs tests/reloj-iphone.mjs tests/reloj-idiomas.mjs tests/hc-revision.mjs tests/salud-entrenos.mjs tests/reloj-fases.mjs tests/sueno.mjs tests/navegacion.mjs tests/nombres-rutinas.mjs tests/numeros-region.mjs tests/mayores-deficit.mjs tests/valoracion.mjs tests/rutina-archivar.mjs tests/gesto-atras.mjs tests/guia-busqueda.mjs tests/ejercicios-revision.mjs; do
             t=$(basename $f .mjs)
             case $t in capturas|bienvenida|primer-entreno|tarjetas|cambio-hora|informe-ci|velocidad-idiomas|rendimiento-buscar|memoria|memoria-acciones|cobertura|comparar-capturas|emulador-android|traduccion-calidad|mutaciones) continue;; esac
             if [ $(( i % 8 )) -eq ${{ matrix.parte }} ]; then

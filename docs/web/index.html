@@ -6176,7 +6176,7 @@ const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 const clone = o => JSON.parse(JSON.stringify(o));
 // 1.13.2: con el ejercicio (o su id) usa la unidad de ese ejercicio; sin él, la general
 const toUnit = (kg, ex) => kg==null||kg==='' ? '' : ((ex?exUnit(ex):S.settings.unit)==='lb' ? Math.round(kg*2.20462*2)/2 : Math.round(kg*100)/100);
-const fromUnit = (v, ex) => v===''||v==null||isNaN(v) ? null : ((ex?exUnit(ex):S.settings.unit)==='lb' ? +v/2.20462 : +v);
+const fromUnit = (v, ex) => (v=typeof v==='string'?v.trim().replace(',','.'):v, v===''||v==null||isNaN(v)) ? null : ((ex?exUnit(ex):S.settings.unit)==='lb' ? +v/2.20462 : +v);
 const fmtNum = n => (Math.round(n*100)/100).toLocaleString(NLOC(),{maximumFractionDigits:2});
 // 1.13.2: opción del menú ⋯ del ejercicio (rutina y entreno) para pasar ese ejercicio de kg a lb o al revés
 const exUnitOpt = (exId, despues) => { const ex=getEx(exId); if (!ex || (ex.mode!=='p' && !lastreDe(exId))) return null; const u=exUnit(exId), otra=u==='lb'?'kg':'lb'; const k=exUnitKey(exId);   // con peso o con lastre posible
@@ -6590,6 +6590,9 @@ document.addEventListener('keydown',e=>{ if (e.key!=='Enter'||e.isComposing||e.d
 var a11yPend=false; function a11ySoon(){ if (a11yPend) return; a11yPend=true; setTimeout(()=>{ a11yPend=false; a11yFix(); tecladoFix(); },60); }
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]'); if(!el) return;
+  // 1.13.2 (auditoría: toques al azar en el emulador): mientras entra una pantalla, la de debajo aún se ve y se puede tocar;
+  // sus botones leen los datos de la pantalla de arriba y fallaban («reading 'active'/'age'/'injuries'»). Se ignoran.
+  if (el.closest('.layer.atras, .sale')) { e.preventDefault(); return; }
   const f=A[el.dataset.a]; if (f){ e.preventDefault(); f(el.dataset.v, el, e); }
 });
 document.addEventListener('input',e=>{ const el=e.target.closest('[data-in]'); if(!el) return; const f=IN[el.dataset.in]; if(f) f(el, e); });

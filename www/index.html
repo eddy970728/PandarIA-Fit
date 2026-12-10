@@ -6588,6 +6588,9 @@ document.addEventListener('keydown',e=>{ if (e.key!=='Enter'||e.isComposing||e.d
 var a11yPend=false; function a11ySoon(){ if (a11yPend) return; a11yPend=true; setTimeout(()=>{ a11yPend=false; a11yFix(); tecladoFix(); },60); }
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]'); if(!el) return;
+  // 1.13.2 (auditoría: toques al azar en el emulador): mientras entra una pantalla, la de debajo aún se ve y se puede tocar;
+  // sus botones leen los datos de la pantalla de arriba y fallaban («reading 'active'/'age'/'injuries'»). Se ignoran.
+  if (el.closest('.layer.atras, .sale')) { e.preventDefault(); return; }
   const f=A[el.dataset.a]; if (f){ e.preventDefault(); f(el.dataset.v, el, e); }
 });
 document.addEventListener('input',e=>{ const el=e.target.closest('[data-in]'); if(!el) return; const f=IN[el.dataset.in]; if(f) f(el, e); });
