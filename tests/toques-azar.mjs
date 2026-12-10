@@ -44,5 +44,11 @@ for (const semilla of SEMILLAS) for (const usada of [false, true]) {
   if (abajo) abajo.dispatchEvent(new w.MouseEvent('click', {bubbles: true})); await espera(50);
   const lesiones = w.eval(`JSON.stringify(S.profile.injuries)`), arriba = w.eval(`LAYERS[LAYERS.length-1].t`);
   const bien = !!abajo && !errs.length && lesiones === '[]' && arriba === 'picker';
+  // el menú de importar lanza «Elegir archivo» al cerrarse; si la pantalla ya cambió, la casilla oculta no está (fallaba en la auditoría)
+  w.eval(`LAYERS.length=0; renderLayers(); render();`); const antes = errs.length, hayCasilla = w.eval(`!!document.getElementById('impfile')`);
+  let fallo = ''; try{ w.eval(`elegirArchivo('impfile','application/json,.json','importFile'); A.mPhoto();`); }catch(e){ fallo = String(e.message || e); }
+  await espera(30);
+  const archivoBien = !hayCasilla && !fallo && errs.length === antes;
+  res.push(`${archivoBien ? 'OK ' : 'MAL'} «Elegir archivo» y la foto de medidas sin su pantalla delante: no falla${archivoBien ? '' : ' · ' + JSON.stringify({hayCasilla, fallo, errs: errs.slice(antes)})}`); if (!archivoBien) mal++;
   res.push(`${bien ? 'OK ' : 'MAL'} Un toque en la pantalla de debajo (lesiones del perfil) mientras entra otra: no hace nada ni falla${bien ? '' : ' · ' + JSON.stringify({boton: !!abajo, errs, lesiones, arriba})}`); if (!bien) mal++; w.close(); }
 console.log(res.join('\n')); console.log(mal ? `✗ ${mal} mal` : '✓ Todo correcto'); process.exit(mal ? 1 : 0);

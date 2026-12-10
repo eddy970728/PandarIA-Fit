@@ -6741,7 +6741,7 @@ A.exportFile=()=>{
   toast('Copia de seguridad descargada');
 };
 A.importData=()=>sheet(tx('Importar copia de seguridad','Import backup',{pt:'Importar backup'}),[
-  {icon:'upload',label:tx('Elegir archivo','Choose file',{pt:'Escolher arquivo'}),desc:tx('Selecciona un archivo .json exportado antes.','Select a .json file you exported before.',{pt:'Selecione um arquivo .json exportado antes.'}),fn:()=>$('#impfile').click()},
+  {icon:'upload',label:tx('Elegir archivo','Choose file',{pt:'Escolher arquivo'}),desc:tx('Selecciona un archivo .json exportado antes.','Select a .json file you exported before.',{pt:'Selecione um arquivo .json exportado antes.'}),fn:()=>elegirArchivo('impfile','application/json,.json','importFile')},
   {icon:'copy',label:tx('Pegar texto de la copia','Paste backup text',{pt:'Colar texto do backup'}),desc:tx('Si copiaste la copia al portapapeles.','If you copied the backup to the clipboard.',{pt:'Se você copiou o backup para a área de transferência.'}),fn:()=>promptBox({title:'Pegar copia',area:true,ph:tx('Pega aquí el texto de la copia','Paste the backup text here',{pt:'Cole aqui o texto do backup'}),okText:'Importar',ok:v=>importText(v)})}
 ]);
 function importText(txt){
@@ -8566,13 +8566,18 @@ SCREENS.measure = p => {
     <p class="xs mut">Consejo: mídete siempre a la misma hora, en ayunas y en las mismas condiciones.</p></div>
     <div class="lfoot"><button class="btn pri big" data-a="mSave">Guardar</button></div>`;
 };
-A.mPhoto=()=>$('#mfile').click();
+// 1.13.2 (auditoría, toques al azar): el menú lanza la opción al cerrarse; si para entonces la pantalla cambió, la casilla oculta
+// de archivo ya no está y daba «Cannot read properties of null (reading 'click')». Se crea al momento si falta.
+function elegirArchivo(id, accept, ch){ let el=document.getElementById(id);
+  if (!el){ el=document.createElement('input'); el.type='file'; el.id=id; el.accept=accept; el.className='hide'; el.dataset.ch=ch; el.addEventListener('change',()=>setTimeout(()=>el.remove(),0)); document.body.appendChild(el); }
+  el.click(); }
+A.mPhoto=()=>elegirArchivo('mfile','image/*','mFile');
 A.mPhotoDel=()=>{ keepMeasureInputs(()=>{ pkP().foto=null; }); };
 function keepMeasureInputs(fn){ const vals={}; document.querySelectorAll('[id^=m_]').forEach(i=>vals[i.id]=i.value); fn(); refreshTop(); Object.entries(vals).forEach(([k,v])=>{ const i=document.getElementById(k); if(i) i.value=v; }); }
 CH.mFile=el=>{
   const f=el.files[0]; if(!f) return;
   const img=new Image(); const rd=new FileReader();
-  rd.onload=()=>{ img.onload=()=>{ const c=document.createElement('canvas'); const sc=Math.min(1,480/Math.max(img.width,img.height)); c.width=img.width*sc; c.height=img.height*sc; c.getContext('2d').drawImage(img,0,0,c.width,c.height); const data=c.toDataURL('image/jpeg',0.72); keepMeasureInputs(()=>{ pkP().foto=data; }); }; img.src=rd.result; };
+  rd.onload=()=>{ img.onload=()=>{ const c=document.createElement('canvas'); const sc=Math.min(1,480/Math.max(img.width,img.height)); c.width=img.width*sc; c.height=img.height*sc; c.getContext('2d').drawImage(img,0,0,c.width,c.height); const data=c.toDataURL('image/jpeg',0.72); const top=LAYERS[LAYERS.length-1]; if (!top||top.t!=='measure') return; keepMeasureInputs(()=>{ pkP().foto=data; }); }; img.src=rd.result; };
   rd.readAsDataURL(f);
 };
 A.mSave=()=>{
