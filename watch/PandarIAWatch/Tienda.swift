@@ -69,6 +69,7 @@ final class Tienda: ObservableObject {
         var zonas: [Double]? = nil    // Premium con zonas
         var res: ResIPhone? = nil     // lo que manda el iPhone al guardar (Premium)
         var espera: String? = nil     // de quién esperamos ese resumen («rutina» o el id de la actividad)
+        var local = false             // 1.13.2: entreno hecho solo con el reloj (pregunta el esfuerzo para Fitness)
         var t = Date()
     }
     private var planLocalT = Date.distantPast, calorLocalT = Date.distantPast
@@ -470,7 +471,7 @@ final class Tienda: ObservableObject {
         e.alTerminarLocal = { [weak self, weak e] modo in
             guard let self, let e else { return }
             let guardar = modo != "descartar"
-            if guardar { self.resumenFin = self.resumenDe(e, espera: nil) }
+            if guardar { var x = self.resumenDe(e, espera: nil); x.local = true; self.resumenFin = x }
             if self.salud.activa { self.salud.terminar(guardar: guardar, nombre: e.rutina.nombre) }
             if guardar { self.guardarLocal(e, actualizar: modo == "actualizar") }
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { if self.enCurso === e { self.enCurso = nil } }
@@ -708,7 +709,7 @@ final class Tienda: ObservableObject {
                 var o = datosSalud(); o["c"] = "sesionDatos"; o["inicio"] = ivInicio.timeIntervalSince1970
                 conexion.enviar(o)
             }
-            if salud.activa { salud.terminar(guardar: f == "guardado", nombre: ivNombre) }
+            if salud.activa { salud.terminar(guardar: f == "guardado", nombre: ivNombre, esfuerzo: v.esf) }
             fasesVivo = nil
             return
         }
@@ -725,7 +726,7 @@ final class Tienda: ObservableObject {
                 var o = datosSalud(); o["c"] = "sesionDatos"; o["inicio"] = e.inicio.timeIntervalSince1970
                 conexion.enviar(o)
             }
-            if salud.activa { salud.terminar(guardar: f == "guardado", nombre: enCurso?.rutina.nombre) }
+            if salud.activa { salud.terminar(guardar: f == "guardado", nombre: enCurso?.rutina.nombre, esfuerzo: v.esf) }
             enCurso = nil
             fasesVivo = nil
             return

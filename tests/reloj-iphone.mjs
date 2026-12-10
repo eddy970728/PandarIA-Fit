@@ -116,9 +116,10 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   ok('Premium: el reloj sabe que es Premium', R.ctx[R.ctx.length - 1].premium === true);
   await ord({c: 'sesion', on: true});
   ok('El reloj avisa de su sesión de Salud: el iPhone no escribirá calorías estimadas', w.eval('window.__pfRelojSesion === true && S.active.relojAW === true'));
-  w.eval(`S.active.items.forEach(it=>it.sets.forEach(s=>{ s.done=true; if(s.reps==null) s.reps=s.sr||8; if(s.time==null) s.time=s.st||30; if(s.kg==null) s.kg=s.sk||0; })); finishWorkout('normal'); LAYERS.length=0; MODALS.length=0; renderLayers(); renderModals();`); await espera(600);
+  w.eval(`S.active.items.forEach(it=>it.sets.forEach(s=>{ s.done=true; if(s.reps==null) s.reps=s.sr||8; if(s.time==null) s.time=s.st||30; if(s.kg==null) s.kg=s.sk||0; })); S.active.intensity=8; finishWorkout('normal'); LAYERS.length=0; MODALS.length=0; renderLayers(); renderModals();`); await espera(600);
   ok('Al guardar el entreno, el reloj recibe «guardado» (guarda su sesión en Salud)', R.vivo.some(x => x && x.fin === 'guardado'), JSON.stringify(R.vivo.slice(-2)));
   const fin = R.vivo.find(x => x && x.fin === 'guardado');
+  ok('1.13.2: con «guardado» el reloj recibe el esfuerzo (1–10) para guardarlo en Fitness con su entreno', fin && fin.esf === 8, JSON.stringify(fin && fin.esf));
   ok('Premium: con «guardado» llega el resumen (puntos ganados, récords y comparación)', fin && fin.res && typeof fin.res.puntos === 'number' && Array.isArray(fin.res.prs) && fin.res.comp && fin.res.comp.min >= 0, JSON.stringify(fin && fin.res).slice(0, 200));
   // últimos entrenos (Premium): hasta 10 con detalle, y el pulso, las calorías y las zonas que mide el reloj
   w.eval(`(()=>{ const r=S.routines[0], n=Date.now(); for (let i=0;i<12;i++){ S.sessions.push({id:'p'+i, routineId:r.id, routineName:r.name, start:n-(i+2)*864e5-3000e3, end:n-(i+2)*864e5, items:[{exId:r.items[0].exId, sets:[{t:'c',kg:20,reps:10,done:true},{t:'n',kg:50,reps:8,done:true},{t:'n',kg:52.5,reps:6,done:true}]}], prs:[{exId:r.items[0].exId,kg:52.5,reps:6}], vol:820}); } save(true); })()`);
@@ -153,6 +154,7 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   await espera(200);
   const gs = (R.salud || []).slice(n0s);
   ok('Premium en iPhone: el entreno se guarda en Salud como entreno (fuerza, yoga, correr) con calorías', gs.length === 3 && gs[0].tipo === 'fuerza' && gs[0].kcal > 0 && gs[0].id === 's1' && gs[1].tipo === 'yoga' && gs[2].tipo === 'correr', JSON.stringify(gs).slice(0, 220));
+  ok('1.13.2: el esfuerzo de «¿Cómo te fue hoy?» (1–10) va con el entreno a Salud y Fitness', gs.length === 3 && gs[0].esfuerzo === 7 && gs[1].esfuerzo === 5 && gs[2].esfuerzo === 6, JSON.stringify(gs.map(x => x.esfuerzo)));
   ok('Lo que midió el Apple Watch o vino de Salud no se vuelve a guardar en Salud', !gs.some(x => x.id === 's4' || x.id === 's5'));
   w.eval(`window.__pfRelojSesion=true; PF_guardarEnSalud({id:'s6', routineId:'r', routineName:'Con reloj', start:${ahora - 3600e3}, end:${ahora}, items:[]}); window.__pfRelojSesion=false;`); await espera(100);
   ok('Con la sesión del reloj en marcha, el iPhone no guarda el entreno en Salud (lo guarda el reloj)', !(R.salud || []).some(x => x.id === 's6'));

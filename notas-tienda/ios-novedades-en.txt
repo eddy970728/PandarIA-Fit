@@ -5,6 +5,7 @@ Fixes for workouts, fasting and Mi PandarIA
 • A fast you resume after correcting its end time is no longer saved twice.
 • In Mi PandarIA, points from past days no longer change over time and your check-in today always counts.
 • Apple Watch: if you start a workout on the watch with the iPhone app closed and then open it, what you change on the iPhone reaches the watch right away, without closing it.
+• Your “How did it go today?” rating (1 to 10) is saved in the Fitness app as the workout's effort, on Apple's same scale. If you train with just the watch, you choose it when you finish.
 • Other minor bug fixes.
 
 If you are coming from an earlier version, with 1.13 PandarIA came to Apple Watch:

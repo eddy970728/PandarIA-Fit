@@ -6,4 +6,5 @@ What to test in 1.13.2
 5. Apple Watch: start a routine on the iPhone and check that the watch opens by itself. Mark sets and wait for the rest timer with vibration.
 6. Kilograms or pounds: on a weighted exercise, open its ⋯ menu › “Use pounds (lb) for this exercise”. The column must switch to LB and 100 kg must show as 220.5 lb. Type a weight in pounds, switch back to kilograms and check it converted correctly.
 7. Watch without the iPhone: with the iPhone app closed, start a routine on the watch and mark 2 sets. Open the iPhone app: those 2 sets must show as done. Change the weight or add a set on the iPhone: the change must show on the watch right away, without closing its app.
+8. Effort in Fitness (iOS 18 and watchOS 11 or later): finish a workout, pick for example 7/10 in “How did it go today?” and save it. Allow the new Health permission if it appears. In the Fitness app, open that workout: it must show Effort 7 (Hard). Also try one done with just the watch: choose the effort in the summary and tap “Save effort”.
 If something fails, take a screenshot and send it with “Contact the creator”.

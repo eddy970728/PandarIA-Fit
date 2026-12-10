@@ -344,13 +344,16 @@
     if (!ivAhora && ivInicio && !S.intPend){
       const ses = S.sessions.find(x => x.start === ivInicio); let res = null;
       if (ses){ try{ res = resumenSesion(ses, ivPts); }catch(e){} if (window.__pfRelojSesion) ses.relojAW = true; }
-      const j = JSON.stringify(res ? {fin: 'guardado', res, ivFin: true} : {fin: ses ? 'guardado' : 'descartado', ivFin: true}); ultA = j; ivInicio = 0; safe(() => W.enVivo({json: j}));
+      const esf = ses && +ses.intensity >= 1 && +ses.intensity <= 10 ? Math.round(+ses.intensity) : undefined;   // 1.13.2: esfuerzo para Fitness
+      const j = JSON.stringify(res ? {fin: 'guardado', res, ivFin: true, esf} : {fin: ses ? 'guardado' : 'descartado', ivFin: true, esf}); ultA = j; ivInicio = 0; safe(() => W.enVivo({json: j}));
       setTimeout(() => { window.__pfRelojSesion = false; }, 3000); }
     // al terminar: ¿se guardó o se descartó? El reloj guarda su sesión de Salud solo si se guardó
     if (activoAntes && !S.active){ const guardado = S.sessions.some(x => x.start === inicioAntes);
       if (guardado && window.__pfRelojSesion){ const ss = S.sessions.find(x => x.start === inicioAntes); if (ss) ss.relojAW = true; }
       let res = null; if (guardado){ try{ res = resumenSesion(S.sessions.find(x => x.start === inicioAntes), ptsAntes); }catch(e){} }
-      const j = JSON.stringify(res ? {fin: 'guardado', res} : {fin: guardado ? 'guardado' : 'descartado'}); ultA = j; safe(() => W.enVivo({json: j}));
+      // 1.13.2 · el esfuerzo de «¿Cómo te fue hoy?» (1–10) va al reloj, que lo guarda en Fitness con su entreno
+      const sg = guardado ? S.sessions.find(x => x.start === inicioAntes) : null, esf = sg && +sg.intensity >= 1 && +sg.intensity <= 10 ? Math.round(+sg.intensity) : undefined;
+      const j = JSON.stringify(res ? {fin: 'guardado', res, esf} : {fin: guardado ? 'guardado' : 'descartado', esf}); ultA = j; safe(() => W.enVivo({json: j}));
       setTimeout(() => { window.__pfRelojSesion = false; }, 3000); }
     if (S.active && (!activoAntes || inicioAntes !== S.active.start)) ptsAntes = puntosHoy();
     if (S.active) inicioAntes = S.active.start;

@@ -1,4 +1,5 @@
 import SwiftUI
+import WatchKit
 
 // 1.13 · Zonas de pulso: colores y nombres (los mismos que en Ajustes › Apple Watch › Zonas de pulso)
 let coloresZona: [Color] = [Color(hex: 0x9099A8), .pfAgua, .pfVerde, .pfNaranja, Color(hex: 0xFF5A5A)]
@@ -43,6 +44,7 @@ struct ResumenView: View {
                     else if let w = r.trabajo { dato("\(w / 60):" + String(format: "%02d", w % 60), L("trabajo", "work", "trabalho")) }
                     dato(r.kcal > 0 ? numero(r.kcal) : "--", "kcal")
                 }
+                if r.local { EsfuerzoReloj() }
                 if tienda.premium { premium } else {
                     FilaAccion(icono: "chart.bar.fill", texto: L("Zonas, puntos y récords", "Zones, points and records", "Zonas, pontos e recordes"),
                                detalle: L("Y la comparación con la última vez", "And how it compares to last time", "E a comparação com a última vez"),
@@ -105,5 +107,32 @@ struct ResumenView: View {
                 if let ma = c.minAntes { dato("\(c.min) min", (c.min <= ma ? "−\(ma - c.min)" : "+\(c.min - ma)") + " min") }
             }
         }
+    }
+}
+
+// 1.13.2 · Entreno hecho solo con el reloj: «¿Cómo te fue?» de 1 a 10 (la escala de la app Fitness) y se guarda con el entreno
+struct EsfuerzoReloj: View {
+    @EnvironmentObject var tienda: Tienda
+    @State private var v = 6
+    @State private var guardado = false
+    static let etiquetas = ["", "Muy fácil", "Muy fácil", "Fácil", "Fácil", "Moderado", "Moderado", "Duro", "Duro", "Muy duro", "Al límite"]
+    static let en = ["", "Very easy", "Very easy", "Easy", "Easy", "Moderate", "Moderate", "Hard", "Hard", "Very hard", "All out"]
+    static let pt = ["", "Muito fácil", "Muito fácil", "Fácil", "Fácil", "Moderado", "Moderado", "Difícil", "Difícil", "Muito difícil", "No limite"]
+    var body: some View {
+        VStack(spacing: 4) {
+            Text(L("¿Cómo te fue?", "How did it go?", "Como foi?")).font(.system(size: 13, weight: .semibold))
+            HStack(spacing: 6) {
+                Button { v = max(1, v - 1); guardado = false } label: { Image(systemName: "minus") }.buttonStyle(.bordered).frame(width: 40)
+                VStack(spacing: 0) {
+                    Text("\(v)/10").font(.system(size: 18, weight: .bold, design: .rounded)).monospacedDigit()
+                    Text(L(Self.etiquetas[v], Self.en[v], Self.pt[v])).font(.system(size: 10)).foregroundStyle(Color.pfGris).lineLimit(1)
+                }.frame(maxWidth: .infinity)
+                Button { v = min(10, v + 1); guardado = false } label: { Image(systemName: "plus") }.buttonStyle(.bordered).frame(width: 40)
+            }
+            Button(guardado ? L("Guardado en Fitness", "Saved to Fitness", "Salvo no Fitness") : L("Guardar esfuerzo", "Save effort", "Salvar esforço")) {
+                tienda.salud.guardarEsfuerzo(v); guardado = true; WKInterfaceDevice.current().play(.success)
+            }.font(.footnote).disabled(guardado)
+        }
+        .padding(.vertical, 4)
     }
 }

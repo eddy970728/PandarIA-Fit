@@ -84,14 +84,26 @@ public class PFWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
         conf.activityType = tipos[call.getString("tipo") ?? ""] ?? .traditionalStrengthTraining
         conf.locationType = .indoor
         let a = Date(timeIntervalSince1970: ini / 1000), b = Date(timeIntervalSince1970: fin / 1000)
-        salud.requestAuthorization(toShare: [HKObjectType.workoutType(), energia], read: nil) { _, _ in
+        // 1.13.2 · el esfuerzo de «¿Cómo te fue hoy?» (1–10, la misma escala de la app Fitness) va pegado al entreno (iOS 18+)
+        let esfuerzo = call.getInt("esfuerzo").flatMap { (1...10).contains($0) ? $0 : nil }
+        var escribir: Set<HKSampleType> = [HKObjectType.workoutType(), energia]
+        if #available(iOS 18.0, *) { escribir.insert(HKQuantityType(.workoutEffortScore)) }
+        salud.requestAuthorization(toShare: escribir, read: nil) { _, _ in
             guard self.salud.authorizationStatus(for: HKObjectType.workoutType()) == .sharingAuthorized else { call.resolve(["guardado": false, "permiso": false]); return }
             let w = HKWorkoutBuilder(healthStore: self.salud, configuration: conf, device: .local())
             let meta: [String: Any] = [HKMetadataKeyWorkoutBrandName: "PandarIA Fit", HKMetadataKeySyncIdentifier: "pandaria-" + id, HKMetadataKeySyncVersion: 1, "PandarIA": nombre]
             let terminar = {
                 w.addMetadata(meta) { _, _ in
                     w.endCollection(withEnd: b) { _, _ in
-                        w.finishWorkout { wk, err in call.resolve(["guardado": wk != nil, "error": err?.localizedDescription ?? ""]) }
+                        w.finishWorkout { wk, err in
+                            if let wk, let v = esfuerzo, #available(iOS 18.0, *) {
+                                let q = HKQuantity(unit: .appleEffortScore(), doubleValue: Double(v))
+                                let m = HKQuantitySample(type: HKQuantityType(.workoutEffortScore), quantity: q, start: wk.startDate, end: wk.endDate)
+                                self.salud.relateWorkoutEffortSample(m, with: wk, activity: nil) { ok, _ in
+                                    call.resolve(["guardado": true, "esfuerzo": ok, "error": err?.localizedDescription ?? ""]) }
+                                return
+                            }
+                            call.resolve(["guardado": wk != nil, "error": err?.localizedDescription ?? ""]) }
                     }
                 }
             }

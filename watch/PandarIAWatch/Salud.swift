@@ -48,7 +48,9 @@ final class Salud: NSObject, ObservableObject, HKWorkoutSessionDelegate, HKLiveW
 
     func pedirPermiso(_ listo: @escaping (Bool) -> Void) {
         guard HKHealthStore.isHealthDataAvailable() else { listo(false); return }
-        let escribir: Set<HKSampleType> = [HKObjectType.workoutType(), HKQuantityType(.activeEnergyBurned), HKQuantityType(.heartRate)]
+        var escribir: Set<HKSampleType> = [HKObjectType.workoutType(), HKQuantityType(.activeEnergyBurned), HKQuantityType(.heartRate)]
+        // 1.13.2 · el esfuerzo del entreno (1–10, la misma escala de la app Fitness) se guarda pegado al entreno
+        if #available(watchOS 11.0, *) { escribir.insert(HKQuantityType(.workoutEffortScore)) }
         let leer: Set<HKObjectType> = [HKQuantityType(.heartRate), HKQuantityType(.activeEnergyBurned), HKObjectType.workoutType()]
         store.requestAuthorization(toShare: escribir, read: leer) { ok, _ in DispatchQueue.main.async { listo(ok) } }
     }
@@ -74,14 +76,38 @@ final class Salud: NSObject, ObservableObject, HKWorkoutSessionDelegate, HKLiveW
     }
 
     // guardar = true: el entreno se guardó en el iPhone → a Salud. false: se descartó → no se guarda nada.
-    func terminar(guardar: Bool, nombre: String?) {
+    // 1.13.2 · Esfuerzo del entreno en Fitness (watchOS 11+): misma escala 1–10 que «¿Cómo te fue hoy?» de PandarIA
+    // (Fitness: 1–3 fácil, 4–6 moderado, 7–8 duro, 9–10 al límite). Se relaciona con el entreno ya guardado.
+    private(set) var ultimoEntreno: HKWorkout?
+    private var esfuerzoPendiente: Int?
+    func relacionarEsfuerzo(_ v: Int, _ wk: HKWorkout) {
+        guard (1...10).contains(v) else { return }
+        if #available(watchOS 11.0, *) {
+            let q = HKQuantity(unit: .appleEffortScore(), doubleValue: Double(v))
+            let m = HKQuantitySample(type: HKQuantityType(.workoutEffortScore), quantity: q, start: wk.startDate, end: wk.endDate)
+            store.relateWorkoutEffortSample(m, with: wk, activity: nil) { _, _ in }
+        }
+    }
+    // el esfuerzo que se elige en el resumen del reloj (entreno hecho sin el iPhone)
+    func guardarEsfuerzo(_ v: Int) {
+        if let wk = ultimoEntreno { relacionarEsfuerzo(v, wk) } else { esfuerzoPendiente = v }
+    }
+
+    func terminar(guardar: Bool, nombre: String?, esfuerzo: Int? = nil) {
         guard let s = sesion, let b = builder else { return }
+        ultimoEntreno = nil
         s.end()
         let fin = Date()
         b.endCollection(withEnd: fin) { _, _ in
             if guardar {
-                if let n = nombre { b.addMetadata([HKMetadataKeyWorkoutBrandName: "PandarIA Fit", "PandarIA": n]) { _, _ in b.finishWorkout { _, _ in } } }
-                else { b.finishWorkout { _, _ in } }
+                let acabar = { b.finishWorkout { wk, _ in guard let wk else { return }
+                    DispatchQueue.main.async {
+                        self.ultimoEntreno = wk
+                        if let v = esfuerzo ?? self.esfuerzoPendiente { self.relacionarEsfuerzo(v, wk) }
+                        self.esfuerzoPendiente = nil
+                    } } }
+                if let n = nombre { b.addMetadata([HKMetadataKeyWorkoutBrandName: "PandarIA Fit", "PandarIA": n]) { _, _ in acabar() } }
+                else { acabar() }
             } else {
                 b.discardWorkout()
             }

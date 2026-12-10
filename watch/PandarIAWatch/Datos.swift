@@ -161,6 +161,7 @@ struct VivoIPhone: Decodable {
     let res: ResIPhone?   // 1.13: el resumen Premium (con «guardado» o suelto, para una actividad de Mi PandarIA)
     let fases: FasesIPhone?   // 1.13: intervalos o clase guiada en el iPhone (fase actual)
     let ivFin: Bool?          // 1.13: el «guardado»/«descartado» es de unos intervalos
+    let esf: Int?             // 1.13.2: esfuerzo 1–10 de «¿Cómo te fue hoy?» (va a Fitness con el entreno)
 }
 
 // 1.13 · Intervalos (Tabata, HIIT, EMOM, AMRAP, cardio) y clases guiadas (yoga, pilates, movilidad) que se hacen en el iPhone:

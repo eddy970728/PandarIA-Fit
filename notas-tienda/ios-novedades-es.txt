@@ -5,6 +5,7 @@ Arreglos en entrenos, ayuno y Mi PandarIA
 • Un ayuno que reanudas después de corregir su hora de fin ya no queda guardado dos veces.
 • En Mi PandarIA, los puntos de días pasados ya no cambian con el tiempo y tu check-in de hoy siempre cuenta.
 • Apple Watch: si empiezas un entreno en el reloj con la app del iPhone cerrada y después la abres, lo que cambies en el iPhone llega al reloj al momento, sin tener que cerrarlo.
+• Tu nota de «¿Cómo te fue hoy?» (1 a 10) se guarda en la app Fitness como el esfuerzo del entreno, con la misma escala de Apple. Si entrenas solo con el reloj, la eliges al terminar.
 • Otras correcciones de errores menores.
 
 Si vienes de una versión anterior, con la 1.13 PandarIA llegó al Apple Watch:

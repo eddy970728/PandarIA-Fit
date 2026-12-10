@@ -1260,7 +1260,7 @@
       muestra();
       HC.saveWorkout({id: String(sess.id), startDate: iso(sess.start), endDate: iso(sess.end), workoutType: TIPO_HC[tipoSalud(sess)] || 'other', title: nombre}).catch(() => {});
     } else if (PFW && typeof PFW.guardarEntreno === 'function'){
-      PFW.guardarEntreno({id: String(sess.id), inicio: sess.start, fin: sess.end, kcal, tipo: tipoSalud(sess), nombre})
+      PFW.guardarEntreno({id: String(sess.id), inicio: sess.start, fin: sess.end, kcal, tipo: tipoSalud(sess), nombre, ...(+sess.intensity >= 1 && +sess.intensity <= 10 ? {esfuerzo: Math.round(+sess.intensity)} : {})})
         .then(r => { if (!(r && r.guardado)) muestra(); }).catch(muestra);
     } else muestra();
   }

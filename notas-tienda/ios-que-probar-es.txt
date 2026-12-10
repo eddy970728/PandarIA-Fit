@@ -6,4 +6,5 @@ Qué probar en la 1.13.2
 5. Apple Watch: empieza una rutina en el iPhone y comprueba que el reloj se abre solo. Marca series y espera el descanso con vibración.
 6. Kilos o libras: en un ejercicio con peso, abre su menú ⋯ › «Usar libras (lb) en este ejercicio». La columna tiene que pasar a LB y 100 kg tienen que verse como 220,5 lb. Escribe un peso en libras, vuelve a kilos y comprueba que se convirtió bien.
 7. Reloj sin el iPhone: con la app del iPhone cerrada, empieza una rutina en el reloj y marca 2 series. Abre la app del iPhone: tienen que verse esas 2 series hechas. Cambia el peso o añade una serie en el iPhone: el cambio tiene que verse en el reloj enseguida, sin cerrar su app.
+8. Esfuerzo en Fitness (iOS 18 y watchOS 11 o más): termina un entreno, elige en «¿Cómo te fue hoy?» por ejemplo 7/10 y guárdalo. Acepta el permiso nuevo de Salud si aparece. En la app Fitness, abre ese entreno: tiene que mostrar Esfuerzo 7 (Duro). Prueba también uno hecho solo con el reloj: elige el esfuerzo en el resumen y toca «Guardar esfuerzo».
 Si algo falla, haz una captura y envíala con «Contacta al creador».
