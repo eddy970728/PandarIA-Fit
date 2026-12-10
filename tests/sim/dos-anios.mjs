@@ -346,6 +346,22 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             n.diario[k]=(n.diario[k]||[]).concat(add); save(); diarioAdded(k,add); })()`); }
         // ayuno: termina a mediodía y empieza a las 20 h
         if (st.ayuno && st.ayuno !== '5:2') { a.w.__T = b0 + 5 * H; a.ev(`if (nut().fast.active) A.fastEndNow();`); a.avanzar(500); limpiar(); }
+        // 1.13.2: en el editor de la rutina cambia un ejercicio a la otra unidad (kg ↔ lb, también los de lastre), escribe el peso
+        // de la primera serie en esa unidad con la coma de su región y guarda; se comprueba lo guardado en kg
+        if (p.i % 5 === 2 && dia % 45 === 10 && !a.ev(`!!S.active`)) {
+          a.w.__T = b0 + 8 * H; limpiar();
+          const ed = JSON.parse(a.ev(`(()=>{ const r=S.routines.find(r=>!r.archived&&r.items.some(it=>exUnitOpt(it.exId)&&getEx(it.exId).mode==='p')); if(!r) return 'null';
+            A.editRoutine(r.id); const it=edP().draft.items.find(it=>exUnitOpt(it.exId)&&getEx(it.exId).mode==='p'); exUnitOpt(it.exId).fn(); refreshTop();
+            return JSON.stringify({rid:r.id, uid:it.uid, ex:it.exId, u:exUnit(it.exId), dec:typeof decSep==='function'?decSep():'.'}); })()`));
+          if (ed) {
+            const kgObj = 20 + Math.round(r() * 60), vis = ed.u === 'lb' ? Math.round(kgObj * 2.20462 * 2) / 2 : kgObj + 0.5, txt = String(vis).replace('.', ed.dec);
+            a.ev(`(()=>{ const i=document.querySelector('[data-in="edSet"][data-u="${ed.uid}"][data-i="0"][data-f="kg"]'); if(!i) return; i.value='${txt}'; i.dispatchEvent(new Event('input',{bubbles:true})); A.saveEditor(); })()`); a.avanzar(800);
+            const g = a.ev(`(()=>{ const r=findR('${ed.rid}'); const it=r&&r.items.find(x=>x.uid==='${ed.uid}'); return it&&it.sets[0]?it.sets[0].kg:null; })()`), esp = ed.u === 'lb' ? vis / 2.20462 : vis;
+            if (g == null || Math.abs(g - esp) > 0.05) f.datos.add(`editor de rutina: escribió «${txt}» ${ed.u} en ${ed.ex} y quedó ${g} kg (esperado ${esp.toFixed(2)}) · día ${dia}`);
+            (f.cuenta.editorUnidad = f.cuenta.editorUnidad || []).push(dia);
+          }
+          limpiar(); erroresDe('editor de rutina kg/lb');
+        }
         // entreno
         const toca = a.ev(`!!(S.plan&&S.plan.days.includes(new Date().getDay()))`);
         if (!p.noEntrena && (toca || (p.doble && r() < 0.3)) && r() < prob) {
