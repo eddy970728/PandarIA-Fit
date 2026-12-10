@@ -4,6 +4,7 @@ Correções em treinos, jejum e Mi PandarIA
 • Com uma meta de calorias baixa, seus macros procuram manter pelo menos 130 g de carboidratos por dia.
 • Um jejum que você retoma depois de corrigir o horário de fim não é mais salvo duas vezes.
 • No Mi PandarIA, os pontos de dias passados não mudam mais com o tempo e o seu check-in de hoje sempre conta.
+• Apple Watch: se você começar um treino no relógio com o app do iPhone fechado e depois abri-lo, o que mudar no iPhone chega ao relógio na hora, sem precisar fechá-lo.
 • Outras correções de erros menores.
 
 Se você vem de uma versão anterior, na 1.13 o PandarIA chegou ao Apple Watch:

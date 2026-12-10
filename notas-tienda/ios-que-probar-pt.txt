@@ -5,4 +5,5 @@ O que testar na 1.13.2
 4. Mi PandarIA: faça o check-in de hoje antes de treinar e depois faça um treino com o relógio ou com outro app. O check-in de hoje tem que continuar somando seus pontos.
 5. Apple Watch: comece uma rotina no iPhone e confira se o relógio abre sozinho. Marque séries e espere o descanso com vibração.
 6. Quilos ou libras: num exercício com peso, abra o menu ⋯ › «Usar libras (lb) neste exercício». A coluna tem que mudar para LB e 100 kg têm que aparecer como 220,5 lb. Digite um peso em libras, volte para quilos e confira se converteu certo.
+7. Relógio sem o iPhone: com o app do iPhone fechado, comece uma rotina no relógio e marque 2 séries. Abra o app do iPhone: essas 2 séries têm que aparecer feitas. Mude o peso ou adicione uma série no iPhone: a mudança tem que aparecer no relógio na hora, sem fechar o app dele.
 Se algo falhar, tire um print e envie pelo «Fale com o criador».

@@ -4,6 +4,7 @@ Fixes for workouts, fasting and Mi PandarIA
 • With a low calorie goal, your macros try to keep at least 130 g of carbohydrates a day.
 • A fast you resume after correcting its end time is no longer saved twice.
 • In Mi PandarIA, points from past days no longer change over time and your check-in today always counts.
+• Apple Watch: if you start a workout on the watch with the iPhone app closed and then open it, what you change on the iPhone reaches the watch right away, without closing it.
 • Other minor bug fixes.
 
 If you are coming from an earlier version, with 1.13 PandarIA came to Apple Watch:
