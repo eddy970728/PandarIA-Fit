@@ -366,7 +366,9 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         const toca = a.ev(`!!(S.plan&&S.plan.days.includes(new Date().getDay()))`);
         if (!p.noEntrena && (toca || (p.doble && r() < 0.3)) && r() < prob) {
           for (let vez = 0; vez < (p.doble && r() < 0.4 ? 2 : 1); vez++) {
-            a.w.__T = b0 + (p.nocturno ? 16 : 10 + vez * 6) * H; a.monotono(); limpiar();
+            // 10 dic: antes de empezar se dejan terminar las órdenes pendientes de lo tocado antes (una hoja ejecuta su opción al cerrarse;
+            // si no, saltaba en medio de este entreno y arrancaba otro, p. ej. con el modo viaje ya elegido)
+            a.w.__T = b0 + (p.nocturno ? 16 : 10 + vez * 6) * H; a.monotono(); limpiar(); a.avanzar(800); limpiar();
             if (p.cardio && (p.soloCardio || r() < 0.4)) { // cardio ahora, de verdad, con su temporizador
               a.ev(`try{ A.cardioAhora && A.cardioAhora(); }catch(e){}`); a.avanzar(300);
               const cb = a.w.document.querySelector('#modals .btn.pri[data-a="cbm"], #layers .layer:last-child .btn.pri[data-a]'); if (cb) { cb.click(); a.avanzar(300); }
@@ -374,10 +376,13 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             }
             const rid = a.ev(`(()=>{ const x=nextInPlan(); return x&&x.r?x.r.id:''; })()`);
             if (!rid) continue;
+            const activoPrevio = a.ev(`S.active?S.active.routineId+'@'+S.active.start:''`);
             if (st.viaje) a.ev(`S.settings.viajeEq='pc'; WK_VIAJE={rid:'${rid}',eq:'pc',t:Date.now()};`);
+            if (process.env.DBGV && st.viaje) a.ev(`(()=>{ let v=S.active; Object.defineProperty(S,'active',{configurable:true,get(){return v;},set(x){ if (x&&!v) window.__swStack=(new Error()).stack.split('\\n').slice(1,8).join(' | '); v=x; }}); })()`);
             a.tocar('startWorkout', rid); a.avanzar(300); intentos++;
+            if (process.env.DBGV && st.viaje) console.log('VJSTACK', dia, a.ev(`window.__swStack||''`).slice(0,900));
             for (let k = 0; k < 5; k++) {
-              const sc = a.ev(`(document.querySelector('#modals .scrim:last-child')||{}).textContent||''`); if (!sc) break;
+              const sc = a.ev(`(document.querySelector('#modals .scrim:last-child')||{}).textContent||''`); if (!sc) break; if (process.env.DBGV && st.viaje) console.log('VJ', dia, k, sc.slice(0,160).replace(/\s+/g,' '), a.ev(`S.active?S.active.routineId:''`));
               if (/Cómo sigue tu molestia|How is your discomfort|Como está seu incômodo/.test(sc)) { const nb = [...a.w.document.querySelectorAll('#modals .scrim:last-child button')].filter(x => /^\d+$/.test(x.textContent.trim())); if (nb.length) { nb[Math.floor(r() * nb.length)].click(); a.avanzar(200); } const ok = [...a.w.document.querySelectorAll('#modals .scrim:last-child button')].find(x => /^(Entendido|Got it|Entendi|Cerrar|Close|Fechar)$/.test(x.textContent.trim())); if (ok) { ok.click(); a.avanzar(200); } continue; }
               const emp = [...a.w.document.querySelectorAll('#modals .btn.pri[data-a="cbm"]')].find(x => /^(Empezar|Start|Começar|Iniciar|Entrenar|Train|Treinar|Seguir|Continue|Continuar)/.test(x.textContent.trim()));
               // tras contar la molestia, la app responde con el semáforo (verde, amarillo o rojo: «bajar la carga un 25 %»): se acepta y sigue
@@ -387,7 +392,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             }
             if (st.viaje && !a.ev(`!!S.active`) && !a.ev(`/material|equipment|equipamento/i.test((document.querySelector('.toast')||{}).textContent||'')`)) f.datos.add(`modo viaje: no empezó el entreno ni avisó (día ${dia}) · ${a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals .scrim:last-child')||{}).textContent||'').slice(0,120)+' | '+[...document.querySelectorAll('.toast')].map(t=>t.textContent).join('/').slice(0,100)`)}`);
             if (!a.ev(`!!S.active`)) { limpiar(); continue; }
-            if (st.viaje && !a.ev(`!!S.active.viaje`)) f.datos.add(`modo viaje activado pero el entreno empezó normal (día ${dia})`);
+            if (st.viaje && !a.ev(`!!S.active.viaje`)) f.datos.add(`modo viaje activado pero el entreno empezó normal (día ${dia}) · ${a.ev(`JSON.stringify({rid:'${rid}', act:S.active.routineId, previo:'${activoPrevio}', vj:WK_VIAJE, dt:WK_VIAJE?Date.now()-WK_VIAJE.t:null})`)}`);
             if (st.viaje) (f.cuenta.viajes = f.cuenta.viajes || []).push([dia, a.ev(`(S.active.viaje||{}).n||0`)]);
             // 1.11: rutinas de yoga, pilates o movilidad → clase guiada en pantalla completa (se deja correr el reloj, con pausas, saltos y «Hecho»)
             a.avanzar(800); const guiada = a.ev(`LAYERS.some(l=>l.t==='guiado')`);
