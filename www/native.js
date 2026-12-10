@@ -306,7 +306,8 @@
   async function refreshPerm(){
     if (!LN) return;
     try{ notifOk = (await LN.checkPermissions()).display === 'granted'; }catch(e){}
-    try{ exactOk = (await LN.checkExactNotificationSetting()).exact_alarm === 'granted'; }catch(e){ exactOk = true; }
+    // el permiso de alarmas exactas solo existe en Android: en el iPhone la llamada respondía «not implemented» (auditoría 10 dic)
+    if (IOS) exactOk = true; else try{ exactOk = (await LN.checkExactNotificationSetting()).exact_alarm === 'granted'; }catch(e){ exactOk = true; }
   }
   const hm = s => { const [h, m] = String(s || '0:0').split(':').map(Number); return h * 60 + (m || 0); };
   const atTime = (base, s) => { const d = new Date(base); const v = hm(s); d.setHours(Math.floor(v / 60), v % 60, 0, 0); return d; };
