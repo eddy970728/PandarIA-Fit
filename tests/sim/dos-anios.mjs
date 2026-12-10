@@ -318,7 +318,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         }
         erroresDe(`evento ${k}`);
       }
-      if (p.saludApp && dia % 3 === 1) { a.w.__T = Math.max(a.w.__T, b0 + 0.5 * H); a.ev(`try{ window.PF_wk && PF_wk.hcWorkouts(Date.now()); }catch(e){ window.__hcErr=String(e); }`); for (let k = 0; k < 6; k++) await new Promise(z => setImmediate(z)); a.avanzar(2000); for (let k = 0; k < 4; k++) await new Promise(z => setImmediate(z)); const he = a.ev(`window.__hcErr||''`); if (he) { f.errores.add('entrenos de Salud/Health Connect: ' + he); a.ev(`window.__hcErr=''`); } a.ev(`MODALS.length&&MODALS.some(m=>/entrenos de|workouts from|treinos do/i.test(JSON.stringify(m)))&&(MODALS.length=0,renderModals())`); erroresDe('entrenos de otras apps'); }
+      if (p.saludApp && dia % 3 === 1) { a.w.__T = Math.max(a.w.__T, b0 + 0.5 * H); a.ev(`try{ window.PF_wk && PF_wk.hcWorkouts(Date.now()); }catch(e){ window.__hcErr=String(e); }`); for (let k = 0; k < 6; k++) await new Promise(z => setImmediate(z)); a.avanzar(2000); for (let k = 0; k < 4; k++) await new Promise(z => setImmediate(z)); if (process.env.DBGHC) console.log('HC', dia, a.ev(`JSON.stringify({ext:S.sessions.filter(x=>x.ext).length, vistos:(S.hkVistos||[]).length, hc:(({on,wk,wkPerm,wkDesde,wkUlt})=>({on,wk,wkPerm,wkDesde,wkUlt}))(S.settings.hc||{}), prem:isPremium()})`)); const he = a.ev(`window.__hcErr||''`); if (he) { f.errores.add('entrenos de Salud/Health Connect: ' + he); a.ev(`window.__hcErr=''`); } a.ev(`MODALS.length&&MODALS.some(m=>/entrenos de|workouts from|treinos do/i.test(JSON.stringify(m)))&&(MODALS.length=0,renderModals())`); erroresDe('entrenos de otras apps'); }
       const activo = !(p.constancia === 'abandona' && dia > 120 && dia < 300) && !(p.constancia === 'temporadas' && Math.floor(dia / 60) % 2 === 1) && !(p.pausaDesde && dia >= p.pausaDesde && dia < p.pausaHasta);
       const prob = { alta: 0.85, media: 0.6, baja: 0.3, abandona: 0.8, temporadas: 0.8 }[p.constancia];
       const rapido = process.env.RAPIDO && dia >= +process.env.RAPIDO && dow !== 1; // años siguientes: 6 de cada 7 días sin pantallas (los lunes, completos)
@@ -586,6 +586,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     if (process.env.DBGSNAP && process.env.DBGSNAP.split(',').includes(String(dia))) { a.purgar(); globalThis.gc && globalThis.gc(); (await import('node:v8')).writeHeapSnapshot('/tmp/snap-'+dia+'.heapsnapshot'); console.log('SNAP', dia); if (dia === Math.max(...process.env.DBGSNAP.split(',').map(Number))) process.exit(0); }
     if (process.env.DBGMEM && dia % 5 === 0) { try{ console.log('MEM', dia, Math.round(process.memoryUsage().heapUsed/1048576), 'MB', a.ev(`JSON.stringify({s:S.sessions.length,ly:LAYERS.length,md:MODALS.length,dom:document.getElementsByTagName('*').length,ls:JSON.stringify(S).length})`)); }catch(e){ console.log('MEM', dia, 'x', String(e).slice(0,80)); } }
   }
+  if (process.env.DBGHC) console.log('HCFIN', a.ev(`JSON.stringify({ext:S.sessions.filter(x=>x.ext).length, ses:S.sessions.length})`));
   const fin = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, kb:Math.round(usoDatos().c/1024), pct:usoDatos().pct, racha:streakWeeks(), ayunos:(nut().fast.history||[]).length})`));
   if (fin.pct > 60) f.datos.add(`datos al ${fin.pct} % del límite tras 2 años`);
   { const R = JSON.parse(a.ev(`JSON.stringify({ids:S.sessions.map(s=>s.id), rut:S.routines.map(r=>r.id)})`)); const faltan = misIds.map(x => x.split('|')).filter(([id]) => !R.ids.includes(id) && !borrados.has(id));
@@ -595,6 +596,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
   // COMBOS · entrenos de otras apps: qué entró en Mi historial, sin lo de PandarIA, sin duplicados ni cortos; lo escrito a mano, marcado
   let salud = null;
   if (p.saludApp) { sumaHc();
+    if (process.env.DBGHC) console.log('HCE', a.ev(`JSON.stringify({ext:S.sessions.filter(x=>x.ext).length, ses:S.sessions.length})`));
     const E = JSON.parse(a.ev(`JSON.stringify(S.sessions.filter(s=>s.ext).map(s=>({st:s.start,en:s.end,f:s.ext.fuente||'',m:!!s.ext.manual,id:s.ext.id||s.ext.pid||''})))`));
     const hs = JSON.parse(a.ev(`JSON.stringify(S.settings.hc||{})`));
     const panda = E.filter(x => /pandaria/i.test(x.f)), cortos = E.filter(x => x.en - x.st < 4 * 60000);

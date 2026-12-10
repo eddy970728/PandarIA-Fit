@@ -12721,7 +12721,10 @@ document.addEventListener('focusin',e=>{ if (e.target&&e.target.id==='guiaB'){ c
 // 1.5: «Limpiar datos de prueba»: entrenos de menos de 3 minutos o sin series hechas y ayunos de menos de 1 hora.
 // Así PandarIA no aprende de pruebas (ayunos de 2 minutos, entrenos de 20 segundos). Se elige qué borrar y se puede deshacer.
 const PRUEBA_ENT_MIN=3;
-function pruebasDatos(){ const ent=S.sessions.filter(s=>((s.end||0)-(s.start||0))<PRUEBA_ENT_MIN*60000 || !s.items.some(it=>it.sets.some(x=>x.done&&x.t!=='c')));
+// 1.13.2 (auditoría de 500, 10 dic): «sin series hechas» marcaba también los entrenos que llegan de Salud / Health Connect, el
+// cardio, los intervalos y las clases (no tienen series) y los dejaba listos para borrar. Ahora: nunca lo que viene de otras
+// apps; lo demás, si dura menos de 3 minutos o si es una rutina con ejercicios en la que no se hizo ninguna serie.
+function pruebasDatos(){ const ent=S.sessions.filter(s=>!s.ext && (((s.end||0)-(s.start||0))<PRUEBA_ENT_MIN*60000 || ((s.items||[]).length>0 && !s.items.some(it=>(it.sets||[]).some(x=>x.done&&x.t!=='c')))));
   const ay=((S.nutri&&S.nutri.fast&&S.nutri.fast.history)||[]).filter(x=>(x.end-x.start)<FAST_MIN_H*3600000); return {ent,ay}; }
 let LP_SEL=null;
 function limpiarHtml(){ const {ent,ay}=pruebasDatos(), n=LP_SEL.size;

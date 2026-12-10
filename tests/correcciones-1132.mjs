@@ -95,6 +95,18 @@ const limpiar = w => w.eval(`MODALS.length=0; renderModals();`);
   ok('Puntos del primer día y total iguales antes y después del recorte', r.d0 === r.d1 && r.t0 === r.t1, `${r.d0} → ${r.d1} · ${r.t0} → ${r.t1}`);
   ok('Recorte: sin errores', !errs.length, errs.join(' | ')); }
 
+// 5b) «Limpiar datos de prueba» no marca los entrenos de otras apps (Salud / Health Connect), ni el cardio ni las clases
+{ const {w, errs} = await app();
+  const r = JSON.parse(w.eval(`(()=>{ const t=Date.now(), M=60000; S.sessions.push(
+    {id:'aw',routineId:'__cardio',routineName:'Correr',start:t-90*M,end:t-50*M,items:[],vol:0,ext:{app:'Salud',fuente:'Apple Watch'}},
+    {id:'cd',routineId:'__cardio',routineName:'Cardio',start:t-200*M,end:t-170*M,items:[],vol:0,cardio:{act:'correr_cinta'}},
+    {id:'rv',routineId:'r1',routineName:'Pierna',start:t-300*M,end:t-260*M,items:[{exId:'sentadilla',uid:'u',sets:[{t:'n',kg:50,reps:8,done:false}]}],vol:0},
+    {id:'co',routineId:'r1',routineName:'Pierna',start:t-400*M,end:t-399*M,items:[{exId:'sentadilla',uid:'u',sets:[{t:'n',kg:50,reps:8,done:true}]}],vol:0});
+    const ids=pruebasDatos().ent.map(s=>s.id); return JSON.stringify(ids); })()`));
+  ok('Limpiar datos de prueba: no marca el entreno del Apple Watch (Salud) ni el cardio', !r.includes('aw') && !r.includes('cd'), JSON.stringify(r));
+  ok('Limpiar datos de prueba: sí marca la rutina sin ninguna serie hecha y el entreno de 1 minuto', r.includes('rv') && r.includes('co'), JSON.stringify(r));
+  ok('Limpiar: sin errores', !errs.length, errs.join(' | ')); }
+
 // 6) Versión e historial de cambios
 { const {w} = await app();
   ok('Versión 1.13.2', w.eval('verTxt()') === '1.13.2');
