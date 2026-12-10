@@ -76,6 +76,13 @@ const WKS = [
   w.eval(`S.sessions.push({id:'p1',routineId:'r1',routineName:'Pierna',start:${H(5) + 120000},end:${H(5) + 48 * 60000},intensity:7,items:[],prs:[],vol:0}); window.PF_wk.hcWorkouts(Date.now())`); await espera(500);
   const S = JSON.parse(w.eval(`JSON.stringify(S.sessions)`));
   ok('Si coincide con un entreno de PandarIA no se duplica y se le añaden las calorías del reloj', S.length === 1 && S[0].hk && S[0].hk.kcal === 500, JSON.stringify(S).slice(0, 200)); }
+// 5b) 1.13.2 · quien no abrió la app en 60 días recupera los entrenos de ese tiempo (antes solo los de los últimos 14 días)
+{ const {w} = await app('ios', [wk('running', 40 * 24, 35, 'Apple Watch de Eddy'), wk('cycling', 3 * 24, 50, 'Apple Watch de Eddy')], {on: true, perm13: true, wkPerm: true, wk: true, wkDesde: H(200 * 24), wkUlt: H(60 * 24)});
+  w.eval(`window.PF_wk.hcWorkouts(Date.now())`); await espera(500);
+  const S = JSON.parse(w.eval(`JSON.stringify(S.sessions.map(x=>x.start))`)), ult = +w.eval(`S.settings.hc.wkUlt||0`);
+  ok('Tras 60 días sin abrir la app entra también el entreno de hace 40 días, y se apunta hasta cuándo se miró', S.length === 2 && ult > Date.now() - 60000, JSON.stringify({n: S.length, ult}));
+  w.eval(`window.PF_wk.hcWorkouts(Date.now())`); await espera(500);
+  ok('Mirar otra vez no duplica nada', +w.eval(`S.sessions.length`) === 2); }
 // 6) 1.13.1 · Android: entrenos de Health Connect (Samsung Health, Strava…), con el aviso destacado antes del permiso
 const wa = (tipo, hIni, min, pkg, extra) => Object.assign({workoutType: tipo, startDate: iso(H(hIni)), endDate: iso(H(hIni) + min * 60000), duration: min * 60, sourceName: pkg, sourceId: pkg, platformId: 'hc-' + tipo + '-' + hIni + '-' + pkg, metadata: {recordingMethod: '1'}}, extra || {});
 const WKA = [

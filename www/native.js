@@ -1205,8 +1205,14 @@
     }
     wkOcupado = true;
     try{
-      const r = await conLimite(HC.queryWorkouts({startDate: iso(Math.max(s.wkDesde, now - dias * 86400000)), endDate: iso(now), limit: 300, ascending: true}), 25000);
+      // 1.13.2 (auditoría de 500, 10 dic): se busca desde la última vez que se miró (con 2 días de margen), no solo los últimos
+      // 14 días: quien no abría la app unos meses perdía para siempre los entrenos de antes de esos 14 días
+      const desde = Math.max(s.wkDesde, Math.min(now - dias * 86400000, (s.wkUlt || now) - 2 * 86400000));
+      const r = await conLimite(HC.queryWorkouts({startDate: iso(desde), endDate: iso(now), limit: 300, ascending: true}), 25000);
       const n = await wkImportar(wkFiltrar(r.workouts, now).filter(c => c.ini >= s.wkDesde));
+      // con 300 resultados puede quedar más: la próxima vez sigue desde el último que llegó
+      const L = r.workouts || [], ult = L.length >= 300 ? Date.parse(L[L.length - 1].endDate || L[L.length - 1].startDate) : now;
+      s.wkUlt = isFinite(ult) && ult > 0 ? ult : now;
       if (n){ save(); const o = ORIGEN(); toast(n === 1 ? tx(`Se añadió 1 entreno de ${o} a Mi historial`,`1 workout from ${o} was added to My history`,{pt:`1 treino do ${o} foi adicionado ao Meu histórico`}) : tx(`Se añadieron ${n} entrenos de ${o} a Mi historial`,`${n} workouts from ${o} were added to My history`,{pt:`${n} treinos do ${o} foram adicionados ao Meu histórico`})); render.keep = true; render(); }
       else save();
     }catch(e){}
