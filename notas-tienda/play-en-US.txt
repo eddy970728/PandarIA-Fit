@@ -1,3 +1,4 @@
+• Each exercise can use kg or lb: switch it in its ⋯ menu and the weight converts automatically.
 • If the workout ends while you are writing a pinned note, the note is still saved in your routine.
 • With a low calorie goal, your macros try to keep at least 130 g of carbohydrates a day.
 • A fast you resume after correcting its end time is no longer saved twice.

@@ -4,4 +4,5 @@ What to test in 1.13.2
 3. Nutrition: with a low calorie goal, the day's carbohydrates must stay close to 130 g or more.
 4. Mi PandarIA: do today's check-in before training, then do a workout with the watch or another app. Today's check-in must still add its points.
 5. Apple Watch: start a routine on the iPhone and check that the watch opens by itself. Mark sets and wait for the rest timer with vibration.
+6. Kilograms or pounds: on a weighted exercise, open its ⋯ menu › “Use pounds (lb) for this exercise”. The column must switch to LB and 100 kg must show as 220.5 lb. Type a weight in pounds, switch back to kilograms and check it converted correctly.
 If something fails, take a screenshot and send it with “Contact the creator”.

@@ -1,4 +1,5 @@
 Fixes for workouts, fasting and Mi PandarIA
+• Each exercise can use kilograms or pounds: if a gym machine is in pounds, switch it in the exercise ⋯ menu and the weight converts automatically.
 • If the workout ends while you are writing a pinned note, the note is still saved in your routine.
 • With a low calorie goal, your macros try to keep at least 130 g of carbohydrates a day.
 • A fast you resume after correcting its end time is no longer saved twice.

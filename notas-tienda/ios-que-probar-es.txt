@@ -4,4 +4,5 @@ Qué probar en la 1.13.2
 3. Nutrición: con una meta de calorías baja, los carbohidratos del día tienen que quedar cerca de 130 g o más.
 4. Mi PandarIA: haz el check-in de hoy antes de entrenar y después haz un entreno con el reloj o con otra app. El check-in de hoy tiene que seguir sumando sus puntos.
 5. Apple Watch: empieza una rutina en el iPhone y comprueba que el reloj se abre solo. Marca series y espera el descanso con vibración.
+6. Kilos o libras: en un ejercicio con peso, abre su menú ⋯ › «Usar libras (lb) en este ejercicio». La columna tiene que pasar a LB y 100 kg tienen que verse como 220,5 lb. Escribe un peso en libras, vuelve a kilos y comprueba que se convirtió bien.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

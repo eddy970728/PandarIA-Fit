@@ -1,4 +1,5 @@
 Correções em treinos, jejum e Mi PandarIA
+• Cada exercício pode usar quilos ou libras: se uma máquina da academia está em libras, troque no menu ⋯ do exercício e o peso é convertido sozinho.
 • Se o treino terminar enquanto você escreve uma nota fixa, a nota é salva do mesmo jeito na sua rotina.
 • Com uma meta de calorias baixa, seus macros procuram manter pelo menos 130 g de carboidratos por dia.
 • Um jejum que você retoma depois de corrigir o horário de fim não é mais salvo duas vezes.

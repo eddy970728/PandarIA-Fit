@@ -1,4 +1,5 @@
 Arreglos en entrenos, ayuno y Mi PandarIA
+• Cada ejercicio puede ir en kilos o en libras: si una máquina del gimnasio está en libras, cámbialo en el menú ⋯ del ejercicio y el peso se convierte solo.
 • Si el entreno termina mientras escribes una nota fija, la nota se guarda igual en tu rutina.
 • Con una meta de calorías baja, tus macros procuran dejar al menos 130 g de carbohidratos al día.
 • Un ayuno que reanudas después de corregir su hora de fin ya no queda guardado dos veces.
