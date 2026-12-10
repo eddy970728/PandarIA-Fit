@@ -73,9 +73,9 @@ const limpiar = w => w.eval(`MODALS.length=0; renderModals();`);
 
 // 4) Mi PandarIA: el check-in de hoy sigue contando aunque después entren otros entrenos (Salud, reloj…)
 { const {w, errs} = await app();
-  const r = JSON.parse(w.eval(`(()=>{ const t=Date.now(); S.checkinDia=null; S.sessions.push({id:'c1',routineId:'__cardio',routineName:'Cardio',start:t-3*3600e3,end:t-2.5*3600e3,items:[],vol:0,checkin:{sleep:2,energy:2,sore:1,mood:2}});
+  const r = JSON.parse(w.eval(`(()=>{ const t=Date.now(), m0=new Date(t).setHours(0,0,0,0), e=t-m0, at=f=>Math.round(m0+e*f); S.checkinDia=null; S.sessions.push({id:'c1',routineId:'__cardio',routineName:'Cardio',start:at(.1),end:at(.2),items:[],vol:0,checkin:{sleep:2,energy:2,sore:1,mood:2}});
     MP_MEMO=null; const a=mpCalc().dias[dayKey()].P.checkin;
-    S.sessions.push({id:'h1',routineId:'__cardio',routineName:'Caminata',start:t-2*3600e3,end:t-1.5*3600e3,items:[],vol:0,ext:{app:'Salud'}}, {id:'h2',routineId:'__cardio',routineName:'Bici',start:t-3600e3,end:t-1800e3,items:[],vol:0,ext:{app:'Salud'}});
+    S.sessions.push({id:'h1',routineId:'__cardio',routineName:'Caminata',start:at(.3),end:at(.4),items:[],vol:0,ext:{app:'Salud'}}, {id:'h2',routineId:'__cardio',routineName:'Bici',start:at(.5),end:at(.6),items:[],vol:0,ext:{app:'Salud'}});
     MP_MEMO=null; const b=mpCalc().dias[dayKey()].P.checkin; return JSON.stringify({a,b,ck:!!v3Checkin()}); })()`));
   ok('Check-in de hoy: cuenta antes y después de que entren 2 entrenos más', r.a === 5 && r.b === 5 && r.ck, JSON.stringify(r));
   ok('Check-in: sin errores', !errs.length, errs.join(' | ')); }
