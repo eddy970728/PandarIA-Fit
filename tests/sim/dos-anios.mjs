@@ -422,7 +422,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             if (exLbUid) (f.cuenta.exUnidad = f.cuenta.exUnidad || []).push(dia);
             for (const s of ui ? sets : []) {
               if (r() < 0.05) continue;
-              if (s.u === exLbUid && s.m === 'p' && s.kg > 0 && !p.datosRaros) { // la escribe en pantalla, como lo haría la persona
+              if (s.u === exLbUid && s.m === 'p' && s.kg > 0 && !p.datosRaros && a.ev(`(render(), !!document.querySelector('[data-in="wk"][data-u="${s.u}"][data-i="${s.i}"][data-f="kg"]'))`)) { // solo si la casilla está en pantalla // la escribe en pantalla, como lo haría la persona
                 const u = a.ev(`exUnit(wkItem('${s.u}').exId)`), vis = u === 'lb' ? Math.round(s.kg * 2.20462 * 2) / 2 : Math.round(s.kg * 4) / 4;
                 const dec = a.ev(`typeof decSep==='function'?decSep():'.'`), txt = String(vis).replace('.', dec);
                 a.ev(`(()=>{ render(); const i=document.querySelector('[data-in="wk"][data-u="${s.u}"][data-i="${s.i}"][data-f="kg"]'); if(!i) return; i.value='${txt}'; i.dispatchEvent(new Event('input',{bubbles:true})); })()`);

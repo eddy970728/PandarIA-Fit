@@ -21,5 +21,6 @@ Share canceled
 promesa sin capturar: TypeError: Cannot read properties of undefined \(reading 'querySelector(All)?'\)
 # Emulador de Android de GitHub sin Google Play: la facturación no está disponible ahí (en un teléfono real sí)
 BILLING_SETUP_FAILED
-# Botón «escribir al soporte» (mailto:): JSDOM no puede abrir otra dirección; en el teléfono abre la app de correo
-acciones › pfMail: jsdom: Not implemented: navigation
+# Enlaces que salen de la app (correo al soporte, fuentes, tiendas): JSDOM no puede abrir otra dirección y el aviso puede salir
+# con el paso siguiente de la simulación; en el teléfono abren la app de correo o el navegador
+jsdom: Not implemented: navigation \(except hash changes\)
