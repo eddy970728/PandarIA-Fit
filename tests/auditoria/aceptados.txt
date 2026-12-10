@@ -16,6 +16,8 @@ faltan \d+ de \d+ entrenos: \d+ por rutina eliminada \(con aviso\) y 0 sueltos
 Share canceled
 # Simulación (9 dic, 1.13.2): al «reabrir» la prueba cierra la ventana de JSDOM y las promesas que quedaban de la ventana vieja
 # (aviso de copia, inicio de sesión, render) fallan porque su document ya no existe. En el teléfono, al cerrar la app no queda nada vivo
-reabrir: promesa sin capturar: TypeError: Cannot read properties of undefined \(reading 'querySelector(All)?'\)
+# La simulación junta en un solo registro las promesas sin capturar de todo el proceso: las de la ventana vieja que se cerró al
+# «reabrir» pueden fallar más tarde y salir con otro paso (p. ej. «entrenos de otras apps»). Sin document solo pasa con la ventana cerrada.
+promesa sin capturar: TypeError: Cannot read properties of undefined \(reading 'querySelector(All)?'\)
 # Emulador de Android de GitHub sin Google Play: la facturación no está disponible ahí (en un teléfono real sí)
 BILLING_SETUP_FAILED

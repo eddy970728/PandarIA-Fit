@@ -69,7 +69,9 @@ await foto('30-tras-monkey');
 if (!/com\.pandaria\.fit/.test(await sh(`pidof ${PKG}`) + await sh(`ps -A | grep ${PKG}`))) mal('la app no sigue viva tras los toques al azar');
 // registro del sistema: cierres, ANR y errores de JavaScript
 const log = await sh('logcat -d -v brief AndroidRuntime:E ActivityManager:W chromium:E Capacitor/Console:E *:S');
-(log.match(/FATAL EXCEPTION[^\n]*|ANR in com\.pandaria[^\n]*|Uncaught [^\n]*/g) || []).slice(0, 5).forEach(l => mal('registro: ' + l.slice(0, 200)));
+// la línea entera: Capacitor/Console pone «File: … - Line N - Msg: Uncaught …» y chromium «"Uncaught …", source: … (N)»; así se ve dónde falla
+const lineasLog = log.split('\n');
+let nReg = 0; lineasLog.forEach((l, i) => { if (/FATAL EXCEPTION|ANR in com\.pandaria|Uncaught /.test(l) && nReg++ < 6) mal('registro: ' + l.replace(/^[A-Z]\/[^:]*:\s*/, '').slice(0, 380) + (/FATAL EXCEPTION/.test(l) ? ' ‖ ' + lineasLog.slice(i + 1, i + 4).join(' ‖ ').slice(0, 300) : '')); });
 [...new Set(errores)].slice(0, 8).forEach(e => mal(e));
 fs.writeFileSync(path.join(OUT, 'logcat.txt'), log.slice(-200000));
 console.log(`${hall.length} hallazgos · ${info.length} datos`);

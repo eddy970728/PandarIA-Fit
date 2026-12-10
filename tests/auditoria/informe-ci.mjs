@@ -78,7 +78,7 @@ const aceptado = x => ACEPT.some(r => r.test(String(x)));
 // 6. Teléfonos simulados: la APK en un emulador de Android y la app de iPhone en el simulador de Xcode
 { const L = todos.filter(f => /(emu-android|sim-iphone|emu-compilar|sim-compilar)\.log$/.test(f)).sort();
   if (L.length){ P('## 6. Emulador de Android y simulador de iPhone');
-    for (const f of L){ const n = path.basename(f, '.log'), t = lee(f).trim().split('\n'), ex = ((t.join('\n').match(/exit (\d+)\s*$/) || [, '?'])[1]);
+    for (const f of L){ const n = path.basename(f, '.log'), t = lee(f).trim().split('\n'), ex = ((t.join('\n').match(/^exit (\d+)\s*$/gm) || []).slice(-1)[0] || 'exit ?').replace(/^exit\s*/, '').trim(); // el último «exit N» (después puede ir la lista de complementos)
       if (/compilar/.test(n)){ if (ex !== '0'){ P(`- **${n}**: no compiló (salida ${ex}) · ${t.filter(l => /error|ERROR|FAIL/.test(l)).slice(-2).join(' / ').slice(0, 200)}`); alertas.push(`${n}: no compiló`); } continue; }
       const res = t.filter(l => /^\s*-\s/.test(l)), dat = t.filter(l => /^\s*·\s/.test(l)), sum = t.filter(l => /hallazgos/.test(l) && !/^\s*-\s/.test(l)).slice(-1)[0] || '—';
       P(`- **${n}**: ${sum}`); dat.slice(0, 10).forEach(x => P(`  · ${x.replace(/^\s*·\s*/, '').slice(0, 200)}`)); res.slice(0, 15).forEach(x => P(`  - ${x.replace(/^\s*-\s*/, '').slice(0, 200)}${aceptado(x) ? ' _(aceptado)_' : ''}`));
@@ -103,11 +103,16 @@ const aceptado = x => ACEPT.some(r => r.test(String(x)));
 // Lo nuevo, lo ya conocido y lo arreglado frente a la revisión anterior; tests/auditoria/aceptados.txt = avisos revisados que no son fallo
 const norm = x => x.replace(/^\s*-\s*/, '').replace(/\d+([.,]\d+)?/g, '#').replace(/\s+/g, ' ').trim().slice(0, 200);
 const items = out.filter(l => /^\s*-\s/.test(l) && !/^\s*- \*\*/.test(l) && !/^\s*- (cambió|nueva|ya no está|sobrevive)/.test(l)).map(norm).filter(Boolean); // los cambios de capturas no son fallos
-const actuales = [...new Set(items)], aceptados = actuales.filter(aceptado), reales = actuales.filter(x => !aceptado(x));
+// las reglas de aceptados.txt se comprueban con el texto original (con sus números), no con el resumido (los números pasan a «#»)
+// (si un aviso aceptado y otro que no lo es quedan iguales al resumirlos, cuenta como real: no se esconde nada)
+const crudos = out.filter(l => /^\s*-\s/.test(l) && !/^\s*- \*\*/.test(l) && !/^\s*- (cambió|nueva|ya no está|sobrevive)/.test(l));
+const realesN = new Set(crudos.filter(l => !aceptado(l)).map(norm).filter(Boolean));
+const esAceptado = x => !realesN.has(x) || aceptado(x);
+const actuales = [...new Set(items)], aceptados = actuales.filter(esAceptado), reales = actuales.filter(x => !esAceptado(x));
 let previos = null; try{ previos = JSON.parse(fs.readFileSync(process.env.ANTERIOR || 'anterior/hallazgos.json', 'utf8')); }catch(e){}
 const cab = ['## 0. Qué cambió desde la revisión anterior'];
 if (previos){ const pv = new Set(previos), cu = new Set(reales);
-  const nuevos = reales.filter(x => !pv.has(x)), arreglados = previos.filter(x => !cu.has(x) && !aceptado(x));
+  const nuevos = reales.filter(x => !pv.has(x)), arreglados = previos.filter(x => !cu.has(x) && !esAceptado(x));
   cab.push(`Nuevos: **${nuevos.length}** · ya conocidos: ${reales.length - nuevos.length} · arreglados: ${arreglados.length} · aceptados (revisados, no son fallo): ${aceptados.length}`);
   if (nuevos.length){ cab.push('\n**Nuevos**'); nuevos.slice(0, 40).forEach(x => cab.push(`- ${x}`)); alertas.unshift(`${nuevos.length} hallazgos nuevos desde la revisión anterior`); }
   if (arreglados.length){ cab.push('\n**Ya no aparecen**'); arreglados.slice(0, 25).forEach(x => cab.push(`- ${x}`)); }
