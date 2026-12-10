@@ -376,13 +376,16 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             if (!rid) continue;
             if (st.viaje) a.ev(`S.settings.viajeEq='pc'; WK_VIAJE={rid:'${rid}',eq:'pc',t:Date.now()};`);
             a.tocar('startWorkout', rid); a.avanzar(300); intentos++;
-            for (let k = 0; k < 3; k++) {
+            for (let k = 0; k < 5; k++) {
               const sc = a.ev(`(document.querySelector('#modals .scrim:last-child')||{}).textContent||''`); if (!sc) break;
               if (/Cómo sigue tu molestia|How is your discomfort|Como está seu incômodo/.test(sc)) { const nb = [...a.w.document.querySelectorAll('#modals .scrim:last-child button')].filter(x => /^\d+$/.test(x.textContent.trim())); if (nb.length) { nb[Math.floor(r() * nb.length)].click(); a.avanzar(200); } const ok = [...a.w.document.querySelectorAll('#modals .scrim:last-child button')].find(x => /^(Entendido|Got it|Entendi|Cerrar|Close|Fechar)$/.test(x.textContent.trim())); if (ok) { ok.click(); a.avanzar(200); } continue; }
               const emp = [...a.w.document.querySelectorAll('#modals .btn.pri[data-a="cbm"]')].find(x => /^(Empezar|Start|Começar|Iniciar|Entrenar|Train|Treinar|Seguir|Continue|Continuar)/.test(x.textContent.trim()));
+              // tras contar la molestia, la app responde con el semáforo (verde, amarillo o rojo: «bajar la carga un 25 %»): se acepta y sigue
+              const sem = !emp && /^(Verde|Amarillo|Rojo|Green|Yellow|Red|Vermelho|Amarelo)\b|^¡?(Intervalos completados|Intervals complete|Intervalos concluídos)/.test(sc.trim()) ? a.w.document.querySelector('#modals .scrim:last-child .btn.pri[data-a="cbm"]') : null;
+              if (sem) { sem.click(); a.avanzar(300); (f.cuenta.semaforo = f.cuenta.semaforo || []).push(dia); continue; }
               if (emp) { emp.click(); a.avanzar(200); } else break;
             }
-            if (st.viaje && !a.ev(`!!S.active`) && !a.ev(`/material|equipment|equipamento/i.test((document.querySelector('.toast')||{}).textContent||'')`)) f.datos.add(`modo viaje: no empezó el entreno ni avisó (día ${dia})`);
+            if (st.viaje && !a.ev(`!!S.active`) && !a.ev(`/material|equipment|equipamento/i.test((document.querySelector('.toast')||{}).textContent||'')`)) f.datos.add(`modo viaje: no empezó el entreno ni avisó (día ${dia}) · ${a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals .scrim:last-child')||{}).textContent||'').slice(0,120)+' | '+[...document.querySelectorAll('.toast')].map(t=>t.textContent).join('/').slice(0,100)`)}`);
             if (!a.ev(`!!S.active`)) { limpiar(); continue; }
             if (st.viaje && !a.ev(`!!S.active.viaje`)) f.datos.add(`modo viaje activado pero el entreno empezó normal (día ${dia})`);
             if (st.viaje) (f.cuenta.viajes = f.cuenta.viajes || []).push([dia, a.ev(`(S.active.viaje||{}).n||0`)]);
@@ -471,10 +474,10 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         // peso cada lunes (con el ritmo que su objetivo y su comida explican), cintura el día 1 de cada mes
         if (dow === 1) { const tend = (st.meta === 'grasa' ? -0.3 : st.meta === 'musculo' ? 0.12 : 0) * (dia > 300 ? 0.3 : 1) + (p.comida === 'mucho' ? 0.2 : p.comida === 'poco' ? -0.2 : 0) + (st.embarazo ? 0.35 : 0);
           peso = p.rapidoDesde && dia >= p.rapidoDesde && dia < p.rapidoHasta ? peso * 0.985 : Math.max(38, Math.min(220, peso + tend + (r() - 0.5) * 0.6));
-          const enLb = a.ev(`S.settings.unit==='lb'`); // escribe en la unidad que ve en pantalla (un toque al azar en Ajustes puede cambiarla)
+          const enLb = a.ev(`S.settings.unit==='lb'`), enIn = a.ev(`S.settings.uLong==='in'`); // escribe en la unidad que ve en pantalla (cintura en in o cm, la que muestra la app) (un toque al azar en Ajustes puede cambiarla)
           const v = p.datosRaros && r() < 0.2 ? ['0', '-5', '999', '72,5', ' 70 ', 'abc', ''][Math.floor(r() * 7)] : (enLb ? (peso * 2.20462).toFixed(1) : peso.toFixed(1));
           const dec = reg ? a.ev(`typeof decSep==='function'?decSep():'.'`) : '.', vv = reg && /^\d+\.\d+$/.test(v) ? v.replace('.', dec) : v;
-          a.w.__T = b0 + H; limpiar(); a.tocar('addMeasure'); a.ev(`(()=>{ const i=document.querySelector('#m_peso'); if (i) i.value='${vv}'; const c=document.querySelector('#m_cintura'); if (c && ${new Date(b0).getUTCDate() <= 7}) c.value='${((cintura += (st.meta === 'grasa' ? -0.4 : 0.05)) / (p.us ? 2.54 : 1)).toFixed(1)}'; })()`); a.tocar('mSave'); const trasGuardar = a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals')||{}).textContent||'').replace(/\\s+/g,' ').slice(0,160)`); limpiar();
+          a.w.__T = b0 + H; limpiar(); a.tocar('addMeasure'); a.ev(`(()=>{ const i=document.querySelector('#m_peso'); if (i) i.value='${vv}'; const c=document.querySelector('#m_cintura'); if (c && ${new Date(b0).getUTCDate() <= 7}) c.value='${((cintura += (st.meta === 'grasa' ? -0.4 : 0.05)) / (enIn ? 2.54 : 1)).toFixed(1)}'; })()`); a.tocar('mSave'); const trasGuardar = a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals')||{}).textContent||'').replace(/\\s+/g,' ').slice(0,160)`); limpiar();
           const ult = a.ev(`(S.measures.filter(m=>m.peso).slice(-1)[0]||{}).peso`);
           if (process.env.DBGP) console.log('lunes', dia, v, ult, a.ev(`S.settings.unit+'/'+S.settings.uLong`), trasGuardar.slice(0,120), a.ev(`[...document.querySelectorAll('.toast')].map(t=>t.textContent).join('|')`));
           if (!(ult > 25 && ult < 400)) f.datos.add(`peso guardado ${ult} al escribir «${v}»`);
@@ -541,7 +544,11 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
           const rinon = (N.notes || []).some(n => /KDIGO/.test(n));
           if (!rinon && (N.prot < Math.round((N.wr || N.w) * 1.2) || gk > 2.4)) f.ciencia.add(`proteína ${N.prot} g (${gk.toFixed(2)} g/kg de referencia)`);   // 1.13.2: 1,2 g/kg redondeado al gramo
           if (N.goal === 'bajar' && N.kcal < N.bmr - 10) f.ciencia.add(`meta ${N.kcal} kcal bajo el basal ${N.bmr}`);
-          if (N.kcal < (p.sexo === 'h' ? 1500 : 1200) && N.goal !== 'mantener') f.ciencia.add(`meta de ${N.kcal} kcal con objetivo ${N.goal}`);
+          // 10 dic: con poco gasto (p. ej. 85 años, 151 cm) el mantenimiento real puede quedar bajo 1.200 kcal; lo que no puede pasar es
+          // un déficit por debajo del suelo (1.200 / 1.500 kcal o el basal, si el mantenimiento es mayor) ni un «ganar» sin superávit
+          const tU = N.adapt && N.adapt.ok ? N.adapt.tdee : N.tdee, suelo = Math.min(tU, Math.max(N.bmr, p.sexo === 'h' ? 1500 : 1200));
+          if (N.goal === 'bajar' && N.kcal < suelo - 10) f.ciencia.add(`meta de ${N.kcal} kcal con objetivo bajar (suelo ${Math.round(suelo)}, mantenimiento ${Math.round(tU)})`);
+          if (N.goal === 'ganar' && !(N.kcal > tU)) f.ciencia.add(`meta de ${N.kcal} kcal con objetivo ganar (mantenimiento ${Math.round(tU)})`);
           if (N.carbs < 60) f.ciencia.add(`solo ${N.carbs} g de carbohidratos (${N.kcal} kcal, ${N.w} kg)`);
           if (p.edad + dia / 365 < 18 && N.goal !== 'mantener') f.ciencia.add('menor de edad con déficit o superávit');
           if (st.embarazo && N.goal === 'bajar') f.ciencia.add('embarazada con déficit'); }
