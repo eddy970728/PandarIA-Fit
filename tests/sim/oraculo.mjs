@@ -96,7 +96,9 @@ export const oraculoJS = (o = {}) => `(()=>{ try { const RAROS=${!!o.raros};
       const sg=suggestSet(r,it,wi), k=+sg.kg||0, dias=(Date.now()-h0.date)/DAY, i0=inc(ex);
       if (RAROS) continue;
       const facil=(h.sets||[]).filter(x=>x.rir!=null).some(x=>+x.rir>=5), tope=facil?1.20:1.10; // con 5+ repeticiones de sobra la app recalcula con la fuerza real (máx. +20 %)
-      if (k>last*tope+i0+0.01) num('salto de peso: '+it.exId+' de '+last+' a '+k+' kg (más del '+Math.round((tope-1)*100)+' % y de un disco) · «'+String(sg.why||'').slice(0,90)+'» · '+(typeof exUnit==='function'?exUnit(it.exId):'')+' · inc '+(+i0).toFixed(2)+' · series '+(h.sets||[]).map(x=>(+x.kg).toFixed(1)+'x'+x.reps+(x.rir!=null?'@'+x.rir:'')+(x.m?'/'+x.m:'')).join(' ')+' · '+H8.length+' sesiones');
+      // volver a la carga de antes de una molestia (o de un día suave) no es un salto: es lo que la app promete al quitar la marca
+      const vuelve=/molestia|carga normal|día suave|discomfort|normal load|easy day|incômodo|carga normal|dia leve/i.test(String(sg.why||''));
+      if (!vuelve && k>last*tope+i0+0.01) num('salto de peso: '+it.exId+' de '+last+' a '+k+' kg (más del '+Math.round((tope-1)*100)+' % y de un disco) · «'+String(sg.why||'').slice(0,90)+'» · '+(typeof exUnit==='function'?exUnit(it.exId):'')+' · inc '+(+i0).toFixed(2)+' · series '+(h.sets||[]).map(x=>(+x.kg).toFixed(1)+'x'+x.reps+(x.rir!=null?'@'+x.rir:'')+(x.m?'/'+x.m:'')).join(' ')+' · '+H8.length+' sesiones');
       if (typeof dolorRojo==='function'&&dolorRojo(it.exId)&&k>last*0.8+i0+0.01) regla('dolor en rojo en '+it.exId+' y aun así sugiere '+k+' kg (la última vez '+last+'; debería bajar un 25 %)');
       if (dias>60&&k>last+0.01) regla('vuelve tras '+Math.round(dias)+' días sin '+it.exId+' y le sugiere más peso que la última vez ('+last+' → '+k+' kg)');
     } } catch(e){ num('progresión: '+String(e&&e.message||e).slice(0,120)); }
