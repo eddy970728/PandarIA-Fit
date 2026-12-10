@@ -739,13 +739,34 @@ final class Tienda: ObservableObject {
         guard let ejs = v.ejercicios, let rid = v.rid else { return }
         conectado = true
         conectando = nil
-        // un entreno que el reloj lleva solo (sin iPhone) no se pisa con lo que mande el iPhone
-        if let e = enCurso, !e.conIPhone { return }
-        let rutina = Rutina(id: rid, nombre: v.nombre ?? "", minutos: 0, ultima: "", ejercicios: ejs.map { e in
+        var rutina = Rutina(id: rid, nombre: v.nombre ?? "", minutos: 0, ultima: "", ejercicios: ejs.map { e in
             Ejercicio(id: e.id, ex: e.ex, nombre: e.nombre,
                       series: e.series.map { Serie(kg: $0.kg, reps: $0.reps, hecha: $0.hecha, i: $0.i, calent: $0.calent ?? false, d: $0.d) },
                       descanso: e.descanso, porTiempo: e.porTiempo)
         })
+        // Un entreno que el reloj lleva solo (sin iPhone) no se pisa con lo que mande el iPhone… salvo que sea el mismo:
+        // 1.13.2 (Eddy, 10 dic) · si se empezó en el reloj con la app del iPhone cerrada, el iPhone puede contestar tarde al
+        // «empezar» (o la persona lo empieza también en el iPhone) y arrancar la misma rutina. Antes el reloj seguía por su
+        // cuenta e ignoraba lo que se cambiaba en el iPhone hasta cerrarlo y abrirlo. Ahora se engancha: le manda al iPhone las
+        // series que ya se hicieron en el reloj y desde ahí manda el iPhone, como si se hubiera empezado con él.
+        if let e = enCurso, !e.conIPhone {
+            let vIni = v.inicio.map { Date(timeIntervalSince1970: $0) } ?? Date()
+            guard e.rutina.id == rid, vIni.timeIntervalSince(e.inicio) > -120 else { return }
+            if case .fin = e.fase { return }
+            // las series del reloj (sin calentamiento) se emparejan por orden con las de trabajo del iPhone
+            for ej in e.rutina.ejercicios {
+                guard let a = rutina.ejercicios.firstIndex(where: { $0.id == ej.id }) else { continue }
+                let trabajo = rutina.ejercicios[a].series.indices.filter { !rutina.ejercicios[a].series[$0].calent }
+                for (k, s) in ej.series.filter({ !$0.calent }).enumerated() where s.hecha && k < trabajo.count {
+                    let b = trabajo[k]
+                    if rutina.ejercicios[a].series[b].hecha { continue }
+                    conexion.enviar(["c": "hecha", "uid": ej.id, "i": rutina.ejercicios[a].series[b].i, "kg": s.kg, "reps": s.reps])
+                    rutina.ejercicios[a].series[b].hecha = true     // hasta que el iPhone conteste, se ve como ya hecha
+                }
+            }
+            e.alTerminarLocal = nil
+            e.enviar = { [weak self] o in self?.conexion.enviar(o) }
+        }
         let desc = v.descanso.map { (Date(timeIntervalSince1970: $0.fin), $0.total) }
         defer { aplicarFases(v.fases) }   // 1.13: clase guiada (yoga, pilates, movilidad) encima del entreno
         if let e = enCurso, e.rutina.id == rid {
