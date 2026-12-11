@@ -1,27 +1,7 @@
-Arreglos en entrenos, ayuno y Mi PandarIA
-• Cada ejercicio puede ir en kilos o en libras: si una máquina del gimnasio está en libras, cámbialo en el menú ⋯ del ejercicio y el peso se convierte solo.
-• Si el entreno termina mientras escribes una nota fija, la nota se guarda igual en tu rutina.
-• Con una meta de calorías baja, tus macros procuran dejar al menos 130 g de carbohidratos al día.
-• Un ayuno que reanudas después de corregir su hora de fin ya no queda guardado dos veces.
-• En Mi PandarIA, los puntos de días pasados ya no cambian con el tiempo y tu check-in de hoy siempre cuenta.
-• Apple Watch: si empiezas un entreno en el reloj con la app del iPhone cerrada y después la abres, lo que cambies en el iPhone llega al reloj al momento, sin tener que cerrarlo.
-• Tu nota de «¿Cómo te fue hoy?» (1 a 10) se guarda en la app Fitness como el esfuerzo del entreno, con la misma escala de Apple. Si entrenas solo con el reloj, la eliges al terminar.
+• Widgets nuevos para tu pantalla de inicio y la pantalla bloqueada. Hoy toca, Agua, Ayuno, Racha y Mi PandarIA son gratis. Con Premium: Mi PandarIA completo, Agua Pro, Ayuno Pro, Historial y Mi día.
+• Suma agua o empieza tu ayuno desde el widget, sin abrir la app.
+• Tu entreno y tu ayuno en vivo en la pantalla bloqueada y en la Dynamic Island, con el descanso en cuenta atrás y botones para marcar la serie, sumar 30 segundos o saltar.
+• Controles para el Centro de control, la pantalla bloqueada y el botón de Acción: empezar entreno, +1 vaso y ayuno.
+• Atajos de voz: «Empezar entreno en PandarIA Fit», «Añadir agua en PandarIA Fit» y «Empezar ayuno en PandarIA Fit».
+• Apple Watch: Entreno de hoy, Agua y Racha ya son gratis en tu esfera. Con Premium, complicaciones nuevas de Liga, Calorías y Semana.
 • Otras correcciones de errores menores.
-
-Si vienes de una versión anterior, con la 1.13 PandarIA llegó al Apple Watch:
-• Nueva app para Apple Watch: tus rutinas y el plan de hoy en la muñeca. Marca cada serie, descanso con vibración, pulso y calorías en vivo, y el entreno se guarda en Salud.
-• Intervalos (Tabata, HIIT, EMOM y AMRAP), cardio y clases guiadas de yoga, pilates y movilidad también en el reloj, con la cuenta atrás, pausa y saltar.
-• En el reloj también: agua, ayuno, calorías del día, Mi PandarIA y tus últimos entrenos.
-• Con Premium en el reloj: entrenar sin el iPhone, zonas de pulso, apuntar comidas, complicaciones en la esfera y el resumen completo al terminar.
-• Con Premium, tus entrenos del iPhone se guardan en Salud como entrenos.
-
-Además, desde la última versión:
-• PandarIA al día con la ciencia: rutinas de fuerza con 3 series por ejercicio (ACSM 2026) y 1 minuto de descanso al bajar grasa.
-• Las 396 fichas de ejercicios revisadas con fuentes.
-• Tus entrenos del Apple Watch u otras apps (Strava, Mi Fitness y más) entran en Mi historial.
-• Nuevo diseño Liquid Glass en iOS 26.
-• El sueño coincide con lo que mide tu reloj.
-• Tarjeta para compartir en tu idioma, como post o historia, y botón para guardarla en Fotos.
-• Volver atrás deslizando es más fluido y el ayuno estrena color violeta.
-• Más cuidado con tu salud: embarazo y lactancia con las calorías que recomiendan la FAO y la OMS, aviso si bajas de peso demasiado rápido y, con dolor fuerte, eliges entre bajar la carga o cambiar el ejercicio.
-• Todo en inglés y portugués, también las notificaciones, los widgets y el reloj, y muchos arreglos.

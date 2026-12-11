@@ -1,27 +1,7 @@
-Correções em treinos, jejum e Mi PandarIA
-• Cada exercício pode usar quilos ou libras: se uma máquina da academia está em libras, troque no menu ⋯ do exercício e o peso é convertido sozinho.
-• Se o treino terminar enquanto você escreve uma nota fixa, a nota é salva do mesmo jeito na sua rotina.
-• Com uma meta de calorias baixa, seus macros procuram manter pelo menos 130 g de carboidratos por dia.
-• Um jejum que você retoma depois de corrigir o horário de fim não é mais salvo duas vezes.
-• No Mi PandarIA, os pontos de dias passados não mudam mais com o tempo e o seu check-in de hoje sempre conta.
-• Apple Watch: se você começar um treino no relógio com o app do iPhone fechado e depois abri-lo, o que mudar no iPhone chega ao relógio na hora, sem precisar fechá-lo.
-• Sua nota de «Como foi hoje?» (1 a 10) é salva no app Fitness como o esforço do treino, na mesma escala da Apple. Se treinar só com o relógio, você escolhe ao terminar.
+• Widgets novos para a Tela de Início e a Tela Bloqueada. Hoje, Água, Jejum, Sequência e Mi PandarIA são grátis. Com Premium: Mi PandarIA completo, Água Pro, Jejum Pro, Histórico e Meu dia.
+• Some água ou comece seu jejum pelo widget, sem abrir o app.
+• Seu treino e seu jejum ao vivo na Tela Bloqueada e na Dynamic Island, com o descanso em contagem regressiva e botões para marcar a série, somar 30 segundos ou pular.
+• Controles para a Central de Controle, a Tela Bloqueada e o botão de Ação: começar treino, +1 copo e jejum.
+• Atalhos de voz: “Começar treino no PandarIA Fit”, “Adicionar água no PandarIA Fit” e “Começar jejum no PandarIA Fit”.
+• Apple Watch: Treino de hoje, Água e Sequência agora são grátis no mostrador. Com Premium, novas complicações de Liga, Calorias e Semana.
 • Outras correções de erros menores.
-
-Se você vem de uma versão anterior, na 1.13 o PandarIA chegou ao Apple Watch:
-• Novo app para Apple Watch: suas rotinas e o plano de hoje no pulso. Marque cada série, descanso com vibração, frequência cardíaca e calorias ao vivo, e o treino é salvo no Saúde.
-• Intervalos (Tabata, HIIT, EMOM e AMRAP), cardio e aulas guiadas de yoga, pilates e mobilidade também no relógio, com contagem regressiva, pausa e pular.
-• No relógio também: água, jejum, calorias do dia, Mi PandarIA e seus últimos treinos.
-• Com Premium no relógio: treinar sem o iPhone, zonas de frequência cardíaca, registrar refeições, complicações no mostrador e o resumo completo ao terminar.
-• Com Premium, seus treinos do iPhone são salvos no Saúde como treinos.
-
-Além disso, desde a última versão:
-• O PandarIA em dia com a ciência: rotinas de força com 3 séries por exercício (ACSM 2026) e 1 minuto de descanso para perder gordura.
-• As 396 fichas de exercícios revisadas com fontes.
-• Seus treinos do Apple Watch ou de outros apps (Strava, Mi Fitness e mais) entram no Meu histórico.
-• Novo design Liquid Glass no iOS 26.
-• O sono agora bate com o que seu relógio mede.
-• Cartão para compartilhar no seu idioma, como post ou story, com botão para salvar nas Fotos.
-• Voltar deslizando ficou mais suave e o jejum ganhou a cor violeta.
-• Mais cuidado com a sua saúde: gravidez e amamentação com as calorias que a FAO e a OMS recomendam, aviso se você perder peso rápido demais e, com dor forte, você escolhe entre baixar a carga ou trocar o exercício.
-• Tudo em inglês e português, também as notificações, os widgets e o relógio, e muitas correções.

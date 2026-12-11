@@ -1,27 +1,7 @@
-Fixes for workouts, fasting and Mi PandarIA
-• Each exercise can use kilograms or pounds: if a gym machine is in pounds, switch it in the exercise ⋯ menu and the weight converts automatically.
-• If the workout ends while you are writing a pinned note, the note is still saved in your routine.
-• With a low calorie goal, your macros try to keep at least 130 g of carbohydrates a day.
-• A fast you resume after correcting its end time is no longer saved twice.
-• In Mi PandarIA, points from past days no longer change over time and your check-in today always counts.
-• Apple Watch: if you start a workout on the watch with the iPhone app closed and then open it, what you change on the iPhone reaches the watch right away, without closing it.
-• Your “How did it go today?” rating (1 to 10) is saved in the Fitness app as the workout's effort, on Apple's same scale. If you train with just the watch, you choose it when you finish.
+• New widgets for your Home Screen and Lock Screen. Up today, Water, Fasting, Streak and Mi PandarIA are free. With Premium: Mi PandarIA full, Water Pro, Fasting Pro, History and My day.
+• Add water or start your fast right from the widget, without opening the app.
+• Your workout and your fast live on the Lock Screen and in the Dynamic Island, with the rest countdown and buttons to mark the set, add 30 seconds or skip.
+• Controls for Control Center, the Lock Screen and the Action button: start workout, +1 glass and fasting.
+• Voice shortcuts: “Start workout in PandarIA Fit”, “Add water in PandarIA Fit” and “Start fast in PandarIA Fit”.
+• Apple Watch: Today’s workout, Water and Streak are now free on your watch face. With Premium, new League, Calories and Week complications.
 • Other minor bug fixes.
-
-If you are coming from an earlier version, with 1.13 PandarIA came to Apple Watch:
-• New Apple Watch app: your routines and today’s plan on your wrist. Mark each set, rest with vibration, live heart rate and calories, and the workout is saved to Health.
-• Intervals (Tabata, HIIT, EMOM and AMRAP), cardio and guided yoga, pilates and mobility classes on the watch too, with the countdown, pause and skip.
-• Also on the watch: water, fasting, today’s calories, Mi PandarIA and your recent workouts.
-• With Premium on the watch: train without your iPhone, heart rate zones, log meals, watch face complications and the full summary when you finish.
-• With Premium, your iPhone workouts are saved to Health as workouts.
-
-Also since the last version:
-• PandarIA is up to date with the science: strength routines with 3 sets per exercise (ACSM 2026) and 1-minute rests when losing fat.
-• All 396 exercise guides reviewed with sources.
-• Your workouts from Apple Watch or other apps (Strava, Mi Fitness and more) show up in My history.
-• New Liquid Glass design on iOS 26.
-• Sleep now matches what your watch measures.
-• Share card in your language, as a post or story, with a button to save it to Photos.
-• Swiping back is smoother and fasting gets a new violet color.
-• More care for your health: pregnancy and breastfeeding with the calories FAO and WHO recommend, a warning if you lose weight too fast and, with strong pain, you choose between lowering the load or swapping the exercise.
-• Everything in English and Portuguese, including notifications, widgets and the watch, plus many fixes.

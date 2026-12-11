@@ -1,6 +1,4 @@
-• Tus entrenos de Samsung Health, Strava, Google Fit u otras apps entran en Mi historial desde Health Connect.
-• Con Premium, tus entrenos de PandarIA se guardan en Health Connect.
-• Cada ejercicio puede ir en kg o en lb: cámbialo en su menú ⋯ y el peso se convierte solo.
-• Un ayuno reanudado tras corregir su hora de fin ya no se guarda dos veces.
-• En Mi PandarIA, tu check-in de hoy siempre cuenta.
+• Widgets renovados: Hoy toca, Agua, Ayuno, Racha y el nuevo Mi PandarIA son gratis. Con Premium, tu liga en Mi PandarIA y Mi día.
+• Botones en Ajustes rápidos: empezar entreno, +1 vaso y ayuno.
+• Tu ayuno en una notificación fija. En Android 16, el entreno y el ayuno se ven junto a la hora.
 • Otras correcciones de errores menores.

@@ -1,10 +1,11 @@
-O que testar na 1.13.2
-1. Nota fixa: comece uma rotina, abra o menu de um exercício › Adicionar nota fixa e escreva algo. Antes de salvar, termine o treino pelo relógio. Ao salvar não pode aparecer nenhum erro, e a nota tem que aparecer na próxima vez que você fizer essa rotina.
-2. Jejum: comece um jejum com o horário de início de mais de 3 dias atrás, termine, corrija o horário de fim quando o app perguntar e toque em «Retomar». Ao terminar de novo, o seu histórico de jejuns tem que ter um só.
-3. Nutrição: com uma meta de calorias baixa, os carboidratos do dia têm que ficar perto de 130 g ou mais.
-4. Mi PandarIA: faça o check-in de hoje antes de treinar e depois faça um treino com o relógio ou com outro app. O check-in de hoje tem que continuar somando seus pontos.
-5. Apple Watch: comece uma rotina no iPhone e confira se o relógio abre sozinho. Marque séries e espere o descanso com vibração.
-6. Quilos ou libras: num exercício com peso, abra o menu ⋯ › «Usar libras (lb) neste exercício». A coluna tem que mudar para LB e 100 kg têm que aparecer como 220,5 lb. Digite um peso em libras, volte para quilos e confira se converteu certo.
-7. Relógio sem o iPhone: com o app do iPhone fechado, comece uma rotina no relógio e marque 2 séries. Abra o app do iPhone: essas 2 séries têm que aparecer feitas. Mude o peso ou adicione uma série no iPhone: a mudança tem que aparecer no relógio na hora, sem fechar o app dele.
-8. Esforço no Fitness (iOS 18 e watchOS 11 ou mais): termine um treino, escolha por exemplo 7/10 em «Como foi hoje?» e salve. Aceite a nova permissão do Saúde se aparecer. No app Fitness, abra esse treino: tem que mostrar Esforço 7 (Difícil). Teste também um feito só com o relógio: escolha o esforço no resumo e toque em «Salvar esforço».
-Se algo falhar, tire um print e envie pelo «Fale com o criador».
+O que testar na 1.14
+1. Widgets: toque e segure a Tela de Início › Editar › Adicionar widget › PandarIA Fit. Coloque Hoje, Água, Jejum, Sequência e Mi PandarIA (pequeno e médio) e confira se os dados batem com o app.
+2. Botões sem abrir o app: toque em “+250 ml” em Água e em “Começar” em Jejum (sem jejum em andamento). O widget muda na hora; ao abrir o app, a água e o jejum devem estar registrados uma vez só.
+3. Premium: com Premium, adicione Mi PandarIA completo (também o grande), Água Pro, Jejum Pro, Histórico e Meu dia. Sem Premium devem aparecer com cadeado e levar aos planos.
+4. Tela Bloqueada: personalize a Tela Bloqueada e adicione Sequência, Hoje, Água, Jejum e Minha liga.
+5. Treino ao vivo: comece uma rotina e bloqueie o telefone. Marque uma série: deve aparecer o descanso em contagem regressiva com “Feita”, “+30 s” e “Pular” (iOS 17 ou mais). Com Dynamic Island, olhe a ilha e toque e segure. Ao terminar o treino, a atividade deve sumir.
+6. Jejum ao vivo: comece um jejum e bloqueie o telefone: devem aparecer o tempo, quanto falta e “Terminar”.
+7. Controles (iOS 18): Central de Controle › + › adicione “Começar treino”, “+1 copo” e “Jejum”. Teste também o botão de Ação.
+8. Siri: diga “Adicionar água no PandarIA Fit” e “Começar treino no PandarIA Fit”.
+9. Apple Watch: no mostrador, Treino de hoje, Água e Sequência devem aparecer sem Premium. Com Premium, teste Liga, Calorias e Semana. No watchOS 11, o descanso do iPhone deve aparecer no Smart Stack.
+Se algo falhar, faça uma captura e envie em “Fale com o criador”.

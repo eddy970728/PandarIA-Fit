@@ -1,6 +1,4 @@
-• Seus treinos do Samsung Health, Strava, Google Fit e outros apps entram no Meu histórico pelo Health Connect.
-• Com Premium, seus treinos do PandarIA são salvos no Health Connect.
-• Cada exercício pode usar kg ou lb: troque no menu ⋯ e o peso é convertido sozinho.
-• Um jejum retomado após corrigir o horário de fim não é mais salvo duas vezes.
-• No Mi PandarIA, o seu check-in de hoje sempre conta.
+• Widgets renovados: Hoje, Água, Jejum, Sequência e o novo Mi PandarIA são grátis. Com Premium, sua liga no Mi PandarIA e Meu dia.
+• Blocos nas Configurações rápidas: começar treino, +1 copo e jejum.
+• Seu jejum numa notificação fixa. No Android 16, o treino e o jejum aparecem ao lado do relógio.
 • Outras correções de erros menores.

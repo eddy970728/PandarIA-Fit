@@ -1,10 +1,11 @@
-Qué probar en la 1.13.2
-1. Nota fija: empieza una rutina, abre el menú de un ejercicio › Añadir nota fija y escribe algo. Antes de guardar, termina el entreno desde el reloj. Al guardar no tiene que salir ningún error, y la nota tiene que aparecer la próxima vez que hagas esa rutina.
-2. Ayuno: empieza un ayuno con la hora de inicio de hace más de 3 días, termínalo, corrige la hora de fin cuando la app te lo pregunte y toca «Reanudar». Al terminarlo otra vez, en tu historial de ayunos tiene que haber uno solo.
-3. Nutrición: con una meta de calorías baja, los carbohidratos del día tienen que quedar cerca de 130 g o más.
-4. Mi PandarIA: haz el check-in de hoy antes de entrenar y después haz un entreno con el reloj o con otra app. El check-in de hoy tiene que seguir sumando sus puntos.
-5. Apple Watch: empieza una rutina en el iPhone y comprueba que el reloj se abre solo. Marca series y espera el descanso con vibración.
-6. Kilos o libras: en un ejercicio con peso, abre su menú ⋯ › «Usar libras (lb) en este ejercicio». La columna tiene que pasar a LB y 100 kg tienen que verse como 220,5 lb. Escribe un peso en libras, vuelve a kilos y comprueba que se convirtió bien.
-7. Reloj sin el iPhone: con la app del iPhone cerrada, empieza una rutina en el reloj y marca 2 series. Abre la app del iPhone: tienen que verse esas 2 series hechas. Cambia el peso o añade una serie en el iPhone: el cambio tiene que verse en el reloj enseguida, sin cerrar su app.
-8. Esfuerzo en Fitness (iOS 18 y watchOS 11 o más): termina un entreno, elige en «¿Cómo te fue hoy?» por ejemplo 7/10 y guárdalo. Acepta el permiso nuevo de Salud si aparece. En la app Fitness, abre ese entreno: tiene que mostrar Esfuerzo 7 (Duro). Prueba también uno hecho solo con el reloj: elige el esfuerzo en el resumen y toca «Guardar esfuerzo».
+Qué probar en la 1.14
+1. Widgets: mantén pulsada la pantalla de inicio › Editar › Añadir widget › PandarIA Fit. Pon Hoy toca, Agua, Ayuno, Racha y Mi PandarIA (pequeño y mediano) y comprueba que los datos coinciden con la app.
+2. Botones sin abrir la app: toca «+250 ml» en Agua y «Empezar» en Ayuno (sin ayuno en marcha). El widget cambia al momento; al abrir la app, el agua y el ayuno tienen que estar apuntados una sola vez.
+3. Premium: con Premium, añade Mi PandarIA completo (también el grande), Agua Pro, Ayuno Pro, Historial y Mi día. Sin Premium tienen que verse con candado y llevar a los planes.
+4. Pantalla bloqueada: personaliza la pantalla bloqueada y añade Racha, Hoy toca, Agua, Ayuno y Mi liga.
+5. Entreno en vivo: empieza una rutina y bloquea el teléfono. Marca una serie: tiene que salir el descanso en cuenta atrás con «Hecha», «+30 s» y «Saltar» (iOS 17 o más). Con Dynamic Island, mira la isla y mantenla pulsada. Al terminar el entreno, la actividad tiene que desaparecer.
+6. Ayuno en vivo: empieza un ayuno y bloquea el teléfono: tiene que verse el tiempo, lo que falta y «Terminar».
+7. Controles (iOS 18): Centro de control › + › añade «Empezar entreno», «+1 vaso» y «Ayuno». Prueba también el botón de Acción.
+8. Siri: di «Añadir agua en PandarIA Fit» y «Empezar entreno en PandarIA Fit».
+9. Apple Watch: en la esfera, Entreno de hoy, Agua y Racha tienen que verse sin Premium. Con Premium, prueba Liga, Calorías y Semana. En watchOS 11, el descanso del iPhone tiene que salir en el Smart Stack.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

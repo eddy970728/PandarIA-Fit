@@ -135,7 +135,16 @@ const estado = v => v.attributes.appVersionState || v.attributes.appStoreState |
   } catch (e) { errores++; aviso('no se pudo poner «Qué probar»: ' + explicar(e)); }
 
   // 3) «Novedades de esta versión» en la App Store
+  // 1.14 · Si otra versión está en revisión o esperando su lanzamiento, no se crea ni se toca ninguna versión:
+  // así una subida a TestFlight nunca puede afectar a un lanzamiento en curso. Las novedades se ponen en la próxima subida.
+  const ENCURSO = new Set(['WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_DEVELOPER_RELEASE', 'PROCESSING_FOR_DISTRIBUTION', 'PENDING_APPLE_RELEASE', 'READY_FOR_REVIEW', 'ACCEPTED']);
+  let otraEnCurso = null;
   try {
+    const todas = (await api('GET', `/v1/apps/${A}/appStoreVersions?filter[platform]=IOS&limit=10&fields[appStoreVersions]=versionString,appVersionState,appStoreState`)).data || [];
+    otraEnCurso = todas.find(x => x.attributes.versionString !== VER && ENCURSO.has(estado(x))) || null;
+  } catch (e) { otraEnCurso = { attributes: { versionString: '?' } }; }
+  if (otraEnCurso) { pendientes++; aviso(`la versión ${otraEnCurso.attributes.versionString} está en revisión o esperando su lanzamiento: no se crea ni se toca la versión ${VER} (las novedades irán en la próxima subida)`); }
+  else try {
     let v = (await api('GET', `/v1/apps/${A}/appStoreVersions?filter[platform]=IOS&filter[versionString]=${VER}&fields[appStoreVersions]=versionString,appVersionState,appStoreState`)).data?.[0];
     if (!v) {
       try {

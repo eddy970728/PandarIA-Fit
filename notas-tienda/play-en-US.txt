@@ -1,6 +1,4 @@
-• Your workouts from Samsung Health, Strava, Google Fit and other apps show up in My history via Health Connect.
-• With Premium, your PandarIA workouts are saved to Health Connect.
-• Each exercise can use kg or lb: switch it in its ⋯ menu and the weight converts automatically.
-• A fast you resume after correcting its end time is no longer saved twice.
-• In Mi PandarIA, your check-in today always counts.
+• Refreshed widgets: Up today, Water, Fasting, Streak and the new Mi PandarIA are free. With Premium, your league in Mi PandarIA and My day.
+• Quick Settings tiles: start workout, +1 glass and fasting.
+• Your fast in a pinned notification. On Android 16, your workout and your fast show next to the clock.
 • Other minor bug fixes.

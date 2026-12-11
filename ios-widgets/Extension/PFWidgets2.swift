@@ -12,6 +12,8 @@ struct VistaMiPandaria: View {
     var col: Color { pfColor(m.color) }
     var ligaTxt: String? {
         guard let p = m.liga?.pct else { return nil }
+        // como en la app: con porcentajes enormes, «más del doble» en vez de «+1900 %»
+        if p >= 100 { return d.t("Más del doble de tu media", "More than double your average", "Mais do dobro da sua média") }
         return (p >= 0 ? "+" : "") + "\(Int(p)) %" + d.t(" sobre tu media", " vs your average", " sobre sua média")
     }
     var body: some View {
@@ -108,7 +110,9 @@ struct VistaMiPandaria: View {
             }
             .padding(.top, 6)
             Spacer(minLength: 0)
-            if let p = m.liga?.pct {
+            if let p = m.liga?.pct, p >= 100 {
+                Text(d.t("Más del doble de tu media", "More than double your average", "Mais do dobro da média")).font(.system(size: 11.5, weight: .bold)).foregroundStyle(pfVerde).lineLimit(1).minimumScaleFactor(0.7)
+            } else if let p = m.liga?.pct {
                 (Text((p >= 0 ? "+" : "") + "\(Int(p)) %").bold().foregroundColor(p >= 0 ? pfVerde : pfNaranjaT) + Text(d.t(" sobre tu media", " vs average", " sobre a média")).foregroundColor(.secondary)).font(.system(size: 11.5)).lineLimit(1).minimumScaleFactor(0.7)
             } else { Text(d.t("Tu liga empieza tras tu primera semana completa", "Your league starts after a full week", "Sua liga começa após uma semana completa")).font(.system(size: 10.5)).foregroundStyle(.secondary).lineLimit(2) }
             PFBarra(progreso: (m.pct ?? 0) / 100, colores: [Color(red: 1, green: 0.7, blue: 0), Color(red: 1, green: 0.88, blue: 0.54)], alto: 5)

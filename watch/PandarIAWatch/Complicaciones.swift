@@ -135,7 +135,7 @@ struct VistaComplicacion: View {
     }
     var color: Color { switch tipo { case .agua: return cAgua; case .ayuno: return cVioleta; case .puntos, .racha, .liga: return cDorado; case .semana: return Color(red: 0.24, green: 0.86, blue: 0.54); default: return cNaranja } }
     var kcalMeta: Double { Double((d.kcalHoy ?? 0) + max(0, d.kcalQuedan ?? 0)) }
-    var ligaTxt: String { guard let p = d.ligaPct else { return d.t("Sin media aún", "No average yet", "Sem média ainda") }; return (p >= 0 ? "+" : "") + "\(p) % " + d.t("sobre tu media", "vs your average", "sobre sua média") }
+    var ligaTxt: String { guard let p = d.ligaPct else { return d.t("Sin media aún", "No average yet", "Sem média ainda") }; if p >= 100 { return d.t("más del doble de tu media", "over double your average", "mais do dobro da média") }; return (p >= 0 ? "+" : "") + "\(p) % " + d.t("sobre tu media", "vs your average", "sobre sua média") }
     var progreso: Double {
         switch tipo {
         case .agua: return d.aguaMeta > 0 ? min(1, d.aguaML / d.aguaMeta) : 0
@@ -153,7 +153,7 @@ struct VistaComplicacion: View {
         case .puntos: return "\(d.puntos)"
         case .racha: return "\(d.racha)"
         case .resumen: return ""
-        case .liga: return d.ligaPct.map { ($0 >= 0 ? "+" : "") + "\($0)%" } ?? "–"
+        case .liga: return d.ligaPct.map { $0 >= 100 ? "×2+" : ($0 >= 0 ? "+" : "") + "\($0)%" } ?? "–"
         case .kcal: return d.kcalQuedan.map { "\($0)" } ?? "–"
         case .semana: return "\(d.semanaEnt ?? 0)"
         }

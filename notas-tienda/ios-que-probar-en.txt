@@ -1,10 +1,11 @@
-What to test in 1.13.2
-1. Pinned note: start a routine, open an exercise's menu › Add pinned note and type something. Before saving, end the workout from the watch. Saving must not show any error, and the note must appear the next time you do that routine.
-2. Fasting: start a fast with a start time more than 3 days ago, end it, correct the end time when the app asks and tap “Resume”. When you end it again, your fasting history must have only one.
-3. Nutrition: with a low calorie goal, the day's carbohydrates must stay close to 130 g or more.
-4. Mi PandarIA: do today's check-in before training, then do a workout with the watch or another app. Today's check-in must still add its points.
-5. Apple Watch: start a routine on the iPhone and check that the watch opens by itself. Mark sets and wait for the rest timer with vibration.
-6. Kilograms or pounds: on a weighted exercise, open its ⋯ menu › “Use pounds (lb) for this exercise”. The column must switch to LB and 100 kg must show as 220.5 lb. Type a weight in pounds, switch back to kilograms and check it converted correctly.
-7. Watch without the iPhone: with the iPhone app closed, start a routine on the watch and mark 2 sets. Open the iPhone app: those 2 sets must show as done. Change the weight or add a set on the iPhone: the change must show on the watch right away, without closing its app.
-8. Effort in Fitness (iOS 18 and watchOS 11 or later): finish a workout, pick for example 7/10 in “How did it go today?” and save it. Allow the new Health permission if it appears. In the Fitness app, open that workout: it must show Effort 7 (Hard). Also try one done with just the watch: choose the effort in the summary and tap “Save effort”.
+What to test in 1.14
+1. Widgets: touch and hold the Home Screen › Edit › Add Widget › PandarIA Fit. Add Up today, Water, Fasting, Streak and Mi PandarIA (small and medium) and check the data matches the app.
+2. Buttons without opening the app: tap “+250 ml” in Water and “Start” in Fasting (with no fast running). The widget changes at once; when you open the app, the water and the fast must be logged only once.
+3. Premium: with Premium, add Mi PandarIA full (also large), Water Pro, Fasting Pro, History and My day. Without Premium they must show a lock and open the plans.
+4. Lock Screen: customize the Lock Screen and add Streak, Up today, Water, Fasting and My league.
+5. Live workout: start a routine and lock the phone. Mark a set: the rest countdown must appear with “Done”, “+30 s” and “Skip” (iOS 17 or later). With Dynamic Island, look at the island and touch and hold it. When the workout ends, the activity must disappear.
+6. Live fast: start a fast and lock the phone: the time, what’s left and “End” must show.
+7. Controls (iOS 18): Control Center › + › add “Start workout”, “+1 glass” and “Fast”. Also try the Action button.
+8. Siri: say “Add water in PandarIA Fit” and “Start workout in PandarIA Fit”.
+9. Apple Watch: on the watch face, Today’s workout, Water and Streak must show without Premium. With Premium, try League, Calories and Week. On watchOS 11, the iPhone rest timer must appear in the Smart Stack.
 If something fails, take a screenshot and send it with “Contact the creator”.
