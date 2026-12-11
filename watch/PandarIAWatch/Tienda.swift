@@ -519,7 +519,9 @@ final class Tienda: ObservableObject {
                           aguaML: agua != nil ? aguaML : Double(resumen.agua * 250), aguaMeta: agua?.meta ?? Double(resumen.aguaObjetivo * 250),
                           ayunoInicio: (ayuno?.puede ?? true) ? ayunoInicio?.timeIntervalSince1970 : nil, ayunoMetaH: ayunoMetaH,
                           puntos: mp?.puntos ?? resumen.puntos, puntosMax: mp?.max ?? resumen.puntosObjetivo, racha: mp?.racha ?? resumen.racha,
-                          fecha: Date().timeIntervalSince1970)
+                          fecha: Date().timeIntervalSince1970,
+                          kcalQuedan: resumen.kcalQuedan, kcalHoy: resumen.kcalHoy, rango: mp?.rango?.txt, ligaPct: mp?.liga?.pct, ligaHay: mp?.liga != nil,
+                          semanaEnt: mp?.semana?.ent, semanaMeta: mp?.semana?.meta)
     }
     func actualizarComplicaciones() {
         guard conectado, !esDemo else { return }

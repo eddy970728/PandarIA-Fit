@@ -72,6 +72,11 @@ struct MPIPhone: Codable, Equatable {
     var actividades: [Actividad]?
     var hoy: [Hoy]?
     var retos: [Reto]?
+    // 1.14 · Premium: liga y entrenos de la semana (complicaciones)
+    struct Liga: Codable, Equatable { let pct: Int?; let pts: Int?; let media: Int? }
+    struct Semana: Codable, Equatable { let ent: Int; let meta: Int }
+    var liga: Liga?
+    var semana: Semana?
 }
 
 // 1.13 · Resumen del iPhone al guardar (Premium): puntos ganados, récords y comparación con la última vez

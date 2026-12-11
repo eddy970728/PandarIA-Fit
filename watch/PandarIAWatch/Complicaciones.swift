@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 import Security
 
-// 1.13 · Complicaciones (fase 6, todas Premium; decidido el 6 dic).
+// 1.13 · Complicaciones (fase 6). 1.14 (Eddy, 11 dic): gratis Entreno de hoy, Agua y Racha; Premium el resto (Ayuno, Puntos, Liga, Calorías, Semana y Resumen).
 // Este archivo va en la app del reloj y en la extensión de complicaciones (scripts/watch-target.rb).
 // La app guarda un resumen pequeño en el llavero compartido y la extensión lo lee: así no hace falta un App Group.
 
@@ -20,17 +20,26 @@ struct DatosComplicacion: Codable, Equatable {
     var puntosMax = 150
     var racha = 0
     var fecha: Double = 0              // cuándo se guardó
+    // 1.14 · Premium: calorías, rango y liga de Mi PandarIA, entrenos de la semana (opcionales: lo guardado antes se sigue leyendo)
+    var kcalQuedan: Int? = nil
+    var kcalHoy: Int? = nil
+    var rango: String? = nil
+    var ligaPct: Int? = nil
+    var ligaHay: Bool? = nil
+    var semanaEnt: Int? = nil
+    var semanaMeta: Int? = nil
 
     func t(_ es: String, _ en: String, _ pt: String) -> String { idioma == "en" ? en : (idioma == "pt" ? pt : es) }
     // a medianoche lo del día vuelve a cero (agua, puntos, entreno hecho) hasta que la app mande lo nuevo
     func para(_ fechaEntrada: Date) -> DatosComplicacion {
         guard fecha > 0, !Calendar.current.isDate(Date(timeIntervalSince1970: fecha), inSameDayAs: fechaEntrada) else { return self }
-        var d = self; d.aguaML = 0; d.puntos = 0; d.entrenoHecho = false; return d
+        var d = self; d.aguaML = 0; d.puntos = 0; d.entrenoHecho = false; d.kcalHoy = nil; d.kcalQuedan = nil; return d
     }
     // Ejemplo de la galería de esferas: en el idioma del reloj (antes salía siempre en español)
     static var idiomaSistema: String { let l = (Locale.preferredLanguages.first ?? "es").prefix(2); return l == "en" ? "en" : (l == "pt" ? "pt" : "es") }
     static var ejemplo: DatosComplicacion { let i = idiomaSistema; return DatosComplicacion(premium: true, idioma: i, entreno: i == "en" ? "Full body A" : (i == "pt" ? "Corpo inteiro A" : "Cuerpo completo A"), entrenoMin: 58, entrenoHecho: false, aguaML: 1250, aguaMeta: 2500,
-                                           ayunoInicio: Date().addingTimeInterval(-14 * 3600).timeIntervalSince1970, ayunoMetaH: 16, puntos: 85, puntosMax: 150, racha: 5, fecha: Date().timeIntervalSince1970) }
+                                           ayunoInicio: Date().addingTimeInterval(-14 * 3600).timeIntervalSince1970, ayunoMetaH: 16, puntos: 85, puntosMax: 150, racha: 5, fecha: Date().timeIntervalSince1970,
+                                           kcalQuedan: 860, kcalHoy: 1240, rango: i == "en" ? "Silver II" : (i == "pt" ? "Prata II" : "Plata II"), ligaPct: 12, ligaHay: true, semanaEnt: 4, semanaMeta: 5) }
 }
 
 enum LlaveroComplicaciones {
@@ -55,9 +64,11 @@ enum LlaveroComplicaciones {
     }
 }
 
-enum TipoComp: String, CaseIterable { case entreno, agua, ayuno, puntos, racha, resumen
+enum TipoComp: String, CaseIterable { case entreno, agua, ayuno, puntos, racha, resumen, liga, kcal, semana
     var kind: String { "pandaria." + rawValue }
-    var seccion: String { switch self { case .puntos, .racha: return "mipandaria"; case .resumen: return "inicio"; default: return rawValue } }
+    var seccion: String { switch self { case .puntos, .racha, .liga: return "mipandaria"; case .resumen, .semana: return "inicio"; case .kcal: return "nutricion"; default: return rawValue } }
+    /// 1.14 · se ven sin Premium
+    var gratis: Bool { self == .entreno || self == .agua || self == .racha }
 }
 enum FamiliaComp { case circular, rectangular, inline, esquina }
 
@@ -90,6 +101,9 @@ struct VistaComplicacion: View {
         case .puntos: return "star.fill"
         case .racha: return "flame.fill"
         case .resumen: return "pawprint.fill"
+        case .liga: return "shield.fill"
+        case .kcal: return "fork.knife"
+        case .semana: return "chart.bar.fill"
         }
     }
     // Nombre corto (cabe en una complicación redonda) y nombre completo (el de la galería de complicaciones)
@@ -101,6 +115,9 @@ struct VistaComplicacion: View {
         case .puntos: return d.t("PUNTOS", "POINTS", "PONTOS")
         case .racha: return d.t("RACHA", "STREAK", "SEQUÊNCIA")
         case .resumen: return d.t("RESUMEN", "SUMMARY", "RESUMO")
+        case .liga: return d.t("LIGA", "LEAGUE", "LIGA")
+        case .kcal: return "KCAL"
+        case .semana: return d.t("SEMANA", "WEEK", "SEMANA")
         }
     }
     var nombre: String {
@@ -111,14 +128,20 @@ struct VistaComplicacion: View {
         case .puntos: return d.t("Puntos de Mi PandarIA", "Mi PandarIA points", "Pontos do Mi PandarIA")
         case .racha: return d.t("Racha", "Streak", "Sequência")
         case .resumen: return d.t("Resumen de PandarIA", "PandarIA summary", "Resumo do PandarIA")
+        case .liga: return d.t("Mi liga", "My league", "Minha liga")
+        case .kcal: return d.t("Calorías que quedan", "Calories left", "Calorias restantes")
+        case .semana: return d.t("Esta semana", "This week", "Esta semana")
         }
     }
-    var color: Color { switch tipo { case .agua: return cAgua; case .ayuno: return cVioleta; case .puntos, .racha: return cDorado; default: return cNaranja } }
+    var color: Color { switch tipo { case .agua: return cAgua; case .ayuno: return cVioleta; case .puntos, .racha, .liga: return cDorado; case .semana: return Color(red: 0.24, green: 0.86, blue: 0.54); default: return cNaranja } }
+    var kcalMeta: Double { Double((d.kcalHoy ?? 0) + max(0, d.kcalQuedan ?? 0)) }
+    var ligaTxt: String { guard let p = d.ligaPct else { return d.t("Sin media aún", "No average yet", "Sem média ainda") }; return (p >= 0 ? "+" : "") + "\(p) % " + d.t("sobre tu media", "vs your average", "sobre sua média") }
     var progreso: Double {
         switch tipo {
         case .agua: return d.aguaMeta > 0 ? min(1, d.aguaML / d.aguaMeta) : 0
         case .ayuno: return d.ayunoMetaH > 0 ? min(1, horasAyuno / d.ayunoMetaH) : (d.ayunoInicio != nil ? 1 : 0)
         case .puntos: return d.puntosMax > 0 ? min(1, Double(d.puntos) / Double(d.puntosMax)) : 0
+        case .kcal: return kcalMeta > 0 ? min(1, Double(d.kcalHoy ?? 0) / kcalMeta) : 0
         default: return 0
         }
     }
@@ -130,6 +153,9 @@ struct VistaComplicacion: View {
         case .puntos: return "\(d.puntos)"
         case .racha: return "\(d.racha)"
         case .resumen: return ""
+        case .liga: return d.ligaPct.map { ($0 >= 0 ? "+" : "") + "\($0)%" } ?? "–"
+        case .kcal: return d.kcalQuedan.map { "\($0)" } ?? "–"
+        case .semana: return "\(d.semanaEnt ?? 0)"
         }
     }
     var linea: String {
@@ -140,11 +166,14 @@ struct VistaComplicacion: View {
         case .puntos: return "\(d.puntos)/\(d.puntosMax) " + d.t("puntos", "points", "pontos")
         case .racha: return d.t("Racha", "Streak", "Sequência") + " \(d.racha)"
         case .resumen: return "PandarIA"
+        case .liga: return (d.rango ?? "Mi PandarIA") + " · " + ligaTxt
+        case .kcal: return d.kcalQuedan.map { d.t("Quedan \($0) kcal", "\($0) kcal left", "Restam \($0) kcal") } ?? d.t("Sin meta de calorías", "No calorie goal", "Sem meta de calorias")
+        case .semana: return "\(d.semanaEnt ?? 0)" + ((d.semanaMeta ?? 0) > 0 ? d.t(" de \(d.semanaMeta ?? 0)", " of \(d.semanaMeta ?? 0)", " de \(d.semanaMeta ?? 0)") : "") + d.t(" entrenos", " workouts", " treinos")
         }
     }
 
     var body: some View {
-        if muestra { vistaPrevia } else if !d.premium { bloqueada } else {
+        if muestra { vistaPrevia } else if !d.premium && !tipo.gratis { bloqueada } else {
             switch familia {
             case .circular: circular
             case .rectangular: rectangular
@@ -205,7 +234,7 @@ struct VistaComplicacion: View {
 
     @ViewBuilder var circular: some View {
         switch tipo {
-        case .agua, .ayuno, .puntos:
+        case .agua, .ayuno, .puntos, .kcal:
             Gauge(value: progreso) {
                 Image(systemName: icono)
             } currentValueLabel: {
@@ -229,7 +258,7 @@ struct VistaComplicacion: View {
     @ViewBuilder var esquina: some View {
         Image(systemName: icono).font(.system(size: 18, weight: .semibold)).foregroundStyle(color).widgetAccentable()
             .widgetLabel {
-                if tipo == .agua || tipo == .ayuno || tipo == .puntos {
+                if tipo == .agua || tipo == .ayuno || tipo == .puntos || tipo == .kcal {
                     Gauge(value: progreso) { Text("") } currentValueLabel: { Text(corto) } minimumValueLabel: { Text("") } maximumValueLabel: { Text(corto) }
                         .tint(color)
                 } else {
@@ -239,7 +268,30 @@ struct VistaComplicacion: View {
     }
 
     @ViewBuilder var rectangular: some View {
-        if tipo == .entreno {
+        if tipo == .ayuno {
+            VStack(alignment: .leading, spacing: 2) {
+                Label(d.t("AYUNO", "FASTING", "JEJUM"), systemImage: "moon.stars.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(cVioleta).widgetAccentable()
+                if let i = d.ayunoInicio {
+                    Text(Date(timeIntervalSince1970: i), style: .timer).font(.headline).monospacedDigit().lineLimit(1)
+                    if d.ayunoMetaH > 0 { ProgressView(value: progreso).tint(cVioleta) }
+                } else { Text(d.t("Sin ayuno", "No fast", "Sem jejum")).font(.headline) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else if tipo == .liga {
+            VStack(alignment: .leading, spacing: 1) {
+                Label(d.t("MI LIGA", "MY LEAGUE", "MINHA LIGA"), systemImage: "shield.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(cDorado).widgetAccentable()
+                Text(d.rango ?? "Mi PandarIA").font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+                Text(ligaTxt + " · +\(d.puntos)").font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else if tipo == .semana {
+            VStack(alignment: .leading, spacing: 1) {
+                Label(d.t("ESTA SEMANA", "THIS WEEK", "ESTA SEMANA"), systemImage: "chart.bar.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(color).widgetAccentable()
+                Text(linea).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+                Text(d.t("Racha", "Streak", "Sequência") + " \(d.racha) · +\(d.puntos) pts").font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else if tipo == .entreno {
             VStack(alignment: .leading, spacing: 1) {
                 Label(d.t("ENTRENO", "WORKOUT", "TREINO"), systemImage: "dumbbell.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(cNaranja).widgetAccentable()
                 Text(linea).font(.headline).lineLimit(1).minimumScaleFactor(0.7)

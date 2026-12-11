@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-// 1.13 · Extensión de complicaciones de PandarIA (todas Premium). Lee lo que guarda la app del reloj
+// 1.13 · Extensión de complicaciones de PandarIA. 1.14: Entreno, Agua y Racha gratis; el resto Premium. Lee lo que guarda la app del reloj
 // en el llavero compartido (Complicaciones.swift) y se actualiza unas pocas veces por hora.
 
 struct Entrada: TimelineEntry {
@@ -73,7 +73,7 @@ struct CompAgua: Widget {
 }
 struct CompAyuno: Widget {
     var body: some WidgetConfiguration {
-        configuracion(.ayuno, tt("Ayuno", "Fasting", "Jejum"), tt("Cuánto llevas de ayuno", "How long you’ve fasted", "Quanto tempo de jejum"), [.accessoryCircular, .accessoryInline, .accessoryCorner])
+        configuracion(.ayuno, tt("Ayuno", "Fasting", "Jejum"), tt("Cuánto llevas de ayuno", "How long you’ve fasted", "Quanto tempo de jejum"), [.accessoryCircular, .accessoryRectangular, .accessoryInline, .accessoryCorner])
     }
 }
 struct CompPuntos: Widget {
@@ -92,6 +92,22 @@ struct CompResumen: Widget {
     }
 }
 
+struct CompLiga: Widget {
+    var body: some WidgetConfiguration {
+        configuracion(.liga, tt("Mi liga", "My league", "Minha liga"), tt("Tu rango y tu semana frente a tu media", "Your rank and your week vs your average", "Seu nível e sua semana contra a média"), [.accessoryCircular, .accessoryRectangular, .accessoryInline])
+    }
+}
+struct CompKcal: Widget {
+    var body: some WidgetConfiguration {
+        configuracion(.kcal, tt("Calorías", "Calories", "Calorias"), tt("Las calorías que te quedan hoy", "Calories left today", "Calorias restantes hoje"), [.accessoryCircular, .accessoryInline, .accessoryCorner])
+    }
+}
+struct CompSemana: Widget {
+    var body: some WidgetConfiguration {
+        configuracion(.semana, tt("Esta semana", "This week", "Esta semana"), tt("Tus entrenos de la semana", "Your workouts this week", "Seus treinos da semana"), [.accessoryRectangular, .accessoryInline])
+    }
+}
+
 @main
 struct PandarIAComplicaciones: WidgetBundle {
     var body: some Widget {
@@ -101,5 +117,8 @@ struct PandarIAComplicaciones: WidgetBundle {
         CompPuntos()
         CompRacha()
         CompResumen()
+        CompLiga()
+        CompKcal()
+        CompSemana()
     }
 }

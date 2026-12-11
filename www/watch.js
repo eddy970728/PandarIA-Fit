@@ -183,6 +183,11 @@
         ['contenido', T('Contenido del día', 'Today’s content', 'Conteúdo do dia'), MP_PTS.contenido]]
         .filter(([k]) => k !== 'ayuno' || C.usaAyuno).map(([k, n, pts]) => ({k, n, pts, ok: (P[k] || 0) > 0}));
       o.retos = (C.retos || []).map(x => ({id: x.id, tipo: x.tipo, t: mpTx(x.t), v: x.v, meta: x.meta, ok: !!x.ok, bono: x.bono}));
+      // 1.14 · Liga (tu semana frente a tu media) y entrenos de la semana, para las complicaciones Premium del reloj
+      const w = (C.semanas || [])[(C.semanas || []).length - 1];
+      if (w) o.liga = {pct: w.media ? Math.round((w.pts / w.media - 1) * 100) : null, pts: w.pts, media: w.media || null};
+      const lun = dayKey(weekKey(Date.now())); let ent = 0; for (let i = 0; i < 7; i++){ const x = C.dias[mpSum(lun, i)]; if (x && x.norm) ent++; }
+      o.semana = {ent, meta: (S.plan && S.plan.days && S.plan.days.length) || 0};
     }
     return o;
   }
