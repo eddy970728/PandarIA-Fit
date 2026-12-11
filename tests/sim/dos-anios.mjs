@@ -456,7 +456,15 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             if (r() < 0.04) a.ev(`(()=>{ const it=S.active.items[0]; typeof dolorGuardar==='function'&&dolorGuardar(it.exId, ${3 + Math.floor(r() * 5)}); })()`);
             const olv = p.olvida && r() < 0.3; if (olv) a.w.__T += 5 * H; // se olvidó de terminarlo: lo cierra 5 h después
             if (st.caduca && a.ev(`!!S.active`)) { st.caduca = false; st.premium = false; a.ev(`window.isPremium=()=>false; try{ render(); }catch(e){}`); a.avanzar(500); erroresDe('premium caducado en el entreno'); (f.cuenta.caduca = f.cuenta.caduca || []).push(dia); }
-            a.tocar('wkFinish'); a.avanzar(200); a.tocar('finDo', r() < 0.15 ? 'update' : 'keep'); a.avanzar(1500);
+            // 1.14 (prueba de Eddy): en modo viaje se intenta siempre «Actualizar rutina»; la rutina de gimnasio no puede cambiar
+            const vjAntes = st.viaje && a.ev(`!!(S.active&&S.active.viaje)`) ? a.ev(`JSON.stringify((findR(S.active.routineId)||{items:[]}).items.map(x=>x.exId))`) : '';
+            const vjRid = vjAntes ? a.ev(`S.active.routineId`) : '';
+            a.tocar('wkFinish'); a.avanzar(200);
+            if (vjAntes && a.ev(`/data-v="update"/.test((document.getElementById('modals')||{}).innerHTML||'')`)) f.datos.add(`modo viaje: al terminar se ofrece «Actualizar rutina» (día ${dia})`);
+            a.tocar('finDo', vjAntes || r() < 0.15 ? 'update' : 'keep'); a.avanzar(1500);
+            if (vjAntes) { (f.cuenta.viajeFin = f.cuenta.viajeFin || []).push(dia);
+              const vjDesp = a.ev(`JSON.stringify((findR('${vjRid}')||{items:[]}).items.map(x=>x.exId))`);
+              if (vjDesp !== vjAntes && !a.ev(`!!S.active`)) f.datos.add(`modo viaje: la rutina de gimnasio cambió al terminar (día ${dia})`); }
             if (olv && a.ev(`!!S.active`)) {
               if (!a.ev(`/terminaste|did you finish|horas você terminou/i.test((document.querySelector('#modals')||{}).textContent||'')`)) f.datos.add(`entreno olvidado 5 h: no preguntó la hora de fin (día ${dia})`);
               else { a.ev(`(document.querySelector('#modals .btn.pri[data-a="cbm"]')||{click(){}}).click()`); a.avanzar(1500);
