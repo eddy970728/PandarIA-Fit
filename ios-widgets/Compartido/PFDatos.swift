@@ -11,12 +11,16 @@ enum PFLlavero {
     private static func base(_ cuenta: String) -> [String: Any] {
         [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: servicio, kSecAttrAccount as String: cuenta, kSecAttrAccessGroup as String: grupo]
     }
-    static func guardar(_ datos: Data, cuenta: String) {
+    static func guardar(_ datos: Data, cuenta: String) { _ = guardarEstado(datos, cuenta: cuenta) }
+    /// Devuelve el código de iOS (0 = bien; -34018 = falta el permiso del llavero compartido)
+    @discardableResult static func guardarEstado(_ datos: Data, cuenta: String) -> OSStatus {
         let cambios: [String: Any] = [kSecValueData as String: datos, kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
-        if SecItemUpdate(base(cuenta) as CFDictionary, cambios as CFDictionary) == errSecItemNotFound {
+        var st = SecItemUpdate(base(cuenta) as CFDictionary, cambios as CFDictionary)
+        if st == errSecItemNotFound {
             var nuevo = base(cuenta); cambios.forEach { nuevo[$0.key] = $0.value }
-            SecItemAdd(nuevo as CFDictionary, nil)
+            st = SecItemAdd(nuevo as CFDictionary, nil)
         }
+        return st
     }
     static func leer(_ cuenta: String) -> Data? {
         var q = base(cuenta); q[kSecReturnData as String] = true; q[kSecMatchLimit as String] = kSecMatchLimitOne

@@ -1,0 +1,9 @@
+{
+  "name": "pandaria-widgets",
+  "version": "1.0.0",
+  "description": "PandarIA Fit: datos para los widgets de iPhone y actividades en vivo (entreno y ayuno)",
+  "license": "UNLICENSED",
+  "author": "LunaDoggyBru Studios",
+  "main": "index.js",
+  "capacitor": { "ios": { "src": "ios" } }
+}

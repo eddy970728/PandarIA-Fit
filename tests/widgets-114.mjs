@@ -92,6 +92,16 @@ for (const plat of ['ios', 'android']){
   ok('iPhone: al terminar el entreno, la actividad en vivo se cierra', v4.mode === 'none', JSON.stringify(v4).slice(0, 100));
   ok('iPhone: entreno en vivo sin errores', !errs.length, errs.join(' | ')); }
 
+// iPhone: Ajustes › Widgets y actividades en vivo (diagnóstico)
+{ const {w, R, errs} = await app('ios', true);
+  w.eval(`A.tab('ajustes')`); await espera(300);
+  const fila = !!w.document.querySelector('[data-a="pwDiag"]');
+  ok('iPhone: en Ajustes está «Widgets y actividades en vivo»', fila, '');
+  w.eval(`A.pwDiag()`); await espera(4500);
+  const t = w.document.body.textContent;
+  ok('iPhone: el diagnóstico se abre y dice si la app habla con los widgets', /habla con los widgets/.test(t), t.slice(-300));
+  ok('iPhone: diagnóstico sin errores', !errs.length, errs.join(' | ')); }
+
 console.log(res.join('\n'));
 console.log(fallos ? `\n✗ ${fallos} fallos` : '\n✓ Todo correcto');
 process.exit(fallos ? 1 : 0);

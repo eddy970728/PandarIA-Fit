@@ -1456,6 +1456,30 @@
     return h;
   };
 
+  /* ---------- 1.14 · iPhone: comprobar la conexión con los widgets y las actividades en vivo (Ajustes) ---------- */
+  if (IOS){
+    const _vaW = viewAjustes;
+    viewAjustes = function(){
+      const h = _vaW.apply(this, arguments);
+      const row = `<div class="sec">${tx('Widgets', 'Widgets', {pt: 'Widgets'})}</div><div class="card" style="padding:0 12px"><button class="srow" data-a="pwDiag"><span class="si">${I('chart',20)}</span><span class="grow"><div class="b">${tx('Widgets y actividades en vivo', 'Widgets and Live Activities', {pt: 'Widgets e Atividades ao Vivo'})}</div><div class="xs mut">${tx('Comprobar la conexión', 'Check the connection', {pt: 'Verificar a conexão'})}</div></span>${I('right',18)}</button></div>`;
+      return h.includes('<div class="sec">Tus datos</div>') ? h.replace('<div class="sec">Tus datos</div>', row + '<div class="sec">Tus datos</div>') : h + row;
+    };
+    A.pwDiag = async () => {
+      const fila = (ok, t, d) => `<div class="row" style="gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="font-size:18px">${ok ? '✅' : '❌'}</span><div class="grow sm"><b>${t}</b>${d ? `<div class="xs mut">${d}</div>` : ''}</div></div>`;
+      let r = null, err = '';
+      try{ if (PW) r = await Promise.race([PW.estado(), new Promise((_, no) => setTimeout(() => no(new Error('sin respuesta')), 4000))]); else err = 'sin complemento'; }catch(e){ err = String(e && e.message || e); }
+      if (r){ try{ pushWidgets(true); svcSync(true); }catch(e){} }
+      let w = null; try{ const PFW = P('PFWatch'); if (PFW) w = await PFW.estado(); }catch(e){}
+      const b = r ? fila(true, tx('La app habla con los widgets', 'The app talks to the widgets', {pt: 'O app fala com os widgets'}), 'iOS ' + (r.ios || '')) +
+          fila(r.guardar === 0 && r.leer, tx('Guardar datos para los widgets', 'Save data for the widgets', {pt: 'Salvar dados para os widgets'}), r.guardar === 0 ? '' : tx('Código de iOS ', 'iOS code ', {pt: 'Código do iOS '}) + r.guardar) +
+          fila(!!r.widgets, tx('Datos de hoy guardados', 'Today’s data saved', {pt: 'Dados de hoje salvos'}), r.datos ? r.datos + ' bytes' : '') +
+          fila(!!r.vivoPermitido, tx('Actividades en vivo permitidas', 'Live Activities allowed', {pt: 'Atividades ao Vivo permitidas'}), (r.vivoEntreno || 0) + ' ' + tx('de entreno', 'workout', {pt: 'de treino'}) + ' · ' + (r.vivoAyuno || 0) + ' ' + tx('de ayuno', 'fasting', {pt: 'de jejum'}) + (r.vivoError ? ' · ' + r.vivoError : ''))
+        : fila(false, tx('La app no habla con los widgets', 'The app can’t talk to the widgets', {pt: 'O app não fala com os widgets'}), err);
+      const bw = w && w.soportado ? fila(!!w.emparejado && !!w.instalada, 'Apple Watch', (w.emparejado ? tx('emparejado', 'paired', {pt: 'pareado'}) : tx('sin emparejar', 'not paired', {pt: 'não pareado'})) + ' · ' + (w.instalada ? tx('app instalada', 'app installed', {pt: 'app instalado'}) : tx('sin la app', 'app not installed', {pt: 'sem o app'})) + ' · ' + (w.alcanzable ? tx('al alcance', 'reachable', {pt: 'ao alcance'}) : tx('fuera de alcance', 'not reachable', {pt: 'fora de alcance'}))) : '';
+      openModal(`<div class="modal"><h3>${tx('Widgets y actividades en vivo', 'Widgets and Live Activities', {pt: 'Widgets e Atividades ao Vivo'})}</h3><p class="xs mut" style="line-height:1.45">${tx('Si algo sale con ❌, haz una captura y envíala con «Contacta al creador».', 'If anything shows ❌, take a screenshot and send it with “Contact the creator”.', {pt: 'Se algo aparecer com ❌, faça uma captura e envie em “Fale com o criador”.'})}</p>${b}${bw}<button class="btn pri wide" style="margin-top:12px" data-a="closeModal">OK</button></div>`, {center: true});
+    };
+  }
+
   // Arranque de las fases 3 a 7
   function init2(){
     if (PWG) PWG.addListener('nativeAction', onNativeAction);

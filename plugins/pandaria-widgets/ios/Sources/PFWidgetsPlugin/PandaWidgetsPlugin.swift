@@ -7,6 +7,7 @@ import ActivityKit
 #endif
 
 /// 1.14 · Puente entre la app (native.js) y los widgets, Controles y actividades en vivo del iPhone.
+/// Complemento propio de Capacitor (como PFWatch): en la 61 iba registrado a mano desde el proyecto y la app no llegaba a hablar con él.
 /// Mismos métodos que el plugin de Android (setWidgetData, consumeWidgetActions, workout) para que native.js sea igual en los dos.
 @objc(PandaWidgetsPlugin)
 public class PandaWidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
@@ -15,7 +16,8 @@ public class PandaWidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "setWidgetData", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "consumeWidgetActions", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "workout", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "workout", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "estado", returnType: CAPPluginReturnPromise)
     ]
     private var ultimoJSON = ""
     private var observador: NSObjectProtocol?
@@ -39,6 +41,25 @@ public class PandaWidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
         call.resolve()
     }
 
+    /// Diagnóstico (Ajustes › Widgets): ¿se puede guardar y leer en el llavero compartido? ¿iOS deja actividades en vivo?
+    @objc func estado(_ call: CAPPluginCall) {
+        var r: [String: Any] = ["ok": true, "ios": UIDevice.current.systemVersion]
+        let prueba = "prueba-\(Int(Date().timeIntervalSince1970))".data(using: .utf8)!
+        r["guardar"] = Int(PFLlavero.guardarEstado(prueba, cuenta: "prueba"))
+        r["leer"] = PFLlavero.leer("prueba") == prueba
+        r["datos"] = PFLlavero.leer("datos")?.count ?? 0
+        r["widgets"] = PFDatos.leer() != nil
+        #if canImport(ActivityKit)
+        if #available(iOS 16.2, *) {
+            r["vivoPermitido"] = ActivityAuthorizationInfo().areActivitiesEnabled
+            r["vivoEntreno"] = Activity<PFEntrenoAtributos>.activities.count
+            r["vivoAyuno"] = Activity<PFAyunoAtributos>.activities.count
+            r["vivoError"] = PFVivoGestor.ultimoError
+        } else { r["vivoPermitido"] = false }
+        #endif
+        call.resolve(r)
+    }
+
     @objc func consumeWidgetActions(_ call: CAPPluginCall) {
         call.resolve(["actions": PFDatos.vaciarPendientes()])
     }
@@ -51,6 +72,7 @@ public class PandaWidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
 
 /// Crea, actualiza y cierra las actividades en vivo (iOS 16.2 o más; en iOS 16 sin botones)
 enum PFVivoGestor {
+    static var ultimoError = ""
     static func num(_ v: Any?) -> Double { (v as? NSNumber)?.doubleValue ?? (v as? Double) ?? 0 }
 
     static func entreno(_ st: [String: Any]) {
@@ -92,7 +114,8 @@ enum PFVivoGestor {
             Task { await a.update(contenido) }
             for b in actuales.dropFirst() { Task { await b.end(nil, dismissalPolicy: .immediate) } }
         } else {
-            _ = try? Activity.request(attributes: PFEntrenoAtributos(nombre: titulo), content: contenido, pushType: nil)
+            do { _ = try Activity.request(attributes: PFEntrenoAtributos(nombre: titulo), content: contenido, pushType: nil); ultimoError = "" }
+            catch { ultimoError = "entreno: " + error.localizedDescription }
         }
         #endif
     }
@@ -112,7 +135,8 @@ enum PFVivoGestor {
         if let a = actuales.first {
             if a.content.state != estado { Task { await a.update(contenido) } }
         } else if ActivityAuthorizationInfo().areActivitiesEnabled {
-            _ = try? Activity.request(attributes: PFAyunoAtributos(nombre: d.t("Ayuno", "Fast", "Jejum")), content: contenido, pushType: nil)
+            do { _ = try Activity.request(attributes: PFAyunoAtributos(nombre: d.t("Ayuno", "Fast", "Jejum")), content: contenido, pushType: nil); ultimoError = "" }
+            catch { ultimoError = "ayuno: " + error.localizedDescription }
         }
         #endif
     }

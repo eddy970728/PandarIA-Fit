@@ -118,7 +118,7 @@ public class PandaAudioPlugin: CAPPlugin, CAPBridgedPlugin {
 /// Controlador principal: el de Capacitor más el plugin propio
 class PandaViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
-        bridge?.registerPluginInstance(PandaAudioPlugin())${existsSync('ios-widgets') ? '\n        bridge?.registerPluginInstance(PandaWidgetsPlugin())   // 1.14 · widgets y actividades en vivo (scripts/widgets-iphone.rb)' : ''}
+        bridge?.registerPluginInstance(PandaAudioPlugin())
     }
 }
 `);

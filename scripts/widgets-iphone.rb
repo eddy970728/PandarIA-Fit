@@ -1,7 +1,7 @@
 # PandarIA Fit 1.14 · Añade al proyecto de iPhone (el que crea Capacitor) los widgets, los Controles, las actividades en vivo y los atajos de voz.
 # Sin Mac: se ejecuta en GitHub después de «npx cap sync ios» (y del reloj, si lo hay). Usa la gema xcodeproj.
 # - ios-widgets/Compartido: datos compartidos (llavero) y actividades en vivo → en la app y en la extensión
-# - ios-widgets/App: plugin PandaWidgets y atajos de voz → solo en la app
+# - ios-widgets/App: atajos de voz → solo en la app (el puente PandaWidgets es un complemento: plugins/pandaria-widgets)
 # - ios-widgets/Extension: la extensión de widgets (com.pandaria.fit.widgets, iOS 16.2) dentro de App.app/PlugIns
 require 'xcodeproj'
 require 'fileutils'
@@ -61,4 +61,4 @@ bf = fase.add_file_reference(ext.product_reference, true)
 bf.settings = { 'ATTRIBUTES' => ['RemoveHeaderMapsOnCopy'] }
 app.add_dependency(ext)
 proj.save
-puts 'Widgets de iPhone añadidos: PandarIAWidgetsiPhone (com.pandaria.fit.widgets, iOS 16.2) dentro de App.app/PlugIns, con el plugin PandaWidgets y los atajos de voz'
+puts 'Widgets de iPhone añadidos: PandarIAWidgetsiPhone (com.pandaria.fit.widgets, iOS 16.2) dentro de App.app/PlugIns, con los atajos de voz'
