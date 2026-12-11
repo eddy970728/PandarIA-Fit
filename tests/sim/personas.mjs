@@ -152,7 +152,8 @@ for (const p of P.filter(p => p.i >= DESDE && p.i <= HASTA)) {
         const v = p.datosRaros && r() < 0.3 ? ['0', '-5', '999', '72,5', ' 70 ', 'abc'][Math.floor(r() * 6)] : peso.toFixed(1);
         a.w.__T = b0 + H; a.ev(`MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();`); a.tocar('addMeasure'); a.ev(`(()=>{ const i=document.querySelector('#m_peso'); if (i) i.value='${v}'; })()`); a.tocar('mSave'); a.ev(`MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();`);
         const ult = a.ev(`(S.measures.filter(m=>m.peso).slice(-1)[0]||{}).peso`); ultimoPeso[v] = ult;
-        if (!(ult > 25 && ult < 400)) f.datos.add(`peso guardado ${ult} al escribir «${v}»`); }
+        // 1.14: un valor imposible («0», «abc») se rechaza; sin pesos anteriores no queda ninguno guardado, y eso es lo correcto
+        if (!(ult > 25 && ult < 400) && !(ult == null && !(+String(v).replace(',', '.') > 25 && +String(v).replace(',', '.') < 400))) f.datos.add(`peso guardado ${ult} al escribir «${v}»`); }
       // por la noche: pantallas, guía, consulta
       a.w.__T = b0 + 14 * H;
       const full = dia % 5 === 4 || dia === DIAS - 1;

@@ -28,3 +28,7 @@ jsdom: Not implemented: navigation \(except hash changes\)
 Google Sign-In failed: No credentials available
 # Nombre de consola en la recomendación de videojuego de Mi PandarIA (Xbox Series X|S): es un nombre propio
 Xbox Series X\|S
+# 1.14 · Claves internas de los datos de los widgets (id de actividad, no texto que se vea): el texto visible va traducido aparte
+nativo:widget \[palabra: (movilidad|contenido)\]
+# 1.14 · Liga enorme con una media semanal muy baja: la app ya no enseña el número, dice «más del doble de tu media»
+auditoría: Liga \d+ % \(semana con media muy baja\)
