@@ -25,7 +25,7 @@ async function app(plat, premium, pend = []){
     addListener: (ev, fn) => { R.oyentes[ev] = fn; return {remove(){}}; }
   };
   const nombre = plat === 'ios' ? 'PandaWidgets' : 'PandaNative';
-  const plug = new Proxy({}, {get: (t, k) => k === 'then' ? undefined : (...a) => Promise.resolve(k === 'addListener' ? {remove(){}} : {})});
+  const plug = new Proxy({}, {get: (t, k) => k === 'then' ? undefined : (...a) => { if (k === 'addListener' && typeof a[1] === 'function') R.oyentes[a[0]] = a[1]; return Promise.resolve(k === 'addListener' ? {remove(){}} : {}); }});
   w.Capacitor = {isNativePlatform: () => true, getPlatform: () => plat, Plugins: new Proxy({}, {get: (t, k) => k === nombre ? PW : plug}), registerPlugin: k => k === nombre ? PW : plug};
   w.eval(`window.confetti=()=>{}; S.settings.onboarded=true; S.settings.notif=Object.assign(S.settings.notif||{},{asked:true}); S.settings.checkin=false;
     S.profile=Object.assign(S.profile||{},{name:'E',age:29,height:178,weight:80,sex:'h',fitness:'activo',injuries:[]});
@@ -98,6 +98,13 @@ for (const plat of ['ios', 'android']){
   R.oyentes.nativeAction && R.oyentes.nativeAction({action: 'plus30'}); await espera(800);
   const v3 = R.vivo[R.vivo.length - 1] || {};
   ok('iPhone: «+30 s» de la actividad alarga el descanso', v3.rest && v2.rest && v3.rest.end - v2.rest.end >= 25000, JSON.stringify([v2.rest && v2.rest.end, v3.rest && v3.rest.end]));
+  // 1.14 (prueba de Eddy): tocar la actividad en vivo fuera de los botones abre el entreno tal como está, sin preguntar nada
+  { const antes = w.eval(`JSON.stringify([S.active.routineId, S.active.start])`);
+    ok('iPhone: la app escucha los enlaces de la actividad en vivo', typeof R.oyentes.appUrlOpen === 'function');
+    R.oyentes.appUrlOpen && R.oyentes.appUrlOpen({url: 'pandariafit://entreno'}); await espera(600);
+    ok('iPhone: tocar la actividad en vivo no pregunta si descartar el entreno', w.eval(`MODALS.length`) === 0, w.eval(`(document.getElementById('modals')||{}).textContent||''`).slice(0, 120));
+    ok('iPhone: tocar la actividad en vivo sigue con el mismo entreno', w.eval(`JSON.stringify([S.active&&S.active.routineId, S.active&&S.active.start])`) === antes);
+    ok('iPhone: tocar la actividad en vivo deja una sola pantalla de entreno', w.eval(`LAYERS.filter(l=>l.t==='workout').length`) === 1, w.eval(`JSON.stringify(LAYERS.map(l=>l.t))`)); }
   w.eval(`S.active=null; save();`); await espera(1500);
   const v4 = R.vivo[R.vivo.length - 1] || {};
   ok('iPhone: al terminar el entreno, la actividad en vivo se cierra', v4.mode === 'none', JSON.stringify(v4).slice(0, 100));

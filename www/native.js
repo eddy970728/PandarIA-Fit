@@ -977,7 +977,9 @@
     const path = u.pathname.replace(/^\/+|\/+$/g, '').toLowerCase(), q = u.searchParams;
     setTimeout(() => { try{
       while (MODALS.length) closeModal();
-      if (path === 'entreno'){
+      // 1.14: con un entreno en marcha (tocar la actividad en vivo, la notificación, un widget o Siri), se vuelve a ese entreno tal como está
+      if (path === 'entreno' && S.active){ A.resumeWorkout(); }
+      else if (path === 'entreno'){
         const rid = q.get('rid'), nx = typeof nextInPlan === 'function' ? nextInPlan() : null;
         const r = (rid && findR(rid)) || (nx && nx.r) || S.routines.find(x => !x.archived);
         A.tab('rutinas'); if (r) A.startWorkout(r.id); else toast('Crea una rutina para empezar');

@@ -6334,7 +6334,11 @@ function pushNav(){ try{ history.pushState({p:LAYERS.length+MODALS.length},''); 
 // cierra lo que sobra hasta esa profundidad. Antes se contaban los «atrás» propios con un temporizador de 1,5 s: si el aviso
 // del navegador llegaba tarde (por ejemplo durante una animación), se cerraba una pantalla de más y acababas en Rutinas.
 function progBack(){ try{ history.back(); }catch(e){} }
-function openLayer(t,p){ LAYERS.push({t,p:p||{}}); pushNav(); renderLayers(); }
+function openLayer(t,p){
+  // 1.14: el entreno es una sola pantalla. Si ya está abierta (por ejemplo, al tocar la actividad en vivo o la notificación),
+  // se vuelve a ella en lugar de abrir otra encima: dos copias dejaban, al descartar, una pantalla «No hay entreno en curso».
+  if (t==='workout'){ const i=LAYERS.findIndex(l=>l.t==='workout'); if (i>=0){ while (LAYERS.length>i+1) closeLayer(); renderLayers(); return; } }
+  LAYERS.push({t,p:p||{}}); pushNav(); renderLayers(); }
 function closeLayer(){ if(!LAYERS.length) return; LAYERS.pop(); renderLayers(); render.keep=true; render(); progBack(); }
 function closeAllLayers(){ const n=LAYERS.length; if(!n) return; LAYERS.length=0; renderLayers(); render(); try{ history.go(-n); }catch(e){} }
 function replaceLayer(t,p){ LAYERS.pop(); LAYERS.push({t,p:p||{}}); renderLayers(); }
@@ -7761,7 +7765,7 @@ A.wkAddEx=()=>openLayer('picker',{mode:'wadd',q:'',m:'',mine:true,sel:[],onAdd:i
   ids.forEach(id=>{ const nb=buildItem(id,r.goal||'musculo',userLevel()); nb.rest=nb.rest||S.settings.rest; S.active.items.push(activeItemFrom(nb,r)); const rc=records()[id]; if(rc&&!S.active.rec[id]) S.active.rec[id]=rc; });
   save();
 }});
-A.wkDiscard=()=>confirmBox({title:'¿Descartar entreno?',text:'No se guardará nada de esta sesión.',danger:true,okText:'Descartar',ok:()=>{ S.active=null; closeRestOv(); save(true); releaseAwake(); closeLayer(); toast('Entreno descartado'); }});
+A.wkDiscard=()=>confirmBox({title:'¿Descartar entreno?',text:'No se guardará nada de esta sesión.',danger:true,okText:'Descartar',ok:()=>{ S.active=null; closeRestOv(); save(true); releaseAwake(); while (LAYERS.some(l=>l.t==='workout')) closeLayer(); toast('Entreno descartado'); }});   // 1.14: cierra el entreno entero, aunque haya algo abierto encima
 
 /* ---------- Pantalla de descanso grande ---------- */
 function openRestOv(){

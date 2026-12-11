@@ -42,6 +42,13 @@ for (const modo of ['update', 'keep']){
   w.eval(`closeModal(); finishWorkout('update', Date.now())`); await espera(200);
   ok('sin modo viaje: «Actualizar rutina» guarda el peso nuevo', w.eval(`(()=>{ const it=S.routines[1].items.find(x=>x.uid===__uid); return it&&it.sets[__i].kg===77.5; })()`)); }
 
+// Descartar el entreno con la pantalla de entreno abierta dos veces (antes: pantalla negra «No hay entreno en curso»)
+{ w.eval(`(()=>{ WK_VIAJE=null; LAYERS.length=0; render(); A.startWorkout(S.routines[0].id); openLayer('workout'); openLayer('workout'); })()`); await espera(100);
+  ok('entreno: abrir el entreno otra vez no apila una segunda pantalla', w.eval(`LAYERS.filter(l=>l.t==='workout').length`) === 1, w.eval(`JSON.stringify(LAYERS.map(l=>l.t))`));
+  w.eval(`A.wkFinish()`); w.eval(`(()=>{ const b=[...document.querySelectorAll('#modals [data-a="finDo"]')].find(x=>x.dataset.v==='discard'); if (b) b.click(); })()`); await espera(300);
+  w.eval(`(()=>{ const b=[...document.querySelectorAll('#modals button')].find(x=>/Descartar/.test(x.textContent)); if (b) b.click(); })()`); await espera(300);
+  ok('entreno: «Terminar › Descartar» cierra el entreno sin dejar una pantalla vacía', !w.eval(`!!S.active`) && w.eval(`LAYERS.filter(l=>l.t==='workout').length`) === 0 && !/No hay entreno en curso/.test(w.eval(`document.getElementById('layers').textContent`)), w.eval(`JSON.stringify([!!S.active, LAYERS.map(l=>l.t)])`)); }
+
 // Formateador de números reutilizado: mismo texto que Intl.NumberFormat
 { const casos = [[1234.5, 'es-UY'], [0.333, 'en-US', {maximumFractionDigits: 2}], [1500, 'pt-BR'], [22.75, 'es-MX', {maximumFractionDigits: 1}], [-3.14159, 'en-DK', {maximumFractionDigits: 2}], [NaN, 'es'], [1e9, 'es-AR']];
   const mal = casos.filter(([n, l, o]) => w.eval(`(${n}).toLocaleString(${JSON.stringify(l)}${o ? ',' + JSON.stringify(o) : ''})`) !== new Intl.NumberFormat(l, o).format(n));
