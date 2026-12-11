@@ -26,3 +26,5 @@ BILLING_SETUP_FAILED
 jsdom: Not implemented: navigation \(except hash changes\)
 # Emulador de Android de GitHub sin cuenta de Google: el inicio de sesión con Google no tiene credenciales (en un teléfono real sí)
 Google Sign-In failed: No credentials available
+# Nombre de consola en la recomendación de videojuego de Mi PandarIA (Xbox Series X|S): es un nombre propio
+Xbox Series X\|S
