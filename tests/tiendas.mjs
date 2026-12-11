@@ -202,11 +202,15 @@ async function probarApple({ modo = 'normal', version = null, crearFalla = true,
   const nv = r.llamadas.filter(c => c.p.startsWith('/v1/appStoreVersionLocalizations/'));
   t(r.code === 0 && nv.length === 3, 'Apple: crea la versión y pone novedades en 3 idiomas\n' + r.out);
   t(nv.every(c => Object.keys(c.b.data.attributes).join() === 'whatsNew'), 'Apple: solo cambia «whatsNew»');
-  t(/^(O PandarIA chega|Correções em)/.test(nv[2].b.data.attributes.whatsNew), 'Apple: pt-BR con texto en portugués');
+  t(/^(O PandarIA chega|Correções em|• Widgets novos)/.test(nv[2].b.data.attributes.whatsNew), 'Apple: pt-BR con texto en portugués');
 }
 {
   const r = await probarApple({ version: '1.13', estadoVersion: 'WAITING_FOR_REVIEW' });
   t(r.code === 0 && /no se puede editar/.test(r.out) && !r.llamadas.some(c => c.p.startsWith('/v1/appStoreVersionLocalizations/')), 'Apple: no toca una versión en revisión');
+}
+{ // 1.14: con otra versión en revisión (la 1.13.2), una subida de la 1.13 a TestFlight no crea ni toca ninguna versión de la App Store
+  const r = await probarApple({ version: '1.13.2', estadoVersion: 'WAITING_FOR_REVIEW' });
+  t(r.code === 0 && /está en revisión o esperando su lanzamiento/.test(r.out) && !r.llamadas.some(c => (c.p === '/v1/appStoreVersions' && c.m === 'POST') || c.p.startsWith('/v1/appStoreVersionLocalizations')), 'Apple: con otra versión en revisión no crea ni toca versiones\n' + r.out);
 }
 {
   const r = await probarApple({ modo: 'probar' });
