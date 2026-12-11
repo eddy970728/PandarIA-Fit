@@ -1,6 +1,6 @@
+• Your workouts from Samsung Health, Strava, Google Fit and other apps show up in My history via Health Connect.
+• With Premium, your PandarIA workouts are saved to Health Connect.
 • Each exercise can use kg or lb: switch it in its ⋯ menu and the weight converts automatically.
-• Your pinned note is saved even if the workout ends while you write it.
-• With a low calorie goal, your macros try to keep at least 130 g of carbohydrates a day.
 • A fast you resume after correcting its end time is no longer saved twice.
-• In Mi PandarIA, points from past days no longer change over time and your check-in today always counts.
+• In Mi PandarIA, your check-in today always counts.
 • Other minor bug fixes.

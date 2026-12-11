@@ -1,6 +1,6 @@
+• Tus entrenos de Samsung Health, Strava, Google Fit u otras apps entran en Mi historial desde Health Connect.
+• Con Premium, tus entrenos de PandarIA se guardan en Health Connect.
 • Cada ejercicio puede ir en kg o en lb: cámbialo en su menú ⋯ y el peso se convierte solo.
-• Tu nota fija se guarda aunque el entreno termine mientras la escribes.
-• Con una meta de calorías baja, tus macros procuran dejar al menos 130 g de carbohidratos al día.
 • Un ayuno reanudado tras corregir su hora de fin ya no se guarda dos veces.
-• En Mi PandarIA, los puntos de días pasados ya no cambian con el tiempo y tu check-in de hoy siempre cuenta.
+• En Mi PandarIA, tu check-in de hoy siempre cuenta.
 • Otras correcciones de errores menores.

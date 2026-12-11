@@ -1,6 +1,6 @@
+• Seus treinos do Samsung Health, Strava, Google Fit e outros apps entram no Meu histórico pelo Health Connect.
+• Com Premium, seus treinos do PandarIA são salvos no Health Connect.
 • Cada exercício pode usar kg ou lb: troque no menu ⋯ e o peso é convertido sozinho.
-• Sua nota fixa é salva mesmo se o treino terminar enquanto você escreve.
-• Com uma meta de calorias baixa, seus macros procuram manter pelo menos 130 g de carboidratos por dia.
 • Um jejum retomado após corrigir o horário de fim não é mais salvo duas vezes.
-• No Mi PandarIA, os pontos de dias passados não mudam mais com o tempo e o seu check-in de hoje sempre conta.
+• No Mi PandarIA, o seu check-in de hoje sempre conta.
 • Outras correções de erros menores.
