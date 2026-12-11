@@ -8350,6 +8350,7 @@ function barChart(vals, labels, o){
 }
 
 /* ---------- Pestaña Historial ---------- */
+var HIST_MESES=3;   // 1.14 · meses que enseña «Ver todos» en Mi historial
 function viewHistorial(){
   // 1.8: de 8 pestañas a 4; cada una agrupa sus pantallas en subpestañas (no se quita ninguna)
   const G=hGrupo(HSEG), sub=HGRUPOS[G].s;
@@ -8398,16 +8399,23 @@ function histResumen(){
   // sesiones
   h+=`<div class="sec">Entrenos</div>`;
   if (!S.sessions.length) return h+`<div class="empty"><div class="big">📅</div>Aún no hay entrenamientos.<br>Completa una rutina y aparecerá aquí.</div>`;
-  // 1.8.1: los 5 últimos; «Ver todos» despliega el resto (hasta 60, como antes)
-  let lastM=''; const todos=foldOpen('entrenos'), N=S.sessions.length;
-  [...S.sessions].reverse().slice(0,todos?60:5).forEach(s=>{
+  // 1.8.1: los 5 últimos; «Ver todos» despliega el resto.
+  // 1.14 · Historial por meses: «Ver todos» enseña los 3 últimos meses y «Ver meses anteriores» va añadiendo de 3 en 3.
+  // Antes se cortaba en 60 entrenos: con años de uso no se podía llegar a los más antiguos.
+  let lastM=''; const todos=foldOpen('entrenos'), N=S.sessions.length, lista=[...S.sessions].sort((a,b)=>(b.start||b.end||0)-(a.start||a.end||0));
+  const mesK=s=>{ const d=new Date(s.start||s.end); return d.getFullYear()*100+d.getMonth(); };
+  const meses=todos?[...new Set(lista.map(mesK))]:[], limM=todos?meses[Math.min(meses.length,HIST_MESES)-1]:0;
+  const verL=todos?lista.filter(s=>mesK(s)>=limM):lista.slice(0,5), quedan=N-verL.length;
+  verL.forEach(s=>{
     const d=new Date(s.start||s.end); const mk=`${mesN(d.getMonth())} ${d.getFullYear()}`;
     if (mk!==lastM){ h+=`<div class="xs mut b" style="margin:14px 2px 8px;text-transform:uppercase;letter-spacing:.8px">${mk}</div>`; lastM=mk; }
     h+=sessionCard(s);
   });
+  if (todos&&quedan>0) h+=`<button class="btn wide sm" style="margin-top:4px" data-a="histMas">${tx(`Ver meses anteriores (quedan ${quedan})`,`See earlier months (${quedan} left)`,{pt:`Ver meses anteriores (faltam ${quedan})`})}</button>`;
   if (N>5) h+=`<button class="btn wide sm" style="margin-top:4px" data-a="fold" data-v="entrenos">${todos?tx('Ver menos','See less'):tx(`Ver todos (${N})`,`See all (${N})`,{pt:`Ver todos (${N})`})}</button>`;
   return h;
 }
+A.histMas=()=>{ HIST_MESES+=3; render.keep=true; render(); };
 function sessionCard(s){
   const r=findR(s.routineId);
   return `<div class="card tap" data-a="openSession" data-v="${s.id}"><div class="row"><div class="grow"><div class="ttl ell">${esc(s.routineName)}</div><div class="xs mut" style="margin-top:3px">${fmtDateL(s.start||s.end)}${r&&r.archived?' · archivada':''}</div></div>${s.prs&&s.prs.length?`<span class="tag" style="background:rgba(255,200,61,.15);color:var(--goldt)">★ ${s.prs.length}</span>`:''}</div>
