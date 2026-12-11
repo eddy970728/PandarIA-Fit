@@ -685,6 +685,10 @@
 
   /* ---------- 10. Entreno con la pantalla apagada (Fase 3) ---------- */
   const PN = IOS ? null : P('PandaNative');
+  // 1.14 · iPhone: widgets, Controles y actividades en vivo (plugin propio PandaWidgets, scripts/widgets-iphone.rb).
+  // En iPhone el tiempo, los pitidos y la voz los sigue llevando la app: la actividad en vivo solo muestra el entreno.
+  const PW = IOS ? P('PandaWidgets') : null;
+  const PWG = PN || PW;
   let svcOn = false, svcSig = '', intSkips = 0;
   const intRunning = () => typeof INT !== 'undefined' && !!INT;
   // Mientras el servicio nativo lleva el tiempo, los pitidos, la voz y la vibración los pone él (sin duplicados)
@@ -729,7 +733,17 @@
     }
     return base;
   }
+  let laSig = '';
+  function liveSync(force){
+    if (!PW) return;
+    const st = svcState();
+    const sig = st.mode === 'workout' ? `w|${st.startedAt}|${st.title}|${st.rest ? st.rest.end : 0}|${st.next ? st.next.text : ''}|${st.L.ongoing}` : st.mode === 'intervals' ? `i|${st.intervals.id}|${st.intervals.idx}|${st.intervals.paused}` : 'none';
+    if (!force && sig === laSig) return;
+    laSig = sig;
+    try{ PW.workout(st).catch(() => {}); }catch(e){}
+  }
   function svcSync(force){
+    if (PW) return liveSync(force);
     if (!PN) return;
     const st = svcState();
     const sig = st.mode === 'intervals' ? `i|${st.intervals.id}|${st.intervals.paused}|${intSkips}|${st.voice}${st.sound}${st.vibrate}`
@@ -788,8 +802,8 @@
     const dow = new Date().getDay(), done = trainedToday().length > 0;
     const anyR = S.routines.find(x => !x.archived);
     let today;
-    if (!prem) today = {locked: true};
-    else if (done) today = {label:tx('HOY','TODAY'), title:tx('¡Hecho por hoy! 💪','Done for today! 💪'), sub: r ? tx('Próxima: ','Next: ',{pt:'Próxima: '}) + trS(r.name) : tx('Descansa y recupera','Rest and recover'), rid:''};
+    // 1.14 · Hoy toca y Racha son widgets gratis (antes, Premium)
+    if (done) today = {label:tx('HOY','TODAY'), title:tx('¡Hecho por hoy! 💪','Done for today! 💪'), sub: r ? tx('Próxima: ','Next: ',{pt:'Próxima: '}) + trS(r.name) : tx('Descansa y recupera','Rest and recover'), rid:''};
     else if (r && (!S.plan || S.plan.days.includes(dow))) today = {label:tx('HOY TOCA','UP TODAY'), title: trS(r.name), sub: `~${routineMinutes(r)} min · ${plural(r.items.filter(i => !i.warm && !i.cool).length,tx('ejercicio','exercise'),tx('ejercicios','exercises'))}`, rid: r.id};
     else if (r) today = {label:tx('HOY','TODAY'), title:tx('Día de descanso','Rest day'), sub:tx('Próxima: ','Next: ',{pt:'Próxima: '}) + trS(r.name), rid:''};
     else if (anyR) today = {label:tx('TUS RUTINAS','YOUR ROUTINES'), title: trS(anyR.name), sub:tx('Toca para empezar','Tap to start'), rid: anyR.id};
@@ -812,7 +826,7 @@
       v1: V[0] || {n:'', ml:250}, v2: V[1] || V[0] || {n:'', ml:500}, lastMl: L0.length ? L0[L0.length - 1].ml : 0};
     const wk = weekKey(Date.now());
     const doneW = new Set(S.sessions.filter(s => weekKey(s.start||s.end) === wk).map(s => new Date(s.start||s.end).toDateString())).size;
-    const streak = prem ? {weeks: streakWeeks(), done: doneW, target: S.plan && S.plan.days.length ? S.plan.days.length : 1} : {locked: true};
+    const streak = {weeks: streakWeeks(), done: doneW, target: S.plan && S.plan.days.length ? S.plan.days.length : 1};
     const cd = S.checkinDia && S.checkinDia.day === dayKey() ? S.checkinDia : null;
     const checkin = prem ? Object.assign({day: dayKey()}, cd ? {sleep: cd.sleep, energy: cd.energy, sore: cd.sore} : {}) : {locked: true};
     if (cd) ['sleep', 'energy', 'sore'].forEach(k => { if (cd[k] == null) delete checkin[k]; });
@@ -835,21 +849,76 @@
       kMac: tx('Quedan P {p} g · C {c} g · G {g} g', 'Left P {p} g · C {c} g · F {g} g')};
     if (hab && !kcal.locked) Object.assign(L, {kLabel: tx('DIARIO DE HOY', "TODAY'S DIARY", {pt: 'DIÁRIO DE HOJE'}), kLeft: tx('Modo hábitos', 'Habits mode', {pt: 'Modo hábitos'}),
       kMac: tx('Sin calorías ni cifras · toca para abrir tu diario', 'No calories or figures · tap to open your diary', {pt: 'Sem calorias nem números · toque para abrir seu diário'})});
-    return {today, fast, water, streak, checkin, kcal, L};
+    const extra = widgetExtra(prem, r, done);
+    return Object.assign({today, fast, water, streak, checkin, kcal, L}, extra);
+  }
+  // 1.14 · Datos nuevos de los widgets (iPhone, reloj y Android): Mi PandarIA, historial de la semana, bebidas y la rutina de hoy por dentro
+  function widgetExtra(prem, r, done){
+    const o = {prem, lang: LANG(), ts: Date.now()};
+    // días entrenados esta semana (lunes a domingo), para la racha
+    o.semDias = (() => { const wk = weekKey(Date.now()), D = [false, false, false, false, false, false, false]; S.sessions.forEach(x => { const t = x.start || x.end; if (t && weekKey(t) === wk) D[(new Date(t).getDay() + 6) % 7] = true; }); return D; })();
+    const sf = f => { try{ return f(); }catch(e){ return null; } };
+    // la rutina de hoy: ejercicios (los 4 primeros) y cuándo se hizo por última vez
+    if (r && !done) o.rutina = sf(() => {
+      const it = r.items.filter(i => !i.warm && !i.cool), last = S.sessions.filter(x => x.routineId === r.id).sort((a, b) => (b.end || 0) - (a.end || 0))[0];
+      return {ej: it.slice(0, 4).map(i => trN(getEx(i.exId).n)), mas: Math.max(0, it.length - 4), n: it.length, min: routineMinutes(r) || 0, ultima: last ? (last.end || last.start) : 0};
+    });
+    // bebidas (los recipientes de la app, hasta 4) y el extra del día de calor
+    o.bebidas = sf(() => vasos().slice(0, 4).map(v => ({n: String(v.n || '').slice(0, 14), ml: +v.ml || 250}))) || [];
+    o.calor = sf(() => +((nut().waterExtra || {})[dayKey()] || 0)) || 0;
+    o.aguaUlt = sf(() => { const L = wLog(dayKey()); const x = L[L.length - 1]; return x ? {t: x.t, n: x.n || ''} : null; });
+    // Mi PandarIA: rango y puntos (gratis); liga, retos y actividades (Premium)
+    o.mp = sf(() => {
+      if (typeof mpCalc !== 'function') return null;
+      const vis = typeof mpVisible === 'function' ? mpVisible() : true, ab = typeof mpAbierta === 'function' ? mpAbierta() : true;
+      if (!vis) return {vis: false};
+      if (!ab){ const p = mpProgreso(); return {vis: true, abierta: false, ent: p.ent, dias: p.dias}; }
+      if (typeof mpTerminada === 'function' && mpTerminada()) return {vis: true, abierta: true, terminada: true};
+      const C = mpCalc(), R = mpRango(C.total), hoy = dayKey(), d = C.dias[hoy] || {total: 0, P: {}, acts: []}, Tp = mpTemp(hoy);
+      const m = {vis: true, abierta: true, rango: R.txt, nombre: R.nombre, nivel: MP_ROM[R.nivel], color: R.color, pct: Math.max(0, Math.min(100, R.pct)), falta: R.falta, sig: R.sigTxt,
+        total: C.total, puntos: d.total || 0, max: MP_PTS.max, racha: C.racha || 0, mejor: C.mejor || 0, temp: Tp ? mpL(Tp.n) : '', tempDias: Tp ? Math.max(0, mpEntre(hoy, Tp.b)) : 0};
+      if (prem){
+        const w = (C.semanas || [])[C.semanas.length - 1];
+        if (w && w.media) m.liga = {pct: Math.round((w.pts / w.media - 1) * 100), pts: w.pts, media: w.media};
+        else if (w) m.liga = {pct: null, pts: w.pts, media: null};
+        const planN = (S.plan && S.plan.days && S.plan.days.length) || 0, lun = dayKey(weekKey(Date.now()));
+        let ent = 0; for (let i = 0; i < 7; i++){ const x = C.dias[mpSum(lun, i)]; if (x && x.norm) ent++; }
+        m.semana = {ent, meta: planN};
+        m.retos = (C.retos || []).slice(0, 2).map(x => ({t: mpL(x.t), v: x.v, meta: x.meta, ok: !!x.ok}));
+        let ex = []; try{ ex = mpExtrasDe(hoy); }catch(e){}
+        const P = d.P || {};
+        m.acts = [{n: tx('Check-in del día', 'Daily check-in', {pt: 'Check-in do dia'}), ok: (P.checkin || 0) > 0, k: 'checkin'}]
+          .concat(ex.slice(0, 1).map(x => ({n: mpL(x.n), min: x.min, ok: (d.acts || []).includes(x.k), k: x.k, pts: MP_PTS.extra})))
+          .concat(typeof mpCont === 'function' && mpCont(hoy) ? [{n: (m2 => (MP_TIPO[m2.ty] ? mpL(MP_TIPO[m2.ty]) + ': ' : '') + mpL(m2.t))(mpCont(hoy)), ok: !!mpS().vis[hoy], k: 'contenido'}] : []);
+      }
+      return m;
+    });
+    // historial de la semana (Premium): entrenos, minutos, volumen, récords y las 4 últimas semanas
+    if (prem) o.hist = sf(() => {
+      const wk = weekKey(Date.now()), W = 7 * 86400000, ses = S.sessions.filter(x => !(x.ext && x.ext.manual) || true);
+      const sem = k => ses.filter(x => weekKey(x.start || x.end) === k);
+      const resumen = L => ({n: L.length, min: Math.round(L.reduce((a, x) => a + Math.max(0, (x.end || 0) - (x.start || 0)), 0) / 60000), vol: Math.round(L.reduce((a, x) => a + (+x.vol || 0), 0)), prs: L.reduce((a, x) => a + ((x.prs || []).length), 0)});
+      const esta = sem(wk), ant = sem(wk - W), A = resumen(esta), B = resumen(ant);
+      const dias = [0, 0, 0, 0, 0, 0, 0]; esta.forEach(x => { const d = (new Date(x.start || x.end).getDay() + 6) % 7; dias[d] += Math.round(Math.max(0, (x.end || 0) - (x.start || 0)) / 60000); });
+      const s4 = [3, 2, 1, 0].map(i => ({k: wk - i * W, vol: resumen(sem(wk - i * W)).vol}));
+      const ult = ses.slice().sort((a, b) => (b.end || b.start) - (a.end || a.start)).slice(0, 3).map(x => ({t: x.end || x.start, n: trS(x.routineName || ''), min: Math.round(Math.max(0, (x.end || 0) - (x.start || 0)) / 60000), pr: (x.prs || []).length ? trN(getEx(x.prs[0].exId || x.prs[0].ex || '').n || '') : ''}));
+      return Object.assign(A, {pct: B.min > 0 ? Math.round((A.min / B.min - 1) * 100) : null, dias, s4, ult, unidad: S.settings.unit || 'kg'});
+    });
+    return o;
   }
   function pushWidgets(now){
-    if (!PN) return;
+    if (!PWG) return;
     clearTimeout(wT);
-    const go = () => { try{ PN.setWidgetData({json: JSON.stringify(widgetData())}).catch(() => {}); }catch(e){} };
+    const go = () => { try{ PWG.setWidgetData({json: JSON.stringify(widgetData())}).catch(() => {}); }catch(e){} };
     if (now) go(); else wT = setTimeout(go, 1500);
   }
   window.pushWidgets = pushWidgets;
   let wBusy = false;
   async function consumeWidget(){
-    if (!PN || wBusy) return;
+    if (!PWG || wBusy) return;
     wBusy = true;
     try{
-      const r = await PN.consumeWidgetActions();
+      const r = await PWG.consumeWidgetActions();
       widgetApply(r.actions || []);
     }catch(e){}
     wBusy = false;
@@ -898,6 +967,7 @@
         if (path === 'ayuno/empezar'){ if (!f.screened) A.fastScreen(); else if (f.blocked) toast('El ayuno no es recomendable para ti sin supervisión'); else if (!f.active) A.fastStart(); }
         else if (path === 'ayuno/terminar' && f.active) A.fastEnd();
       } else if (path === 'rutinas') A.tab('rutinas');
+      else if (path === 'mipandaria' && typeof A.tab === 'function') A.tab('mipandaria');   // 1.14: widgets de Mi PandarIA y Racha
       else if (path === 'comida'){ NSEG = 'comida'; A.tab('nutricion'); if (typeof A.dAdd === 'function') A.dAdd(); }
       else if (path === 'historial') A.tab('historial');
       else if (path === 'premium'){ const c = q.get('c'); // 1.9.5.2: el cuadro del código está en «¿No puedes pagarlo?»; antes el enlace abría Premium y no encontraba dónde pegarlo
@@ -1381,7 +1451,7 @@
 
   // Arranque de las fases 3 a 7
   function init2(){
-    if (PN) PN.addListener('nativeAction', onNativeAction);
+    if (PWG) PWG.addListener('nativeAction', onNativeAction);
     if (App){
       App.addListener('appUrlOpen', e => openUrl(e && e.url));
       safe(() => App.getLaunchUrl().then(r => r && r.url && openUrl(r.url)));

@@ -1,0 +1,119 @@
+import Foundation
+import UIKit
+import Capacitor
+import WidgetKit
+#if canImport(ActivityKit)
+import ActivityKit
+#endif
+
+/// 1.14 · Puente entre la app (native.js) y los widgets, Controles y actividades en vivo del iPhone.
+/// Mismos métodos que el plugin de Android (setWidgetData, consumeWidgetActions, workout) para que native.js sea igual en los dos.
+@objc(PandaWidgetsPlugin)
+public class PandaWidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "PandaWidgetsPlugin"
+    public let jsName = "PandaWidgets"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "setWidgetData", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "consumeWidgetActions", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "workout", returnType: CAPPluginReturnPromise)
+    ]
+    private var ultimoJSON = ""
+    private var observador: NSObjectProtocol?
+
+    override public func load() {
+        observador = NotificationCenter.default.addObserver(forName: .pfAccionVivo, object: nil, queue: .main) { [weak self] n in
+            guard let a = n.object as? String else { return }
+            self?.notifyListeners("nativeAction", data: ["action": a], retainUntilConsumed: true)
+        }
+    }
+    deinit { if let o = observador { NotificationCenter.default.removeObserver(o) } }
+
+    @objc func setWidgetData(_ call: CAPPluginCall) {
+        let json = call.getString("json") ?? "{}"
+        if json != ultimoJSON {
+            ultimoJSON = json
+            PFDatos.guardarJSON(json)
+            WidgetCenter.shared.reloadAllTimelines()
+            if let d = PFDatos.leer() { PFVivoGestor.ayuno(d) }
+        }
+        call.resolve()
+    }
+
+    @objc func consumeWidgetActions(_ call: CAPPluginCall) {
+        call.resolve(["actions": PFDatos.vaciarPendientes()])
+    }
+
+    @objc func workout(_ call: CAPPluginCall) {
+        PFVivoGestor.entreno(call.options as? [String: Any] ?? [:])
+        call.resolve()
+    }
+}
+
+/// Crea, actualiza y cierra las actividades en vivo (iOS 16.2 o más; en iOS 16 sin botones)
+enum PFVivoGestor {
+    static func num(_ v: Any?) -> Double { (v as? NSNumber)?.doubleValue ?? (v as? Double) ?? 0 }
+
+    static func entreno(_ st: [String: Any]) {
+        #if canImport(ActivityKit)
+        guard #available(iOS 16.2, *) else { return }
+        let modo = st["mode"] as? String ?? "none"
+        let actuales = Activity<PFEntrenoAtributos>.activities
+        if modo == "none" {
+            for a in actuales { Task { await a.end(nil, dismissalPolicy: .immediate) } }
+            return
+        }
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        let L = st["L"] as? [String: Any] ?? [:]
+        func s(_ k: String, _ def: String) -> String { L[k] as? String ?? def }
+        let t: [String: String] = ["rest": s("rest", "Descanso"), "done": s("done", "✓ Hecha"), "skip": s("skip", "Saltar"), "ongoing": s("ongoing", "Entreno en curso"), "paused": s("paused", "En pausa"), "next": s("next", "Siguiente")]
+        var estado: PFEntrenoAtributos.ContentState
+        let titulo = st["title"] as? String ?? "PandarIA Fit"
+        if modo == "intervals", let iv = st["intervals"] as? [String: Any] {
+            let fases = iv["phases"] as? [[String: Any]] ?? []
+            let i = Int(num(iv["idx"]))
+            let f = i < fases.count ? fases[i] : [:]
+            let dur = num(f["dur"]), ini = num(iv["startAt"]) / 1000, pausa = (iv["paused"] as? Bool) ?? false
+            estado = .init(tipo: "int", rutina: titulo, linea1: f["label"] as? String ?? "", linea2: f["sub"] as? String ?? "", inicio: num(iv["id"]) / 1000,
+                           fin: pausa ? 0 : ini + dur, total: dur, pausa: pausa, botonSerie: false, t: t)
+        } else {
+            let rest = st["rest"] as? [String: Any], next = st["next"] as? [String: Any]
+            let ahora = Date().timeIntervalSince1970
+            if let rest, num(rest["end"]) / 1000 > ahora {
+                let kind = rest["kind"] as? String ?? "rest"
+                estado = .init(tipo: kind == "set" ? "tiempo" : "descanso", rutina: titulo, linea1: rest["title"] as? String ?? "", linea2: next?["text"] as? String ?? "",
+                               inicio: num(st["startedAt"]) / 1000, fin: num(rest["end"]) / 1000, total: num(rest["total"]), pausa: false, botonSerie: false, t: t)
+            } else {
+                estado = .init(tipo: "serie", rutina: titulo, linea1: next?["text"] as? String ?? t["ongoing"]!, linea2: next != nil ? (next?["label"] as? String ?? "") : "",
+                               inicio: num(st["startedAt"]) / 1000, fin: 0, total: 0, pausa: false, botonSerie: next != nil, t: t)
+            }
+        }
+        let contenido = ActivityContent(state: estado, staleDate: nil)
+        if let a = actuales.first {
+            Task { await a.update(contenido) }
+            for b in actuales.dropFirst() { Task { await b.end(nil, dismissalPolicy: .immediate) } }
+        } else {
+            _ = try? Activity.request(attributes: PFEntrenoAtributos(nombre: titulo), content: contenido, pushType: nil)
+        }
+        #endif
+    }
+
+    static func ayuno(_ d: PFWidgetDatos) {
+        #if canImport(ActivityKit)
+        guard #available(iOS 16.2, *) else { return }
+        let actuales = Activity<PFAyunoAtributos>.activities
+        guard let ini = d.ayunoInicio else {
+            for a in actuales { Task { await a.end(nil, dismissalPolicy: .immediate) } }
+            return
+        }
+        let fases = d.fast?.phases ?? []
+        let t = ["fast": d.t("Ayuno", "Fast", "Jejum"), "left": d.t("faltan", "left", "faltam"), "end": d.t("Terminar", "End", "Terminar"), "ends": d.t("Termina", "Ends", "Termina"), "done": d.t("¡Meta cumplida!", "Goal reached!", "Meta cumprida!")]
+        let estado = PFAyunoAtributos.ContentState(inicio: ini.timeIntervalSince1970, metaH: d.ayunoMetaH, plan: d.fast?.plan ?? "", fases: fases.map { $0.h ?? 0 }, nombresFase: fases.map { $0.n ?? "" }, t: t)
+        let contenido = ActivityContent(state: estado, staleDate: nil)
+        if let a = actuales.first {
+            if a.content.state != estado { Task { await a.update(contenido) } }
+        } else if ActivityAuthorizationInfo().areActivitiesEnabled {
+            _ = try? Activity.request(attributes: PFAyunoAtributos(nombre: d.t("Ayuno", "Fast", "Jejum")), content: contenido, pushType: nil)
+        }
+        #endif
+    }
+}

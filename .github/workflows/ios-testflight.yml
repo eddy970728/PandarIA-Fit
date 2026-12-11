@@ -85,6 +85,12 @@ jobs:
           gem install xcodeproj --no-document --user-install >/dev/null 2>&1 || sudo gem install xcodeproj --no-document >/dev/null
           ruby scripts/watch-target.rb
 
+      - name: Añadir los widgets, Controles y actividades en vivo de iPhone (1.14)
+        if: hashFiles('ios-widgets/Extension/PFBundle.swift') != ''
+        run: |
+          gem install xcodeproj --no-document --user-install >/dev/null 2>&1 || sudo gem install xcodeproj --no-document >/dev/null
+          ruby scripts/widgets-iphone.rb
+
       - name: Archivar y firmar
         run: |
           set -o pipefail
@@ -96,6 +102,7 @@ jobs:
             archive | tail -n 60
           codesign -d --entitlements - build/App.xcarchive/Products/Applications/App.app | grep -q healthkit || { echo "ERROR: falta el permiso de HealthKit en la firma"; exit 1; }
           if [ -d watch/PandarIAWatch ]; then ls build/App.xcarchive/Products/Applications/App.app/Watch/PandarIAWatch.app >/dev/null && echo "Reloj dentro de la app: OK" || { echo "ERROR: falta la app del reloj"; exit 1; }; fi
+          if [ -d ios-widgets ]; then ls build/App.xcarchive/Products/Applications/App.app/PlugIns/PandarIAWidgetsiPhone.appex >/dev/null && echo "Widgets de iPhone dentro de la app: OK" || { echo "ERROR: faltan los widgets de iPhone"; exit 1; }; fi
           if [ -d watch/PandarIAWidgets ]; then ls build/App.xcarchive/Products/Applications/App.app/Watch/PandarIAWatch.app/PlugIns/PandarIAWidgets.appex >/dev/null && echo "Complicaciones dentro del reloj: OK" || { echo "ERROR: faltan las complicaciones"; exit 1; }; fi
 
       - name: Subir a App Store Connect (TestFlight)

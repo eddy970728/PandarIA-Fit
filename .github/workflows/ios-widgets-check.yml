@@ -1,0 +1,43 @@
+name: Comprobar que compilan los widgets de iPhone (sin firmar, sin subir)
+
+# 1.14 · Compila la app de iPhone con el reloj, los widgets, los Controles y las actividades en vivo, sin firmar y sin subir nada.
+# Sirve para encontrar errores de Swift antes de subir a TestFlight. Se lanza a mano.
+on:
+  workflow_dispatch:
+  push:
+    branches: [widgets-check]   # empujar a esta rama compila sin subir nada
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with:
+          node-version: 22
+      - name: Instalar Capacitor
+        run: npm install
+      - name: Crear proyecto iOS
+        run: |
+          node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');if(!h.includes('<script src=\"premium.js\">')) h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"glass.js\"></script><script src=\"watch.js\"></script><script src=\"premium.js\"></script></body>');fs.writeFileSync('www/index.html',h);"
+          npx cap add ios --packagemanager CocoaPods || echo "pod install se repite tras ajustar el Podfile"
+          node scripts/ios-extra.mjs
+          npx cap sync ios
+          gem install xcodeproj --no-document --user-install >/dev/null 2>&1 || sudo gem install xcodeproj --no-document >/dev/null
+          if [ -d watch/PandarIAWatch ]; then ruby scripts/watch-target.rb; fi
+          ruby scripts/widgets-iphone.rb
+      - name: Compilar (sin firmar)
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build.log | grep -E "error:|warning: .*(PF|Vista|Panda)|BUILD (SUCCEEDED|FAILED)" | head -n 150
+          ls build/Build/Products/Release-iphoneos/App.app/PlugIns/PandarIAWidgetsiPhone.appex >/dev/null && echo "Widgets dentro de la app: OK"
+      - name: Errores completos
+        if: failure()
+        run: grep -B2 -A6 "error:" build.log | head -n 300 || true

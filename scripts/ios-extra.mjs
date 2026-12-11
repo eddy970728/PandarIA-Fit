@@ -22,6 +22,8 @@ const fin = pl.lastIndexOf('</dict>'); if (fin < 0) fallo('Info.plist sin </dict
 let extra = '';
 for (const [k, v] of Object.entries(claves)) if (!pl.includes(`<key>${k}</key>`)) extra += `\t<key>${k}</key>\n\t<string>${esc(v)}</string>\n`;
 for (const k of ['UIFileSharingEnabled', 'LSSupportsOpeningDocumentsInPlace']) if (!pl.includes(`<key>${k}</key>`)) extra += `\t<key>${k}</key>\n\t<true/>\n`;
+// 1.14 · actividades en vivo (entreno y ayuno) en la pantalla bloqueada y la Dynamic Island (extensión de ios-widgets/)
+if (existsSync('ios-widgets') && !pl.includes('<key>NSSupportsLiveActivities</key>')) extra += '\t<key>NSSupportsLiveActivities</key>\n\t<true/>\n';
 if (!pl.includes('<key>ITSAppUsesNonExemptEncryption</key>')) extra += '\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>\n';
 // 1.13 · idiomas de la app: la App Store solo listaba «English» (el proyecto no declaraba ninguno); la app está en español, inglés y portugués
 if (!pl.includes('<key>CFBundleLocalizations</key>')) extra += '\t<key>CFBundleLocalizations</key>\n\t<array>\n\t\t<string>es</string>\n\t\t<string>en</string>\n\t\t<string>pt-BR</string>\n\t</array>\n';
@@ -69,7 +71,12 @@ writeFileSync('ios-entitlements.plist', `<?xml version="1.0" encoding="UTF-8"?>
 	<key>com.apple.developer.healthkit</key>
 	<true/>
 	<key>com.apple.developer.healthkit.access</key>
-	<array/>
+	<array/>${existsSync('ios-widgets') ? `
+	<key>keychain-access-groups</key>
+	<array>
+		<string>B7QA53SPD9.com.pandaria.fit</string>
+		<string>B7QA53SPD9.com.pandaria.fit.widgets</string>
+	</array>` : ''}
 </dict>
 </plist>
 `);
@@ -111,7 +118,7 @@ public class PandaAudioPlugin: CAPPlugin, CAPBridgedPlugin {
 /// Controlador principal: el de Capacitor más el plugin propio
 class PandaViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
-        bridge?.registerPluginInstance(PandaAudioPlugin())
+        bridge?.registerPluginInstance(PandaAudioPlugin())${existsSync('ios-widgets') ? '\n        bridge?.registerPluginInstance(PandaWidgetsPlugin())   // 1.14 · widgets y actividades en vivo (scripts/widgets-iphone.rb)' : ''}
     }
 }
 `);
