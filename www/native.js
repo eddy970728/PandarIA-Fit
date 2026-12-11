@@ -721,7 +721,10 @@
     Object.assign(base, {mode:'workout', title: trS(a.name), startedAt: a.start});
     // 1.3: la notificación muestra la serie siguiente y un botón para marcarla hecha (solo series con peso o repeticiones)
     if (!a.rest && !a.timer){ const np = nextPending(); if (np){ const ex = getEx(np.it.exId), s1 = np.it.sets[np.i];
-      if (ex.mode !== 't'){ const kg = s1.kg ?? s1.sk, reps = s1.reps ?? s1.sr; base.next = {label: tx('Siguiente','Next',{pt:'Próximo'}), btn: tx('✓ Hecha','✓ Done',{pt:'✓ Feita'}), text: `${trN(ex.n)} · ${kg ? fmtNum(toUnit(kg)) + ' ' + S.settings.unit + ' × ' : ''}${reps || '?'}`}; } } }
+      if (ex.mode !== 't'){ base.next = {label: tx('Siguiente','Next',{pt:'Próximo'}), btn: tx('✓ Hecha','✓ Done',{pt:'✓ Feita'}), text: serieTxt(np.it, np.i)};
+        // 1.14 · iPhone: lo que pasará al tocar «✓ Hecha» en la actividad en vivo, para que cambie al momento aunque la app esté dormida
+        if (PW){ const tr = pendienteTras(np), idx = a.items.indexOf(np.it), sup = np.it.superset && a.items[idx + 1] && a.items[idx + 1].superset === np.it.superset;
+          base.vivo = {seg: sup ? 0 : restFor(np.it, np.i), titulo: tr ? tx('Descanso · ', 'Rest · ', {pt: 'Descanso · '}) + cap(serieNom(tr.it, tr.i)) : tx('Descanso', 'Rest', {pt: 'Descanso'}), sig: tr ? serieTxt(tr.it, tr.i) : '', boton: !!tr && getEx(tr.it.exId).mode !== 't'}; } } } }
     if (a.timer){
       const it = wkItem(a.timer.uid), n = it ? trN(getEx(it.exId).n) : tx('Serie', 'Set');
       base.rest = {kind:'set', end: a.timer.end, total: a.timer.total, title: tx(`Serie por tiempo · ${n}`, `Timed set · ${n}`,{pt:`Série por tempo · ${trS(n)}`}), text: trS(a.name), doneTitle: tx('✅ Tiempo cumplido', '✅ Time is up'), doneText: n, say: tx('Tiempo', 'Time')};
@@ -729,10 +732,20 @@
       const en = LANG() !== 'es'; const np = nextPending(); let next = tx('la siguiente serie', 'the next set'), say = tx('Descanso terminado', 'Rest over');
       if (np){ const ex = getEx(np.it.exId), wn = np.it.sets.slice(0, np.i + 1).filter(x => x.t !== 'c').length, xn = en ? trN(ex.n) : ex.n;
         next = np.it.sets[np.i].t === 'c' ? tx(`calentamiento de ${xn}`, `${xn} warm-up`,{pt:`aquecimento de ${trS(xn)}`}) : tx(`serie ${wn} de ${xn}`, `set ${wn} of ${xn}`,{pt:`série ${wn} de ${trS(xn)}`}); say = tx(`Descanso terminado. Siguiente: ${xn}`, `Rest over. Next: ${xn}`,{pt:`Descanso terminado. Próximo: ${trS(xn)}`}); }
+      if (PW && np) base.vivo = {sig: serieTxt(np.it, np.i), label: tx('Siguiente','Next',{pt:'Próximo'}), boton: getEx(np.it.exId).mode !== 't'};
       base.rest = {kind:'rest', end: a.rest.end, total: a.rest.total, title: tx(`Descanso · ${cap(next)}`, `Rest · ${cap(next)}`,{pt:`Descanso · ${trS(cap(next))}`}), text: trS(a.name), doneTitle: tx('⏱️ Descanso terminado', '⏱️ Rest over'), doneText: tx(`¡A por la ${next}!`, `On to ${next}!`,{pt:`Bora: ${trS(next)}!`}), say};
     }
     return base;
   }
+  // 1.14 · texto de una serie («Press banca · 60 kg × 8») y su nombre («serie 2 de Press banca»), y la serie pendiente que va después de otra
+  function serieTxt(it, i){ const ex = getEx(it.exId), s1 = it.sets[i] || {}, kg = s1.kg ?? s1.sk, reps = s1.reps ?? s1.sr;
+    if (ex.mode === 't'){ const sec = s1.time ?? s1.st ?? s1.tt; return `${trN(ex.n)}${sec ? ' · ' + fmtTime(sec) : ''}`; }
+    return `${trN(ex.n)} · ${kg ? fmtNum(toUnit(kg)) + ' ' + S.settings.unit + ' × ' : ''}${reps || '?'}`; }
+  function serieNom(it, i){ const xn = LANG() !== 'es' ? trN(getEx(it.exId).n) : getEx(it.exId).n, wn = it.sets.slice(0, i + 1).filter(x => x.t !== 'c').length;
+    return it.sets[i].t === 'c' ? tx(`calentamiento de ${xn}`, `${xn} warm-up`, {pt: `aquecimento de ${trS(xn)}`}) : tx(`serie ${wn} de ${xn}`, `set ${wn} of ${xn}`, {pt: `série ${wn} de ${trS(xn)}`}); }
+  function pendienteTras(np){ let pasado = false;
+    for (const it of S.active.items) for (let i = 0; i < it.sets.length; i++){ if (it === np.it && i === np.i){ pasado = true; continue; } if (pasado && !it.sets[i].done) return {it, i}; }
+    return null; }
   let laSig = '';
   function liveSync(force){
     if (!PW) return;
@@ -791,7 +804,9 @@
       else if (a === 'iskip' && intRunning()) intNext(true);
       else if (a === 'idone' && intRunning()){ intCatchUp(INT.ph.length); intFinish(); }
       else if (a === 'widgetWater' || a === 'widgetAction') consumeWidget();
-    }catch(e){} }, 60);
+    }catch(e){}
+    // 1.14 · iPhone: el botón de la actividad en vivo puede llegar con la app en segundo plano, donde el repaso de cada 0,6 s no corre
+    if (PW) liveSync(true); }, 60);
   }
 
   /* ---------- 11. Widgets (Fase 4) ---------- */

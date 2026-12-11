@@ -25,6 +25,8 @@ public class PandaWidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
     override public func load() {
         observador = NotificationCenter.default.addObserver(forName: .pfAccionVivo, object: nil, queue: .main) { [weak self] n in
             guard let a = n.object as? String else { return }
+            // 1.14 · la actividad cambia al momento; luego la app manda su estado real y lo corrige si hace falta
+            PFVivoGestor.accion(a)
             self?.notifyListeners("nativeAction", data: ["action": a], retainUntilConsumed: true)
         }
     }
@@ -73,12 +75,43 @@ public class PandaWidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
 /// Crea, actualiza y cierra las actividades en vivo (iOS 16.2 o más; en iOS 16 sin botones)
 enum PFVivoGestor {
     static var ultimoError = ""
+    static var ultimoEstado: [String: Any] = [:]
+
+    /// Botón tocado en la actividad en vivo: la cambia ya, con lo que la app dejó preparado (st["vivo"]),
+    /// aunque la app esté dormida y tarde en mandar su estado
+    static func accion(_ a: String) {
+        #if canImport(ActivityKit)
+        guard #available(iOS 16.2, *), let act = Activity<PFEntrenoAtributos>.activities.first else { return }
+        var e = act.content.state
+        let vivo = ultimoEstado["vivo"] as? [String: Any] ?? [:]
+        let ahora = Date().timeIntervalSince1970
+        switch a {
+        case "setdone" where e.tipo == "serie" && e.botonSerie:
+            let seg = num(vivo["seg"]), sig = vivo["sig"] as? String ?? ""
+            if seg > 0 {
+                e.tipo = "descanso"; e.linea1 = vivo["titulo"] as? String ?? (e.t["rest"] ?? "Descanso"); e.linea2 = sig
+                e.fin = ahora + seg; e.total = seg; e.botonSerie = false
+            } else if !sig.isEmpty { e.linea1 = sig; e.botonSerie = (vivo["boton"] as? Bool) ?? true }
+            else { e.linea1 = e.t["ongoing"] ?? ""; e.linea2 = ""; e.botonSerie = false }
+        case "plus30" where e.tipo == "descanso":
+            e.fin = max(e.fin, ahora) + 30; e.total += 30
+        case "skip" where e.tipo == "descanso":
+            let sig = vivo["sig"] as? String ?? e.linea2
+            e.tipo = "serie"; e.fin = 0; e.total = 0
+            e.linea1 = sig.isEmpty ? (e.t["ongoing"] ?? "") : sig; e.linea2 = sig.isEmpty ? "" : (vivo["label"] as? String ?? e.t["next"] ?? ""); e.botonSerie = !sig.isEmpty && ((vivo["boton"] as? Bool) ?? true)
+        default: return
+        }
+        let c = ActivityContent(state: e, staleDate: nil)
+        Task { await act.update(c) }
+        #endif
+    }
     static func num(_ v: Any?) -> Double { (v as? NSNumber)?.doubleValue ?? (v as? Double) ?? 0 }
 
     static func entreno(_ st: [String: Any]) {
         #if canImport(ActivityKit)
         guard #available(iOS 16.2, *) else { return }
         let modo = st["mode"] as? String ?? "none"
+        ultimoEstado = st
         let actuales = Activity<PFEntrenoAtributos>.activities
         if modo == "none" {
             for a in actuales { Task { await a.end(nil, dismissalPolicy: .immediate) } }

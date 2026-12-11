@@ -1,0 +1,55 @@
+// 1.14 · Correcciones de la prueba en el iPhone:
+// - Modo viaje: al terminar, la rutina de gimnasio nunca se sustituye por los ejercicios sin equipo (ni pidiendo «Actualizar»).
+// - Rendimiento: los números con formato reutilizan su formateador y dan exactamente el mismo texto que antes.
+// Uso: node tests/correcciones-114.mjs
+import { JSDOM, VirtualConsole } from 'jsdom';
+import fs from 'node:fs';
+const html = fs.readFileSync(new URL('../www/index.html', import.meta.url), 'utf8');
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const res = []; let fallos = 0;
+const ok = (n, c, d = '') => { res.push((c ? '✓ ' : '✗ ') + n + (c ? '' : ' · ' + d)); if (!c) fallos++; };
+
+const errs = []; const vc = new VirtualConsole(); vc.on('jsdomError', e => errs.push(String(e.message || e).slice(0, 200)));
+const dom = new JSDOM(html, {runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w){
+  w.PF_REGION = 'UY'; w.HTMLCanvasElement.prototype.getContext = () => null; w.matchMedia = () => ({matches: false, addEventListener(){}, addListener(){}}); }});
+const w = dom.window; await espera(300);
+w.eval(`window.confetti=()=>{}; window.isPremium=()=>true; S.settings.onboarded=true; S.settings.checkin=false;
+  S.profile=Object.assign(S.profile||{},{name:'E',age:29,height:178,weight:80,sex:'h',fitness:'activo',injuries:[]});
+  S.settings.equip=['maq','pol','bar','man','ban','smi','ez']; save();
+  const prog=generateProgram({goal:'musculo',days:3,minutes:60,level:LEVELS[1]||1,priorities:[],equip:S.settings.equip});
+  prog.forEach(d=>S.routines.push(newRoutine({name:d.name,items:d.items,pandaria:true,goal:'musculo',source:'pandaria'}))); save(); render();`);
+
+// Modo viaje con «Actualizar rutina»
+for (const modo of ['update', 'keep']){
+  const r0 = w.eval(`(()=>{ const r=S.routines[0]; window.__antes=JSON.stringify(r.items.map(x=>x.exId)); WK_VIAJE={rid:r.id,eq:'pc',t:Date.now()}; A.startWorkout(r.id); return !!(S.active&&S.active.viaje); })()`);
+  ok(`modo viaje (${modo}): el entreno empieza en modo viaje`, r0);
+  const cambiados = w.eval(`S.active.items.filter(x=>x.viajeDe).length`);
+  ok(`modo viaje (${modo}): hay ejercicios cambiados por otros sin equipo`, cambiados > 0, String(cambiados));
+  w.eval(`(()=>{ for (const it of S.active.items){ const i=it.sets.findIndex(x=>!x.done&&x.t!=='c'); if (i>=0){ const ex=getEx(it.exId); if (ex.mode==='t') it.sets[i].time=30; else { it.sets[i].kg=ex.mode==='p'?20:null; it.sets[i].reps=10; } A.wkCheck(it.uid+'|'+i); } } })()`);
+  w.eval(`A.wkFinish()`);
+  const hoja = w.eval(`document.getElementById('modals').innerHTML`);
+  ok(`modo viaje (${modo}): al terminar no se ofrece «Actualizar rutina»`, !/data-v="update"/.test(hoja) && /modo viaje/i.test(hoja), hoja.slice(0, 200));
+  w.eval(`closeModal(); finishWorkout('${modo}', Date.now())`); await espera(200);
+  const despues = w.eval(`JSON.stringify(S.routines[0].items.map(x=>x.exId))`), antes = w.eval(`__antes`);
+  ok(`modo viaje (${modo}): la rutina de gimnasio queda exactamente igual`, despues === antes, despues.slice(0, 120));
+  ok(`modo viaje (${modo}): el entreno se guarda en el historial`, w.eval(`S.sessions.length`) >= 1);
+  w.eval(`closeLayer&&closeLayer(); LAYERS.length=0; render();`);
+}
+// Sin modo viaje, «Actualizar rutina» sigue funcionando
+{ w.eval(`(()=>{ const r=S.routines[1]; WK_VIAJE=null; A.startWorkout(r.id); const it=S.active.items.find(x=>getEx(x.exId).mode==='p'&&!x.warm&&!x.cool); const i=it.sets.findIndex(x=>x.t!=='c'); it.sets[i].kg=77.5; it.sets[i].reps=8; A.wkCheck(it.uid+'|'+i); window.__uid=it.uid; window.__i=i; })()`);
+  w.eval(`A.wkFinish()`); const hoja = w.eval(`document.getElementById('modals').innerHTML`);
+  ok('sin modo viaje: se ofrece «Actualizar rutina»', /data-v="update"/.test(hoja));
+  w.eval(`closeModal(); finishWorkout('update', Date.now())`); await espera(200);
+  ok('sin modo viaje: «Actualizar rutina» guarda el peso nuevo', w.eval(`(()=>{ const it=S.routines[1].items.find(x=>x.uid===__uid); return it&&it.sets[__i].kg===77.5; })()`)); }
+
+// Formateador de números reutilizado: mismo texto que Intl.NumberFormat
+{ const casos = [[1234.5, 'es-UY'], [0.333, 'en-US', {maximumFractionDigits: 2}], [1500, 'pt-BR'], [22.75, 'es-MX', {maximumFractionDigits: 1}], [-3.14159, 'en-DK', {maximumFractionDigits: 2}], [NaN, 'es'], [1e9, 'es-AR']];
+  const mal = casos.filter(([n, l, o]) => w.eval(`(${n}).toLocaleString(${JSON.stringify(l)}${o ? ',' + JSON.stringify(o) : ''})`) !== new Intl.NumberFormat(l, o).format(n));
+  ok('números con formato: mismo texto que antes en todos los idiomas y regiones', !mal.length, JSON.stringify(mal));
+  ok('números con formato: sin idioma sigue usando el del sistema', w.eval(`(1234.5).toLocaleString()`) === (1234.5).toLocaleString());
+  ok('números con formato: fmtNum da el texto de siempre', w.eval(`fmtNum(1234.567)`) === (1234.57).toLocaleString(w.eval('NLOC()'), {maximumFractionDigits: 2}), w.eval(`fmtNum(1234.567)`)); }
+
+ok('sin errores', !errs.length, errs.join(' | '));
+console.log(res.join('\n'));
+console.log(fallos ? `\n✗ ${fallos} fallos` : '\n✓ Todo correcto');
+process.exit(fallos ? 1 : 0);

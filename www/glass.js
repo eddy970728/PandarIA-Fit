@@ -63,7 +63,12 @@
     window.PF_GLASS = true; document.documentElement.classList.add('glass-ios'); finEspera();
     glassAccent = glassHex();
     safe(() => GL.addListener('barTap', e => { const b = document.querySelector(`#nav button[data-v="${e && e.id}"]`); if (b) b.click(); glassPedir(); }));
-    try{ new MutationObserver(glassPedir).observe(document.getElementById('app') || document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style']});
+    // 1.14 · rendimiento: las figuras animadas y los relojes cambian muchas veces por segundo y no mueven la barra;
+    // antes cada cambio volvía a medir la página para la barra de vidrio (tirones al desplazar)
+    const IGNORA = '[data-anim],.exsvg,.tick-clock,.tick-int,#rb,#tb,#restov,#pfMus,#it,#gt';
+    const cambio = recs => { for (const r of recs){ const t = r.target && (r.target.nodeType === 1 ? r.target : r.target.parentElement);
+      if (!t || !t.closest || !t.closest(IGNORA)) return glassPedir(); } };
+    try{ new MutationObserver(cambio).observe(document.getElementById('app') || document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style']});
       new MutationObserver(() => { glassAccent = glassHex(); glassPedir(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['class', 'data-theme', 'style']}); }catch(e){}
     window.addEventListener('resize', () => { glassUlt = ''; glassPedir(); }); // al girar, iOS recoloca el resaltado
     setInterval(glassPedir, 1500);

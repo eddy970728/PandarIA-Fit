@@ -79,10 +79,21 @@ for (const plat of ['ios', 'android']){
   w.eval(`A.startWorkout(S.routines[0].id)`); await espera(1500);
   const v1 = R.vivo.filter(x => x.mode === 'workout');
   ok('iPhone: al empezar un entreno, la actividad en vivo recibe el entreno con su nombre e inicio', v1.length > 0 && !!v1[v1.length - 1].title && v1[v1.length - 1].startedAt > 0, JSON.stringify(R.vivo.slice(-1)).slice(0, 200));
+  // 1.14 · la actividad lleva preparado lo que pasa al tocar «✓ Hecha» (para cambiar al momento con la app dormida)
+  { const u = v1[v1.length - 1] || {};
+    ok('iPhone: la actividad lleva preparado el descanso y la serie siguiente para «✓ Hecha»', !u.next || (u.vivo && typeof u.vivo.seg === 'number' && typeof u.vivo.titulo === 'string' && 'sig' in u.vivo), JSON.stringify(u.vivo)); }
   // una serie con peso (la primera puede ser movilidad por tiempo, que no tiene descanso)
   w.eval(`(()=>{ for (const it of S.active.items){ const ex=getEx(it.exId); if (ex.mode==='t') continue; const i=it.sets.findIndex(x=>!x.done&&x.t!=='c'); if (i>=0){ it.sets[i].kg=it.sets[i].kg||40; it.sets[i].reps=it.sets[i].reps||10; A.wkCheck(it.uid+'|'+i); return; } } })()`); await espera(1500);
   const v2 = R.vivo[R.vivo.length - 1] || {};
   ok('iPhone: al marcar una serie, la actividad recibe el descanso con su final', v2.mode === 'workout' && v2.rest && v2.rest.end > Date.now(), JSON.stringify(v2).slice(0, 300));
+  ok('iPhone: en el descanso la actividad sabe cuál es la serie siguiente (para «Saltar»)', !v2.rest || (v2.vivo && typeof v2.vivo.sig === 'string' && v2.vivo.sig.length > 0), JSON.stringify(v2.vivo));
+  // 1.14 · un botón de la actividad, con la app en segundo plano (sin el repaso de cada 0,6 s), actualiza la actividad igual
+  { const n0 = R.vivo.length; w.eval(`Object.defineProperty(document,'hidden',{configurable:true,get:()=>true})`);
+    R.oyentes.nativeAction && R.oyentes.nativeAction({action: 'skip'}); await espera(800);
+    const vs = R.vivo[R.vivo.length - 1] || {};
+    ok('iPhone: «Saltar» en la actividad la actualiza aunque la app esté en segundo plano', R.vivo.length > n0 && vs.mode === 'workout' && !vs.rest, JSON.stringify(vs).slice(0, 200));
+    w.eval(`delete document.hidden`);
+    w.eval(`(()=>{ for (const it of S.active.items){ const ex=getEx(it.exId); if (ex.mode==='t') continue; const i=it.sets.findIndex(x=>!x.done&&x.t!=='c'); if (i>=0){ it.sets[i].kg=it.sets[i].kg||40; it.sets[i].reps=it.sets[i].reps||10; A.wkCheck(it.uid+'|'+i); return; } } })()`); await espera(1500); }
   ok('iPhone: los pitidos y la voz siguen en la app (la actividad en vivo no los apaga)', w.eval(`typeof beep==='function'`) && !w.eval(`(()=>{ try{ return S.active && typeof nativeTiming==='function' && nativeTiming(); }catch(e){ return false; } })()`), '');
   R.oyentes.nativeAction && R.oyentes.nativeAction({action: 'plus30'}); await espera(800);
   const v3 = R.vivo[R.vivo.length - 1] || {};
