@@ -849,6 +849,12 @@
       kMac: tx('Quedan P {p} g · C {c} g · G {g} g', 'Left P {p} g · C {c} g · F {g} g')};
     if (hab && !kcal.locked) Object.assign(L, {kLabel: tx('DIARIO DE HOY', "TODAY'S DIARY", {pt: 'DIÁRIO DE HOJE'}), kLeft: tx('Modo hábitos', 'Habits mode', {pt: 'Modo hábitos'}),
       kMac: tx('Sin calorías ni cifras · toca para abrir tu diario', 'No calories or figures · tap to open your diary', {pt: 'Sem calorias nem números · toque para abrir seu diário'})});
+    // 1.14 · Android: notificación fija del ayuno (se apaga con «Notificaciones» apagadas) y textos nuevos de los widgets
+    try{ fast.notif = !!NS().on; }catch(e){}
+    Object.assign(L, {mpHoy: tx('hoy', 'today', {pt: 'hoje'}), mpMedia: tx('sobre tu media', 'vs your average', {pt: 'sobre sua média'}), mpRacha: tx('{x} días de racha', '{x}-day streak', {pt: '{x} dias de sequência'}),
+      mpLiga: tx('MI PANDARIA · LIGA', 'MI PANDARIA · LEAGUE', {pt: 'MI PANDARIA · LIGA'}), mpCerrada: tx('Se abre con 3 entrenos o 7 días de uso', 'Opens after 3 workouts or 7 days of use', {pt: 'Abre com 3 treinos ou 7 dias de uso'}),
+      mpFin: tx('Temporada terminada', 'Season over', {pt: 'Temporada encerrada'}), fCh: tx('Ayuno en curso (fija)', 'Fast in progress (pinned)', {pt: 'Jejum em andamento (fixa)'}),
+      fEndsAt: tx('termina a las {x}', 'ends at {x}', {pt: 'termina às {x}'}), dTitle: tx('Mi día', 'My day', {pt: 'Meu dia'})});
     const extra = widgetExtra(prem, r, done);
     return Object.assign({today, fast, water, streak, checkin, kcal, L}, extra);
   }

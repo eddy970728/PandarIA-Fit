@@ -94,7 +94,7 @@ struct VistaAgua: View {
                         }
                     }
                     .frame(width: 96, height: 96)
-                    if pro && d.calor > 0 { Text(d.t("Día de calor", "Hot day", "Dia de calor") + " +\(Int(d.calor)) ml").font(.system(size: 10, weight: .bold)).foregroundStyle(pfNaranjaT).lineLimit(1) }
+                    if pro && (d.calor ?? 0) > 0 { Text(d.t("Día de calor", "Hot day", "Dia de calor") + " +\(Int(d.calor ?? 0)) ml").font(.system(size: 10, weight: .bold)).foregroundStyle(pfNaranjaT).lineLimit(1) }
                 }
                 .frame(width: 112)
                 VStack(alignment: .leading, spacing: 7) {

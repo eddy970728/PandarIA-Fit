@@ -10,7 +10,7 @@ let pfAgua = Color(red: 0.357, green: 0.706, blue: 1)
 let pfVioleta = Color(red: 0.753, green: 0.545, blue: 1)
 let pfDorado = Color(red: 1, green: 0.804, blue: 0.29)
 let pfVerde = Color(red: 0.239, green: 0.863, blue: 0.541)
-let pfFondo = Color(red: 0.06, green: 0.07, blue: 0.09)
+let pfColorFondo = Color(red: 0.06, green: 0.07, blue: 0.09)
 
 func pfURL(_ s: String) -> URL { URL(string: "pandariafit://" + s) ?? URL(string: "pandariafit://")! }
 
@@ -42,7 +42,7 @@ struct PFFondoVidrio: View {
             LinearGradient(colors: [Color.white.opacity(0.10), Color.white.opacity(0.03), Color.black.opacity(0.15)], startPoint: .topLeading, endPoint: .bottomTrailing)
             RadialGradient(colors: [color.opacity(0.42), .clear], center: .bottomTrailing, startRadius: 4, endRadius: 170)
         }
-        .background(pfFondo)
+        .background(pfColorFondo)
     }
 }
 
