@@ -586,6 +586,12 @@ button.inp>span{min-width:0}
 <body>
 <div id="app"></div>
 <script>
+// 1.14 · Rendimiento: cada número con formato creaba un Intl.NumberFormat nuevo (lento, sobre todo en iPhone); ahora se reutiliza.
+// Mismo resultado: (x).toLocaleString(l, o) es por definición new Intl.NumberFormat(l, o).format(x).
+(function(){ try{ const orig=Number.prototype.toLocaleString, C=new Map();
+  Number.prototype.toLocaleString=function(l,o){ if (typeof l!=='string'||(o!=null&&(typeof o!=='object'||Object.getPrototypeOf(o)!==Object.prototype))) return orig.apply(this,arguments);
+    const k=o?l+'|'+JSON.stringify(o):l; let f=C.get(k); if (!f){ try{ f=new Intl.NumberFormat(l,o); }catch(e){ return orig.apply(this,arguments); } if (C.size>64) C.clear(); C.set(k,f); }
+    return f.format(Number(this)); }; }catch(e){} })();
 // Seguridad: si la app instalada arranca sin el archivo de Premium, nada queda gratis por error (el archivo de Premium reemplaza esta función).
 window.isPremium = () => !(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
 
@@ -5936,12 +5942,16 @@ function animLoop(ts){
   const els=document.querySelectorAll('[data-anim]');
   if (!els.length){ animRAF=null; return; }
   const dtg=animLast?Math.min(80,ts-animLast):16; animLast=ts;
-  els.forEach(el=>{
-    const ex=getEx(el.dataset.anim); if(ex.custom&&!ex.like) return;
-    const big=el.classList.contains('big');
+  // 1.14 · rendimiento: primero se mide qué figuras se ven y después se dibujan. Medir entre dibujo y dibujo obligaba
+  // al navegador a recalcular la página entera una vez por figura y por fotograma (tirones en la lista del entreno).
+  const vh=window.innerHeight||800, vis=[];
+  els.forEach(el=>{ const ex=getEx(el.dataset.anim); if(ex.custom&&!ex.like) return;
     if (!el.isConnected || !el.getClientRects().length) return;
     // 1.10 · fluidez y batería: las figuras fuera de la pantalla no se dibujan, y las miniaturas van a 30 fps (la grande, a 60)
-    const rc=el.getBoundingClientRect(); if (rc.height && (rc.bottom<-40 || rc.top>(window.innerHeight||800)+40)) return;
+    const rc=el.getBoundingClientRect(); if (rc.height && (rc.bottom<-40 || rc.top>vh+40)) return; vis.push(el); });
+  vis.forEach(el=>{
+    const ex=getEx(el.dataset.anim);
+    const big=el.classList.contains('big');
     if (!big){ if (el._lt && ts-el._lt<30) return; el._dt=el._lt?Math.min(80,ts-el._lt):dtg; el._lt=ts; }
     const A3=a3of(ex);
     if (A3){ el._t=(el._t||0)+(big?dtg*(ANIM_UI.paused?0:ANIM_UI.slow?.4:1):el._dt); const T=el._t; let u, phase=null, hp=null;
@@ -7798,8 +7808,9 @@ A.wkFinish=()=>{
       <input type="range" min="1" max="10" step="1" value="${iv}" data-in="finInt">
       <div class="int-lbl"><span>Muy fácil</span><span>Al límite</span></div>
       ${premOK()?'<div class="xs mut" style="text-align:center;margin-top:8px">PandarIA usa esta barra para ajustar tu progreso.</div>':''}</div>
-    <button class="opt" data-a="finDo" data-v="update"><span class="oi">${I('refresh',24)}</span><span class="grow"><div class="b">Actualizar rutina</div><div class="od">Guarda en la rutina los pesos, series y ejercicios que cambiaste hoy.</div></span></button>
-    <button class="opt" data-a="finDo" data-v="keep"><span class="oi">${I('check',24)}</span><span class="grow"><div class="b">Dejarla como antes</div><div class="od">La rutina no cambia.</div></span></button>
+    ${a.viaje?`<div class="banner"><span class="ic">✈️</span><div class="sm grow">${tx('Entrenaste en modo viaje: tu rutina se queda como estaba y este entreno se guarda en tu historial.','You trained in travel mode: your routine stays as it was and this workout is saved to your history.',{pt:'Você treinou no modo viagem: sua rotina continua como estava e este treino é salvo no seu histórico.'})}</div></div>
+    <button class="opt" data-a="finDo" data-v="keep"><span class="oi">${I('check',24)}</span><span class="grow"><div class="b">${tx('Guardar entreno','Save workout',{pt:'Salvar treino'})}</div><div class="od">La rutina no cambia.</div></span></button>`:`<button class="opt" data-a="finDo" data-v="update"><span class="oi">${I('refresh',24)}</span><span class="grow"><div class="b">Actualizar rutina</div><div class="od">Guarda en la rutina los pesos, series y ejercicios que cambiaste hoy.</div></span></button>
+    <button class="opt" data-a="finDo" data-v="keep"><span class="oi">${I('check',24)}</span><span class="grow"><div class="b">Dejarla como antes</div><div class="od">La rutina no cambia.</div></span></button>`}
     <div class="xs mut" style="padding:0 12px 6px">Con ambas opciones el entreno se guarda en tu historial.</div>
     <button class="opt danger" data-a="finDo" data-v="discard"><span class="oi">${I('x',24)}</span><span class="grow"><div class="b">Descartar</div><div class="od">No se guarda nada de esta sesión.</div></span></button>`;
   }
@@ -7844,7 +7855,8 @@ function finishWorkout(mode,endAt){
   { const E={}; a.items.forEach(it=>(it.sets||[]).forEach(z=>{ if (z.done&&z.prE&&!(E[it.exId]&&E[it.exId].e1>=z.prE)) E[it.exId]={exId:it.exId,e1:z.prE,kg:z.kg,reps:z.reps}; }));
     const L=Object.values(E).filter(x=>!session.prs.some(p=>p.exId===x.exId)); if (L.length) session.prE=L; }
   S.sessions.push(session); S.firstSession=S.firstSession||end; S.periodStart=S.periodStart||end;
-  if (mode==='update' && r){
+  // 1.14: en modo viaje los ejercicios sin equipo son solo de hoy: nunca sustituyen a los de la rutina
+  if (mode==='update' && r && !a.viaje){
     r.items=a.items.map(it=>({uid:it.uid, exId:it.exId, rest:it.rest, superset:it.superset||null, note:'', sticky:it.sticky||'', range:it.range||null, warm:it.warm, cool:it.cool,
       sets:it.sets.map(s=>{ const o={t:s.t, kg:s.done?s.kg:(s.kg??s.tk??null), reps:s.done?s.reps:(s.reps??s.tr??null), time:s.done?s.time:(s.time??s.tt??null)}; if(s.rest!=null&&!s.rsug) o.rest=+s.rest; return o; })}));
     const uids=new Set(r.items.map(x=>x.uid)); r.sugg=(r.sugg||[]).filter(s=>!s.uid||uids.has(s.uid));
@@ -7928,7 +7940,7 @@ function plateCalc(kg, ex){
 function tick(){
   if (!S || !S.active) return;
   const el=document.querySelectorAll('.tick-clock'); const t=fmtTime((Date.now()-S.active.start)/1000);
-  el.forEach(e=>e.textContent=t);
+  el.forEach(e=>{ if (e.textContent!==t) e.textContent=t; }); // 1.14: sin reescribir lo que no cambia (4 veces por segundo)
   const tm=S.active.timer;
   if (tm){
     const left=(tm.end-Date.now())/1000, run=left<=tm.secs;
@@ -7950,7 +7962,7 @@ function tick(){
     if (!LAYERS.some(l=>l.t==='workout')) toast('⏱️ ¡Descanso terminado!');
     return;
   }
-  if (rb){ rb.querySelector('.fill').style.width=(left/r.total*100).toFixed(1)+'%'; const tt=document.getElementById('rbt'); if(tt) tt.textContent=fmtTime(left); }
+  if (rb){ rb.querySelector('.fill').style.width=(left/r.total*100).toFixed(1)+'%'; const tt=document.getElementById('rbt'), ft=fmtTime(left); if(tt&&tt.textContent!==ft) tt.textContent=ft; }
 }
 
 function shortBeep(hi){
