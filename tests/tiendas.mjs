@@ -149,12 +149,12 @@ async function probarPlay({ modo = 'normal', yaUsado = false, sinRevision = fals
   s.close();
   const patch = llamadas.filter(c => c.m === 'PATCH' || c.m === 'PUT'), subidas = llamadas.filter(c => c.p.includes('/upload/'));
   t(r.code === 0, 'Ficha: la subida termina bien\n' + r.out);
-  t(patch.length === 3 && patch.every(c => Object.keys(c.b).sort().join() === 'fullDescription,language,shortDescription,title'), 'Ficha: textos en los 3 idiomas, solo título y descripciones');
-  t(subidas.filter(c => c.p.endsWith('/phoneScreenshots')).length === 24 && subidas.filter(c => c.p.endsWith('/featureGraphic')).length === 3, 'Ficha: 8 capturas y el gráfico por idioma');
+  t(patch.length === 5 && patch.every(c => Object.keys(c.b).sort().join() === 'fullDescription,language,shortDescription,title'), 'Ficha: textos en los 5 idiomas (1.14: + es-ES y es-US), solo título y descripciones');
+  t(subidas.filter(c => c.p.endsWith('/phoneScreenshots')).length === 40 && subidas.filter(c => c.p.endsWith('/featureGraphic')).length === 5, 'Ficha: 8 capturas y el gráfico por idioma');
   t(subidas.every(c => c.ct === 'image/png' && c.n > 1000), 'Ficha: imágenes PNG enteras');
-  t(llamadas.filter(c => c.m === 'DELETE').length === 6, 'Ficha: borra las capturas y el gráfico viejos antes de subir');
+  t(llamadas.filter(c => c.m === 'DELETE').length === 10, 'Ficha: borra las capturas y el gráfico viejos antes de subir');
   t(/en-US: textos \(ficha nueva\)/.test(r.out) && /es-419: textos actualizados/.test(r.out), 'Ficha: crea las fichas de inglés y portugués');
-  t(llamadas.filter(c => c.m === 'PUT').map(c => c.p.split('/').pop()).join() === 'en-US,pt-BR' && llamadas.filter(c => c.m === 'PATCH').length === 1, 'Ficha: PATCH en la que existe y PUT en las nuevas');
+  t(llamadas.filter(c => c.m === 'PUT').map(c => c.p.split('/').pop()).join() === 'en-US,pt-BR,es-ES,es-US' && llamadas.filter(c => c.m === 'PATCH').length === 1, 'Ficha: PATCH en la que existe y PUT en las nuevas');
   t(llamadas.some(c => c.p.endsWith(':commit')) && !llamadas.some(c => /tracks|bundles|details/.test(c.p)), 'Ficha: confirma sin tocar pistas, AAB ni detalles');
 }
 

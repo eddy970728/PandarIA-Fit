@@ -13,7 +13,7 @@ import { permitidaFicha } from './tiendas-lista.mjs';
 const PKG = 'com.pandaria.fit';
 const API = (process.env.PLAY_API || 'https://androidpublisher.googleapis.com').replace(/\/$/, '');
 const DIR = process.env.FICHA_DIR || 'tienda/play';
-const IDIOMAS = ['es-419', 'en-US', 'pt-BR'];
+const IDIOMAS = ['es-419', 'en-US', 'pt-BR', 'es-ES', 'es-US'];   // 1.14: fichas de España y de EE. UU.
 const fallo = m => { console.error('ERROR: ' + m); process.exit(1); };
 
 // ---------- Comprobar los archivos ----------

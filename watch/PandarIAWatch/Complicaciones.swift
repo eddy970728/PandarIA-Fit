@@ -28,6 +28,7 @@ struct DatosComplicacion: Codable, Equatable {
     var ligaHay: Bool? = nil
     var semanaEnt: Int? = nil
     var semanaMeta: Int? = nil
+    var vasoML: Double? = nil          // 1.14 · vaso de siempre (botón del Smart Stack)
 
     func t(_ es: String, _ en: String, _ pt: String) -> String { idioma == "en" ? en : (idioma == "pt" ? pt : es) }
     // a medianoche lo del día vuelve a cero (agua, puntos, entreno hecho) hasta que la app mande lo nuevo
@@ -268,13 +269,33 @@ struct VistaComplicacion: View {
     }
 
     @ViewBuilder var rectangular: some View {
-        if tipo == .ayuno {
+        if tipo == .agua {
+            HStack(spacing: 6) {
+                VStack(alignment: .leading, spacing: 1) {
+                    Label(d.t("AGUA", "WATER", "ÁGUA"), systemImage: "drop.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(cAgua).widgetAccentable()
+                    Text(litros).font(.headline).lineLimit(1).minimumScaleFactor(0.6)
+                    ProgressView(value: progreso).tint(cAgua)
+                }
+                if #available(watchOS 11.0, *), !muestra {
+                    Button(intent: RelojAguaIntent()) { Image(systemName: "plus").font(.system(size: 15, weight: .bold)).frame(width: 34, height: 34).background(Circle().fill(cAgua.opacity(0.3))) }.buttonStyle(.plain)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else if tipo == .ayuno {
             VStack(alignment: .leading, spacing: 2) {
                 Label(d.t("AYUNO", "FASTING", "JEJUM"), systemImage: "moon.stars.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(cVioleta).widgetAccentable()
                 if let i = d.ayunoInicio {
                     Text(Date(timeIntervalSince1970: i), style: .timer).font(.headline).monospacedDigit().lineLimit(1)
                     if d.ayunoMetaH > 0 { ProgressView(value: progreso).tint(cVioleta) }
-                } else { Text(d.t("Sin ayuno", "No fast", "Sem jejum")).font(.headline) }
+                } else {
+                    HStack {
+                        Text(d.t("Sin ayuno", "No fast", "Sem jejum")).font(.headline)
+                        Spacer(minLength: 2)
+                        if #available(watchOS 11.0, *), !muestra {
+                            Button(intent: RelojAyunoIntent()) { Image(systemName: "play.fill").font(.system(size: 13, weight: .bold)).frame(width: 32, height: 32).background(Circle().fill(cVioleta.opacity(0.3))) }.buttonStyle(.plain)
+                        }
+                    }
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         } else if tipo == .liga {

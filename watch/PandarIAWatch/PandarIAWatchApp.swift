@@ -16,9 +16,12 @@ final class Delegado: NSObject, WKApplicationDelegate {
 struct PandarIAWatchApp: App {
     @WKApplicationDelegateAdaptor(Delegado.self) var delegado
     @StateObject private var tienda = Tienda.compartida
+    @Environment(\.scenePhase) private var fase
     var body: some Scene {
         WindowGroup {
             ContentView().environmentObject(tienda)
         }
+        // 1.14 · lo tocado en el Smart Stack con la app cerrada se manda al iPhone al volver
+        .onChange(of: fase) { _, f in if f == .active { aplicarPendientesReloj(tienda) } }
     }
 }

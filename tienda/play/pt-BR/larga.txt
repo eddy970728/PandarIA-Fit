@@ -9,6 +9,7 @@ GRÁTIS
 • Controle de água e peso, e jejum intermitente com planos 12:12, 14:10, 16:8, 18:6, 20:4, 23:1 (OMAD), 5:2 e livre, com fases, avisos e filtro de segurança.
 • Mi PandarIA: missões diárias, pontos, sequências e níveis para manter a constância.
 • Histórico, recordes e cartões para compartilhar seus treinos como post ou story.
+• Widgets para a tela inicial (Hoje, água, jejum, sequência e Mi PandarIA), blocos nas Configurações rápidas e seu jejum numa notificação fixa.
 • Conexão opcional com o Health Connect (sono, passos, batimentos, peso e treinos de outros apps) e backup no seu próprio Google Drive.
 
 PREMIUM
@@ -29,5 +30,7 @@ Com fontes, não com modismos: as regras do PandarIA (cargas, descansos, caloria
 Sem anúncios. Seus dados ficam no seu celular e não são enviados a nenhum servidor nosso. Disponível em português, espanhol e inglês, em kg ou lb.
 
 O PandarIA Fit não substitui o conselho de um médico ou profissional de saúde. Consulte um antes de começar um programa de exercícios ou uma dieta.
+
+PandarIA Fit, o app do treinador panda: treinos na academia e em casa, contador de calorias, jejum 16:8 e controle de água num só app.
 
 Desenvolvido pela LunaDoggyBru Studios.

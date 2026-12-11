@@ -30,10 +30,10 @@ const FICHA = [
   ['POST', /^\/edits$/],
   ['DELETE', /^\/edits\/[\w-]+$/],
   ['GET', /^\/edits\/[\w-]+\/listings$/],
-  ['PATCH', /^\/edits\/[\w-]+\/listings\/(es-419|en-US|pt-BR)$/],
-  ['PUT', /^\/edits\/[\w-]+\/listings\/(es-419|en-US|pt-BR)$/],     // crear la ficha de un idioma nuevo
-  ['DELETE', new RegExp('^\\/edits\\/[\\w-]+\\/listings\\/(es-419|en-US|pt-BR)\\/' + FICHA_IMG + '$')],
-  ['POST', new RegExp('^\\/edits\\/[\\w-]+\\/listings\\/(es-419|en-US|pt-BR)\\/' + FICHA_IMG + '$')],
+  ['PATCH', /^\/edits\/[\w-]+\/listings\/(es-419|en-US|pt-BR|es-ES|es-US)$/],
+  ['PUT', /^\/edits\/[\w-]+\/listings\/(es-419|en-US|pt-BR|es-ES|es-US)$/],     // crear la ficha de un idioma nuevo
+  ['DELETE', new RegExp('^\\/edits\\/[\\w-]+\\/listings\\/(es-419|en-US|pt-BR|es-ES|es-US)\\/' + FICHA_IMG + '$')],
+  ['POST', new RegExp('^\\/edits\\/[\\w-]+\\/listings\\/(es-419|en-US|pt-BR|es-ES|es-US)\\/' + FICHA_IMG + '$')],
   ['POST', /^\/edits\/[\w-]+:commit$/],
 ];
 export function permitidaFicha(metodo, ruta, cuerpo) {
@@ -48,7 +48,7 @@ const ESCRITURAS = [
   ['POST', /^\/v1\/betaBuildLocalizations$/, ['locale', 'whatsNew']],
   ['PATCH', /^\/v1\/betaBuildLocalizations\/[\w-]+$/, ['whatsNew']],
   ['POST', /^\/v1\/appStoreVersions$/, ['platform', 'versionString']],
-  ['PATCH', /^\/v1\/appStoreVersionLocalizations\/[\w-]+$/, ['whatsNew']],
+  ['PATCH', /^\/v1\/appStoreVersionLocalizations\/[\w-]+$/, ['whatsNew', 'promotionalText']],   // 1.14: + texto promocional (se cambia sin revisión)
 ];
 const LECTURAS = /^\/v1\/(apps(\/[\w-]+\/(betaAppLocalizations|appStoreVersions))?|builds(\/[\w-]+\/betaBuildLocalizations)?|appStoreVersions\/[\w-]+\/appStoreVersionLocalizations)$/;
 export function permitidaApple(metodo, ruta, cuerpo) {

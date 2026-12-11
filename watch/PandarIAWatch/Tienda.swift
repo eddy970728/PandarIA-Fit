@@ -521,7 +521,7 @@ final class Tienda: ObservableObject {
                           puntos: mp?.puntos ?? resumen.puntos, puntosMax: mp?.max ?? resumen.puntosObjetivo, racha: mp?.racha ?? resumen.racha,
                           fecha: Date().timeIntervalSince1970,
                           kcalQuedan: resumen.kcalQuedan, kcalHoy: resumen.kcalHoy, rango: mp?.rango?.txt, ligaPct: mp?.liga?.pct, ligaHay: mp?.liga != nil,
-                          semanaEnt: mp?.semana?.ent, semanaMeta: mp?.semana?.meta)
+                          semanaEnt: mp?.semana?.ent, semanaMeta: mp?.semana?.meta, vasoML: agua?.vaso.ml)
     }
     func actualizarComplicaciones() {
         guard conectado, !esDemo else { return }

@@ -968,6 +968,7 @@
         A.tab('rutinas'); if (r) A.startWorkout(r.id); else toast('Crea una rutina para empezar');
       } else if (path.startsWith('agua')){
         A.irAgua(); if (path === 'agua/250'){ A.water(250); toast('💧 +250 ml'); }
+        else if (path === 'agua/vaso'){ const v = (typeof vasos === 'function' && vasos()[0]) || {ml: 250}; A.water(+v.ml || 250); toast('💧 +' + (+v.ml || 250) + ' ml'); }   // 1.14: atajo de voz y acceso directo, con tu vaso de siempre
       } else if (path.startsWith('ayuno')){
         A.tab('ayuno'); const f = nut().fast;
         if (path === 'ayuno/empezar'){ if (!f.screened) A.fastScreen(); else if (f.blocked) toast('El ayuno no es recomendable para ti sin supervisión'); else if (!f.active) A.fastStart(); }

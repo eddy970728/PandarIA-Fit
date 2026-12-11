@@ -68,7 +68,7 @@ struct CompEntreno: Widget {
 }
 struct CompAgua: Widget {
     var body: some WidgetConfiguration {
-        configuracion(.agua, tt("Agua", "Water", "Água"), tt("Lo que llevas de tu meta", "Progress toward your goal", "Quanto falta para a meta"), [.accessoryCircular, .accessoryInline, .accessoryCorner])
+        configuracion(.agua, tt("Agua", "Water", "Água"), tt("Lo que llevas de tu meta; en el Smart Stack, con botón para sumar un vaso", "Progress toward your goal; in the Smart Stack, with a button to add a glass", "Quanto falta para a meta; no Smart Stack, com botão para somar um copo"), [.accessoryCircular, .accessoryRectangular, .accessoryInline, .accessoryCorner])
     }
 }
 struct CompAyuno: Widget {

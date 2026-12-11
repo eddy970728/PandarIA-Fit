@@ -80,6 +80,9 @@ if Dir.exist?(wdir)
   comp = grupo.files.find { |f| f.path == 'Complicaciones.swift' }
   abort('Falta Complicaciones.swift para la extensión') unless comp
   wid.add_file_references([comp])
+  # 1.14 · botones del Smart Stack: los intents van también en la extensión (con PF_EXT guardan el toque en el llavero)
+  intr = grupo.files.find { |f| f.path == 'IntentsReloj.swift' }
+  wid.add_file_references([intr]) if intr
   wid.build_configurations.each do |c|
     s = c.build_settings
     s['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.pandaria.fit.watchkitapp.widgets'
@@ -98,6 +101,7 @@ if Dir.exist?(wdir)
     s['CODE_SIGN_STYLE'] = 'Automatic'
     s['LD_RUNPATH_SEARCH_PATHS'] = ['$(inherited)', '@executable_path/Frameworks', '@executable_path/../../Frameworks']
     s['ENABLE_PREVIEWS'] = 'NO'
+    s['SWIFT_ACTIVE_COMPILATION_CONDITIONS'] = '$(inherited) PF_EXT'
   end
   fase_w = reloj.new_copy_files_build_phase('Embed Foundation Extensions')
   fase_w.dst_subfolder_spec = '13'

@@ -9,6 +9,7 @@ GRATIS
 • Control de agua y peso, y ayuno intermitente con planes 12:12, 14:10, 16:8, 18:6, 20:4, 23:1 (OMAD), 5:2 y libre, con fases, avisos y filtro de seguridad.
 • Mi PandarIA: misiones diarias, puntos, rachas y rangos para mantener la constancia.
 • Historial, récords y tarjetas para compartir tus entrenos como post o historia.
+• Widgets para tu pantalla de inicio (Hoy toca, agua, ayuno, racha y Mi PandarIA), botones en Ajustes rápidos y tu ayuno en una notificación fija.
 • Conexión opcional con Health Connect (sueño, pasos, pulso, peso y entrenos de otras apps) y copia de seguridad en tu propio Google Drive.
 
 PREMIUM
@@ -29,5 +30,7 @@ Con fuentes, no con modas: las reglas de PandarIA (cargas, descansos, calorías,
 Sin anuncios. Tus datos se guardan en tu teléfono y no se envían a ningún servidor nuestro. Disponible en español, inglés y portugués, en kg o lb.
 
 PandarIA Fit no reemplaza el consejo de un médico ni de un profesional de la salud. Consúltalo antes de empezar un programa de ejercicio o una dieta.
+
+PandarIA Fit, la app del entrenador panda: rutinas de gimnasio y en casa, contador de calorías, ayuno 16:8 y control de agua en una sola app.
 
 Desarrollado por LunaDoggyBru Studios.

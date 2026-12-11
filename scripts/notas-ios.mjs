@@ -174,6 +174,24 @@ const estado = v => v.attributes.appVersionState || v.attributes.appStoreState |
     }
   } catch (e) { errores++; aviso('no se pudieron poner las novedades: ' + explicar(e)); }
 
+  // 4) 1.14 · Texto promocional (notas-tienda/ios-promo-*.txt, máx. 170): Apple deja cambiarlo sin revisión.
+  // Se pone en la versión que está a la venta y en la que se prepara; nunca en una en revisión o esperando su lanzamiento.
+  if (existsSync(`${DIR}/ios-promo-es.txt`)) try {
+    const PRO = leer('promo');
+    for (const l of IDI) if ([...PRO[l]].length > 170) fallo(`ios-promo-${l}.txt tiene más de 170 caracteres`);
+    const todas = (await api('GET', `/v1/apps/${A}/appStoreVersions?filter[platform]=IOS&limit=10&fields[appStoreVersions]=versionString,appVersionState,appStoreState`)).data || [];
+    const destino = todas.filter(x => ['READY_FOR_SALE', 'READY_FOR_DISTRIBUTION'].includes(estado(x)) || EDITABLE.has(estado(x)));
+    for (const v of destino) {
+      const ls = (await api('GET', `/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations?fields[appStoreVersionLocalizations]=locale,promotionalText`)).data || [];
+      for (const l of ls) {
+        const promotionalText = texto(PRO, l.attributes.locale);
+        if (l.attributes.promotionalText === promotionalText) continue;
+        try { await api('PATCH', `/v1/appStoreVersionLocalizations/${l.id}`, { data: { type: 'appStoreVersionLocalizations', id: l.id, attributes: { promotionalText } } }); console.log(`Texto promocional (${v.attributes.versionString}, ${l.attributes.locale}): puesto`); }
+        catch (e) { errores++; aviso(`texto promocional (${l.attributes.locale}): ${explicar(e)}`); }
+      }
+    }
+  } catch (e) { errores++; aviso('no se pudo poner el texto promocional: ' + explicar(e)); }
+
   console.log(errores ? `Terminado con ${errores} aviso(s): la compilación está subida igual.`
     : pendientes ? '«Qué probar» puesto; las novedades de la versión quedan para cuando Apple deje editarla.' : 'Notas de Apple puestas («Qué probar» y novedades).');
 })().catch(e => fallo(explicar(e)));
