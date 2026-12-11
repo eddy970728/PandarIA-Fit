@@ -477,12 +477,14 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
           }
         }
         // peso cada lunes (con el ritmo que su objetivo y su comida explican), cintura el día 1 de cada mes
+        // 1.14 (semilla 7, Q334): antes de volver la hora atrás se deja terminar lo pendiente. Un «Empezar» del check-in de ese día
+        // abre el entreno 90 ms después; si quedaba en la cola, salía al abrir «Registrar medidas» y el peso no se guardaba
         if (dow === 1) { const tend = (st.meta === 'grasa' ? -0.3 : st.meta === 'musculo' ? 0.12 : 0) * (dia > 300 ? 0.3 : 1) + (p.comida === 'mucho' ? 0.2 : p.comida === 'poco' ? -0.2 : 0) + (st.embarazo ? 0.35 : 0);
           peso = p.rapidoDesde && dia >= p.rapidoDesde && dia < p.rapidoHasta ? peso * 0.985 : Math.max(38, Math.min(220, peso + tend + (r() - 0.5) * 0.6));
           const enLb = a.ev(`S.settings.unit==='lb'`), enIn = a.ev(`S.settings.uLong==='in'`); // escribe en la unidad que ve en pantalla (cintura en in o cm, la que muestra la app) (un toque al azar en Ajustes puede cambiarla)
           const v = p.datosRaros && r() < 0.2 ? ['0', '-5', '999', '72,5', ' 70 ', 'abc', ''][Math.floor(r() * 7)] : (enLb ? (peso * 2.20462).toFixed(1) : peso.toFixed(1));
           const dec = reg ? a.ev(`typeof decSep==='function'?decSep():'.'`) : '.', vv = reg && /^\d+\.\d+$/.test(v) ? v.replace('.', dec) : v;
-          a.w.__T = b0 + H; limpiar(); a.tocar('addMeasure'); a.ev(`(()=>{ const i=document.querySelector('#m_peso'); if (i) i.value='${vv}'; const c=document.querySelector('#m_cintura'); if (c && ${new Date(b0).getUTCDate() <= 7}) c.value='${((cintura += (st.meta === 'grasa' ? -0.4 : 0.05)) / (enIn ? 2.54 : 1)).toFixed(1)}'; })()`); a.tocar('mSave'); const trasGuardar = a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals')||{}).textContent||'').replace(/\\s+/g,' ').slice(0,160)`); limpiar();
+          a.avanzar(500); limpiar(); a.w.__T = b0 + H; limpiar(); a.tocar('addMeasure'); a.ev(`(()=>{ const i=document.querySelector('#m_peso'); if (i) i.value='${vv}'; const c=document.querySelector('#m_cintura'); if (c && ${new Date(b0).getUTCDate() <= 7}) c.value='${((cintura += (st.meta === 'grasa' ? -0.4 : 0.05)) / (enIn ? 2.54 : 1)).toFixed(1)}'; })()`); a.tocar('mSave'); const trasGuardar = a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals')||{}).textContent||'').replace(/\\s+/g,' ').slice(0,160)`); limpiar();
           const ult = a.ev(`(S.measures.filter(m=>m.peso).slice(-1)[0]||{}).peso`);
           if (process.env.DBGP) console.log('lunes', dia, v, ult, a.ev(`S.settings.unit+'/'+S.settings.uLong`), trasGuardar.slice(0,120), a.ev(`[...document.querySelectorAll('.toast')].map(t=>t.textContent).join('|')`));
           if (!(ult > 25 && ult < 400)) f.datos.add(`peso guardado ${ult} al escribir «${v}»`);
