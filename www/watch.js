@@ -367,7 +367,7 @@
     clearTimeout(tC); if (!tC0) tC0 = Date.now();
     tC = setTimeout(() => { tC0 = 0; if (!EST.emparejado) return; const j = JSON.stringify(contexto()); if (j !== ultC){ ultC = j; safe(() => W.contexto({json: j})); } }, Math.max(0, Math.min(1500, 4000 - (Date.now() - tC0))));
     const ahora = !!S.active;
-    if (ahora && !activoAntes && !window.__pfDesdeReloj && WS().abrir && EST.instalada) safe(() => W.abrirReloj({}));
+    if (ahora && !activoAntes && !window.__pfDesdeReloj && WS().abrir && EST.instalada) { window.__pfRelojAbre = Date.now(); safe(() => W.abrirReloj({})); }   // 1.14: la actividad en vivo espera unos segundos (ver native.js)
     window.__pfDesdeReloj = false; activoAntes = ahora;
   }
 

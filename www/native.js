@@ -752,6 +752,10 @@
     const st = svcState();
     const sig = st.mode === 'workout' ? `w|${st.startedAt}|${st.title}|${st.rest ? st.rest.end : 0}|${st.next ? st.next.text : ''}|${st.L.ongoing}` : st.mode === 'intervals' ? `i|${st.intervals.id}|${st.intervals.idx}|${st.intervals.paused}` : 'none';
     if (!force && sig === laSig) return;
+    // 1.14 · Apple Watch: si la actividad en vivo aparece en el reloj mientras se abre su app, a veces el reloj
+    // enseña la actividad y no arranca su entreno (sin pulso ni calorías). La primera vez espera 6 s a que abra la app del reloj.
+    const ab = window.__pfRelojAbre || 0, nueva = st.mode === 'workout' && !String(laSig).startsWith('w|' + st.startedAt + '|');
+    if (nueva && ab && Date.now() - ab < 6000){ clearTimeout(liveSync._t); liveSync._t = setTimeout(() => liveSync(true), 6000 - (Date.now() - ab) + 50); return; }
     laSig = sig;
     try{ PW.workout(st).catch(() => {}); }catch(e){}
   }
