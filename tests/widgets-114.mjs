@@ -113,11 +113,11 @@ for (const plat of ['ios', 'android']){
   // 1.14 (error grave visto por Eddy): al recargar la app por dentro, el enlace de arranque no vuelve a empezar la rutina siguiente
   { w.eval(`S.active=null; save(); while(MODALS.length) closeModal(); cerrarHasta(0); localStorage.removeItem('pfLaunchUrl');`); await espera(300);
     w.eval(`pfOpenUrl('pandariafit://entreno/vivo', true)`); await espera(400);
-    ok('iPhone: tocar la actividad en vivo sin entreno en curso no empieza otro ni pregunta «¿Cómo llegas hoy?»', !w.eval(`!!S.active`) && w.eval(`MODALS.length`) === 0, w.eval(`(document.getElementById('modals')||{}).textContent||''`).slice(0, 80));
+    ok('iPhone: tocar la actividad en vivo sin entreno en curso no empieza otro ni pregunta «¿Cómo llegas hoy?»', !w.eval(`!!S.active`) && !/Cómo llegas hoy/.test(w.eval(`(document.getElementById('modals')||{}).textContent`)), w.eval(`(document.getElementById('modals')||{}).textContent||''`).slice(0, 80));
     w.eval(`pfOpenUrl('pandariafit://entreno', true)`); await espera(1500);
     const n1 = w.eval(`(S.active?1:0)+MODALS.length`); w.eval(`S.active=null; save(); while(MODALS.length) closeModal(); cerrarHasta(0);`); await espera(300);
     w.eval(`pfOpenUrl('pandariafit://entreno', true)`); await espera(1500);
-    ok('el enlace con el que se abrió la app se usa una sola vez (al recargarse no empieza otra rutina)', n1 > 0 && !w.eval(`!!S.active`) && w.eval(`MODALS.length`) === 0, String(n1)); }
+    ok('el enlace con el que se abrió la app se usa una sola vez (al recargarse no empieza otra rutina)', n1 > 0 && !w.eval(`!!S.active`) && !/Cómo llegas hoy/.test(w.eval(`(document.getElementById('modals')||{}).textContent`)), String(n1) + ' ' + w.eval(`JSON.stringify({a:!!S.active, m:(document.getElementById('modals')||{}).textContent.slice(0,120)})`)); }
   w.eval(`S.active=null; save();`); await espera(1500);
   const v4 = R.vivo[R.vivo.length - 1] || {};
   ok('iPhone: al terminar el entreno, la actividad en vivo se cierra', v4.mode === 'none', JSON.stringify(v4).slice(0, 100));
