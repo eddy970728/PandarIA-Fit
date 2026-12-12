@@ -199,7 +199,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     } }
   const hcGuardados = { wk: 0, wkGratis: 0, cal: 0, reloj: 0 }, sumaHc = () => { const w = a && a.w; if (!w || !w.__HCWK) return; hcGuardados.wk += w.__HCWK.length; hcGuardados.wkGratis += w.__HCWK.filter(x => x.__prem === false).length; hcGuardados.cal += w.__HCS.filter(x => x.dataType === 'calories').length; hcGuardados.reloj += (w.__PFW || {}).contexto || 0; w.__HCWK.length = 0; w.__HCS.length = 0; if (w.__PFW) w.__PFW.contexto = 0; };
   let a = null;
-  const abrir = async (storage, t) => { const x = await abrirApp({ t0: t, storage, seed: 7000 + p.i + SEM * 100003, antes: w => { if (p.us) w.PF_REGION = 'US'; if (reg) w.PF_REGION = reg; if (WKS.length) w.__WKS = WKS; } });
+  const abrir = async (storage, t, launchUrl = null) => { const x = await abrirApp({ t0: t, storage, launchUrl, seed: 7000 + p.i + SEM * 100003, antes: w => { if (p.us) w.PF_REGION = 'US'; if (reg) w.PF_REGION = reg; if (WKS.length) w.__WKS = WKS; } });
     // entrenos que el usuario simulado intentó borrar (toque al azar en «Eliminar entreno»): si faltan al final, no cuentan como pérdida
     x.w.__borrado = id => borrados.add(id); x.ev(`(()=>{ const o=A.delSession; A.delSession=id=>{ window.__borrado(id); return o(id); }; const l=A.lpBorrar; A.lpBorrar=()=>{ (LP_SEL?[...LP_SEL]:[]).filter(k=>k.indexOf('s:')===0).forEach(k=>window.__borrado(k.slice(2))); return l(); }; })()`); return x; }; // 1.12: «Limpiar datos de prueba» también es un borrado del usuario
   a = await abrir({}, T0);
@@ -208,6 +208,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
   const misIds = [];
   const raro = donde => { const t = a.texto(); const m = t.match(RAROS); if (m) f.raros.add(`${donde}: «${t.slice(Math.max(0, m.index - 50), m.index + 30).replace(/\s+/g, ' ').trim()}»`);
     const c = t.match(CULPA); if (c) f.identidad.add(`${donde}: «${t.slice(Math.max(0, c.index - 50), c.index + 30).replace(/\s+/g, ' ').trim()}»`); };
+  const elegir = x => x[Math.floor(r() * x.length)];
   const limpiar = () => a.ev(`if (S.active) S.active=null; MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();`);
   const erroresDe = donde => { a.errores.splice(0).forEach(e => f.errores.add(`${donde}: ${e.slice(0, 260)}`)); RECH.splice(0).forEach(e => f.errores.add(`${donde}: ${e.slice(0, 260)}`)); };
   const st = { caduca: false, embarazoFin: false, viaje: false, premium: p.premium, lang: p.lang, mini: p.mini, les: [...p.les], meta: p.meta, embarazo: p.embarazo, ayuno: p.ayuno, animo: p.animo, equipo: p.equipo };
@@ -395,6 +396,16 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             }
             if (st.viaje && !a.ev(`!!S.active`) && !a.ev(`/material|equipment|equipamento/i.test((document.querySelector('.toast')||{}).textContent||'')`)) f.datos.add(`modo viaje: no empezó el entreno ni avisó (día ${dia}) · ${a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals .scrim:last-child')||{}).textContent||'').slice(0,120)+' | '+[...document.querySelectorAll('.toast')].map(t=>t.textContent).join('/').slice(0,100)`)}`);
             if (!a.ev(`!!S.active`)) { limpiar(); continue; }
+            // 12 dic (bugs de Eddy que la simulación no veía): entrar por la actividad en vivo, la notificación o un widget con el
+            // entreno en marcha. Tiene que volver al MISMO entreno, con una sola pantalla de entreno y sin preguntar nada.
+            if (r() < 0.35) { const ini = a.ev(`S.active.start`), url = elegir(['pandariafit://entreno/vivo', 'pandariafit://entreno', 'pandariafit://entreno?rid=' + rid]);
+              a.aviso('pause'); a.avanzar(r() < 0.5 ? 40000 : 4 * 60000); a.aviso('appUrlOpen', { url }); a.aviso('resume');
+              const E = JSON.parse(a.ev(`JSON.stringify({ini:S.active&&S.active.start, wk:LAYERS.filter(l=>l.t==='workout').length, dom:document.getElementById('layers').children.length, ly:LAYERS.length, md:(document.getElementById('modals')||{}).textContent||''})`));
+              (f.cuenta.entradas = f.cuenta.entradas || []).push(dia);
+              if (E.ini !== ini) f.errores.add(`entrada nativa (${url}) con el entreno en marcha: cambió el entreno (día ${dia})`);
+              if (E.wk !== 1 || E.dom !== E.ly) f.errores.add(`entrada nativa (${url}): ${E.wk} pantallas de entreno, ${E.dom} en pantalla para ${E.ly} (día ${dia})`);
+              if (E.md.trim()) f.errores.add(`entrada nativa (${url}) con el entreno en marcha: se abrió una ventana: «${E.md.trim().slice(0, 80)}» (día ${dia})`);
+              a.ev(`while(MODALS.length) closeModal();`); }
             if (st.viaje && !a.ev(`!!S.active.viaje`)) f.datos.add(`modo viaje activado pero el entreno empezó normal (día ${dia}) · ${a.ev(`JSON.stringify({rid:'${rid}', act:S.active.routineId, previo:'${activoPrevio}', vj:WK_VIAJE, dt:WK_VIAJE?Date.now()-WK_VIAJE.t:null})`)}`);
             if (st.viaje) (f.cuenta.viajes = f.cuenta.viajes || []).push([dia, a.ev(`(S.active.viaje||{}).n||0`)]);
             // 1.11: rutinas de yoga, pilates o movilidad → clase guiada en pantalla completa (se deja correr el reloj, con pausas, saltos y «Hecho»)
@@ -596,8 +607,22 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
       if (dia % REAB === REAB - 1) {
         const antes = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, rut:S.routines.length, dia:Object.values(nd().diario).filter(x=>x&&x.length).length})`)); const kAntes = JSON.parse(a.ev(`JSON.stringify(Object.entries(nd().diario).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length))`));
         a.ev(`save(true)`); const storage = {}; for (let k = 0; k < a.w.localStorage.length; k++) { const key = a.w.localStorage.key(k); storage[key] = a.w.localStorage.getItem(key); }
-        const tt = a.w.__T; if (process.env.DBGK) console.log('LS tiene', process.env.DBGK, JSON.parse(storage['pandaria-fit-v1']||'{}').nutri?.diario?.[process.env.DBGK]?.length, 'mem', a.ev(`(nd().diario['${process.env.DBGK}']||[]).length`), 'pend', a.pendientes()); sumaGlass(); sumaHc(); a.cerrar(); a = await abrir(storage, tt + 6 * H); f.reaperturas++;
-        a.ev(`window.isPremium=()=>${st.premium}; MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers(); render();`);
+        const tt = a.w.__T; if (process.env.DBGK) console.log('LS tiene', process.env.DBGK, JSON.parse(storage['pandaria-fit-v1']||'{}').nutri?.diario?.[process.env.DBGK]?.length, 'mem', a.ev(`(nd().diario['${process.env.DBGK}']||[]).length`), 'pend', a.pendientes()); sumaGlass(); sumaHc(); a.cerrar();
+        // 12 dic: la app se abre a veces desde un enlace (widget, actividad en vivo, atajo) y el sistema la RECARGA por dentro más tarde
+        // con el mismo enlace de arranque. Al recargar no puede empezar ningún entreno ni salir «¿Cómo llegas hoy?».
+        const lu = r() < 0.6 ? elegir(['pandariafit://entreno/vivo', 'pandariafit://entreno', 'pandariafit://agua', 'pandariafit://rutinas']) : null;
+        a = await abrir(storage, tt + 6 * H, lu); f.reaperturas++;
+        const RAR = /Cómo llegas hoy|How are you (feeling )?today|Como você chega hoje/i, vista = () => JSON.parse(a.ev(`JSON.stringify({act:!!S.active, md:(document.getElementById('modals')||{}).textContent||''})`));
+        a.avanzar(4000); const V1 = vista();
+        if (!lu || lu === 'pandariafit://entreno/vivo' || !/entreno/.test(lu)) { if (V1.act) f.errores.add(`al abrir la app ${lu ? 'con ' + lu : 'sin enlace'} empezó un entreno solo (día ${dia})`); if (RAR.test(V1.md)) f.errores.add(`al abrir la app ${lu ? 'con ' + lu : 'sin enlace'} salió «¿Cómo llegas hoy?» (día ${dia})`); }
+        if (lu) { (f.cuenta.arranques = f.cuenta.arranques || []).push(dia);
+          a.ev(`if (S.active) S.active=null; while(MODALS.length) closeModal(); cerrarHasta(0); save(true);`);
+          const st2 = {}; for (let k = 0; k < a.w.localStorage.length; k++) { const key = a.w.localStorage.key(k); st2[key] = a.w.localStorage.getItem(key); }
+          const t2 = a.w.__T; sumaGlass(); sumaHc(); a.cerrar(); a = await abrir(st2, t2 + 20 * 60000, lu);
+          a.avanzar(4000); const V2 = vista();
+          if (V2.act) f.errores.add(`la app se recargó sola con el enlace de arranque ${lu} y empezó otro entreno (día ${dia})`);
+          if (RAR.test(V2.md)) f.errores.add(`la app se recargó sola con el enlace de arranque ${lu} y salió «¿Cómo llegas hoy?» (día ${dia})`); }
+        a.ev(`window.isPremium=()=>${st.premium}; if (S.active) S.active=null; MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers(); render();`);
         const desp = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, rut:S.routines.length, dia:Object.values(nd().diario).filter(x=>x&&x.length).length})`));
         if (JSON.stringify(antes) !== JSON.stringify(desp)) { const kD = JSON.parse(a.ev(`JSON.stringify(Object.entries(nd().diario).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length))`)); f.datos.add(`al reabrir cambió: ${JSON.stringify(antes)} → ${JSON.stringify(desp)} · perdidos ${kAntes.filter(k=>!kD.includes(k)).join(',')} · nuevos ${kD.filter(k=>!kAntes.includes(k)).join(',')} · hoy ${a.ev('dayKey()')}`); }
         erroresDe('reabrir');

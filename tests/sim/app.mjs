@@ -37,7 +37,7 @@ const HTML = (FUENTE ? FUENTE.idx : fs.readFileSync(WWW + 'index.html', 'utf8'))
 
 export function rng(seed) { let s = seed >>> 0 || 1; return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}) {
+export async function abrirApp({ t0, storage = {}, seed = 1, antes = null, launchUrl = null } = {}) {
   const errores = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', e => errores.push('jsdom: ' + String(e.message || e).slice(0, 300)));
@@ -117,7 +117,13 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}
           abrirReloj: async () => { w.__PFW.abrir++; return {}; }, guardarEntreno: async () => { w.__PFW.guardar++; return { guardado: RELOJ }; },
           addListener: (k, fn) => { w.__WL[k] = fn; return { remove() {} }; }
         };
-        const vacio = new Proxy({}, { get: (t, k) => k === 'then' ? undefined : (...x) => Promise.resolve(k === 'addListener' ? { remove() {} } : {}) });
+        // 12 dic (bug de Eddy que la simulación no vio): los avisos del sistema se guardan para poder dispararlos (w.__AL: appUrlOpen,
+        // resume, pause, nativeAction…) y la app puede abrirse con un enlace (getLaunchUrl), como al tocar un widget o la actividad en vivo
+        w.__AL = {}; w.__LAUNCH = launchUrl;
+        const vacio = new Proxy({}, { get: (t, k) => k === 'then' ? undefined : (...x) => {
+          if (k === 'addListener' && typeof x[1] === 'function') (w.__AL[x[0]] = w.__AL[x[0]] || []).push(x[1]);
+          if (k === 'getLaunchUrl') return Promise.resolve(w.__LAUNCH ? { url: w.__LAUNCH } : {});
+          return Promise.resolve(k === 'addListener' ? { remove() {} } : {}); } });
         const plug = k => prev[k] || (k === 'Health' ? Health : k === 'PFWatch' ? PFWatch : vacio);
         w.Capacitor = { isNativePlatform: () => true, getPlatform: () => IOS ? 'ios' : 'android', Plugins: new Proxy({}, { get: (t, k) => plug(k) }), registerPlugin: k => plug(k) };
       }
@@ -151,8 +157,10 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}
     avanzar(400);
     return !!el;
   };
+  // dispara un aviso del sistema (como iOS o Android)
+  const aviso = (k, x) => { for (const fn of (w.__AL && w.__AL[k]) || []) { try { fn(x); } catch (e) { errores.push(`aviso ${k}: ` + String(e && (e.stack || e)).slice(0, 300)); } } avanzar(1500); };
   const texto = () => ['#view', '#layers', '#modals', '#nav'].map(s => { const e = w.document.querySelector(s); return e ? e.textContent : ''; }).join(' \n ');
-  return { w, ev, avanzar, tocar, texto, errores, pendientes: () => cola.length,
+  return { w, ev, avanzar, tocar, texto, errores, aviso, pendientes: () => cola.length,
     // auditoría 4: el recorrido de botones guarda qué temporizadores había y, al volver atrás, quita los que dejaron los botones
     timers: () => new Set(cola.map(x => x.id)), soloTimers: ids => { cola = cola.filter(x => ids.has(x.id)); },
     // 1.13.2 (auditoría de 500): la simulación mueve la hora del día hacia atrás (agua a las 11 h y el entreno a las 10 h). En el teléfono
