@@ -104,7 +104,7 @@ struct PFVivoEntrenoBloqueo: View {
         .padding(15)
         .activityBackgroundTint(Color.black.opacity(0.55))
         .activitySystemActionForegroundColor(.white)
-        .widgetURL(pfURL("entreno"))
+        .widgetURL(pfURL("entreno/vivo"))
     }
 }
 
@@ -148,7 +148,7 @@ struct PFVivoEntreno: Widget {
             } minimal: {
                 Image(systemName: "dumbbell.fill").foregroundStyle(pfNaranjaT)
             }
-            .widgetURL(pfURL("entreno"))
+            .widgetURL(pfURL("entreno/vivo"))
             .keylineTint(pfNaranja)
         }
     }

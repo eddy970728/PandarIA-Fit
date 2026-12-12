@@ -975,14 +975,29 @@
     try{ const d = decodeRoutine(code); const r = newRoutine({name:tx('Rutina compartida', 'Shared routine', {pt: 'Rotina compartilhada'}), items: d.items, pandaria: true, goal: d.goal, source:'enlace'}); openEditor(r, true); toast('Rutina importada: revísala y guarda'); }
     catch(e){ toast(e === 'cambiado' ? tx('El código está incompleto o cambiado. Pide que te lo vuelvan a enviar.','The code is incomplete or changed. Ask for it to be sent again.',{pt:'O código está incompleto ou alterado. Peça para enviarem de novo.'}) : 'El enlace de la rutina no es válido'); }
   }
-  function openUrl(url){
+  // 1.14 (error grave visto por Eddy, 12 dic): el enlace con el que se ABRIÓ la app (getLaunchUrl) se vuelve a entregar cada vez
+  // que el sistema recarga la app por dentro (iOS lo hace a menudo tras estar en segundo plano; Android al recrearla). Con el
+  // enlace del entreno («tocar la actividad en vivo» o un widget), al recargar empezaba otra vez la rutina siguiente con el
+  // «¿Cómo llegas hoy?». Ahora un enlace de arranque se usa una sola vez (se recuerda 12 horas).
+  function launchYaUsado(url){
+    try{ const k = 'pfLaunchUrl', o = JSON.parse(localStorage.getItem(k) || 'null'), now = Date.now();
+      if (o && o.u === url && now - o.at < 12 * 3600000) return true;
+      localStorage.setItem(k, JSON.stringify({u: url, at: now})); }catch(e){}
+    return false;
+  }
+  window.pfOpenUrl = (u, a) => openUrl(u, a);   // pruebas
+  function openUrl(url, deArranque){
     if (!url || !/^pandariafit:/i.test(url)) return;
+    if (deArranque && launchYaUsado(url)) return;
     let u; try{ u = new URL(url.replace(/^pandariafit:\/*/i, 'https://x/')); }catch(e){ return; }
-    const path = u.pathname.replace(/^\/+|\/+$/g, '').toLowerCase(), q = u.searchParams;
+    let path = u.pathname.replace(/^\/+|\/+$/g, '').toLowerCase(); const q = u.searchParams;
+    // 1.14 · la actividad en vivo abre «entreno/vivo»: solo vuelve al entreno en curso, nunca empieza uno nuevo
+    const soloVolver = path === 'entreno/vivo'; if (soloVolver) path = 'entreno';
     setTimeout(() => { try{
       while (MODALS.length) closeModal();
       // 1.14: con un entreno en marcha (tocar la actividad en vivo, la notificación, un widget o Siri), se vuelve a ese entreno tal como está
       if (path === 'entreno' && S.active){ A.resumeWorkout(); }
+      else if (path === 'entreno' && soloVolver){ A.tab('rutinas'); }
       else if (path === 'entreno'){
         const rid = q.get('rid'), nx = typeof nextInPlan === 'function' ? nextInPlan() : null;
         const r = (rid && findR(rid)) || (nx && nx.r) || S.routines.find(x => !x.archived);
@@ -1509,7 +1524,7 @@
     if (PWG) PWG.addListener('nativeAction', onNativeAction);
     if (App){
       App.addListener('appUrlOpen', e => openUrl(e && e.url));
-      safe(() => App.getLaunchUrl().then(r => r && r.url && openUrl(r.url)));
+      safe(() => App.getLaunchUrl().then(r => r && r.url && openUrl(r.url, true)));
       safe(() => App.getInfo().then(i => { APPV = i.version || ''; }));
     }
     if (S.settings.theme === 'system') applyTheme();
