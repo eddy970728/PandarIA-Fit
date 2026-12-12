@@ -45,6 +45,10 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}
   const dom = new JSDOM(HTML, {
     runScripts: 'dangerously', pretendToBeVisual: false, url: 'https://localhost/', virtualConsole: vc,
     beforeParse(w) {
+      // 12 dic (auditoría de 1000): el reloj simulado avanza sin dejar correr las microtareas, así que los avisos de
+      // MutationObserver (barra de vidrio) se acumulaban sin entregarse y agotaban la memoria. avanzar() los entrega a mano.
+      { const MO = w.MutationObserver; w.__MOS = [];
+        w.MutationObserver = class extends MO { constructor(cb){ super(cb); this.__cb = cb; w.__MOS.push(this); } }; }
       w.PF_REGION = 'ES'; // 1.9.2: unidades métricas en las pruebas, aunque el navegador simulado sea de EE. UU.
       w.open = () => null;
       if (IOS) { w.PF_IOS = true; w.Capacitor = { getPlatform: () => 'ios', isNativePlatform: () => false, Plugins: {} }; }
@@ -122,6 +126,7 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}
   });
   const w = dom.window;
   // avanza el reloj ejecutando lo que toque (los intervalos largos no se repiten miles de veces)
+  const entregarMO = () => { for (const mo of w.__MOS || []) { try { const r = mo.takeRecords(); if (r.length) mo.__cb(r, mo); } catch (e) { errores.push('observador: ' + String(e).slice(0, 200)); } } };
   const avanzar = ms => {
     const fin = w.__T + ms;
     for (let n = 0; n < 5000; n++) {
@@ -130,7 +135,9 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null } = {}
       if (x.p) { x.t = (fin - x.t > 20 * x.p) ? fin : x.t + x.p; } else cola.shift();
       w.__T = Math.max(w.__T, Math.min(x.t, fin));
       try { x.fn(...(x.a || [])); } catch (e) { errores.push('temporizador: ' + String(e && (e.stack || e)).slice(0, 400)); }
+      if (n % 20 === 19) entregarMO();
     }
+    entregarMO();
     w.__T = fin;
   };
   await new Promise(r => setTimeout(r, 30));

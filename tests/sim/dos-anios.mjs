@@ -547,8 +547,9 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
           for (let k = 0; k < TOQ; k++) {
             const bs = [...a.w.document.querySelectorAll('#view [data-a], #layers .layer:last-child [data-a], #modals [data-a]')].filter(x => !BLOQ.test(x.dataset.a) && !/embarazo/.test(x.dataset.v || '')); // auditoría 3: un toque al azar desmarcaba el embarazo y la simulación seguía creyéndola embarazada
             if (!bs.length) break; const bt = bs[Math.floor(r() * bs.length)]; const n0 = a.errores.length;
+            if (process.env.DBGT) console.log('TOQUE', Math.round(process.memoryUsage().heapUsed/1e6)+'MB', dia, t, bt.dataset.a, (bt.dataset.v || '').slice(0, 40), JSON.stringify(a.ev(`LAYERS.map(l=>l.t)`)));
             try { bt.click(); } catch (e) { f.errores.add(`${t} › ${bt.dataset.a}: ${String(e).slice(0, 160)}`); }
-            a.avanzar(400); f.toques++;
+            a.avanzar(400); f.toques++; await new Promise(r => setImmediate(r)); // deja correr promesas y avisos pendientes, como un navegador entre toques
             a.errores.slice(n0).forEach(e => f.errores.add(`${t} › ${bt.dataset.a}(${(bt.dataset.v || '').slice(0, 20)}): ${e.slice(0, 220)}`)); a.errores.splice(n0);
             raro(`${t} › ${bt.dataset.a}`);
           }

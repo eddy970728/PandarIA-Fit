@@ -60,6 +60,9 @@ for (const modo of ['update', 'keep']){
 { const fl = id => w.eval(`(ALIM['${id}']||{}).fl||''`);
   ok('alimentos: la salsa inglesa lleva pescado y no es vegetariana', /P/.test(fl('06971')) && /A/.test(fl('06971')), fl('06971'));
   ok('alimentos: la crema de avellanas lleva soja', /S/.test(fl('19125')), fl('19125')); }
+// Auditoría de 1000: el repaso de la música de cada segundo no falla antes de que se carguen los datos
+{ const r = w.eval(`(()=>{ const s0=S; try{ S=undefined; return musSesion()===null ? 'ok' : 'mal'; }catch(e){ return String(e); } finally{ S=s0; } })()`);
+  ok('arranque: la música no da error mientras se cargan los datos', r === 'ok', r); }
 ok('sin errores', !errs.length, errs.join(' | '));
 console.log(res.join('\n'));
 console.log(fallos ? `\n✗ ${fallos} fallos` : '\n✓ Todo correcto');

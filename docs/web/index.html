@@ -6339,8 +6339,11 @@ function progBack(){ try{ history.back(); }catch(e){} }
 function openLayer(t,p){
   // 1.14: el entreno es una sola pantalla. Si ya está abierta (por ejemplo, al tocar la actividad en vivo o la notificación),
   // se vuelve a ella en lugar de abrir otra encima: dos copias dejaban, al descartar, una pantalla «No hay entreno en curso».
-  if (t==='workout'){ const i=LAYERS.findIndex(l=>l.t==='workout'); if (i>=0){ while (LAYERS.length>i+1) closeLayer(); renderLayers(); return; } }
+  if (t==='workout'){ const i=LAYERS.findIndex(l=>l.t==='workout'); if (i>=0){ cerrarHasta(i+1); renderLayers(); return; } }
   LAYERS.push({t,p:p||{}}); pushNav(); renderLayers(); }
+// Cierra capas hasta dejar n. Con tope y sin bucle infinito: si una capa no se deja cerrar (pide confirmación), para ahí.
+// (auditoría de 1000, 12 dic: un bucle sin tope agotó la memoria de una persona simulada)
+function cerrarHasta(n){ for (let k=0; k<50 && LAYERS.length>n; k++){ const antes=LAYERS.length; closeLayer(); if (LAYERS.length>=antes) break; } }
 function closeLayer(){ if(!LAYERS.length) return; LAYERS.pop(); renderLayers(); render.keep=true; render(); progBack(); }
 function closeAllLayers(){ const n=LAYERS.length; if(!n) return; LAYERS.length=0; renderLayers(); render(); try{ history.go(-n); }catch(e){} }
 function replaceLayer(t,p){ LAYERS.pop(); LAYERS.push({t,p:p||{}}); renderLayers(); }
@@ -7767,7 +7770,7 @@ A.wkAddEx=()=>openLayer('picker',{mode:'wadd',q:'',m:'',mine:true,sel:[],onAdd:i
   ids.forEach(id=>{ const nb=buildItem(id,r.goal||'musculo',userLevel()); nb.rest=nb.rest||S.settings.rest; S.active.items.push(activeItemFrom(nb,r)); const rc=records()[id]; if(rc&&!S.active.rec[id]) S.active.rec[id]=rc; });
   save();
 }});
-A.wkDiscard=()=>confirmBox({title:'¿Descartar entreno?',text:'No se guardará nada de esta sesión.',danger:true,okText:'Descartar',ok:()=>{ S.active=null; closeRestOv(); save(true); releaseAwake(); while (LAYERS.some(l=>l.t==='workout')) closeLayer(); toast('Entreno descartado'); }});   // 1.14: cierra el entreno entero, aunque haya algo abierto encima
+A.wkDiscard=()=>confirmBox({title:'¿Descartar entreno?',text:'No se guardará nada de esta sesión.',danger:true,okText:'Descartar',ok:()=>{ S.active=null; closeRestOv(); save(true); releaseAwake(); { const i=LAYERS.findIndex(l=>l.t==='workout'); if (i>=0) cerrarHasta(i); } toast('Entreno descartado'); }});   // 1.14: cierra el entreno entero, aunque haya algo abierto encima
 
 /* ---------- Pantalla de descanso grande ---------- */
 function openRestOv(){
@@ -12358,8 +12361,9 @@ function musEstiloRutina(r){ if (!r||!r.items||!r.items.length) return 'gym'; co
   if (pats.filter(p=>p==='cardio').length/pats.length>=0.5) return 'hiit';
   return 'gym'; }
 function musEstiloActual(){ if (typeof INT!=='undefined' && INT && INT.cfg){ const c=INT.cfg; return c.fmt==='cardio' ? (c.int==='alta'?'hiit':'gym') : 'hiit'; }
-  if (S.active) return musEstiloRutina(findR(S.active.routineId)||{name:S.active.name,items:S.active.items}); return 'gym'; }
-const musSesion=()=>typeof INT!=='undefined'&&INT?'i'+INT.start:S.active?'w'+S.active.start:null;
+  if (S&&S.active) return musEstiloRutina(findR(S.active.routineId)||{name:S.active.name,items:S.active.items}); return 'gym'; }
+// 1.14 (auditoría de 1000): en Android este repaso de cada segundo empieza antes de que se carguen los datos (S aún sin crear)
+const musSesion=()=>typeof INT!=='undefined'&&INT?'i'+INT.start:S&&S.active?'w'+S.active.start:null;
 // ¿el teléfono ya reproduce otra música? (Android: PandaNative · iPhone: PandaAudio). Si no se puede saber, se asume que no.
 async function musOtraMusica(){ try{ const C=window.Capacitor; if (!C||!C.isNativePlatform||!C.isNativePlatform()) return false;
   const n=esIOS()?'PandaAudio':'PandaNative'; const P=musOtraMusica.p||(musOtraMusica.p=(C.Plugins&&C.Plugins[n])||C.registerPlugin(n)); const r=await Promise.race([P.otraMusica(),new Promise(res=>setTimeout(()=>res({activa:false}),800))]); return !!(r&&r.activa); }catch(e){ return false; } }
