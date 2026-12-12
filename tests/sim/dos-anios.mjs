@@ -169,12 +169,15 @@ P.forEach((p, idx) => {
   if (p.extra === 'veterano') p.veterano = true;
   if (p.extra === 'premiumCaduca') { p.premium = true; for (let d = 60 + (idx % 30); d < 730; d += 120) ev(d, 'caducaEnEntreno', null); }
 });
-const desc = p => `Q${String(p.i).padStart(3, '0')}${p.estilo ? ' ' + p.estilo.toUpperCase() : ''} ${p.edad}${p.sexo} ${p.peso}kg/${p.alto} ${p.meta}${p.les.length ? ' [' + p.les + ']' : ''}${p.ayuno ? ' ayuno' + p.ayuno : ''}${p.embarazo ? ' embarazo' : ''}${p.diabetes ? ' diabetes' : ''}${p.animo ? ' ánimo' : ''}${p.sueno ? ' sueño' : ''} ${p.constancia} ${p.equipo}${p.us ? ' US' : ''} ${p.premium ? 'Pre' : 'Grat'} ${p.lang}${p.mini ? ' mini' : ''}${p.tca ? ' TCA' : ''}${p.rinon ? ' riñón' : ''}${p.nuevo ? ' «' + p.nuevo + '»' : ''}${p.extra ? ' +' + p.extra : ''}${p.uso ? ` ·${p.uso}· ${p.salud} ${p.plat}${p.reloj ? '+reloj' : ''}${p.glass ? '+vidrio' : ''}${p.saludApp ? '+salud' : ''}` : ''}`;
+const desc = p => `${p.nivelUso ? '<' + p.nivelUso + '> ' : ''}Q${String(p.i).padStart(3, '0')}${p.estilo ? ' ' + p.estilo.toUpperCase() : ''} ${p.edad}${p.sexo} ${p.peso}kg/${p.alto} ${p.meta}${p.les.length ? ' [' + p.les + ']' : ''}${p.ayuno ? ' ayuno' + p.ayuno : ''}${p.embarazo ? ' embarazo' : ''}${p.diabetes ? ' diabetes' : ''}${p.animo ? ' ánimo' : ''}${p.sueno ? ' sueño' : ''} ${p.constancia} ${p.equipo}${p.us ? ' US' : ''} ${p.premium ? 'Pre' : 'Grat'} ${p.lang}${p.mini ? ' mini' : ''}${p.tca ? ' TCA' : ''}${p.rinon ? ' riñón' : ''}${p.nuevo ? ' «' + p.nuevo + '»' : ''}${p.extra ? ' +' + p.extra : ''}${p.uso ? ` ·${p.uso}· ${p.salud} ${p.plat}${p.reloj ? '+reloj' : ''}${p.glass ? '+vidrio' : ''}${p.saludApp ? '+salud' : ''}` : ''}`;
 
 if (process.env.LISTAR) { P.forEach(p => console.log(desc(p))); process.exit(0); } // LISTAR=1: solo la lista de personas
 const EQ = { gym: 'EQUIP_GYM', casa: "['pc','est']", mancuernas: "['pc','est','man','ban','bnd','bici']", parque: "['pc','est','dom','par','barra_paralelas']" };
 
 for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i <= HASTA)) {
+  // 1.14 (Eddy, 11 dic): tipo de usuario. «simple» solo usa lo básico y casi no explora; «promedio», lo normal;
+  // «avanzado» lo recorre todo con frecuencia y toca muchos más botones. Sale de la semilla, así cambia con ella.
+  p.nivelUso = ['simple', 'promedio', 'promedio', 'avanzado'][hashTxt(`uso|${process.env.SEMILLA || 0}|${p.i}`) % 4];
   const t0 = Date.now(), r = rng(7000 + p.i + SEM * 100003);
   const f = { errores: new Set(), raros: new Set(), ciencia: new Set(), identidad: new Set(), datos: new Set(), numeros: new Set(), reglas: new Set(), cuenta: {}, oraculo: 0, lento: {}, reaperturas: 0, toques: 0 };
   const borrados = new Set();
@@ -533,13 +536,15 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
       }
       // cada 2 semanas: todas las pantallas, la guía, el estado y botones al azar; cada 90 días, mucho más
       a.w.__T = b0 + 15 * H;
-      const G = process.env.RAPIDO && dia >= +process.env.RAPIDO ? 63 : (+process.env.GIRA || 21), gira = dia % G === G - 1, grande = dia % 120 === 119 || dia === DIAS - 1;
+      const G0 = p.nivelUso === 'simple' ? 45 : p.nivelUso === 'avanzado' ? 7 : 21;
+      const G = process.env.RAPIDO && dia >= +process.env.RAPIDO ? Math.max(G0, 63) : (+process.env.GIRA || G0), gira = dia % G === G - 1, grande = dia % (p.nivelUso === 'avanzado' ? 60 : 120) === (p.nivelUso === 'avanzado' ? 59 : 119) || dia === DIAS - 1;
+      const TOQ = grande ? (p.nivelUso === 'avanzado' ? 25 : 14) : (p.nivelUso === 'avanzado' ? 8 : p.nivelUso === 'simple' ? 2 : 3);
       if (gira || grande) {
         for (const t of ['rutinas', 'explorar', 'nutricion', 'ayuno', 'mipandaria', 'historial', 'ajustes']) {
           limpiar(); const t1 = Date.now(); a.ev(`A.tab('${t}')`); const ms = Date.now() - t1;
           (f.lento[t] = f.lento[t] || []).push([dia, ms]); a.avanzar(150); raro(t);
           if (t === 'nutricion' && a.ev(`habitos()`)) { const k = a.ev(`(()=>{ const t=(document.querySelector('#view')||{}).textContent||''; const m=t.match(/\\d[\\d.,]*\\s*kcal/i); return m?t.slice(Math.max(0,m.index-40),m.index+20).replace(/\\s+/g,' '):''; })()`); if (k) f.ciencia.add(`modo hábitos y aun así muestra calorías: «${k}»`);  (f.cuenta.habitos = f.cuenta.habitos || []).push(dia); }
-          for (let k = 0; k < (grande ? 14 : 3); k++) {
+          for (let k = 0; k < TOQ; k++) {
             const bs = [...a.w.document.querySelectorAll('#view [data-a], #layers .layer:last-child [data-a], #modals [data-a]')].filter(x => !BLOQ.test(x.dataset.a) && !/embarazo/.test(x.dataset.v || '')); // auditoría 3: un toque al azar desmarcaba el embarazo y la simulación seguía creyéndola embarazada
             if (!bs.length) break; const bt = bs[Math.floor(r() * bs.length)]; const n0 = a.errores.length;
             try { bt.click(); } catch (e) { f.errores.add(`${t} › ${bt.dataset.a}: ${String(e).slice(0, 160)}`); }

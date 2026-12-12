@@ -56,6 +56,10 @@ for (const modo of ['update', 'keep']){
   ok('números con formato: sin idioma sigue usando el del sistema', w.eval(`(1234.5).toLocaleString()`) === (1234.5).toLocaleString());
   ok('números con formato: fmtNum da el texto de siempre', w.eval(`fmtNum(1234.567)`) === (1234.57).toLocaleString(w.eval('NLOC()'), {maximumFractionDigits: 2}), w.eval(`fmtNum(1234.567)`)); }
 
+// Alérgenos corregidos (encontrados por el chat de Mi despensa): la salsa inglesa lleva anchoas; la crema de avellanas, soja
+{ const fl = id => w.eval(`(ALIM['${id}']||{}).fl||''`);
+  ok('alimentos: la salsa inglesa lleva pescado y no es vegetariana', /P/.test(fl('06971')) && /A/.test(fl('06971')), fl('06971'));
+  ok('alimentos: la crema de avellanas lleva soja', /S/.test(fl('19125')), fl('19125')); }
 ok('sin errores', !errs.length, errs.join(' | '));
 console.log(res.join('\n'));
 console.log(fallos ? `\n✗ ${fallos} fallos` : '\n✓ Todo correcto');

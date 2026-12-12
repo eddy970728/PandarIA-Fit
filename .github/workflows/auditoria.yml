@@ -81,15 +81,16 @@ jobs:
       - id: g
         run: |
           case "$PERSONAS" in ''|*[!0-9]*) echo "personas no válido: $PERSONAS"; exit 1;; esac
-          if [ "$PERSONAS" -lt 1 ] || [ "$PERSONAS" -gt 765 ]; then echo "personas: entre 1 y 765 (256 máquinas de 3)"; exit 1; fi
-          echo "grupos=$(node -e 'const n=+process.argv[1], g=[]; for (let i=0;i<n;i+=3) g.push([i,i+1,i+2].filter(x=>x<n).join(" ")); console.log(JSON.stringify(g))' "$PERSONAS")" >> "$GITHUB_OUTPUT"
-          echo "$PERSONAS personas en $(( (PERSONAS+2)/3 )) máquinas"
+          if [ "$PERSONAS" -lt 1 ] || [ "$PERSONAS" -gt 1024 ]; then echo "personas: entre 1 y 1024 (hasta 256 máquinas)"; exit 1; fi
+          # 1.14 (Eddy, 11 dic): hasta 1024 personas. GitHub admite 256 máquinas por tanda: 3 personas por máquina hasta 768, 4 desde ahí
+          echo "grupos=$(node -e 'const n=+process.argv[1], k=Math.max(3,Math.ceil(n/256)), g=[]; for (let i=0;i<n;i+=k) g.push(Array.from({length:k},(_,j)=>i+j).filter(x=>x<n).join(" ")); console.log(JSON.stringify(g))' "$PERSONAS")" >> "$GITHUB_OUTPUT"
+          echo "$PERSONAS personas"
 
   simulacion300:
     if: github.event.inputs.combos == '1'
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       matrix:
