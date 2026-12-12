@@ -1492,7 +1492,7 @@
       if (r){ try{ pushWidgets(true); svcSync(true); }catch(e){} }
       let w = null; try{ const PFW = P('PFWatch'); if (PFW) w = await PFW.estado(); }catch(e){}
       const b = r ? fila(true, tx('La app habla con los widgets', 'The app talks to the widgets', {pt: 'O app fala com os widgets'}), 'iOS ' + (r.ios || '')) +
-          fila(r.guardar === 0 && r.leer, tx('Guardar datos para los widgets', 'Save data for the widgets', {pt: 'Salvar dados para os widgets'}), r.guardar === 0 ? '' : tx('Código de iOS ', 'iOS code ', {pt: 'Código do iOS '}) + r.guardar) +
+          fila(r.guardar === 0 && r.leer, tx('Guardar datos para los widgets', 'Save data for the widgets', {pt: 'Salvar dados para os widgets'}), r.guardar === 0 || r.guardar == null ? '' : tx('Código de iOS ', 'iOS code ', {pt: 'Código do iOS '}) + r.guardar) +
           fila(!!r.widgets, tx('Datos de hoy guardados', 'Today’s data saved', {pt: 'Dados de hoje salvos'}), r.datos ? r.datos + ' bytes' : '') +
           fila(!!r.vivoPermitido, tx('Actividades en vivo permitidas', 'Live Activities allowed', {pt: 'Atividades ao Vivo permitidas'}), (r.vivoEntreno || 0) + ' ' + tx('de entreno', 'workout', {pt: 'de treino'}) + ' · ' + (r.vivoAyuno || 0) + ' ' + tx('de ayuno', 'fasting', {pt: 'de jejum'}) + (r.vivoError ? ' · ' + r.vivoError : ''))
         : fila(false, tx('La app no habla con los widgets', 'The app can’t talk to the widgets', {pt: 'O app não fala com os widgets'}), err);

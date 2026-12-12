@@ -7752,7 +7752,10 @@ A.wkMenu=u=>{
       save(); refreshTop(); }},
     {icon:'timer',label:`Descanso de todas las series (${fmtTime(it.rest)})`,fn:()=>A.wkRestEdit(u)},
     {icon:'list',label:'Descansos por serie',fn:()=>sheet('Descansos por serie',restPresetItems(it,()=>{ syncRoutineRest(it); save(); refreshTop(); }))},
-    {icon:'swap',label:'Reemplazar ejercicio',fn:()=>openLayer('picker',{mode:'replace',from:it.exId,q:'',m:'',mine:true,onPick:id=>{ gustoCambio(it.exId,id);
+    {icon:'swap',label:'Reemplazar ejercicio',fn:()=>openLayer('picker',{mode:'replace',from:it.exId,q:'',m:'',mine:true,onPick:id=>{
+      // 1.14 (auditoría de 1000): si el entreno terminó o se descartó con el buscador abierto, no hay nada que reemplazar
+      if (!S.active || !S.active.items.includes(it)) return;
+      gustoCambio(it.exId,id);
       const r=findR(S.active.routineId)||{pandaria:true}; const nb=buildItem(id,r.goal||'musculo',userLevel());
       nb.sets=it.sets.filter(s=>s.t!=='c').map(()=>Object.assign({},nb.sets[0])); if(!nb.sets.length) nb.sets=[buildItem(id,'musculo',1).sets[0]];
       const na=activeItemFrom(nb,r); na.uid=it.uid; na.rest=it.rest; na.superset=it.superset; na.sticky='';

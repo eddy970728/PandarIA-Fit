@@ -32,3 +32,5 @@ Xbox Series X\|S
 nativo:widget \[palabra: (movilidad|contenido)\]
 # 1.14 · Liga enorme con una media semanal muy baja: la app ya no enseña el número, dice «más del doble de tu media»
 auditoría: Liga \d+ % \(semana con media muy baja\)
+# 1.14 · Diagnóstico de widgets en la simulación: no hay widgets de verdad (el complemento simulado no guarda nada), así que sale ❌ a propósito
+(widgets|Widgets)iOS ❌
