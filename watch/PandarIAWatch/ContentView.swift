@@ -328,7 +328,7 @@ struct RutinaView: View {
                         VStack(alignment: .leading, spacing: 0) {
                             Text(e.nombre).font(.system(size: 14, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.8)
                             Text(e.porTiempo ? "\(e.series.count) × \(textoTiempo(e.series.first?.reps ?? 0))"
-                                 : "\(e.series.count) × \(e.series.first?.reps ?? 0)" + ((e.series.first?.kg ?? 0) > 0 ? " · \(textoKg(e.series.first!.kg)) \(Unidad.peso)" : ""))
+                                 : "\(e.series.count) × \(e.series.first?.reps ?? 0)" + ((e.series.first?.kg ?? 0) > 0 ? " · \(textoKg(e.series.first!.kg, lb: e.enLb)) \(e.unidad)" : ""))
                                 .font(.system(size: 11)).foregroundStyle(Color.pfGris)
                         }
                     }

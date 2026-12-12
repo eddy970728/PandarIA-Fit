@@ -3,7 +3,7 @@ import Foundation
 // Lo que llega del iPhone (www/watch.js): datos del día y entreno en vivo
 struct DatosIPhone: Decodable {
     struct R: Decodable { let id: String; let nombre: String; let minutos: Int; let ultima: String; let ejercicios: [E] }
-    struct E: Decodable { let id: String; let ex: String; let nombre: String; let series: [S]; let descanso: Int; let porTiempo: Bool }
+    struct E: Decodable { let id: String; let ex: String; let nombre: String; let series: [S]; let descanso: Int; let porTiempo: Bool; let lb: Bool? }
     struct S: Decodable { let kg: Double; let reps: Int }
     struct Res: Decodable {
         let kcalQuedan: Int?; let kcalHoy: Int?; let agua: Int; let aguaObjetivo: Int; let ayunoInicio: Double?; let ayunoHoras: Int?
@@ -153,7 +153,7 @@ struct NutriIPhone: Codable, Equatable {
 }
 
 struct VivoIPhone: Decodable {
-    struct E: Decodable { let id: String; let ex: String; let nombre: String; let descanso: Int; let porTiempo: Bool; let series: [S] }
+    struct E: Decodable { let id: String; let ex: String; let nombre: String; let descanso: Int; let porTiempo: Bool; let series: [S]; let lb: Bool? }
     struct S: Decodable { let i: Int; let kg: Double; let reps: Int; let hecha: Bool; let calent: Bool?; let d: Int? }
     struct D: Decodable { let fin: Double; let total: Int }
     let rid: String?
@@ -196,7 +196,7 @@ struct FasesIPhone: Decodable, Equatable {
 extension DatosIPhone.R {
     var rutina: Rutina {
         Rutina(id: id, nombre: nombre, minutos: minutos, ultima: ultima, ejercicios: ejercicios.map {
-            Ejercicio(id: $0.id, ex: $0.ex, nombre: $0.nombre, series: $0.series.map { Serie(kg: $0.kg, reps: $0.reps) }, descanso: $0.descanso, porTiempo: $0.porTiempo)
+            Ejercicio(id: $0.id, ex: $0.ex, nombre: $0.nombre, series: $0.series.map { Serie(kg: $0.kg, reps: $0.reps) }, descanso: $0.descanso, porTiempo: $0.porTiempo, lb: $0.lb)
         })
     }
 }

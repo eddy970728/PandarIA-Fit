@@ -1,6 +1,7 @@
 Qué probar en la 1.14
 1. Widgets: mantén pulsada la pantalla de inicio › Editar › Añadir widget › PandarIA Fit. Pon Hoy toca, Agua, Ayuno, Racha y Mi PandarIA (pequeño y mediano) y comprueba que los datos coinciden con la app.
 2. Botones sin abrir la app: toca «+250 ml» en Agua y «Empezar» en Ayuno (sin ayuno en marcha). El widget cambia al momento; al abrir la app, el agua y el ayuno tienen que estar apuntados una sola vez.
+16. Descanso con la pantalla bloqueada: se lee el ejercicio entero y, al llegar a 0:00, la actividad pasa sola a la serie siguiente.
 3. Premium: con Premium, añade Mi PandarIA completo (también el grande), Agua Pro, Ayuno Pro, Historial y Mi día. Sin Premium tienen que verse con candado y llevar a los planes.
 4. Pantalla bloqueada: personaliza la pantalla bloqueada y añade Racha, Hoy toca, Agua, Ayuno y Mi liga.
 5. Entreno en vivo: empieza una rutina y bloquea el teléfono. Marca una serie: tiene que salir el descanso en cuenta atrás con «Hecha», «+30 s» y «Saltar» (iOS 17 o más). Con Dynamic Island, mira la isla y mantenla pulsada. Al terminar el entreno, la actividad tiene que desaparecer.
@@ -13,4 +14,5 @@ Qué probar en la 1.14
 12. Terminar › Descartar: tiene que volver a Rutinas, sin pantalla vacía.
 13. Modo viaje: marca «Estoy de viaje: hacerla sin equipo», haz la rutina y termina: solo sale «Guardar entreno» y tu rutina de gym queda igual.
 14. Fluidez: desplázate por la lista del entreno y cambia de pestaña: sin tirones.
+15. Libras en un ejercicio (con la app en kilos): la actividad en vivo y el reloj muestran lb. El botón dice «✓ Hecha» una sola vez.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

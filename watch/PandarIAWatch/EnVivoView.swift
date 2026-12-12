@@ -137,7 +137,7 @@ struct SeriesEjercicioView: View {
 
 func valorSerie(_ x: Ejercicio, _ s: Serie) -> String {
     if x.porTiempo { return textoTiempo(s.reps) }
-    return (s.kg > 0 ? "\(textoKg(s.kg)) \(Unidad.peso) × " : "") + "\(s.reps) " + L("reps", "reps", "reps")
+    return (s.kg > 0 ? "\(textoKg(s.kg, lb: x.enLb)) \(x.unidad) × " : "") + "\(s.reps) " + L("reps", "reps", "reps")
 }
 
 struct EjercicioView: View {
@@ -197,14 +197,14 @@ struct SerieView: View {
                     caja(textoTiempo(s.reps), e.premium && foco && !aod ? L("corona", "crown", "coroa") : L("tiempo", "time", "tempo"), activa: e.premium && foco, tamano: grande)
                         .onTapGesture { elegir(.reps) }
                 } else {
-                    if s.kg > 0 || e.premium { caja(textoKg(s.kg), e.premium && foco && !aod && campo == .kg ? L("corona", "crown", "coroa") : Unidad.peso, activa: e.premium && foco && campo == .kg, tamano: grande).onTapGesture { elegir(.kg) } }
+                    if s.kg > 0 || e.premium { caja(textoKg(s.kg, lb: x.enLb), e.premium && foco && !aod && campo == .kg ? L("corona", "crown", "coroa") : x.unidad, activa: e.premium && foco && campo == .kg, tamano: grande).onTapGesture { elegir(.kg) } }
                     caja("\(s.reps)", e.premium && foco && !aod && campo == .reps ? L("corona", "crown", "coroa") : "reps", activa: e.premium && foco && campo == .reps, tamano: grande).onTapGesture { elegir(.reps) }
                 }
             }
             .focusable(e.premium)
             .focused($foco)
             .digitalCrownRotation(campo == .kg && !x.porTiempo ? e.kg : e.reps, from: 0, through: campo == .kg && !x.porTiempo ? 500 : (x.porTiempo ? 3600 : 100),
-                                  by: campo == .kg && !x.porTiempo ? Unidad.pasoKg : (x.porTiempo ? 5 : 1), sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true)
+                                  by: campo == .kg && !x.porTiempo ? Unidad.paso(x) : (x.porTiempo ? 5 : 1), sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true)
             Spacer(minLength: 0)
             if x.porTiempo {
                 HStack(spacing: 6) {
@@ -369,12 +369,12 @@ struct CorregirSerieView: View {
         VStack(spacing: 6) {
             Text(L("Serie", "Set", "Série") + " \(i + 1)").font(.headline)
             HStack(spacing: 6) {
-                if !x.porTiempo { valor(textoKg(kg), Unidad.peso, enKg).onTapGesture { enKg = true } }
+                if !x.porTiempo { valor(textoKg(kg, lb: x.enLb), x.unidad, enKg).onTapGesture { enKg = true } }
                 valor(x.porTiempo ? textoTiempo(Int(reps)) : "\(Int(reps))", x.porTiempo ? L("tiempo", "time", "tempo") : "reps", !enKg || x.porTiempo).onTapGesture { enKg = false }
             }
             .focusable()
             .digitalCrownRotation(enKg && !x.porTiempo ? $kg : $reps, from: 0, through: enKg && !x.porTiempo ? 500 : (x.porTiempo ? 3600 : 100),
-                                  by: enKg && !x.porTiempo ? Unidad.pasoKg : (x.porTiempo ? 5 : 1), sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true)
+                                  by: enKg && !x.porTiempo ? Unidad.paso(x) : (x.porTiempo ? 5 : 1), sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true)
             Button(L("Guardar", "Save", "Salvar")) {
                 e.corregir(ej: k, i, kg: kg, reps: Int(reps))
                 cerrar()

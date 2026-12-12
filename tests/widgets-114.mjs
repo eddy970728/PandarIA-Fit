@@ -105,6 +105,11 @@ for (const plat of ['ios', 'android']){
     ok('iPhone: tocar la actividad en vivo no pregunta si descartar el entreno', w.eval(`MODALS.length`) === 0, w.eval(`(document.getElementById('modals')||{}).textContent||''`).slice(0, 120));
     ok('iPhone: tocar la actividad en vivo sigue con el mismo entreno', w.eval(`JSON.stringify([S.active&&S.active.routineId, S.active&&S.active.start])`) === antes);
     ok('iPhone: tocar la actividad en vivo deja una sola pantalla de entreno', w.eval(`LAYERS.filter(l=>l.t==='workout').length`) === 1, w.eval(`JSON.stringify(LAYERS.map(l=>l.t))`)); }
+  // 1.14 (prueba de Eddy): un ejercicio en libras con la app en kilos: la actividad muestra libras (antes «45,36 kg» con 100 lb)
+  { w.eval(`(()=>{ const m=S.settings.exUnit=S.settings.exUnit||{}; S.active.items.forEach(it=>{ const ex=getEx(it.exId); if (ex.mode==='t') it.sets.forEach(x=>{ x.done=true; }); if (ex.mode!=='t'){ m[exUnitKey(it.exId)]='lb'; it.sets.forEach(x=>{ if(!x.done){ x.kg=45.359; x.reps=8; } }); } }); save(); refreshTop(); })()`);
+    R.oyentes.nativeAction && R.oyentes.nativeAction({action: 'nada'}); await espera(1500);
+    const vv = R.vivo[R.vivo.length - 1] || {}, vl = JSON.stringify([vv.next, vv.vivo, vv.rest]);
+    ok('iPhone: la actividad en vivo usa las libras del ejercicio', /100 lb ×/.test(vl) && !/45[,.]36 kg/.test(vl), vl.slice(0, 300)); }
   w.eval(`S.active=null; save();`); await espera(1500);
   const v4 = R.vivo[R.vivo.length - 1] || {};
   ok('iPhone: al terminar el entreno, la actividad en vivo se cierra', v4.mode === 'none', JSON.stringify(v4).slice(0, 100));

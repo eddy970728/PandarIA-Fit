@@ -745,7 +745,7 @@ final class Tienda: ObservableObject {
         var rutina = Rutina(id: rid, nombre: v.nombre ?? "", minutos: 0, ultima: "", ejercicios: ejs.map { e in
             Ejercicio(id: e.id, ex: e.ex, nombre: e.nombre,
                       series: e.series.map { Serie(kg: $0.kg, reps: $0.reps, hecha: $0.hecha, i: $0.i, calent: $0.calent ?? false, d: $0.d) },
-                      descanso: e.descanso, porTiempo: e.porTiempo)
+                      descanso: e.descanso, porTiempo: e.porTiempo, lb: e.lb)
         })
         // Un entreno que el reloj lleva solo (sin iPhone) no se pisa con lo que mande el iPhone… salvo que sea el mismo:
         // 1.13.2 (Eddy, 10 dic) · si se empezó en el reloj con la app del iPhone cerrada, el iPhone puede contestar tarde al

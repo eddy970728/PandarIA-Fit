@@ -332,10 +332,11 @@ enum Unidad {
     static var peso: String { lb ? "lb" : "kg" }
     // paso de la corona para el peso, en kg: 0,5 kg o 2,5 lb
     static var pasoKg: Double { lb ? 2.5 / 2.20462 : 0.5 }
+    static func paso(_ x: Ejercicio) -> Double { x.enLb ? 2.5 / 2.20462 : 0.5 }
 }
 
-func textoKg(_ kg: Double) -> String {
-    let v = Unidad.lb ? (kg * 2.20462 * 10).rounded() / 10 : kg
+func textoKg(_ kg: Double, lb: Bool? = nil) -> String {
+    let v = (lb ?? Unidad.lb) ? (kg * 2.20462 * 10).rounded() / 10 : kg
     let t = v.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(v)) : String(format: "%.1f", v)
     return t.replacingOccurrences(of: ".", with: sepDecimal)
 }

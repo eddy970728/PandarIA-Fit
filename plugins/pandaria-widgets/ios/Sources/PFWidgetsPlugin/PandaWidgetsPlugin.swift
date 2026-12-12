@@ -90,7 +90,7 @@ enum PFVivoGestor {
             let seg = num(vivo["seg"]), sig = vivo["sig"] as? String ?? ""
             if seg > 0 {
                 e.tipo = "descanso"; e.linea1 = vivo["titulo"] as? String ?? (e.t["rest"] ?? "Descanso"); e.linea2 = sig
-                e.fin = ahora + seg; e.total = seg; e.botonSerie = false
+                e.fin = ahora + seg; e.total = seg; e.botonSerie = (vivo["boton"] as? Bool) ?? !sig.isEmpty
             } else if !sig.isEmpty { e.linea1 = sig; e.botonSerie = (vivo["boton"] as? Bool) ?? true }
             else { e.linea1 = e.t["ongoing"] ?? ""; e.linea2 = ""; e.botonSerie = false }
         case "plus30" where e.tipo == "descanso":
@@ -101,10 +101,13 @@ enum PFVivoGestor {
             e.linea1 = sig.isEmpty ? (e.t["ongoing"] ?? "") : sig; e.linea2 = sig.isEmpty ? "" : (vivo["label"] as? String ?? e.t["next"] ?? ""); e.botonSerie = !sig.isEmpty && ((vivo["boton"] as? Bool) ?? true)
         default: return
         }
-        let c = ActivityContent(state: e, staleDate: nil)
+        let c = ActivityContent(state: e, staleDate: caduca(e))
         Task { await act.update(c) }
         #endif
     }
+    // 1.14 · el descanso «caduca» al acabar: la actividad pasa sola a la serie siguiente sin abrir la app
+    @available(iOS 16.2, *)
+    static func caduca(_ e: PFEntrenoAtributos.ContentState) -> Date? { e.tipo == "descanso" && e.fin > 0 ? Date(timeIntervalSince1970: e.fin) : nil }
     static func num(_ v: Any?) -> Double { (v as? NSNumber)?.doubleValue ?? (v as? Double) ?? 0 }
 
     static func entreno(_ st: [String: Any]) {
@@ -131,18 +134,20 @@ enum PFVivoGestor {
             estado = .init(tipo: "int", rutina: titulo, linea1: f["label"] as? String ?? "", linea2: f["sub"] as? String ?? "", inicio: num(iv["id"]) / 1000,
                            fin: pausa ? 0 : ini + dur, total: dur, pausa: pausa, botonSerie: false, t: t)
         } else {
-            let rest = st["rest"] as? [String: Any], next = st["next"] as? [String: Any]
+            let rest = st["rest"] as? [String: Any], next = st["next"] as? [String: Any], vv = st["vivo"] as? [String: Any] ?? [:]
             let ahora = Date().timeIntervalSince1970
+            let sigD = next?["text"] as? String ?? (vv["sig"] as? String ?? "")
             if let rest, num(rest["end"]) / 1000 > ahora {
                 let kind = rest["kind"] as? String ?? "rest"
-                estado = .init(tipo: kind == "set" ? "tiempo" : "descanso", rutina: titulo, linea1: rest["title"] as? String ?? "", linea2: next?["text"] as? String ?? "",
-                               inicio: num(st["startedAt"]) / 1000, fin: num(rest["end"]) / 1000, total: num(rest["total"]), pausa: false, botonSerie: false, t: t)
+                estado = .init(tipo: kind == "set" ? "tiempo" : "descanso", rutina: titulo, linea1: rest["title"] as? String ?? "", linea2: kind == "set" ? (next?["text"] as? String ?? "") : sigD,
+                               inicio: num(st["startedAt"]) / 1000, fin: num(rest["end"]) / 1000, total: num(rest["total"]), pausa: false,
+                               botonSerie: kind != "set" && !sigD.isEmpty && ((vv["boton"] as? Bool) ?? true), t: t)
             } else {
                 estado = .init(tipo: "serie", rutina: titulo, linea1: next?["text"] as? String ?? t["ongoing"]!, linea2: next != nil ? (next?["label"] as? String ?? "") : "",
                                inicio: num(st["startedAt"]) / 1000, fin: 0, total: 0, pausa: false, botonSerie: next != nil, t: t)
             }
         }
-        let contenido = ActivityContent(state: estado, staleDate: nil)
+        let contenido = ActivityContent(state: estado, staleDate: caduca(estado))
         if let a = actuales.first {
             Task { await a.update(contenido) }
             for b in actuales.dropFirst() { Task { await b.end(nil, dismissalPolicy: .immediate) } }

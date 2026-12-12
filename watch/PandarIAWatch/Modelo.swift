@@ -18,6 +18,9 @@ struct Ejercicio: Identifiable, Codable, Equatable {
     var series: [Serie]
     var descanso: Int          // segundos
     var porTiempo = false      // p. ej. movilidad 5 min
+    var lb: Bool? = nil        // 1.14 · unidad de este ejercicio en el iPhone (nil: la general)
+    var enLb: Bool { lb ?? Unidad.lb }
+    var unidad: String { enLb ? "lb" : "kg" }
 }
 
 struct Rutina: Identifiable, Codable, Equatable {

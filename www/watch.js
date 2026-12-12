@@ -31,6 +31,8 @@
   const T = (es, en, pt) => (typeof tx === 'function' ? tx(es, en, {pt}) : es);
 
   /* ---------- Lo que se manda al reloj ---------- */
+  // 1.14 · cada ejercicio lleva su unidad (kg o lb): se puede elegir libras solo en un ejercicio
+  const lbDe = it => { try{ return typeof exUnit === 'function' ? exUnit(it.exId) === 'lb' : (S.settings.unit === 'lb'); }catch(e){ return false; } };
   function seriesDe(r, it){
     const ex = getEx(it.exId) || {}, porTiempo = ex.mode === 't';
     return (it.sets || []).filter(s => s.t !== 'c').map((s, i) => { let g = {}; try{ g = suggestSet(r, it, i) || {}; }catch(e){}
@@ -41,7 +43,7 @@
   function rutinaReloj(r){
     return {id: r.id, nombre: trS(r.name), minutos: (typeof routineMinutes === 'function' ? routineMinutes(r) : 45) || 45, ultima: ultimaVez(r),
       ejercicios: r.items.filter(it => getEx(it.exId)).map(it => { const ex = getEx(it.exId);
-        return {id: it.uid || it.exId, ex: ex.custom && ex.like ? ex.like : (ex.base || ex.id), nombre: trS(ex.n), series: seriesDe(r, it), descanso: +it.rest || 60, porTiempo: ex.mode === 't'}; })};
+        return {id: it.uid || it.exId, ex: ex.custom && ex.like ? ex.like : (ex.base || ex.id), nombre: trS(ex.n), series: seriesDe(r, it), descanso: +it.rest || 60, porTiempo: ex.mode === 't', lb: lbDe(it)}; })};
   }
   function resumen(){
     const o = {agua: 0, aguaObjetivo: 8, puntos: 0, puntosObjetivo: 150, racha: 0};
@@ -337,7 +339,7 @@
     const a = S.active; if (!a) return null;
     return {fases: fasesGui(), rid: a.routineId, nombre: trS(a.name), inicio: a.start / 1000,
       ejercicios: a.items.filter(it => getEx(it.exId)).map(it => { const ex = getEx(it.exId), t = ex.mode === 't';
-        return {id: it.uid, ex: ex.custom && ex.like ? ex.like : (ex.base || ex.id), nombre: trS(ex.n), descanso: +it.rest || 60, porTiempo: t,
+        return {id: it.uid, ex: ex.custom && ex.like ? ex.like : (ex.base || ex.id), nombre: trS(ex.n), descanso: +it.rest || 60, porTiempo: t, lb: lbDe(it),
           series: it.sets.map((s, i) => ({i, kg: +(s.kg ?? s.sk ?? s.tk ?? 0) || 0, reps: t ? (+(s.time ?? s.st ?? s.tt ?? 0) || 0) : (+(s.reps ?? s.sr ?? s.tr ?? 0) || 0), hecha: !!s.done, calent: s.t === 'c', d: descansoTras(a, it, i)}))}; }),
       descanso: a.rest && a.rest.end > Date.now() ? {fin: a.rest.end / 1000, total: a.rest.total} : null};
   }

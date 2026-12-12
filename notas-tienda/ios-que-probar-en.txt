@@ -1,6 +1,7 @@
 What to test in 1.14
 1. Widgets: touch and hold the Home Screen › Edit › Add Widget › PandarIA Fit. Add Up today, Water, Fasting, Streak and Mi PandarIA (small and medium) and check the data matches the app.
 2. Buttons without opening the app: tap “+250 ml” in Water and “Start” in Fasting (with no fast running). The widget changes at once; when you open the app, the water and the fast must be logged only once.
+16. Rest with the screen locked: the full exercise name shows and, at 0:00, the Live Activity moves to the next set by itself.
 3. Premium: with Premium, add Mi PandarIA full (also large), Water Pro, Fasting Pro, History and My day. Without Premium they must show a lock and open the plans.
 4. Lock Screen: customize the Lock Screen and add Streak, Up today, Water, Fasting and My league.
 5. Live workout: start a routine and lock the phone. Mark a set: the rest countdown must appear with “Done”, “+30 s” and “Skip” (iOS 17 or later). With Dynamic Island, look at the island and touch and hold it. When the workout ends, the activity must disappear.
@@ -13,4 +14,5 @@ What to test in 1.14
 12. Finish › Discard: it must go back to Routines, with no empty screen.
 13. Travel mode: choose “Travelling: do it without equipment”, do the routine and finish: only “Save workout” appears and your gym routine stays the same.
 14. Smoothness: scroll the workout list and switch tabs: no stutters.
+15. Pounds on one exercise (with the app in kilograms): the Live Activity and the watch show lb. The button shows “✓ Done” only once.
 If something fails, take a screenshot and send it with “Contact the creator”.

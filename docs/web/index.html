@@ -6339,8 +6339,14 @@ function progBack(){ try{ history.back(); }catch(e){} }
 function openLayer(t,p){
   // 1.14: el entreno es una sola pantalla. Si ya está abierta (por ejemplo, al tocar la actividad en vivo o la notificación),
   // se vuelve a ella en lugar de abrir otra encima: dos copias dejaban, al descartar, una pantalla «No hay entreno en curso».
+  capLog(t);
   if (t==='workout'){ const i=LAYERS.findIndex(l=>l.t==='workout'); if (i>=0){ cerrarHasta(i+1); renderLayers(); return; } }
   LAYERS.push({t,p:p||{}}); pushNav(); renderLayers(); }
+// 1.14 · diagnóstico (Ajustes › Widgets y actividades en vivo): las últimas pantallas abiertas y desde dónde, para encontrar
+// copias del entreno que solo pasan en el iPhone de verdad
+const CAPLOG=[]; function capLog(t){ try{ const st=String((new Error()).stack||'').split('\n').map(x=>x.trim().split('@')[0].replace(/^at /,'').split(' ')[0]).filter(x=>x&&!/^(capLog|openLayer|Error)$/.test(x)).slice(0,4).join('<');
+  CAPLOG.push({t,at:Date.now(),de:st,n:LAYERS.length,h:document.hidden?1:0}); if (CAPLOG.length>12) CAPLOG.shift(); }catch(e){} }
+window.pfCapLog=()=>CAPLOG;
 // Cierra capas hasta dejar n. Con tope y sin bucle infinito: si una capa no se deja cerrar (pide confirmación), para ahí.
 // (auditoría de 1000, 12 dic: un bucle sin tope agotó la memoria de una persona simulada)
 function cerrarHasta(n){ for (let k=0; k<50 && LAYERS.length>n; k++){ const antes=LAYERS.length; closeLayer(); if (LAYERS.length>=antes) break; } }
@@ -6424,6 +6430,8 @@ function renderMini(){
 function renderLayers(){
   const box=$('#layers');
   // 1.13 · las pantallas que se cierran salen deslizándose (antes desaparecían de golpe)
+  // 1.14 · nunca dos pantallas de entreno: si por cualquier camino quedara una copia, se quita (la de arriba)
+  for (let g=0, i0=LAYERS.findIndex(l=>l.t==='workout'); i0>=0 && g<5; g++){ const j=LAYERS.findIndex((l,k)=>k>i0&&l.t==='workout'); if (j<0) break; LAYERS.splice(j,1); capLog('copia-quitada'); }
   for (let g=0; box.children.length>LAYERS.length && g<50; g++){ const el=box.lastElementChild; salirAnim(el,'layer'); if (el && el.parentNode===box) el.remove(); }
   document.body.classList.toggle('in-layer', LAYERS.length>0);
   LAYERS.forEach((l,i)=>{

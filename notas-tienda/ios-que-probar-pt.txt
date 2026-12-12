@@ -1,6 +1,7 @@
 O que testar na 1.14
 1. Widgets: toque e segure a Tela de Início › Editar › Adicionar widget › PandarIA Fit. Coloque Hoje, Água, Jejum, Sequência e Mi PandarIA (pequeno e médio) e confira se os dados batem com o app.
 2. Botões sem abrir o app: toque em “+250 ml” em Água e em “Começar” em Jejum (sem jejum em andamento). O widget muda na hora; ao abrir o app, a água e o jejum devem estar registrados uma vez só.
+16. Descanso com a tela bloqueada: o nome do exercício aparece inteiro e, ao chegar a 0:00, a Atividade ao Vivo passa sozinha para a próxima série.
 3. Premium: com Premium, adicione Mi PandarIA completo (também o grande), Água Pro, Jejum Pro, Histórico e Meu dia. Sem Premium devem aparecer com cadeado e levar aos planos.
 4. Tela Bloqueada: personalize a Tela Bloqueada e adicione Sequência, Hoje, Água, Jejum e Minha liga.
 5. Treino ao vivo: comece uma rotina e bloqueie o telefone. Marque uma série: deve aparecer o descanso em contagem regressiva com “Feita”, “+30 s” e “Pular” (iOS 17 ou mais). Com Dynamic Island, olhe a ilha e toque e segure. Ao terminar o treino, a atividade deve sumir.
@@ -13,4 +14,5 @@ O que testar na 1.14
 12. Terminar › Descartar: deve voltar a Rotinas, sem tela vazia.
 13. Modo viagem: marque «Estou viajando: fazer sem equipamento», faça a rotina e termine: só aparece «Salvar treino» e sua rotina da academia continua igual.
 14. Fluidez: role a lista do treino e troque de aba: sem travadas.
+15. Libras em um exercício (com o app em quilos): a Atividade ao Vivo e o relógio mostram lb. O botão mostra «✓ Feita» uma vez só.
 Se algo falhar, faça uma captura e envie em “Fale com o criador”.

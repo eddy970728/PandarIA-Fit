@@ -740,7 +740,7 @@
   // 1.14 · texto de una serie («Press banca · 60 kg × 8») y su nombre («serie 2 de Press banca»), y la serie pendiente que va después de otra
   function serieTxt(it, i){ const ex = getEx(it.exId), s1 = it.sets[i] || {}, kg = s1.kg ?? s1.sk, reps = s1.reps ?? s1.sr;
     if (ex.mode === 't'){ const sec = s1.time ?? s1.st ?? s1.tt; return `${trN(ex.n)}${sec ? ' · ' + fmtTime(sec) : ''}`; }
-    return `${trN(ex.n)} · ${kg ? fmtNum(toUnit(kg)) + ' ' + S.settings.unit + ' × ' : ''}${reps || '?'}`; }
+    return `${trN(ex.n)} · ${kg ? fmtNum(toUnit(kg, it.exId)) + ' ' + exUnit(it.exId) + ' × ' : ''}${reps || '?'}`; }
   function serieNom(it, i){ const xn = LANG() !== 'es' ? trN(getEx(it.exId).n) : getEx(it.exId).n, wn = it.sets.slice(0, i + 1).filter(x => x.t !== 'c').length;
     return it.sets[i].t === 'c' ? tx(`calentamiento de ${xn}`, `${xn} warm-up`, {pt: `aquecimento de ${trS(xn)}`}) : tx(`serie ${wn} de ${xn}`, `set ${wn} of ${xn}`, {pt: `série ${wn} de ${trS(xn)}`}); }
   function pendienteTras(np){ let pasado = false;
@@ -1496,8 +1496,11 @@
           fila(!!r.widgets, tx('Datos de hoy guardados', 'Today’s data saved', {pt: 'Dados de hoje salvos'}), r.datos ? r.datos + ' bytes' : '') +
           fila(!!r.vivoPermitido, tx('Actividades en vivo permitidas', 'Live Activities allowed', {pt: 'Atividades ao Vivo permitidas'}), (r.vivoEntreno || 0) + ' ' + tx('de entreno', 'workout', {pt: 'de treino'}) + ' · ' + (r.vivoAyuno || 0) + ' ' + tx('de ayuno', 'fasting', {pt: 'de jejum'}) + (r.vivoError ? ' · ' + r.vivoError : ''))
         : fila(false, tx('La app no habla con los widgets', 'The app can’t talk to the widgets', {pt: 'O app não fala com os widgets'}), err);
+      let bc = ''; try{ const L = (window.pfCapLog && pfCapLog()) || [], ly = document.getElementById('layers');
+        bc = `<div class="xs mut" style="margin-top:8px;line-height:1.4;word-break:break-word"><b>${tx('Pantallas', 'Screens', {pt: 'Telas'})}:</b> ${esc(LAYERS.map(l => l.t).join(' › ') || '—')} (${ly ? ly.children.length : 0}) · h${history.length}<br>` +
+          L.slice(-8).map(x => `${new Date(x.at).toTimeString().slice(0, 8)} ${esc(x.t)} n${x.n}${x.h ? ' 💤' : ''} ${esc(x.de)}`).join('<br>') + '</div>'; }catch(e){}
       const bw = w && w.soportado ? fila(!!w.emparejado && !!w.instalada, 'Apple Watch', (w.emparejado ? tx('emparejado', 'paired', {pt: 'pareado'}) : tx('sin emparejar', 'not paired', {pt: 'não pareado'})) + ' · ' + (w.instalada ? tx('app instalada', 'app installed', {pt: 'app instalado'}) : tx('sin la app', 'app not installed', {pt: 'sem o app'})) + ' · ' + (w.alcanzable ? tx('al alcance', 'reachable', {pt: 'ao alcance'}) : tx('fuera de alcance', 'not reachable', {pt: 'fora de alcance'}))) : '';
-      openModal(`<div class="modal"><h3>${tx('Widgets y actividades en vivo', 'Widgets and Live Activities', {pt: 'Widgets e Atividades ao Vivo'})}</h3><p class="xs mut" style="line-height:1.45">${tx('Si algo sale con ❌, haz una captura y envíala con «Contacta al creador».', 'If anything shows ❌, take a screenshot and send it with “Contact the creator”.', {pt: 'Se algo aparecer com ❌, faça uma captura e envie em “Fale com o criador”.'})}</p>${b}${bw}<button class="btn pri wide" style="margin-top:12px" data-a="closeModal">OK</button></div>`, {center: true});
+      openModal(`<div class="modal"><h3>${tx('Widgets y actividades en vivo', 'Widgets and Live Activities', {pt: 'Widgets e Atividades ao Vivo'})}</h3><p class="xs mut" style="line-height:1.45">${tx('Si algo sale con ❌, haz una captura y envíala con «Contacta al creador».', 'If anything shows ❌, take a screenshot and send it with “Contact the creator”.', {pt: 'Se algo aparecer com ❌, faça uma captura e envie em “Fale com o criador”.'})}</p>${b}${bw}${bc}<button class="btn pri wide" style="margin-top:12px" data-a="closeModal">OK</button></div>`, {center: true});
     };
   }
 
