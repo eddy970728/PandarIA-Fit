@@ -1,0 +1,29 @@
+name: iPhone · publicar versión aprobada
+
+# 12 dic 2026 (Eddy): publica en la App Store una versión ya aprobada. Se lanza empujando a la rama publicar-ios.
+# El primer paso solo consulta; el segundo publica solo si el mensaje del commit contiene «[publicar]».
+on:
+  push:
+    branches: [publicar-ios]
+    paths: ['.github/workflows/ios-publicar.yml', 'scripts/publicar-ios.mjs', 'notas-tienda/publicar-ios.txt']
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version: 22 }
+      - name: Publicar
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          V=$(head -1 notas-tienda/publicar-ios.txt)
+          if printf '%s' "$MSG" | grep -q '\[publicar\]'; then node scripts/publicar-ios.mjs "$V" --publicar; else node scripts/publicar-ios.mjs "$V"; fi
