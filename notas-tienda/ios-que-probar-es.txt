@@ -8,4 +8,9 @@ Qué probar en la 1.14
 7. Controles (iOS 18): Centro de control › + › añade «Empezar entreno», «+1 vaso» y «Ayuno». Prueba también el botón de Acción.
 8. Siri: di «Añadir agua en PandarIA Fit» y «Empezar entreno en PandarIA Fit».
 9. Apple Watch: en la esfera, Entreno de hoy, Agua y Racha tienen que verse sin Premium. Con Premium, prueba Liga, Calorías y Semana. En watchOS 11, el descanso del iPhone tiene que salir en el Smart Stack.
+10. Toca la actividad en vivo fuera de los botones: tiene que abrir el entreno tal como estaba, sin preguntar nada ni cambiar de rutina.
+11. Con el Apple Watch, empieza varios entrenos desde el iPhone: en el reloj tiene que abrirse la app de PandarIA (con pulso y calorías), no solo la actividad.
+12. Terminar › Descartar: tiene que volver a Rutinas, sin pantalla vacía.
+13. Modo viaje: marca «Estoy de viaje: hacerla sin equipo», haz la rutina y termina: solo sale «Guardar entreno» y tu rutina de gym queda igual.
+14. Fluidez: desplázate por la lista del entreno y cambia de pestaña: sin tirones.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

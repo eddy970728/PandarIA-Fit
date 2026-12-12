@@ -8,4 +8,9 @@ What to test in 1.14
 7. Controls (iOS 18): Control Center › + › add “Start workout”, “+1 glass” and “Fast”. Also try the Action button.
 8. Siri: say “Add water in PandarIA Fit” and “Start workout in PandarIA Fit”.
 9. Apple Watch: on the watch face, Today’s workout, Water and Streak must show without Premium. With Premium, try League, Calories and Week. On watchOS 11, the iPhone rest timer must appear in the Smart Stack.
+10. Tap the live activity outside its buttons: it must open the workout as it was, without asking anything or switching routines.
+11. With Apple Watch, start several workouts from the iPhone: the PandarIA app must open on the watch (with heart rate and calories), not just the activity.
+12. Finish › Discard: it must go back to Routines, with no empty screen.
+13. Travel mode: choose “Travelling: do it without equipment”, do the routine and finish: only “Save workout” appears and your gym routine stays the same.
+14. Smoothness: scroll the workout list and switch tabs: no stutters.
 If something fails, take a screenshot and send it with “Contact the creator”.
