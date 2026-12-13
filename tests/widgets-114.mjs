@@ -16,7 +16,7 @@ async function app(plat, premium, pend = []){
   const dom = new JSDOM(html, {runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w){
     w.PF_REGION = 'UY'; w.HTMLCanvasElement.prototype.getContext = () => null; w.matchMedia = () => ({matches: false, addEventListener(){}, addListener(){}}); }});
   const w = dom.window; await espera(300);
-  const R = {datos: [], vivo: [], oyentes: {}, pend: pend.slice()};
+  const R = {datos: [], vivo: [], oyentes: {}, pend: pend.slice(), voz: [], tts: 0};
   const PW = {
     setWidgetData: async o => { R.datos.push(JSON.parse(o.json)); },
     consumeWidgetActions: async () => { const a = R.pend; R.pend = []; return {actions: a}; },
@@ -26,7 +26,11 @@ async function app(plat, premium, pend = []){
   };
   const nombre = plat === 'ios' ? 'PandaWidgets' : 'PandaNative';
   const plug = new Proxy({}, {get: (t, k) => k === 'then' ? undefined : (...a) => { if (k === 'addListener' && typeof a[1] === 'function') R.oyentes[a[0]] = a[1]; return Promise.resolve(k === 'addListener' ? {remove(){}} : {}); }});
-  w.Capacitor = {isNativePlatform: () => true, getPlatform: () => plat, Plugins: new Proxy({}, {get: (t, k) => k === nombre ? PW : plug}), registerPlugin: k => k === nombre ? PW : plug};
+  // 1.14 · voz: la de la app en iPhone (PandaAudio.hablar) y la del complemento en Android
+  const VOZ = {hablar: async o => { R.voz.push(o); return {}; }, otraMusica: async () => ({activa: false})};
+  const TTSm = {getSupportedLanguages: async () => ({languages: ['es-ES', 'en-US']}), isLanguageSupported: async () => ({supported: true}), speak: async () => { R.tts++; return {}; }, openInstall: async () => ({})};
+  const elige = k => k === nombre ? PW : k === 'PandaAudio' ? VOZ : k === 'TextToSpeech' ? TTSm : plug;
+  w.Capacitor = {isNativePlatform: () => true, getPlatform: () => plat, Plugins: new Proxy({}, {get: (t, k) => elige(k)}), registerPlugin: k => elige(k)};
   w.eval(`window.confetti=()=>{}; S.settings.onboarded=true; S.settings.notif=Object.assign(S.settings.notif||{},{asked:true}); S.settings.checkin=false;
     S.profile=Object.assign(S.profile||{},{name:'E',age:29,height:178,weight:80,sex:'h',fitness:'activo',injuries:[]});
     const prog=generateProgram({goal:'musculo',days:3,minutes:60,level:LEVELS[1]||1,priorities:[],equip:S.settings.equip});
@@ -118,6 +122,9 @@ for (const plat of ['ios', 'android']){
     const n1 = w.eval(`(S.active?1:0)+MODALS.length`); w.eval(`S.active=null; save(); while(MODALS.length) closeModal(); cerrarHasta(0);`); await espera(300);
     w.eval(`pfOpenUrl('pandariafit://entreno', true)`); await espera(1500);
     ok('el enlace con el que se abrió la app se usa una sola vez (al recargarse no empieza otra rutina)', n1 > 0 && !w.eval(`!!S.active`) && !/Cómo llegas hoy/.test(w.eval(`(document.getElementById('modals')||{}).textContent`)), String(n1) + ' ' + w.eval(`JSON.stringify({a:!!S.active, m:(document.getElementById('modals')||{}).textContent.slice(0,120)})`)); }
+  // 1.14 (error grave visto por Eddy): en iPhone la voz del entreno va por la voz de la app, que devuelve el volumen al terminar
+  { w.eval(`S.settings.voice=true; speak('Descanso terminado')`); await espera(800);
+    ok('iPhone: la voz del entreno usa la voz de la app (devuelve el volumen a la música al terminar)', R.voz.length > 0 && R.tts === 0 && /Descanso/.test(R.voz[R.voz.length - 1].texto || ''), JSON.stringify({voz: R.voz.length, tts: R.tts})); }
   w.eval(`S.active=null; save();`); await espera(1500);
   const v4 = R.vivo[R.vivo.length - 1] || {};
   ok('iPhone: al terminar el entreno, la actividad en vivo se cierra', v4.mode === 'none', JSON.stringify(v4).slice(0, 100));

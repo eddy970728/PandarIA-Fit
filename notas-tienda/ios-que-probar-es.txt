@@ -3,6 +3,7 @@ Qué probar en la 1.14
 2. Botones sin abrir la app: toca «+250 ml» en Agua y «Empezar» en Ayuno (sin ayuno en marcha). El widget cambia al momento; al abrir la app, el agua y el ayuno tienen que estar apuntados una sola vez.
 16. Descanso con la pantalla bloqueada: se lee el ejercicio entero y, al llegar a 0:00, la actividad pasa sola a la serie siguiente.
 17. Toca la actividad en vivo, deja la app en segundo plano un buen rato y vuelve a abrirla: no tiene que salir «¿Cómo llegas hoy?» ni empezar otra rutina.
+18. Voz del entreno con música o un pódcast sonando: baja el volumen solo mientras habla y luego vuelve al de antes (sin cerrar la app).
 3. Premium: con Premium, añade Mi PandarIA completo (también el grande), Agua Pro, Ayuno Pro, Historial y Mi día. Sin Premium tienen que verse con candado y llevar a los planes.
 4. Pantalla bloqueada: personaliza la pantalla bloqueada y añade Racha, Hoy toca, Agua, Ayuno y Mi liga.
 5. Entreno en vivo: empieza una rutina y bloquea el teléfono. Marca una serie: tiene que salir el descanso en cuenta atrás con «Hecha», «+30 s» y «Saltar» (iOS 17 o más). Con Dynamic Island, mira la isla y mantenla pulsada. Al terminar el entreno, la actividad tiene que desaparecer.
