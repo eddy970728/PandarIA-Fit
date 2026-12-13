@@ -34,3 +34,5 @@ nativo:widget \[palabra: (movilidad|contenido)\]
 auditoría: Liga \d+ % \(semana con media muy baja\)
 # 1.14 · Diagnóstico de widgets en la simulación: no hay widgets de verdad (el complemento simulado no guarda nada), así que sale ❌ a propósito
 (widgets|Widgets)iOS ❌
+# 1.14 · El diagnóstico de pantallas (Ajustes › Widgets y actividades en vivo) muestra nombres internos de funciones (A.verTarjeta…) a propósito, para que Eddy envíe la captura
+→ pwDiag \[palabra: 

@@ -168,7 +168,9 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null, launc
     // Esto los vuelve a poner a su distancia normal de la hora actual.
     monotono: () => { for (const x of cola) { const lim = w.__T + (x.p || x.d || 0); if (x.t > lim) x.t = lim; } },
     // jsdom (nwsapi) guarda los resultados de hasta 1000 selectores con su árbol aunque ya no esté en pantalla (los navegadores no): se vacía de vez en cuando
-    purgar: () => { const d = idl.implForWrapper(w.document); for (const n of [d._nwsapi, d._nwsapiDontThrow]) if (n) { n.selectResolvers && n.selectResolvers.clear(); n.matchResolvers && n.matchResolvers.clear(); } }, cerrar: () => w.close() };
+    purgar: () => { const d = idl.implForWrapper(w.document); for (const n of [d._nwsapi, d._nwsapiDontThrow]) if (n) { n.selectResolvers && n.selectResolvers.clear(); n.matchResolvers && n.matchResolvers.clear(); } }, // 13 dic: antes de cerrar se dejan terminar las promesas pendientes (si no, al resolverse con la página ya cerrada
+    // daban «promesa sin capturar … querySelector» en la simulación, que en un teléfono no pasa)
+    cerrar: async () => { for (let k = 0; k < 8; k++) await new Promise(r => setImmediate(r)); w.__cerrada = true; w.close(); } };
 }
 
 // texto que nunca debería verse en pantalla

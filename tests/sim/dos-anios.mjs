@@ -12,7 +12,10 @@ import { oraculoJS } from './oraculo.mjs';
 import { probarAcciones, RUTAS_F } from './acciones.mjs';
 const RUTAS = fs.existsSync(RUTAS_F) ? JSON.parse(fs.readFileSync(RUTAS_F, 'utf8')) : {};
 // una promesa rechazada sin capturar dentro de la app ya no tumba a la persona entera: se apunta como error de la app
-const RECH = []; process.on('unhandledRejection', e => RECH.push('promesa sin capturar: ' + String(e && (e.stack || e.message) || e).slice(0, 300)));
+const RECH = []; process.on('unhandledRejection', e => { const t = String(e && (e.stack || e.message) || e);
+  // 13 dic: una promesa de una página que la simulación ya cerró (sin documento: «$» de querySelector sobre undefined) no es un fallo de la app
+  if (/reading 'querySelector'\)\s+at \$ \(/.test(t)) return;
+  RECH.push('promesa sin capturar: ' + t.slice(0, 300)); });
 const hashTxt = t => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 // 1.13.2 (auditoría de 500): «Borrar todo» (wipeData) no se toca en la simulación larga: deja a la persona sin perfil ni entrenos y todo lo
 // que sigue sale como fallo. Tiene su propia prueba (tests/auditoria/borrar-todo.mjs)
@@ -607,7 +610,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
       if (dia % REAB === REAB - 1) {
         const antes = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, rut:S.routines.length, dia:Object.values(nd().diario).filter(x=>x&&x.length).length})`)); const kAntes = JSON.parse(a.ev(`JSON.stringify(Object.entries(nd().diario).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length))`));
         a.ev(`save(true)`); const storage = {}; for (let k = 0; k < a.w.localStorage.length; k++) { const key = a.w.localStorage.key(k); storage[key] = a.w.localStorage.getItem(key); }
-        const tt = a.w.__T; if (process.env.DBGK) console.log('LS tiene', process.env.DBGK, JSON.parse(storage['pandaria-fit-v1']||'{}').nutri?.diario?.[process.env.DBGK]?.length, 'mem', a.ev(`(nd().diario['${process.env.DBGK}']||[]).length`), 'pend', a.pendientes()); sumaGlass(); sumaHc(); a.cerrar();
+        const tt = a.w.__T; if (process.env.DBGK) console.log('LS tiene', process.env.DBGK, JSON.parse(storage['pandaria-fit-v1']||'{}').nutri?.diario?.[process.env.DBGK]?.length, 'mem', a.ev(`(nd().diario['${process.env.DBGK}']||[]).length`), 'pend', a.pendientes()); sumaGlass(); sumaHc(); await a.cerrar();
         // 12 dic: la app se abre a veces desde un enlace (widget, actividad en vivo, atajo) y el sistema la RECARGA por dentro más tarde
         // con el mismo enlace de arranque. Al recargar no puede empezar ningún entreno ni salir «¿Cómo llegas hoy?».
         const lu = r() < 0.6 ? elegir(['pandariafit://entreno/vivo', 'pandariafit://entreno', 'pandariafit://agua', 'pandariafit://rutinas']) : null;
@@ -618,7 +621,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         if (lu) { (f.cuenta.arranques = f.cuenta.arranques || []).push(dia);
           a.ev(`if (S.active) S.active=null; while(MODALS.length) closeModal(); cerrarHasta(0); save(true);`);
           const st2 = {}; for (let k = 0; k < a.w.localStorage.length; k++) { const key = a.w.localStorage.key(k); st2[key] = a.w.localStorage.getItem(key); }
-          const t2 = a.w.__T; sumaGlass(); sumaHc(); a.cerrar(); a = await abrir(st2, t2 + 20 * 60000, lu);
+          const t2 = a.w.__T; sumaGlass(); sumaHc(); await a.cerrar(); a = await abrir(st2, t2 + 20 * 60000, lu);
           a.avanzar(4000); const V2 = vista();
           if (V2.act) f.errores.add(`la app se recargó sola con el enlace de arranque ${lu} y empezó otro entreno (día ${dia})`);
           if (RAR.test(V2.md)) f.errores.add(`la app se recargó sola con el enlace de arranque ${lu} y salió «¿Cómo llegas hoy?» (día ${dia})`); }
@@ -671,6 +674,6 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
   sumaGlass(); if (a.w.__GLASS) res.glass = gl;
   fs.appendFileSync(OUT, JSON.stringify(res) + '\n');
   console.log(`${res.p}: ${res.errores.length} err · ${res.raros.length} raros · ${res.ciencia.length} ciencia · ${res.identidad.length} ident · ${res.datos.length} datos · ${res.numeros.length} números · ${res.reglas.length} reglas (${f.oraculo} comprobaciones) · ${fin.ses} entrenos · ${fin.kb} KB · ${res.s} s${res.glass ? ` · vidrio: ${gl.visibles} barras, ${gl.avisos} avisos, ${gl.menus} menús` : ''}`);
-  a.cerrar();
+  await a.cerrar();
 }
 process.exit(0);
