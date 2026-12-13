@@ -163,6 +163,7 @@ struct VivoIPhone: Decodable {
     let descanso: D?
     let aviso: String?
     let fin: String?      // «guardado» o «descartado» al terminar
+    let viaje: Bool?      // 1.14 · entreno en modo viaje: sin «Guardar y actualizar rutina»
     let res: ResIPhone?   // 1.13: el resumen Premium (con «guardado» o suelto, para una actividad de Mi PandarIA)
     let fases: FasesIPhone?   // 1.13: intervalos o clase guiada en el iPhone (fase actual)
     let ivFin: Bool?          // 1.13: el «guardado»/«descartado» es de unos intervalos

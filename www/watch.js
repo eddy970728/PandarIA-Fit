@@ -337,7 +337,8 @@
     if (ivInicio && S.intPend) return {fases: {tipo: 'intervalos', clase: 'hiit', id: 'fin-' + ivInicio, fase: 'fin', nombre: '', etiqueta: T('TERMINADO', 'DONE', 'CONCLUÍDO'),
       sub: T('Guarda o descarta en el iPhone', 'Save or discard on your iPhone', 'Salve ou descarte no iPhone'), ex: null, ejercicio: '', ahora: false, sig: '', fin: null, dur: 0, pausa: null, inicio: ivInicio / 1000}};
     const a = S.active; if (!a) return null;
-    return {fases: fasesGui(), rid: a.routineId, nombre: trS(a.name), inicio: a.start / 1000,
+    // 1.14 (Eddy): en modo viaje el reloj no ofrece «Guardar y actualizar rutina» (la rutina de gimnasio no se toca)
+    return {fases: fasesGui(), rid: a.routineId, nombre: trS(a.name), inicio: a.start / 1000, viaje: !!a.viaje,
       ejercicios: a.items.filter(it => getEx(it.exId)).map(it => { const ex = getEx(it.exId), t = ex.mode === 't';
         return {id: it.uid, ex: ex.custom && ex.like ? ex.like : (ex.base || ex.id), nombre: trS(ex.n), descanso: +it.rest || 60, porTiempo: t, lb: lbDe(it),
           series: it.sets.map((s, i) => ({i, kg: +(s.kg ?? s.sk ?? s.tk ?? 0) || 0, reps: t ? (+(s.time ?? s.st ?? s.tt ?? 0) || 0) : (+(s.reps ?? s.sr ?? s.tr ?? 0) || 0), hecha: !!s.done, calent: s.t === 'c', d: descansoTras(a, it, i)}))}; }),

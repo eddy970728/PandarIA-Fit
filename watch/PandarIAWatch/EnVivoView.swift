@@ -28,7 +28,7 @@ struct EnVivoView: View {
         .confirmationDialog(L("¿Terminar el entreno?", "Finish the workout?", "Terminar o treino?"), isPresented: $e.preguntarFin, titleVisibility: .visible) {
             if e.seriesHechas > 0 {
                 Button(L("Guardar", "Save", "Salvar")) { e.terminar("guardar") }
-                Button(L("Guardar y actualizar rutina", "Save and update routine", "Salvar e atualizar rotina")) { e.terminar("actualizar") }
+                if !e.enViaje { Button(L("Guardar y actualizar rutina", "Save and update routine", "Salvar e atualizar rotina")) { e.terminar("actualizar") } }
             }
             Button(L("Descartar", "Discard", "Descartar"), role: .destructive) { e.terminar("descartar") }
             Button(L("Seguir entrenando", "Keep training", "Continuar treinando"), role: .cancel) {}

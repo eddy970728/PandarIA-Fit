@@ -23,6 +23,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     @Published var fase: Fase = .serie
     @Published var verFicha = false
     @Published var preguntarFin = false
+    @Published var enViaje = false       // 1.14 · modo viaje: no se puede actualizar la rutina
     let premium: Bool
     let inicio: Date
     var avisoAntes = true

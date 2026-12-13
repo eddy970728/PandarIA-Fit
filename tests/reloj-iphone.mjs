@@ -64,6 +64,16 @@ async function app(plataforma, {lang = 'es', premium = false, emparejado = true}
   ok('«Deshacer» desde el reloj desmarca la serie', w.eval(`S.active.items.find(x=>x.uid==='${e0.id}').sets[${s0.i}].done`) === false);
   await ord({c: 'anadirSerie', uid: e0.id});
   ok('Gratis: el reloj no añade series', w.eval(`S.active.items.find(x=>x.uid==='${e0.id}').sets.length`) === e0.series.length);
+  // 1.14 (Eddy): en modo viaje el reloj no ofrece «Guardar y actualizar rutina» y, aunque llegue «actualizar», la rutina de gym no cambia
+  { w.eval('S.active=null; save(true); LAYERS.length=0; renderLayers();'); await espera(300);
+    const rv = w.eval('S.routines[1].id'), antes = w.eval(`JSON.stringify(findR('${rv}').items.map(x=>x.exId))`);
+    w.eval(`S.settings.viajeEq='pc'; WK_VIAJE={rid:'${rv}',eq:'pc',t:Date.now()}; A.startWorkout('${rv}')`); await espera(600);
+    const vv = ult();
+    ok('Modo viaje: el reloj sabe que es un entreno de viaje (sin «actualizar rutina»)', w.eval('!!(S.active&&S.active.viaje)') && vv && vv.viaje === true, JSON.stringify({act: w.eval('!!(S.active&&S.active.viaje)'), viaje: vv && vv.viaje}));
+    if (w.eval('!!S.active')){ const e1 = vv.ejercicios.find(e => e.series.some(s => !s.calent)), s1 = e1.series.find(s => !s.calent);
+      await ord({c: 'hecha', uid: e1.id, i: s1.i}); await ord({c: 'terminar', modo: 'actualizar'}); await espera(800); }
+    ok('Modo viaje: «actualizar» desde el reloj no cambia la rutina de gimnasio', w.eval(`JSON.stringify(findR('${rv}').items.map(x=>x.exId))`) === antes);
+    w.eval('S.active=null; save(true); LAYERS.length=0; renderLayers();'); await espera(300); }
   // empezar desde el reloj con la app del iPhone en segundo plano: gratis no
   w.eval('S.active=null; save(true); LAYERS.length=0; renderLayers();'); await espera(300);
   ok('Al descartar, el reloj recibe «descartado» (no guarda nada en Salud)', R.vivo.some(x => x && x.fin === 'descartado'), JSON.stringify(R.vivo.slice(-2)));

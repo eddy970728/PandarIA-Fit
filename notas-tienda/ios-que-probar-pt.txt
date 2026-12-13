@@ -4,6 +4,7 @@ O que testar na 1.14
 16. Descanso com a tela bloqueada: o nome do exercício aparece inteiro e, ao chegar a 0:00, a Atividade ao Vivo passa sozinha para a próxima série.
 17. Toque na Atividade ao Vivo, deixe o app em segundo plano um bom tempo e abra de novo: não deve aparecer «Como você chega hoje?» nem começar outra rotina.
 18. Voz do treino com música ou podcast tocando: o volume baixa só enquanto fala e depois volta ao normal (sem fechar o app).
+19. Relógio no modo viagem: ao terminar só aparecem «Salvar» e «Descartar» (sem «Salvar e atualizar rotina»).
 3. Premium: com Premium, adicione Mi PandarIA completo (também o grande), Água Pro, Jejum Pro, Histórico e Meu dia. Sem Premium devem aparecer com cadeado e levar aos planos.
 4. Tela Bloqueada: personalize a Tela Bloqueada e adicione Sequência, Hoje, Água, Jejum e Minha liga.
 5. Treino ao vivo: comece uma rotina e bloqueie o telefone. Marque uma série: deve aparecer o descanso em contagem regressiva com “Feita”, “+30 s” e “Pular” (iOS 17 ou mais). Com Dynamic Island, olhe a ilha e toque e segure. Ao terminar o treino, a atividade deve sumir.

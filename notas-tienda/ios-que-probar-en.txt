@@ -4,6 +4,7 @@ What to test in 1.14
 16. Rest with the screen locked: the full exercise name shows and, at 0:00, the Live Activity moves to the next set by itself.
 17. Tap the Live Activity, leave the app in the background for a while and open it again: “How are you today?” must not appear and no other routine should start.
 18. Workout voice with music or a podcast playing: the volume dips only while it speaks and then returns to normal (without closing the app).
+19. Watch in travel mode: when finishing, only “Save” and “Discard” appear (no “Save and update routine”).
 3. Premium: with Premium, add Mi PandarIA full (also large), Water Pro, Fasting Pro, History and My day. Without Premium they must show a lock and open the plans.
 4. Lock Screen: customize the Lock Screen and add Streak, Up today, Water, Fasting and My league.
 5. Live workout: start a routine and lock the phone. Mark a set: the rest countdown must appear with “Done”, “+30 s” and “Skip” (iOS 17 or later). With Dynamic Island, look at the island and touch and hold it. When the workout ends, the activity must disappear.

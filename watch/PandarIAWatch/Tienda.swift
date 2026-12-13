@@ -773,11 +773,13 @@ final class Tienda: ObservableObject {
         let desc = v.descanso.map { (Date(timeIntervalSince1970: $0.fin), $0.total) }
         defer { aplicarFases(v.fases) }   // 1.13: clase guiada (yoga, pilates, movilidad) encima del entreno
         if let e = enCurso, e.rutina.id == rid {
+            e.enViaje = v.viaje ?? false
             e.aplicar(rutina, descanso: desc)
         } else {
             let e = EntrenoEnCurso(rutina: rutina, premium: premium, inicio: v.inicio.map { Date(timeIntervalSince1970: $0) } ?? Date())
             e.enviar = { [weak self] o in self?.conexion.enviar(o) }
             e.avisoAntes = aviso10
+            e.enViaje = v.viaje ?? false
             e.aplicar(rutina, descanso: desc)
             enCurso = e
             ruta = NavigationPath()
