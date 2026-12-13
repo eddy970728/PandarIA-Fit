@@ -157,6 +157,8 @@
     confirmBox(Object.assign(LANG() === 'pt' ? {title:'Falta a voz em português', text:'Seu celular não tem uma voz em português instalada para ler os avisos. Instale uma nas configurações de <b>Conversão de texto em voz</b> (mecanismo do Google ou da Samsung) e ative de novo os avisos por voz.'} : EN_LANG() ? {title:'English voice missing', text:'Your phone does not have an English voice installed to read the cues. Install one in the <b>Text-to-speech</b> settings (Google or Samsung engine) and turn voice cues back on.'} : {title:'Falta la voz en español', text:'Tu teléfono no tiene instalada una voz en español para leer los avisos. Instálala en los ajustes de <b>Texto a voz</b> (motor de Google o de Samsung) y vuelve a activar los avisos por voz.'}, {
       okText:'Instalar voz', ok:() => safe(() => TTS.openInstall()), noText:'Ahora no'}));
   }
+  function vozIOS(){ if (vozIOS.no || !(window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === 'ios')) return null;
+    try{ return vozIOS.p || (vozIOS.p = (Capacitor.Plugins && Capacitor.Plugins.PandaAudio) || Capacitor.registerPlugin('PandaAudio')); }catch(e){ vozIOS.no = true; return null; } }
   speak = function(text){
     if (!S.settings.voice || !TTS || !text) return; text = typeof spkTr === 'function' ? spkTr(text) : text;
     (async () => { try{ await hablar(); } finally { if (typeof musDuck === 'function') musDuck(false); } })();
@@ -165,7 +167,10 @@
       if (!ttsLang || ttsLang.k !== k) ttsLang = {k, l: await pickLang()};
       if (!ttsLang.l){ ttsLang = null; return ttsHelp(); }
       for (let i = 0; i < 3; i++){
-        try{ if (typeof musDuck === 'function') musDuck(true); await TTS.speak({text:String(text), lang:ttsLang.l, rate:1.0, pitch:1.0, volume:1.0}); return; }
+        try{ if (typeof musDuck === 'function') musDuck(true);
+          // 1.13.3 · iPhone: la voz propia (PandaAudio) devuelve el volumen a la música o el pódcast al terminar de hablar
+          if (vozIOS()){ try{ await vozIOS().hablar({texto: String(text), idioma: ttsLang.l}); return; }catch(e){ if (!/implement/i.test(String(e && (e.message || e)))) throw e; vozIOS.no = true; } }
+          await TTS.speak({text:String(text), lang:ttsLang.l, rate:1.0, pitch:1.0, volume:1.0}); return; }
         catch(e){
           const m = String(e && (e.message || e));
           if (/language/i.test(m)){ ttsLang = null; return ttsHelp(); }

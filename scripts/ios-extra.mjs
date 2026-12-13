@@ -101,11 +101,63 @@ import Capacitor
 public class PandaAudioPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "PandaAudioPlugin"
     public let jsName = "PandaAudio"
-    public let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "otraMusica", returnType: CAPPluginReturnPromise)]
+    public let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "otraMusica", returnType: CAPPluginReturnPromise),
+                                                    CAPPluginMethod(name: "hablar", returnType: CAPPluginReturnPromise),
+                                                    CAPPluginMethod(name: "callar", returnType: CAPPluginReturnPromise)]
     @objc func otraMusica(_ call: CAPPluginCall) {
         let s = AVAudioSession.sharedInstance()
         call.resolve(["activa": s.isOtherAudioPlaying || s.secondaryAudioShouldBeSilencedHint])
     }
+    // 1.14 (error grave visto por Eddy, 13 dic): la voz del entreno bajaba el volumen de la música o el pódcast del usuario y
+    // ya no lo devolvía hasta cerrar la app. La voz del complemento usaba su propia sesión de audio y iOS no quitaba el «ducking».
+    // Ahora la voz usa la sesión de la app: baja lo demás SOLO mientras habla y, al terminar, quita el «ducking» y avisa a las otras
+    // apps (notifyOthersOnDeactivation) para que recuperen su volumen.
+    @objc func hablar(_ call: CAPPluginCall) {
+        let texto = call.getString("texto") ?? "", idioma = call.getString("idioma") ?? "es-ES"
+        if texto.isEmpty { call.resolve(); return }
+        DispatchQueue.main.async { PandaVoz.shared.decir(texto, idioma, call) }
+    }
+    @objc func callar(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { PandaVoz.shared.callar(); call.resolve() }
+    }
+}
+
+final class PandaVoz: NSObject, AVSpeechSynthesizerDelegate {
+    static let shared = PandaVoz()
+    private let sint = AVSpeechSynthesizer()
+    private var pendientes: [CAPPluginCall] = []
+    override init() {
+        super.init()
+        sint.usesApplicationAudioSession = true
+        sint.delegate = self
+    }
+    func decir(_ texto: String, _ idioma: String, _ call: CAPPluginCall) {
+        let s = AVAudioSession.sharedInstance()
+        do {
+            try s.setCategory(.playback, mode: .voicePrompt, options: [.duckOthers])
+            try s.setActive(true)
+        } catch { }
+        let u = AVSpeechUtterance(string: texto)
+        u.voice = AVSpeechSynthesisVoice(language: idioma)
+        u.rate = AVSpeechUtteranceDefaultSpeechRate
+        u.volume = 1.0
+        pendientes.append(call)
+        sint.speak(u)
+    }
+    func callar() { sint.stopSpeaking(at: .immediate); soltar() }
+    private func terminar() {
+        if !pendientes.isEmpty { pendientes.removeFirst().resolve() }
+        if !sint.isSpeaking { soltar() }
+    }
+    /// Devuelve el volumen a las demás apps: primero sin «ducking» (por si la propia app sigue sonando: pitidos, música de PandarIA)
+    /// y luego, si se puede, suelta la sesión avisando a las otras apps.
+    private func soltar() {
+        let s = AVAudioSession.sharedInstance()
+        try? s.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        try? s.setActive(false, options: .notifyOthersOnDeactivation)
+    }
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) { terminar() }
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) { terminar() }
 }
 
 /// Controlador principal: el de Capacitor más el plugin propio

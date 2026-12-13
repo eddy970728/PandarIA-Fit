@@ -1,10 +1,4 @@
-What to test in 1.13.2
-1. Pinned note: start a routine, open an exercise's menu › Add pinned note and type something. Before saving, end the workout from the watch. Saving must not show any error, and the note must appear the next time you do that routine.
-2. Fasting: start a fast with a start time more than 3 days ago, end it, correct the end time when the app asks and tap “Resume”. When you end it again, your fasting history must have only one.
-3. Nutrition: with a low calorie goal, the day's carbohydrates must stay close to 130 g or more.
-4. Mi PandarIA: do today's check-in before training, then do a workout with the watch or another app. Today's check-in must still add its points.
-5. Apple Watch: start a routine on the iPhone and check that the watch opens by itself. Mark sets and wait for the rest timer with vibration.
-6. Kilograms or pounds: on a weighted exercise, open its ⋯ menu › “Use pounds (lb) for this exercise”. The column must switch to LB and 100 kg must show as 220.5 lb. Type a weight in pounds, switch back to kilograms and check it converted correctly.
-7. Watch without the iPhone: with the iPhone app closed, start a routine on the watch and mark 2 sets. Open the iPhone app: those 2 sets must show as done. Change the weight or add a set on the iPhone: the change must show on the watch right away, without closing its app.
-8. Effort in Fitness (iOS 18 and watchOS 11 or later): finish a workout, pick for example 7/10 in “How did it go today?” and save it. Allow the new Health permission if it appears. In the Fitness app, open that workout: it must show Effort 7 (Hard). Also try one done with just the watch: choose the effort in the summary and tap “Save effort”.
+What to test in 1.13.3
+1. Play music or a podcast (Spotify, Podcasts…), turn on the workout voice in Settings and train: when the voice speaks, the music dips a little; when it finishes, it returns to its normal volume, without closing PandarIA.
+2. Do the same with the screen locked and with the app in the background.
 If something fails, take a screenshot and send it with “Contact the creator”.
