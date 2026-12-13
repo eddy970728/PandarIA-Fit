@@ -1953,7 +1953,9 @@ function suggestSet(routine, item, idx){
     return {kg:+ref0.kg, reps:set.reps, time:null, why:'Mismo peso: busca las repeticiones de esta serie'};
   }
   if (set.t==='c'){ // calentamiento: % del peso de trabajo
-    const target = suggestSet(routine,item,item.sets.indexOf(work[0]||set));
+    // 1.14 (auditoría de 1000, semilla 16): un ejercicio con SOLO series de calentamiento se llamaba a sí mismo sin fin
+    if (!work.length) return {kg:set.kg, reps:set.reps, time:set.time, why:''};
+    const target = suggestSet(routine,item,item.sets.indexOf(work[0]));
     const wu=item.sets.filter(x=>x.t==='c'); const k=wu.indexOf(set);
     const KC=kb('calentamiento'); const pct=KC.pct[Math.min(k,2)];
     if (target.kg) res.kg=roundTo(target.kg*pct, incFor(ex));

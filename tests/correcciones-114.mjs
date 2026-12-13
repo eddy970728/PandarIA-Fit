@@ -73,6 +73,9 @@ for (const modo of ['update', 'keep']){
 // Auditoría de 1000 (semilla 16): «Editar rutina» desde un menú de una rutina ya borrada no da error
 { const r = w.eval(`(()=>{ try{ A.editRoutine('no-existe-xyz'); return 'ok'; }catch(e){ return String(e); } })()`);
   ok('rutinas: editar una rutina que ya no existe no da error', r === 'ok', r); }
+// Auditoría de 1000 (semilla 16): un ejercicio con solo series de calentamiento no hace que la sugerencia se llame a sí misma sin fin
+{ const r = w.eval(`(()=>{ try{ const it={exId:'curl_bayesiano',uid:'zz',sets:[{t:'c',kg:10,reps:10},{t:'c',kg:12,reps:8}]}; const g=suggestSet({pandaria:true,items:[it]},it,0); return g&&typeof g==='object'?'ok':'mal'; }catch(e){ return String(e).slice(0,80); } })()`);
+  ok('entreno: sugerencia con solo series de calentamiento sin error', r === 'ok', r); }
 ok('sin errores', !errs.length, errs.join(' | '));
 console.log(res.join('\n'));
 console.log(fallos ? `\n✗ ${fallos} fallos` : '\n✓ Todo correcto');
