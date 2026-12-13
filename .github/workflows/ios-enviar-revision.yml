@@ -1,0 +1,29 @@
+name: iPhone · enviar versión a revisión
+
+# 13 dic 2026 (Eddy): envía a revisión de Apple una versión ya subida a TestFlight. Se lanza empujando a la rama publicar-ios.
+# Sin «[enviar]» en el mensaje del commit solo consulta; con «[enviar]» la envía.
+on:
+  push:
+    branches: [publicar-ios]
+    paths: ['.github/workflows/ios-enviar-revision.yml', 'scripts/enviar-revision-ios.mjs', 'notas-tienda/enviar-ios.txt']
+
+permissions:
+  contents: read
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version: 22 }
+      - name: Enviar a revisión
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          read V B < notas-tienda/enviar-ios.txt
+          if printf '%s' "$MSG" | grep -q '\[enviar\]'; then node scripts/enviar-revision-ios.mjs "$V" "$B" --enviar; else node scripts/enviar-revision-ios.mjs "$V" "$B"; fi
