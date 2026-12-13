@@ -402,7 +402,8 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             // 12 dic (bugs de Eddy que la simulación no veía): entrar por la actividad en vivo, la notificación o un widget con el
             // entreno en marcha. Tiene que volver al MISMO entreno, con una sola pantalla de entreno y sin preguntar nada.
             if (r() < 0.35) { const ini = a.ev(`S.active.start`), url = elegir(['pandariafit://entreno/vivo', 'pandariafit://entreno', 'pandariafit://entreno?rid=' + rid]);
-              a.aviso('pause'); a.avanzar(r() < 0.5 ? 40000 : 4 * 60000); a.aviso('appUrlOpen', { url }); a.aviso('resume');
+              // 13 dic (semilla 17): a veces sin enlace y con el teléfono bloqueado mucho rato (25 min, el descanso ya terminó): al volver sigue el mismo entreno
+              const bloq = r() < 0.3; a.aviso('pause'); a.avanzar(bloq ? 25 * 60000 : r() < 0.5 ? 40000 : 4 * 60000); if (!bloq) a.aviso('appUrlOpen', { url }); a.aviso('resume'); if (bloq) a.avanzar(1500);
               const E = JSON.parse(a.ev(`JSON.stringify({ini:S.active&&S.active.start, wk:LAYERS.filter(l=>l.t==='workout').length, dom:document.getElementById('layers').children.length, ly:LAYERS.length, md:(document.getElementById('modals')||{}).textContent||''})`));
               (f.cuenta.entradas = f.cuenta.entradas || []).push(dia);
               if (E.ini !== ini) f.errores.add(`entrada nativa (${url}) con el entreno en marcha: cambió el entreno (día ${dia})`);

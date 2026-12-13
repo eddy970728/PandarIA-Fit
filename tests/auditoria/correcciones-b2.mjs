@@ -30,7 +30,7 @@ ok('#6 lecturas de Salud en tramos de 30 días y límite 1000', /async function 
 // --- #71 pasos del entreno: una sola fuente
 ok('#71 pasos del entreno: la fuente que más contó, no la suma', /pasos = Math\.max\(0, \.\.\.Object\.values\(por\)\)/.test(nat));
 // --- #7 libras en el reloj
-ok('#7 reloj en lb y oz (unidades del iPhone, corona de 2,5 lb)', /unidades: \{peso:/.test(wjs) && /enum Unidad/.test(swift('EntrenoEnCurso')) && /2\.5 \/ 2\.20462/.test(swift('EntrenoEnCurso')) && /Unidad\.pasoKg/.test(swift('EnVivoView')));
+ok('#7 reloj en lb y oz (unidades del iPhone, corona de 2,5 lb)', /unidades: \{peso:/.test(wjs) && /enum Unidad/.test(swift('EntrenoEnCurso')) && /2\.5 \/ 2\.20462/.test(swift('EntrenoEnCurso')) && /Unidad\.paso(Kg|\(x\))/.test(swift('EnVivoView')));
 // --- #70 «corona» con la muñeca bajada
 ok('#70 con la muñeca bajada se ve la unidad, no «corona»', (swift('EnVivoView').match(/foco && !aod/g) || []).length >= 3);
 // --- #23 tamaño del contexto del reloj
