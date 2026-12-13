@@ -29,13 +29,19 @@ const notas = l => { const f = `notas-tienda/ios-novedades-${l}.txt`; return exi
 (async () => {
   const app = (await api('GET', `/v1/apps?filter[bundleId]=${BUNDLE}`)).data[0]; if (!app) fallo('no encuentro la app');
   let v = (await api('GET', `/v1/apps/${app.id}/appStoreVersions?filter[versionString]=${VER}&filter[platform]=IOS`)).data[0];
+  // Apple solo deja una versión en preparación: si hay otra (p. ej. la 1.14 que crea TestFlight para sus notas), se le cambia el número
+  // a esta y se le ponen sus Novedades; la siguiente versión se vuelve a crear después con su número.
+  let renombrada = false;
+  if (!v) { const prep = (await api('GET', `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&filter[appStoreState]=PREPARE_FOR_SUBMISSION`)).data[0];
+    if (prep) { console.log(`Hay otra versión en preparación (${prep.attributes.versionString})${ENVIAR ? ': la paso a ' + VER : ': con --enviar la pasaría a ' + VER}.`);
+      if (ENVIAR) { v = (await api('PATCH', `/v1/appStoreVersions/${prep.id}`, { data: { type: 'appStoreVersions', id: prep.id, attributes: { versionString: VER } } })).data; renombrada = true; } } }
   if (!v) { if (!ENVIAR) console.log(`La versión ${VER} no existe: con --enviar la crearía.`);
     else { v = (await api('POST', '/v1/appStoreVersions', { data: { type: 'appStoreVersions', attributes: { platform: 'IOS', versionString: VER, releaseType: 'AFTER_APPROVAL' }, relationships: { app: { data: { type: 'apps', id: app.id } } } } })).data; console.log(`Versión ${VER} creada.`); } }
   if (v) { const a = v.attributes; console.log(`Versión ${VER}: ${a.appStoreState} · ${a.appVersionState || ''} · lanzamiento ${a.releaseType}`);
     if (!['PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED', 'INVALID_BINARY'].includes(a.appStoreState)) { console.log('Esta versión ya está enviada o aprobada: no hago nada.'); return; }
     const locs = (await api('GET', `/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`)).data;
     for (const L of locs) { const k = NOTAS[L.attributes.locale], txt = k && notas(k);
-      if (k && txt && !L.attributes.whatsNew) { console.log(`Novedades ${L.attributes.locale}: faltan${ENVIAR ? ' → las pongo' : ''}`); if (ENVIAR) await api('PATCH', `/v1/appStoreVersionLocalizations/${L.id}`, { data: { type: 'appStoreVersionLocalizations', id: L.id, attributes: { whatsNew: txt } } }); }
+      if (k && txt && (!L.attributes.whatsNew || (renombrada && L.attributes.whatsNew !== txt))) { console.log(`Novedades ${L.attributes.locale}: ${renombrada ? 'las de ' + VER : 'faltan'}${ENVIAR ? ' → las pongo' : ''}`); if (ENVIAR) await api('PATCH', `/v1/appStoreVersionLocalizations/${L.id}`, { data: { type: 'appStoreVersionLocalizations', id: L.id, attributes: { whatsNew: txt } } }); }
       else console.log(`Novedades ${L.attributes.locale}: ${L.attributes.whatsNew ? 'ok («' + L.attributes.whatsNew.split('\n')[0] + '»)' : 'vacías'}`); } }
   let b = null;
   for (let i = 0; i < (ENVIAR ? 35 : 1); i++) {
