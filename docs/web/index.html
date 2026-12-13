@@ -6920,7 +6920,8 @@ SCREENS.routine = p => {
 };
 A.applySugg=v=>{ if (!premOK()) return window.pfPay&&pfPay('pandaria'); const [rid,sid]=v.split('|'); const r=findR(rid), s=r&&(r.sugg||[]).find(x=>x.id===sid); if(!s) return; applySuggestion(r,s); save(); refreshTop(); toast('Sugerencia aplicada'); checkAch(); };
 A.ignoreSugg=v=>{ const [rid,sid]=v.split('|'); const r=findR(rid); r.sugg=(r.sugg||[]).filter(x=>x.id!==sid); save(); refreshTop(); };
-A.editRoutine=id=>openEditor(clone(findR(id)),false);
+// 1.14 (auditoría de 1000, semilla 16): un menú viejo de una rutina ya borrada daba error al tocar «Editar»
+A.editRoutine=id=>{ const r=findR(id); if (!r){ toast(tx('Esa rutina ya no existe','That routine no longer exists',{pt:'Essa rotina não existe mais'})); return; } openEditor(clone(r),false); };
 A.routineMenu=id=>{ const r=findR(id); sheet(r.name,[
   {icon:'edit',label:'Editar rutina',fn:()=>A.editRoutine(id)},
   {icon:'copy',label:'Duplicar',fn:()=>{ const c=clone(r); c.id=uid(); c.name=r.name+' (copia)'; c.completions=0; c.lastDone=null; c.sugg=[]; c.exCount={}; c.programId=null; c.items.forEach(i=>i.uid=uid()); S.routines.push(c); save(); toast('Rutina duplicada'); render(); }},

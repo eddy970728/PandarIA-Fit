@@ -407,7 +407,8 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
               (f.cuenta.entradas = f.cuenta.entradas || []).push(dia);
               if (E.ini !== ini) f.errores.add(`entrada nativa (${url}) con el entreno en marcha: cambió el entreno (día ${dia})`);
               if (E.wk !== 1 || E.dom !== E.ly) f.errores.add(`entrada nativa (${url}): ${E.wk} pantallas de entreno, ${E.dom} en pantalla para ${E.ly} (día ${dia})`);
-              if (E.md.trim()) f.errores.add(`entrada nativa (${url}) con el entreno en marcha: se abrió una ventana: «${E.md.trim().slice(0, 80)}» (día ${dia})`);
+              // (una ventana normal del entreno, como «¡Intervalos completados!» si la clase terminó en segundo plano, no cuenta)
+              if (/Cómo llegas hoy|How are you (feeling )?today|Como você chega hoje|Ya tienes un entreno en curso|You already have a workout|Você já tem um treino/i.test(E.md)) f.errores.add(`entrada nativa (${url}) con el entreno en marcha: se abrió una ventana: «${E.md.trim().slice(0, 80)}» (día ${dia})`);
               a.ev(`while(MODALS.length) closeModal();`); }
             if (st.viaje && !a.ev(`!!S.active.viaje`)) f.datos.add(`modo viaje activado pero el entreno empezó normal (día ${dia}) · ${a.ev(`JSON.stringify({rid:'${rid}', act:S.active.routineId, previo:'${activoPrevio}', vj:WK_VIAJE, dt:WK_VIAJE?Date.now()-WK_VIAJE.t:null})`)}`);
             if (st.viaje) (f.cuenta.viajes = f.cuenta.viajes || []).push([dia, a.ev(`(S.active.viaje||{}).n||0`)]);
@@ -509,7 +510,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
           const enLb = a.ev(`S.settings.unit==='lb'`), enIn = a.ev(`S.settings.uLong==='in'`); // escribe en la unidad que ve en pantalla (cintura en in o cm, la que muestra la app) (un toque al azar en Ajustes puede cambiarla)
           const v = p.datosRaros && r() < 0.2 ? ['0', '-5', '999', '72,5', ' 70 ', 'abc', ''][Math.floor(r() * 7)] : (enLb ? (peso * 2.20462).toFixed(1) : peso.toFixed(1));
           const dec = reg ? a.ev(`typeof decSep==='function'?decSep():'.'`) : '.', vv = reg && /^\d+\.\d+$/.test(v) ? v.replace('.', dec) : v;
-          a.avanzar(500); limpiar(); a.w.__T = b0 + H; limpiar(); a.tocar('addMeasure'); a.ev(`(()=>{ const i=document.querySelector('#m_peso'); if (i) i.value='${vv}'; const c=document.querySelector('#m_cintura'); if (c && ${new Date(b0).getUTCDate() <= 7}) c.value='${((cintura += (st.meta === 'grasa' ? -0.4 : 0.05)) / (enIn ? 2.54 : 1)).toFixed(1)}'; })()`); a.tocar('mSave'); const trasGuardar = a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals')||{}).textContent||'').replace(/\\s+/g,' ').slice(0,160)`); limpiar();
+          a.avanzar(500); limpiar(); a.w.__T = b0 + H; limpiar(); a.tocar('addMeasure'); a.ev(`(()=>{ const i=document.querySelector('#m_peso'); if (i) i.value='${vv}'; const c=document.querySelector('#m_cintura'); if (c && ${new Date(b0).getUTCDate() <= 7}) c.value='${((cintura = Math.max(58, cintura + (st.meta === 'grasa' ? -0.4 : 0.05))) / (enIn ? 2.54 : 1)).toFixed(1)}'; })()`); a.tocar('mSave'); const trasGuardar = a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals')||{}).textContent||'').replace(/\\s+/g,' ').slice(0,160)`); limpiar();
           const ult = a.ev(`(S.measures.filter(m=>m.peso).slice(-1)[0]||{}).peso`);
           if (process.env.DBGP) console.log('lunes', dia, v, ult, a.ev(`S.settings.unit+'/'+S.settings.uLong`), trasGuardar.slice(0,120), a.ev(`[...document.querySelectorAll('.toast')].map(t=>t.textContent).join('|')`));
           // 1.14: un valor imposible («0», «abc») se rechaza; sin pesos anteriores no queda ninguno guardado, y eso es lo correcto

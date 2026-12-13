@@ -70,6 +70,9 @@ for (const modo of ['update', 'keep']){
     A.wkMenu(it.uid); const f=Object.values(CB).reverse().find(f=>typeof f==='function'&&String(f).includes("'picker'")); if (f) f(); openLayer=o; if (!p) return 'sin buscador';
     S.active=null; save(); p.onPick(S.routines[0].items[0].exId); return 'ok'; }catch(e){ return String(e); } })()`);
   ok('entreno: elegir en el buscador de «Reemplazar» con el entreno ya terminado no da error', r === 'ok', r); }
+// Auditoría de 1000 (semilla 16): «Editar rutina» desde un menú de una rutina ya borrada no da error
+{ const r = w.eval(`(()=>{ try{ A.editRoutine('no-existe-xyz'); return 'ok'; }catch(e){ return String(e); } })()`);
+  ok('rutinas: editar una rutina que ya no existe no da error', r === 'ok', r); }
 ok('sin errores', !errs.length, errs.join(' | '));
 console.log(res.join('\n'));
 console.log(fallos ? `\n✗ ${fallos} fallos` : '\n✓ Todo correcto');

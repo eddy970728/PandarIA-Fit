@@ -53,7 +53,9 @@ if (page) {
   await page.evaluate(() => { A.tab('ajustes'); }); await page.waitForTimeout(500);
   // siempre la misma pantalla (el perfil): el primer botón de Ajustes puede ser «Iniciar sesión con Google», que abre una ventana
   // del sistema; el botón atrás cierra antes esa ventana (y en el emulador no hay cuenta de Google)
-  await page.evaluate(() => { LAYERS.length = 0; MODALS.length = 0; renderModals(); renderLayers(); A.openProfile(); }); await page.waitForTimeout(800);
+  // (se cierran de verdad, con su historial: vaciar LAYERS a mano dejaba entradas viejas y el «atrás» caía en una de ellas)
+  await page.evaluate(() => { while (MODALS.length) closeModal(); closeAllLayers(); }); await page.waitForTimeout(700);
+  await page.evaluate(() => { A.openProfile(); }); await page.waitForTimeout(800);
   const capas = await page.evaluate(() => LAYERS.length + MODALS.length); await sh('input keyevent 4'); await page.waitForTimeout(1000);
   const capas2 = await page.evaluate(() => LAYERS.length + MODALS.length).catch(() => -1), foco = await sh('dumpsys window | grep -E "mCurrentFocus|mFocusedApp"'), delante = /com\.pandaria\.fit/.test(foco);
   dato(`atrás: capas ${capas} → ${capas2}`); if (capas > 0 && capas2 >= capas) mal('el botón atrás no cerró la pantalla abierta'); if (!delante) mal('el botón atrás sacó de la app con una pantalla abierta (foco: ' + foco.replace(/\s+/g, ' ').slice(0, 140) + ')'); await foto('15-tras-atras');
