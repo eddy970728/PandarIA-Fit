@@ -149,7 +149,7 @@
   function ayunoTerminarReloj(o){
     if (!prem() || yaHecho(o.id)) return; const f = nut().fast, a = f.active; if (!a){ marcar(o.id); return; }
     const end = o.t ? Math.max(a.start, Math.min(Date.now(), o.t * 1000)) : Date.now(), el = (end - a.start) / 3600000;
-    if (el >= (typeof FAST_MIN_H === 'number' ? FAST_MIN_H : 1)){ f.history.push({start: a.start, end, goalH: a.goalH, ok: !a.goalH || el >= a.goalH}); f.history = f.history.slice(-1100); }
+    if (el >= (typeof FAST_MIN_H === 'number' ? FAST_MIN_H : 1)){ if (typeof window.fastHistAdd === 'function') window.fastHistAdd({start: a.start, end, goalH: a.goalH, ok: !a.goalH || el >= a.goalH}); else { f.history.push({start: a.start, end, goalH: a.goalH, ok: !a.goalH || el >= a.goalH}); f.history = f.history.slice(-1100); } }
     f.active = null; f.deshacer = {a: {start: a.start, goalH: a.goalH}, end, guardado: el >= 1}; marcar(o.id); save(); render.keep = true; render();
   }
   /* ---------- 1.13 · Mi PandarIA en el reloj (fase 5) ---------- */

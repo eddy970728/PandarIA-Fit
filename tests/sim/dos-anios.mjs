@@ -142,6 +142,15 @@ if (process.env.COMBOS === '1') {
       if (hab === 'olvida') p.olvida = true;
       if (hab === 'caotico') Object.assign(p, { datosRaros: true, doble: true, nocturno: true }); }
     if (c.reloj && rr() < 0.7) p.premium = true; // quien tiene reloj suele ser Premium (para entrenar sin el iPhone)
+    // 14 dic 2026 (Eddy: «los primeros 500 uso normal y los otros un uso extremo e intensivo»): desde EXTREMO_DESDE cada
+    // persona lo usa todo, a diario, a deshoras, con datos caóticos, entrenos olvidados, cambios de unidades e idioma y viajes.
+    const XD = process.env.EXTREMO_DESDE; if (XD !== undefined && XD !== '' && i >= +XD) { p.extremo = true;
+      Object.assign(p, { constancia: 'alta', doble: true, nocturno: true, datosRaros: true, olvida: rr() < 0.5, premium: true, cardio: true });
+      if (p.comida === 'nada') p.comida = 'bien';
+      if (!p.ayuno && !(p.edad < 18 || S0 === 'tca' || S0 === 'imcBajo' || S0 === 'embarazoCompleto')) p.ayuno = pick(['16:8', '18:6', '20:4', 'OMAD']);
+      for (let d = 10 + (i % 20), k = 0; d < 730; d += 45, k++) { ev(d, 'unit', k % 2 ? 'kg' : 'lb'); ev(d + 7, 'lang', ['en', 'pt', 'es'][(k + i) % 3]); }
+      for (let d = 25 + (i % 30); d < 730; d += 70) { ev(d, 'viaje', true); ev(d + 6, 'viaje', false); }
+      p.nuevo = 'extremo'; }
     P.push(p);
   }
 }
@@ -397,7 +406,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
               if (sem) { sem.click(); a.avanzar(300); (f.cuenta.semaforo = f.cuenta.semaforo || []).push(dia); continue; }
               if (emp) { emp.click(); a.avanzar(200); } else break;
             }
-            if (st.viaje && !a.ev(`!!S.active`) && !a.ev(`/material|equipment|equipamento/i.test((document.querySelector('.toast')||{}).textContent||'')`)) f.datos.add(`modo viaje: no empezó el entreno ni avisó (día ${dia}) · ${a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals .scrim:last-child')||{}).textContent||'').slice(0,120)+' | '+[...document.querySelectorAll('.toast')].map(t=>t.textContent).join('/').slice(0,100)`)}`);
+            if (st.viaje && !a.ev(`!!S.active`) && !a.ev(`/material|equipment|equipamento|rutina primero|routine first|rotina primeiro/i.test((document.querySelector('.toast')||{}).textContent||'')`)) f.datos.add(`modo viaje: no empezó el entreno ni avisó (día ${dia}) · ${a.ev(`LAYERS.map(l=>l.t).join(',')+' | '+((document.querySelector('#modals .scrim:last-child')||{}).textContent||'').slice(0,120)+' | '+[...document.querySelectorAll('.toast')].map(t=>t.textContent).join('/').slice(0,100)`)}`);
             if (!a.ev(`!!S.active`)) { limpiar(); continue; }
             // 12 dic (bugs de Eddy que la simulación no veía): entrar por la actividad en vivo, la notificación o un widget con el
             // entreno en marcha. Tiene que volver al MISMO entreno, con una sola pantalla de entreno y sin preguntar nada.
