@@ -1,4 +1,5 @@
 • Widgets renovados: Hoy toca, Agua, Ayuno, Racha y el nuevo Mi PandarIA son gratis. Con Premium, tu liga en Mi PandarIA y Mi día.
 • Botones en Ajustes rápidos: empezar entreno, +1 vaso y ayuno.
 • Tu ayuno en una notificación fija. En Android 16, el entreno y el ayuno se ven junto a la hora.
+• En el descanso, «Siguiente» sigue el orden de tu rutina y «Pendiente» te recuerda el ejercicio que te saltaste.
 • Otras correcciones de errores menores.

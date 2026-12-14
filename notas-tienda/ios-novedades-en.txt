@@ -4,4 +4,8 @@
 • Controls for Control Center, the Lock Screen and the Action button: start workout, +1 glass and fasting.
 • Voice shortcuts: “Start workout in PandarIA Fit”, “Add water in PandarIA Fit” and “Start fast in PandarIA Fit”.
 • Apple Watch: Today’s workout, Water and Streak are now free on your watch face. With Premium, new League, Calories and Week complications.
+• During rest, “Next” follows your routine’s order and “Skipped” reminds you of the exercise you skipped. Also on Apple Watch.
+• Travel mode: your gym routine no longer changes when you finish.
+• History by month: see your workouts month by month and load earlier months.
+• Workouts run more smoothly.
 • Other minor bug fixes.

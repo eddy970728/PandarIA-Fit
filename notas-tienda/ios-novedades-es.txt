@@ -4,4 +4,8 @@
 • Controles para el Centro de control, la pantalla bloqueada y el botón de Acción: empezar entreno, +1 vaso y ayuno.
 • Atajos de voz: «Empezar entreno en PandarIA Fit», «Añadir agua en PandarIA Fit» y «Empezar ayuno en PandarIA Fit».
 • Apple Watch: Entreno de hoy, Agua y Racha ya son gratis en tu esfera. Con Premium, complicaciones nuevas de Liga, Calorías y Semana.
+• En el descanso, «Siguiente» sigue el orden de tu rutina y «Pendiente» te recuerda el ejercicio que te saltaste. También en el Apple Watch.
+• Modo viaje: al terminar, tu rutina del gimnasio ya no cambia.
+• Historial por meses: «Ver todos» y «Ver meses anteriores».
+• El entreno va más fluido.
 • Otras correcciones de errores menores.

@@ -1,4 +1,5 @@
 • Refreshed widgets: Up today, Water, Fasting, Streak and the new Mi PandarIA are free. With Premium, your league in Mi PandarIA and My day.
 • Quick Settings tiles: start workout, +1 glass and fasting.
 • Your fast in a pinned notification. On Android 16, your workout and your fast show next to the clock.
+• During rest, “Next” follows your routine’s order and “Skipped” reminds you of the exercise you skipped.
 • Other minor bug fixes.
