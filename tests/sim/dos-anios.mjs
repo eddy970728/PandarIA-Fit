@@ -5,7 +5,7 @@
 // La app se cierra y se vuelve a abrir cada 45 días (como en un teléfono), y cada 2 semanas recorre todas las pantallas.
 // Comprueba errores, textos rotos, culpa, coherencia científica, datos que se pierden y el tiempo de las pantallas con 2 años de datos.
 //   node tests/sim/dos-anios.mjs [días=730] [desde-hasta=0-119]
-import { abrirApp, rng, RAROS } from './app.mjs';
+import { abrirApp, rng, RAROS, IOS } from './app.mjs';
 import fs from 'node:fs';
 import { oraculoJS } from './oraculo.mjs';
 // Auditoría 4: botones que nadie tocaba, repartidos entre las 200 personas (cada acción la prueban 3 personas distintas)
@@ -404,6 +404,17 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             if (r() < 0.35) { const ini = a.ev(`S.active.start`), url = elegir(['pandariafit://entreno/vivo', 'pandariafit://entreno', 'pandariafit://entreno?rid=' + rid]);
               // 13 dic (semilla 17): a veces sin enlace y con el teléfono bloqueado mucho rato (25 min, el descanso ya terminó): al volver sigue el mismo entreno
               const bloq = r() < 0.3; a.aviso('pause'); a.avanzar(bloq ? 25 * 60000 : r() < 0.5 ? 40000 : 4 * 60000); if (!bloq) a.aviso('appUrlOpen', { url }); a.aviso('resume'); if (bloq) a.avanzar(1500);
+              // 13 dic (semilla 18, Eddy: «todas las acciones de widgets y actividades en vivo»): además, 1 a 3 toques más desde fuera
+              // con el entreno en marcha: otros widgets, botones de la actividad en vivo, toques guardados de los widgets, en Android
+              // los botones de las notificaciones y en iPhone con reloj, órdenes del Apple Watch
+              for (let k = 1 + Math.floor(r() * 3); k > 0; k--) { const x = r();
+                if (x < 0.25) a.aviso('appUrlOpen', { url: elegir(['pandariafit://agua/vaso', 'pandariafit://ayuno', 'pandariafit://mipandaria', 'pandariafit://historial', 'pandariafit://comida', 'pandariafit://premium', 'pandariafit://rutinas', 'pandariafit://ayuno/empezar']) });
+                else if (x < 0.5) a.aviso('nativeAction', { action: elegir(['setdone', 'plus30', 'skip', 'widgetAction']) });
+                else if (x < 0.65) { a.ev(`window.pfWidgetApply && window.pfWidgetApply(${JSON.stringify([elegir([{ type: 'water', ml: 250 }, { type: 'wundo' }, { type: 'fstart' }, { type: 'fastStart' }, { type: 'fend' }, { type: 'chk', k: 'energy', v: 2 }])])})`); a.avanzar(800); }
+                else if (!IOS) a.aviso('localNotificationActionPerformed', { actionId: elegir(['w250', 'faststart', 'tap', 'tap']), notification: { extra: { go: elegir(['workout', 'water', 'fast', 'mp', 'report']) } } });
+                else if (a.ev(`!!(window.__WL&&window.__WL.mensaje)`)) { const o = JSON.parse(a.ev(`JSON.stringify((()=>{ const it=S.active&&S.active.items.find(i=>i.sets.some(s=>!s.done)); return it?{uid:it.uid,i:it.sets.findIndex(s=>!s.done)}:{}; })())`));
+                  const m = elegir([Object.assign({ c: 'hecha' }, o), { c: 'mas30' }, { c: 'saltarDescanso' }, { c: 'agua', ml: 250 }, Object.assign({ c: 'anadirSerie' }, o), { c: 'hola' }, { c: 'empezar', rid }]);
+                  a.ev(`window.__WL.mensaje({m:${JSON.stringify(JSON.stringify(m))}})`); a.avanzar(1500); } }
               const E = JSON.parse(a.ev(`JSON.stringify({ini:S.active&&S.active.start, wk:LAYERS.filter(l=>l.t==='workout').length, dom:document.getElementById('layers').children.length, ly:LAYERS.length, md:(document.getElementById('modals')||{}).textContent||''})`));
               (f.cuenta.entradas = f.cuenta.entradas || []).push(dia);
               if (E.ini !== ini) f.errores.add(`entrada nativa (${url}) con el entreno en marcha: cambió el entreno (día ${dia})`);

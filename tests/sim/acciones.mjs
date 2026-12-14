@@ -38,8 +38,31 @@ const PANTALLAS = ['aguaStats','alimBuscar','alimNuevo','archived','avoid','card
   'estadoDia','explorar','fastStats','goalForm','guiado','hazte','hcMenu','intervals','measure','menu','mpCal','mpComo','mpCont','mpDia','mpLiga','nfMenu','partida',
   'periodo','permisos','photoCmp','plan','premium','premiumRegalo','privacy','profile','recuMapa','regreso','reloj','relojComplicaciones','relojSecciones',
   'relojZonas','retoNuevo','suplementos','tarjeta','updNew','updWhatsNew','wizPandaria','session','routine','exercise','summary','editor'];
-const PARAMS = `({session:{id:(S.sessions[S.sessions.length-1]||{}).id}, summary:{id:(S.sessions[S.sessions.length-1]||{}).id}, routine:{id:(S.routines[0]||{}).id},
+const PARAMS = `({intervals:{cfg:Object.assign(intDefaults(),clone(S.intCfg||{}))}, session:{id:(S.sessions[S.sessions.length-1]||{}).id}, summary:{id:(S.sessions[S.sessions.length-1]||{}).id}, routine:{id:(S.routines[0]||{}).id},
   editor:{id:(S.routines[0]||{}).id}, exercise:{id:'press_banca'}, wizPandaria:{step:0}, updNew:{v:'1.14',notas:['Prueba']}, updWhatsNew:{}})`;
+// 13 dic (Eddy: «explora secciones que pasamos por alto»): estados que la persona del mapa no tenía, para que sus botones tengan camino
+const W1 = `A.startWorkout(S.routines.find(r=>!r.archived).id); [...document.querySelectorAll('#modals .btn.pri[data-a="cbm"]')].slice(-1).forEach(b=>b.click());`;
+export const ESTADOS = [
+  `S.routines[S.routines.length-1].archived=true; save(true); openLayer('archived',{});`,
+  `S.settings.avoid={press_banca:'molesta',sentadilla:'gusta'}; save(true); openLayer('avoid',{});`,
+  `A.tab('nutricion'); NSEG='agua'; A.water(250,'Vaso'); A.water(500,'Botella'); render();`,
+  `(()=>{ const f=nut().fast; f.deshacer={a:{start:Date.now()-15*3600e3,goalH:16},end:Date.now()-60000,guardado:true}; save(true); A.tab('nutricion'); NSEG='ayuno'; render(); })()`,
+  `(()=>{ const s0=S.sessions[0]; for(let k=0;k<160;k++){ const s=JSON.parse(JSON.stringify(s0)); s.id='v'+k; s.end=Date.now()-(60+k*4)*DAY; s.start=s.end-3600e3; S.sessions.unshift(s);} save(true); A.tab('historial'); })()`,
+  `A.tab('historial'); try{ HSEG='retos'; }catch(e){} render();`,
+  `openLayer('wizGrupo',{muscles:['pecho','espalda'],goal:'musculo',minutes:45});`,
+  `A.mpPausaIni(5); A.tab('mipandaria');`,
+  `A.openIntervals(); A.intStart();`,
+  W1 + ` A.guiAbrir && A.guiAbrir();`,
+  W1 + ` (()=>{ const it=S.active.items.find(i=>['bar','smi','hex'].some(q=>getEx(i.exId).eq.includes(q))); if (it) plateCalc(60,getEx(it.exId)); })()`,
+  `A.tab('ajustes'); window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',Plugins:{}}; render();`,
+  `openLayer('permisos',{}); `,
+  `openLayer('alimBuscar',{}); `,
+  `A.tab('mipandaria'); (S.mp=S.mp||{}); render();`,
+];
+for (const j of ESTADOS) RAICES.push([['@js', j]]);
+// la bienvenida, paso a paso (el recorrido no repite «Siguiente», así que cada paso es una raíz); también la de menores y con «recuperar»
+for (const paso of ['idioma','hola','cuenta','recuperar','ia','nombre','unidades','edad','menor','cuerpo','semana','lesiones','objetivos','analisis','partida','premium','permisos','listo'])
+  RAICES.push([['@js', `LAYERS.length=0; S.settings.onboarded=false; openLayer('onboard',{step:0,level:'principiante',preset:null,paso:'${paso}',info:${paso==='recuperar'?"{at:Date.now()-DAY,modelo:'iPhone',r:{entrenos:3,rutinas:2,dias:1,fotos:0}}":'null'},premPaso:true,pf:{injuries:[],age:${paso==='menor'?15:30},name:'Ana'}});`]]);
 for (const k of PANTALLAS) RAICES.push([['@js', `openLayer('${k}', (${PARAMS})['${k}']||{});`]]);
 
 function botones(a) {
@@ -61,7 +84,7 @@ function volver(a) { a.ev(RESTAURAR); if (TIMERS0 && a.soloTimers) a.soloTimers(
 function repetir(a, camino) { volver(a); for (const p of camino) paso(a, p); }
 
 // búsqueda en anchura: para cada acción, el camino más corto que la muestra en pantalla
-export function mapaAcciones(a, { prof = 3, maxNodos = 700, raices = RAICES } = {}) {
+export function mapaAcciones(a, { prof = +process.env.PROF || 3, maxNodos = 700, raices = RAICES } = {}) {
   a.ev(STUBS); a.ev(GUARDAR); TIMERS0 = a.timers ? a.timers() : null;
   const rutas = {}, cola = raices.map(r => ({ camino: r.slice(), base: r.length })), visto = new Set(); let nodos = 0;
   while (cola.length && nodos < maxNodos) {
@@ -127,7 +150,7 @@ if (process.argv[1] && process.argv[1].endsWith('acciones.mjs') && process.argv.
   // raíces: un número, una lista «3,4,5» o «nuevo» para empezar el archivo de cero
   const arg = process.argv[process.argv.indexOf('--mapa') + 1] || '0', nuevo = process.argv.includes('--nuevo');
   const ir = arg.split(',').map(Number).filter(i => RAICES[i]);
-  const t0 = Date.now(); const { rutas, nodos } = mapaAcciones(a, { raices: ir.map(i => RAICES[i]), maxNodos: 250 * ir.length });
+  const t0 = Date.now(); const { rutas, nodos } = mapaAcciones(a, { raices: ir.map(i => RAICES[i]), maxNodos: (+process.env.NODOS || 250) * ir.length });
   const prev = !nuevo && fs.existsSync(RUTAS_F) ? JSON.parse(fs.readFileSync(RUTAS_F, 'utf8')) : {};
   for (const [k, v] of Object.entries(rutas)) if (!prev[k] || prev[k].camino.length > v.camino.length) prev[k] = v;
   fs.writeFileSync(RUTAS_F, JSON.stringify(prev, null, 0).replace(/\},"/g, '},\n"'));

@@ -547,7 +547,8 @@
     const x = (ev && ev.notification && ev.notification.extra) || {}, act = ev && ev.actionId;
     setTimeout(() => { try{
       if (act === 'w250' || act === 'w500'){ A.water(act === 'w250' ? 250 : 500); toast('💧 Agua añadida'); return; }
-      if (act === 'faststart'){ if (!nut().fast.active) A.fastStart(); A.tab('ayuno'); return; }
+      if (act === 'faststart'){ const f = nut().fast; A.tab('ayuno'); // 13 dic: igual que el enlace del widget (sin cuestionario hecho o con el ayuno desaconsejado, no empieza)
+        if (!f.screened) A.fastScreen(); else if (f.blocked) toast('El ayuno no es recomendable para ti sin supervisión'); else if (!f.active) A.fastStart(); return; }
       if (act === 'fastend'){ A.tab('ayuno'); if (nut().fast.active) setTimeout(() => A.fastEnd(), 350); return; } // 1.5: abre la app y pregunta
       if (act === 'start' && x.rid && findR(x.rid)){ A.startWorkout(x.rid); return; }
       switch (x.go){
@@ -959,6 +960,8 @@
       const msgs = [];
       let ml = 0;
       acts.forEach(a => { try{
+        // 13 dic (auditoría de widgets): el widget de Android anota «fstart»/«fend»; el de iPhone, «fastStart»/«fastEnd»
+        if (a && (a.type === 'fstart' || a.type === 'fend')) a = Object.assign({}, a, {type: a.type === 'fstart' ? 'fastStart' : 'fastEnd'});
         if (a.type === 'water'){ const at = a.at || Date.now(), k = dayKey(at), n = nut(), add = +a.ml || 250;
           n.waterLog = n.waterLog || {}; (n.waterLog[k] = n.waterLog[k] || []).push(Object.assign({t: at, ml: add}, a.n ? {n: String(a.n).slice(0, 18)} : {}));
           n.waterLog[k].sort((x, y) => x.t - y.t); n.water[k] = (n.water[k] || 0) + add; n.waterLast = Math.max(n.waterLast || 0, at); ml += add; }
