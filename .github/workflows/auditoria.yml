@@ -20,8 +20,11 @@ on:
         description: '1 = las combinaciones de uso, salud y teléfono (iPhone con o sin reloj, Android, Salud/Health Connect) en vez de las 200 personas'
         default: '0'
       personas:
-        description: 'Con combos=1, cuántas personas distintas (300 de siempre; hasta 765, 3 por máquina)'
+        description: 'Con combos=1, cuántas personas distintas (300 de siempre; hasta 1024)'
         default: '300'
+      extremo:
+        description: 'Con combos=1, desde qué persona el uso es extremo e intensivo (vacío = ninguna; 500 = la mitad de 1000)'
+        default: ''
   push:
     branches: [auditoria]
 
@@ -35,6 +38,7 @@ env:
   SEMILLA: ${{ github.event.inputs.semilla || '0' }}
   COMBOS_ON: ${{ github.event.inputs.combos || '0' }}
   PERSONAS: ${{ github.event.inputs.personas || '300' }}
+  EXTREMO_DESDE: ${{ github.event.inputs.extremo || '' }}
 
 jobs:
   # 200 personas × 1 año, 5 por máquina (0–127: perfiles al azar y yoga/pilates; 128–199: hábitos, viajero, olvidadizo, unidades, políglota y caótico)
