@@ -526,7 +526,7 @@
     if (!LN || !notifOk || !n.on || !n.rest || !S.active) return;
     const a = S.active, list = [], now = Date.now();
     if (a.rest && a.rest.end > now + 1500){
-      const np = nextPending(); let body = tx('A por la siguiente serie', 'On to the next set');
+      const np = wkSiguiente(); let body = tx('A por la siguiente serie', 'On to the next set');
       if (np){ const ex = getEx(np.it.exId), wn = np.it.sets.slice(0, np.i + 1).filter(x => x.t !== 'c').length;
         body = np.it.sets[np.i].t === 'c' ? tx(`Calentamiento de ${ex.n}`, `${trN(ex.n)} warm-up`,{pt:`Aquecimento de ${trS(ex.n)}`}) : tx(`¡A por la serie ${wn} de ${ex.n}!`, `On to set ${wn} of ${trN(ex.n)}!`,{pt:`Bora para a série ${wn} de ${trS(ex.n)}!`}); }
       list.push(mk(ID.rest, tx('⏱️ Descanso terminado', '⏱️ Rest over'), body, new Date(a.rest.end), 'entreno', {go:'workout'}));
@@ -726,7 +726,7 @@
     const a = S.active;
     Object.assign(base, {mode:'workout', title: trS(a.name), startedAt: a.start});
     // 1.3: la notificación muestra la serie siguiente y un botón para marcarla hecha (solo series con peso o repeticiones)
-    if (!a.rest && !a.timer){ const np = nextPending(); if (np){ const ex = getEx(np.it.exId), s1 = np.it.sets[np.i];
+    if (!a.rest && !a.timer){ const np = wkSiguiente(); if (np){ const ex = getEx(np.it.exId), s1 = np.it.sets[np.i];
       if (ex.mode !== 't'){ base.next = {label: tx('Siguiente','Next',{pt:'Próximo'}), btn: tx('✓ Hecha','✓ Done',{pt:'✓ Feita'}), text: serieTxt(np.it, np.i)};
         // 1.14 · iPhone: lo que pasará al tocar «✓ Hecha» en la actividad en vivo, para que cambie al momento aunque la app esté dormida
         if (PW){ const tr = pendienteTras(np), idx = a.items.indexOf(np.it), sup = np.it.superset && a.items[idx + 1] && a.items[idx + 1].superset === np.it.superset;
@@ -735,7 +735,7 @@
       const it = wkItem(a.timer.uid), n = it ? trN(getEx(it.exId).n) : tx('Serie', 'Set');
       base.rest = {kind:'set', end: a.timer.end, total: a.timer.total, title: tx(`Serie por tiempo · ${n}`, `Timed set · ${n}`,{pt:`Série por tempo · ${trS(n)}`}), text: trS(a.name), doneTitle: tx('✅ Tiempo cumplido', '✅ Time is up'), doneText: n, say: tx('Tiempo', 'Time')};
     } else if (a.rest){
-      const en = LANG() !== 'es'; const np = nextPending(); let next = tx('la siguiente serie', 'the next set'), say = tx('Descanso terminado', 'Rest over');
+      const en = LANG() !== 'es'; const np = wkSiguiente(); let next = tx('la siguiente serie', 'the next set'), say = tx('Descanso terminado', 'Rest over');
       if (np){ const ex = getEx(np.it.exId), wn = np.it.sets.slice(0, np.i + 1).filter(x => x.t !== 'c').length, xn = en ? trN(ex.n) : ex.n;
         next = np.it.sets[np.i].t === 'c' ? tx(`calentamiento de ${xn}`, `${xn} warm-up`,{pt:`aquecimento de ${trS(xn)}`}) : tx(`serie ${wn} de ${xn}`, `set ${wn} of ${xn}`,{pt:`série ${wn} de ${trS(xn)}`}); say = tx(`Descanso terminado. Siguiente: ${xn}`, `Rest over. Next: ${xn}`,{pt:`Descanso terminado. Próximo: ${trS(xn)}`}); }
       if (PW && np) base.vivo = {sig: serieTxt(np.it, np.i), label: tx('Siguiente','Next',{pt:'Próximo'}), boton: getEx(np.it.exId).mode !== 't'};
@@ -749,9 +749,10 @@
     return `${trN(ex.n)} · ${kg ? fmtNum(toUnit(kg, it.exId)) + ' ' + exUnit(it.exId) + ' × ' : ''}${reps || '?'}`; }
   function serieNom(it, i){ const xn = LANG() !== 'es' ? trN(getEx(it.exId).n) : getEx(it.exId).n, wn = it.sets.slice(0, i + 1).filter(x => x.t !== 'c').length;
     return it.sets[i].t === 'c' ? tx(`calentamiento de ${xn}`, `${xn} warm-up`, {pt: `aquecimento de ${trS(xn)}`}) : tx(`serie ${wn} de ${xn}`, `set ${wn} of ${xn}`, {pt: `série ${wn} de ${trS(xn)}`}); }
-  function pendienteTras(np){ let pasado = false;
-    for (const it of S.active.items) for (let i = 0; i < it.sets.length; i++){ if (it === np.it && i === np.i){ pasado = true; continue; } if (pasado && !it.sets[i].done) return {it, i}; }
-    return null; }
+  // 14 dic (Eddy): en el mismo orden que «Siguiente» de la app (superseries alternadas); si no queda nada abajo, lo que se saltó
+  function pendienteTras(np){ const L = wkOrden(), k = L.findIndex(x => x.it === np.it && x.i === np.i);
+    for (let j = k + 1; j < L.length; j++) if (!L[j].it.sets[L[j].i].done) return L[j];
+    return L.find((x, j) => j !== k && !x.it.sets[x.i].done) || null; }
   let laSig = '';
   function liveSync(force){
     if (!PW) return;
@@ -809,7 +810,7 @@
     setTimeout(() => { try{
       if (a === 'skip' && S.active && S.active.rest) A.wkRestAdj('skip');
       else if (a === 'plus30' && S.active && S.active.rest) A.wkRestAdj('30');
-      else if (a === 'setdone' && S.active && !S.active.rest){ const np = nextPending(); if (np) A.wkCheck(`${np.it.uid}|${np.i}`); }
+      else if (a === 'setdone' && S.active && !S.active.rest){ const np = wkSiguiente(); if (np) A.wkCheck(`${np.it.uid}|${np.i}`); }
       else if ((a === 'ipause' && intRunning() && !INT.paused) || (a === 'iresume' && intRunning() && INT.paused)) A.intPause();
       else if (a === 'iskip' && intRunning()) intNext(true);
       else if (a === 'idone' && intRunning()){ intCatchUp(INT.ph.length); intFinish(); }

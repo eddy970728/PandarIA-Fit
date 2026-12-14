@@ -88,6 +88,32 @@ for (const modo of ['update', 'keep']){
   ok('clase guiada: al terminar con Premium encima se cierra la clase y no la de arriba', /premium/.test(r) && !/guiado/.test(r), r);
   await espera(800); const r2 = w.eval(`String(!LAYERS.some(l=>l.t==='guiado') && !(typeof GUI!=='undefined' && GUI))`);
   ok('clase guiada: no vuelve a empezar desde la primera postura', r2 === 'true', r2); }
+// 14 dic (Eddy): «Siguiente» sigue el orden desde la serie hecha y «Pendiente» recuerda el ejercicio saltado de más arriba
+{ const r = JSON.parse(w.eval(`(()=>{ while(MODALS.length) closeModal(); LAYERS.length=0; renderLayers(); S.active=null; S.settings.bigRest=true;
+    const mk=(id,n)=>({exId:id,uid:'u'+id,rest:90,sets:Array.from({length:n},()=>({t:'n',kg:40,reps:10}))});
+    S.active={start:Date.now(),routineId:null,name:'Prueba',items:[mk('press_banca',3),mk('press_militar',3),mk('curl_biceps',2)],rec:{}}; save();
+    const out={};
+    A.wkCheck('upress_militar|0');                       // se salta el press de banca y hace la 1.ª del militar
+    const s1=wkSiguiente(), p1=wkPendiente(s1); out.sig1=s1&&s1.it.exId+'|'+s1.i; out.pend1=p1&&p1.it.exId+'|'+p1.i;
+    out.ov=(document.getElementById('restov')||document.querySelector('.ovnext')?.parentElement||{}).textContent||'';
+    A.wkCheck('upress_militar|1'); A.wkCheck('upress_militar|2');
+    const s2=wkSiguiente(); out.sig2=s2&&s2.it.exId+'|'+s2.i;     // después del militar, el curl
+    A.wkCheck('ucurl_biceps|0'); A.wkCheck('ucurl_biceps|1');
+    const s3=wkSiguiente(), p3=wkPendiente(s3); out.sig3=s3&&s3.it.exId+'|'+s3.i; out.pend3=p3?'sí':'no';   // no queda nada abajo: vuelve al press de banca
+    // superserie: A1, B1, A2, B2…
+    S.active.items=[mk('press_banca',2),mk('remo_barra',2)]; S.active.items[0].superset='g'; S.active.items[1].superset='g'; S.active.pos=null; S.active.rest=null;
+    A.wkCheck('upress_banca|0'); const s4=wkSiguiente(); out.sig4=s4&&s4.it.exId+'|'+s4.i;
+    A.wkCheck('uremo_barra|0'); const s5=wkSiguiente(); out.sig5=s5&&s5.it.exId+'|'+s5.i;
+    // desmarcar la última hecha: vuelve a ser la siguiente
+    A.wkCheck('uremo_barra|0'); const s6=wkSiguiente(); out.sig6=s6&&s6.it.exId+'|'+s6.i;
+    S.active=null; save(); return JSON.stringify(out); })()`));
+  ok('descanso: tras saltarse el press de banca, «Siguiente» es la 2.ª del press militar', r.sig1 === 'press_militar|1', r.sig1);
+  ok('descanso: «Pendiente» es el press de banca', r.pend1 === 'press_banca|0', r.pend1);
+  ok('descanso: la pantalla grande enseña «Pendiente»', /Pendiente/.test(r.ov) && /Siguiente/i.test(r.ov), r.ov.slice(0, 160));
+  ok('descanso: después del militar sigue el curl', r.sig2 === 'curl_biceps|0', r.sig2);
+  ok('descanso: sin nada más abajo, «Siguiente» vuelve al ejercicio saltado y no hay «Pendiente»', r.sig3 === 'press_banca|0' && r.pend3 === 'no', r.sig3 + ' ' + r.pend3);
+  ok('superserie: tras A1 viene B1 y tras B1 viene A2', r.sig4 === 'remo_barra|0' && r.sig5 === 'press_banca|1', r.sig4 + ' ' + r.sig5);
+  ok('desmarcar la última serie hecha la vuelve a poner como siguiente', r.sig6 === 'remo_barra|0', r.sig6); }
 ok('sin errores', !errs.length, errs.join(' | '));
 console.log(res.join('\n'));
 console.log(fallos ? `\n✗ ${fallos} fallos` : '\n✓ Todo correcto');

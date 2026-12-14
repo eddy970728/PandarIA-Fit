@@ -2,6 +2,7 @@ What to test in 1.14
 1. Widgets: touch and hold the Home Screen › Edit › Add Widget › PandarIA Fit. Add Up today, Water, Fasting, Streak and Mi PandarIA (small and medium) and check the data matches the app.
 2. Buttons without opening the app: tap “+250 ml” in Water and “Start” in Fasting (with no fast running). The widget changes at once; when you open the app, the water and the fast must be logged only once.
 16. Rest with the screen locked: the full exercise name shows and, at 0:00, the Live Activity moves to the next set by itself.
+17. Rest with a skipped exercise (skip the first, do the second): “Next” is the next set of the exercise you're doing and “Skipped” below shows the one you skipped; the same on the watch and the Live Activity (“✓ Done” marks that set).
 17. Tap the Live Activity, leave the app in the background for a while and open it again: “How are you today?” must not appear and no other routine should start.
 18. Workout voice with music or a podcast playing: the volume dips only while it speaks and then returns to normal (without closing the app).
 19. Watch in travel mode: when finishing, only “Save” and “Discard” appear (no “Save and update routine”).

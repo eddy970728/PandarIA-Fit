@@ -50,6 +50,7 @@ const ESTADOS = {
   'entreno, descanso viejo': empezar + ` (()=>{ const it=S.active.items.find(i=>i.sets.some(s=>s.t!=='c')); const i=it.sets.findIndex(s=>s.t!=='c'); A.wkCheck(it.uid+'|'+i); if (S.active.rest){ S.active.rest.end=Date.now()-20*60000; } })()`,
   'entreno todo hecho': empezar + ` S.active.items.forEach(it=>it.sets.forEach(s=>{s.done=true;})); S.active.rest=null; save(true); refreshTop();`,
   'entreno gratis': `window.isPremium=()=>false; ` + empezar,
+  'entreno saltando el 1.º': empezar + ` (()=>{ const its=S.active.items.filter(i=>i.sets.some(s=>s.t!=='c')&&getEx(i.exId).mode!=='t'); const it=its[1]; const i=it.sets.findIndex(s=>s.t!=='c'); A.wkCheck(it.uid+'|'+i); window.__salto=it.uid; })()§S.active.rest=null; save(true);`,
   'intervalos': `A.openIntervals(); A.intStart();`,
   'ayuno activo': `nut().fast.active={start:Date.now()-5*3600e3,goalH:16}; save(true); render();`,
   'ayuno sin cribado': `nut().fast.screened=false; save(true); render();`,
@@ -178,6 +179,8 @@ for (const [est, js] of Object.entries(ESTADOS)) {
     if (e.n === 'reloj ayuno terminar' && est === 'ayuno activo' && B.ayuno) fallo(est, e.n, 'el ayuno no terminó');
     if (e.n === 'reloj intervalos saltar' && est === 'intervalos' && !B.int) fallo(est, e.n, 'saltar terminó los intervalos');
     if (e.n === 'widget ayuno empezar hace 3 h (Android)') { const sol = ev(`(()=>{ const H=nut().fast.history, a=nut().fast.active, fin=H.reduce((m,x)=>Math.max(m,x.end||0),0); return !!(a && fin && a.start < fin); })()`); if (sol) fallo(est, e.n, 'el ayuno empieza antes de que terminara el anterior'); }
+    // 14 dic (Eddy): con un ejercicio saltado, «✓ Hecha» marca la siguiente del ejercicio en curso, no la del saltado; el reloj recibe «Pendiente»
+    if (est === 'entreno saltando el 1.º' && e.nat === 'setdone' && !/segundo plano/.test(e.n)) { const r = ev(`(()=>{ const it=wkItem(window.__salto); return it.sets.filter(s=>s.done).length; })()`); if (r !== 2) fallo(est, e.n, `«Hecha» no marcó la serie siguiente del ejercicio en curso (${r} hechas)`); }
     if (A0.rutinas !== B.rutinas && !/rutina\?c=/.test(e.url || '')) fallo(est, e.n, `rutinas ${A0.rutinas} → ${B.rutinas}`);
   }
 }

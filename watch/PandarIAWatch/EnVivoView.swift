@@ -319,6 +319,9 @@ struct DescansoView: View {
                 }
                 .frame(width: 92, height: 92)
                 Text(e.textoSiguiente).font(.system(size: 11)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
+                if let p = e.pendiente {   // 1.14 (Eddy): el ejercicio que te saltaste más arriba
+                    Text(L("Pendiente", "Skipped", "Pendente") + ": " + p).font(.system(size: 10)).foregroundStyle(Color.pfNaranja.opacity(0.9)).lineLimit(1).minimumScaleFactor(0.7)
+                }
                 HStack(spacing: 6) {
                     Button("+30 s") { e.masTreinta() }
                     Button(L("Saltar", "Skip", "Pular")) { e.saltarDescanso() }

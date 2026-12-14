@@ -774,13 +774,13 @@ final class Tienda: ObservableObject {
         defer { aplicarFases(v.fases) }   // 1.13: clase guiada (yoga, pilates, movilidad) encima del entreno
         if let e = enCurso, e.rutina.id == rid {
             e.enViaje = v.viaje ?? false
-            e.aplicar(rutina, descanso: desc)
+            e.aplicar(rutina, descanso: desc, sig: v.sig.map { ($0.id, $0.i) }, pend: v.pend)
         } else {
             let e = EntrenoEnCurso(rutina: rutina, premium: premium, inicio: v.inicio.map { Date(timeIntervalSince1970: $0) } ?? Date())
             e.enviar = { [weak self] o in self?.conexion.enviar(o) }
             e.avisoAntes = aviso10
             e.enViaje = v.viaje ?? false
-            e.aplicar(rutina, descanso: desc)
+            e.aplicar(rutina, descanso: desc, sig: v.sig.map { ($0.id, $0.i) }, pend: v.pend)
             enCurso = e
             ruta = NavigationPath()
             WKInterfaceDevice.current().play(.start)

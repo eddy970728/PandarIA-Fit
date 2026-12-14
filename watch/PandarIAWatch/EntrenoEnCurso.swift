@@ -53,7 +53,12 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     deinit { reloj?.invalidate() }
 
     // Estado que manda el iPhone: series hechas y descanso
-    func aplicar(_ r: Rutina, descanso: (Date, Int)?) {
+    // 1.14 (Eddy): lo que toca según el iPhone y el ejercicio saltado de más arriba
+    private var sigIPhone: (String, Int)?
+    @Published var pendiente: String?
+
+    func aplicar(_ r: Rutina, descanso: (Date, Int)?, sig: (String, Int)? = nil, pend: String? = nil) {
+        sigIPhone = sig; pendiente = pend
         // el iPhone ya procesó la última serie (la manda como hecha): manda su descanso, aunque sea ninguno
         if descanso != nil { descansoLocal = nil }
         else if let (e, s) = ultimaHecha, r.ejercicios.indices.contains(e), r.ejercicios[e].series.indices.contains(s), r.ejercicios[e].series[s].hecha { descansoLocal = nil }
@@ -71,12 +76,21 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
             fase = .descanso(fin: fin, total: total)
             return
         }
-        if let (e, s) = primeraPendiente() {
+        if let (e, s) = posIPhone() ?? primeraPendiente() {
             if e != ej, case .descanso = fase { WKInterfaceDevice.current().play(.directionUp) }
             ej = e; serie = s; fase = .serie
         } else if conIPhone {
             fase = .fin
         }
+    }
+
+    // la serie que el iPhone dice que toca, si sigue sin hacer (si no, el reloj decide como antes)
+    private func posIPhone() -> (Int, Int)? {
+        // si en el reloj elegiste otro ejercicio y aún le quedan series, manda tu elección
+        if let f = forzado, rutina.ejercicios.indices.contains(f), rutina.ejercicios[f].series.contains(where: { !$0.hecha }) { return nil }
+        guard conIPhone, let (id, i) = sigIPhone, let e = rutina.ejercicios.firstIndex(where: { $0.id == id }) else { return nil }
+        guard let s = rutina.ejercicios[e].series.firstIndex(where: { $0.i == i }), !rutina.ejercicios[e].series[s].hecha else { return nil }
+        return (e, s)
     }
 
     private func primeraPendiente() -> (Int, Int)? {
@@ -249,6 +263,8 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     }
 
     func siguiente() -> (Int, Int)? {
+        // en el descanso, con el iPhone, lo que sigue es lo que dice el iPhone (no lo que quedó sin hacer más arriba)
+        if case .descanso = fase, let p = posIPhone() { return p }
         var e = ej, s = serie + 1
         while e < rutina.ejercicios.count {
             while s < rutina.ejercicios[e].series.count {

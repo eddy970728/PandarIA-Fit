@@ -2,6 +2,7 @@ Qué probar en la 1.14
 1. Widgets: mantén pulsada la pantalla de inicio › Editar › Añadir widget › PandarIA Fit. Pon Hoy toca, Agua, Ayuno, Racha y Mi PandarIA (pequeño y mediano) y comprueba que los datos coinciden con la app.
 2. Botones sin abrir la app: toca «+250 ml» en Agua y «Empezar» en Ayuno (sin ayuno en marcha). El widget cambia al momento; al abrir la app, el agua y el ayuno tienen que estar apuntados una sola vez.
 16. Descanso con la pantalla bloqueada: se lee el ejercicio entero y, al llegar a 0:00, la actividad pasa sola a la serie siguiente.
+17. Descanso con un ejercicio saltado (sáltate el primero y haz el segundo): «Siguiente» es la próxima serie del ejercicio que estás haciendo y debajo sale «Pendiente» con el que te saltaste; igual en el reloj y en la actividad en vivo («✓ Hecha» marca esa serie).
 17. Toca la actividad en vivo, deja la app en segundo plano un buen rato y vuelve a abrirla: no tiene que salir «¿Cómo llegas hoy?» ni empezar otra rutina.
 18. Voz del entreno con música o un pódcast sonando: baja el volumen solo mientras habla y luego vuelve al de antes (sin cerrar la app).
 19. Reloj en modo viaje: al terminar solo salen «Guardar» y «Descartar» (no «Guardar y actualizar rutina»).
