@@ -2049,7 +2049,8 @@ function suggestSet(routine, item, idx){
     if (postura && +set.time>0) t=Math.max(+set.time,+ref.time||0);
     if (last.intensity<9 && !['cardio','movilidad','estiramiento','yoga'].includes(ex.pat) && !item.warm && !item.cool) t+=5;
     if (days>=14) t=Math.round(t*0.85);
-    res.time=t; res.why= t>(+ref.time||0)?'Un poco más que la última vez':'';
+    // 14 dic (revisión a mano): en posturas, volver al tiempo de la rutina no es «un poco más» (p. ej. de 0:40 a 5:00): sin texto
+    res.time=t; res.why= t>(+ref.time||0) && !(postura && t===+set.time && t>(+ref.time||0)+10)?'Un poco más que la última vez':'';
   }
   return res;
 }
@@ -7818,7 +7819,7 @@ A.wkFinish=()=>{
   const total=a.items.reduce((n,it)=>n+it.sets.length,0);
   const iv=a.intensity||6;
   let h=`<div class="sheet"><div class="grab"></div><h3>Terminar rutina</h3>
-    <div class="row xs mut" style="gap:12px;margin:-6px 4px 16px"><span>${done} de ${total} series</span><span>· ${fmtTime((Date.now()-a.start)/1000)}</span></div>`;
+    <div class="row xs mut" style="gap:5px;margin:-6px 4px 16px"><span>${done} de ${total} series</span><span>· ${fmtTime((Date.now()-a.start)/1000)}</span></div>`;
   if (!done){
     h+=`<div class="banner"><span class="ic">${I('alert',20)}</span><div class="sm grow">No marcaste ninguna serie como completada. Toca ✓ en cada serie que hagas para guardarla.</div></div>
     <button class="opt danger" data-a="finDo" data-v="discard"><span class="oi">${I('x',24)}</span><span class="grow"><div class="b">Descartar</div><div class="od">No se guarda nada.</div></span></button>`;
@@ -19280,7 +19281,8 @@ function mpBloqueada(){ const p=mpProgreso(), r=typeof rutinaHoyPendiente==='fun
     <div class="card"><div class="row" style="justify-content:space-between"><b>${tx('7 días con actividad','7 active days',{pt:'7 dias com atividade'})}</b><b>${p.dias} / 7</b></div><div style="margin:8px 0">${barra(p.dias,7,'#4da3ff')}</div><div class="xs mut">${tx('Cuenta cualquier día en que entrenes o registres comida, agua o un ayuno.','Any day you train or log food, water or a fast counts.',{pt:'Conta qualquer dia em que você treine ou registre comida, água ou um jejum.'})}</div></div>
     <button class="btn pri big wide" ${r?`data-a="startWorkout" data-v="${r.id}"`:'data-a="tab" data-v="rutinas"'}>${r?tx(`Entrenar ${esc(r.name)}`,`Train ${esc(trS(r.name))}`,{pt:`Treinar ${esc(trS(r.name))}`}):tx('Ir a mis rutinas','Go to my routines',{pt:'Ir para minhas rotinas'})}</button>
     <p class="xs mut" style="text-align:center;line-height:1.4">${mpTerminada()?tx('Esta temporada ya terminó: actualiza la app para jugar la siguiente.','This season has ended: update the app to play the next one.',{pt:'Esta temporada já terminou: atualize o app para jogar a próxima.'}):tx('Lo que hagas desde hoy ya cuenta: llegarás con tu historia.','What you do from today already counts: you will arrive with your history.',{pt:'O que você fizer a partir de hoje já conta: você chegará com sua história.'})}</p>`; }
-function mpBienvenida(){ openModal(`<div class="sheet"><div class="grab"></div><div style="text-align:center">${mpEmblema('#9aa3ae','I',64)}</div><h3 style="text-align:center">${tx('¡Ya entraste en Mi PandarIA!','You are in Mi PandarIA!',{pt:'Você entrou no Mi PandarIA!'})}</h3>
+function mpBienvenida(){ let R=null; try{ R=mpRango(mpCalc().total); }catch(e){}   // 14 dic: el escudo de tu rango de verdad (antes siempre el I, aunque ya empezaras más arriba)
+  openModal(`<div class="sheet"><div class="grab"></div><div style="text-align:center">${R?mpEmblema(R.color,MP_ROM[R.nivel],64):mpEmblema('#9aa3ae','I',64)}</div><h3 style="text-align:center">${tx('¡Ya entraste en Mi PandarIA!','You are in Mi PandarIA!',{pt:'Você entrou no Mi PandarIA!'})}</h3>
   <div class="sm" style="line-height:1.5;display:flex;flex-direction:column;gap:8px;margin:4px 4px 12px"><div>${tx('🏆 Compites contra ti: tu semana frente a tu media. Nadie más te ve.','🏆 You compete with yourself: your week against your average. Nobody else sees you.',{pt:'🏆 Você compete com você mesmo: sua semana contra sua média. Ninguém mais vê você.'})}</div><div>${tx('⭐ Sumas puntos al entrenar, beber agua, comer, ayunar y hacer las actividades del día. Los rangos nunca bajan.','⭐ You earn points by training, drinking water, eating, fasting and doing the day\'s activities. Ranks never go down.',{pt:'⭐ Você soma pontos ao treinar, beber água, comer, jejuar e fazer as atividades do dia. Os níveis nunca caem.'})}</div><div>${tx('🙈 Si no te apetece, la ocultas desde el menú ⋯ y vuelve cuando quieras.','🙈 If you do not feel like it, hide it from the ⋯ menu and bring it back whenever you want.',{pt:'🙈 Se não quiser, oculte pelo menu ⋯ e traga de volta quando quiser.'})}</div></div>
   <button class="btn pri big wide" data-a="closeModal">${tx('Empezar','Start',{pt:'Começar'})}</button></div>`); }
 function mpCont(k){ const it=MP_CONT.find(x=>x.d===k); if (!it) return null; const menor=+((S.profile||{}).age)>0&&+S.profile.age<18; return menor&&it.alt?Object.assign({},it,it.alt,{alt:null,menor:true}):it; }
