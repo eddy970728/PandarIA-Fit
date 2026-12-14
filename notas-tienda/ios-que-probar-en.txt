@@ -18,4 +18,5 @@ What to test in 1.14
 13. Travel mode: choose “Travelling: do it without equipment”, do the routine and finish: only “Save workout” appears and your gym routine stays the same.
 14. Smoothness: scroll the workout list and switch tabs: no stutters.
 15. Pounds on one exercise (with the app in kilograms): the Live Activity and the watch show lb. The button shows “✓ Done” only once.
+16. Guided class (yoga, Pilates or mobility): during the class, open Food or Premium from a widget; when the class ends it doesn't start over or repeat the explanations.
 If something fails, take a screenshot and send it with “Contact the creator”.

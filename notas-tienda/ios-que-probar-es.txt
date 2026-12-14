@@ -18,4 +18,5 @@ Qué probar en la 1.14
 13. Modo viaje: marca «Estoy de viaje: hacerla sin equipo», haz la rutina y termina: solo sale «Guardar entreno» y tu rutina de gym queda igual.
 14. Fluidez: desplázate por la lista del entreno y cambia de pestaña: sin tirones.
 15. Libras en un ejercicio (con la app en kilos): la actividad en vivo y el reloj muestran lb. El botón dice «✓ Hecha» una sola vez.
+16. Clase guiada (yoga, pilates o movilidad): durante la clase abre Comida o Premium desde un widget; al terminar la clase no vuelve a empezar ni repite las explicaciones.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

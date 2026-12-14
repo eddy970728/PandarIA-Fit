@@ -18,4 +18,5 @@ O que testar na 1.14
 13. Modo viagem: marque «Estou viajando: fazer sem equipamento», faça a rotina e termine: só aparece «Salvar treino» e sua rotina da academia continua igual.
 14. Fluidez: role a lista do treino e troque de aba: sem travadas.
 15. Libras em um exercício (com o app em quilos): a Atividade ao Vivo e o relógio mostram lb. O botão mostra «✓ Feita» uma vez só.
+16. Aula guiada (ioga, pilates ou mobilidade): durante a aula, abra Comida ou Premium por um widget; ao terminar, a aula não recomeça nem repete as explicações.
 Se algo falhar, faça uma captura e envie em “Fale com o criador”.

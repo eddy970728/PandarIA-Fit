@@ -7644,7 +7644,8 @@ A.wkCheck=v=>{
   completeSet(u,+i);
 };
 function completeSet(u,i,seguro){
-  const it=wkItem(u), s=it.sets[+i], ex=getEx(it.exId);
+  // 14 dic (auditoría 18): la confirmación «¿Está bien anotado?» puede contestarse cuando el entreno ya terminó (desde el reloj) o la serie ya no existe
+  const it=S.active?wkItem(u):null, s=it&&it.sets[+i]; if (!it||!s) return; const ex=getEx(it.exId);
   // completar con lo escrito o con la sugerencia
   const row=document.getElementById(`sr-${u}-${i}`);
   if (row) row.querySelectorAll('input').forEach(inp=>{ if(inp.value!=='') { const f=inp.dataset.f; s[f]=f==='kg'?fromUnit(inp.value.replace(',','.'), it.exId):+inp.value.replace(',','.'); } });
@@ -12595,8 +12596,11 @@ function guiAvanzar(hecho){ const p=guiPaso(); if (!p) return;
     if (p.rest>=5) return guiIr('rest',p.rest);
     GUI.k++; return guiIr('pose',guiPaso().dur); }
   if (GUI.fase==='rest'){ GUI.k++; return guiIr('pose',guiPaso().dur); } }
+// 14 dic (auditoría 18): cierra la pantalla de la clase aunque haya otra encima (Premium o el buscador de comidas abiertos desde un
+// widget o una notificación). Antes se cerraba la de arriba, la clase seguía debajo sin datos y volvía a empezar desde la primera postura.
+function cerrarGuiado(){ const i=LAYERS.map(l=>l.t).lastIndexOf('guiado'); if (i<0) return; if (i===LAYERS.length-1) return closeLayer(); LAYERS.splice(i,1); renderLayers(); render.keep=true; render(); progBack(); }
 function guiFin(){ speak(tx('Clase terminada. Buen trabajo.','Class complete. Great work.',{pt:'Aula concluída. Bom trabalho.'})); beep(); vibrate([300,100,300]);
-  GUI=null; if (S.active) delete S.active.guiado; save(); closeLayer(); setTimeout(()=>A.wkFinish(),350); }
+  GUI=null; if (S.active) delete S.active.guiado; save(); cerrarGuiado(); setTimeout(()=>A.wkFinish(),350); }
 function guiTick(){ if (!GUI||GUI.paused||!S.active) return; const p=guiPaso(); if (!p) return;
   const left=guiLeft(), sec=Math.ceil(left);
   const t=document.getElementById('gt'); if (t) t.textContent=fmtTime(sec);
@@ -12637,8 +12641,8 @@ A.guiHecho=()=>{ if (!GUI) return; vibrate(20); guiAvanzar(true); };
 A.guiAdj=v=>{ if (!GUI||GUI.fase!=='rest') return; GUI.dur+= +v; GUI.aviso=GUI.aviso&&guiLeft()<=GUI.dur/2; refreshTop(); };
 A.guiSalir=()=>confirmBox({title:tx('¿Salir de la clase guiada?','Leave the guided class?',{pt:'Sair da aula guiada?'}),
   text:tx('Puedes seguir con la lista de ejercicios o terminar ya y guardar lo que hiciste.','You can continue with the exercise list or finish now and save what you did.',{pt:'Você pode continuar com a lista de exercícios ou terminar agora e salvar o que fez.'}),
-  okText:tx('Terminar y guardar','Finish and save',{pt:'Terminar e salvar'}), ok:()=>{ const g=GUI; GUI=null; if (S.active) delete S.active.guiado; save(); closeLayer(); setTimeout(()=>A.wkFinish(),300); },
-  noText:tx('Ver la lista de ejercicios','See the exercise list',{pt:'Ver a lista de exercícios'}), no:()=>{ GUI=null; if (S.active) S.active.guiadoFuera=true; save(); closeLayer(); }});
+  okText:tx('Terminar y guardar','Finish and save',{pt:'Terminar e salvar'}), ok:()=>{ const g=GUI; GUI=null; if (S.active) delete S.active.guiado; save(); cerrarGuiado(); setTimeout(()=>A.wkFinish(),300); },
+  noText:tx('Ver la lista de ejercicios','See the exercise list',{pt:'Ver a lista de exercícios'}), no:()=>{ GUI=null; if (S.active) S.active.guiadoFuera=true; save(); cerrarGuiado(); }});
 A.guiAbrir=()=>{ if (!S.active) return; delete S.active.guiadoFuera; GUI=null; openLayer('guiado',{}); keepAwake(); };
 // al abrir el entreno de una rutina guiada, la clase se abre sola encima (si no la cerró el usuario)
 { const ol=openLayer; openLayer=function(t,p){ const r=ol.apply(this,arguments); try{ if (t==='workout' && S.active && !S.active.guiadoFuera && !LAYERS.some(l=>l.t==='guiado')){ const rt=findR(S.active.routineId)||{name:S.active.name,items:S.active.items}; if (esGuiada(rt)){ let n=0; const abrir=()=>{ if (!S.active || S.active.guiadoFuera || LAYERS.some(l=>l.t==='guiado')) return;

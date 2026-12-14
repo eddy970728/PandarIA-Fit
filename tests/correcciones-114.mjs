@@ -76,6 +76,18 @@ for (const modo of ['update', 'keep']){
 // Auditoría de 1000 (semilla 16): un ejercicio con solo series de calentamiento no hace que la sugerencia se llame a sí misma sin fin
 { const r = w.eval(`(()=>{ try{ const it={exId:'curl_bayesiano',uid:'zz',sets:[{t:'c',kg:10,reps:10},{t:'c',kg:12,reps:8}]}; const g=suggestSet({pandaria:true,items:[it]},it,0); return g&&typeof g==='object'?'ok':'mal'; }catch(e){ return String(e).slice(0,80); } })()`);
   ok('entreno: sugerencia con solo series de calentamiento sin error', r === 'ok', r); }
+// Auditoría de 1000 (semilla 18): contestar «¿Está bien anotado?» cuando el entreno ya terminó (desde el reloj) no da error
+{ const r = w.eval(`(()=>{ try{ S.active=null; completeSet('no-existe',0,true); return 'ok'; }catch(e){ return String(e); } })()`);
+  ok('entreno: confirmar una serie con el entreno ya terminado no da error', r === 'ok', r); }
+// Auditoría de 1000 (semilla 18): la clase guiada termina bien aunque haya otra pantalla encima (Premium, abierta desde un widget)
+{ w.HTMLMediaElement.prototype.play = () => Promise.resolve(); w.HTMLMediaElement.prototype.pause = () => {};
+  w.eval(`while(MODALS.length) closeModal(); LAYERS.length=0; renderLayers(); S.active=null; A.openTpl('yoga|0'); A.tplAdd();`); await espera(600);
+  w.eval(`while(MODALS.length) closeModal(); LAYERS.length=0; renderLayers(); A.startWorkout(S.routines[S.routines.length-1].id);`);
+  await espera(400); w.eval(`[...document.querySelectorAll('#modals .btn.pri[data-a="cbm"]')].slice(-1).forEach(b=>b.click())`); await espera(1500);
+  const r = w.eval(`(()=>{ if (!LAYERS.some(l=>l.t==='guiado')) return 'no se abrió la clase: '+LAYERS.map(l=>l.t); openLayer('premium',{}); guiFin(); return LAYERS.map(l=>l.t).join(','); })()`);
+  ok('clase guiada: al terminar con Premium encima se cierra la clase y no la de arriba', /premium/.test(r) && !/guiado/.test(r), r);
+  await espera(800); const r2 = w.eval(`String(!LAYERS.some(l=>l.t==='guiado') && !(typeof GUI!=='undefined' && GUI))`);
+  ok('clase guiada: no vuelve a empezar desde la primera postura', r2 === 'true', r2); }
 ok('sin errores', !errs.length, errs.join(' | '));
 console.log(res.join('\n'));
 console.log(fallos ? `\n✗ ${fallos} fallos` : '\n✓ Todo correcto');

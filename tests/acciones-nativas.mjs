@@ -54,6 +54,7 @@ const ESTADOS = {
   'ayuno activo': `nut().fast.active={start:Date.now()-5*3600e3,goalH:16}; save(true); render();`,
   'ayuno sin cribado': `nut().fast.screened=false; save(true); render();`,
   'ayuno bloqueado': `nut().fast.blocked=true; save(true); render();`,
+  'ayuno terminado hace 1 h': `nut().fast.history.push({start:Date.now()-17*3600e3,end:Date.now()-3600e3,goalH:16,ok:true}); save(true); render();`,
 };
 
 const URLS = ['pandariafit://entreno', 'pandariafit://entreno/vivo', `pandariafit://entreno?rid=${RID}`, 'pandariafit://entreno?rid=NOEXISTE',
@@ -176,6 +177,7 @@ for (const [est, js] of Object.entries(ESTADOS)) {
     if (e.n === 'reloj ayuno empezar' && est === 'libre' && !B.ayuno) fallo(est, e.n, 'el ayuno no empezó');
     if (e.n === 'reloj ayuno terminar' && est === 'ayuno activo' && B.ayuno) fallo(est, e.n, 'el ayuno no terminó');
     if (e.n === 'reloj intervalos saltar' && est === 'intervalos' && !B.int) fallo(est, e.n, 'saltar terminó los intervalos');
+    if (e.n === 'widget ayuno empezar hace 3 h (Android)') { const sol = ev(`(()=>{ const H=nut().fast.history, a=nut().fast.active, fin=H.reduce((m,x)=>Math.max(m,x.end||0),0); return !!(a && fin && a.start < fin); })()`); if (sol) fallo(est, e.n, 'el ayuno empieza antes de que terminara el anterior'); }
     if (A0.rutinas !== B.rutinas && !/rutina\?c=/.test(e.url || '')) fallo(est, e.n, `rutinas ${A0.rutinas} → ${B.rutinas}`);
   }
 }
