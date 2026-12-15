@@ -346,7 +346,7 @@
       // 14 dic (Eddy): la serie que toca según el orden del iPhone (no la primera sin hacer) y el ejercicio saltado de más arriba
       ...(() => { try{ const sg = wkSiguiente(), pe = wkPendiente(sg); return {sig: sg ? {id: sg.it.uid, i: sg.i} : null, pend: pe ? trS(getEx(pe.it.exId).n) : null}; }catch(e){ return {}; } })()};
   }
-  let ultC = '', ultA = '', tC = null, tA = null, activoAntes = false, inicioAntes = 0, ptsAntes = 0, tC0 = 0, ivInicio = 0, ivPts = 0;
+  let ultC = '', ultA = '', tC = null, tA = null, activoAntes = false, inicioAntes = 0, ptsAntes = 0, tC0 = 0, ivInicio = 0, ivPts = 0, ivAntes = false;
   function pedir(){
     // 1.13 · intervalos: al guardar o descartar en el iPhone, el reloj guarda (o no) su sesión de Salud y enseña el resumen
     const ivAhora = typeof INT !== 'undefined' && INT ? INT.start : 0;
@@ -371,9 +371,10 @@
     // como mucho 4 s de espera aunque lleguen cambios seguidos (si no, guardados muy seguidos lo retrasaban sin fin)
     clearTimeout(tC); if (!tC0) tC0 = Date.now();
     tC = setTimeout(() => { tC0 = 0; if (!EST.emparejado) return; const j = JSON.stringify(contexto()); if (j !== ultC){ ultC = j; safe(() => W.contexto({json: j})); } }, Math.max(0, Math.min(1500, 4000 - (Date.now() - tC0))));
-    const ahora = !!S.active;
-    if (ahora && !activoAntes && !window.__pfDesdeReloj && WS().abrir && EST.instalada) { window.__pfRelojAbre = Date.now(); safe(() => W.abrirReloj({})); }   // 1.14: la actividad en vivo espera unos segundos (ver native.js)
-    window.__pfDesdeReloj = false; activoAntes = ahora;
+    // 1.15 (Eddy): «Cardio ahora» y «Modo intervalos» no tienen S.active (van en INT): antes el reloj no se abría solo con ellos
+    const ahora = !!S.active, ivYa = typeof INT !== 'undefined' && !!INT;
+    if (((ahora && !activoAntes) || (ivYa && !ivAntes)) && !window.__pfDesdeReloj && WS().abrir && EST.instalada) { window.__pfRelojAbre = Date.now(); safe(() => W.abrirReloj({})); }   // 1.14: la actividad en vivo espera unos segundos (ver native.js)
+    window.__pfDesdeReloj = false; activoAntes = ahora; ivAntes = ivYa;
   }
 
   // 1.13 · descanso que el iPhone pondría tras esa serie (0 dentro de una superserie): el reloj lo usa si el iPhone tarda en contestar
