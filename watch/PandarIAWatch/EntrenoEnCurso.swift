@@ -256,6 +256,17 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
         enviar?(["c": "mas30"])
     }
 
+    // 1.15 (Eddy): −15 s en el descanso, como en el iPhone. Si ya no queda descanso, se salta.
+    func menosQuince() {
+        guard case let .descanso(fin, total) = fase else { return }
+        let nf = fin.addingTimeInterval(-15)
+        if nf <= Date() { saltarDescanso(); return }
+        fase = .descanso(fin: nf, total: max(total - 15, 1)); avisado = false
+        if let d = descansoIPhone { descansoIPhone = (d.0.addingTimeInterval(-15), max(d.1 - 15, 1)) }
+        if let d = descansoLocal { descansoLocal = (d.0.addingTimeInterval(-15), max(d.1 - 15, 1)) }
+        enviar?(["c": "menos15"])
+    }
+
     func saltarDescanso() {
         descansoLocal = nil
         if let enviar { enviar(["c": "saltarDescanso"]); descansoIPhone = nil; colocar(); return }

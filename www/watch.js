@@ -387,7 +387,7 @@
     // «empezar» viejo podía arrancar un entreno solo, horas después. Las sesiones hechas en el reloj sí llegan siempre.
     // Solo se descartan las que no tienen sentido tarde (empezar, +30 s, saltar descanso); las series marcadas en el reloj
     // sin cobertura sí se guardan aunque lleguen después.
-    if (o.t && ['empezar', 'mas30', 'saltarDescanso', 'ivPausa', 'ivSaltar', 'ivRonda', 'guiPausa', 'guiSaltar', 'guiHecho'].includes(o.c) && Date.now() - o.t * 1000 > 30000) return;
+    if (o.t && ['empezar', 'mas30', 'menos15', 'saltarDescanso', 'ivPausa', 'ivSaltar', 'ivRonda', 'guiPausa', 'guiSaltar', 'guiHecho'].includes(o.c) && Date.now() - o.t * 1000 > 30000) return;
     const a = S.active;
     const it = a && o.uid ? a.items.find(x => x.uid === o.uid) : null, s = it && o.i != null ? it.sets[o.i] : null;
     switch (o.c){
@@ -410,6 +410,7 @@
       case 'anadirSerie': if (it && prem()) A.wkAddSet(o.uid); break;
       case 'borrarSerie': if (it && prem() && s && it.sets.length > 1){ it.sets.splice(o.i, 1); if (a.rest && a.rest.uid === o.uid) a.rest = null; save(); refreshTop(); } break;
       case 'mas30': A.wkRestAdj('30'); break;
+      case 'menos15': A.wkRestAdj('-15'); break;   // 1.15: −15 s desde el reloj
       // 1.13 · intervalos y clases guiadas desde el reloj (para todos: es el mando del iPhone)
       case 'ivPausa': if (typeof INT !== 'undefined' && INT && (o.pausa == null || !!o.pausa !== !!INT.paused)) A.intPause(); break;
       case 'ivSaltar': if (typeof INT !== 'undefined' && INT && (o.id == null || o.id === INT.start + '-' + INT.i)) A.intSkip(); break;

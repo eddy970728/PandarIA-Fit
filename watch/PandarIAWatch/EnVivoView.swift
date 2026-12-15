@@ -322,12 +322,13 @@ struct DescansoView: View {
                 if let p = e.pendiente {   // 1.14 (Eddy): el ejercicio que te saltaste más arriba
                     Text(L("Pendiente", "Skipped", "Pendente") + ": " + p).font(.system(size: 10)).foregroundStyle(Color.pfNaranja.opacity(0.9)).lineLimit(1).minimumScaleFactor(0.7)
                 }
-                HStack(spacing: 6) {
-                    Button("+30 s") { e.masTreinta() }
+                HStack(spacing: 4) {   // 1.15 (Eddy): −15 s, como en el iPhone
+                    Button("−15") { e.menosQuince() }
+                    Button("+30") { e.masTreinta() }
                     Button(L("Saltar", "Skip", "Pular")) { e.saltarDescanso() }
                 }
                 .buttonStyle(.bordered).tint(.pfNaranja)
-                .font(.footnote)
+                .font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
                 .soloDespierto()
             }
         }
