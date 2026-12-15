@@ -57,7 +57,32 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     private var sigIPhone: (String, Int)?
     @Published var pendiente: String?
 
-    func aplicar(_ r: Rutina, descanso: (Date, Int)?, sig: (String, Int)? = nil, pend: String? = nil) {
+    // 1.14.1 (Eddy: «los datos de peso y repeticiones que cambio en el reloj no se reflejan en la app»): lo que cambias con
+    // la corona en una serie sin hacer se manda al iPhone enseguida («corregir») y se guarda aquí hasta que esa serie se
+    // marque. Antes, cualquier actualización del iPhone (cada guardado o cada 30 s) volvía a poner sus números y se perdía.
+    private var ediciones: [String: (kg: Double, reps: Int)] = [:]
+    private var envioEdicion: DispatchWorkItem?
+    private func registrarEdicion() {
+        guard premium, rutina.ejercicios.indices.contains(ej), rutina.ejercicios[ej].series.indices.contains(serie) else { return }
+        let x = rutina.ejercicios[ej], s = x.series[serie]
+        guard !s.hecha else { return }
+        ediciones["\(x.id)#\(s.i)"] = (s.kg, s.reps)
+        envioEdicion?.cancel()
+        guard let enviar else { return }
+        let w = DispatchWorkItem { enviar(["c": "corregir", "uid": x.id, "i": s.i, "kg": s.kg, "reps": s.reps]) }
+        envioEdicion = w
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7, execute: w)
+    }
+
+    func aplicar(_ r0: Rutina, descanso: (Date, Int)?, sig: (String, Int)? = nil, pend: String? = nil) {
+        var r = r0
+        for (k, v) in ediciones {
+            let partes = k.split(separator: "#", maxSplits: 1).map(String.init)
+            guard partes.count == 2, let i = Int(partes[1]), let e = r.ejercicios.firstIndex(where: { $0.id == partes[0] }),
+                  let si = r.ejercicios[e].series.firstIndex(where: { $0.i == i }) else { ediciones[k] = nil; continue }
+            if r.ejercicios[e].series[si].hecha { ediciones[k] = nil; continue }   // ya marcada: manda lo del iPhone
+            r.ejercicios[e].series[si].kg = v.kg; r.ejercicios[e].series[si].reps = v.reps
+        }
         sigIPhone = sig; pendiente = pend
         // el iPhone ya procesó la última serie (la manda como hecha): manda su descanso, aunque sea ninguno
         if descanso != nil { descansoLocal = nil }
@@ -109,11 +134,11 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     // Corona (solo Premium)
     var kg: Binding<Double> {
         Binding(get: { self.serieActual.kg },
-                set: { self.rutina.ejercicios[self.ej].series[self.serie].kg = max(0, ($0 * 2).rounded() / 2) })
+                set: { self.rutina.ejercicios[self.ej].series[self.serie].kg = max(0, ($0 * 2).rounded() / 2); self.registrarEdicion() })
     }
     var reps: Binding<Double> {
         Binding(get: { Double(self.serieActual.reps) },
-                set: { self.rutina.ejercicios[self.ej].series[self.serie].reps = max(0, Int($0.rounded())) })
+                set: { self.rutina.ejercicios[self.ej].series[self.serie].reps = max(0, Int($0.rounded())); self.registrarEdicion() })
     }
 
     // ---------- Serie ----------
