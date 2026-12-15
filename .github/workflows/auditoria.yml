@@ -22,6 +22,9 @@ on:
       personas:
         description: 'Con combos=1, cuántas personas distintas (300 de siempre; hasta 1024)'
         default: '300'
+      solo:
+        description: 'Con combos=1, solo estas personas (números separados por comas, p. ej. 56,500,548): para revisar un fallo'
+        default: ''
       extremo:
         description: 'Con combos=1, desde qué persona el uso es extremo e intensivo (vacío = ninguna; 500 = la mitad de 1000)'
         default: ''
@@ -39,6 +42,7 @@ env:
   COMBOS_ON: ${{ github.event.inputs.combos || '0' }}
   PERSONAS: ${{ github.event.inputs.personas || '300' }}
   EXTREMO_DESDE: ${{ github.event.inputs.extremo || '' }}
+  SOLO: ${{ github.event.inputs.solo || '' }}
 
 jobs:
   # 200 personas × 1 año, 5 por máquina (0–127: perfiles al azar y yoga/pilates; 128–199: hábitos, viajero, olvidadizo, unidades, políglota y caótico)
@@ -87,6 +91,7 @@ jobs:
           case "$PERSONAS" in ''|*[!0-9]*) echo "personas no válido: $PERSONAS"; exit 1;; esac
           if [ "$PERSONAS" -lt 1 ] || [ "$PERSONAS" -gt 1024 ]; then echo "personas: entre 1 y 1024 (hasta 256 máquinas)"; exit 1; fi
           # 1.14 (Eddy, 11 dic): hasta 1024 personas. GitHub admite 256 máquinas por tanda: 3 personas por máquina hasta 768, 4 desde ahí
+          if [ -n "$SOLO" ]; then echo "grupos=$(node -e 'console.log(JSON.stringify(process.argv[1].split(",").map(x=>String(+x)).filter(x=>x!=="NaN")))' "$SOLO")" >> "$GITHUB_OUTPUT"; echo "solo: $SOLO"; exit 0; fi
           echo "grupos=$(node -e 'const n=+process.argv[1], k=Math.max(3,Math.ceil(n/256)), g=[]; for (let i=0;i<n;i+=k) g.push(Array.from({length:k},(_,j)=>i+j).filter(x=>x<n).join(" ")); console.log(JSON.stringify(g))' "$PERSONAS")" >> "$GITHUB_OUTPUT"
           echo "$PERSONAS personas"
 
