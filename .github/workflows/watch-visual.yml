@@ -175,6 +175,7 @@ jobs:
             foto p11-actividad -demo -premium -actividad
             foto p12-ultimo -demo -premium -ir entreno -ultimo
             foto p13-complicaciones -demo -premium -complicaciones
+            foto p14-aod-descanso -demo -empezar -descanso -aod
           else
             echo "No hay reloj pequeño en este simulador"
           fi
