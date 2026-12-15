@@ -14,9 +14,11 @@ const R = {
   P: /\b(pescado|atún|salmón|merluza|sardinas?|anchoas?|bacalao|trucha|tilapia|caballa|corvina|lenguado|mero|lubina|pejerrey|pargo|bagre|abadejo|dorado|lisa|sierra)\b/i,
   C: /\b(camarones?|langostinos?|gambas?|mejillones?|almejas?|calamares?|calamar|pulpo|cangrejo|langosta|mariscos?|ostras?|vieiras?)\b/i,
   Z: /\b(sésamo|ajonjolí|tahini|tahina)\b/i };
-const NO = {L: /\b(sin lactosa|de soja|de almendras?|de coco|de avena|de arroz|vegetal|leche de coco)\b|mantequilla de (maní|almendras?)|manteca de cerdo|grasa de cerdo/i,
-  G: /\b(sin gluten|de arroz|de maíz|de mandioca|de tapioca|pan de queso|casabe|fruta de pan|pan de yuca|arepa|tortilla de maíz|de garbanzo|de almendras?|de coco)\b/i,
-  H: /\b(sin huevo)\b/i};
+const NO = {L: /\b(helado de agua|sin lactosa|de soja|de almendras?|de coco|de avena|de arroz|vegetal|leche de coco)\b|mantequilla de (maní|almendras?)|manteca de cerdo|grasa de cerdo/i,
+  G: /\b(pasta de (tomate|sésamo|maní|cacahuate)|para pasta|sin empanar|trigo sarraceno|alforfón|levadura nutricional|sin gluten|de arroz|de maíz|de mandioca|de tapioca|pan de queso|casabe|fruta de pan|pan de yuca|arepa|tortilla de maíz|de garbanzo|de almendras?|de coco)\b/i,
+  H: /\b(sin huevo)\b/i,
+  S: /\b(aceite de soja|aceite de soya|brotes de soja|germinado de soya)\b/i, // aceite refinado: exento en la UE y EE. UU.; los «brotes de soja» son de frijol mungo
+  N: /\b(nuez moscada|noz-moscada|noz moscada|nutmeg)\b/i}; // 1.15: la nuez moscada es una especia, no un fruto seco
 const B = rx => new RegExp(rx.source.replace(/^\\b/, '(?<![\\p{L}])').replace(/\\b$/, '(?![\\p{L}])'), 'iu');
 for (const k of Object.keys(R)) R[k] = B(R[k]); for (const k of Object.keys(NO)) NO[k] = B(NO[k]);
 const out = [];
@@ -25,4 +27,6 @@ for (const f of A){ const t = (f.n + ' · ' + f.syn.join(', ')); const tn = f.n;
     if (rx.test(t) && !(NO[k] && NO[k].test(t)) && !f.fl.includes(k)) out.push(`${k} falta · ${f.id} ${f.n} [${f.fl || '—'}] (${f.syn.slice(0, 4).join(', ')})`);
   } }
 console.log(`${A.length} alimentos · ${out.length} posibles marcas que faltan (revisar a mano)`); out.forEach(x => console.log(' - ' + x.slice(0, 170)));
-process.exit(0);
+if (!out.length) console.log('✓ Todo correcto');
+// 1.15 (15 dic): ya no es solo un aviso: si falta una marca, la prueba falla (la batería no deja subir)
+process.exit(out.length ? 1 : 0);
