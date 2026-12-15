@@ -73,7 +73,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO build > build-sim.log 2>&1 \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > build-sim.log 2>&1 \
             || { grep -E "error:" build-sim.log | sort -u | head -40; exit 1; }
           APP=$(ls -d simbuild/Build/Products/Debug-iphonesimulator/App.app)
           DEV=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]|iPhone 2" | head -1 | grep -oE "[0-9A-F-]{36}")
