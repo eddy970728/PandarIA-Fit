@@ -6378,6 +6378,9 @@ window.addEventListener('popstate',e=>{
 function goBack(){ if (handleBack(false)) progBack(); }
 
 function sheet(title, items){
+  // 1.15 (auditoría semilla 20): un menú abierto durante un entreno no actúa si ese entreno ya terminó (desde el reloj, el
+  // widget o la notificación) mientras el menú seguía abierto; antes daba error al tocar la opción.
+  const act=S.active&&S.active.start; if (act) items=items.map(it=>it&&typeof it.fn==='function'?Object.assign({},it,{fn:(...a)=>{ if (!S.active||S.active.start!==act){ toast(tx('Ese entreno ya terminó','That workout has ended',{pt:'Esse treino já terminou'})); return; } return it.fn(...a); }}):it);
   const html=`<div class="sheet"><div class="grab"></div>${title?`<h3>${esc(title)}</h3>`:''}${items.map(it=>{
     if (it.sep) return '<div style="height:1px;background:var(--line);margin:4px 0"></div>';
     if (it.head) return `<div class="xs mut b" style="letter-spacing:1px;text-transform:uppercase;margin:12px 4px 2px">${esc(it.head)}</div>`;
@@ -7725,7 +7728,7 @@ function syncRoutineRest(it){ if (!S.active) return; const r=findR(S.active.rout
   ri.rest=it.rest; ri.sets.forEach((s,k)=>{ const a=it.sets[k]; if(a&&a.rest!=null&&!a.rsug) s.rest=a.rest; else delete s.rest; }); }
 function wkSetRest(it,i,val,scope){ if (!S.active) return; // auditoría 3: el entreno terminó con el menú abierto
   if (scope==='all'){ it.rest=val; it.sets.forEach(x=>{ delete x.rest; delete x.rsug; }); }
-  else { const s=it.sets[i]; s.rest=val; delete s.rsug; if (val===(+it.rest||0)) delete s.rest; }
+  else { const s=it.sets[i]; if (!s) return; s.rest=val; delete s.rsug; if (val===(+it.rest||0)) delete s.rest; } // 1.15: la serie se borró con el menú abierto
   const r=S.active.rest; if (r && r.uid===it.uid && (scope==='all'||r.i===i)){ const nv=restFor(it,r.i); r.end+=(nv-r.total)*1000; r.total=Math.max(nv,1); r.plan=nv; if(r.end<Date.now()){ S.active.rest=null; closeRestOv(); } }
   syncRoutineRest(it); save(); refreshTop(); updRestOv && updRestOv();
   toast(scope==='all'?'Descanso de todas las series: '+fmtTime(val):'Descanso de esta serie: '+(val?fmtTime(val):'sin descanso'));
