@@ -67,7 +67,7 @@ for (const modo of ['update', 'keep']){
 { const r = w.eval(`(()=>{ try{ while(MODALS.length) closeModal(); if (typeof cerrarHasta==='function') cerrarHasta(0);
     A.startWorkout(S.routines[0].id); while(MODALS.length) closeModal(); const it=S.active.items[0];
     const o=openLayer; let p=null; openLayer=function(t,x){ if (t==='picker') p=x; return o.apply(this,arguments); };
-    A.wkMenu(it.uid); const f=Object.values(CB).reverse().find(f=>typeof f==='function'&&String(f).includes("'picker'")); if (f) f(); openLayer=o; if (!p) return 'sin buscador';
+    A.wkMenu(it.uid); const f=Object.values(CB).reverse().find(f=>typeof f==='function'&&String(f.orig||f).includes("'picker'")); if (f) f(); openLayer=o; if (!p) return 'sin buscador';
     S.active=null; save(); p.onPick(S.routines[0].items[0].exId); return 'ok'; }catch(e){ return String(e); } })()`);
   ok('entreno: elegir en el buscador de «Reemplazar» con el entreno ya terminado no da error', r === 'ok', r); }
 // Auditoría de 1000 (semilla 16): «Editar rutina» desde un menú de una rutina ya borrada no da error

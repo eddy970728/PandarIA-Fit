@@ -6382,7 +6382,7 @@ function goBack(){ if (handleBack(false)) progBack(); }
 function sheet(title, items){
   // 1.15 (auditoría semilla 20): un menú abierto durante un entreno no actúa si ese entreno ya terminó (desde el reloj, el
   // widget o la notificación) mientras el menú seguía abierto; antes daba error al tocar la opción.
-  const act=S.active&&S.active.start; if (act) items=items.map(it=>it&&typeof it.fn==='function'?Object.assign({},it,{fn:(...a)=>{ if (!S.active||S.active.start!==act){ toast(tx('Ese entreno ya terminó','That workout has ended',{pt:'Esse treino já terminou'})); return; } return it.fn(...a); }}):it);
+  const act=S.active&&S.active.start; if (act) items=items.map(it=>{ if (!it||typeof it.fn!=='function') return it; const fn=(...a)=>{ if (!S.active||S.active.start!==act){ toast(tx('Ese entreno ya terminó','That workout has ended',{pt:'Esse treino já terminou'})); return; } return it.fn(...a); }; fn.orig=it.fn; return Object.assign({},it,{fn}); });
   const html=`<div class="sheet"><div class="grab"></div>${title?`<h3>${esc(title)}</h3>`:''}${items.map(it=>{
     if (it.sep) return '<div style="height:1px;background:var(--line);margin:4px 0"></div>';
     if (it.head) return `<div class="xs mut b" style="letter-spacing:1px;text-transform:uppercase;margin:12px 4px 2px">${esc(it.head)}</div>`;
