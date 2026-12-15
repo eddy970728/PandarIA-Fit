@@ -72,7 +72,7 @@ jobs:
       - name: Abrir en el simulador (¿se cierra al arrancar?)
         run: |
           set -o pipefail
-          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator \
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO build > build-sim.log 2>&1 \
             || { grep -E "error:" build-sim.log | sort -u | head -40; exit 1; }
           APP=$(ls -d simbuild/Build/Products/Debug-iphonesimulator/App.app)
