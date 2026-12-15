@@ -1,11 +1,2 @@
-• Widgets novos para a Tela de Início e a Tela Bloqueada. Hoje, Água, Jejum, Sequência e Mi PandarIA são grátis. Com Premium: Mi PandarIA completo, Água Pro, Jejum Pro, Histórico e Meu dia.
-• Some água ou comece seu jejum pelo widget, sem abrir o app.
-• Seu treino e seu jejum ao vivo na Tela Bloqueada e na Dynamic Island, com o descanso em contagem regressiva e botões para marcar a série, somar 30 segundos ou pular.
-• Controles para a Central de Controle, a Tela Bloqueada e o botão de Ação: começar treino, +1 copo e jejum.
-• Atalhos de voz: “Começar treino no PandarIA Fit”, “Adicionar água no PandarIA Fit” e “Começar jejum no PandarIA Fit”.
-• Apple Watch: Treino de hoje, Água e Sequência agora são grátis no mostrador. Com Premium, novas complicações de Liga, Calorias e Semana.
-• No descanso, “Próximo” segue a ordem da sua rotina e “Pendente” lembra o exercício que você pulou. Também no Apple Watch.
-• Modo viagem: ao terminar, sua rotina da academia não muda mais.
-• Histórico por meses: veja seus treinos mês a mês e carregue os meses anteriores.
-• O treino ficou mais fluido.
+Correções em Apple Watch: o peso e as repetições que você muda no relógio durante o treino agora são sempre salvos no iPhone.
 • Outras correções de erros menores.

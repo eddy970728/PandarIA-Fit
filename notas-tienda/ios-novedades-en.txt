@@ -1,11 +1,2 @@
-• New widgets for your Home Screen and Lock Screen. Up today, Water, Fasting, Streak and Mi PandarIA are free. With Premium: Mi PandarIA full, Water Pro, Fasting Pro, History and My day.
-• Add water or start your fast right from the widget, without opening the app.
-• Your workout and your fast live on the Lock Screen and in the Dynamic Island, with the rest countdown and buttons to mark the set, add 30 seconds or skip.
-• Controls for Control Center, the Lock Screen and the Action button: start workout, +1 glass and fasting.
-• Voice shortcuts: “Start workout in PandarIA Fit”, “Add water in PandarIA Fit” and “Start fast in PandarIA Fit”.
-• Apple Watch: Today’s workout, Water and Streak are now free on your watch face. With Premium, new League, Calories and Week complications.
-• During rest, “Next” follows your routine’s order and “Skipped” reminds you of the exercise you skipped. Also on Apple Watch.
-• Travel mode: your gym routine no longer changes when you finish.
-• History by month: see your workouts month by month and load earlier months.
-• Workouts run more smoothly.
+• Apple Watch: the weight and reps you change on the watch during a workout are now always saved on your iPhone.
 • Other minor bug fixes.

@@ -1,11 +1,2 @@
-• Widgets nuevos para tu pantalla de inicio y la pantalla bloqueada. Hoy toca, Agua, Ayuno, Racha y Mi PandarIA son gratis. Con Premium: Mi PandarIA completo, Agua Pro, Ayuno Pro, Historial y Mi día.
-• Suma agua o empieza tu ayuno desde el widget, sin abrir la app.
-• Tu entreno y tu ayuno en vivo en la pantalla bloqueada y en la Dynamic Island, con el descanso en cuenta atrás y botones para marcar la serie, sumar 30 segundos o saltar.
-• Controles para el Centro de control, la pantalla bloqueada y el botón de Acción: empezar entreno, +1 vaso y ayuno.
-• Atajos de voz: «Empezar entreno en PandarIA Fit», «Añadir agua en PandarIA Fit» y «Empezar ayuno en PandarIA Fit».
-• Apple Watch: Entreno de hoy, Agua y Racha ya son gratis en tu esfera. Con Premium, complicaciones nuevas de Liga, Calorías y Semana.
-• En el descanso, «Siguiente» sigue el orden de tu rutina y «Pendiente» te recuerda el ejercicio que te saltaste. También en el Apple Watch.
-• Modo viaje: al terminar, tu rutina del gimnasio ya no cambia.
-• Historial por meses: «Ver todos» y «Ver meses anteriores».
-• El entreno va más fluido.
+• Apple Watch: el peso y las repeticiones que cambias en el reloj durante el entreno ahora se guardan siempre en el iPhone.
 • Otras correcciones de errores menores.
