@@ -13182,7 +13182,7 @@ SCREENS.ciencia=p=>{
 // 1.10 · Pantallas de pago: enlaces a la política de privacidad y, en iPhone, a los términos de uso (EULA estándar de Apple), como pide la App Store
 window.pfLegal=()=>`<div class="xs" style="text-align:center;margin-top:8px;line-height:1.6"><button class="link xs" data-a="kbUrl" data-v="https://eddy970728.github.io/PandarIA-Fit/privacidad${({en:'-en',pt:'-pt'})[LANG()]||''}.html${window.PF_IOS?'#iphone':''}">${tx('Política de privacidad','Privacy policy',{pt:'Política de privacidade'})}</button>${window.PF_IOS?` · <button class="link xs" data-a="kbUrl" data-v="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">${tx('Términos de uso (EULA)','Terms of use (EULA)',{pt:'Termos de uso (EULA)'})}</button>`:''}</div>`;
 /* ---------- Créditos e historial de cambios ---------- */
-const APP_VERSION='1.14';
+const APP_VERSION='1.15';
 // Arreglos sobre una versión: 1.1.01, 1.1.02… (los avisos de GitHub siguen comparando por APP_VERSION y el número de compilación)
 const APP_PARCHE='';
 const verTxt=()=>APP_VERSION+(APP_PARCHE?'.'+APP_PARCHE:'');

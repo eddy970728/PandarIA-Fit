@@ -1,5 +1,3 @@
-• Widgets renovados: Hoje, Água, Jejum, Sequência e o novo Mi PandarIA são grátis. Com Premium, sua liga no Mi PandarIA e Meu dia.
-• Blocos nas Configurações rápidas: começar treino, +1 copo e jejum.
-• Seu jejum numa notificação fixa. No Android 16, o treino e o jejum aparecem ao lado do relógio.
-• No descanso, “Próximo” segue a ordem da sua rotina e “Pendente” lembra o exercício que você pulou.
+• Jejum mais confiável: seu histórico não guarda mais jejuns repetidos, sobrepostos ou com menos de 1 hora, também pelo widget.
+• Treino mais estável: os menus abertos não falham mais se você terminar o treino pela notificação.
 • Outras correções de erros menores.

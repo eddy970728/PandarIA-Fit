@@ -1,23 +1,6 @@
-What to test in 1.14
-1. Widgets: touch and hold the Home Screen › Edit › Add Widget › PandarIA Fit. Add Up today, Water, Fasting, Streak and Mi PandarIA (small and medium) and check the data matches the app.
-2. Buttons without opening the app: tap “+250 ml” in Water and “Start” in Fasting (with no fast running). The widget changes at once; when you open the app, the water and the fast must be logged only once.
-16. Rest with the screen locked: the full exercise name shows and, at 0:00, the Live Activity moves to the next set by itself.
-17. Rest with a skipped exercise (skip the first, do the second): “Next” is the next set of the exercise you're doing and “Skipped” below shows the one you skipped; the same on the watch and the Live Activity (“✓ Done” marks that set).
-17. Tap the Live Activity, leave the app in the background for a while and open it again: “How are you today?” must not appear and no other routine should start.
-18. Workout voice with music or a podcast playing: the volume dips only while it speaks and then returns to normal (without closing the app).
-19. Watch in travel mode: when finishing, only “Save” and “Discard” appear (no “Save and update routine”).
-3. Premium: with Premium, add Mi PandarIA full (also large), Water Pro, Fasting Pro, History and My day. Without Premium they must show a lock and open the plans.
-4. Lock Screen: customize the Lock Screen and add Streak, Up today, Water, Fasting and My league.
-5. Live workout: start a routine and lock the phone. Mark a set: the rest countdown must appear with “Done”, “+30 s” and “Skip” (iOS 17 or later). With Dynamic Island, look at the island and touch and hold it. When the workout ends, the activity must disappear.
-6. Live fast: start a fast and lock the phone: the time, what’s left and “End” must show.
-7. Controls (iOS 18): Control Center › + › add “Start workout”, “+1 glass” and “Fast”. Also try the Action button.
-8. Siri: say “Add water in PandarIA Fit” and “Start workout in PandarIA Fit”.
-9. Apple Watch: on the watch face, Today’s workout, Water and Streak must show without Premium. With Premium, try League, Calories and Week. On watchOS 11, the iPhone rest timer must appear in the Smart Stack.
-10. Tap the live activity outside its buttons: it must open the workout as it was, without asking anything or switching routines.
-11. With Apple Watch, start several workouts from the iPhone: the PandarIA app must open on the watch (with heart rate and calories), not just the activity.
-12. Finish › Discard: it must go back to Routines, with no empty screen.
-13. Travel mode: choose “Travelling: do it without equipment”, do the routine and finish: only “Save workout” appears and your gym routine stays the same.
-14. Smoothness: scroll the workout list and switch tabs: no stutters.
-15. Pounds on one exercise (with the app in kilograms): the Live Activity and the watch show lb. The button shows “✓ Done” only once.
-16. Guided class (yoga, Pilates or mobility): during the class, open Food or Premium from a widget; when the class ends it doesn't start over or repeat the explanations.
-If something fails, take a screenshot and send it with “Contact the creator”.
+What to test in 1.15
+1. Fasting: start and end fasts from the app, the widget and the Apple Watch. History must have no repeated or overlapping fasts and none shorter than 1 hour, and the Fasting screen opens without errors.
+2. Workout: open a menu (rest, set type, replace) and, without closing it, end the workout from the watch, the widget or the notification. Tapping a menu option must only show «That workout has ended».
+3. Rest for one set: change the rest of a set and then delete that set; no error should appear.
+4. Guided class (yoga, pilates or mobility): let it run to the end with pauses and skips; it must finish on its own.
+If something fails, take a screenshot and send it with «Contact the creator».

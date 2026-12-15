@@ -1,23 +1,6 @@
-Qué probar en la 1.14
-1. Widgets: mantén pulsada la pantalla de inicio › Editar › Añadir widget › PandarIA Fit. Pon Hoy toca, Agua, Ayuno, Racha y Mi PandarIA (pequeño y mediano) y comprueba que los datos coinciden con la app.
-2. Botones sin abrir la app: toca «+250 ml» en Agua y «Empezar» en Ayuno (sin ayuno en marcha). El widget cambia al momento; al abrir la app, el agua y el ayuno tienen que estar apuntados una sola vez.
-16. Descanso con la pantalla bloqueada: se lee el ejercicio entero y, al llegar a 0:00, la actividad pasa sola a la serie siguiente.
-17. Descanso con un ejercicio saltado (sáltate el primero y haz el segundo): «Siguiente» es la próxima serie del ejercicio que estás haciendo y debajo sale «Pendiente» con el que te saltaste; igual en el reloj y en la actividad en vivo («✓ Hecha» marca esa serie).
-17. Toca la actividad en vivo, deja la app en segundo plano un buen rato y vuelve a abrirla: no tiene que salir «¿Cómo llegas hoy?» ni empezar otra rutina.
-18. Voz del entreno con música o un pódcast sonando: baja el volumen solo mientras habla y luego vuelve al de antes (sin cerrar la app).
-19. Reloj en modo viaje: al terminar solo salen «Guardar» y «Descartar» (no «Guardar y actualizar rutina»).
-3. Premium: con Premium, añade Mi PandarIA completo (también el grande), Agua Pro, Ayuno Pro, Historial y Mi día. Sin Premium tienen que verse con candado y llevar a los planes.
-4. Pantalla bloqueada: personaliza la pantalla bloqueada y añade Racha, Hoy toca, Agua, Ayuno y Mi liga.
-5. Entreno en vivo: empieza una rutina y bloquea el teléfono. Marca una serie: tiene que salir el descanso en cuenta atrás con «Hecha», «+30 s» y «Saltar» (iOS 17 o más). Con Dynamic Island, mira la isla y mantenla pulsada. Al terminar el entreno, la actividad tiene que desaparecer.
-6. Ayuno en vivo: empieza un ayuno y bloquea el teléfono: tiene que verse el tiempo, lo que falta y «Terminar».
-7. Controles (iOS 18): Centro de control › + › añade «Empezar entreno», «+1 vaso» y «Ayuno». Prueba también el botón de Acción.
-8. Siri: di «Añadir agua en PandarIA Fit» y «Empezar entreno en PandarIA Fit».
-9. Apple Watch: en la esfera, Entreno de hoy, Agua y Racha tienen que verse sin Premium. Con Premium, prueba Liga, Calorías y Semana. En watchOS 11, el descanso del iPhone tiene que salir en el Smart Stack.
-10. Toca la actividad en vivo fuera de los botones: tiene que abrir el entreno tal como estaba, sin preguntar nada ni cambiar de rutina.
-11. Con el Apple Watch, empieza varios entrenos desde el iPhone: en el reloj tiene que abrirse la app de PandarIA (con pulso y calorías), no solo la actividad.
-12. Terminar › Descartar: tiene que volver a Rutinas, sin pantalla vacía.
-13. Modo viaje: marca «Estoy de viaje: hacerla sin equipo», haz la rutina y termina: solo sale «Guardar entreno» y tu rutina de gym queda igual.
-14. Fluidez: desplázate por la lista del entreno y cambia de pestaña: sin tirones.
-15. Libras en un ejercicio (con la app en kilos): la actividad en vivo y el reloj muestran lb. El botón dice «✓ Hecha» una sola vez.
-16. Clase guiada (yoga, pilates o movilidad): durante la clase abre Comida o Premium desde un widget; al terminar la clase no vuelve a empezar ni repite las explicaciones.
+Qué probar en la 1.15
+1. Ayuno: empieza y termina ayunos desde la app, el widget y el Apple Watch. En el historial no tiene que haber ayunos repetidos, que se pisen ni de menos de 1 hora, y la pantalla de Ayuno abre sin error.
+2. Entreno: abre un menú (descanso, tipo de serie, reemplazar) y, sin cerrarlo, termina el entreno desde el reloj, el widget o la notificación. Al tocar una opción del menú tiene que salir «Ese entreno ya terminó» y nada más.
+3. Descanso de una serie: cambia el descanso de una serie y después bórrala; no tiene que salir ningún error.
+4. Clase guiada (yoga, pilates o movilidad): déjala correr entera con pausas y saltos; tiene que terminar sola.
 Si algo falla, haz una captura y envíala con «Contacta al creador».
