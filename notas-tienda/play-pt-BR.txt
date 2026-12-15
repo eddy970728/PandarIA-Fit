@@ -1,1 +1,2 @@
-• Outras correções de erros menores.
+• Jejum mais confiável: o histórico não guarda mais jejuns repetidos, sobrepostos ou com menos de 1 hora.
+• Treino mais estável: os menus abertos não falham mais se você terminar o treino pela notificação.

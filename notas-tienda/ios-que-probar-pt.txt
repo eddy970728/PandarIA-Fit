@@ -1,4 +1,6 @@
 O que testar na 1.14.1
 1. Apple Watch: durante um treino, mude com a coroa o peso e as repetições da série atual. Em um segundo devem aparecer no iPhone, e ao marcar «Feita» são salvos esses números (não os anteriores).
 2. Mude também uma série já feita pela lista do relógio: o iPhone deve mostrar a mudança.
+3. Jejum: comece e termine jejuns pelo app, pelo widget e pelo Apple Watch. O histórico não pode ter jejuns repetidos, sobrepostos nem com menos de 1 hora, e a tela de Jejum abre sem erro.
+4. Treino: abra um menu (descanso, tipo de série, substituir) e, sem fechá-lo, termine o treino pelo relógio ou pela notificação. Ao tocar numa opção deve aparecer apenas «Esse treino já terminou».
 Se algo falhar, tire uma captura e envie com «Fale com o criador».

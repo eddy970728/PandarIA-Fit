@@ -1,2 +1,3 @@
 • Apple Watch: el peso y las repeticiones que cambias en el reloj durante el entreno ahora se guardan siempre en el iPhone.
-• Otras correcciones de errores menores.
+• Ayuno más fiable: el historial ya no guarda ayunos repetidos, que se pisen ni de menos de 1 hora.
+• Entreno más estable: los menús abiertos ya no fallan si terminas el entreno desde el reloj o la notificación.

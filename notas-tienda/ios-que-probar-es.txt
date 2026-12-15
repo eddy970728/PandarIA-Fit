@@ -1,4 +1,6 @@
 Qué probar en la 1.14.1
 1. Apple Watch: durante un entreno, cambia con la corona el peso y las repeticiones de la serie que toca. En un segundo tienen que verse en el iPhone, y al marcarla «Hecha» se guardan esos números (no los de antes).
 2. Cambia también una serie ya hecha desde la lista del reloj: el iPhone tiene que mostrar el cambio.
+3. Ayuno: empieza y termina ayunos desde la app, el widget y el Apple Watch. El historial no debe tener ayunos repetidos, que se pisen ni de menos de 1 hora, y la pantalla de Ayuno abre sin error.
+4. Entreno: abre un menú (descanso, tipo de serie, reemplazar) y, sin cerrarlo, termina el entreno desde el reloj o la notificación. Al tocar una opción debe salir «Ese entreno ya terminó» y nada más.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

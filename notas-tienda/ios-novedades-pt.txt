@@ -1,2 +1,3 @@
 Correções em Apple Watch: o peso e as repetições que você muda no relógio durante o treino agora são sempre salvos no iPhone.
-• Outras correções de erros menores.
+• Jejum mais confiável: o histórico não guarda mais jejuns repetidos, sobrepostos ou com menos de 1 hora.
+• Treino mais estável: os menus abertos não falham mais se você terminar o treino pelo relógio ou pela notificação.

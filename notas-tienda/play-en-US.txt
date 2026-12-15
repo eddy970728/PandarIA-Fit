@@ -1,1 +1,2 @@
-• Other minor bug fixes.
+• More reliable fasting: history no longer keeps repeated, overlapping or under-1-hour fasts.
+• More stable workouts: open menus no longer fail if you end the workout from the notification.

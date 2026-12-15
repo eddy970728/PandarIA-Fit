@@ -1,4 +1,6 @@
 What to test in 1.14.1
 1. Apple Watch: during a workout, use the crown to change the weight and reps of the current set. Within a second they must show on the iPhone, and marking it «Done» saves those numbers (not the old ones).
 2. Also change a set that is already done from the watch list: the iPhone must show the change.
+3. Fasting: start and end fasts from the app, the widget and the Apple Watch. History must have no repeated or overlapping fasts and none under 1 hour, and the Fasting screen opens without errors.
+4. Workout: open a menu (rest, set type, replace) and, without closing it, end the workout from the watch or the notification. Tapping an option must only show «That workout has ended».
 If something fails, take a screenshot and send it with «Contact the creator».

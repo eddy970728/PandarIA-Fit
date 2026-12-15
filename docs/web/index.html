@@ -6380,6 +6380,9 @@ window.addEventListener('popstate',e=>{
 function goBack(){ if (handleBack(false)) progBack(); }
 
 function sheet(title, items){
+  // 1.15 (auditoría semilla 20): un menú abierto durante un entreno no actúa si ese entreno ya terminó (desde el reloj, el
+  // widget o la notificación) mientras el menú seguía abierto; antes daba error al tocar la opción.
+  const act=S.active&&S.active.start; if (act) items=items.map(it=>{ if (!it||typeof it.fn!=='function') return it; const fn=(...a)=>{ if (!S.active||S.active.start!==act){ toast(tx('Ese entreno ya terminó','That workout has ended',{pt:'Esse treino já terminou'})); return; } return it.fn(...a); }; fn.orig=it.fn; return Object.assign({},it,{fn}); });
   const html=`<div class="sheet"><div class="grab"></div>${title?`<h3>${esc(title)}</h3>`:''}${items.map(it=>{
     if (it.sep) return '<div style="height:1px;background:var(--line);margin:4px 0"></div>';
     if (it.head) return `<div class="xs mut b" style="letter-spacing:1px;text-transform:uppercase;margin:12px 4px 2px">${esc(it.head)}</div>`;
@@ -7727,7 +7730,7 @@ function syncRoutineRest(it){ if (!S.active) return; const r=findR(S.active.rout
   ri.rest=it.rest; ri.sets.forEach((s,k)=>{ const a=it.sets[k]; if(a&&a.rest!=null&&!a.rsug) s.rest=a.rest; else delete s.rest; }); }
 function wkSetRest(it,i,val,scope){ if (!S.active) return; // auditoría 3: el entreno terminó con el menú abierto
   if (scope==='all'){ it.rest=val; it.sets.forEach(x=>{ delete x.rest; delete x.rsug; }); }
-  else { const s=it.sets[i]; s.rest=val; delete s.rsug; if (val===(+it.rest||0)) delete s.rest; }
+  else { const s=it.sets[i]; if (!s) return; s.rest=val; delete s.rsug; if (val===(+it.rest||0)) delete s.rest; } // 1.15: la serie se borró con el menú abierto
   const r=S.active.rest; if (r && r.uid===it.uid && (scope==='all'||r.i===i)){ const nv=restFor(it,r.i); r.end+=(nv-r.total)*1000; r.total=Math.max(nv,1); r.plan=nv; if(r.end<Date.now()){ S.active.rest=null; closeRestOv(); } }
   syncRoutineRest(it); save(); refreshTop(); updRestOv && updRestOv();
   toast(scope==='all'?'Descanso de todas las series: '+fmtTime(val):'Descanso de esta serie: '+(val?fmtTime(val):'sin descanso'));
@@ -9374,7 +9377,7 @@ function nut(){ S.nutri=S.nutri||{goal:'mantener',water:{},fast:{plan:'14:10',ac
   // 1.13 (auditoría): una copia vieja o tocada a mano puede traer «nutri» sin el ayuno o sin el agua: se completa lo que falte
   const n=S.nutri; if (!n.water||typeof n.water!=='object') n.water={};
   if (!n.fast||typeof n.fast!=='object') n.fast={plan:'14:10',active:null,history:[],screened:false,blocked:false,days52:[1,4]};
-  else { if (!Array.isArray(n.fast.history)) n.fast.history=[]; if (n.fast.plan===undefined) n.fast.plan='14:10'; if (n.fast.active===undefined) n.fast.active=null; if (!Array.isArray(n.fast.days52)) n.fast.days52=[1,4]; }
+  else { if (!Array.isArray(n.fast.history)) n.fast.history=[]; n.fast.history=n.fast.history.filter(x=>x&&typeof x==='object'&&isFinite(x.start)&&isFinite(x.end)); /* 1.15: sin huecos en el historial de ayunos */ if (n.fast.plan===undefined) n.fast.plan='14:10'; if (n.fast.active===undefined) n.fast.active=null; if (!Array.isArray(n.fast.days52)) n.fast.days52=[1,4]; }
   return n; }
 const dayKey = ts => { const d=new Date(ts||Date.now()); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 // 1.13 (auditoría): «hace n días» por fecha y no restando milisegundos: con el cambio de hora, cerca de medianoche, faltaba o se repetía un día
@@ -10954,13 +10957,25 @@ function fastTimePicker(adjust){
 // 1.5: terminar pregunta antes; si fue sin querer, se deshace (aviso o «Reanudar» durante 15 minutos).
 // Un ayuno de menos de 1 hora no se guarda en el historial (son pruebas o despistes y estropean tus estadísticas).
 const FAST_MIN_H=1;
+// 1.14.1 (auditoría semilla 19): un solo sitio para guardar un ayuno terminado. Sin huecos (null) en el historial, sin dos
+// ayunos que se pisen y sin ayunos de menos de 1 h. Lo usan la app, los widgets/notificaciones (native.js) y el reloj (watch.js).
+const fastValido=y=>!!(y&&typeof y==='object'&&isFinite(y.start)&&isFinite(y.end)&&y.end>y.start);
+function fastHistMeter(H,x){ H=(H||[]).filter(y=>fastValido(y)&&y.start!==x.start);
+  if (!fastValido(x)||(x.end-x.start)/3600000<FAST_MIN_H) return H;
+  if (H.some(y=>y.start<=x.start&&y.end>=x.end)) return H;            // ya hay uno guardado que lo cubre entero
+  H=H.filter(y=>!(y.start>=x.start&&y.end<=x.end));                   // los que quedan dentro del nuevo se sustituyen por él
+  x=Object.assign({},x); for (const y of H){ if (y.start<x.start&&y.end>x.start) x.start=y.end; if (y.start>x.start&&y.start<x.end) x.end=y.start; }
+  if (!(x.end>x.start)||(x.end-x.start)/3600000<FAST_MIN_H) return H;
+  x.ok=!x.goalH||(x.end-x.start)/3600000>=x.goalH; H.push(x); H.sort((p,q)=>p.start-q.start); return H.slice(-1100); }
+function fastHistAdd(x){ const f=nut().fast; f.history=fastHistMeter(f.history,x); }
+window.fastHistAdd=fastHistAdd;
 A.fastEnd=()=>{ const f=nut().fast, a=f.active; if(!a) return; const el=(Date.now()-a.start)/3600000;
   confirmBox({title:tx('¿Terminar el ayuno?','End your fast?'),
     text:tx(`Llevas ${fmtHMl(el)}${a.goalH?` de ${a.goalH} h`:''}.`,`You have fasted ${Math.floor(el)} h ${String(Math.floor(el*60)%60).padStart(2,'0')} min${a.goalH?` of ${a.goalH} h`:''}.`,{pt:`Você está com ${fmtHMl(el)}${a.goalH?` de ${a.goalH} h`:''}.`})+(el<FAST_MIN_H?' '+tx('Como es menos de 1 hora, no se guardará en tu historial.','As it is under 1 hour, it will not be saved to your history.'):''),
     okText:tx('Terminar ayuno','End fast'),noText:tx('Seguir ayunando','Keep fasting'),ok:()=>A.fastEndNow()}); };
 A.fastEndNow=()=>{ const f=nut().fast, a=f.active; if(!a) return; const end=Date.now(); const el=(end-a.start)/3600000, guarda=el>=FAST_MIN_H;
   // 1.13.2 (auditoría): un mismo ayuno (mismo inicio) nunca queda guardado dos veces
-  if (guarda){ f.history=f.history.filter(x=>!(x&&x.start===a.start)); f.history.push({start:a.start,end,goalH:a.goalH,ok:!a.goalH||el>=a.goalH}); f.history=f.history.slice(-1100); }
+  if (guarda) fastHistAdd({start:a.start,end,goalH:a.goalH,ok:!a.goalH||el>=a.goalH});
   f.active=null; f.deshacer={a:{start:a.start,goalH:a.goalH},end,guardado:guarda}; save(); render.keep=true; render();
   // 1.8.2: un ayuno de más de 72 h casi siempre es uno que se olvidó parar: se ofrece corregir la hora de fin
   const largo=guarda && el>=kb('ayuno.olvido').avisoH, idx=f.history.length-1;
@@ -11058,7 +11073,7 @@ A.fastEdit=v=>{ const f=nut().fast, nuevo=v==='nuevo', x=nuevo?{start:Date.now()
     <button class="btn pri big" data-a="cbm" data-v="${ok}">${tx('Guardar','Save')}</button>${nuevo?'':`<button class="btn ghost wide" style="margin-top:6px;color:var(--bad)" data-a="cbm" data-v="${del}">${I('trash',16)} ${tx('Borrar este ayuno','Delete this fast')}</button>`}
     ${nuevo?'':`<button class="btn ghost wide" style="margin-top:2px" data-a="cbm" data-v="${cb(()=>A.fastSentir(v))}">${tx('Cómo me sentí','How I felt')}</button>`}</div>`); };
 // ----- estadísticas -----
-function fastRachas(){ const H=nut().fast.history; let act=0, mej=0, c=0; for (const x of H){ if (x.ok){ c++; mej=Math.max(mej,c); } else c=0; } for (let i=H.length-1;i>=0&&H[i].ok;i--) act++; return {act,mej}; }
+function fastRachas(){ const H=nut().fast.history.filter(fastValido); let act=0, mej=0, c=0; for (const x of H){ if (x.ok){ c++; mej=Math.max(mej,c); } else c=0; } for (let i=H.length-1;i>=0&&H[i].ok;i--) act++; return {act,mej}; }
 A.fastStats=()=>openLayer('fastStats',{y:new Date().getFullYear(),m:new Date().getMonth()});
 A.fsNav=v=>{ const t=LAYERS[LAYERS.length-1]; if (!t) return; const d=new Date(t.p.y,t.p.m+(+v),1); if (d>new Date()) return; t.p.y=d.getFullYear(); t.p.m=d.getMonth(); refreshTop(); };
 SCREENS.fastStats=p=>{ const f=nut().fast, H=f.history, d30=H.filter(x=>x.end>=Date.now()-30*DAY), R=fastRachas();
