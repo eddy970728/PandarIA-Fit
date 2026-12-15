@@ -1,0 +1,104 @@
+name: Prueba Xcode 27 (SDK de iOS 27 y watchOS 27, sin firmar)
+
+# 1.15 (15 dic 2026): Apple exige el SDK de iOS 27 y watchOS 27 desde abril de 2027. Esta prueba compila la app
+# entera (con reloj, widgets y actividades en vivo) con Xcode 27 sin firmar, y la abre en el simulador para ver
+# si se cierra al arrancar (ciclo de vida por escenas, UIScene). No sube nada a ninguna tienda.
+on:
+  push:
+    branches: [xcode27]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  xcode27:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Elegir Xcode 27
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          X=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] || X=$(ls -d /Applications/Xcode-27*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] || { echo "ERROR: esta máquina no tiene Xcode 27"; exit 1; }
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i "ios\|watch"
+          xcrun simctl list runtimes
+
+      - name: Instalar Capacitor
+        run: npm install
+
+      - name: Preparar el HTML para iPhone
+        run: |
+          node -e "
+          const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');
+          if(!h.includes('<script src=\"premium.js\">')) h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"glass.js\"></script><script src=\"watch.js\"></script><script src=\"premium.js\"></script></body>');
+          fs.writeFileSync('www/index.html',h);"
+          node scripts/version-play.mjs www/index.html
+          node scripts/version-ios.mjs
+
+      - name: Crear proyecto iOS (CocoaPods)
+        run: |
+          npx cap add ios --packagemanager CocoaPods || echo "pod install se repite tras ajustar el Podfile"
+          test -f ios/App/Podfile || { echo "ERROR: no se creó el proyecto iOS"; exit 1; }
+          npx @capacitor/assets generate --ios --iconBackgroundColor '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a'
+          node scripts/ios-extra.mjs
+          npx cap sync ios
+          grep -n "UIApplicationSceneManifest" ios/App/App/Info.plist && echo "Info.plist: ya declara escenas" || echo "AVISO: Info.plist sin UIApplicationSceneManifest (sin escenas)"
+
+      - name: Añadir reloj y widgets
+        run: |
+          gem install xcodeproj --no-document --user-install >/dev/null 2>&1 || sudo gem install xcodeproj --no-document >/dev/null
+          if [ -f watch/PandarIAWatch/ContentView.swift ]; then ruby scripts/watch-target.rb; fi
+          if [ -f ios-widgets/Extension/PFBundle.swift ]; then ruby scripts/widgets-iphone.rb; fi
+
+      - name: Compilar para iPhone (sin firmar), con avisos
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build-ios.log 2>&1 \
+            || { grep -E "error:" build-ios.log | sort -u | head -60; tail -40 build-ios.log; exit 1; }
+          echo "== avisos propios (sin Pods) =="; grep -E "warning:" build-ios.log | grep -v "/Pods/" | sed 's/.*\/\(ios\|watch\|ios-widgets\)\//\1\//' | sort -u | head -80
+          echo "COMPILA CON XCODE 27: OK"
+
+      - name: Abrir en el simulador (¿se cierra al arrancar?)
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO build > build-sim.log 2>&1 \
+            || { grep -E "error:" build-sim.log | sort -u | head -40; exit 1; }
+          APP=$(ls -d simbuild/Build/Products/Debug-iphonesimulator/App.app)
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]|iPhone 2" | head -1 | grep -oE "[0-9A-F-]{36}")
+          echo "Simulador: $DEV"; xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          BID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist")
+          xcrun simctl install "$DEV" "$APP"
+          xcrun simctl launch "$DEV" "$BID"
+          sleep 25
+          xcrun simctl io "$DEV" screenshot arranque.png || true
+          if xcrun simctl spawn "$DEV" launchctl list | grep -q "$BID"; then echo "ARRANCA Y SIGUE ABIERTA: OK"; else echo "ERROR: la app se cerró al abrir"; xcrun simctl spawn "$DEV" log show --last 2m --predicate "process == 'App'" | tail -60; exit 1; fi
+
+      - name: Compilar el reloj para el simulador de watchOS 27
+        if: hashFiles('watch/PandarIAWatch/ContentView.swift') != ''
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -target PandarIAWatch -configuration Debug -sdk watchsimulator \
+            CODE_SIGNING_ALLOWED=NO build > build-reloj.log 2>&1 || { grep -E "error:" build-reloj.log | sort -u | head -40; exit 1; }
+          grep -E "warning:" build-reloj.log | grep -v "/Pods/" | sort -u | head -40
+          echo "RELOJ CON WATCHOS 27: OK"
+
+      - name: Guardar registros y captura
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: xcode27
+          path: |
+            build-*.log
+            arranque.png
+          retention-days: 14
