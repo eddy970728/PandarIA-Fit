@@ -117,7 +117,10 @@ for (const [plat, lang] of [['android', 'es'], ['android', 'en'], ['android', 'p
   // 1.13.2: la primera tarjeta es la 1.13.2 (arreglos, en los dos sistemas). En Android la 1.13.1 (entrenos de Health Connect) va segunda;
   // en iPhone la 1.13.1 no sale (es solo de Android) y la 1.13 (Apple Watch) va segunda
   // 1.14: la primera tarjeta es la 1.14 (widgets y actividades en vivo); la 1.13.2 pasa a segunda y todo lo demás baja uno
-  const cards0 = [...w.document.querySelectorAll('#layers .layer:last-child .card')], k0 = cards0[0] ? cards0[0].textContent : '';
+  // 1.15: la primera tarjeta es la 1.15 (pesos, reloj y ayuno); el reloj solo sale en iPhone. Todo lo demás baja uno
+  const cardsT = [...w.document.querySelectorAll('#layers .layer:last-child .card')], k15 = cardsT[0] ? cardsT[0].textContent : '';
+  t(/v1\.15/.test(k15) && {es: /Más fiable y más rápido/, en: /More reliable and faster/, pt: /Mais confiável e mais rápido/}[lang].test(k15) && (plat === 'ios' ? /reloj|watch|relógio/i.test(k15) : !/reloj|watch|relógio/i.test(k15)), `${plat} ${lang}: la 1.15 va primero, traducida, y el reloj solo sale en iPhone («${k15.slice(0, 100)}»)`);
+  const cards0 = cardsT.slice(1), k0 = cards0[0] ? cards0[0].textContent : '';
   t(/v1\.14/.test(k0) && {es: /Widgets nuevos y tu entreno en la pantalla bloqueada/, en: /New widgets and your workout on the lock screen/, pt: /Widgets novos e seu treino na tela bloqueada/}[lang].test(k0) && (plat === 'ios' ? /reloj|watch|relógio/i.test(k0) : !/reloj|watch|relógio/i.test(k0)), `${plat} ${lang}: la 1.14 va primero, traducida, y el reloj solo sale en iPhone («${k0.slice(0, 100)}»)`);
   const cards = cards0.slice(1), c0 = cards[0] ? cards[0].textContent : '', c1 = cards[1] ? cards[1].textContent : '';
   const todoCards = cards.map(c => c.textContent).join(' ');
