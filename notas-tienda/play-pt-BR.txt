@@ -1,3 +1,4 @@
+• Pesos mais certeiros: o peso de um exercício novo vem das suas últimas sessões, e um dia ruim ou um erro de digitação não o mudam mais.
 • Jejum mais confiável: seu histórico não guarda mais jejuns repetidos, sobrepostos ou com menos de 1 hora, também pelo widget.
 • Treino mais estável: os menus abertos não falham mais se você terminar o treino pela notificação.
 • Outras correções de erros menores.

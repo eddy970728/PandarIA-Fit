@@ -3,4 +3,6 @@ What to test in 1.15
 2. Workout: open a menu (rest, set type, replace) and, without closing it, end the workout from the watch, the widget or the notification. Tapping a menu option must only show «That workout has ended».
 3. Rest for one set: change the rest of a set and then delete that set; no error should appear.
 4. Guided class (yoga, pilates or mobility): let it run to the end with pauses and skips; it must finish on its own.
+5. Weight when swapping an exercise: swap one for a similar one (for example, barbell press for dumbbell press); the suggested weight should make sense for you.
+6. Apple Watch: during rest try −15, +30 and Skip; with your wrist down the buttons look dimmed. Start Cardio now or Interval mode and the watch should open.
 If something fails, take a screenshot and send it with «Contact the creator».

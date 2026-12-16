@@ -131,7 +131,8 @@ public class PandaAudioPlugin: CAPPlugin, CAPBridgedPlugin {
 
 final class PandaVoz: NSObject, AVSpeechSynthesizerDelegate {
     static let shared = PandaVoz()
-    private let sint = AVSpeechSynthesizer()
+    // 1.15: con el SDK de iOS 27 el delegado es Sendable; el sintetizador solo se toca desde el hilo principal
+    nonisolated(unsafe) private let sint = AVSpeechSynthesizer()
     private var pendientes: [CAPPluginCall] = []
     override init() {
         super.init()

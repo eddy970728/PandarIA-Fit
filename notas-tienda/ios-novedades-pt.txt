@@ -1,3 +1,5 @@
+• Pesos mais certeiros: o peso de um exercício novo vem das suas últimas sessões, e um dia ruim ou um erro de digitação não o mudam mais.
+• Apple Watch: botão −15 no descanso, Cardio agora e Modo intervalos também abrem o relógio, e com a tela sempre ativa os botões aparecem esmaecidos.
 • Jejum mais confiável: seu histórico não guarda mais jejuns repetidos, sobrepostos ou com menos de 1 hora, também pelo widget e pelo Apple Watch.
 • Treino mais estável: os menus abertos não falham mais se você terminar o treino pelo relógio ou pela notificação.
 • Outras correções de erros menores.

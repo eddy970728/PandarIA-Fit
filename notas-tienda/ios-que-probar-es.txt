@@ -3,4 +3,6 @@ Qué probar en la 1.15
 2. Entreno: abre un menú (descanso, tipo de serie, reemplazar) y, sin cerrarlo, termina el entreno desde el reloj, el widget o la notificación. Al tocar una opción del menú tiene que salir «Ese entreno ya terminó» y nada más.
 3. Descanso de una serie: cambia el descanso de una serie y después bórrala; no tiene que salir ningún error.
 4. Clase guiada (yoga, pilates o movilidad): déjala correr entera con pausas y saltos; tiene que terminar sola.
+5. Peso al cambiar de ejercicio: cambia un ejercicio por otro parecido (por ejemplo, press con barra por press con mancuernas); el peso sugerido tiene que ser razonable para ti.
+6. Apple Watch: en el descanso prueba −15, +30 y Saltar; con la muñeca bajada los botones se ven atenuados. Empieza Cardio ahora o Modo intervalos y el reloj se tiene que abrir.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

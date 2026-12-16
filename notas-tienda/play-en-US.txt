@@ -1,3 +1,4 @@
+• Smarter weights: the weight for a new exercise comes from your latest sessions, and one bad day or a typo no longer changes it.
 • More reliable fasting: your history no longer keeps repeated, overlapping or under-1-hour fasts, also from the widget.
 • More stable workouts: open menus no longer fail if you end the workout from the notification.
 • Other minor bug fixes.
