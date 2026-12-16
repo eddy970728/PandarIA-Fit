@@ -631,6 +631,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
       // cerrar y abrir la app cada 45 días, con todo lo guardado
       if (dia % REAB === REAB - 1) {
         const antes = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, rut:S.routines.length, dia:Object.values(nd().diario).filter(x=>x&&x.length).length})`)); const kAntes = JSON.parse(a.ev(`JSON.stringify(Object.entries(nd().diario).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length))`));
+        const actAntes = !!a.ev(`!!S.active`);   // 16 dic: si ya había un entreno en marcha al cerrar, al abrir se retoma (no es «empezó solo»)
         a.ev(`save(true)`); const storage = {}; for (let k = 0; k < a.w.localStorage.length; k++) { const key = a.w.localStorage.key(k); storage[key] = a.w.localStorage.getItem(key); }
         const tt = a.w.__T; if (process.env.DBGK) console.log('LS tiene', process.env.DBGK, JSON.parse(storage['pandaria-fit-v1']||'{}').nutri?.diario?.[process.env.DBGK]?.length, 'mem', a.ev(`(nd().diario['${process.env.DBGK}']||[]).length`), 'pend', a.pendientes()); sumaGlass(); sumaHc(); await a.cerrar();
         // 12 dic: la app se abre a veces desde un enlace (widget, actividad en vivo, atajo) y el sistema la RECARGA por dentro más tarde
@@ -639,7 +640,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         a = await abrir(storage, tt + 6 * H, lu); f.reaperturas++;
         const RAR = /Cómo llegas hoy|How are you (feeling )?today|Como você chega hoje/i, vista = () => JSON.parse(a.ev(`JSON.stringify({act:!!S.active, md:(document.getElementById('modals')||{}).textContent||''})`));
         a.avanzar(4000); const V1 = vista();
-        if (!lu || lu === 'pandariafit://entreno/vivo' || !/entreno/.test(lu)) { if (V1.act) f.errores.add(`al abrir la app ${lu ? 'con ' + lu : 'sin enlace'} empezó un entreno solo (día ${dia})`); if (RAR.test(V1.md)) f.errores.add(`al abrir la app ${lu ? 'con ' + lu : 'sin enlace'} salió «¿Cómo llegas hoy?» (día ${dia})`); }
+        if (!lu || lu === 'pandariafit://entreno/vivo' || !/entreno/.test(lu)) { if (V1.act && !actAntes) f.errores.add(`al abrir la app ${lu ? 'con ' + lu : 'sin enlace'} empezó un entreno solo (día ${dia})`); if (RAR.test(V1.md)) f.errores.add(`al abrir la app ${lu ? 'con ' + lu : 'sin enlace'} salió «¿Cómo llegas hoy?» (día ${dia})`); }
         if (lu) { (f.cuenta.arranques = f.cuenta.arranques || []).push(dia);
           a.ev(`if (S.active) S.active=null; while(MODALS.length) closeModal(); cerrarHasta(0); save(true);`);
           const st2 = {}; for (let k = 0; k < a.w.localStorage.length; k++) { const key = a.w.localStorage.key(k); st2[key] = a.w.localStorage.getItem(key); }
