@@ -64,7 +64,7 @@ jobs:
           set -o pipefail
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build-ios.log 2>&1 \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MARKETING_VERSION=1.15 CURRENT_PROJECT_VERSION=1 build > build-ios.log 2>&1 \
             || { grep -E "error:" build-ios.log | sort -u | head -60; tail -40 build-ios.log; exit 1; }
           echo "== avisos propios (sin Pods) =="; grep -E "warning:" build-ios.log | grep -v "/Pods/" | sed 's/.*\/\(ios\|watch\|ios-widgets\)\//\1\//' | sort -u | head -80
           echo "COMPILA CON XCODE 27: OK"
@@ -72,12 +72,15 @@ jobs:
       - name: Abrir en el simulador (¿se cierra al arrancar?)
         run: |
           set -o pipefail
-          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > build-sim.log 2>&1 \
-            || { grep -E "error:" build-sim.log | sort -u | head -40; exit 1; }
-          APP=$(ls -d simbuild/Build/Products/Debug-iphonesimulator/App.app)
           DEV=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]|iPhone 2" | head -1 | grep -oE "[0-9A-F-]{36}")
-          echo "Simulador: $DEV"; xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          echo "Simulador: $DEV"
+          # Release (sin la «debug dylib» de Xcode 16+), solo arm64 del simulador concreto, versiones iguales y firma local
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
+            -destination "id=$DEV" -derivedDataPath simbuild ONLY_ACTIVE_ARCH=YES EXCLUDED_ARCHS= \
+            MARKETING_VERSION=1.15 CURRENT_PROJECT_VERSION=1 CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > build-sim.log 2>&1 \
+            || { grep -E "error:" build-sim.log | sort -u | head -40; exit 1; }
+          APP=$(ls -d simbuild/Build/Products/Release-iphonesimulator/App.app); lipo -info "$APP/App" || true
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
           BID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist")
           for X in "$APP"/PlugIns/*.appex; do echo "== $X"; /usr/libexec/PlistBuddy -c "Print" "$X/Info.plist" | grep -E "CFBundle(Identifier|ShortVersionString|Version|Executable)|NSExtensionPointIdentifier" || true; done
           /usr/libexec/PlistBuddy -c "Print" "$APP/Info.plist" | grep -E "CFBundle(Identifier|ShortVersionString|Version)" || true
@@ -86,6 +89,7 @@ jobs:
           xcrun simctl launch "$DEV" "$BID"
           sleep 25
           xcrun simctl io "$DEV" screenshot arranque.png || true
+          sips -s format jpeg -Z 700 arranque.png --out arranque.jpg >/dev/null 2>&1 && echo "@@ARRANQUE $(base64 -i arranque.jpg | tr -d '\n')" || true
           if xcrun simctl spawn "$DEV" launchctl list | grep -q "$BID"; then echo "ARRANCA Y SIGUE ABIERTA: OK"; else echo "ERROR: la app se cerró al abrir"; xcrun simctl spawn "$DEV" log show --last 2m --predicate "process == 'App'" | tail -60; exit 1; fi
 
       - name: Compilar el reloj para el simulador de watchOS 27
