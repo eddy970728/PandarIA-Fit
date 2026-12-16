@@ -76,9 +76,10 @@ jobs:
           echo "Simulador: $DEV"
           # Release (sin la «debug dylib» de Xcode 16+), solo arm64 del simulador concreto, versiones iguales y firma local
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
-            -destination "id=$DEV" -derivedDataPath simbuild ONLY_ACTIVE_ARCH=YES EXCLUDED_ARCHS= \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild ARCHS=arm64 ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS= \
             MARKETING_VERSION=1.15 CURRENT_PROJECT_VERSION=1 CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > build-sim.log 2>&1 \
             || { grep -E "error:" build-sim.log | sort -u | head -40; exit 1; }
+          grep -E "SUPPORTED_PLATFORMS|^ *SDKROOT" build-sim.log | sort -u | head -5 || true
           APP=$(ls -d simbuild/Build/Products/Release-iphonesimulator/App.app); lipo -info "$APP/App" || true
           xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
           BID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist")
