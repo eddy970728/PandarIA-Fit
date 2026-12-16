@@ -25,6 +25,9 @@ on:
       solo:
         description: 'Con combos=1, solo estas personas (números separados por comas, p. ej. 56,500,548): para revisar un fallo'
         default: ''
+      bloque:
+        description: 'Con combos=1: bloque de 100 usuarios del público de prueba (1 = usuarios 1-100, 2 = 101-200… hasta 104; vacío = las personas de siempre)'
+        default: ''
       extremo:
         description: 'Con combos=1, desde qué persona el uso es extremo e intensivo (vacío = ninguna; 500 = la mitad de 1000)'
         default: ''
@@ -43,6 +46,8 @@ env:
   PERSONAS: ${{ github.event.inputs.personas || '300' }}
   EXTREMO_DESDE: ${{ github.event.inputs.extremo || '' }}
   SOLO: ${{ github.event.inputs.solo || '' }}
+  BLOQUE: ${{ github.event.inputs.bloque || '' }}
+  USUARIOS: ${{ github.event.inputs.bloque != '' && '1' || '' }}
 
 jobs:
   # 200 personas × 1 año, 5 por máquina (0–127: perfiles al azar y yoga/pilates; 128–199: hábitos, viajero, olvidadizo, unidades, políglota y caótico)
@@ -106,6 +111,7 @@ jobs:
         grupo: ${{ fromJSON(needs.plan.outputs.grupos) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { fetch-depth: 0 }   # 16 dic: los usuarios que empiezan en la 1.14 o la 1.14.1 abren esa versión, sacada de git
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
         with: { node-version: 22 }
       - run: npm install --no-save --ignore-scripts jsdom@26.1.0

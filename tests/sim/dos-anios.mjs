@@ -5,7 +5,7 @@
 // La app se cierra y se vuelve a abrir cada 45 días (como en un teléfono), y cada 2 semanas recorre todas las pantallas.
 // Comprueba errores, textos rotos, culpa, coherencia científica, datos que se pierden y el tiempo de las pantallas con 2 años de datos.
 //   node tests/sim/dos-anios.mjs [días=730] [desde-hasta=0-119]
-import { abrirApp, rng, RAROS, IOS } from './app.mjs';
+import { abrirApp, rng, RAROS, IOS, versionVieja } from './app.mjs';
 import fs from 'node:fs';
 import { oraculoJS } from './oraculo.mjs';
 // Auditoría 4: botones que nadie tocaba, repartidos entre las 200 personas (cada acción la prueban 3 personas distintas)
@@ -154,7 +154,70 @@ if (process.env.COMBOS === '1') {
     P.push(p);
   }
 }
+// 16 dic 2026 (Eddy) · USUARIOS=1 BLOQUE=k: las personas salen del público de prueba (tests/usuarios/usuarios-prueba.jsonl.gz,
+// 10 400 usuarios únicos de todo el mundo): la persona i es el usuario k·100+i+1. Cada uno con su país, idioma, teléfono, reloj,
+// objetivo, lesiones, embarazo, menores y mayores, Premium, cuánto usa cada parte de la app y sus comportamientos difíciles.
+// Los que empiezan en la 1.14 o la 1.14.1 abren esa versión (sacada de git) y se ACTUALIZAN a la de ahora el día que les toca
+// (el mismo día, a la semana o al mes de salir), sin perder nada. Los de la 1.13 y la 1.13.2 empiezan en la 1.14.
+import zlib from 'node:zlib';
+const USU = process.env.USUARIOS === '1' ? zlib.gunzipSync(fs.readFileSync(new URL('../usuarios/usuarios-prueba.jsonl.gz', import.meta.url))).toString('utf8').trim().split('\n').map(l => JSON.parse(l)) : null;
+const BLOQUE = Math.max(0, (+process.env.BLOQUE || 1) - 1);   // bloque 1 = usuarios 1-100
+const usuarioDe = i => USU && USU[(BLOQUE * 100 + i) % USU.length];
+const platDe = u => ['iphone', 'ipad'].includes(u.dispositivo) ? 'ios' : u.dispositivo === 'web' ? 'web' : 'android';
+const REGION = { 'Uruguay': 'UY', 'Argentina': 'AR', 'Chile': 'CL', 'México': 'MX', 'Colombia': 'CO', 'Perú': 'PE', 'Cuba': 'CU', 'Venezuela': 'VE', 'Ecuador': 'EC', 'Bolivia': 'BO',
+  'Paraguay': 'PY', 'Costa Rica': 'CR', 'Panamá': 'PA', 'República Dominicana': 'DO', 'Guatemala': 'GT', 'Brasil': 'BR', 'Estados Unidos': 'US', 'Canadá': 'CA', 'España': 'ES', 'Portugal': 'PT',
+  'Reino Unido': 'GB', 'Irlanda': 'IE', 'Alemania': 'DE', 'Francia': 'FR', 'Italia': 'IT', 'Países Bajos': 'NL', 'Polonia': 'PL', 'Suecia': 'SE', 'Sudáfrica': 'ZA', 'Nigeria': 'NG', 'Kenia': 'KE',
+  'Ghana': 'GH', 'Egipto': 'EG', 'Marruecos': 'MA', 'Angola': 'AO', 'Mozambique': 'MZ', 'India': 'IN', 'Japón': 'JP', 'Corea del Sur': 'KR', 'China': 'CN', 'Filipinas': 'PH', 'Indonesia': 'ID',
+  'Emiratos Árabes Unidos': 'AE', 'Turquía': 'TR', 'Singapur': 'SG', 'Australia': 'AU', 'Nueva Zelanda': 'NZ' };
+if (USU && process.env.COMBOS === '1') P.forEach((p, i) => {
+  const u = usuarioDe(i), A = u.apartados, rr = rng(91000 + u.id), pick = a => a[Math.floor(rr() * a.length)];
+  const ev = (d, k, v) => { (p.eventos[d] = p.eventos[d] || []).push([k, v]); };
+  p.eventos = {}; p.usuario = u.id; p.region = REGION[u.pais] || null; p.us = false;
+  Object.assign(p, { sexo: u.sexo, edad: u.edad, peso: u.peso_kg, alto: u.altura, lang: u.idioma, plat: platDe(u), reloj: platDe(u) === 'ios' && u.reloj !== 'ninguno',
+    glass: platDe(u) === 'ios', saludApp: platDe(u) !== 'web' && A.salud >= 1, extremo: false, nuevo: null, estilo: null, extra: null, extraFijo: true,
+    habitos: false, tca: false, rinon: false, embarazo: false, diabetes: false, animo: null, sueno: null, olvida: false, datosRaros: false, codigos: false, veterano: false });
+  p.meta = { fuerza: 'fuerza', musculo: 'musculo', grasa: 'grasa' }[u.objetivo] || 'salud';
+  const entrena = A.entreno + A.rutinas >= 1, come = A.nutricion >= 1, ayuna = A.ayuno >= 1;
+  p.uso = entrena && come && ayuna ? 'todo' : entrena && come ? 'entrena+come' : entrena && ayuna ? 'entrena+ayuna' : come && ayuna ? 'come+ayuna' : entrena ? 'entrena' : come ? 'come' : ayuna ? 'ayuna' : A.cardio ? 'cardio' : 'minimo';
+  p.noEntrena = !entrena && !A.cardio;
+  p.cardio = A.cardio >= 3 || u.objetivo === 'resistencia'; p.soloCardio = !entrena && A.cardio >= 1;
+  if (u.objetivo === 'flexibilidad' || (A.cardio >= 4 && !entrena)) p.estilo = pick(['yoga', 'pilates', 'movilidad', 'mixto']);
+  const ie = Math.max(A.entreno, A.rutinas);
+  p.constancia = ie >= 4 ? 'alta' : ie === 3 ? 'media' : ie === 2 ? 'temporadas' : ie === 1 ? 'baja' : 'baja';
+  p.comida = !come ? 'nada' : A.nutricion <= 2 ? 'poco' : 'bien';
+  p.ayuno = ayuna && u.edad >= 18 ? ['14:10', '14:10', '16:8', '18:6', '20:4', 'OMAD'][A.ayuno] : (ayuna ? '14:10' : null);
+  const eq = u.equipo || []; p.equipo = eq.includes('bar') || eq.includes('maq') ? 'gym' : eq.includes('man') || eq.includes('kb') ? 'mancuernas' : 'casa';
+  const LM = { rodilla: 'rodilla', hombro: 'hombro', 'espalda-baja': 'lumbar', 'muñeca': 'muneca', tobillo: 'tobillo', cadera: 'cadera', cuello: 'cuello', codo: 'codo' };
+  p.les = (u.lesiones || []).map(x => LM[x]).filter(Boolean);
+  p.premium = ['si', 'prueba', 'codigo', 'caduca'].includes(u.premium);
+  p.doble = A.entreno >= 5 && u.dias_semana >= 6; const hh = parseInt(u.hora_entreno) || 12; p.nocturno = hh >= 22 || hh <= 4;
+  p.mini = A.ajustes >= 3 && rr() < 0.3;
+  const sg = u.seguridad || [];
+  p.salud = sg.includes('embarazo') || sg.includes('lactancia') ? 'embarazoCompleto' : sg.includes('imc-bajo-ayuno') ? 'imcBajo' : sg.includes('menor') ? 'menor' : sg.includes('mayor65') ? 'mayor' : sg.includes('dolor') ? 'dolor' : p.les.length ? 'lesion' : 'sano';
+  if (p.salud === 'embarazoCompleto' && u.edad >= 18) p.extra = 'embarazoCompleto';
+  else if (p.salud === 'dolor') p.extra = 'dolor';
+  else if (p.salud === 'mayor' && u.edad >= 76) p.extra = 'mayor';
+  if (sg.includes('imc-bajo-ayuno') && u.edad >= 18) p.ayuno = '20:4';   // lo intenta: la app no debe dejarle ayunar
+  if (p.ciclo !== undefined) p.ciclo = u.ciclo === 'registra';
+  const D0 = u.dificil || [];
+  if (D0.includes('cambia-idioma')) for (let d = 15, k = 0; d < 1100; d += 40, k++) ev(d, 'lang', ['en', 'pt', 'es'].filter(x => x !== u.idioma).concat(u.idioma)[k % 3]);
+  if (u.zona_viaje || D0.includes('cambia-hora')) { p.premium = true; for (let d = 20 + (u.id % 30); d < 1100; d += 90) { ev(d, 'viaje', true); ev(d + 8, 'viaje', false); } }
+  if (D0.includes('cierra-a-mitad')) p.olvida = true;
+  if (D0.includes('datos-imposibles') || D0.includes('toques-rapidos')) Object.assign(p, { datosRaros: true });
+  if (D0.includes('toques-rapidos')) p.doble = true;
+  if (!p.extra && (D0.includes('borra-restaura') || D0.includes('cambia-telefono') || D0.includes('cambia-iphone-android'))) p.extra = 'cambioTelefono';
+  if (!p.extra && D0.includes('tres-anos-datos')) p.extra = 'veterano';
+  if (!p.extra && (u.premium === 'caduca' || D0.includes('caduca-premium'))) p.extra = 'premiumCaduca';
+  if (!p.extra && (u.premium === 'codigo' || D0.includes('codigo-regalo'))) p.extra = 'codigos';
+  if (D0.includes('premium-cancela')) ev(10 + (u.id % 20), 'premium', false);
+  if (u.unidad === 'lb') ev(1, 'unit', 'lb');
+  // versión con la que empieza y cuándo actualiza (la 1.15 sale ~10 días después del inicio de la simulación)
+  const vi = { '1.13': 'v1.14', '1.13.2': 'v1.14', '1.14': 'v1.14', '1.14.1': 'v1.14.1' }[u.version_inicial] || null;
+  p.vIni = vi; p.updDia = vi ? 10 + { dia: 0, semana: 7, mes: 30 }[u.actualiza] : 0;
+  p.nivelUsoFijo = ie >= 4 || A.ajustes >= 4 ? 'avanzado' : ie <= 1 ? 'simple' : 'promedio';
+});
 if (process.argv[2] === '--entorno') { // para el flujo de GitHub: PLAT, NATIVO, RELOJ y GLASS de esa persona
+  if (USU) { const u = usuarioDe(+process.argv[3]), pl = platDe(u); console.log(pl === 'web' ? 'PLAT=web' : `PLAT=${pl} NATIVO=1${pl === 'ios' && u.reloj !== 'ninguno' ? ' RELOJ=1' : ''}${pl === 'ios' ? ' GLASS=1' : ''}`); process.exit(0); }
   const c = comboDe(+process.argv[3]); console.log(`PLAT=${c.plat} NATIVO=1${c.reloj ? ' RELOJ=1' : ''}${c.glass ? ' GLASS=1' : ''}`); process.exit(0); }
 // Auditoría 2 (dic 2026, tanda 2): cada una de las 200 personas tiene además UN comportamiento extra, repartidos para que haya de todo:
 const EXTRAS = ['embarazoCompleto', 'pesoRapido', 'comePoco', 'diabetes', 'mayor', 'dolor', 'pausaLarga', 'cambioTelefono', 'codigos', 'trampas', 'veterano', 'premiumCaduca'];
@@ -181,7 +244,7 @@ P.forEach((p, idx) => {
   if (p.extra === 'veterano') p.veterano = true;
   if (p.extra === 'premiumCaduca') { p.premium = true; for (let d = 60 + (idx % 30); d < 730; d += 120) ev(d, 'caducaEnEntreno', null); }
 });
-const desc = p => `${p.nivelUso ? '<' + p.nivelUso + '> ' : ''}Q${String(p.i).padStart(3, '0')}${p.estilo ? ' ' + p.estilo.toUpperCase() : ''} ${p.edad}${p.sexo} ${p.peso}kg/${p.alto} ${p.meta}${p.les.length ? ' [' + p.les + ']' : ''}${p.ayuno ? ' ayuno' + p.ayuno : ''}${p.embarazo ? ' embarazo' : ''}${p.diabetes ? ' diabetes' : ''}${p.animo ? ' ánimo' : ''}${p.sueno ? ' sueño' : ''} ${p.constancia} ${p.equipo}${p.us ? ' US' : ''} ${p.premium ? 'Pre' : 'Grat'} ${p.lang}${p.mini ? ' mini' : ''}${p.tca ? ' TCA' : ''}${p.rinon ? ' riñón' : ''}${p.nuevo ? ' «' + p.nuevo + '»' : ''}${p.extra ? ' +' + p.extra : ''}${p.uso ? ` ·${p.uso}· ${p.salud} ${p.plat}${p.reloj ? '+reloj' : ''}${p.glass ? '+vidrio' : ''}${p.saludApp ? '+salud' : ''}` : ''}`;
+const desc = p => `${p.nivelUso ? '<' + p.nivelUso + '> ' : ''}${p.usuario ? 'U' + p.usuario + ' ' : ''}Q${String(p.i).padStart(3, '0')}${p.estilo ? ' ' + p.estilo.toUpperCase() : ''} ${p.edad}${p.sexo} ${p.peso}kg/${p.alto} ${p.meta}${p.les.length ? ' [' + p.les + ']' : ''}${p.ayuno ? ' ayuno' + p.ayuno : ''}${p.embarazo ? ' embarazo' : ''}${p.diabetes ? ' diabetes' : ''}${p.animo ? ' ánimo' : ''}${p.sueno ? ' sueño' : ''} ${p.constancia} ${p.equipo}${p.us ? ' US' : ''} ${p.premium ? 'Pre' : 'Grat'} ${p.lang}${p.mini ? ' mini' : ''}${p.tca ? ' TCA' : ''}${p.rinon ? ' riñón' : ''}${p.nuevo ? ' «' + p.nuevo + '»' : ''}${p.extra ? ' +' + p.extra : ''}${p.uso ? ` ·${p.uso}· ${p.salud} ${p.plat}${p.reloj ? '+reloj' : ''}${p.glass ? '+vidrio' : ''}${p.saludApp ? '+salud' : ''}` : ''}`;
 
 if (process.env.LISTAR) { P.forEach(p => console.log(desc(p))); process.exit(0); } // LISTAR=1: solo la lista de personas
 const EQ = { gym: 'EQUIP_GYM', casa: "['pc','est']", mancuernas: "['pc','est','man','ban','bnd','bici']", parque: "['pc','est','dom','par','barra_paralelas']" };
@@ -189,12 +252,12 @@ const EQ = { gym: 'EQUIP_GYM', casa: "['pc','est']", mancuernas: "['pc','est','m
 for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i <= HASTA)) {
   // 1.14 (Eddy, 11 dic): tipo de usuario. «simple» solo usa lo básico y casi no explora; «promedio», lo normal;
   // «avanzado» lo recorre todo con frecuencia y toca muchos más botones. Sale de la semilla, así cambia con ella.
-  p.nivelUso = ['simple', 'promedio', 'promedio', 'avanzado'][hashTxt(`uso|${process.env.SEMILLA || 0}|${p.i}`) % 4];
+  p.nivelUso = p.nivelUsoFijo || ['simple', 'promedio', 'promedio', 'avanzado'][hashTxt(`uso|${process.env.SEMILLA || 0}|${p.i}`) % 4];
   const t0 = Date.now(), r = rng(7000 + p.i + SEM * 100003);
   const f = { errores: new Set(), raros: new Set(), ciencia: new Set(), identidad: new Set(), datos: new Set(), numeros: new Set(), reglas: new Set(), cuenta: {}, oraculo: 0, lento: {}, reaperturas: 0, toques: 0 };
   const borrados = new Set();
   // Auditoría 1.13: REGIONES=UY,MX,BR,… reparte países (coma o punto decimal) y la persona escribe los números con el separador de su teléfono
-  const REGS = process.env.REGIONES ? process.env.REGIONES.split(',') : null, reg = REGS ? REGS[p.i % REGS.length] : null;
+  const REGS = process.env.REGIONES ? process.env.REGIONES.split(',') : null, reg = p.region || (REGS ? REGS[p.i % REGS.length] : null);
   // COMBOS · entrenos que graban otras apps durante los 3 años (Salud en iPhone, Health Connect en Android): carreras, bici, yoga…,
   // a veces el mismo desde dos apps, algunos de la propia PandarIA (no deben entrar), escritos a mano (sin puntos) y cortos (fuera)
   const WKS = [];
@@ -211,7 +274,8 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     } }
   const hcGuardados = { wk: 0, wkGratis: 0, cal: 0, reloj: 0 }, sumaHc = () => { const w = a && a.w; if (!w || !w.__HCWK) return; hcGuardados.wk += w.__HCWK.length; hcGuardados.wkGratis += w.__HCWK.filter(x => x.__prem === false).length; hcGuardados.cal += w.__HCS.filter(x => x.dataType === 'calories').length; hcGuardados.reloj += (w.__PFW || {}).contexto || 0; w.__HCWK.length = 0; w.__HCS.length = 0; if (w.__PFW) w.__PFW.contexto = 0; };
   let a = null;
-  const abrir = async (storage, t, launchUrl = null) => { const x = await abrirApp({ t0: t, storage, launchUrl, seed: 7000 + p.i + SEM * 100003, antes: w => { if (p.us) w.PF_REGION = 'US'; if (reg) w.PF_REGION = reg; if (WKS.length) w.__WKS = WKS; } });
+  let htmlVieja = p.vIni ? versionVieja(p.vIni) : null; if (p.vIni && !htmlVieja) f.cuenta.sinVersionVieja = p.vIni;
+  const abrir = async (storage, t, launchUrl = null) => { const x = await abrirApp({ html: htmlVieja, t0: t, storage, launchUrl, seed: 7000 + p.i + SEM * 100003, antes: w => { if (p.us) w.PF_REGION = 'US'; if (reg) w.PF_REGION = reg; if (WKS.length) w.__WKS = WKS; } });
     // entrenos que el usuario simulado intentó borrar (toque al azar en «Eliminar entreno»): si faltan al final, no cuentan como pérdida
     x.w.__borrado = id => borrados.add(id); x.ev(`(()=>{ const o=A.delSession; A.delSession=id=>{ window.__borrado(id); return o(id); }; const l=A.lpBorrar; A.lpBorrar=()=>{ (LP_SEL?[...LP_SEL]:[]).filter(k=>k.indexOf('s:')===0).forEach(k=>window.__borrado(k.slice(2))); return l(); }; })()`); return x; }; // 1.12: «Limpiar datos de prueba» también es un borrado del usuario
   a = await abrir({}, T0);
@@ -222,7 +286,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
     const c = t.match(CULPA); if (c) f.identidad.add(`${donde}: «${t.slice(Math.max(0, c.index - 50), c.index + 30).replace(/\s+/g, ' ').trim()}»`); };
   const elegir = x => x[Math.floor(r() * x.length)];
   const limpiar = () => a.ev(`if (S.active) S.active=null; MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();`);
-  const erroresDe = donde => { a.errores.splice(0).forEach(e => f.errores.add(`${donde}: ${e.slice(0, 260)}`)); RECH.splice(0).forEach(e => f.errores.add(`${donde}: ${e.slice(0, 260)}`)); };
+  const erroresDe = donde => { a.errores.splice(0).forEach(e => f.errores.add(`${htmlVieja ? '[en la ' + p.vIni + ', antes de actualizar] ' : ''}${donde}: ${e.slice(0, 260)}`)); RECH.splice(0).forEach(e => f.errores.add(`${donde}: ${e.slice(0, 260)}`)); };
   const st = { caduca: false, embarazoFin: false, viaje: false, premium: p.premium, lang: p.lang, mini: p.mini, les: [...p.les], meta: p.meta, embarazo: p.embarazo, ayuno: p.ayuno, animo: p.animo, equipo: p.equipo };
   const goalN = m => m === 'grasa' ? 'bajar' : m === 'musculo' ? 'ganar' : 'mantener';
   a.ev(`S=DEF(); unidadesIniciales(); S.settings.onboarded=true; S.settings.cloudAsked=true; S.settings.ui='${st.mini ? 'mini' : 'completa'}'; S.settings.lang='${st.lang}'; S.settings.checkin=true; S.settings.equip=${EQ[st.equipo]};
@@ -629,15 +693,17 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         erroresDe('día grande');
       }
       // cerrar y abrir la app cada 45 días, con todo lo guardado
-      if (dia % REAB === REAB - 1) {
+      const actualiza = htmlVieja && dia >= p.updDia;   // 16 dic: el día que le toca, cierra la app, la actualiza a la de ahora y la abre
+      if (dia % REAB === REAB - 1 || actualiza) {
         const antes = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, rut:S.routines.length, dia:Object.values(nd().diario).filter(x=>x&&x.length).length})`)); const kAntes = JSON.parse(a.ev(`JSON.stringify(Object.entries(nd().diario).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length))`));
         const actAntes = !!a.ev(`!!S.active`);   // 16 dic: si ya había un entreno en marcha al cerrar, al abrir se retoma (no es «empezó solo»)
         a.ev(`save(true)`); const storage = {}; for (let k = 0; k < a.w.localStorage.length; k++) { const key = a.w.localStorage.key(k); storage[key] = a.w.localStorage.getItem(key); }
         const tt = a.w.__T; if (process.env.DBGK) console.log('LS tiene', process.env.DBGK, JSON.parse(storage['pandaria-fit-v1']||'{}').nutri?.diario?.[process.env.DBGK]?.length, 'mem', a.ev(`(nd().diario['${process.env.DBGK}']||[]).length`), 'pend', a.pendientes()); sumaGlass(); sumaHc(); await a.cerrar();
         // 12 dic: la app se abre a veces desde un enlace (widget, actividad en vivo, atajo) y el sistema la RECARGA por dentro más tarde
         // con el mismo enlace de arranque. Al recargar no puede empezar ningún entreno ni salir «¿Cómo llegas hoy?».
-        const lu = r() < 0.6 ? elegir(['pandariafit://entreno/vivo', 'pandariafit://entreno', 'pandariafit://agua', 'pandariafit://rutinas']) : null;
-        a = await abrir(storage, tt + 6 * H, lu); f.reaperturas++;
+        const lu = !actualiza && r() < 0.6 ? elegir(['pandariafit://entreno/vivo', 'pandariafit://entreno', 'pandariafit://agua', 'pandariafit://rutinas']) : null;
+        if (actualiza) { htmlVieja = null; f.cuenta.actualizo = `${p.vIni} → 1.15 (día ${dia})`; }
+        a = await abrir(storage, tt + 6 * H, actualiza ? null : lu); f.reaperturas++;
         const RAR = /Cómo llegas hoy|How are you (feeling )?today|Como você chega hoje/i, vista = () => JSON.parse(a.ev(`JSON.stringify({act:!!S.active, md:(document.getElementById('modals')||{}).textContent||''})`));
         a.avanzar(4000); const V1 = vista();
         if (!lu || lu === 'pandariafit://entreno/vivo' || !/entreno/.test(lu)) { if (V1.act && !actAntes) f.errores.add(`al abrir la app ${lu ? 'con ' + lu : 'sin enlace'} empezó un entreno solo (día ${dia})`); if (RAR.test(V1.md)) f.errores.add(`al abrir la app ${lu ? 'con ' + lu : 'sin enlace'} salió «¿Cómo llegas hoy?» (día ${dia})`); }
@@ -668,6 +734,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
   const nGui = (f.lento.guiada || []).length;
   // COMBOS · entrenos de otras apps: qué entró en Mi historial, sin lo de PandarIA, sin duplicados ni cortos; lo escrito a mano, marcado
   let salud = null;
+  if (!p.saludApp && p.reloj) sumaHc();   // 16 dic: el resumen del reloj se cuenta también sin Salud conectado (antes solo con Salud: falso aviso)
   if (p.saludApp) { sumaHc();
     if (process.env.DBGHC) console.log('HCE', a.ev(`JSON.stringify({ext:S.sessions.filter(x=>x.ext).length, ses:S.sessions.length})`));
     const E = JSON.parse(a.ev(`JSON.stringify(S.sessions.filter(s=>s.ext).map(s=>({st:s.start,en:s.end,f:s.ext.fuente||'',m:!!s.ext.manual,id:s.ext.id||s.ext.pid||''})))`));

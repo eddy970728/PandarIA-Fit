@@ -9,8 +9,8 @@ const idl = createRequire(import.meta.url)('jsdom/lib/jsdom/living/generated/uti
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
-function htmlIos() {
-  const raiz = new URL('../../', import.meta.url).pathname, d = fs.mkdtempSync(path.join(os.tmpdir(), 'pf-ios-'));
+function htmlIos(raiz = new URL('../../', import.meta.url).pathname) {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pf-ios-'));
   fs.cpSync(path.join(raiz, 'www'), path.join(d, 'www'), { recursive: true });
   execFileSync(process.execPath, [path.join(raiz, 'scripts', 'version-play.mjs'), path.join(d, 'www', 'index.html')], { stdio: 'pipe' });
   execFileSync(process.execPath, [path.join(raiz, 'scripts', 'version-ios.mjs')], { cwd: d, stdio: 'pipe' });
@@ -31,18 +31,37 @@ const WWW = process.env.PF_WWW ? path.resolve(process.env.PF_WWW) + '/' : new UR
 // __HCS / __HCWK), PFWatch (reloj emparejado si RELOJ=1; las órdenes del reloj se mandan con window.__WL.mensaje) y el resto
 // responde vacío.
 export const NATIVO = process.env.NATIVO === '1', RELOJ = IOS && NATIVO && process.env.RELOJ === '1';
-const NAT_JS = NATIVO ? (FUENTE ? FUENTE.nat : fs.readFileSync(WWW + 'native.js', 'utf8')) : '';
-const WAT_JS = NATIVO && IOS ? (FUENTE ? FUENTE.wat : fs.readFileSync(WWW + 'watch.js', 'utf8')) : '';
-const HTML = (FUENTE ? FUENTE.idx : fs.readFileSync(WWW + 'index.html', 'utf8')).replace(/<\/body>(?![\s\S]*<\/body>)/, () => `<script>${FUENTE ? FUENTE.pre : fs.readFileSync(WWW + 'premium.js', 'utf8')}</script>${GLASS ? `<script>${GLASS_JS}</script>` : ''}${WAT_JS ? `<script>${WAT_JS}</script>` : ''}${NAT_JS ? `<script>${NAT_JS}</script>` : ''}</body>`);
+// 16 dic 2026 (Eddy: «los usuarios se actualizan al salir una versión nueva»): la app se puede montar desde cualquier carpeta
+// (la de ahora o una versión vieja sacada de git con versionVieja()), y abrirApp({ html }) abre esa en vez de la de ahora.
+function montar(wwwDir, fuente) {
+  const nat = NATIVO ? (fuente ? fuente.nat : fs.readFileSync(wwwDir + 'native.js', 'utf8')) : '';
+  const wat = NATIVO && IOS ? (fuente ? fuente.wat : fs.readFileSync(wwwDir + 'watch.js', 'utf8')) : '';
+  const glass = GLASS && fs.existsSync(wwwDir + 'glass.js') ? fs.readFileSync(wwwDir + 'glass.js', 'utf8') : (GLASS ? GLASS_JS : '');
+  return (fuente ? fuente.idx : fs.readFileSync(wwwDir + 'index.html', 'utf8')).replace(/<\/body>(?![\s\S]*<\/body>)/, () => `<script>${fuente ? fuente.pre : fs.readFileSync(wwwDir + 'premium.js', 'utf8')}</script>${glass ? `<script>${glass}</script>` : ''}${wat ? `<script>${wat}</script>` : ''}${nat ? `<script>${nat}</script>` : ''}</body>`);
+}
+const HTML = montar(WWW, FUENTE);
+const VIEJAS = {};
+// La app de una versión publicada (rama o etiqueta de git: v1.13, v1.14, v1.14.1…), lista para abrirApp({ html }). null si no está en git.
+export function versionVieja(ref) {
+  if (ref in VIEJAS) return VIEJAS[ref];
+  const raiz = new URL('../../', import.meta.url).pathname; let dir = null;
+  for (const r of [ref, 'origin/' + ref, 'github/' + ref]) {
+    try { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pf-ver-'));
+      execFileSync('sh', ['-c', `git -C "${raiz}" archive "${r}" www scripts | tar -x -C "${d}"`], { stdio: 'pipe' });
+      if (fs.existsSync(path.join(d, 'www', 'index.html'))) { dir = d; break; } } catch (e) {}
+  }
+  if (!dir) return (VIEJAS[ref] = null);
+  try { return (VIEJAS[ref] = montar(path.join(dir, 'www') + '/', IOS ? htmlIos(dir + '/') : null)); } catch (e) { return (VIEJAS[ref] = null); }
+}
 
 export function rng(seed) { let s = seed >>> 0 || 1; return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-export async function abrirApp({ t0, storage = {}, seed = 1, antes = null, launchUrl = null } = {}) {
+export async function abrirApp({ t0, storage = {}, seed = 1, antes = null, launchUrl = null, html = null } = {}) {
   const errores = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', e => errores.push('jsdom: ' + String(e.message || e).slice(0, 300)));
   let cola = [], sig = 1;
-  const dom = new JSDOM(HTML, {
+  const dom = new JSDOM(html || HTML, {
     runScripts: 'dangerously', pretendToBeVisual: false, url: 'https://localhost/', virtualConsole: vc,
     beforeParse(w) {
       // 12 dic (auditoría de 1000): el reloj simulado avanza sin dejar correr las microtareas, así que los avisos de
