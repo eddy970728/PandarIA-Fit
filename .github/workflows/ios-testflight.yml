@@ -14,8 +14,10 @@ permissions:
 
 jobs:
   testflight:
-    runs-on: macos-26
-    timeout-minutes: 75
+    # 1.15 (16 dic 2026): Xcode 27 (SDK de iOS 27 y watchOS 27), obligatorio en la App Store desde abril de 2027.
+    # Probado antes en la rama xcode27: compila, la app abre en el simulador de iOS 27 y el reloj compila con watchOS 27.
+    runs-on: xcode-27
+    timeout-minutes: 90
     outputs:
       vnom: ${{ steps.salida.outputs.vnom }}
     env:
@@ -26,6 +28,13 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
         with:
           node-version: 22
+
+      - name: Elegir Xcode 27
+        run: |
+          X=$(ls -d /Applications/Xcode_27*.app /Applications/Xcode.app 2>/dev/null | head -1)
+          [ -n "$X" ] || { echo "ERROR: esta máquina no tiene Xcode 27"; exit 1; }
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version; xcodebuild -version | grep -q "^Xcode 27" || { echo "ERROR: el Xcode elegido no es el 27"; exit 1; }
 
       - name: Comprobar los secretos de Apple
         env:
