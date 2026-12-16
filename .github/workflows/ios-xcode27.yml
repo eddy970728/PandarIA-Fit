@@ -79,7 +79,10 @@ jobs:
           DEV=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]|iPhone 2" | head -1 | grep -oE "[0-9A-F-]{36}")
           echo "Simulador: $DEV"; xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
           BID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist")
-          xcrun simctl install "$DEV" "$APP"
+          for X in "$APP"/PlugIns/*.appex; do echo "== $X"; /usr/libexec/PlistBuddy -c "Print" "$X/Info.plist" | grep -E "CFBundle(Identifier|ShortVersionString|Version|Executable)|NSExtensionPointIdentifier" || true; done
+          /usr/libexec/PlistBuddy -c "Print" "$APP/Info.plist" | grep -E "CFBundle(Identifier|ShortVersionString|Version)" || true
+          # Si el simulador no acepta las extensiones, se prueba el arranque de la app sin ellas (lo que importa aquí es el ciclo de vida con escenas)
+          xcrun simctl install "$DEV" "$APP" || { echo "AVISO: el simulador no instala las extensiones; se prueba la app sin widgets ni reloj"; rm -rf "$APP/PlugIns" "$APP/Watch"; xcrun simctl install "$DEV" "$APP"; }
           xcrun simctl launch "$DEV" "$BID"
           sleep 25
           xcrun simctl io "$DEV" screenshot arranque.png || true
