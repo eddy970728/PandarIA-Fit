@@ -10216,7 +10216,7 @@ const ALIM_RAW=`
 06930|Salsa de queso|queso fundido,dip de queso|condimento|174|6.7|6.8|13.3|0.5|0.4|828|LV|1 cucharada:16;1/4 taza:63
 06112|Salsa teriyaki||condimento|89|5.9|15.6|0|0.1|14.1|3833|GS|1 cucharada:18
 19918|Edulcorante|sacarina,stevia,sucralosa|condimento|0|0|100|0|0|0|0||1 sobre:1
-18375|Levadura de cerveza|levadura nutricional|condimento|325|40.4|41.2|7.6|26.9|0|51||1 cucharada:7;1 cucharadita:4
+18375|Levadura seca de panadería||condimento|325|40.4|41.2|7.6|26.9|0|51||1 cucharada:7;1 cucharadita:4
 02030|Pimienta||condimento|251|10.4|64|3.3|25.3|0.6|20||1 pizca:0.1;1 cucharadita molida:2.3;1 cucharada molida:6.9
 02027|Orégano||condimento|265|9|68.9|4.3|42.5|4.1|25||1 cucharadita:1;1 cucharadita molida:1.8
 02014|Comino||condimento|375|17.8|44.2|22.3|10.5|2.2|168||1 cucharadita:2;1 cucharada entera:6
@@ -10285,6 +10285,9 @@ ALIM_RAW.trim().split('\n').forEach(l=>{ if(!l) return; const [id,n,syn,cat,k,p,
   ALIM[id]={id,n,syn:syn?syn.split(','):[],cat,k:+k,p:+p,c:+c,g:+g,f:num(f),a:num(a),na:num(na),fl:fl||'',usda:true,
     por:por?por.split(';').map(x=>{ const i=x.lastIndexOf(':'); return [x.slice(0,i),+x.slice(i+1)]; }).filter(x=>x[1]>0):[]};
   ALIM[id].key=anorm(n+' '+ALIM[id].syn.join(' ')); });
+/* 1.15: el 18375 decía «Levadura de cerveza» pero sus valores (USDA) son los de la levadura seca de panadería, que ya es el 18376.
+   Se queda para que las comidas, recetas y favoritos guardados con él sigan funcionando, pero ya no sale en el buscador ni en las sugerencias. */
+const ALIM_RETIRADOS=new Set(['18375']); ALIM_RETIRADOS.forEach(id=>{ if (ALIM[id]) ALIM[id].ret=true; });
 /* 1.9.5 · Comidas de Brasil: valores de la TACO, Tabela Brasileira de Composição de Alimentos (NEPA–UNICAMP, 4.ª ed., 2011),
    por 100 g y con el mismo formato que la base del USDA. La TACO no da azúcares: quedan vacíos. */
 const ALIM_BR_RAW=`
@@ -10405,7 +10408,7 @@ function alimCasi(f,w,casi,nt){ const r=alimRaiz(w); if (r!==w && f.key.includes
   return nt.some(ok)?2:T.some(ok)?1:0; }
 function alimSearch(q, opts){
   opts=opts||{}; const n=nd();
-  const pool=[...n.alim.map(c=>alimGet(c.id)), ...n.recetas.map(r=>recetaFood(r)), ...Object.values(ALIM)].filter(Boolean);
+  const pool=[...n.alim.map(c=>alimGet(c.id)), ...n.recetas.map(r=>recetaFood(r)), ...Object.values(ALIM).filter(f=>!f.ret)].filter(Boolean);
   const words=anorm(q).trim().split(/\s+/).filter(Boolean);
   let res=pool;
   if (opts.cat) res=res.filter(f=>f.cat===opts.cat);
@@ -10475,7 +10478,7 @@ function protIdeas(k){
   const cuenta={}; for (let i=0;i<30;i++) dayItems(diaMenos(i)).forEach(e=>{ if (e.fid) cuenta[e.fid]=(cuenta[e.fid]||0)+1; });
   const ya=new Set(dayItems(k).map(e=>e.fid)), out=[];
   Object.keys(cuenta).sort((a,b)=>cuenta[b]-cuenta[a]).forEach(id=>{ const f=alimGet(id); if (out.length<3 && !ya.has(id) && ok(f)) out.push(id); });
-  if (out.length<3) Object.keys(ALIM).map(id=>ALIM[id]).filter(f=>K.cats.includes(f.cat) && ok(f) && !ya.has(f.id) && !out.includes(f.id)).sort((a,b)=>dens(b)-dens(a)).slice(0,3-out.length).forEach(f=>out.push(f.id));
+  if (out.length<3) Object.keys(ALIM).map(id=>ALIM[id]).filter(f=>!f.ret && K.cats.includes(f.cat) && ok(f) && !ya.has(f.id) && !out.includes(f.id)).sort((a,b)=>dens(b)-dens(a)).slice(0,3-out.length).forEach(f=>out.push(f.id));
   return out.length?{falta, ids:out}:null;
 }
 A.pIdea=id=>{ const f=alimGet(id); if (!f) return; amountModal(f,{m:mealNow()}); };
@@ -15652,7 +15655,7 @@ const ALIM_EN_RAW=`02020|Garlic powder
 06930|Cheese sauce
 06112|Teriyaki sauce
 19918|Sweetener
-18375|Brewer's yeast
+18375|Active dry yeast
 02030|Black pepper
 02027|Oregano
 02014|Cumin

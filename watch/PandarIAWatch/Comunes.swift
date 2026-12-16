@@ -127,7 +127,13 @@ let capturaAbajo = ProcessInfo.processInfo.arguments.contains("-abajo")
 // estén donde va el dedo. watchOS no deja tocarlos con la muñeca bajada: el primer toque solo despierta la pantalla.
 struct SoloDespierto: ViewModifier {
     @Environment(\.isLuminanceReduced) private var aod
-    func body(content: Content) -> some View { content.saturation(aod ? 0 : 1).opacity(aod ? 0.32 : 1).allowsHitTesting(!aod) }
+    // 1.15: en el reloj pequeño los botones con estilo .bordered se dibujaban en su propia capa y no se apagaban.
+    // compositingGroup los junta en una sola capa, y el velo negro encima los apaga aunque el sistema los dibuje aparte.
+    func body(content: Content) -> some View {
+        content.compositingGroup().saturation(aod ? 0 : 1)
+            .overlay { if aod { Color.black.opacity(0.68).allowsHitTesting(false) } }
+            .allowsHitTesting(!aod)
+    }
 }
 extension View { func soloDespierto() -> some View { modifier(SoloDespierto()) } }
 
