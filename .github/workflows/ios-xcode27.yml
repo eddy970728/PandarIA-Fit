@@ -72,13 +72,15 @@ jobs:
       - name: Abrir en el simulador (¿se cierra al arrancar?)
         run: |
           set -o pipefail
+          # ML Kit (escáner de códigos) no trae código arm64 para el simulador: se compila x86_64 y se corre con Rosetta
+          sudo softwareupdate --install-rosetta --agree-to-license >/dev/null 2>&1 || echo "AVISO: no se pudo instalar Rosetta"
           DEV=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]|iPhone 2" | head -1 | grep -oE "[0-9A-F-]{36}")
           echo "Simulador: $DEV"
           # Release (sin la «debug dylib» de Xcode 16+), solo arm64 del simulador concreto, versiones iguales y firma local
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild ARCHS=arm64 ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS= \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO \
             MARKETING_VERSION=1.15 CURRENT_PROJECT_VERSION=1 CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > build-sim.log 2>&1 \
-            || { grep -E "error:" build-sim.log | sort -u | head -40; exit 1; }
+            || { grep -E "error:|ld: |building for|Undefined" build-sim.log | grep -v warning | sort -u | head -40; exit 1; }
           grep -E "SUPPORTED_PLATFORMS|^ *SDKROOT" build-sim.log | sort -u | head -5 || true
           APP=$(ls -d simbuild/Build/Products/Release-iphonesimulator/App.app); lipo -info "$APP/App" || true
           xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
