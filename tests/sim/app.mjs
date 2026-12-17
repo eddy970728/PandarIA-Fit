@@ -114,6 +114,9 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null, launc
       w.HTMLCanvasElement.prototype.toDataURL = () => 'data:image/png;base64,';
       // 17 dic: jsdom no trae toBlob (compartir la imagen del historial); en el teléfono sí existe
       w.HTMLCanvasElement.prototype.toBlob = function (cb, type) { w.setTimeout(() => cb(new w.Blob([''], { type: type || 'image/png' })), 0); };
+      // 17 dic: jsdom tampoco trae URL.createObjectURL (exportar copia desde Ajustes en la web); en el teléfono sí existe
+      if (typeof w.URL.createObjectURL !== 'function') w.URL.createObjectURL = () => 'blob:sim';
+      if (typeof w.URL.revokeObjectURL !== 'function') w.URL.revokeObjectURL = () => {};
       w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
       w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {}; w.Element.prototype.scrollTo = function () {};
       w.addEventListener('error', e => errores.push('error: ' + (e.message || e.error)));
