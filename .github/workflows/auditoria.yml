@@ -310,12 +310,17 @@ jobs:
 
   # Auditoría 2 · la app de iPhone compilada para el simulador: abre, sin cierres ni errores de JavaScript, en claro, oscuro y letra grande
   iphone-simulador:
-    runs-on: macos-26
+    runs-on: xcode-27   # 1.15: las máquinas macos-26 ya no toman trabajos (bloque 3 cancelado dos veces); Xcode 27 como la subida a TestFlight
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
         with: { node-version: 22 }
+      - name: Elegir Xcode 27
+        run: |
+          X=$(ls -d /Applications/Xcode_27*.app /Applications/Xcode.app 2>/dev/null | head -1)
+          [ -n "$X" ] || { echo "ERROR: esta máquina no tiene Xcode 27"; exit 1; }
+          sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
       - name: Compilar para el simulador
         run: |
           set +e; mkdir -p out
