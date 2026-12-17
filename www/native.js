@@ -699,11 +699,14 @@
   const intRunning = () => typeof INT !== 'undefined' && !!INT;
   // Mientras el servicio nativo lleva el tiempo, los pitidos, la voz y la vibración los pone él (sin duplicados)
   const nativeTiming = () => svcOn && (!!S.active || intRunning());
+  // 17 dic · auditoría bloque 3: el cardio («Cardio ahora») va por el modo intervalos con fmt 'cardio', que no está en INT_FMT;
+  // la notificación de Android y la actividad en vivo del iPhone fallaban al leer su nombre
+  const intFmtN = c => c && c.fmt === 'cardio' ? tx('Cardio', 'Cardio') + (typeof cardioActN === 'function' && c.act ? ' · ' + cardioActN(c.act) : '') : trS(((INT_FMT[c && c.fmt] || {}).n) || 'HIIT');
   function intPhaseInfo(p, c){
     const ex = p.ex ? getEx(p.ex).n : '';
     const en = LANG() !== 'es', exN = en ? trN(ex) : ex, lb = p.label ? (en ? trN(p.label) : p.label) : tx('Descanso', 'Rest');
     const label = p.type === 'work' ? (p.amrap ? 'AMRAP' : p.emom ? 'EMOM' : tx('TRABAJO', 'WORK')) + (ex ? ' · ' + exN : '') : p.type === 'rest' ? lb : tx('Prepárate', 'Get ready');
-    const sub = p.round ? (p.emom ? tx(`Minuto ${p.round} de ${p.rounds}`, `Minute ${p.round} of ${p.rounds}`,{pt:`Minuto ${p.round} de ${p.rounds}`}) : tx(`Ronda ${p.round} de ${p.rounds}`, `Round ${p.round} of ${p.rounds}`,{pt:`Rodada ${p.round} de ${p.rounds}`})) + (p.sets > 1 ? tx(` · Tanda ${p.set} de ${p.sets}`, ` · Block ${p.set} of ${p.sets}`,{pt:` · Bloco ${p.set} de ${p.sets}`}) : '') : trN(INT_FMT[c.fmt].n);
+    const sub = p.round ? (p.emom ? tx(`Minuto ${p.round} de ${p.rounds}`, `Minute ${p.round} of ${p.rounds}`,{pt:`Minuto ${p.round} de ${p.rounds}`}) : tx(`Ronda ${p.round} de ${p.rounds}`, `Round ${p.round} of ${p.rounds}`,{pt:`Rodada ${p.round} de ${p.rounds}`})) + (p.sets > 1 ? tx(` · Tanda ${p.set} de ${p.sets}`, ` · Block ${p.set} of ${p.sets}`,{pt:` · Bloco ${p.set} de ${p.sets}`}) : '') : intFmtN(c);
     const say = p.type === 'work' ? (p.amrap ? tx('¡Adelante! Máximo de rondas', 'Go! As many rounds as you can') : (p.emom ? tx(`Minuto ${p.round}. `, `Minute ${p.round}. `,{pt:`Minuto ${p.round}. `}) : tx('Trabajo. ', 'Work. ')) + exN) : p.type === 'rest' ? lb : tx('Prepárate', 'Get ready');
     return {label, sub, dur: p.dur, say};
   }
@@ -720,7 +723,7 @@
         ivSay: tx('¡Terminaste! Gran trabajo', 'You’re done! Great work', {pt: 'Terminou! Ótimo trabalho'})}};
     if (intRunning()){
       const c = INT.cfg;
-      return Object.assign(base, {mode:'intervals', title: trS(INT_FMT[c.fmt].n), intervals: {id: INT.start, phases: INT.ph.map(p => intPhaseInfo(p, c)), idx: INT.i, startAt: INT.t0, paused: !!INT.paused, left: intLeft()}});
+      return Object.assign(base, {mode:'intervals', title: intFmtN(c), intervals: {id: INT.start, phases: INT.ph.map(p => intPhaseInfo(p, c)), idx: INT.i, startAt: INT.t0, paused: !!INT.paused, left: intLeft()}});
     }
     if (!S.active) return {mode:'none'};
     const a = S.active;
