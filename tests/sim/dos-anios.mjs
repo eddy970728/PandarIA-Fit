@@ -501,8 +501,12 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             a.avanzar(800); const guiada = a.ev(`LAYERS.some(l=>l.t==='guiado')`);
             if (guiada) {
               a.ev(`window.__voz=[]; if (!window.__spk){ window.__spk=1; const s0=speak; speak=function(t){ (window.__voz=window.__voz||[]).push(String(t)); }; }`);
+              // 17 dic (bloque 1, semilla 40): una clase con posturas largas (más de 9 min cada una) dura más de 1 h y la prueba la cortaba
+              // a medias con la clase todavía avanzando. Ahora espera lo que dura la clase entera (con margen para pausas y +15 s).
+              const durClase = +a.ev(`GUI?GUI.pasos.slice(GUI.k).reduce((t,p)=>t+p.dur+p.rest,0):0`) || 0;
+              const tope = Math.min(6000, Math.max(900, Math.ceil(durClase / 4 * 1.3) + 100));
               let n = 0;
-              while (n++ < 900 && a.ev(`!!(S.active && LAYERS.some(l=>l.t==='guiado'))`)) {
+              while (n++ < tope && a.ev(`!!(S.active && LAYERS.some(l=>l.t==='guiado'))`)) {
                 const x = r();
                 if (x < 0.02) { a.tocar('guiPausa'); a.avanzar(15000); a.tocar('guiPausa'); }
                 else if (x < 0.05) a.tocar('guiSaltar');

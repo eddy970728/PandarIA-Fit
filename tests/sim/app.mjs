@@ -112,6 +112,8 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null, launc
       const ctx = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'measureText' ? () => ({ width: 10 }) : k === 'getImageData' ? () => ({ data: new Uint8ClampedArray(4) }) : /^create/.test(String(k)) ? () => ({ addColorStop() {} }) : () => {}, set: (t, k, v) => { t[k] = v; return true; } });
       w.HTMLCanvasElement.prototype.getContext = function () { ctx.canvas = this; return ctx; };
       w.HTMLCanvasElement.prototype.toDataURL = () => 'data:image/png;base64,';
+      // 17 dic: jsdom no trae toBlob (compartir la imagen del historial); en el teléfono sí existe
+      w.HTMLCanvasElement.prototype.toBlob = function (cb, type) { w.setTimeout(() => cb(new w.Blob([''], { type: type || 'image/png' })), 0); };
       w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
       w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {}; w.Element.prototype.scrollTo = function () {};
       w.addEventListener('error', e => errores.push('error: ' + (e.message || e.error)));
