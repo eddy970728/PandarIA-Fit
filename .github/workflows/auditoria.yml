@@ -322,6 +322,7 @@ jobs:
           [ -n "$X" ] || { echo "ERROR: esta máquina no tiene Xcode 27"; exit 1; }
           sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
       - name: Compilar para el simulador
+        # Xcode 27 en arm64: sin ARCHS la app salía solo x86_64 y el simulador no la instalaba (bloque 4)
         run: |
           set +e; mkdir -p out
           ( npm install \
@@ -331,6 +332,7 @@ jobs:
             && npx @capacitor/assets generate --ios --iconBackgroundColor '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a' \
             && node scripts/ios-extra.mjs && npx cap sync ios \
             && xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+               ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS= \
                -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 40 ) > out/sim-compilar.log 2>&1
           echo "exit $?" >> out/sim-compilar.log; tail -n 30 out/sim-compilar.log
           echo '--- plugins nativos registrados en la app de iPhone:'; python3 -c "import json;print(json.load(open('ios/App/App/capacitor.config.json')).get('packageClassList'))" 2>&1 | tee -a out/sim-compilar.log
