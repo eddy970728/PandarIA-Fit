@@ -1,8 +1,8 @@
 O que testar na 2.0 (teste)
-1. Barra de baixo: toque em Mi PandarIA, Rotinas, Nutrição, Água, Jejum e Mais. Cada botão abre a sua tela e só ele fica marcado; Histórico e Ajustes ficam em Mais.
-2. Nutrição: barra de calorias, os três anéis (proteína, carboidratos e gorduras) e os cinco quadros de refeições. Toque em cada anel e em cada quadro: abre a sua janelinha.
-3. Na janelinha de uma refeição, toque num alimento: abre editar ou remover como sempre. Adicione, edite e remova alimentos: o quadro e a janela se atualizam.
-4. Ajustes › Nutrição e jejum › Objetivo nutricional: abre a página com seu objetivo, calorias, macros e ritmo; mude e volte.
-5. Widgets, notificações, atividade ao vivo e relógio: o widget de água abre Água, o de jejum abre Jejum, e começar ou terminar o jejum funciona como antes.
-6. Toque rápido e sem ordem pelo app todo: não deve aparecer nenhum erro nem se perder nenhum dado.
-Se algo falhar, tire uma captura e envie com «Fale com o criador».
+1. Mais e o ⋯ do Mi PandarIA: abrem como janelinha ao lado do botão, sem piscar e sem cobrir a barra. Toque fora para fechar.
+2. Rotinas (⋯ de uma rotina), editor e treino (⋯ do exercício e número da série), suplementos e foto do perfil: também em janelinha. O descanso continua igual.
+3. Mi PandarIA: a missão Água abre Água e a de Jejum abre Jejum. «Enviar sua opinião» abre a tela de sugestões.
+4. Nutrição: abas Hoje, Receitas e Despensa (as duas últimas ainda «Indisponível»). Em Hoje: toque nas calorias (qualidade do dia), troque g/%, o botão de proteína, Meus alimentos, Qualidade, Comido x gasto, O dia por hora e Tendências.
+5. Água e Jejum: novo visual; some, desfaça, mude o plano, termine o jejum e abra as etapas.
+6. Widgets, notificações, atividade ao vivo e relógio: tudo abre onde deve.
+Se algo falhar, faça uma captura e envie com «Enviar sua opinião».

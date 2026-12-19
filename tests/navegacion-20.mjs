@@ -138,9 +138,9 @@ ev(`A.tabNav('agua')`); ev(`document.querySelector('#nav button[data-v="nutricio
 ok('Desde Agua, tocar Nutrición abre Comida', ev('TAB') === 'nutricion' && ev('NSEG') === 'comida');
 // con un ayuno en marcha, la franja de Comida y de Agua lleva a Ayuno
 ev(`nut().fast.screened=true; nut().fast.active={start:Date.now()-5*3600e3,goalH:16}; A.tabNav('nutricion')`); a.avanzar(200);
-ok('Comida: franja «Ayunando» con el ayuno en marcha', /Ayunando/.test(vista()));
-a.tocar('nseg', 'ayuno'); ok('La franja «Ayunando» lleva a la pestaña Ayuno', ev('TAB') === 'ayuno');
-ev(`A.tabNav('agua')`); a.avanzar(200); ok('Agua: también muestra la franja del ayuno', /Ayunando/.test(vista()));
+ok('Comida: sin la franja «Ayunando» (Eddy, 19 dic: el ayuno tiene su botón)', !/<b>Ayunando<\/b>/.test(vista()));
+a.tocar('nseg', 'ayuno'); ok('El enlace antiguo a la sección Ayuno sigue llevando a la pestaña Ayuno', ev('TAB') === 'ayuno');
+ev(`A.tabNav('agua')`); a.avanzar(200); ok('Agua: sin la franja del ayuno (Eddy, 19 dic)', !/<b>Ayunando<\/b>/.test(vista()));
 ev(`nut().fast.active=null; save();`);
 
 if (NATIVO) {

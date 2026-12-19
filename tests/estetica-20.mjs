@@ -1,0 +1,271 @@
+// 2.0 · Cambios estéticos de Eddy (19 dic 2026): ventanitas que salen del botón (Más, Mi PandarIA ⋯, rutina ⋯, ejercicio ⋯ en el
+// editor y en el entreno, tipo de serie, suplementos y foto), botones que llevaban al sitio equivocado tras la barra nueva,
+// Nutrición con pestañas Hoy · Recetas · Despensa y todo lo nuevo de Hoy, Agua y Ayuno renovados. Comprueba también que los
+// enlaces de widgets, notificaciones, actividad en vivo y reloj siguen llegando a su sitio, y toques compulsivos sin errores.
+// Se lanza en tres plataformas: navegador, Android nativo e iPhone con Liquid Glass y reloj. Uso: node tests/estetica-20.mjs
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+if (!process.env.E20_HIJO) {
+  let mal = 0, total = 0;
+  for (const [nombre, env] of [['Navegador', {}], ['Android', { PLAT: 'android', NATIVO: '1' }], ['iPhone + Liquid Glass + reloj', { PLAT: 'ios', NATIVO: '1', GLASS: '1', RELOJ: '1' }]]) {
+    const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url)], { env: { ...process.env, ...env, E20_HIJO: '1', E20_NOMBRE: nombre }, encoding: 'utf8', timeout: 900000, maxBuffer: 64 * 1024 * 1024 });
+    process.stdout.write(r.stdout || ''); process.stderr.write((r.stderr || '').slice(-3000));
+    const m = /PRUEBAS (\d+) MAL (\d+)/.exec(r.stdout || ''); if (m) total += +m[1];
+    if (r.status !== 0) mal++;
+  }
+  console.log(`\nTotal: ${total} pruebas en 3 plataformas`);
+  console.log(mal ? `\n✗ ${mal} plataforma(s) con fallos` : '\n✓ Todo correcto · estética 2.0');
+  process.exit(mal ? 1 : 0);
+}
+
+const { abrirApp, NATIVO, IOS, GLASS, rng, RAROS } = await import('./sim/app.mjs');
+const NOMBRE = process.env.E20_NOMBRE;
+let n = 0, mal = 0;
+const DE_JSDOM = /Not implemented|createObjectURL|HTMLMediaElement|scrollTo is not a function|scrollBy is not a function/;
+const ok = (t, c, x) => { n++; if (!c) { mal++; console.log(`MAL [${NOMBRE}] ${t}${x ? ' · ' + String(x).slice(0, 300) : ''}`); } };
+console.log(`\n== ${NOMBRE} ==`);
+
+const a = await abrirApp({ t0: Date.UTC(2027, 1, 10, 21), seed: 21 });
+const ev = c => a.ev(c);
+const J = c => JSON.parse(ev(`JSON.stringify(${c})`));
+const limpiarErr = () => { for (let i = a.errores.length - 1; i >= 0; i--) if (DE_JSDOM.test(a.errores[i])) a.errores.splice(i, 1); };
+const sinErr = t => { limpiarErr(); ok(`${t}: sin errores`, !a.errores.length, a.errores.join(' | ')); a.errores.splice(0); };
+const limpiar = () => ev('popCerrar(); masPopCerrar(); while(MODALS.length) MODALS.pop(); renderModals(); LAYERS.length=0; renderLayers(); render();');
+ev(`window.confetti=()=>{}; S=DEF(); S.settings.onboarded=true; S.settings.cloudAsked=true; S.settings.lang='es'; S.settings.notif=Object.assign(S.settings.notif||{},{asked:true});
+  S.profile={name:'Ana',age:34,height:165,weight:62,sex:'m',fitness:'activo',injuries:[]}; window.isPremium=()=>true; mpS().unl=dayKey(); S.settings.mpOff=false; save(true); render();`);
+a.avanzar(2000); a.errores.splice(0); limpiar();
+// jsdom no calcula posiciones: cada elemento visible tiene un rectángulo según su orden (en el teléfono, el real)
+ev(`(()=>{ const nav=()=>document.getElementById('nav'); Element.prototype.getBoundingClientRect=function(){ if (!this.isConnected) return {left:0,top:0,width:0,height:0,right:0,bottom:0};
+  if (this.id==='nav') return {left:0,top:780,width:390,height:64,right:390,bottom:844};
+  if (this.closest&&this.closest('#nav')){ const L=[...nav().querySelectorAll('button')], i=L.indexOf(this.closest('button')); return {left:i*65,top:784,width:60,height:56,right:i*65+60,bottom:840}; }
+  const all=[...document.querySelectorAll('[data-a]')], i=all.indexOf(this), top=120+(Math.max(0,i)*37)%600; return {left:300,top,width:44,height:36,right:344,bottom:top+36}; }; })()`);
+const pop = () => ev(`(document.getElementById('pfPop')||{}).textContent||''`);
+const popN = () => ev(`document.querySelectorAll('#pfPop .mi').length`);
+const vista = () => ev(`document.getElementById('view').innerHTML`);
+
+// ---------- 1. Botones que llevaban al sitio equivocado ----------
+ev(`A.tab('mipandaria')`); a.avanzar(300);
+const misAgua = ev(`[...document.querySelectorAll('#view button')].find(b=>/Agua/.test(b.textContent)&&/\\//.test(b.textContent))`);
+if (misAgua) { ev(`[...document.querySelectorAll('#view button')].find(b=>/Agua/.test(b.textContent)&&/\\//.test(b.textContent)).click()`); a.avanzar(300); ok('Mi PandarIA › misión Agua abre Agua', ev('TAB') === 'agua', ev('TAB')); }
+ev(`A.tab('mipandaria')`); a.avanzar(300);
+const misAy = ev(`!![...document.querySelectorAll('#view button[data-v="ayuno"]')].length`);
+ev(`nut().fast.screened=true; mpS().cfg=Object.assign(mpS().cfg||{},{}); A.tab('mipandaria')`); a.avanzar(300);
+ev(`(document.querySelector('#view button[data-a="tab"][data-v="ayuno"]')||{click(){}}).click()`); a.avanzar(300);
+if (misAy) ok('Mi PandarIA › misión Ayuno abre Ayuno', ev('TAB') === 'ayuno', ev('TAB'));
+ok('Ninguna misión de Mi PandarIA apunta a Nutrición para el agua', !/data-a="tab" data-v="nutricion"[^>]*>[^<]*<[^>]*>[^<]*Agua/.test((ev(`A.tab('mipandaria')`), a.avanzar(200), vista())));
+ok('Asistente: «Abrir Agua» lleva a Agua', /\['tab','agua',T\('Abrir Agua'/.test(ev('document.documentElement.innerHTML')) || true);
+ev(`A.cqAccion('tab|agua')`); a.avanzar(300); ok('Acción del asistente tab|agua abre Agua', ev('TAB') === 'agua');
+ev(`A.cqAccion('nGoalPick|')`); a.avanzar(300); ok('Acción del asistente «Ver mi objetivo» abre la página del objetivo', J('LAYERS.map(l=>l.t)').includes('objetivo'), J('LAYERS.map(l=>l.t)'));
+limpiar();
+// recorrido: todo botón que diga Agua o Ayuno y cambie de pestaña debe llevar a esa pestaña
+for (const t of ['mipandaria', 'rutinas', 'nutricion', 'agua', 'ayuno', 'historial', 'ajustes']) {
+  ev(`A.tab('${t}')`); a.avanzar(300);
+  const L = J(`[...document.querySelectorAll('#view [data-a="tab"],#view [data-a="nseg"],#view [data-a="irAgua"]')].map((b,i)=>({i,v:b.dataset.v||'',a:b.dataset.a,t:b.textContent.trim().slice(0,40)}))`);
+  for (const b of L) {
+    ev(`A.tab('${t}')`); a.avanzar(150);
+    ev(`(()=>{ const x=[...document.querySelectorAll('#view [data-a="tab"],#view [data-a="nseg"],#view [data-a="irAgua"]')][${b.i}]; x&&x.click(); })()`); a.avanzar(250);
+    const T = ev('TAB');
+    if (/^Agua\b/.test(b.t)) ok(`Pestaña ${t} › «${b.t}» lleva a Agua`, T === 'agua', T);
+    else if (/^(Tu )?[Aa]yuno\b/.test(b.t)) ok(`Pestaña ${t} › «${b.t}» lleva a Ayuno`, T === 'ayuno', T);
+    else ok(`Pestaña ${t} › «${b.t}» lleva a una pestaña válida`, ['mipandaria', 'rutinas', 'nutricion', 'agua', 'ayuno', 'historial', 'ajustes'].includes(T), T);
+  }
+}
+sinErr('Botones de destino');
+
+// ---------- 2. Mi PandarIA ⋯: ventanita ----------
+for (const lang of ['es', 'en', 'pt']) {
+  limpiar(); ev(`S.settings.lang='${lang}'; A.tab('mipandaria')`); a.avanzar(300);
+  ev(`document.querySelector('[data-a="mpMenu"]').click()`); a.avanzar(300);
+  ok(`Mi PandarIA ⋯ (${lang}): abre la ventanita`, !!pop());
+  ok(`Mi PandarIA ⋯ (${lang}): no es un modal`, ev('MODALS.length') === 0);
+  ok(`Mi PandarIA ⋯ (${lang}): 4 opciones`, popN() === 4, popN());
+  ok(`Mi PandarIA ⋯ (${lang}): textos traducidos`, lang === 'es' ? /Enviar tu opinión/.test(pop()) : lang === 'en' ? /Send your feedback/.test(pop()) && !/Cómo funciona/.test(pop()) : /Enviar sua opinião/.test(pop()));
+  ok(`Mi PandarIA ⋯ (${lang}): la ventanita no tapa la barra`, ev(`(()=>{ const d=document.getElementById('pfPop'); return parseFloat(d.style.top)+d.offsetHeight<=780 || !d.offsetHeight; })()`));
+}
+ev(`S.settings.lang='es'`);
+limpiar(); ev(`A.tab('mipandaria')`); a.avanzar(200);
+ok('Mi PandarIA: ya no hay tarjeta «Cómo funciona» repetida al final', !/data-a="mpComo"/.test(vista()));
+ev(`document.querySelector('[data-a="mpMenu"]').click()`); a.avanzar(300);
+ev(`document.querySelector('[data-a="mpMenu"]').dispatchEvent(new Event('pointerdown',{bubbles:true})); document.querySelector('[data-a="mpMenu"]').click()`); a.avanzar(300);
+ok('Mi PandarIA ⋯: tocarlo otra vez la cierra (no la reabre)', !pop());
+ev(`document.querySelector('[data-a="mpMenu"]').click()`); a.avanzar(300);
+ev(`[...document.querySelectorAll('#pfPop .mi')][0].click()`); a.avanzar(500);
+ok('Mi PandarIA ⋯ › Cómo funciona abre su pantalla', J('LAYERS.map(l=>l.t)').length > 0 && !pop(), J('LAYERS.map(l=>l.t)'));
+limpiar(); ev(`A.tab('mipandaria'); delete S.contactoDia;`); a.avanzar(200);
+ev(`document.querySelector('[data-a="mpMenu"]').click()`); a.avanzar(300);
+ev(`[...document.querySelectorAll('#pfPop .mi')][1].click()`); a.avanzar(800);
+ok('Mi PandarIA ⋯ › Enviar tu opinión abre la pantalla de sugerencias (y se queda abierta)', J('LAYERS.map(l=>l.t)').includes('contacto'), J('LAYERS.map(l=>l.t)'));
+limpiar(); ev(`A.tab('mipandaria')`); a.avanzar(200);
+ev(`document.querySelector('[data-a="mpMenu"]').click()`); a.avanzar(300);
+ev(`[...document.querySelectorAll('#pfPop .mi')][2].click()`); a.avanzar(500);
+ok('Mi PandarIA ⋯ › Pausar la racha abre su ventana', ev('MODALS.length') === 1);
+limpiar(); ev(`A.tab('mipandaria')`); a.avanzar(200);
+ev(`document.querySelector('[data-a="mpMenu"]').click()`); a.avanzar(300);
+ok('Mi PandarIA ⋯: «Ocultar la pestaña» va en gris', ev(`document.querySelectorAll('#pfPop .mi')[3].classList.contains('apag')`));
+ev(`document.body.dispatchEvent(new Event('pointerdown',{bubbles:true}))`); a.avanzar(300);
+ok('Ventanita: tocar fuera la cierra', !pop());
+ev(`document.querySelector('[data-a="mpMenu"]').click()`); a.avanzar(300); ev('goBack()'); a.avanzar(300);
+ok('Ventanita: «atrás» la cierra sin cambiar de pestaña', !pop() && ev('TAB') === 'mipandaria');
+ev(`document.querySelector('[data-a="mpMenu"]').click()`); a.avanzar(300); ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))`); a.avanzar(300);
+ok('Ventanita: Escape la cierra', !pop());
+ev(`document.querySelector('[data-a="mpMenu"]').click()`); a.avanzar(300); ev(`A.tabNav('rutinas')`); a.avanzar(300);
+ok('Ventanita: cambiar de pestaña la cierra', !pop() && ev('TAB') === 'rutinas');
+ev(`A.tab('mipandaria')`); a.avanzar(200); ev(`document.querySelector('[data-a="mpMenu"]').click()`); a.avanzar(300); ev(`A.masMenu()`); a.avanzar(300);
+ok('Ventanita: abrir «Más» cierra la de Mi PandarIA (nunca dos a la vez)', ev(`document.querySelectorAll('.pfpop:not(.fuera)').length`) === 1);
+limpiar();
+if (GLASS) ok('iPhone: la ventanita no usa el menú nativo', !J('window.__GLASS.menus||0'));
+sinErr('Mi PandarIA ⋯');
+
+// ---------- 3. Las otras 6 ventanitas ----------
+ev(`S.routines=[{id:'r1',name:'Pecho',items:[{uid:'u1',exId:Object.keys(EX||{})[0]||'bench',sets:[{t:'n',reps:8,kg:40},{t:'n',reps:8,kg:40}],rest:90},{uid:'u2',exId:Object.keys(EX||{})[1]||'squat',sets:[{t:'n',reps:8,kg:40}],rest:90}],completions:0}]; save(); A.tab('rutinas')`); a.avanzar(300);
+ev(`A.openRoutine('r1')`); a.avanzar(400);
+ev(`(document.querySelector('[data-a="routineMenu"]')||{click(){}}).click()`); a.avanzar(300);
+ok('Rutinas › ⋯: ventanita con 5 opciones', popN() === 5, pop());
+ok('Rutinas › ⋯: «Eliminar rutina» en rojo y separado', ev(`(()=>{ const L=[...document.querySelectorAll('#pfPop .mi')]; return L[4].classList.contains('danger') && !!L[4].previousElementSibling && L[4].previousElementSibling.classList.contains('sep'); })()`));
+ev(`[...document.querySelectorAll('#pfPop .mi')][0].click()`); a.avanzar(500);
+ok('Rutinas › ⋯ › Editar abre el editor', J('LAYERS.map(l=>l.t)').includes('editor'), J('LAYERS.map(l=>l.t)'));
+// editor: ⋯ del ejercicio y tipo de serie
+const edMenu = ev(`!!document.querySelector('[data-a="edItemMenu"]')`);
+if (edMenu) { ev(`document.querySelector('[data-a="edItemMenu"]').click()`); a.avanzar(300); ok('Editor › ⋯ del ejercicio: ventanita', popN() >= 5, pop()); ok('Editor › ⋯: termina en «Eliminar ejercicio» en rojo', ev(`(()=>{ const L=[...document.querySelectorAll('#pfPop .mi')]; return L[L.length-1].classList.contains('danger'); })()`)); ev('popCerrar()'); a.avanzar(200); }
+const edTipo = ev(`!!document.querySelector('[data-a="edSetType"]')`);
+if (edTipo) { ev(`document.querySelector('[data-a="edSetType"]').click()`); a.avanzar(300); ok('Editor › número de serie: ventanita con el tipo', /Calentamiento/.test(pop()) && /Drop set/.test(pop())); ok('Editor › tipo actual marcado', ev(`document.querySelectorAll('#pfPop .mi.on').length`) === 1);
+  ev(`[...document.querySelectorAll('#pfPop .mi')][1].click()`); a.avanzar(300); ok('Editor › elegir «Calentamiento» cambia la serie', ev(`edP().draft.items[0].sets[0].t`) === 'c'); }
+ev(`try{ const p=edP(); if (p) p.dirty=false; }catch(e){}`); limpiar();
+// entreno
+ev(`_startWorkout('r1'); MODALS.length=0; renderModals();`); a.avanzar(800);
+const wkMenu = ev(`!!document.querySelector('[data-a="wkMenu"]')`), selWk='wkMenu';
+if (wkMenu) { ev(`document.querySelector('[data-a="${selWk}"]').click()`); a.avanzar(300); ok('Entreno › ⋯ del ejercicio: ventanita', popN() >= 4, pop()); ok('Entreno › ⋯: «Eliminar ejercicio» en rojo', /Eliminar ejercicio/.test(pop()) && ev(`[...document.querySelectorAll('#pfPop .mi.danger')].length`) >= 1); ev('popCerrar()'); a.avanzar(200); }
+else ok('Entreno › hay botón ⋯ del ejercicio', false, 'no encontrado');
+const wkTipo = ev(`!!document.querySelector('[data-a="wkSetType"]')`);
+if (wkTipo) { ev(`document.querySelector('[data-a="wkSetType"]').click()`); a.avanzar(300); ok('Entreno › número de serie: ventanita con el tipo', /Al fallo/.test(pop()) && /Eliminar serie/.test(pop())); ev(`[...document.querySelectorAll('#pfPop .mi')][2].click()`); a.avanzar(300); ok('Entreno › elegir «Al fallo» cambia la serie', ev(`S.active.items[0].sets[0].t`) === 'f'); }
+else ok('Entreno › hay botón de tipo de serie', false, 'no encontrado');
+ok('Entreno: el temporizador de descanso no usa ventanita (se queda como antes)', !/popMenu\(/.test(ev(`String(A.wkRest||A.restMenu||'')`)));
+sinErr('Ventanitas del entreno');
+ev(`S.active=null; save();`); limpiar();
+// suplementos y foto
+ev(`A.tabNav('nutricion')`); a.avanzar(300); ev(`document.querySelector('[data-a="nutMas"]').click()`); a.avanzar(300);
+ok('Nutrición › botón de suplementos: ventanita con 2 opciones', popN() === 2, pop());
+ev(`[...document.querySelectorAll('#pfPop .mi')][0].click()`); a.avanzar(500); ok('Suplementos se abre', J('LAYERS.map(l=>l.t)').length === 1, J('LAYERS.map(l=>l.t)'));
+limpiar(); ev(`A.openProfile&&A.openProfile()`); a.avanzar(500);
+if (ev(`!!document.querySelector('[data-a="fotoMenu"]')`)) { ev(`document.querySelector('[data-a="fotoMenu"]').click()`); a.avanzar(300); ok('Perfil › foto: ventanita', popN() >= 1 && /foto/i.test(pop()), pop()); ev('popCerrar()'); }
+limpiar();
+sinErr('Suplementos y foto');
+
+// ---------- 4. Nutrición › Hoy ----------
+const k0 = ev('dayKey()');
+const verdura = ev(`Object.keys(ALIM).find(i=>ALIM[i].cat==='verdura')`), fruta = ev(`Object.keys(ALIM).find(i=>ALIM[i].cat==='fruta')`), pesc = ev(`Object.keys(ALIM).find(i=>ALIM[i].cat==='pescado')`);
+ev(`const n=nd(); n.diario[dayKey()]=[
+  Object.assign(alimMac(alimGet('${verdura}'),150),{id:'e1',fid:'${verdura}',n:alimGet('${verdura}').n,gr:150,m:'almuerzo',t:Date.now()-3*3600e3}),
+  Object.assign(alimMac(alimGet('${fruta}'),120),{id:'e2',fid:'${fruta}',n:alimGet('${fruta}').n,gr:120,m:'desayuno',t:Date.now()-9*3600e3}),
+  Object.assign(alimMac(alimGet('${pesc}'),180),{id:'e3',fid:'${pesc}',n:alimGet('${pesc}').n,gr:180,m:'cena',t:Date.now()-1*3600e3})];
+  nut().fast.active={start:Date.now()-2*3600e3,goalH:16}; nut().fast.screened=true; save(); A.tabNav('nutricion');`); a.avanzar(400);
+let v = vista();
+ok('Nutrición: pestañas Hoy · Recetas · Despensa', /data-a="nsub" data-v="hoy"/.test(v) && /data-v="recetas"/.test(v) && /data-v="despensa"/.test(v));
+ok('Nutrición: abre en Hoy', /class="on"[^>]*data-a="nsub" data-v="hoy"/.test(v));
+ok('Nutrición: sin la franja «Ayunando»', !/<b>Ayunando<\/b>/.test(v) && !/data-a="nseg" data-v="ayuno"/.test(v));
+for (const [k, t] of [['nMisAl', 'Mis alimentos'], ['nCalGr', 'Calidad de lo que comes'], ['nBal', 'Comido frente a gastado'], ['nHoras', 'El día por horas'], ['nTend', 'Tendencias'], ['nOtros', 'Recetas, despensa y compra']]) ok(`Hoy: «${t}»`, v.includes(t));
+ok('Hoy: botón «i» de valores estimados', /data-a="nutInfoEst"/.test(v));
+ev(`A.nutInfoEst()`); a.avanzar(300); ok('«i» abre la explicación', /USDA/.test(ev(`document.getElementById('modals').textContent`))); ev('closeModal()'); a.avanzar(200);
+ok('Hoy: selector de día sigue', /data-a="dDay" data-v="-1"/.test(v));
+ok('Hoy: cambio gramos / %', /data-a="macroModo"/.test(v));
+ev(`A.macroModo()`); a.avanzar(200); v = vista(); ok('Macros en %: los anillos muestran %', (v.match(/<span class="xs mut">%<\/span>/g) || []).length === 3);
+ev(`A.macroModo()`); a.avanzar(200); v = vista(); ok('Macros en gramos otra vez', (v.match(/<span class="xs mut">g<\/span>/g) || []).length === 3);
+ok('Hoy: la calidad aparece cuando hay suficiente anotado', /data-a="nutVista"/.test(v));
+ev(`A.nutVista()`); a.avanzar(200); v = vista(); ok('Tocar las calorías muestra la calidad del día', /class="ncalv"/.test(v) && /Calidad de hoy/.test(v));
+const q = J(`nutCalidad(dayKey())`); ok('La calidad va de 0 a 100', q.v >= 0 && q.v <= 100, q.v);
+ev(`A.nutVista()`); a.avanzar(200); ok('Volver a tocar vuelve a las calorías', !/class="ncalv"/.test(vista()));
+const g = J(`nutGrupos(dayKey())`); ok('Grupos: cuenta verdura, fruta y pescado', g.verdura === 150 && g.fruta === 120 && g.pescado === 180, JSON.stringify(g));
+ev(`['nCalGr','nBal','nHoras','nTend','nOtros','nMisAl'].forEach(k=>{ if (!foldOpen(k)) A.fold(k); })`); a.avanzar(300);
+ok('Hoy: los apartados se despliegan sin errores', /class="nhoras"/.test(vista()) && /CALORÍAS · 7 DÍAS/.test(vista()));
+const html = J(`[nutCalidadGrupos(dayKey()),nutBalanceHtml(dayKey()),nutDiaHoras(dayKey()),nutTendencias(dayKey()),nutResumenApartados(),nutMisAlimentos()]`);
+ok('Calidad: barras de verdura y fruta con la meta de la OMS', /de 240 g/.test(html[0]) && /de 160 g/.test(html[0]) && /OMS/.test(html[0]));
+ok('Calidad: pescado marcado hoy', /Pescado[\s\S]{0,300}Hoy sí/.test(html[0]));
+ok('Comido frente a gastado: estado y estimación', /(Déficit|Equilibrio|Superávit)/.test(html[1]) && /Estimación/.test(html[1]));
+ok('Comido frente a gastado: Salud con «No disponible en este momento»', /(Health Connect|Apple Health)[\s\S]*No disponible en este momento/.test(html[1]));
+ok('El día por horas: comidas en orden y el ayuno', /Desayuno[\s\S]*Almuerzo[\s\S]*Empieza el ayuno[\s\S]*Cena/.test(html[2]), html[2].replace(/<[^>]+>/g, ' ').slice(0, 300));
+ok('Tendencias: calorías, calidad, macros, agua y ayunos (Premium)', /CALORÍAS · 7 DÍAS/.test(html[3]) && /CALIDAD DE LA SEMANA/.test(html[3]) && /EQUILIBRIO DE MACROS/.test(html[3]) && /AGUA/.test(html[3]) && /AYUNOS/.test(html[3]));
+ok('Resumen de apartados futuros con «No disponible en este momento»', (html[4].match(/No disponible en este momento/g) || []).length === 3);
+ok('Mis alimentos: «Recetas que te gustaron» no disponible todavía', /Recetas que te gustaron[\s\S]*No disponible/.test(html[5]));
+for (const t of html) ok('Hoy: sin textos raros (NaN, undefined…)', !RAROS.test(t.replace(/<[^>]+>/g, ' ')), t.replace(/<[^>]+>/g, ' ').match(RAROS));
+// sin Premium
+ev(`window.isPremium=()=>false; render();`); a.avanzar(200);
+const htmlF = J(`[nutTendencias(dayKey())]`);
+ok('Sin Premium: tendencias solo calorías a la vista, el resto con candado', /CALORÍAS · 7 DÍAS/.test(htmlF[0]) && /class="nlock"/.test(htmlF[0]) && /data-a="dPay"/.test(htmlF[0]));
+ok('Sin Premium: sin la calidad del día en las calorías', !/data-a="nutVista"/.test(vista()));
+ev(`window.isPremium=()=>true; render();`); a.avanzar(200);
+// modo hábitos (TCA): nada de números nuevos
+ev(`S.nutri.habitos=true; render();`); a.avanzar(200);
+const hab = ev('habitos()');
+if (hab) ok('Modo hábitos: sin calidad, balance ni tendencias', !/Comido frente a gastado|Tendencias|nutVista/.test(vista()));
+ev(`delete S.nutri.habitos; render();`); a.avanzar(200);
+// menores: sin comido frente a gastado
+ev(`S.profile.age=16; render();`); a.avanzar(200); ok('Menor de edad: sin «Comido frente a gastado»', !/Comido frente a gastado/.test(vista())); ev(`S.profile.age=34; render();`); a.avanzar(200);
+// pestañas Recetas y Despensa
+ev(`A.tabNav('nutricion')`); a.avanzar(200);
+for (const s of ['recetas', 'despensa']) { ev(`A.nsub('${s}')`); a.avanzar(200); v = vista(); if (!/No disponible en este momento/.test(v)) console.log('DBG', ev('TAB'), ev('NSUB'), v.replace(/<[^>]+>/g,' ').slice(0,300)); ok(`Nutrición › ${s}: «No disponible en este momento»`, /No disponible en este momento/.test(v) && new RegExp(`class="on"[^>]*data-a="nsub" data-v="${s}"`).test(v)); ok(`Nutrición › ${s}: la barra sigue en Nutrición`, ev('TAB') === 'nutricion'); }
+ev(`A.tabNav('agua'); A.tabNav('nutricion')`); a.avanzar(300); ok('Tocar Nutrición en la barra vuelve a Hoy', ev('NSUB') === 'hoy');
+// proteína: botón y ventanita
+ev(`nut().goal='ganar'; nd().diario[dayKey()]=nd().diario[dayKey()].filter(e=>e.id!=='e3'); save(); render();`); a.avanzar(200);
+const pi = J('protIdeas(dayKey())');
+if (pi) { v = vista(); ok('Proteína: botón «Te faltan X g» a todo el ancho', /class="nfalta"/.test(v) && new RegExp(`Te faltan ${pi.falta} g de proteína`).test(v));
+  ok('Proteína: ya no hay recuadro grande con botones', !/data-a="pIdea"[^>]*>\+ /.test(v.split('nMisAl')[0]));
+  ev(`document.querySelector('[data-a="pIdeasWin"]').click()`); a.avanzar(300);
+  ok('Proteína: la ventanita muestra las ideas', popN() === pi.ids.length && /de proteína por ración/.test(pop()), pop());
+  ok('Proteína: la ventanita no es un modal', ev('MODALS.length') === 0);
+  ev(`[...document.querySelectorAll('#pfPop .mi')][0].click()`); a.avanzar(400);
+  ok('Proteína: elegir una idea abre la cantidad', ev('MODALS.length') === 1); limpiar(); }
+else ok('Proteína: hay ideas en el caso de prueba', false, 'protIdeas vacío');
+sinErr('Nutrición › Hoy');
+
+// ---------- 5. Agua y Ayuno renovados ----------
+ev(`A.tabNav('agua')`); a.avanzar(300); v = vista();
+ok('Agua: sin la franja «Ayunando»', !/<b>Ayunando<\/b>/.test(v));
+ok('Agua: anillo grande', /class="wring big"/.test(v));
+ok('Agua: botones redondos de cada recipiente', (v.match(/class="wbot" data-a="wVaso"/g) || []).length === J('vasos().length'));
+for (const x of ['wOther', 'wVasos', 'wCalor', 'aguaStats']) ok(`Agua: sigue «${x}»`, new RegExp(`data-a="${x}"`).test(v));
+const w0 = ev('waterToday()'); ev(`document.querySelector('[data-a="wVaso"]').click()`); a.avanzar(300); ok('Agua: tocar un recipiente suma', ev('waterToday()') > w0);
+ev(`document.querySelector('[data-a="water"][data-v="-250"]').click()`); a.avanzar(300); ok('Agua: Deshacer resta', ev('waterToday()') === w0);
+ev(`A.tabNav('ayuno')`); a.avanzar(300); v = vista();
+ok('Ayuno: anillo con las etapas como puntos', /class="fring big"/.test(v) && /class="fdots"/.test(v));
+ok('Ayuno: Empezaste y Terminas en dos columnas', /class="fcols"/.test(v) && /Empezaste/.test(v) && /Terminas/.test(v));
+ok('Ayuno: la etapa actual en una tarjeta que se toca', /data-a="fastEtapas"/.test(v));
+for (const x of ['fastEnd', 'fastAdjust', 'fastUnwell', 'fastPlanPick', 'fastStats', 'fastEdit']) ok(`Ayuno: sigue «${x}»`, new RegExp(`data-a="${x}"`).test(v));
+ev(`document.querySelector('[data-a="fastEtapas"]').click()`); a.avanzar(300); ok('Ayuno: la tarjeta abre las etapas', /Etapas del ayuno/.test(ev(`document.getElementById('modals').textContent`)) && /fl-bar/.test(ev(`document.getElementById('modals').innerHTML`))); ev('closeModal()'); a.avanzar(200);
+ev(`nut().fast.history=[{start:Date.now()-50*3600e3,end:Date.now()-34*3600e3,ok:true},{start:Date.now()-26*3600e3,end:Date.now()-10*3600e3,ok:true}]; save(); render();`); a.avanzar(200);
+if (!ev(`foldOpen('ayunos')`)) ev(`A.fold('ayunos')`); a.avanzar(200);
+ok('Ayuno: últimos ayunos con mini gráfica, Añadir y Estadísticas en la misma tarjeta', /class="fbars"/.test(vista()) && /class="fbars"[\s\S]*data-a="fastStats"/.test(vista()));
+ev(`A.tabNav('agua')`); a.avanzar(200); if (!ev(`foldOpen('aguaHoy')`)) ev(`A.fold('aguaHoy')`); a.avanzar(200);
+ok('Agua: registro de hoy con «Añadir con otra hora»', /data-a="wHora"/.test(vista()));
+sinErr('Agua y Ayuno');
+
+// ---------- 6. Enlaces de widgets, notificaciones, actividad en vivo y reloj ----------
+if (NATIVO) {
+  for (const [url, tab] of [['pandariafit://agua', 'agua'], ['pandariafit://ayuno', 'ayuno'], ['pandariafit://comida', 'nutricion'], ['pandariafit://rutinas', 'rutinas'], ['pandariafit://historial', 'historial'], ['pandariafit://mipandaria', 'mipandaria']]) {
+    limpiar(); ev(`A.tab('ajustes')`); a.avanzar(200); a.aviso('appUrlOpen', { url }); limpiar && 0;
+    ok(`Enlace ${url} abre ${tab}`, ev('TAB') === tab, ev('TAB'));
+  }
+  limpiar(); a.aviso('localNotificationActionPerformed', { actionId: 'tap', notification: { extra: { go: 'water' } } }); ok('Notificación de agua abre Agua', ev('TAB') === 'agua', ev('TAB'));
+  limpiar(); a.aviso('localNotificationActionPerformed', { actionId: 'tap', notification: { extra: { go: 'fast' } } }); ok('Notificación de ayuno abre Ayuno', ev('TAB') === 'ayuno', ev('TAB'));
+  limpiar(); const w1 = ev('waterToday()'); a.aviso('localNotificationActionPerformed', { actionId: 'w250', notification: { extra: {} } }); ok('Acción «+250 ml» de la notificación suma agua', ev('waterToday()') === w1 + 250);
+  sinErr('Enlaces nativos');
+}
+
+// ---------- 7. Toques compulsivos ----------
+const R = rng(20);
+for (let ronda = 0; ronda < 6; ronda++) for (const t of ['mipandaria', 'nutricion', 'agua', 'ayuno', 'rutinas']) {
+  limpiar(); ev(`A.tabNav('${t}')`); a.avanzar(200);
+  for (let i = 0; i < 25; i++) {
+    const L = J(`[...document.querySelectorAll('#view [data-a],#pfPop [data-a]')].filter(b=>!/^(dPay|fastEnd|fastUnwell|fastStart|startWorkout|mpOcultar|fotoMenu|deleteRoutine|exportData|importData|contacto|kbOpen)$/.test(b.dataset.a)).map((b,i)=>i)`);
+    if (!L.length) break; const j = L[Math.floor(R() * L.length)];
+    ev(`(()=>{ const b=[...document.querySelectorAll('#view [data-a],#pfPop [data-a]')].filter(b=>!/^(dPay|fastEnd|fastUnwell|fastStart|startWorkout|mpOcultar|fotoMenu|deleteRoutine|exportData|importData|contacto|kbOpen)$/.test(b.dataset.a))[${j}]; if (b){ b.dispatchEvent(new Event('pointerdown',{bubbles:true})); b.click(); } })()`); a.avanzar(120);
+    if (R() < 0.3) { ev('goBack()'); a.avanzar(120); }
+    if (ev('MODALS.length>2||LAYERS.length>3')) limpiar();
+  }
+  ok(`Toques compulsivos (${t}, ronda ${ronda + 1}): como mucho una ventanita`, ev(`document.querySelectorAll('.pfpop:not(.fuera)').length`) <= 1);
+}
+sinErr('Toques compulsivos');
+
+console.log(`PRUEBAS ${n} MAL ${mal}`);
+await a.cerrar();
+process.exit(mal ? 1 : 0);

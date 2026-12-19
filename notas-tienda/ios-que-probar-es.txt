@@ -1,8 +1,8 @@
 Qué probar en la 2.0 (prueba)
-1. Barra de abajo: toca Mi PandarIA, Rutinas, Nutrición, Agua, Ayuno y Más. Cada botón abre lo suyo y solo él queda marcado; en Más están Historial y Ajustes.
-2. Nutrición: barra de calorías, los tres anillos (proteína, carbohidratos y grasas) y los cinco cuadros de comidas. Toca cada anillo y cada cuadro: se abre su ventanita.
-3. En la ventanita de una comida, toca un alimento: se abre editar o quitar como siempre. Añade, edita y quita alimentos: el cuadro y la ventana se actualizan.
-4. Ajustes › Nutrición y ayuno › Objetivo nutricional: se abre la página con tu objetivo, calorías, macros y ritmo; cámbialos y vuelve.
-5. Widgets, notificaciones, actividad en vivo y reloj: el widget de agua abre Agua, el de ayuno abre Ayuno, y empezar o terminar el ayuno funciona igual.
-6. Toca rápido y sin orden por toda la app: no debe salir ningún error ni perderse ningún dato.
-Si algo falla, haz una captura y envíala con «Contacta al creador».
+1. Más y el ⋯ de Mi PandarIA: se abren como ventanita junto al botón, sin parpadeo y sin tapar la barra. Se cierran al tocar fuera.
+2. Rutinas (⋯ de una rutina), editor y entreno (⋯ del ejercicio y número de la serie), suplementos y foto de perfil: también en ventanita. El descanso sigue igual.
+3. Mi PandarIA: la misión Agua abre Agua y la de Ayuno, Ayuno. «Enviar tu opinión» abre la pantalla de sugerencias.
+4. Nutrición: pestañas Hoy, Recetas y Despensa (estas dos aún «No disponible»). En Hoy: toca las calorías (calidad del día), cambia g/%, el botón de proteína, Mis alimentos, Calidad, Comido frente a gastado, El día por horas y Tendencias.
+5. Agua y Ayuno: diseño nuevo; suma, deshaz, cambia el plan, termina el ayuno y abre las etapas. Ya no sale la franja «Ayunando» en Nutrición ni en Agua.
+6. Widgets, notificaciones, actividad en vivo y reloj: todo abre donde debe.
+Si algo falla, haz una captura y envíala con «Enviar tu opinión».

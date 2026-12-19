@@ -1,3 +1,4 @@
-• Nova barra: Água e Jejum têm seu próprio botão, e Histórico e Ajustes ficam em Mais.
-• Nutrição renovada: barra de calorias, anéis de proteína, carboidratos e gorduras que você toca para ver mais, e suas refeições em quadros.
-• Sua meta diária agora fica em Ajustes › Nutrição e jejum › Objetivo nutricional.
+• Nova barra: Água e Jejum com botão próprio; Histórico e Ajustes em Mais.
+• Nutrição com abas Hoje, Receitas e Despensa. Em Hoje: calorias, anéis de macros, refeições em quadros, qualidade, comido x gasto, seu dia por hora e tendências.
+• Água e Jejum com novo visual e menus em janelinhas ao lado do botão.
+• Sua meta diária fica em Ajustes › Nutrição e jejum › Objetivo nutricional.

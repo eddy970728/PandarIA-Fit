@@ -1,8 +1,8 @@
 What to test in 2.0 (beta)
-1. Bottom bar: tap Mi PandarIA, Routines, Nutrition, Water, Fasting and More. Each button opens its own screen and only it is highlighted; History and Settings are under More.
-2. Nutrition: calorie bar, the three rings (protein, carbs and fat) and the five meal tiles. Tap each ring and each tile: its small window opens.
-3. In a meal window, tap a food: edit or remove opens as always. Add, edit and remove foods: the tile and the window update.
-4. Settings › Nutrition and fasting › Nutrition goal: the page with your goal, calories, macros and pace opens; change them and go back.
-5. Widgets, notifications, live activity and watch: the water widget opens Water, the fasting widget opens Fasting, and starting or ending a fast works as before.
-6. Tap fast and at random all over the app: no error should appear and no data should be lost.
-If something fails, take a screenshot and send it with «Contact the creator».
+1. More and the Mi PandarIA ⋯: they open as a small window by the button, with no flicker and without covering the bar. Tap outside to close.
+2. Routines (a routine's ⋯), editor and workout (exercise ⋯ and set number), supplements and profile photo: small windows too. Rest timer is unchanged.
+3. Mi PandarIA: the Water mission opens Water and the Fasting one opens Fasting. «Send your feedback» opens the suggestions screen.
+4. Nutrition: Today, Recipes and Pantry tabs (the last two «Not available» yet). In Today: tap the calories (diet quality), switch g/%, the protein button, My foods, Quality, Eaten vs burned, Your day by the hour and Trends.
+5. Water and Fasting: new design; add, undo, change the plan, end the fast and open the stages.
+6. Widgets, notifications, live activity and watch: everything opens where it should.
+If something fails, take a screenshot and send it with «Send your feedback».
