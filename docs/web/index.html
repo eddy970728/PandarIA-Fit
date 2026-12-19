@@ -117,6 +117,16 @@ html.kb .pfguia{max-height:calc(var(--vvh,100vh) - 16px);margin-bottom:8px}
 .mtile .mt{width:100%;text-align:left;padding:10px 10px 10px;min-height:64px;display:flex;flex-direction:column;gap:3px;border-radius:14px}
 .mtile .mt b{font-size:13.5px;padding-right:26px}
 .mtile .ma{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:15px;display:grid;place-items:center;background:var(--card);color:var(--act)}
+#masPop{position:fixed;z-index:60;width:212px;background:var(--card);border:1px solid var(--line2,var(--line));border-radius:18px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.45);transform-origin:calc(100% - 30px) calc(100% + 10px);animation:masIn .18s cubic-bezier(.2,.9,.3,1.2)}
+#masPop.fuera{animation:masOut .12s ease-in forwards}
+#masPop .mi{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:12px;text-align:left;font-size:15px;color:var(--tx)}
+#masPop .mi.on{background:var(--card2)}
+#masPop .mi .ic{width:32px;height:32px;border-radius:16px;background:color-mix(in srgb,var(--act) 16%,transparent);color:var(--act);display:grid;place-items:center;flex:0 0 auto}
+#masPop .sep{height:1px;background:var(--line);margin:4px 10px}
+#masPop .cola{position:absolute;bottom:-8px;width:14px;height:14px;background:var(--card);border-right:1px solid var(--line2,var(--line));border-bottom:1px solid var(--line2,var(--line));transform:rotate(45deg)}
+@keyframes masIn{from{opacity:0;transform:scale(.85) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes masOut{to{opacity:0;transform:scale(.9) translateY(6px)}}
+@media (prefers-reduced-motion:reduce){#masPop,#masPop.fuera{animation:none}}
 #nav .dot{position:absolute;top:8px;left:calc(50% + 12px);width:9px;height:9px;border-radius:50%;background:var(--ac);border:2px solid var(--bg2)}
 /* Header */
 .hdr{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;display:flex;align-items:center;gap:10px}
@@ -6397,6 +6407,7 @@ function cbGC(){ const ks=Object.keys(CB); if (ks.length<=300) return;
   const vivos=new Set((document.body.innerHTML+MODALS.map(m=>m.html||'').join('')).match(/c\d+/g)||[]);
   ks.forEach(k=>{ if (+k.slice(1)<cbn-100 && !vivos.has(k)) delete CB[k]; }); }
 function handleBack(fromPop){
+  if (masPopCerrar()){ if(fromPop) pushNav(); return false; }
   if (MODALS.length){ const m=MODALS[MODALS.length-1]; if (m.locked){ if(fromPop) pushNav(); return false; } MODALS.pop(); renderModals(); return true; }
   if (LAYERS.length){ const top=LAYERS[LAYERS.length-1];
     if (top.t==='editor' && top.p.dirty){ if(fromPop) pushNav(); confirmDiscardEditor(); return false; }
@@ -6410,7 +6421,35 @@ window.addEventListener('popstate',e=>{
   // cierra de una en una solo lo que esté por encima de la profundidad de esa entrada (nunca de más)
   for (let g=0; LAYERS.length+MODALS.length>quiere && g<30; g++){ if (!handleBack(true)) break; }
 });
-function goBack(){ if (handleBack(false)) progBack(); }
+// 2.0 · ventanita del botón «Más» (Historial y Ajustes, y lo que venga)
+function masPopAbrir(){
+  const b=document.querySelector('#nav button[data-v="mas"]'), nav=document.getElementById('nav'); if (!b||!nav) return;
+  const rb=b.getBoundingClientRect(), rn=nav.getBoundingClientRect(), W=window.innerWidth||390, H=window.innerHeight||844;
+  const it=[['historial','history',tx('Historial','History',{pt:'Histórico'})],['ajustes','settings',tx('Ajustes','Settings',{pt:'Ajustes'})]];
+  const d=document.createElement('div'); d.id='masPop'; d.setAttribute('role','menu'); d.setAttribute('aria-label',tx('Más','More',{pt:'Mais'}));
+  d.innerHTML=it.map(([k,ic,l],i)=>(i?'<div class="sep"></div>':'')+`<button class="mi${TAB===k?' on':''}" role="menuitem" data-a="masIr" data-v="${k}"${TAB===k?' aria-current="page"':''}><span class="ic">${I(ic,18)}</span><span class="grow">${l}</span>${TAB===k?`<span style="color:var(--act)">${I('check',18)}</span>`:''}</button>`).join('')+'<span class="cola"></span>';
+  const der=Math.max(8,Math.round(W-rb.right+Math.max(0,(rb.width-56)/2)));
+  d.style.right=der+'px'; // con la barra Liquid Glass (nativa, 56 pt y algo más abajo que la HTML) la ventanita baja un poco para quedar a la misma distancia
+  d.style.bottom=Math.round(H-Math.min(rn.top,rb.top)+(window.PF_GLASS?-8:12))+'px';
+  document.body.appendChild(d);
+  const cola=d.querySelector('.cola'); cola.style.right=Math.max(14,Math.round(W-der-(rb.left+rb.width/2)-7))+'px';
+  b.setAttribute('aria-expanded','true');
+  setTimeout(()=>{ document.addEventListener('pointerdown',masPopFuera,true); document.addEventListener('keydown',masPopTecla,true); },0);
+  try{ window.PF_glassSync&&window.PF_glassSync(); }catch(e){}
+  const f=d.querySelector('.mi'); if (f) try{ f.focus({preventScroll:true}); }catch(e){}
+}
+function masPopCerrar(){
+  const d=document.getElementById('masPop'); if (!d) return false;
+  document.removeEventListener('pointerdown',masPopFuera,true); document.removeEventListener('keydown',masPopTecla,true);
+  d.id=''; d.classList.add('fuera'); setTimeout(()=>d.remove(),130);
+  const b=document.querySelector('#nav button[data-v="mas"]'); if (b) b.setAttribute('aria-expanded','false');
+  try{ window.PF_glassSync&&window.PF_glassSync(); }catch(e){}
+  return true;
+}
+function masPopFuera(e){ const d=document.getElementById('masPop'); if (!d) return; if (d.contains(e.target)) return;
+  if (e.target.closest && e.target.closest('#nav button[data-v="mas"]')) return; masPopCerrar(); }
+function masPopTecla(e){ if (e.key==='Escape'){ e.preventDefault(); masPopCerrar(); } }
+function goBack(){ if (masPopCerrar()) return; if (handleBack(false)) progBack(); }
 
 function sheet(title, items){
   // 1.15 (auditoría semilla 20): un menú abierto durante un entreno no actúa si ese entreno ya terminó (desde el reloj, el
@@ -6612,14 +6651,14 @@ const lhdr = (title, right, backAct) => `<div class="lhdr"><button class="ibtn" 
 const A = {
   // 1.8.1: Explorar y Ayuno ya no son pestañas: Explorar se abre desde Rutinas y Ayuno es una sección de Nutrición
   // 2.0 · Agua y Ayuno son pestañas; «Más» abre el menú con Historial y Ajustes
-  tab(v){ if (v==='mas') return A.masMenu(); let ex=false; if (v==='explorar'){ v='rutinas'; ex=true; }
+  tab(v){ if (v==='mas') return A.masMenu(); masPopCerrar(); let ex=false; if (v==='explorar'){ v='rutinas'; ex=true; }
     if (v==='agua'||v==='ayuno') NSEG=v;
     TAB=v; render(); $('#view').scrollTop=0; if (ex) A.openExplorar(); },
   // un toque en la barra de abajo: Nutrición abre siempre Comida
   tabNav(v){ if (v==='nutricion') NSEG='comida'; A.tab(v); },
-  masMenu(){ if (MODALS.some(m=>m.masMenu)) return; sheet(tx('Más','More',{pt:'Mais'}),[
-    {icon:'history',label:tx('Historial','History',{pt:'Histórico'}),right:TAB==='historial'?`<span class="masOn" aria-label="${tx('Ahora','Current',{pt:'Atual'})}">${I('check',18)}</span>`:'',fn:()=>A.tab('historial')},
-    {icon:'settings',label:tx('Ajustes','Settings',{pt:'Ajustes'}),right:TAB==='ajustes'?`<span class="masOn" aria-label="${tx('Ahora','Current',{pt:'Atual'})}">${I('check',18)}</span>`:'',fn:()=>A.tab('ajustes')}]); if (MODALS.length) MODALS[MODALS.length-1].masMenu=true; },
+  // 2.0 · «Más» abre una ventanita que sale del botón, encima de la barra (sin taparla y sin volver a pintar la pantalla de fondo)
+  masMenu(){ if (masPopCerrar()) return; masPopAbrir(); },
+  masIr(v){ masPopCerrar(); A.tab(v); },
   back(){ goBack(); },
   closeModal(){ goBack(); },
   cbm(k){ const f=CB[k]; const box=document.querySelector('#modals .scrim:last-child'); MV={}; if(box) box.querySelectorAll('input,textarea,select').forEach(el=>{ if(el.id) MV[el.id]=el.value; }); closeModal(); setTimeout(()=>f&&f(),90); },
