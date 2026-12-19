@@ -520,7 +520,18 @@
   }
 
   // Fin del descanso / serie por tiempo con la app en segundo plano (nunca en silencio)
+  // 1.15 (Eddy): con el iPhone en el bolsillo (app en segundo plano), si saltabas o cambiabas el descanso desde el reloj o
+  // desde la notificación, el aviso «Descanso terminado» ya programado no se cancelaba: sonaba y vibraba en el reloj a la
+  // hora vieja, sin nada en pantalla. Ahora, en segundo plano, cada cambio del descanso vuelve a programar ese aviso.
+  let enPausa = false;
+  function reprogDescanso(){
+    if (!enPausa || !LN || PN) return;
+    safe(async () => { try{ await LN.cancel({notifications: [{id: ID.rest}, {id: ID.timer}]}); }catch(e){} if (enPausa) onPauseNotif(); });
+  }
+  window.pfReprogDescanso = reprogDescanso;
+  for (const k of ['wkRestAdj', 'wkCheck']) { const f = A[k]; if (typeof f === 'function') A[k] = function(){ const r = f.apply(this, arguments); reprogDescanso(); return r; }; }
   function onPauseNotif(){
+    enPausa = true;
     if (PN) return; // el servicio nativo ya avisa del descanso
     const n = NS();
     if (!LN || !notifOk || !n.on || !n.rest || !S.active) return;
@@ -538,6 +549,7 @@
     if (list.length) safe(() => LN.schedule({notifications: list}));
   }
   function onResumeNotif(){
+    enPausa = false;
     if (!LN) return;
     safe(() => LN.cancel({notifications: [{id: ID.rest}, {id: ID.timer}]}));
     refreshPerm().then(rescheduleAll);

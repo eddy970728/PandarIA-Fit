@@ -38,6 +38,10 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     // puede tardar en recibir la serie): antes el reloj pasaba directo a la serie siguiente y el descanso solo aparecía al
     // abrir el iPhone. En cuanto llega el descanso del iPhone, manda el del iPhone.
     private var descansoLocal: (Date, Int)?
+    // 1.15 (Eddy): al tocar «Saltar», el iPhone podía mandar todavía su estado de antes (con el descanso puesto) y el
+    // reloj volvía a abrir el mismo descanso, con la misma cuenta: había que saltarlo dos veces y, si no, sonaba y vibraba
+    // al terminar. Se recuerda el descanso saltado y se ignora si vuelve a llegar, hasta que el iPhone confirma el salto.
+    private var saltado: (fin: Date, cuando: Date)?
     private var horaHecha = Date()
     private var ultimaHecha: (Int, Int)?
 
@@ -84,6 +88,11 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
             r.ejercicios[e].series[si].kg = v.kg; r.ejercicios[e].series[si].reps = v.reps
         }
         sigIPhone = sig; pendiente = pend
+        var descanso = descanso
+        if let sx = saltado {
+            if let (fin, _) = descanso, abs(fin.timeIntervalSince(sx.fin)) < 3, Date().timeIntervalSince(sx.cuando) < 30 { descanso = nil }   // el mismo descanso ya saltado: no se vuelve a abrir
+            else { saltado = nil }   // el iPhone ya confirmó el salto, o es un descanso nuevo
+        }
         // el iPhone ya procesó la última serie (la manda como hecha): manda su descanso, aunque sea ninguno
         if descanso != nil { descansoLocal = nil }
         else if let (e, s) = ultimaHecha, r.ejercicios.indices.contains(e), r.ejercicios[e].series.indices.contains(s), r.ejercicios[e].series[s].hecha { descansoLocal = nil }
@@ -293,6 +302,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     }
 
     func saltarDescanso() {
+        if case let .descanso(fin, _) = fase { saltado = (fin, Date()) }
         descansoLocal = nil
         if let enviar { enviar(["c": "saltarDescanso"]); descansoIPhone = nil; colocar(); return }
         avanzar()
