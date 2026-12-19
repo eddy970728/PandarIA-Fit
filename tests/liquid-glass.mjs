@@ -48,14 +48,18 @@ const diag = w => w.eval(`JSON.stringify({m:MODALS.length,l:LAYERS.map(x=>x.t),t
   const css = [...w.document.querySelectorAll('style')].map(x => x.textContent).join('');
   ok('La barra HTML queda invisible y sin responder a toques (pero sigue en su sitio)', /html\.glass-ios #nav\{opacity:0/.test(css) && /html\.glass-ios #nav button\{pointer-events:none\}/.test(css));
   await sync(w); let b = ult();
-  ok('Se manda la barra con las pestañas de la app, en orden y con su símbolo', b && b.items.map(i => i.id).join() === [...w.document.querySelectorAll('#nav button')].map(x => x.dataset.v).join() && b.items.every(i => i.symbol && i.title) && b.items[0].symbol === 'dumbbell.fill', JSON.stringify(b));
-  ok('Textos en español y pestaña marcada: Rutinas', b.items[0].title === 'Rutinas' && b.selected === 'rutinas' && b.visible === true, JSON.stringify(b && b.items.map(i => i.title)));
+  ok('Se manda la barra con las pestañas de la app, en orden y con su símbolo', b && b.items.map(i => i.id).join() === [...w.document.querySelectorAll('#nav button')].map(x => x.dataset.v).join() && b.items.every(i => i.symbol && i.symbol !== 'circle' && i.title) && b.items.find(i => i.id === 'rutinas').symbol === 'dumbbell.fill' && b.items.find(i => i.id === 'agua').symbol === 'drop.fill' && b.items.find(i => i.id === 'mas').symbol === 'ellipsis.circle.fill', JSON.stringify(b));
+  ok('Textos en español y pestaña marcada: Rutinas (2.0: Mi PandarIA, Rutinas, Nutrición, Agua, Ayuno, Más)', JSON.stringify(b.items.map(i => i.title).filter(x => x !== 'Mi PandarIA')) === JSON.stringify(['Rutinas', 'Nutrición', 'Agua', 'Ayuno', 'Más']) && b.selected === 'rutinas' && b.visible === true, JSON.stringify(b && b.items.map(i => i.title)));
   ok('Color de acento tomado de la app (hex)', /^#[0-9a-f]{6}$/.test(b.accent), b.accent);
   // 2) tocar una pestaña nativa = tocar la HTML
   G.tap({id: 'nutricion'}); await espera(80); await sync(w); b = ult();
   ok('Tocar «Nutrición» en la barra nativa abre Nutrición y la marca', w.eval('TAB') === 'nutricion' && b.selected === 'nutricion');
-  G.tap({id: 'historial'}); await espera(80); await sync(w);
-  ok('Tocar «Historial» abre Historial', w.eval('TAB') === 'historial' && ult().selected === 'historial');
+  G.tap({id: 'agua'}); await espera(80); await sync(w);
+  ok('Tocar «Agua» abre Agua y la marca (2.0)', w.eval('TAB') === 'agua' && ult().selected === 'agua');
+  G.tap({id: 'ayuno'}); await espera(80); await sync(w);
+  ok('Tocar «Ayuno» abre Ayuno y la marca (2.0)', w.eval('TAB') === 'ayuno' && ult().selected === 'ayuno');
+  w.eval("A.tab('historial')"); await espera(80); await sync(w);
+  ok('Historial (desde Más) deja marcado «Más» en la barra nativa (2.0)', w.eval('TAB') === 'historial' && ult().selected === 'mas');
   G.tap({id: 'no-existe'}); await espera(50);
   ok('Una pestaña desconocida no rompe nada', w.eval('TAB') === 'historial' && !errs.length, errs.join(' | '));
   // 3) se oculta cuando algo tapa la barra
@@ -123,7 +127,7 @@ for (const lang of ['en', 'pt']){
   const {w, G, errs, ult} = await app('ios', true, lang); await sync(w);
   const t = ult().items.map(i => i.title);
   // 1.13: en la barra nativa, «Ajustes» (como en iOS en portugués) para que no salga cortado
-  const esperado = lang === 'en' ? ['Routines', 'Nutrition', 'History', 'Settings'] : ['Rotinas', 'Nutrição', 'Histórico', 'Ajustes'];
+  const esperado = lang === 'en' ? ['Routines', 'Nutrition', 'Water', 'Fasting', 'More'] : ['Rotinas', 'Nutrição', 'Água', 'Jejum', 'Mais'];
   ok(`${lang}: pestañas traducidas en la barra nativa`, esperado.every(x => t.includes(x)), JSON.stringify(t));
   G.resp.push(1); w.eval(`confirmBox({title:'¿Descartar entreno?',text:'No se guardará nada de esta sesión.',okText:'Descartar',danger:true,ok:()=>{}})`); await espera(120);
   const al = G.alerts[G.alerts.length - 1], todo = al ? al.title + ' ' + al.message + ' ' + al.buttons.map(b => b.title).join(' ') : '';

@@ -1,8 +1,8 @@
-Qué probar en la 1.15
-1. Ayuno: empieza y termina ayunos desde la app, el widget y el Apple Watch. En el historial no tiene que haber ayunos repetidos, que se pisen ni de menos de 1 hora, y la pantalla de Ayuno abre sin error.
-2. Entreno: abre un menú (descanso, tipo de serie, reemplazar) y, sin cerrarlo, termina el entreno desde el reloj, el widget o la notificación. Al tocar una opción del menú tiene que salir «Ese entreno ya terminó» y nada más.
-3. Descanso de una serie: cambia el descanso de una serie y después bórrala; no tiene que salir ningún error.
-4. Clase guiada (yoga, pilates o movilidad): déjala correr entera con pausas y saltos; tiene que terminar sola.
-5. Peso al cambiar de ejercicio: cambia un ejercicio por otro parecido (por ejemplo, press con barra por press con mancuernas); el peso sugerido tiene que ser razonable para ti.
-6. Apple Watch: en el descanso prueba −15, +30 y Saltar; con la muñeca bajada los botones se ven atenuados. Empieza Cardio ahora o Modo intervalos y el reloj se tiene que abrir.
+Qué probar en la 2.0 (prueba)
+1. Barra de abajo: toca Mi PandarIA, Rutinas, Nutrición, Agua, Ayuno y Más. Cada botón abre lo suyo y solo él queda marcado; en Más están Historial y Ajustes.
+2. Nutrición: barra de calorías, los tres anillos (proteína, carbohidratos y grasas) y los cinco cuadros de comidas. Toca cada anillo y cada cuadro: se abre su ventanita.
+3. En la ventanita de una comida, toca un alimento: se abre editar o quitar como siempre. Añade, edita y quita alimentos: el cuadro y la ventana se actualizan.
+4. Ajustes › Nutrición y ayuno › Objetivo nutricional: se abre la página con tu objetivo, calorías, macros y ritmo; cámbialos y vuelve.
+5. Widgets, notificaciones, actividad en vivo y reloj: el widget de agua abre Agua, el de ayuno abre Ayuno, y empezar o terminar el ayuno funciona igual.
+6. Toca rápido y sin orden por toda la app: no debe salir ningún error ni perderse ningún dato.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

@@ -29,6 +29,9 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
     private var barTitles: [String] = []
     private var barPill: UIView?
     private var barAccent: UIColor = .systemOrange
+    // 2.0 · con 6 pestañas (Mi PandarIA, Rutinas, Nutrición, Agua, Ayuno y Más) la letra es algo menor para que «Mi PandarIA» no salga cortado
+    private var barFont: CGFloat = 10.5
+    private var barPad: CGFloat = 2
     private var selIndex = -1
     private var dragIndex = -1
     private var barVisible = false
@@ -136,9 +139,9 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
         cfg.image = UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 19, weight: weight))
         cfg.imagePlacement = .top
         cfg.imagePadding = 3
-        cfg.contentInsets = NSDirectionalEdgeInsets(top: 4, leading: 2, bottom: 2, trailing: 2)
+        cfg.contentInsets = NSDirectionalEdgeInsets(top: 4, leading: barPad, bottom: 2, trailing: barPad)
         var t = AttributedString(title)
-        t.font = UIFont.systemFont(ofSize: 10.5, weight: on ? .semibold : .medium)
+        t.font = UIFont.systemFont(ofSize: barFont, weight: on ? .semibold : .medium)
         cfg.attributedTitle = t
         cfg.titleLineBreakMode = .byTruncatingTail
         cfg.baseForegroundColor = on ? accent : UIColor.label.withAlphaComponent(0.72)
@@ -202,6 +205,9 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
             self.barTitles = []
             self.barAccent = accent
             self.dragIndex = -1
+            let seis = items.count > 5
+            self.barFont = seis ? (UIScreen.main.bounds.width < 390 ? 9 : 9.5) : 10.5
+            self.barPad = seis ? 0 : 2
             for it in items {
                 guard let id = it["id"] as? String else { continue }
                 let title = (it["title"] as? String) ?? id
@@ -251,7 +257,7 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
             c.baseForegroundColor = on ? barAccent : UIColor.label.withAlphaComponent(0.72)
             if i < barTitles.count {
                 var t = AttributedString(barTitles[i])
-                t.font = UIFont.systemFont(ofSize: 10.5, weight: on ? .semibold : .medium)
+                t.font = UIFont.systemFont(ofSize: barFont, weight: on ? .semibold : .medium)
                 c.attributedTitle = t
             }
             b.configuration = c

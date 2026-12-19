@@ -1,8 +1,8 @@
-O que testar na 1.15
-1. Jejum: comece e termine jejuns pelo app, pelo widget e pelo Apple Watch. O histórico não pode ter jejuns repetidos, sobrepostos nem com menos de 1 hora, e a tela de Jejum abre sem erro.
-2. Treino: abra um menu (descanso, tipo de série, substituir) e, sem fechá-lo, termine o treino pelo relógio, pelo widget ou pela notificação. Ao tocar numa opção do menu deve aparecer apenas «Esse treino já terminou».
-3. Descanso de uma série: mude o descanso de uma série e depois apague essa série; não deve aparecer nenhum erro.
-4. Aula guiada (ioga, pilates ou mobilidade): deixe correr até o fim com pausas e saltos; ela deve terminar sozinha.
-5. Peso ao trocar de exercício: troque um exercício por outro parecido (por exemplo, supino com barra por supino com halteres); o peso sugerido tem que fazer sentido para você.
-6. Apple Watch: no descanso teste −15, +30 e Pular; com o pulso abaixado os botões aparecem esmaecidos. Comece Cardio agora ou Modo intervalos e o relógio tem que abrir.
+O que testar na 2.0 (teste)
+1. Barra de baixo: toque em Mi PandarIA, Rotinas, Nutrição, Água, Jejum e Mais. Cada botão abre a sua tela e só ele fica marcado; Histórico e Ajustes ficam em Mais.
+2. Nutrição: barra de calorias, os três anéis (proteína, carboidratos e gorduras) e os cinco quadros de refeições. Toque em cada anel e em cada quadro: abre a sua janelinha.
+3. Na janelinha de uma refeição, toque num alimento: abre editar ou remover como sempre. Adicione, edite e remova alimentos: o quadro e a janela se atualizam.
+4. Ajustes › Nutrição e jejum › Objetivo nutricional: abre a página com seu objetivo, calorias, macros e ritmo; mude e volte.
+5. Widgets, notificações, atividade ao vivo e relógio: o widget de água abre Água, o de jejum abre Jejum, e começar ou terminar o jejum funciona como antes.
+6. Toque rápido e sem ordem pelo app todo: não deve aparecer nenhum erro nem se perder nenhum dado.
 Se algo falhar, tire uma captura e envie com «Fale com o criador».

@@ -20,7 +20,7 @@
      (ni pantallas encima, ni ventanas, ni el entreno a pantalla completa), y al tocar una pestaña nativa
      se pulsa la pestaña HTML, así que toda la lógica de siempre se mantiene. En iOS anteriores no cambia nada. */
   const GL = IOS ? P('PFGlass') : null;
-  const GL_SYM = {rutinas:'dumbbell.fill', nutricion:'leaf.fill', historial:'clock.arrow.circlepath', ajustes:'gearshape.fill', mipandaria:'trophy.fill'};
+  const GL_SYM = {rutinas:'dumbbell.fill', nutricion:'leaf.fill', historial:'clock.arrow.circlepath', ajustes:'gearshape.fill', mipandaria:'trophy.fill', agua:'drop.fill', ayuno:'timer', mas:'ellipsis.circle.fill'};
   let glassUlt = '', glassPend = false, glassAccent = '#ff7a1a';
   const glassHex = () => { try{ const d = document.createElement('span'); d.style.color = 'var(--act)'; document.body.appendChild(d);
     const m = getComputedStyle(d).color.match(/\d+/g); d.remove(); if (m && m.length >= 3) return '#' + m.slice(0, 3).map(n => (+n).toString(16).padStart(2, '0')).join(''); }catch(e){} return '#ff7a1a'; };

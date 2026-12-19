@@ -1,6 +1,3 @@
-• Pesos más acertados: el peso de un ejercicio nuevo sale de tus últimas sesiones, y un mal día o un error al escribir ya no lo cambian.
-• Apple Watch: botón −15 en el descanso, Cardio ahora y Modo intervalos también abren el reloj, y con la pantalla siempre activa los botones se ven atenuados.
-• Apple Watch: saltar el descanso ya no lo vuelve a abrir, y ya no suena el aviso de un descanso que saltaste o cambiaste.
-• Ayuno más fiable: tu historial ya no guarda ayunos repetidos, que se pisen ni de menos de 1 hora, también desde el widget y el Apple Watch.
-• Entreno más estable: los menús abiertos ya no fallan si terminas el entreno desde el reloj o la notificación.
-• Otras correcciones de errores menores.
+• Nueva barra: Agua y Ayuno tienen su propio botón, e Historial y Ajustes están en Más.
+• Nutrición renovada: barra de calorías, anillos de proteína, carbohidratos y grasas que se tocan para ver más, y tus comidas en cuadros.
+• Tu objetivo diario ahora está en Ajustes › Nutrición y ayuno › Objetivo nutricional.

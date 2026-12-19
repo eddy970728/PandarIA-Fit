@@ -1,6 +1,3 @@
-• Smarter weights: the weight for a new exercise comes from your latest sessions, and one bad day or a typo no longer changes it.
-• Apple Watch: a −15 button during rest, Cardio now and Interval mode also open the watch, and with the always-on display the buttons stay visible, dimmed.
-• Apple Watch: skipping rest no longer opens it again, and a rest you skipped or changed no longer sounds its alert.
-• More reliable fasting: your history no longer keeps repeated, overlapping or under-1-hour fasts, also from the widget and the Apple Watch.
-• More stable workouts: open menus no longer fail if you end the workout from the watch or the notification.
-• Other minor bug fixes.
+• New bar: Water and Fasting have their own button, and History and Settings are under More.
+• Refreshed Nutrition: a calorie bar, protein, carb and fat rings you can tap for more, and your meals as tiles.
+• Your daily goal is now in Settings › Nutrition and fasting › Nutrition goal.
