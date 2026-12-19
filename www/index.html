@@ -7093,7 +7093,7 @@ SCREENS.editor = p => {
         return `<button class="snum ${s.t}" data-a="edSetType" data-v="${it.uid}|${i}">${s.t==='c'?'C':s.t==='f'?'F':s.t==='d'?'D':n}</button>
         ${ex.mode==='p'?`<input class="sinp" type="text" inputmode="decimal" autocomplete="off" step="any" value="${numIn(toUnit(s.kg, ex))}" placeholder="—" data-in="edSet" data-u="${it.uid}" data-i="${i}" data-f="kg">`:''}
         <input class="sinp" type="number" inputmode="numeric" value="${ex.mode==='t'?(s.time??''):(s.reps??'')}" placeholder="—" data-in="edSet" data-u="${it.uid}" data-i="${i}" data-f="${ex.mode==='t'?'time':'reps'}">
-        <button class="ibtn" style="width:34px;height:34px;color:var(--mut)" data-a="edDelSet" data-v="${it.uid}|${i}" aria-label="${tx('Cerrar','Close',{pt:'Fechar'})}">${I('x',18)}</button>${supNext?'':`<button class="erest ${restCustom(it,i)?'on':''}" data-a="edSetRest" data-v="${it.uid}|${i}">${I('timer',12)} ${restFor(it,i)?fmtTime(restFor(it,i)):'sin descanso'}</button>`}`; }).join('')}</div>
+        <button class="ibtn" style="width:34px;height:34px;color:var(--mut)${it.sets.length<=1?';visibility:hidden':''}" data-a="edDelSet" data-v="${it.uid}|${i}" aria-label="${tx('Cerrar','Close',{pt:'Fechar'})}">${I('x',18)}</button>${supNext?'':`<button class="erest ${restCustom(it,i)?'on':''}" data-a="edSetRest" data-v="${it.uid}|${i}">${I('timer',12)} ${restFor(it,i)?fmtTime(restFor(it,i)):'sin descanso'}</button>`}`; }).join('')}</div>
       <div class="row" style="margin-top:8px"><button class="link sm" data-a="edAddSet" data-v="${it.uid}">+ Añadir serie</button>${supNext?'<span class="grow"></span><span class="xs" style="color:var(--act)">sin descanso hasta el siguiente ↓</span>':''}</div></div>`;
   });
   b+=`<button class="btn wide" style="margin:6px 0 18px" data-a="edAddEx">${I('plus',20)} Añadir ejercicios</button>`;
@@ -7108,7 +7108,7 @@ A.edTogP=()=>{ if (!premOK()) return window.pfPay&&pfPay('pandaria'); const d=ed
 A.edGoal=v=>{ edP().draft.goal=v; edDirty(); refreshTop(); };
 A.edSetType=v=>{ const [u,i]=v.split('|'); const it=edItem(u), s=it.sets[+i];
   sheet('Tipo de serie',[['n','Normal'],['c','Calentamiento'],['f','Al fallo'],['d','Drop set']].map(([t,l])=>({icon:'list',label:l+(s.t===t?'  ✓':''),fn:()=>{s.t=t; edDirty(); refreshTop();}})).concat([{icon:'trash',label:'Eliminar serie',danger:true,fn:()=>{it.sets.splice(+i,1);edDirty();refreshTop();}}])); };
-A.edDelSet=v=>{ const [u,i]=v.split('|'); edItem(u).sets.splice(+i,1); edDirty(); refreshTop(); };
+A.edDelSet=v=>{ const [u,i]=v.split('|'), it=edItem(u); if (!it || it.sets.length<=1) return; it.sets.splice(+i,1); edDirty(); refreshTop(); };   // 1.15: un ejercicio siempre queda con al menos una serie (antes se podía guardar sin ninguna y no se podía entrenar ni escribir el peso)
 A.edAddSet=u=>{ const it=edItem(u); const l=it.sets[it.sets.length-1]; it.sets.push(l?Object.assign({},l,{t:l.t==='c'?'n':l.t}):{t:'n',reps:10,kg:null,time:getEx(it.exId).mode==='t'?30:null}); edDirty(); refreshTop(); };
 A.edRest=u=>{ const it=edItem(u); const after=()=>{edDirty();refreshTop();};
   sheet('Descanso de todas las series',REST_OPTS.map(s=>({icon:'timer',label:(s?fmtTime(s):'Sin descanso')+(it.rest===s&&!it.sets.some(x=>x.rest!=null)?'  ✓':''),fn:()=>{ it.rest=s; it.sets.forEach(x=>delete x.rest); after(); }})).concat([{sep:true}],restPresetItems(it,after))); };
@@ -7139,6 +7139,7 @@ A.edDelete=()=>{ const d=edP().draft; deleteRoutineAsk(d.id); };
 A.saveEditor=()=>{
   const p=edP(), d=p.draft;
   d.name=(d.name||'').trim()||'Mi rutina';
+  d.items.forEach(it=>{ if (!it.sets || !it.sets.length) it.sets=[{t:'n',reps:10}]; });   // 1.15: los que quedaron sin series en versiones anteriores recuperan una al guardar
   if (p.isNew){ S.routines.push(d); }
   else { const i=S.routines.findIndex(r=>r.id===d.id); if(i>=0){ const uids=new Set(d.items.map(x=>x.uid)); d.sugg=(d.sugg||[]).filter(s=>!s.uid||uids.has(s.uid)); S.routines[i]=d; } }
   save(); p.dirty=false; closeLayer();
@@ -7781,7 +7782,7 @@ A.wkAddSet=u=>{
 };
 A.wkSetType=v=>{
   const [u,i]=v.split('|'); const it=wkItem(u), s=it.sets[+i];
-  sheet('Tipo de serie',[['n','Normal'],['c','Calentamiento'],['f','Al fallo'],['d','Drop set']].map(([t,l])=>({icon:'list',label:l+(s.t===t?'  ✓':''),fn:()=>{s.t=t;save();refreshTop();}})).concat([{icon:'trash',label:'Eliminar serie',danger:true,fn:()=>{ it.sets.splice(+i,1); if(S.active.rest&&S.active.rest.uid===u) S.active.rest=null; save(); refreshTop(); }}]));
+  sheet('Tipo de serie',[['n','Normal'],['c','Calentamiento'],['f','Al fallo'],['d','Drop set']].map(([t,l])=>({icon:'list',label:l+(s.t===t?'  ✓':''),fn:()=>{s.t=t;save();refreshTop();}})).concat([{icon:'trash',label:'Eliminar serie',danger:true,fn:()=>{ if (it.sets.length<=1) return; it.sets.splice(+i,1); if(S.active.rest&&S.active.rest.uid===u) S.active.rest=null; save(); refreshTop(); }}]));
 };
 A.wkMenu=u=>{
   const it=wkItem(u), ex=getEx(it.exId), idx=S.active.items.indexOf(it);

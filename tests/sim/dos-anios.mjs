@@ -435,9 +435,9 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             return JSON.stringify({rid:r.id, uid:it.uid, ex:it.exId, u:exUnit(it.exId), dec:typeof decSep==='function'?decSep():'.'}); })()`));
           if (ed) {
             const kgObj = 20 + Math.round(r() * 60), vis = ed.u === 'lb' ? Math.round(kgObj * 2.20462 * 2) / 2 : kgObj + 0.5, txt = String(vis).replace('.', ed.dec);
-            a.ev(`(()=>{ const i=document.querySelector('[data-in="edSet"][data-u="${ed.uid}"][data-i="0"][data-f="kg"]'); if(!i) return; i.value='${txt}'; i.dispatchEvent(new Event('input',{bubbles:true})); A.saveEditor(); })()`); a.avanzar(800);
+            const diag = a.ev(`(()=>{ const i=document.querySelector('[data-in="edSet"][data-u="${ed.uid}"][data-i="0"][data-f="kg"]'); if(!i){ const d0=edP()&&edP().draft, x=d0&&d0.items.find(x=>x.uid==='${ed.uid}'), el=document.querySelectorAll('[data-in="edSet"]').length, mio=document.querySelectorAll('[data-u="${ed.uid}"]').length; return 'sin casilla, series '+(x?x.sets.length:'?')+' tipos '+(x?x.sets.map(s=>s.t).join(''):'')+' casillas '+el+' del ejercicio '+mio+' items '+(d0?d0.items.length:0)+' capas '+LAYERS.map(l=>l.t).join(); } i.value='${txt}'; i.dispatchEvent(new Event('input',{bubbles:true})); const d=edP()&&edP().draft, di=d&&d.items.find(x=>x.uid==='${ed.uid}'); A.saveEditor(); return 'borrador '+(di&&di.sets[0]?di.sets[0].kg:'?')+', capas '+LAYERS.map(l=>l.t).join()+', modales '+MODALS.length; })()`); a.avanzar(800);
             const g = a.ev(`(()=>{ const r=findR('${ed.rid}'); const it=r&&r.items.find(x=>x.uid==='${ed.uid}'); return it&&it.sets[0]?it.sets[0].kg:null; })()`), esp = ed.u === 'lb' ? vis / 2.20462 : vis;
-            if (g == null || Math.abs(g - esp) > 0.05) f.datos.add(`editor de rutina: escribió «${txt}» ${ed.u} en ${ed.ex} y quedó ${g} kg (esperado ${esp.toFixed(2)}) · día ${dia}`);
+            if (g == null || Math.abs(g - esp) > 0.05) f.datos.add(`editor de rutina: escribió «${txt}» ${ed.u} en ${ed.ex} y quedó ${g} kg (esperado ${esp.toFixed(2)}) · día ${dia} [${String(diag).replace(/\d+/g, '#')}]`);
             (f.cuenta.editorUnidad = f.cuenta.editorUnidad || []).push(dia);
           }
           limpiar(); erroresDe('editor de rutina kg/lb');
