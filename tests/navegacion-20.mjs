@@ -84,37 +84,38 @@ ok('Mi PandarIA: abre su pestaña', ev('TAB') === 'mipandaria');
 
 // ---------- 3. Más: Historial y Ajustes ----------
 limpiar(); ev(`A.tabNav('rutinas')`); a.avanzar(200);
-if (GLASS) {
-  // en iPhone con Liquid Glass el menú «Más» es una hoja nativa de iOS (la simulación elige la primera opción)
-  const m0 = J('window.__GLASS.menus||0');
-  ev(`document.querySelector('#nav button[data-v="mas"]').click()`); a.avanzar(1500);
-  ok('Más (iPhone): abre la hoja nativa de iOS', J('window.__GLASS.menus||0') === m0 + 1);
-  ok('Más (iPhone): no deja ventanas HTML abiertas', !ev('MODALS.length'));
-  ok('Más (iPhone): la hoja nativa tiene Cancelar (lo comprueba la simulación)', !a.errores.some(e => /Cancelar/.test(e)));
-  ok('Más (iPhone): sin errores', !a.errores.length, a.errores.join(' | '));
-  ok('Más (iPhone): la opción elegida abre su pestaña (o Cancelar no cambia nada)', ['historial', 'ajustes', 'rutinas'].includes(ev('TAB')), ev('TAB'));
-  ev(`A.tab('historial')`); a.avanzar(300);
-} else {
+// 2.0 · «Más» abre una ventanita sobre la barra (también en iPhone con Liquid Glass): no es un modal ni repinta la pantalla
+const pop = () => ev(`(document.getElementById('masPop')||{}).innerHTML||''`);
+let pinta0 = ev('window.__pintadas=0; const r0=render; window.render=function(){ window.__pintadas++; return r0.apply(this,arguments); }; 0');
 ev(`document.querySelector('#nav button[data-v="mas"]').click()`); a.avanzar(300);
-const menu = ev(`MODALS.length?MODALS[MODALS.length-1].html:''`);
-ok('Más: abre un menú', ev('MODALS.length') === 1);
-ok('Más: el menú tiene Historial', /Historial/.test(menu));
-ok('Más: el menú tiene Ajustes', /Ajustes/.test(menu));
-ok('Más: no cambia de pestaña al abrir el menú', ev('TAB') === 'rutinas');
-ok('Más: botón accesible (aria-haspopup)', ev(`document.querySelector('#nav button[data-v="mas"]').getAttribute('aria-haspopup')`) === 'menu');
-ev(`document.querySelectorAll('#modals [data-a="cbm"]')[0].click()`); a.avanzar(400);
-ok('Más › Historial: abre Historial', ev('TAB') === 'historial' && !ev('MODALS.length'));
-}
+ok('Más: abre la ventanita', !!pop());
+ok('Más: no es un modal (la barra sigue visible y usable)', !ev('MODALS.length'));
+ok('Más: no vuelve a pintar la pantalla de fondo (sin parpadeo)', ev('window.__pintadas') === 0);
+ok('Más: la ventanita tiene Historial y Ajustes', /Historial/.test(pop()) && /Ajustes/.test(pop()));
+ok('Más: no cambia de pestaña al abrir la ventanita', ev('TAB') === 'rutinas');
+ok('Más: botón accesible (aria-haspopup y aria-expanded)', ev(`document.querySelector('#nav button[data-v="mas"]').getAttribute('aria-haspopup')`) === 'menu' && ev(`document.querySelector('#nav button[data-v="mas"]').getAttribute('aria-expanded')`) === 'true');
+ok('Más: la ventanita queda encima de la barra (no la tapa)', ev(`(()=>{ const p=document.getElementById('masPop').getBoundingClientRect(), n=document.getElementById('nav').getBoundingClientRect(); return p.bottom<=n.top+1 || !p.height; })()`));
+ok('Más: con la barra Liquid Glass no se usa la hoja nativa', !GLASS || !J('window.__GLASS.menus||0'));
+ev(`document.querySelector('#nav button[data-v="mas"]').click()`); a.avanzar(300);
+ok('Más: tocarlo otra vez cierra la ventanita', !ev(`!!document.getElementById('masPop')`));
+ev(`document.querySelector('#nav button[data-v="mas"]').click()`); a.avanzar(300);
+ev(`document.getElementById('view').dispatchEvent(new Event('pointerdown',{bubbles:true}))`); a.avanzar(300);
+ok('Más: tocar fuera cierra la ventanita', !ev(`!!document.getElementById('masPop')`) && ev('TAB') === 'rutinas');
+ev(`document.querySelector('#nav button[data-v="mas"]').click()`); a.avanzar(200); ev('goBack()'); a.avanzar(300);
+ok('Más: «atrás» cierra la ventanita sin cambiar de pestaña', !ev(`!!document.getElementById('masPop')`) && ev('TAB') === 'rutinas');
+ev(`document.querySelector('#nav button[data-v="mas"]').click()`); a.avanzar(200); ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))`); a.avanzar(300);
+ok('Más: Escape cierra la ventanita', !ev(`!!document.getElementById('masPop')`));
+ev(`document.querySelector('#nav button[data-v="mas"]').click()`); a.avanzar(200); ev(`A.tabNav('agua')`); a.avanzar(300);
+ok('Más: tocar otra pestaña cierra la ventanita y la abre', !ev(`!!document.getElementById('masPop')`) && ev('TAB') === 'agua');
+ev(`A.tab('rutinas'); window.render=window.render; document.querySelector('#nav button[data-v="mas"]').click()`); a.avanzar(300);
+ev(`document.querySelector('#masPop [data-a="masIr"][data-v="historial"]').click()`); a.avanzar(400);
+ok('Más › Historial: abre Historial y cierra la ventanita', ev('TAB') === 'historial' && !ev(`!!document.getElementById('masPop')`));
 ok('Más › Historial: «Más» queda encendido', barra().find(x => x.on)?.v === 'mas');
-if (!GLASS) {
 ev(`A.tab('mas')`); a.avanzar(300);
-ok('Más desde Historial: marca Historial como actual', /masOn/.test(ev(`document.querySelector('#modals').innerHTML`)));
-ev(`document.querySelectorAll('#modals [data-a="cbm"]')[1].click()`); a.avanzar(400);
+ok('Más desde Historial: marca Historial como actual', /aria-current="page"/.test(pop()) && /data-v="historial"[^>]*aria-current/.test(pop()));
+ev(`document.querySelector('#masPop [data-a="masIr"][data-v="ajustes"]').click()`); a.avanzar(400);
 ok('Más › Ajustes: abre Ajustes', ev('TAB') === 'ajustes');
 ok('Más › Ajustes: «Más» queda encendido', barra().find(x => x.on)?.v === 'mas');
-ev(`A.tab('mas')`); a.avanzar(300); ev('goBack()'); a.avanzar(300);
-ok('Más: «atrás» cierra el menú sin cambiar de pestaña', !ev('MODALS.length') && ev('TAB') === 'ajustes');
-} else { ev(`A.tab('ajustes')`); a.avanzar(300); ok('Más › Ajustes (iPhone): «Más» queda encendido', barra().find(x => x.on)?.v === 'mas'); }
 ev(`TAB='mas'; render();`);
 ok('TAB «mas» suelto cae en Historial (nunca pantalla vacía)', ev('TAB') === 'historial');
 for (const h of ['resumen', 'informes', 'progreso', 'records', 'metas', 'cuerpo', 'retos']) {
@@ -306,7 +307,7 @@ a.errores.splice(0);
 for (let i = 0; i < 60; i++) { ev(`document.querySelectorAll('#nav button')[${i % 6}]&&document.querySelectorAll('#nav button')[${i % 6}].click()`); a.avanzar(15); }
 a.avanzar(800); limpiarErr();
 ok('60 toques muy rápidos en la barra: sin errores', !a.errores.length, a.errores.slice(0, 3).join(' | '));
-ok('Toques rápidos: como mucho un menú «Más» abierto', ev(`MODALS.filter(m=>m.masMenu).length`) <= 1);
+ok('Toques rápidos: como mucho una ventanita «Más» abierta', ev(`document.querySelectorAll('#masPop').length`) <= 1);
 limpiar();
 a.errores.splice(0);
 for (let i = 0; i < 40; i++) { ev(`A.tabNav('nutricion')`); a.tocar(['macroInfo', 'mealWin'][i % 2], i % 2 ? ['desayuno', 'almuerzo', 'merienda', 'cena', 'snack'][i % 5] : ['p', 'c', 'g'][i % 3]); if (i % 3) ev('goBack()'); a.avanzar(20); }
