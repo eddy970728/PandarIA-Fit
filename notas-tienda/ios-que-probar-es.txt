@@ -1,12 +1,10 @@
-Qué probar en la 2.0 (prueba)
-1. Más y el ⋯ de Mi PandarIA: ventanita junto al botón, sin parpadeo de la pantalla ni de la barra. Se cierran al tocar fuera.
-2. Rutinas, editor, entreno, suplementos y foto de perfil: menús en ventanita. El descanso sigue igual.
-3. Nutrición › Hoy: cuatro anillos centrados (toca el de calorías para ver la calidad), g/%, proteína, Mis alimentos, Comido frente a gastado, El día por horas y Tendencias.
-4. Agua: botón «Mascotas» arriba a la derecha. Elige una; se llena con el color de cada bebida (café, té, jugo…). Mira sus retos en Historial › Retos.
-5. Ayuno: diseño nuevo; empieza, termina y abre las etapas.
-6. Reloj: las complicaciones se ponen al día al registrar algo en el iPhone.
-7. Widgets, notificaciones y actividad en vivo: todo abre donde debe.
-8. Icono de la app (Ajustes › Pantalla › Icono de la app, donde ves también cuántos registros llevas y puedes reintentar): con Premium pasa a «PROfesional»; quien haya registrado 70 datos desde el 1 dic, «Fundador» (o «Fundador PRO» con los dos). En el idioma de la app. iOS avisa al cambiarlo; en Android cambia al salir de la app.
-9. Retos de las mascotas y Bao el Pionero: cuentan también lo registrado antes de actualizar (nunca lo importado ni lo de otras apps).
-10. Biblioteca de PandarIA: Ayuno › etapas (la de 18 h ahora es «Cetonas en aumento», con «Qué se sabe»), y en Pregunta a PandarIA las nuevas: cetosis, calidad del día, gasto en reposo, ultraprocesados y 4 mitos.
+Qué probar en la 2.0 (prueba) · batería 3
+1. Más: abrir y cerrar muchas veces seguidas; la pantalla no parpadea (iPhone y Android).
+2. Nutrición › Comido frente a gastado: «hasta ahora» y «previsto al final del día». Con Salud o Health Connect toca «Usar mi gasto real» y da el permiso nuevo; con Apple Watch debe coincidir con Salud y Fitness. Sin permisos sale «Calculado con tus datos de la app; puede variar».
+3. Toca el anillo de calorías: ahí está la calidad del día. Los cuatro anillos tienen «¿Por qué esta cantidad?».
+4. Ajustes › Pantalla › Icono de la app: elige entre los disponibles (los demás, bloqueados). Al cambiar el idioma, Ajustes ofrece cambiar el icono. En Android sale el aviso con «Entiendo» y «Más información».
+5. Agua › Mascotas: una Premium sin Premium abre una sola ventanita (OK / Ver Premium). Al tocar tu mascota el agua se agita y vibra.
+6. Al abrir la app sale una vez «Temporada 1 de PandarIA» con las novedades una a una y la guía. También en Ajustes › Acerca de.
+7. Con 60 años o más: Ajustes › Entrenamiento › Impacto suave (60+), con sus dos condiciones.
+8. Variabilidad del pulso (con reloj): el estado del día usa el método nuevo.
 Si algo falla, haz una captura y envíala con «Enviar tu opinión».

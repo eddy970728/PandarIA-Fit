@@ -1,6 +1,7 @@
-• New bar: Water and Fasting get their own button; History and Settings are in More.
-• Nutrition › Today: four rings (calories and macros), meals, quality, eaten vs. burned, your day by the hour and trends.
-• Water has mascots that fill with the color of what you drink, and challenges (your history counts).
-• Fasting redesigned and menus as small pop-ups.
-• App icon by your category: pioneer, professional or pioneer pro.
-• Watch up to date and minor bug fixes.
+PandarIA Season 1 is on, with loads of new things:
+• New bar with Water and Fasting; History and Settings in More.
+• Nutrition › Today: four rings, daily quality and your real energy burned.
+• Water with mascots that fill with what you drink and challenges to earn them.
+• Refreshed fasting and a library with more science.
+• Pick your app icon.
+• News one by one and an app guide.

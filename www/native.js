@@ -1098,7 +1098,7 @@
   // escribía en una copia guardada (por ejemplo «Añadirlos» en el aviso de entrenos de Salud) se perdía si la pantalla se redibujaba.
   const HC_DEF = {on:false, steps:true, weight:true, hr:true, sleep:true, hrv:true, writeWeight:true, writeWorkouts:true, writeFood:false, writeWater:false, useInPandaria:true, lastWeightTs:0, wk:true, wkPerm:false, wkDesde:0};
   const HCS = () => { const h = (S.settings.hc && typeof S.settings.hc === 'object') ? S.settings.hc : (S.settings.hc = {}); for (const k in HC_DEF) if (!(k in h)) h[k] = HC_DEF[k]; return h; };
-  const HC_READ = ['steps','weight','heartRate','restingHeartRate','sleep','heartRateVariability'], HC_WRITE = ['weight','calories','dietaryEnergyConsumed','dietaryWater'];
+  const HC_READ = ['steps','weight','heartRate','restingHeartRate','sleep','heartRateVariability','calories','basalCalories'], HC_WRITE = ['weight','calories','dietaryEnergyConsumed','dietaryWater'];
   // 1.12: en iPhone también se leen los entrenos de Salud (Apple Watch, Strava, Mi Fitness…).
   // 1.13.1: también en Android, de Health Connect (Samsung Health, Strava, Google Fit…). En Android, «workouts» pide además el permiso
   // de guardar sesiones de ejercicio (scripts/parche-health.mjs), para guardar los entrenos de PandarIA como entreno.
@@ -1173,7 +1173,7 @@
   async function hcPedir(){
     try{
       const st = await HC.requestAuthorization({read: HC_READ_WK, write: HC_WRITE});
-      const s0 = HCS(); s0.on = true; s0.perm13 = true; s0.wkPerm = wkConcedido(st); s0.writeFood = s0.writeWater = true; save(); await hcSync(true); refreshHc(); toast('Health Connect conectado'); if (s0.wkPerm) wkPrimera();
+      const s0 = HCS(); s0.on = true; s0.perm13 = true; s0.perm20 = true; s0.wkPerm = wkConcedido(st); s0.writeFood = s0.writeWater = true; save(); await hcSync(true); refreshHc(); toast('Health Connect conectado'); if (s0.wkPerm) wkPrimera();
     }catch(e){
       // 1.6: en iPhone se dice el motivo real. Instalada con AltStore y un Apple ID gratuito, Apple no da el permiso de Salud a la app
       const m = String(e && (e.message || e) || '');
@@ -1198,6 +1198,12 @@
       const today = arr.find(x => Date.parse(x.startDate) >= d0.getTime() - 3600000 && Date.parse(x.startDate) <= d0.getTime() + 3600000);
       HD.steps = Math.round(today ? today.value : 0);
       HD.steps7 = arr.length ? Math.round(arr.reduce((a, b) => a + (b.value || 0), 0) / 7) : 0;
+    }catch(e){}
+    // 2.0 (batería 3) · gasto real de hoy: energía activa (reloj, pasos, entrenos) y en reposo, como en Salud y Fitness
+    if (s.perm20) try{
+      const q = async t => { try{ const r = await HC.queryAggregated({dataType: t, startDate: iso(d0.getTime()), endDate: iso(now), bucket: 'day', aggregation: 'sum'}); return (r.samples || []).reduce((a, x) => a + (+x.value || 0), 0); }catch(e){ return 0; } };
+      const [act, basal] = await Promise.all([q('calories'), q('basalCalories')]);
+      window.PF_GASTO = {act: Math.round(act), basal: Math.round(basal), at: Date.now(), dia: dayKey()};
     }catch(e){}
     if (s.weight) try{
       // 1.13 (auditoría): Health Connect da primero lo más VIEJO y corta en el límite → se pide en tramos de ≤30 días, del más nuevo al más viejo, con límite alto
@@ -1237,7 +1243,10 @@
       const x = L[0];
       if (x){ HD.hrv = Math.round(+x.value); const prev = L.slice(1), at = Date.parse(x.startDate);
         const L7 = L.filter(y => now - Date.parse(y.startDate) < 7 * 86400000), LB = L.filter(y => now - Date.parse(y.startDate) >= 7 * 86400000), med = A => A.length ? Math.round(A.reduce((a, y) => a + (+y.value), 0) / A.length) : null;
-        window.PF_HRV = prev.length && now - at < 36 * 3600000 ? {last: Math.round(+x.value), avg: Math.round(prev.reduce((a, y) => a + (+y.value), 0) / prev.length), n: prev.length, at, m7: med(L7), n7: L7.length, base: med(LB), nb: LB.length} : null; }
+        // 2.0 (batería 3): estadísticas en logaritmo para el método de ±0,5 DE frente a la línea base
+        const ln = A => A.map(y => Math.log(+y.value)), mean = A => A.reduce((a, b) => a + b, 0) / A.length;
+        const lB = ln(LB), lb = lB.length ? mean(lB) : null, lsd = lB.length > 1 ? Math.sqrt(lB.reduce((a, b) => a + (b - lb) ** 2, 0) / (lB.length - 1)) : 0;
+        window.PF_HRV = prev.length && now - at < 36 * 3600000 ? {last: Math.round(+x.value), avg: Math.round(prev.reduce((a, y) => a + (+y.value), 0) / prev.length), n: prev.length, at, m7: med(L7), n7: L7.length, base: med(LB), nb: LB.length, lm7: L7.length ? mean(ln(L7)) : null, lb, lsd} : null; }
       else { HD.hrv = null; window.PF_HRV = null; }
     }catch(e){}
   }
@@ -1483,6 +1492,10 @@
   A.hcMenu = () => { openLayer('hcMenu'); if (HCS().on) hcSync(true).then(refreshHc); };
   A.hcConnect = () => hcConnect();
   // 1.3: pide los permisos nuevos (sueño y variabilidad del pulso) a quien ya tenía Health Connect conectado
+  // 2.0 (batería 3) · permiso nuevo para el gasto real (energía activa y en reposo)
+  if (HC) window.PF_gastoListo = () => !!(HCS().on && HCS().perm20);
+  if (HC) window.PF_gastoPedir = () => { const s = HCS(); if (!s.on) return A.hcMenu ? A.hcMenu() : null;
+    hcAviso(async () => { try{ await HC.requestAuthorization({read: HC_READ_WK, write: HC_WRITE}); }catch(e){} const t = HCS(); t.perm20 = true; save(); await hcSync(true); refreshHc(); try{ render.keep = true; render(); }catch(e){} }); };
   A.hcPerm13 = () => hcAviso(async () => { try{ await HC.requestAuthorization({read: HC_READ, write: HC_WRITE}); }catch(e){} const s = HCS(); s.perm13 = true; save(); await hcSync(true); refreshHc(); });
   A.hcPrivacyAviso = () => { closeModal(); A.hcPrivacy(); };
   A.hcTog = async k => { const s = HCS(); s[k] = !s[k]; save(); refreshTop();

@@ -1,12 +1,10 @@
-What to test in 2.0 (beta)
-1. More and the ⋯ in My PandarIA: a small pop-up by the button, with no flicker of the screen or the bar. Tap outside to close.
-2. Routines, editor, workout, supplements and profile photo: menus as pop-ups. Rest stays the same.
-3. Nutrition › Today: four centered rings (tap calories to see quality), g/%, protein, My foods, Eaten vs. burned, Your day by the hour and Trends.
-4. Water: «Mascots» button at the top right. Pick one; it fills with each drink's color (coffee, tea, juice…). See their challenges in History › Challenges.
-5. Fasting: new design; start, end and open the stages.
-6. Watch: complications update when you log something on the iPhone.
-7. Widgets, notifications and Live Activity: everything opens where it should.
-8. App icon (Settings › Display › App icon, where you also see your entry count and can retry): with Premium it becomes «PROfessional»; anyone who logged 70 entries since Dec 1 gets «Pioneer» (or «Pioneer PRO» with both). In the app language. iOS shows a notice when it changes; on Android it changes when you leave the app.
-9. Mascot challenges and Bao the Pioneer: they also count what you logged before updating (never imports or other apps).
-10. PandarIA library: Fasting › stages (the 18 h one is now «Rising ketones», with «What is known»), and in Ask PandarIA the new ones: ketosis, daily quality, resting burn, ultra-processed food and 4 myths.
-If something fails, take a screenshot and send it with «Send your feedback».
+What to test in 2.0 (beta) · batch 3
+1. More: open and close it many times in a row; the screen does not flicker (iPhone and Android).
+2. Nutrition › Eaten vs. burned: “so far” and “expected by the end of the day”. With Health or Health Connect tap “Use my real energy” and grant the new permission; with an Apple Watch it should match Health and Fitness. Without permissions it shows “Calculated from your app data; it may vary”.
+3. Tap the calorie ring: daily quality is there. All four rings have “Why this amount?”.
+4. Settings › Display › App icon: pick from the available ones (the rest are locked). When you change the language, Settings offers to change the icon. On Android the notice shows with “Got it” and “More info”.
+5. Water › Mascots: a Premium one without Premium opens a single window (OK / See Premium). Tap your mascot and the water sloshes with a vibration.
+6. On opening the app, “PandarIA Season 1” shows once with the news one by one and the guide. Also in Settings › About.
+7. Aged 60 or over: Settings › Training › Gentle impact (60+), with its two conditions.
+8. Heart rate variability (with a watch): the state of the day uses the new method.
+If something fails, take a screenshot and send it with “Send your feedback”.

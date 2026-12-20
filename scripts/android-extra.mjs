@@ -122,7 +122,8 @@ m = m.replace('</application>', `
 // Se quitan todos menos los 12 que usa PandarIA (native.js: HC_READ, HC_WRITE y los entrenos). 1.3: + sueño y variabilidad del pulso.
 // 1.13.1: + leer entrenos (Samsung Health, Strava… entran en Mi historial) y guardar los de PandarIA como sesión de ejercicio
 // (scripts/parche-health.mjs). Hay que declararlos en Play Console (claude/health-connect-justificacion.md).
-const HC_USA = ['READ_STEPS', 'READ_WEIGHT', 'READ_HEART_RATE', 'READ_RESTING_HEART_RATE', 'READ_SLEEP', 'READ_HEART_RATE_VARIABILITY',
+// 2.0 (batería 3): gasto real del día → energía activa y en reposo
+const HC_USA = ['READ_ACTIVE_CALORIES_BURNED', 'READ_BASAL_METABOLIC_RATE', 'READ_STEPS', 'READ_WEIGHT', 'READ_HEART_RATE', 'READ_RESTING_HEART_RATE', 'READ_SLEEP', 'READ_HEART_RATE_VARIABILITY',
   'READ_EXERCISE', 'WRITE_EXERCISE', 'WRITE_WEIGHT', 'WRITE_ACTIVE_CALORIES_BURNED', 'WRITE_NUTRITION', 'WRITE_HYDRATION'];
 const HC_TIPOS = ['STEPS', 'DISTANCE', 'ACTIVE_CALORIES_BURNED', 'HEART_RATE', 'WEIGHT', 'SLEEP', 'RESPIRATORY_RATE',
   'OXYGEN_SATURATION', 'RESTING_HEART_RATE', 'HEART_RATE_VARIABILITY', 'VO2_MAX', 'BLOOD_PRESSURE', 'BLOOD_GLUCOSE',

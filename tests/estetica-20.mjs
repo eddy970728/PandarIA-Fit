@@ -164,7 +164,8 @@ let v = vista();
 ok('Nutrición: pestañas Hoy · Recetas · Despensa', /data-a="nsub" data-v="hoy"/.test(v) && /data-v="recetas"/.test(v) && /data-v="despensa"/.test(v));
 ok('Nutrición: abre en Hoy', /class="on"[^>]*data-a="nsub" data-v="hoy"/.test(v));
 ok('Nutrición: sin la franja «Ayunando»', !/<b>Ayunando<\/b>/.test(v) && !/data-a="nseg" data-v="ayuno"/.test(v));
-for (const [k, t] of [['nMisAl', 'Mis alimentos'], ['nCalGr', 'Calidad de lo que comes'], ['nBal', 'Comido frente a gastado'], ['nHoras', 'El día por horas'], ['nTend', 'Tendencias'], ['nOtros', 'Recetas, despensa y compra']]) ok(`Hoy: «${t}»`, v.includes(t));
+for (const [k, t] of [['nMisAl', 'Mis alimentos'], ['nBal', 'Comido frente a gastado'], ['nHoras', 'El día por horas'], ['nTend', 'Tendencias'], ['nOtros', 'Recetas, despensa y compra']]) ok(`Hoy: «${t}»`, v.includes(t));
+ok('Hoy: la calidad ya no va en un apartado aparte (va en el anillo de calorías)', !/data-v="nCalGr"/.test(v));
 ok('Hoy: botón «i» de valores estimados', /data-a="nutInfoEst"/.test(v));
 ev(`A.nutInfoEst()`); a.avanzar(300); ok('«i» abre la explicación', /USDA/.test(ev(`document.getElementById('modals').textContent`))); ev('closeModal()'); a.avanzar(200);
 ok('Hoy: selector de día sigue', /data-a="dDay" data-v="-1"/.test(v));
@@ -172,18 +173,18 @@ ok('Hoy: cambio gramos / %', /data-a="macroModo"/.test(v));
 ev(`A.macroModo()`); a.avanzar(200); v = vista(); ok('Macros en %: los cuatro anillos muestran %', (v.match(/<span class="xs mut">%<\/span>/g) || []).length === 4);
 ok('Nutrición: cuatro anillos (calorías, proteína, carbohidratos y grasas)', (v.match(/class="nring"/g) || []).length === 4);
 ev(`A.macroModo()`); a.avanzar(200); v = vista(); ok('Macros en gramos otra vez', (v.match(/<span class="xs mut">g<\/span>/g) || []).length === 3);
-ok('Hoy: la calidad aparece cuando hay suficiente anotado', /data-a="nutVista"/.test(v));
-ev(`A.nutVista()`); a.avanzar(200); v = vista(); ok('Tocar las calorías muestra la calidad del día en su anillo', /data-a="kcalRing"[^>]*aria-label="Calidad de hoy/.test(v));
+ok('Hoy: tocar el anillo de calorías abre su ventana', /data-a="kcalRing"/.test(v));
+ev(`A.kcalRing()`); a.avanzar(250); { const m = ev(`document.getElementById('modals').innerHTML`); ok('Anillo de calorías: trae la calidad de hoy y «¿Por qué esta cantidad?»', /CALIDAD DE HOY/.test(m) && /Por qué esta cantidad/.test(m)); } ev('closeModal()'); a.avanzar(200);
 const q = J(`nutCalidad(dayKey())`); ok('La calidad va de 0 a 100', q.v >= 0 && q.v <= 100, q.v);
-ev(`A.nutVista()`); a.avanzar(200); ok('Volver a tocar vuelve a las calorías', /data-a="kcalRing"[^>]*aria-label="Calorías/.test(vista()));
+for (const k of ['p','c','g']) { ev(`A.macroInfo('${k}')`); a.avanzar(200); ok('Anillo '+k+': «¿Por qué esta cantidad?»', /Por qué esta cantidad/.test(ev(`document.getElementById('modals').innerHTML`))); ev('closeModal()'); a.avanzar(150); }
 const g = J(`nutGrupos(dayKey())`); ok('Grupos: cuenta verdura, fruta y pescado', g.verdura === 150 && g.fruta === 120 && g.pescado === 180, JSON.stringify(g));
-ev(`['nCalGr','nBal','nHoras','nTend','nOtros','nMisAl'].forEach(k=>{ if (!foldOpen(k)) A.fold(k); })`); a.avanzar(300);
+ev(`['nBal','nHoras','nTend','nOtros','nMisAl'].forEach(k=>{ if (!foldOpen(k)) A.fold(k); })`); a.avanzar(300);
 ok('Hoy: los apartados se despliegan sin errores', /class="nhoras"/.test(vista()) && /CALORÍAS · 7 DÍAS/.test(vista()));
 const html = J(`[nutCalidadGrupos(dayKey()),nutBalanceHtml(dayKey()),nutDiaHoras(dayKey()),nutTendencias(dayKey()),nutResumenApartados(),nutMisAlimentos()]`);
 ok('Calidad: barras de verdura y fruta con la meta de la OMS', /de 240 g/.test(html[0]) && /de 160 g/.test(html[0]) && /OMS/.test(html[0]));
 ok('Calidad: pescado marcado hoy', /Pescado[\s\S]{0,300}Hoy sí/.test(html[0]));
-ok('Comido frente a gastado: estado y estimación', /(Déficit|Equilibrio|Superávit)/.test(html[1]) && /Estimación/.test(html[1]));
-ok('Comido frente a gastado: Salud con «No disponible en este momento»', /(Health Connect|Apple Health)[\s\S]*No disponible en este momento/.test(html[1]));
+ok('Comido frente a gastado: hasta ahora y previsto al final del día', /(Déficit|Equilibrio|Superávit)/.test(html[1]) && /Gastado hasta ahora/.test(html[1]) && /Previsto al final del día/.test(html[1]) && /puede variar/.test(html[1]));
+{ const g = J(`(()=>{ const k=dayKey(); const a=nutGasto(k); window.PF_GASTO={act:420,basal:900,at:Date.now(),dia:k}; const b=nutGasto(k); delete window.PF_GASTO; return {a,b}; })()`); ok('Gasto: «hasta ahora» nunca supera el previsto y con Salud usa sus datos', g.a.ahora <= g.a.previsto && g.a.fuente === 'app' && g.b.fuente === 'salud' && Math.round(g.b.ahora) >= 1320, JSON.stringify(g)); }
 ok('El día por horas: comidas en orden y el ayuno', /Desayuno[\s\S]*Almuerzo[\s\S]*Empieza el ayuno[\s\S]*Cena/.test(html[2]), html[2].replace(/<[^>]+>/g, ' ').slice(0, 300));
 ok('Tendencias: calorías, calidad, macros, agua y ayunos (Premium)', /CALORÍAS · 7 DÍAS/.test(html[3]) && /CALIDAD DE LA SEMANA/.test(html[3]) && /EQUILIBRIO DE MACROS/.test(html[3]) && /AGUA/.test(html[3]) && /AYUNOS/.test(html[3]));
 ok('Resumen de apartados futuros con «No disponible en este momento»', (html[4].match(/No disponible en este momento/g) || []).length === 3);
@@ -237,15 +238,39 @@ ev(`A.mascElegir('botella')`); a.avanzar(200); ok('Mascotas: una por reto bloque
   ev(`S=JSON.parse(${JSON.stringify(bak)}); S.masc.pio={n:70,ok:Date.now()}; PIO_T=0; mascRevisar()`); }
 a.avanzar(1200); ev(`A.mascotas()`); a.avanzar(200);
 ok('Mascotas: con 70 registros aparece Bao el Pionero', /bao-el-pionero/.test(ev(`document.getElementById('modals').innerHTML`))); ev('closeModal()'); a.avanzar(150);
-{ // 2.0 · icono de la app por categoría e idioma
-  ev(`Object.defineProperty(document,'hidden',{value:false,configurable:true}); window.__ic=[]; window.PF_icono=n=>{ __ic.push(n); return Promise.resolve({ok:true}); }; window.__prem=window.isPremium; window.isPremium=()=>true; ICONO_V={n:'',t:0,env:0}; S.settings.iconoApp=''; iconoRevisar()`);
-  ok('Icono: no cambia hasta que la categoría lleva 20 s igual', ev(`__ic.length`) === 0);
-  a.avanzar(21500); const L = ev('LANG()');
-  ok('Icono: fundador + Premium = fundador profesional, en el idioma de la app', ev(`__ic[__ic.length-1]`) === 'fundadorpro_' + L);
-  await new Promise(r => setImmediate(r)); const n0 = ev(`__ic.length`); a.avanzar(30000);
-  ok('Icono: se guarda y no se vuelve a mandar', ev(`S.settings.iconoApp`) === 'fundadorpro_' + L && ev(`__ic.length`) === n0);
-  ok('Icono: categorías', ev(`(()=>{ const r=[]; const p=mascS().pio.ok; window.isPremium=()=>false; r.push(iconoCategoria()); mascS().pio.ok=0; r.push(iconoCategoria()); window.isPremium=()=>true; r.push(iconoCategoria()); mascS().pio.ok=p; return r.join(','); })()`) === `fundador_${L},basico,pro_${L}`);
-  ev(`window.isPremium=window.__prem; delete window.PF_icono; delete document.hidden; S.settings.iconoApp=''`); }
+{ // 2.0 · icono de la app (batería 3): se elige, nunca cambia solo
+  ev(`Object.defineProperty(document,'hidden',{value:false,configurable:true}); window.__ic=[]; window.PF_icono=n=>{ __ic.push(n); return Promise.resolve({ok:true}); }; window.PF_IOS=true; window.__prem=window.isPremium; window.isPremium=()=>true; mascS().pio.ok=1; S.settings.iconoApp='fundadorpro_es'; delete S.settings.iconoV3; iconoRevisar();`);
+  await new Promise(r => setImmediate(r)); const L = ev('LANG()');
+  ok('Icono: quien lo tenía cambiado vuelve al básico hasta que elija', ev(`__ic[__ic.length-1]`) === 'basico' && ev(`S.settings.iconoSel`) == null);
+  const n0 = ev(`__ic.length`); a.avanzar(30000); ev('render()'); a.avanzar(200);
+  ok('Icono: no cambia solo aunque cumpla Fundador PRO', ev(`__ic.length`) === n0);
+  ok('Icono: categorías permitidas', ev(`(()=>{ const r=[]; const p=mascS().pio.ok; window.isPremium=()=>false; r.push(ICO_CATS.filter(iconoPermitido).join('+'), ICO_CATS.filter(iconoVisible).join('+')); mascS().pio.ok=0; r.push(ICO_CATS.filter(iconoVisible).join('+')); window.isPremium=()=>true; r.push(ICO_CATS.filter(iconoPermitido).join('+')); mascS().pio.ok=p; return r.join(','); })()`) === 'basico+fundador,basico+pro+fundador+fundadorpro,basico+pro,basico+pro');
+  ev(`A.iconoAhora()`); a.avanzar(200); { const m = ev(`document.getElementById('modals').innerHTML`); ok('Icono: el selector muestra las cuatro opciones', (m.match(/data-a="iconoElegir"/g) || []).length === 4); } ev('closeModal()'); a.avanzar(150);
+  ev(`A.iconoElegir('fundadorpro')`); await new Promise(r => setImmediate(r)); a.avanzar(200);
+  ok('Icono: el elegido se aplica en el idioma de la app', ev(`__ic[__ic.length-1]`) === 'fundadorpro_' + L && ev(`S.settings.iconoSel.c`) === 'fundadorpro');
+  ev(`window.isPremium=()=>false; iconoRevisar()`); a.avanzar(70000); ev('iconoRevisar()'); await new Promise(r => setImmediate(r));
+  ok('Icono: si deja de cumplir (sin Premium) vuelve al básico', ev(`__ic[__ic.length-1]`) === 'basico' && ev(`S.settings.iconoSel`) == null);
+  ev(`window.isPremium=()=>true; delete window.PF_IOS; A.iconoElegir('pro')`); await new Promise(r => setImmediate(r)); a.avanzar(200);
+  ok('Icono: en Android sale el aviso con «Entiendo» y «Más información»', /icoAvisoM/.test(ev(`document.getElementById('modals').innerHTML`)) && /iconoInfo/.test(ev(`document.getElementById('modals').innerHTML`)));
+  ev(`A.iconoInfo()`); a.avanzar(300); ok('Icono: «Más información» abre la entrada de la biblioteca', /iconoApp|icono/.test(ev(`JSON.stringify(LAYERS.map(l=>l.p))`) + ev(`document.getElementById('modals').textContent`)));
+  ev(`closeAllLayers(); for(let g=0;MODALS.length&&g<9;g++) closeModal(); window.isPremium=window.__prem; delete window.PF_icono; delete document.hidden; S.settings.iconoApp=''; S.settings.iconoSel=null`); a.avanzar(200); }
+{ // 2.0 · batería 3: mascota Premium, Temporada 1, guía, impacto suave, VFC
+  ev(`window.__prem=window.isPremium; window.isPremium=()=>false; A.mascPrem('bao-turbo'); A.mascPrem('bao-turbo')`); a.avanzar(200);
+  ok('Mascota Premium: una sola ventanita con OK y «Ver Premium»', (ev(`document.getElementById('modals').innerHTML`).match(/id="mascPremM"/g) || []).length === 1 && /mascVerPrem/.test(ev(`document.getElementById('modals').innerHTML`)));
+  ev(`A.mascVerPrem()`); a.avanzar(400); ok('«Ver Premium» cierra todo y abre Hazte Premium', !/mascPremM/.test(ev(`document.getElementById('modals').innerHTML`)) && ev('TAB') === 'ajustes');
+  ev(`closeAllLayers(); for(let g=0;MODALS.length&&g<9;g++) closeModal(); window.isPremium=window.__prem`); a.avanzar(200);
+  ok('Mascota: el giroscopio está apagado', ev('MASC_GIRO') === false);
+  ev(`A.t1Abrir()`); a.avanzar(300); { const v1 = vista() + ev(`document.getElementById('layers')?document.getElementById('layers').innerHTML:''`); ok('Temporada 1: se abre a pantalla completa y se marca como vista', /Temporada 1/.test(v1) && ev('S.settings.t1Visto') === 1); }
+  ev(`closeAllLayers()`); a.avanzar(200);
+  ev(`A.appGuia()`); a.avanzar(300); ok('Guía de la app: se abre por pasos', ev(`LAYERS.length&&LAYERS[LAYERS.length-1].t`) === 'appguia'); ev(`A.appGuiaPaso(1)`); a.avanzar(200); ok('Guía: avanza de paso', ev(`LAYERS[LAYERS.length-1].p.i`) === 1);
+  ev(`closeAllLayers()`); a.avanzar(200);
+  { const r = J(`(()=>{ const p=S.profile, b=JSON.stringify(p); p.age=65; delete p.impactoSuave; const r=[profileBlocks('jumping_jacks')]; p.impactoSuave=true; r.push(profileBlocks('jumping_jacks'), profileBlocks('burpees')); for (const k in p) delete p[k]; Object.assign(p,JSON.parse(b)); return r; })()`);
+    ok('Impacto suave 60+: bloqueado sin aceptarlo; aceptado deja los suaves y sigue bloqueando el resto', r[0] === true && r[1] === false && r[2] === true, JSON.stringify(r)); }
+  { const r = J(`(()=>{ const pi=window.isPremium, ck=v3Checkin; window.isPremium=()=>true; v3Checkin=()=>({sleep:0,energy:1}); const base={base:55,m7:50,n7:7,nb:20,at:Date.now(),lb:4,lsd:0.3};
+      window.PF_HRV=Object.assign({},base,{lm7:3.8}); const a=!!hrvBaja(); window.PF_HRV=Object.assign({},base,{lm7:3.9}); const b=!!hrvBaja(); v3Checkin=()=>({sleep:1,energy:1}); window.PF_HRV=Object.assign({},base,{lm7:3.5}); const c=!!hrvBaja();
+      window.isPremium=pi; v3Checkin=ck; delete window.PF_HRV; return [a,b,c]; })()`);
+    ok('VFC: avisa con −0,5 desviaciones y solo si el check-in va mal', r[0] === true && r[1] === false && r[2] === false, JSON.stringify(r)); }
+}
 ev(`mascS().pio={n:0}; mascS().sel='bao-sediento'`);
 ok('Mascotas: colores por bebida', ev(`bebidaColor('Café con leche')`) === '#8A5A44' && ev(`bebidaColor('Té verde')`) === '#2FD27A' && ev(`bebidaColor('Jugo de naranja')`) === '#FF7A1A' && ev(`bebidaColor('Refresco cola')`) === '#E0344B');
 ev(`HSEG='retos'; A.tab('historial')`); a.avanzar(300); ok('Retos: «Mascotas por reto» con sus 9 retos', /Mascotas por reto/.test(vista()) && (vista().match(/data-a="mascElegir"/g) || []).length === 9);
