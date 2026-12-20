@@ -230,6 +230,15 @@ ev(`A.mascElegir('vaso')`); a.avanzar(200); ok('Mascotas: elegir una gratis la p
 ev(`A.mascElegir('botella')`); a.avanzar(200); ok('Mascotas: una por reto bloqueada enseña su reto', /250 días con la meta de agua/.test(ev(`document.getElementById('modals').textContent`))); ev('closeModal()'); a.avanzar(150);
 ev(`mascS().pio={n:70,base:pioTotal()}; PIO_T=0; mascRevisar()`); a.avanzar(1200); ev(`A.mascotas()`); a.avanzar(200);
 ok('Mascotas: con 70 registros aparece Bao el Pionero', /bao-el-pionero/.test(ev(`document.getElementById('modals').innerHTML`))); ev('closeModal()'); a.avanzar(150);
+{ // 2.0 · icono de la app por categoría e idioma
+  ev(`Object.defineProperty(document,'hidden',{value:false,configurable:true}); window.__ic=[]; window.PF_icono=n=>{ __ic.push(n); return Promise.resolve({ok:true}); }; window.__prem=window.isPremium; window.isPremium=()=>true; ICONO_V={n:'',t:0,env:0}; S.settings.iconoApp=''; iconoRevisar()`);
+  ok('Icono: no cambia hasta que la categoría lleva 20 s igual', ev(`__ic.length`) === 0);
+  a.avanzar(21500); const L = ev('LANG()');
+  ok('Icono: fundador + Premium = fundador profesional, en el idioma de la app', ev(`__ic[__ic.length-1]`) === 'fundadorpro_' + L);
+  await new Promise(r => setImmediate(r)); const n0 = ev(`__ic.length`); a.avanzar(30000);
+  ok('Icono: se guarda y no se vuelve a mandar', ev(`S.settings.iconoApp`) === 'fundadorpro_' + L && ev(`__ic.length`) === n0);
+  ok('Icono: categorías', ev(`(()=>{ const r=[]; const p=mascS().pio.ok; window.isPremium=()=>false; r.push(iconoCategoria()); mascS().pio.ok=0; r.push(iconoCategoria()); window.isPremium=()=>true; r.push(iconoCategoria()); mascS().pio.ok=p; return r.join(','); })()`) === `fundador_${L},basico,pro_${L}`);
+  ev(`window.isPremium=window.__prem; delete window.PF_icono; delete document.hidden; S.settings.iconoApp=''`); }
 ev(`mascS().pio={n:0,base:pioTotal()}; mascS().sel='bao-sediento'`);
 ok('Mascotas: colores por bebida', ev(`bebidaColor('Café con leche')`) === '#8A5A44' && ev(`bebidaColor('Té verde')`) === '#2FD27A' && ev(`bebidaColor('Jugo de naranja')`) === '#FF7A1A' && ev(`bebidaColor('Refresco cola')`) === '#E0344B');
 ev(`HSEG='retos'; A.tab('historial')`); a.avanzar(300); ok('Retos: «Mascotas por reto» con sus 9 retos', /Mascotas por reto/.test(vista()) && (vista().match(/data-a="mascElegir"/g) || []).length === 9);

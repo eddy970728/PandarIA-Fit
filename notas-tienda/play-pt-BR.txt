@@ -1,5 +1,6 @@
 • Nova barra: Água e Jejum com botão próprio; Histórico e Ajustes em Mais.
-• Nutrição com abas Hoje, Receitas e Despensa. Em Hoje: quatro anéis (calorias e macros), refeições, qualidade, comido x gasto, seu dia por horas e tendências.
-• Água com mascotes que se enchem da cor do que você bebe, com desafios para ganhá-los.
-• Jejum com design novo e menus em janelinhas junto ao botão.
+• Nutrição › Hoje: quatro anéis (calorias e macros), refeições, qualidade, comido x gasto, seu dia por horas e tendências.
+• Água com mascotes que se enchem da cor do que você bebe, e desafios para ganhá-los.
+• Jejum renovado e menus em janelinhas.
+• Ícone do app conforme sua categoria: fundador, profissional ou fundador pro.
 • Complicações do relógio mais atualizadas.

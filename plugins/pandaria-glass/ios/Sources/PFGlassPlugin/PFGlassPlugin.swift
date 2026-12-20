@@ -12,6 +12,7 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
     public let jsName = "PFGlass"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "info", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "icono", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setBar", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setBarVisible", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "alert", returnType: CAPPluginReturnPromise),
@@ -55,6 +56,22 @@ public class PFGlassPlugin: CAPPlugin, CAPBridgedPlugin {
         // 1.13: región y separador decimal del teléfono (Ajustes › General › Idioma y región), para mostrar y escribir números como el iPhone
         call.resolve(["glass": glassOK(), "os": UIDevice.current.systemVersion, "barHeight": barHeight,
                       "region": (Locale.current as NSLocale).countryCode ?? "", "decimal": Locale.current.decimalSeparator ?? ""])
+    }
+
+    // 2.0 · icono de la app según la categoría (fundador, profesional o los dos) y el idioma; nil = el básico.
+    // iOS enseña su propio aviso al cambiarlo (no se puede quitar): solo se llama cuando cambia.
+    @objc func icono(_ call: CAPPluginCall) {
+        let n = call.getString("nombre")
+        let nombre: String? = (n == nil || n == "" || n == "basico") ? nil : n
+        DispatchQueue.main.async {
+            let app = UIApplication.shared
+            guard app.supportsAlternateIcons else { call.resolve(["ok": false, "motivo": "sin iconos alternativos"]); return }
+            if app.alternateIconName == nombre { call.resolve(["ok": true, "igual": true]); return }
+            guard app.applicationState == .active else { call.resolve(["ok": false, "motivo": "en segundo plano"]); return }
+            app.setAlternateIconName(nombre) { err in
+                call.resolve(err == nil ? ["ok": true] : ["ok": false, "motivo": err!.localizedDescription])
+            }
+        }
     }
 
     // ---------- Barra de pestañas ----------

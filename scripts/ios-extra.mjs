@@ -4,7 +4,7 @@
 // - enlaces pandariafit:// (widgets no hay en iPhone, pero los enlaces de rutinas y regalos sí);
 // - Podfile en iOS 15.5 (lo pide ML Kit, el escáner de códigos de barras);
 // - entitlements con HealthKit (se firman dentro de la app; AltStore los conserva al volver a firmarla).
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, copyFileSync } from 'node:fs';
 const fallo = m => { console.error('ERROR (proyecto iOS): ' + m); process.exit(1); };
 const PL = 'ios/App/App/Info.plist', POD = 'ios/App/Podfile';
 if (!existsSync(PL)) fallo('no existe ' + PL + ' (¿falta «npx cap add ios»?)');
@@ -62,6 +62,23 @@ pbx = pbx.replace(/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/g, 'IPHONEOS_DEPLOYMENT
 // En iPad se podrá instalar igual en modo compatibilidad de iPhone.
 pbx = pbx.replace(/TARGETED_DEVICE_FAMILY = "?[0-9,]+"?;/g, 'TARGETED_DEVICE_FAMILY = 1;');
 if (!/TARGETED_DEVICE_FAMILY = 1;/.test(pbx)) pbx = pbx.replace(/INFOPLIST_FILE = App\/Info.plist;/g, 'INFOPLIST_FILE = App/Info.plist;\n\t\t\t\tTARGETED_DEVICE_FAMILY = 1;');
+// 2.0 · iconos de la app por categoría e idioma (assets/iconos-app/ios): fundador, profesional y fundador profesional.
+// Van como iconos alternativos del catálogo; la app elige con PFGlass.icono().
+{
+  const DIR = 'assets/iconos-app/ios', CAT = 'ios/App/App/Assets.xcassets';
+  if (!existsSync(CAT)) fallo('no existe ' + CAT);
+  const nombres = readdirSync(DIR).filter(f => f.endsWith('.png')).map(f => f.slice(0, -4)).sort();
+  if (nombres.length !== 9) fallo('faltan iconos de la app en ' + DIR + ' (hay ' + nombres.length + ')');
+  for (const n of nombres) {
+    const d = `${CAT}/${n}.appiconset`; mkdirSync(d, { recursive: true });
+    copyFileSync(`${DIR}/${n}.png`, `${d}/${n}.png`);
+    writeFileSync(`${d}/Contents.json`, JSON.stringify({ images: [{ filename: `${n}.png`, idiom: 'universal', platform: 'ios', size: '1024x1024' }], info: { author: 'xcode', version: 1 } }, null, 2));
+  }
+  const ajustes = `ASSETCATALOG_COMPILER_ALTERNATE_APP_ICON_NAMES = "${nombres.join(' ')}";`;
+  const antes = pbx;
+  pbx = pbx.replace(/(ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;)/g, `$1\n\t\t\t\t${ajustes}`);
+  if (pbx === antes) fallo('no se encontró ASSETCATALOG_COMPILER_APPICON_NAME en el proyecto');
+}
 writeFileSync(PBX, pbx);
 
 writeFileSync('ios-entitlements.plist', `<?xml version="1.0" encoding="UTF-8"?>

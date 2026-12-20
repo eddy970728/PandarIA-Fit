@@ -1243,11 +1243,16 @@ if (fs.existsSync(COPIA07)) {
   comprobar('1.10: en iPhone la bienvenida no habla de Google Play y Google se presenta como copia en Drive', !/Cancela cuando quieras en Google Play|Cancel anytime in Google Play/.test(h) && h.includes("tx('Copia en Google Drive'") && !h.includes("tx('Continuar con Google'"), '');
   fs2.mkdirSync(path.join(d, 'ios/App/App'), { recursive: true }); fs2.mkdirSync(path.join(d, 'ios/App/App.xcodeproj'), { recursive: true });
   fs2.writeFileSync(path.join(d, 'ios/App/App/Info.plist'), '<plist><dict>\n</dict></plist>'); fs2.writeFileSync(path.join(d, 'ios/App/Podfile'), "platform :ios, '14.0'");
-  fs2.writeFileSync(path.join(d, 'ios/App/App.xcodeproj/project.pbxproj'), 'INFOPLIST_FILE = App/Info.plist;');
+  fs2.writeFileSync(path.join(d, 'ios/App/App.xcodeproj/project.pbxproj'), 'ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;\nINFOPLIST_FILE = App/Info.plist;');
+  fs2.mkdirSync(path.join(d, 'ios/App/App/Assets.xcassets'), { recursive: true }); fs2.cpSync(path.join(raiz, 'assets/iconos-app'), path.join(d, 'assets/iconos-app'), { recursive: true });
   const nat = fs2.readFileSync(path.join(d, 'www/native.js'), 'utf8'); fs2.writeFileSync(path.join(d, 'www/native.js'), nat.replace(/GOOGLE_IOS_ID = '[^']*'/, "GOOGLE_IOS_ID = '12345-abc.apps.googleusercontent.com'"));
   execFileSync(process.execPath, [path.join(raiz, 'scripts', 'ios-extra.mjs')], { cwd: d, stdio: 'pipe' });
   const pl = fs2.readFileSync(path.join(d, 'ios/App/App/Info.plist'), 'utf8');
   comprobar('1.13: los textos de los permisos de iOS también en inglés y portugués', ['en', 'pt-BR', 'es'].every(l => { try{ const t = fs2.readFileSync(path.join(d, `ios/App/App/${l}.lproj/InfoPlist.strings`), 'utf8'); return /"NSHealthShareUsageDescription" = "/.test(t) && /"NSCameraUsageDescription" = "/.test(t) && /"NSPhotoLibraryAddUsageDescription" = "/.test(t); }catch(e){ return false; } }) && /Health/.test(fs2.readFileSync(path.join(d, 'ios/App/App/en.lproj/InfoPlist.strings'), 'utf8')), '');
+  { const pb = fs2.readFileSync(path.join(d, 'ios/App/App.xcodeproj/project.pbxproj'), 'utf8'), cat = path.join(d, 'ios/App/App/Assets.xcassets');
+    const nombres = ['fundador_en', 'fundador_es', 'fundador_pt', 'fundadorpro_en', 'fundadorpro_es', 'fundadorpro_pt', 'pro_en', 'pro_es', 'pro_pt'];
+    comprobar('2.0: los 9 iconos de la app (fundador, profesional y fundador profesional en es/en/pt) van como iconos alternativos de iOS',
+      pb.includes(`ASSETCATALOG_COMPILER_ALTERNATE_APP_ICON_NAMES = "${nombres.join(' ')}";`) && nombres.every(n => fs2.existsSync(path.join(cat, `${n}.appiconset/${n}.png`)) && fs2.existsSync(path.join(cat, `${n}.appiconset/Contents.json`))), ''); }
   comprobar('1.10: la app de iOS es solo para iPhone (TARGETED_DEVICE_FAMILY = 1)', /TARGETED_DEVICE_FAMILY = 1;/.test(fs2.readFileSync(path.join(d, 'ios/App/App.xcodeproj/project.pbxproj'), 'utf8')), '');
   comprobar('1.10: con el ID de cliente de iOS, el proyecto añade el esquema de Google para volver a la app', pl.includes('<string>com.googleusercontent.apps.12345-abc</string>') && pl.includes('<key>GIDClientID</key>') && pl.includes('<string>pandariafit</string>'), pl.slice(0, 200));
   { const id = (fs2.readFileSync(path.join(raiz, 'www/native.js'), 'utf8').match(/GOOGLE_IOS_ID = '([^']*)'/) || [])[1] || '';

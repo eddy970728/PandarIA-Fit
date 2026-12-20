@@ -6,4 +6,5 @@ O que testar na 2.0 (beta)
 5. Jejum: design novo; comece, termine e abra as etapas.
 6. Relógio: as complicações se atualizam ao registrar algo no iPhone.
 7. Widgets, notificações e atividade ao vivo: tudo abre onde deve.
+8. Ícone do app: com Premium vira «PROfissional»; quem registrou 70 dados desde 1º de dezembro, «Fundador» (ou «Fundador PRO» com os dois). No idioma do app. O iOS avisa ao mudar; no Android muda ao sair do app.
 Se algo falhar, tire uma captura e envie com «Enviar sua opinião».

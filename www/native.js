@@ -703,6 +703,8 @@
 
   /* ---------- 10. Entreno con la pantalla apagada (Fase 3) ---------- */
   const PN = IOS ? null : P('PandaNative');
+  // 2.0 · icono de la app por categoría e idioma (se aplica al salir de la app)
+  if (PN) window.PF_icono = n => PN.icono({ nombre: n });
   // 1.14 · iPhone: widgets, Controles y actividades en vivo (plugin propio PandaWidgets, scripts/widgets-iphone.rb).
   // En iPhone el tiempo, los pitidos y la voz los sigue llevando la app: la actividad en vivo solo muestra el entreno.
   const PW = IOS ? P('PandaWidgets') : null;
