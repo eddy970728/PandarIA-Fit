@@ -6178,6 +6178,8 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
   d.routines=d.routines.filter(r=>r&&typeof r==='object');
   d.sessions=d.sessions.filter(x=>x&&typeof x==='object'); d.sessions.forEach(x=>{ x.start=ts(x.start); x.end=ts(x.end); if (!Array.isArray(x.items)) x.items=[];
     x.items.forEach(it=>{ if (it&&!Array.isArray(it.sets)) it.sets=[]; (it&&it.sets||[]).forEach(z=>{ if (z){ z.kg=num(z.kg); z.reps=num(z.reps); z.time=num(z.time); } }); }); });
+  if (d.nutri&&d.nutri.water&&typeof d.nutri.water==='object') Object.keys(d.nutri.water).forEach(k=>{ const v=+num(d.nutri.water[k]); d.nutri.water[k]=Number.isFinite(v)&&v>0?v:0; });
+  if (d.nutri&&d.nutri.waterLog&&typeof d.nutri.waterLog==='object') Object.keys(d.nutri.waterLog).forEach(k=>{ const L=d.nutri.waterLog[k]; d.nutri.waterLog[k]=Array.isArray(L)?L.filter(x=>x&&typeof x==='object').map(x=>Object.assign(x,{ml:+num(x.ml)||0,t:ts(x.t)})):[]; });
   d.measures=d.measures.filter(m=>m&&typeof m==='object'); d.measures.forEach(m=>{ m.date=ts(m.date); Object.keys(m).forEach(k=>{ if (!['id','date','foto','src','nota','note'].includes(k)) m[k]=num(m[k]); }); });
   if (d.profile&&typeof d.profile==='object'){ ['weight','height','age'].forEach(k=>{ if (k in d.profile) d.profile[k]=num(d.profile[k]); }); if ('injuries' in d.profile&&!Array.isArray(d.profile.injuries)) d.profile.injuries=[]; }
   return d; }
@@ -11816,7 +11818,7 @@ A.wHora=()=>{ const V=vasos(); const ok=cb(()=>{ const [H,M]=String(MV.whT||'').
     <button class="btn pri big" data-a="cbm" data-v="${ok}">${tx('Añadir','Add')}</button></div>`); };
 A.whPick=v=>{ const el=document.getElementById('whM'); if (el) el.value=v; };
 function wAdd(ml,t,nom){ const n=nut(), k=dayKey(t); n.waterLog=n.waterLog||{}; (n.waterLog[k]=n.waterLog[k]||[]).push({t,ml,...(nom?{n:nom}:{})}); n.waterLog[k].sort((a,b)=>a.t-b.t);
-  Object.keys(n.waterLog).forEach(x=>{ if (x<diaMenos(60)) delete n.waterLog[x]; });
+  // 2.0: el detalle de cada vaso se queda un año (lo recorta compactarDatos); antes se borraba a los 60 días y el reto Botella (250 días) perdía progreso
   const b0=waterToday(k); n.water[k]=(n.water[k]||0)+ml; if (k===dayKey()) wGuardaMeta(); save(); render.keep=true; render(); if (k===dayKey() && waterToday(k)>=waterGoal() && b0<waterGoal()) toast(tx('💧 ¡Meta de agua cumplida!','💧 Water goal reached!',{pt:'💧 Meta de água cumprida!'})); }
 A.wVaso=i=>{ const v=vasos()[+i]; if (v) A.water(v.ml,v.n); };
 A.wVasos=()=>{ const V=vasos().map(v=>Object.assign({},v)); const fila=(v,i)=>`<div class="row" style="gap:8px;margin-bottom:8px"><input id="wvN${i}" class="inp grow" maxlength="18" value="${esc(vasoN(v.n))}" placeholder="${tx('Nombre','Name')}"><input id="wvM${i}" class="inp" style="width:96px" type="number" inputmode="numeric" value="${v.ml===''?'':aguaN(v.ml)}"><span class="xs mut">${uA()}</span></div>`;

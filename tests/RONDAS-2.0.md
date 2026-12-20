@@ -26,3 +26,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Aceptados: `jsdom: Not implemented: navigation` (ya en aceptados.txt).
 - Siguiente ronda: Agua y mascotas.
 - Estado: commit 9bc1764 en v2.0 con `pruebas.mjs` «✓ Todo correcto»; SIN subir a las tiendas (la última subida fue a las 04:33 UTC; la próxima, a partir de las 10:33 UTC). Tanda lanzada: bloque 18, semilla 49, 365 días (run 50593387748).
+
+## Ronda 4 · 20 dic 08:10 UTC · Agua y mascotas
+- Test nuevo: `tests/agua-20.mjs` (54 pruebas × 3 plataformas, enganchado en `pruebas.mjs`).
+- Cubre: sumar, deshacer (solo el último registro, nunca negativo), borrar, añadir con otra hora (ordenado, en su día), bebidas del diario que cuentan como agua y no mezclan días, capas y colores de la mascota (suman el total; agua azul, bebidas con su color), pantalla de Agua sin datos de ayuno ni comidas, reparto de mascotas (2 gratis, 10 Premium, 9 por reto, 1 legendario) y su acceso con y sin Premium, retos de 70 días, legendario (cuenta registros vivos; no suma lo de otro día, lo de otras apps ni lo importado; lo ganado no se pierde), meta de cada día, datos raros, es/en/pt y todos los botones.
+- ERROR REAL 1 (arreglado): «Añadir con otra hora» (`wAdd`) borraba el detalle de agua de hace más de 60 días; el reto Botella (250 días con meta) cuenta días con ese detalle, así que su progreso bajaba (reproducido: 70 → 60 días). Ahora el detalle se queda un año (lo recorta `compactarDatos`, ya existente).
+- ERROR REAL 2 (arreglado): una copia con el agua del día escrita como texto («250») o un registro nulo en `waterLog` daba NaN o texto pegado («2500») en Agua. `sanearDatos` ahora convierte a número y quita registros vacíos.
+- Falsos positivos: 2 casos de la prueba (un registro con la hora de hace 2 días sí es «vivo» y cuenta para el legendario).
+- Siguiente ronda: Ayuno.
