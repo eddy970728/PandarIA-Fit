@@ -170,7 +170,7 @@ if (/screenOrientation="(portrait|landscape)/.test(m)) throw new Error('android-
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/pf_shortcuts" />
         </activity-alias>`;
   m = m.replace('</application>', alias('basico', '@mipmap/ic_launcher', 'true') + ICONOS.map(n => alias(n, `@mipmap/ic_pf_${n}`, 'false')).join('') + '\n    </application>');
-  const RES = 'assets/iconos-app/android';
+  const RES = 'assets/iconos-app/res-android'; // (no «android/»: .gitignore lo excluye)
   for (const d of readdirSync(RES)) for (const f of readdirSync(`${RES}/${d}`)) { mkdirSync(`${APP}/res/${d}`, { recursive: true }); copyFileSync(`${RES}/${d}/${f}`, `${APP}/res/${d}/${f}`); }
   for (const n of ICONOS) if (!existsSync(`${APP}/res/mipmap-anydpi-v26/ic_pf_${n}.xml`) || !existsSync(`${APP}/res/mipmap-xxxhdpi/ic_pf_${n}_fg.webp`)) throw new Error('android-extra: falta el icono ' + n);
 }
