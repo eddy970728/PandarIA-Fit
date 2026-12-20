@@ -8,3 +8,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Resultado: sin errores de la app. 4 fallos iniciales eran de la prueba (falso positivo): el tope de 150 no se alcanza solo con la base (máx. 120 + bonos), la racha se mide hasta hoy, el desbloqueo cuenta `waterLog` (A.water lo escribe junto a `water`).
 - Observación (sin cambio): `mpProgreso` no cuenta días con agua solo en `water` sin `waterLog`; con la app real no ocurre.
 - Siguiente ronda: Rutinas, editor y entreno en curso.
+
+## Ronda 2 · 20 dic 04:10 UTC · Rutinas, editor y entreno en curso
+- Test nuevo: `tests/rutinas-20.mjs` (44 pruebas × 3 plataformas, enganchado en `pruebas.mjs`).
+- Cubre: empezar (con otra en curso, la misma, rutina vacía), marcar series (sin reps, negativos, 1000 kg con confirmación), descanso (se abre, saltar guarda el real, desmarcar lo cierra), récords (calentamiento no cuenta, igualar no cuenta, superar sí), añadir/borrar serie, terminar dos veces = un entreno, volumen y récords del resumen, descartar, entreno abierto 5 h (pregunta la hora), superseries sin descanso entre pares, borrar rutina, pantallas y botones del entreno en es/en/pt.
+- Resultado: sin errores de la app. Los fallos iniciales eran de la prueba (aviso de «¿Cómo llegas hoy?» al empezar, avisos nativos que se contestan tras una espera, «Terminar» es también portugués).
+- Pendiente de esta área: editor de rutina (A.newRoutine, métodos especiales) — próxima vez que toque Rutinas.
+- Siguiente ronda: Nutrición › Hoy y diario.
