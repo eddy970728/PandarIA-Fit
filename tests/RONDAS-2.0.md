@@ -76,3 +76,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Errores reales de la app: ninguno. Falso positivo de mi prueba: insertaba las mismas sesiones dos veces (ids repetidos).
 - Tanda en curso (run 50615617999, ya con más de 7 h); no se lanza otra.
 - Siguiente ronda: Mi PandarIA y misiones (vuelta a empezar), con ojo en datos desordenados.
+
+## Ronda 10 · 20 dic 20:10 UTC · Mi PandarIA y misiones (vuelta a empezar)
+- Corrida de `tests/mipandaria-20.mjs` sobre v2.0 con la batería 3 ya dentro (c98f718): 753 pruebas (251 × 3 plataformas), todo correcto.
+- Sonda con datos desordenados (sesiones con mismo id, una en el futuro, una con `items:null`, volumen como texto) en es/en/pt: tras `sanearDatos` Mi PandarIA y Historial salen sin NaN ni errores. Sin `sanearDatos` (empujando a `S.sessions` a mano) Historial lanza `TypeError` con `items:null`: no es un camino real (carga, importar y nube pasan por `sanearDatos`), falso positivo de mi sonda.
+- Observación (sin cambio): `sanearDatos` no quita sesiones con el mismo id; solo ocurriría con un archivo editado a mano y el tope de 150 pt/día limita el efecto. Se deja anotado por si aparece en la tanda.
+- Errores reales de la app: ninguno. Tanda 50615617999 sigue en curso (más de 9 h); no se lanza otra.
+- Entorno: para correr los tests en local hace falta `npm i --no-save --ignore-scripts jsdom@26.1.0` (jsdom 31 rompe `tests/sim/app.mjs`).
+- Siguiente ronda: Rutinas, editor y entreno en curso (con las ventanas y vibración nuevas de la batería 3).
