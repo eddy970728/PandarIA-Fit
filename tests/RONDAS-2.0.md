@@ -62,3 +62,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL 3 (arreglado): CSV (Excel) con un nombre de rutina o de ejercicio propio que empieza por `=`, `+`, `-` o `@` se ejecutaba como fórmula al abrirlo. Ahora lleva `'` delante (solo en textos; los pesos negativos no se tocan).
 - Falso positivo de mi prueba: Ajustes ahora son 8 grupos (`ajGrupo`), no una lista plana; la prueba abre cada grupo.
 - Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
+
+## Ronda 8 · 20 dic 16:10 UTC · Widgets y avisos programados (parte 1 de «widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono»)
+- Test nuevo: `tests/nativo-20.mjs` (widgets-20 + avisos-20, 92 pruebas en iPhone con Glass y reloj, y Android; enganchado en `pruebas.mjs`).
+- Cubre: datos de los widgets en es/en/pt (sin NaN, agua y calorías iguales a las de la app, ayuno con sus etapas, textos traducidos) y los avisos programados (entreno, agua, fases del ayuno, racha, informe, copia): sin NaN, sin ids repetidos, en el idioma elegido, fase de 4 h a las 4 h.
+- Errores reales de la app: ninguno. Falsos positivos de mi prueba: palabras iguales en portugués y español («Terminar», «semana», «Alta»…), el aviso de agua del arranque en el idioma inicial, y un simulador de avisos sin lista de pendientes.
+- Tanda en curso (bloque 201+, run 50615617999); no se lanza otra.
+- Pendiente de esta área: actividad en vivo, Liquid Glass, reloj e icono (el icono ya lo cubre estetica-20). Siguiente ronda: continuar con actividad en vivo y reloj, luego Mi PandarIA y misiones.
