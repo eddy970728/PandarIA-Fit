@@ -48,6 +48,7 @@ ok('empezar la misma rutina otra vez solo la reabre', (() => { const s0 = ev('S.
 ev('S.active=null; save(true)'); limpiar();
 ev('S.routines.push(newRoutine({id:"vacia",name:"Vacía",items:[]})); A.startWorkout("vacia")');
 ok('una rutina vacía no empieza entreno', ev('S.active') === null);
+ok('empezar una rutina borrada (widget, atajo, aviso viejo) no lanza error ni empieza entreno', (() => { let l = false; try { ev('A.startWorkout("fantasma")'); } catch (e) { l = true; } return !l && ev('S.active') === null; })());
 
 // ---------- 2. Series, números y descanso ----------
 ev('A.startWorkout("r1")'); a.avanzar(200);

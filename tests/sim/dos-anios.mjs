@@ -514,11 +514,11 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
                 else if (x < 0.6 && a.ev(`!!document.querySelector('[data-a=guiHecho]')`)) a.tocar('guiHecho');
                 a.avanzar(4000);
               }
-              const g = JSON.parse(a.ev(`JSON.stringify({sigue:LAYERS.some(l=>l.t==='guiado'), voz:window.__voz||[], ex:S.active?[...new Set(S.active.items.map(i=>i.exId))]:[], hechas:S.active?S.active.items.reduce((n,it)=>n+it.sets.filter(s=>s.done).length,0):0,
+              const g = JSON.parse(a.ev(`JSON.stringify({sigue:LAYERS.some(l=>l.t==='guiado'), act:!!S.active, voz:window.__voz||[], ex:S.active?[...new Set(S.active.items.map(i=>i.exId))]:[], hechas:S.active?S.active.items.reduce((n,it)=>n+it.sets.filter(s=>s.done).length,0):0,
                 kg:S.active?S.active.items.filter(it=>['yoga','estiramiento','movilidad','pilates'].includes(getEx(it.exId).pat)).flatMap(it=>it.sets.filter(s=>s.done&&+s.kg>0).map(s=>it.exId+':'+s.kg)):[],
                 desc:Object.fromEntries((S.active?[...new Set(S.active.items.map(i=>i.exId))]:[]).filter(id=>GUI_VOZ[id]).map(id=>[id,(window.__voz||[]).filter(v=>v.includes(guiDesc(id))).length]))})`));
               if (g.sigue) f.errores.add(`clase guiada que no termina sola (día ${dia}) · ${a.ev(`JSON.stringify(GUI?{k:GUI.k,n:GUI.pasos.length,fase:GUI.fase,pausa:!!GUI.paused,quedan:Math.round(guiLeft()),dur:GUI.dur}:{gui:null})+' capas:'+LAYERS.map(l=>l.t).join(',')+' modales:'+MODALS.length+' viaje:'+!!(S.active&&S.active.viaje)`)}`);
-              if (!g.hechas) f.datos.add(`clase guiada sin ninguna postura guardada (día ${dia})`);
+              if (!g.hechas) f.datos.add(`clase guiada sin ninguna postura guardada (día ${dia}) · ${g.act ? 'entreno abierto' : 'ya sin entreno abierto (la clase terminó y se cerró)'} · ${g.ex.length} ejercicios · ${g.voz.length} frases de voz`); // 20 dic (ronda 3): con S.active nulo la cuenta sale 0 aunque se guardaran
               if (g.kg.length) f.ciencia.add('kilos sugeridos en posturas de yoga/pilates: ' + g.kg.slice(0, 3).join(', '));
               const dos = Object.entries(g.desc).filter(([, n]) => n > 1).map(([id]) => id); if (dos.length) f.datos.add('la voz explicó dos veces la misma postura en una clase: ' + dos.join(', '));
               const nunca = Object.entries(g.desc).filter(([, n]) => n === 0).length; (f.lento.guiada = f.lento.guiada || []).push([dia, g.hechas, g.voz.length, nunca]);

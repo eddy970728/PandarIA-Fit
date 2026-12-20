@@ -15,3 +15,13 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Resultado: sin errores de la app. Los fallos iniciales eran de la prueba (aviso de «¿Cómo llegas hoy?» al empezar, avisos nativos que se contestan tras una espera, «Terminar» es también portugués).
 - Pendiente de esta área: editor de rutina (A.newRoutine, métodos especiales) — próxima vez que toque Rutinas.
 - Siguiente ronda: Nutrición › Hoy y diario.
+
+## Ronda 3 · 20 dic 06:10 UTC · Nutrición › Hoy y diario (+ revisión de la tanda del bloque 15, semilla 48, 1095 días)
+- Test nuevo: `tests/nutricion-20.mjs` (38 pruebas × 3 plataformas, enganchado en `pruebas.mjs`).
+- Cubre: totales del día = suma de sus entradas (lo de ayer y de hace 5 días no entra), cuatro anillos con sus gramos, cinco cuadros de comida que suman el total, g/% (se guarda, enteros 0–100, vuelve a g), copiar ayer (ids nuevos, ayer intacto, hora en HOY, sin nada no crea), guardar comida (sin registros no abre nada; solo ofrece las comidas con datos), cambiar de día sin mezclar, datos raros (`k:'abc'`, `null`, comida inventada) sin NaN, sin Premium, ni agua ni ayuno dentro de Hoy, todos los botones en es/en/pt.
+- ERROR REAL 1 (arreglado): `A.startWorkout` con una rutina que ya no existe (widget, atajo o aviso viejo, o un botón de ventanita que quedó abierto) lanzaba `TypeError … reading 'items'`. Reproducido con `A.startWorkout("fantasma")`. Ahora avisa «Esa rutina ya no existe» y no empieza nada. Prueba en `rutinas-20.mjs`.
+- ERROR REAL 2 (arreglado): en Nutrición › Hoy los botones «+» de cada comida (30×30 px) y el interruptor g/% (62×24 px) quedaban por debajo de los 32 px de zona táctil. Reproducido con `capturas.mjs` (TAP=1). Se agranda la zona táctil con `::before` sin cambiar el dibujo; ya sale 0 hallazgos en esa pantalla.
+- Falsos positivos de la tanda (arreglada la prueba, no la app): «come muy poco / pierde peso rápido y Nutrición no lo avisa» (la persona se había quedado en la subpestaña Recetas/Despensa; el aviso sale en Hoy, reproducido con 7 días de 600 kcal; `oraculo.mjs` ahora entra en Hoy como la barra de abajo). «Cortado · Carbohidratos» ya no sale (en la pantalla se lee «Carbos»; 0 hallazgos con texto grande).
+- Sin resolver: «clase guiada sin ninguna postura guardada» (usuario Q091, días 405–417). Una clase de yoga completa, con pausas o con saltos, sí guarda las posturas; probablemente es la cuenta de la prueba (da 0 si ya no hay entreno abierto). El mensaje ahora dice si había entreno abierto, cuántos ejercicios y cuánta voz, para ver la causa en la próxima tanda.
+- Aceptados: `jsdom: Not implemented: navigation` (ya en aceptados.txt).
+- Siguiente ronda: Agua y mascotas.
