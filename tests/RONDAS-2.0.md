@@ -25,3 +25,4 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Sin resolver: «clase guiada sin ninguna postura guardada» (usuario Q091, días 405–417). Una clase de yoga completa, con pausas o con saltos, sí guarda las posturas; probablemente es la cuenta de la prueba (da 0 si ya no hay entreno abierto). El mensaje ahora dice si había entreno abierto, cuántos ejercicios y cuánta voz, para ver la causa en la próxima tanda.
 - Aceptados: `jsdom: Not implemented: navigation` (ya en aceptados.txt).
 - Siguiente ronda: Agua y mascotas.
+- Estado: commit 9bc1764 en v2.0 con `pruebas.mjs` «✓ Todo correcto»; SIN subir a las tiendas (la última subida fue a las 04:33 UTC; la próxima, a partir de las 10:33 UTC). Tanda lanzada: bloque 18, semilla 49, 365 días (run 50593387748).
