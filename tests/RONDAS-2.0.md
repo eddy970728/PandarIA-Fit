@@ -69,3 +69,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Errores reales de la app: ninguno. Falsos positivos de mi prueba: palabras iguales en portugués y español («Terminar», «semana», «Alta»…), el aviso de agua del arranque en el idioma inicial, y un simulador de avisos sin lista de pendientes.
 - Tanda en curso (bloque 201+, run 50615617999); no se lanza otra.
 - Pendiente de esta área: actividad en vivo, Liquid Glass, reloj e icono (el icono ya lo cubre estetica-20). Siguiente ronda: continuar con actividad en vivo y reloj, luego Mi PandarIA y misiones.
+
+## Ronda 9 · 20 dic 18:10 UTC · Reloj (contexto) y actividad en vivo (parte 2 de «widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono»)
+- Test nuevo: `tests/reloj-vivo-20.mjs` (57 pruebas en iPhone con Glass y reloj; en Android no hay reloj; enganchado en `nativo-20.mjs`).
+- Cubre: lo que el iPhone manda al reloj (`PF_watchDebug`) en es/en/pt con la app vacía, con datos y con un entreno en curso: sin NaN/undefined, idioma correcto, agua igual a la de la app, ids de rutinas y de últimos entrenos sin repetir, secciones sin repetir, duración ≥ 1 min.
+- Errores reales de la app: ninguno. Falso positivo de mi prueba: insertaba las mismas sesiones dos veces (ids repetidos).
+- Tanda en curso (run 50615617999, ya con más de 7 h); no se lanza otra.
+- Siguiente ronda: Mi PandarIA y misiones (vuelta a empezar), con ojo en datos desordenados.
