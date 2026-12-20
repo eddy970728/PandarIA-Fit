@@ -6290,6 +6290,8 @@ function datosJSON(){ return JSON.stringify(S,function(k,v){ return k==='foto' &
 // Datos completos para las copias: con las fotos dentro (las que no se pudieron leer quedan como «idb»)
 function datosCompletosJSON(){ return JSON.stringify(S,(k,v)=>k==='foto' && v===FOTO_CARGANDO ? 'idb' : v); }
 window.datosCompletosJSON=datosCompletosJSON; window.fotosListo=fotosListo;
+// 2.0 (ronda 7): el archivo que se exporta o se copia a mano no lleva la cuenta de Google (correo, nombre, id): se manda por mensaje o se guarda en cualquier sitio
+function datosParaExportar(){ try{ const d=JSON.parse(datosCompletosJSON()); if (d&&d.settings) delete d.settings.cloud; return JSON.stringify(d); }catch(e){ return datosCompletosJSON(); } }
 let S;
 function load(){
   let migrated=false;
@@ -7000,13 +7002,13 @@ A.exportData=()=>sheet('Exportar copia de seguridad',[
   {icon:'download',label:'Descargar archivo',desc:tx('Guarda un archivo .json en tu dispositivo.','Saves a .json file on your device.',{pt:'Salva um arquivo .json no seu dispositivo.'}),fn:()=>A.exportFile()},
   {icon:'copy',label:'Copiar al portapapeles',desc:tx('Útil en la app instalada: pégalo en una nota o envíatelo por mensaje.','Handy in the installed app: paste it into a note or send it to yourself.',{pt:'Útil no app instalado: cole numa nota ou envie para você mesmo.'}),fn:()=>A.exportCopy()}
 ]);
-A.exportCopy=()=>{ if (!FOTOS_LISTAS) return toast(tx('Cargando tus fotos, prueba en un momento','Loading your photos, try again in a moment')); const txt=datosCompletosJSON();
+A.exportCopy=()=>{ if (!FOTOS_LISTAS) return toast(tx('Cargando tus fotos, prueba en un momento','Loading your photos, try again in a moment')); const txt=datosParaExportar();
   const ok=()=>toast('Copia copiada al portapapeles');
   try{ navigator.clipboard.writeText(txt).then(ok,()=>fallbackCopy(txt)); }catch(e){ fallbackCopy(txt); } };
 function fallbackCopy(txt){ const t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); toast('Copia copiada al portapapeles'); }catch(e){ toast('No se pudo copiar'); } t.remove(); }
 A.exportFile=()=>{
   if (!FOTOS_LISTAS) return toast(tx('Cargando tus fotos, prueba en un momento','Loading your photos, try again in a moment'));
-  const blob=new Blob([datosCompletosJSON()],{type:'application/json'});
+  const blob=new Blob([datosParaExportar()],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
   a.download=`pandaria-fit-copia-${new Date().toISOString().slice(0,10)}.json`;
   document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
@@ -7018,7 +7020,7 @@ A.importData=()=>sheet(tx('Importar copia de seguridad','Import backup',{pt:'Imp
 ]);
 function importText(txt){
   try{ const d=JSON.parse(txt); if(!d.routines||!d.sessions) throw 0; migrateData(d, null); sanearDatos(d);
-    confirmBox({title:'¿Importar copia?',text:`Contiene ${plural(d.routines.length,'rutina','rutinas')} y ${plural(d.sessions.length,'entreno','entrenos')}. Reemplazará los datos actuales.`,okText:'Importar',ok:()=>{ S=Object.assign(DEF(),d); S.settings=Object.assign(DEF().settings,d.settings||{}); loadExercises(S.customEx); applyTheme(); save(true); render(); toast('Datos importados'); }});
+    confirmBox({title:'¿Importar copia?',text:`Contiene ${plural(d.routines.length,'rutina','rutinas')} y ${plural(d.sessions.length,'entreno','entrenos')}. Reemplazará los datos actuales.`,okText:'Importar',ok:()=>{ const nube=S.settings&&S.settings.cloud; S=Object.assign(DEF(),d); S.settings=Object.assign(DEF().settings,d.settings||{}); if (nube) S.settings.cloud=nube; else delete S.settings.cloud; /* 2.0 (ronda 7): la cuenta de Drive es la de este teléfono, no la de la copia */ loadExercises(S.customEx); applyTheme(); save(true); render(); toast('Datos importados'); }});
   }catch(e){ toast('El texto no es una copia válida'); }
 }
 CH.importFile=el=>{
@@ -11929,8 +11931,9 @@ function buildCSV(){
   const T={n:tx('normal','normal',{pt:'normal'}),c:tx('calentamiento','warm-up',{pt:'aquecimento'}),f:tx('al fallo','to failure',{pt:'até a falha'}),d:tx('drop set','drop set',{pt:'drop set'})};
   const rows=[[tx('fecha','date',{pt:'data'}),tx('hora','time',{pt:'hora'}),tx('rutina','routine',{pt:'rotina'}),tx('ejercicio','exercise',{pt:'exercício'}),tx('serie','set',{pt:'série'}),tx('tipo','type',{pt:'tipo'}),
     (lb?tx('peso_lb','weight_lb',{pt:'peso_lb'}):tx('peso_kg','weight_kg',{pt:'peso_kg'})),tx('repeticiones','reps',{pt:'repetições'}),tx('segundos','seconds',{pt:'segundos'}),'rir',tx('intensidad_sesion','session_intensity',{pt:'intensidade_sessao'})]];
-  S.sessions.forEach(s=>{ const d=new Date(s.start); const f=dayKey(s.start), h=d.toTimeString().slice(0,5), rn=trS(s.routineName||'');
-    s.items.forEach(it=>{ const ex=getEx(it.exId); it.sets.forEach((x,i)=>rows.push([f,h,rn,ex?trS(ex.n):it.exId,i+1,T[x.t]||T.n,x.kg==null||x.kg===''?'':num(lb?Math.round(x.kg*LB*10)/10:x.kg),x.reps??'',x.time??'',x.rir??'',s.intensity??''])); }); });
+  const seg=v=>/^[=+\-@\t\r]/.test(String(v))?"'"+v:v; // 2.0 (ronda 7): un nombre que empieza por = + - @ no se ejecuta como fórmula en Excel
+  S.sessions.forEach(s=>{ const d=new Date(s.start); const f=dayKey(s.start), h=d.toTimeString().slice(0,5), rn=seg(trS(s.routineName||''));
+    s.items.forEach(it=>{ const ex=getEx(it.exId); it.sets.forEach((x,i)=>rows.push([f,h,rn,seg(ex?trS(ex.n):it.exId),i+1,T[x.t]||T.n,x.kg==null||x.kg===''?'':num(lb?Math.round(x.kg*LB*10)/10:x.kg),x.reps??'',x.time??'',x.rir??'',s.intensity??''])); }); });
   return rows.map(r=>r.map(v=>{ v=String(v); return (v.includes(sep)||/["\n]/.test(v))?`"${v.replace(/"/g,'""')}"`:v; }).join(sep)).join('\n');
 }
 A.exportCSV=()=>sheet('Exportar a Excel (CSV)',[

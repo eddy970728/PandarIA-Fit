@@ -84,6 +84,7 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null, launc
             if (o.items.some(i => !i.title || !i.symbol)) errores.push('glass: pestaña sin texto o sin símbolo');
             return { shown: o.visible }; },
           setBarVisible: async () => ({}),
+          icono: async () => ({ ok: true }),
           alert: async o => { w.__GLASS.avisos++; if (!o.title || !o.buttons || o.buttons.length < 2) errores.push('glass: aviso sin título o sin botones'); return { index: 0 }; },
           actions: async o => { w.__GLASS.menus++; const n = (o.buttons || []).length; if (!n || o.buttons[n - 1].style !== 'cancel') errores.push('glass: menú sin Cancelar al final'); return { index: Math.floor(w.Math.random() * n) }; },
           addListener: () => ({ remove() {} })

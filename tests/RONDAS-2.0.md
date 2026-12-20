@@ -53,3 +53,12 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL 3 (arreglado): Historial › Récords enseñaba «0 reps» para un ejercicio sin ninguna serie hecha. Ahora no sale.
 - Falsos positivos de mi prueba (arreglada la prueba): «Registrar medidas» y «Peso corporal» son portugués correcto, febrero (no marzo) a tres meses de noviembre, y el estado de «Ver todos» se conserva entre casos.
 - Siguiente ronda: Ajustes, copia de seguridad, importar/exportar, nube e idiomas.
+
+## Ronda 7 · 20 dic 14:15 UTC · Ajustes, copia de seguridad, importar/exportar, borrar todo, nube e idiomas
+- Test nuevo: `tests/ajustes-20.mjs` (41 pruebas × 3 plataformas, enganchado en `pruebas.mjs`).
+- Cubre: exportar → importar devuelve entrenos, medidas, agua, comida y ayunos iguales; textos inválidos (vacío, «hola», `null`, número, lista, sin entrenos, cortado) no abren nada ni cambian datos; objeto con basura dentro no lanza errores; borrar todo (vacía todo, conserva idioma, unidad y tema, vuelve a la bienvenida, quita la cuenta de Drive); cada grupo de Ajustes (8) y cada botón dentro de ellos sin error ni NaN en es/en/pt; cambiar de idioma tres veces deja los datos iguales; CSV con datos rotos.
+- ERROR REAL 1 (arreglado): importar una copia (archivo o texto) de otro teléfono cambiaba la cuenta de Google Drive con la que estabas por la de la copia (`importText` reemplazaba `settings.cloud`). Reproducido. Ahora se queda la de este teléfono (como ya hacía recuperar de Drive).
+- ERROR REAL 2 (arreglado): el archivo/portapapeles de «Exportar copia» llevaba el correo, nombre e id de Google (`settings.cloud`) y se manda por mensaje o se guarda en cualquier sitio. Ahora se quita al exportar (`datosParaExportar`); la copia interna de la app instalada la conserva para recuperarse.
+- ERROR REAL 3 (arreglado): CSV (Excel) con un nombre de rutina o de ejercicio propio que empieza por `=`, `+`, `-` o `@` se ejecutaba como fórmula al abrirlo. Ahora lleva `'` delante (solo en textos; los pesos negativos no se tocan).
+- Falso positivo de mi prueba: Ajustes ahora son 8 grupos (`ajGrupo`), no una lista plana; la prueba abre cada grupo.
+- Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
