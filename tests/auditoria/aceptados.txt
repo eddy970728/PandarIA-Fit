@@ -36,3 +36,7 @@ auditoría: Liga \d+ % \(semana con media muy baja\)
 (widgets|Widgets)iOS ❌
 # 1.14 · El diagnóstico de pantallas (Ajustes › Widgets y actividades en vivo) muestra nombres internos de funciones (A.verTarjeta…) a propósito, para que Eddy envíe la captura
 → pwDiag \[palabra: 
+# 2.0 (ronda 5) · «Mate» es el nombre de una mascota (premio por récords) y «mate» es una infusión que se llama igual en inglés: no es texto sin traducir
+directo → (mascotas|guiaAbrir) \[palabra: mate\]
+# 2.0 (ronda 5) · La pantalla «Revisión de animaciones» es interna (ANIM_FEEDBACK=false): ningún botón la abre, no la ve ningún usuario
+scr:animRev → animFbSend

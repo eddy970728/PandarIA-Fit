@@ -34,3 +34,13 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL 2 (arreglado): una copia con el agua del día escrita como texto («250») o un registro nulo en `waterLog` daba NaN o texto pegado («2500») en Agua. `sanearDatos` ahora convierte a número y quita registros vacíos.
 - Falsos positivos: 2 casos de la prueba (un registro con la hora de hace 2 días sí es «vivo» y cuenta para el legendario).
 - Siguiente ronda: Ayuno.
+
+## Ronda 5 · 20 dic 10:10 UTC · Ayuno (+ revisión de la tanda del bloque 18, semilla 49, 365 días)
+- Test nuevo: `tests/ayuno-20.mjs` (114 pruebas × 3 plataformas, enganchado en `pruebas.mjs`).
+- Cubre: empezar (meta del plan, sin reiniciar uno en marcha), etapas (límites de 0/4/8/12/16/18/24 h y «siguiente»), terminar (<1 h no se guarda, meta cumplida, dos veces = uno, reanudar, descartar «Reanudar», 80 h pregunta), empezar en el pasado (no pisa el ayuno anterior ni el futuro), añadir/corregir/borrar en el historial (cruces, final antes del inicio, más de 72 h, futuro, cruce con el activo), duplicados y registros rotos (null, NaN, texto) sin NaN, rachas, «¿Cómo te sentiste?» en su ayuno, vetos (menor de 18, IMC bajo, bloqueado, «desde el horario»), datos desordenados (Ayuno sin agua ni comidas, Agua y Nutrición sin ayuno, terminar no toca el agua ni el diario), los 8 planes (20:4 y 23:1 avisan antes), es/en/pt sin NaN ni español y todos los botones.
+- ERROR REAL 1 (arreglado): `A.fastStart()` con un ayuno ya en marcha (segundo toque tras la ventana de riesgo, aviso o widget) lo reiniciaba y se perdían las horas. Reproducido con 3 h de ayuno (inicio 3 h antes → inicio nuevo). Ahora no hace nada si ya hay uno activo.
+- ERROR REAL 2 (arreglado, tanda 18): `intFinish` con la sesión de cardio/intervalos ya terminada (la ventana «¿Terminar?» quedó abierta y la sesión acabó sola) daba `TypeError … reading 'cfg'`. Reproducido. Ahora no hace nada. Prueba en `rutinas-20.mjs`.
+- Endurecido: `fastHistAdd(null)` ya no lanza error.
+- ERROR REAL 3 (arreglado, tanda 18): el interruptor «Día de calor o de mucho sudor» (Agua y Nutrición) medía 50×30 px; todos los `.toggle` ganan una zona táctil de 38 px sin cambiar el dibujo.
+- Falsos positivos de la tanda (aceptados.txt): «Mate» (mascota, y la infusión se llama igual en inglés) y la pantalla interna «Revisión de animaciones» (apagada con ANIM_FEEDBACK=false, ningún botón la abre). «faltan N entrenos por rutina eliminada (con aviso)» ya estaba conocido.
+- Siguiente ronda: Historial (calendario, progreso, cuerpo, logros, retos).

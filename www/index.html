@@ -351,6 +351,7 @@ textarea.inp{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
 .toggle{width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:.2s;flex:0 0 auto}
 .toggle::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
 .toggle.on{background:var(--ac)} .toggle.on::after{left:23px}
+.toggle::before{content:'';position:absolute;left:-2px;right:-2px;top:-4px;bottom:-4px} /* 2.0 (ronda 5): zona táctil de 38 px sin cambiar el dibujo */
 .srow{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
 .srow:last-child{border-bottom:0}
 .srow .si{width:38px;height:38px;border-radius:11px;background:var(--card2);display:grid;place-items:center;color:var(--act);flex:0 0 auto}
@@ -8418,6 +8419,7 @@ function intTick(){
 }
 setInterval(intTick,200);
 function intFinish(fin){
+  if (!INT) return; // 2.0: si la sesión ya terminó sola con la ventana «¿Terminar?» abierta, tocar «Guardar y terminar» no hace nada más
   const c=INT.cfg; let end=fin||Date.now();
   // 1.9: si terminas con la X a mitad de un tramo de trabajo, ese tramo también cuenta
   const pc=intCur(); if (pc && pc.type==='work'){ const el=Math.round(((INT.paused||end)-INT.t0)/1000); if (el>=1) INT.done.push({ex:pc.ex,time:Math.min(pc.dur,el)}); }
@@ -11613,7 +11615,7 @@ function fastRiesgoAntes(fn){ if (ayunoVetoAviso()) return; const r=riesgoPeso()
 A.fastStart=()=>fastRiesgoAntes(fastStartYa);
 // auditoría 2: un ayuno que empieza «en el pasado» (desde la última comida, otra hora o el horario) no puede empezar antes de que terminara el anterior
 function ayunoInicioLibre(ts){ const H=(nut().fast.history)||[]; const fin=H.reduce((m,x)=>x&&x.end>m?x.end:m,0); return Math.min(Date.now(), Math.max(ts, fin?fin+60000:ts)); }
-function fastStartYa(){ if (ayunoVetoAviso()) return; const f=nut().fast; delete f.deshacer; f.active={start:Date.now(),goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast('Ayuno iniciado'); };
+function fastStartYa(){ if (ayunoVetoAviso()) return; const f=nut().fast; if (f.active) return; /* 2.0 (ronda 5): empezar con un ayuno en marcha (aviso, widget o un segundo toque tras la ventana de riesgo) lo reiniciaba y se perdían las horas */ delete f.deshacer; f.active={start:Date.now(),goalH:(FAST_PLANS[f.plan]||{}).h||null}; save(); render.keep=true; render(); toast('Ayuno iniciado'); };
 A.fastStartPast=()=>fastTimePicker(false);
 A.fastAdjust=()=>fastTimePicker(true);
 const toLocalInput = ts => { const d=new Date(ts - new Date(ts).getTimezoneOffset()*60000); return d.toISOString().slice(0,16); };
@@ -11637,7 +11639,7 @@ const FAST_MIN_H=1;
 // 1.14.1 (auditoría semilla 19): un solo sitio para guardar un ayuno terminado. Sin huecos (null) en el historial, sin dos
 // ayunos que se pisen y sin ayunos de menos de 1 h. Lo usan la app, los widgets/notificaciones (native.js) y el reloj (watch.js).
 const fastValido=y=>!!(y&&typeof y==='object'&&isFinite(y.start)&&isFinite(y.end)&&y.end>y.start);
-function fastHistMeter(H,x){ H=(H||[]).filter(y=>fastValido(y)&&y.start!==x.start);
+function fastHistMeter(H,x){ if (!x||typeof x!=='object') return (H||[]).filter(fastValido); H=(H||[]).filter(y=>fastValido(y)&&y.start!==x.start);
   if (!fastValido(x)||(x.end-x.start)/3600000<FAST_MIN_H) return H;
   if (H.some(y=>y.start<=x.start&&y.end>=x.end)) return H;            // ya hay uno guardado que lo cubre entero
   H=H.filter(y=>!(y.start>=x.start&&y.end<=x.end));                   // los que quedan dentro del nuevo se sustituyen por él

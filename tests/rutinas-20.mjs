@@ -131,6 +131,15 @@ for (const lang of ['es', 'en', 'pt']) {
   ev('S.active=null; save(true)'); limpiar();
 }
 ev(`S.settings.lang='es'`);
+// ---------- Intervalos y cardio: «Guardar y terminar» con la sesión ya terminada (ronda 5) ----------
+limpiar();
+ev(`INT={cfg:{fmt:'cardio',act:'caminar',min:5,int:'suave'},ph:[{type:'work',dur:300}],i:0,t0:Date.now(),paused:null,rounds:0,start:Date.now(),done:[],lastSec:null}; S.intActivo=INT;`);
+ev('A.intStop()'); a.avanzar(300);
+ev('INT=null; delete S.intActivo;'); // la sesión termina sola mientras la ventana «¿Terminar?» sigue abierta
+const e0 = a.errores.length;
+a.tocar('cbm', ev(`(()=>{ const b=document.querySelector('#modals [data-a=cbm]'); return b?b.dataset.v:''; })()`) || undefined); a.avanzar(300);
+ok('«Guardar y terminar» con la sesión ya terminada no da error', a.errores.slice(e0).filter(e => !DE_JSDOM.test(e)).length === 0, a.errores.slice(e0).join(' | ').slice(0, 200));
+limpiar();
 const errs = a.errores.filter(e => !DE_JSDOM.test(e));
 ok('sin errores en la consola', !errs.length, errs.slice(0, 3).join(' | '));
 console.log(`PRUEBAS ${n} MAL ${mal}`);
