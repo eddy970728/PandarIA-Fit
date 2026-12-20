@@ -1358,7 +1358,7 @@ if (fs.existsSync(COPIA07)) {
   comprobar('1.9.5.3: gratis ve completas las preguntas generales y bloqueadas las de «sobre ti»; Premium las ve con sus datos', r.genGratis && r.yoGratis && r.yoPrem, JSON.stringify([r.genGratis, r.yoGratis, r.yoPrem]));
   comprobar('1.9.5.3: al menos 6 preguntas en cada pantalla y orden según el momento', !r.ctx.length && r.otro, JSON.stringify([r.ctx, r.otro]));
   comprobar('1.9.5.3: el buscador entiende errores de una letra y sinónimos', r.b1 && r.b2, JSON.stringify([r.b1, r.b2]));
-  comprobar('1.9.5.3: 15 mitos y todas las preguntas responden sin errores', r.mitos === 15 && !r.err.length, JSON.stringify([r.mitos, r.err.slice(0, 6)]));
+  comprobar('1.9.5.3: 19 mitos y todas las preguntas responden sin errores', r.mitos === 19 && !r.err.length, JSON.stringify([r.mitos, r.err.slice(0, 6)]));
   a.cerrar();
 }
 

@@ -54,11 +54,11 @@ ok('Ayuno activo: muestra «Terminar ayuno» y la hora de inicio', /Terminar ayu
 ok('Ayuno activo: el contador marca 3 h', /^3 h/.test(ev('document.querySelector(".tick-fast").textContent')), ev('document.querySelector(".tick-fast").textContent'));
 
 // ---------- 2. Etapas ----------
-for (const [h, esp] of [[0, 'Ayuno iniciado'], [3.9, 'Ayuno iniciado'], [4, 'Azúcar estable'], [11.99, 'Reservas en uso'], [12, 'Estado de ayuno'], [16, 'Más grasa como energía'], [18, 'Cetosis leve'], [30, 'Ayuno largo']])
+for (const [h, esp] of [[0, 'Ayuno iniciado'], [3.9, 'Ayuno iniciado'], [4, 'Azúcar estable'], [11.99, 'Reservas en uso'], [12, 'Estado de ayuno'], [16, 'Más grasa como energía'], [18, 'Cetonas en aumento'], [30, 'Ayuno largo']])
   ok(`etapa a las ${h} h = «${esp}»`, ev(`fastPhaseAt(${h}).n`) === esp, ev(`fastPhaseAt(${h}).n`));
 ok('después de 24 h no hay etapa siguiente', ev('fastNextPhase(24)') === null && ev('fastNextPhase(23.9).h') === 24);
 ev('A.fastEtapas()'); a.avanzar(200); t = a.texto();
-ok('la ventana de etapas sale sin NaN y con las 7 etapas', !RAROS.test(t) && ['Ayuno iniciado', 'Azúcar estable', 'Reservas en uso', 'Estado de ayuno', 'Más grasa como energía', 'Cetosis leve', 'Ayuno largo'].every(s => t.includes(s)), (RAROS.exec(t) || [''])[0]); limpiar();
+ok('la ventana de etapas sale sin NaN y con las 7 etapas', !RAROS.test(t) && ['Ayuno iniciado', 'Azúcar estable', 'Reservas en uso', 'Estado de ayuno', 'Más grasa como energía', 'Cetonas en aumento', 'Ayuno largo'].every(s => t.includes(s)), (RAROS.exec(t) || [''])[0]); limpiar();
 
 // ---------- 3. Terminar, deshacer, reanudar ----------
 ev('A.fastEndNow()'); a.avanzar(300);

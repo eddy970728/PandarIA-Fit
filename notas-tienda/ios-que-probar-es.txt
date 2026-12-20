@@ -8,4 +8,5 @@ Qué probar en la 2.0 (prueba)
 7. Widgets, notificaciones y actividad en vivo: todo abre donde debe.
 8. Icono de la app (Ajustes › Pantalla › Icono de la app, donde ves también cuántos registros llevas y puedes reintentar): con Premium pasa a «PROfesional»; quien haya registrado 70 datos desde el 1 dic, «Fundador» (o «Fundador PRO» con los dos). En el idioma de la app. iOS avisa al cambiarlo; en Android cambia al salir de la app.
 9. Retos de las mascotas y Bao el Pionero: cuentan también lo registrado antes de actualizar (nunca lo importado ni lo de otras apps).
+10. Biblioteca de PandarIA: Ayuno › etapas (la de 18 h ahora es «Cetonas en aumento», con «Qué se sabe»), y en Pregunta a PandarIA las nuevas: cetosis, calidad del día, gasto en reposo, ultraprocesados y 4 mitos.
 Si algo falla, haz una captura y envíala con «Enviar tu opinión».

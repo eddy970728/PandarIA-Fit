@@ -87,7 +87,7 @@ struct PFWidgetDatos: Codable {
         d.prem = true; d.lang = i; d.ts = ahora
         d.today = WToday(label: t("HOY TOCA", "UP TODAY", "HOJE"), title: t("Empuje", "Push", "Empurrar"), sub: "~50 min · 6 " + t("ejercicios", "exercises", "exercícios"), rid: "x", done: false, estado: "")
         d.rutina = WRutina(ej: [t("Press de banca", "Bench press", "Supino"), t("Press militar", "Overhead press", "Desenvolvimento"), t("Fondos", "Dips", "Paralelas"), t("Aperturas", "Flyes", "Crucifixo")], mas: 2, n: 6, min: 50, ultima: ahora - 3 * 86400000)
-        d.fast = WFast(active: true, start: ahora - (11 * 3600 + 24 * 60) * 1000, goalH: 16, plan: "16:8", canStart: true, planH: 16, phases: [WFase(h: 0, n: t("Digestión", "Digestion", "Digestão")), WFase(h: 4, n: t("Glucosa baja", "Low glucose", "Glicose baixa")), WFase(h: 10, n: t("Quema de grasa", "Fat burning", "Queima de gordura")), WFase(h: 16, n: t("Cetosis", "Ketosis", "Cetose"))], desde: 0)
+        d.fast = WFast(active: true, start: ahora - (11 * 3600 + 24 * 60) * 1000, goalH: 16, plan: "16:8", canStart: true, planH: 16, phases: [WFase(h: 0, n: t("Digestión", "Digestion", "Digestão")), WFase(h: 4, n: t("Glucosa baja", "Low glucose", "Glicose baixa")), WFase(h: 10, n: t("Quema de grasa", "Fat burning", "Queima de gordura")), WFase(h: 16, n: t("Cetonas", "Ketones", "Cetonas"))], desde: 0)
         d.water = WWater(ml: 1500, goal: 2400, day: hoyClave(), v1: WVaso(n: t("Vaso", "Glass", "Copo"), ml: 250), v2: WVaso(n: t("Botella", "Bottle", "Garrafa"), ml: 500), lastMl: 250)
         d.bebidas = [WVaso(n: t("Agua", "Water", "Água"), ml: 250), WVaso(n: t("Café", "Coffee", "Café"), ml: 150), WVaso(n: "Mate", ml: 300)]
         d.streak = WStreak(weeks: 6, done: 4, target: 5)

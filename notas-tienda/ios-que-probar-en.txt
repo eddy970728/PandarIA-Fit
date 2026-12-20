@@ -8,4 +8,5 @@ What to test in 2.0 (beta)
 7. Widgets, notifications and Live Activity: everything opens where it should.
 8. App icon (Settings › Display › App icon, where you also see your entry count and can retry): with Premium it becomes «PROfessional»; anyone who logged 70 entries since Dec 1 gets «Pioneer» (or «Pioneer PRO» with both). In the app language. iOS shows a notice when it changes; on Android it changes when you leave the app.
 9. Mascot challenges and Bao the Pioneer: they also count what you logged before updating (never imports or other apps).
+10. PandarIA library: Fasting › stages (the 18 h one is now «Rising ketones», with «What is known»), and in Ask PandarIA the new ones: ketosis, daily quality, resting burn, ultra-processed food and 4 myths.
 If something fails, take a screenshot and send it with «Send your feedback».
