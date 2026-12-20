@@ -5,3 +5,4 @@ Temporada 1 da PandarIA começou, com um monte de novidades:
 • Jejum renovado e biblioteca com mais ciência.
 • Escolha o ícone do app.
 • Novidades uma a uma e guia pelo app.
+• Correções de erros menores.
