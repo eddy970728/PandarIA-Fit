@@ -1,8 +1,9 @@
 What to test in 2.0 (beta)
-1. More and the Mi PandarIA ⋯: they open as a small window by the button, with no flicker and without covering the bar. Tap outside to close.
-2. Routines (a routine's ⋯), editor and workout (exercise ⋯ and set number), supplements and profile photo: small windows too. Rest timer is unchanged.
-3. Mi PandarIA: the Water mission opens Water and the Fasting one opens Fasting. «Send your feedback» opens the suggestions screen.
-4. Nutrition: Today, Recipes and Pantry tabs (the last two «Not available» yet). In Today: tap the calories (diet quality), switch g/%, the protein button, My foods, Quality, Eaten vs burned, Your day by the hour and Trends.
-5. Water and Fasting: new design; add, undo, change the plan, end the fast and open the stages.
-6. Widgets, notifications, live activity and watch: everything opens where it should.
+1. More and the ⋯ in My PandarIA: a small pop-up by the button, with no flicker of the screen or the bar. Tap outside to close.
+2. Routines, editor, workout, supplements and profile photo: menus as pop-ups. Rest stays the same.
+3. Nutrition › Today: four centered rings (tap calories to see quality), g/%, protein, My foods, Eaten vs. burned, Your day by the hour and Trends.
+4. Water: «Mascots» button at the top right. Pick one; it fills with each drink's color (coffee, tea, juice…). See their challenges in History › Challenges.
+5. Fasting: new design; start, end and open the stages.
+6. Watch: complications update when you log something on the iPhone.
+7. Widgets, notifications and Live Activity: everything opens where it should.
 If something fails, take a screenshot and send it with «Send your feedback».

@@ -1,4 +1,5 @@
-• New bar: Water and Fasting get their own button; History and Settings are under More.
-• Nutrition with Today, Recipes and Pantry tabs. Today: calories, macro rings, meal tiles, diet quality, eaten vs burned, your day by the hour and trends.
-• New look for Water and Fasting, and menus in small windows by their button.
-• Your daily goal is in Settings › Nutrition and fasting › Nutrition goal.
+• New bar: Water and Fasting get their own button; History and Settings are in More.
+• Nutrition has Today, Recipes and Pantry tabs. Today: four rings (calories and macros), meals, quality, eaten vs. burned, your day by the hour and trends.
+• Water has mascots that fill with the color of what you drink, with challenges to earn them.
+• Fasting has a new design, and menus open as small pop-ups by their button.
+• Watch complications stay more up to date.

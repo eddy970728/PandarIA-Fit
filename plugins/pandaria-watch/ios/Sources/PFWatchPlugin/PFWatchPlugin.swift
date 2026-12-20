@@ -48,6 +48,19 @@ public class PFWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
         ctx["s"] = call.getString("json") ?? "{}"
         ctx["t"] = Date().timeIntervalSince1970
         guardarContexto(call)
+        enviarComplicacion()
+    }
+
+    // 2.0 · complicaciones al día: el contexto solo llega cuando el reloj despierta la app; esta transferencia la despierta
+    // en segundo plano para que recargue la esfera. Apple da unas 50 al día: como mucho una cada 20 min.
+    private var ultimaComplicacion = Date.distantPast
+    private func enviarComplicacion() {
+        guard WCSession.isSupported() else { return }
+        let s = WCSession.default
+        guard s.activationState == .activated, s.isPaired, s.isWatchAppInstalled, s.isComplicationEnabled else { return }
+        guard Date().timeIntervalSince(ultimaComplicacion) > 1200, s.remainingComplicationUserInfoTransfers > 0 else { return }
+        ultimaComplicacion = Date()
+        s.transferCurrentComplicationUserInfo(["s": ctx["s"] ?? "{}", "t": Date().timeIntervalSince1970, "c": 1])
     }
 
     @objc func enVivo(_ call: CAPPluginCall) {

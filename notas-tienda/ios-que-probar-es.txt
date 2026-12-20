@@ -1,8 +1,9 @@
 Qué probar en la 2.0 (prueba)
-1. Más y el ⋯ de Mi PandarIA: se abren como ventanita junto al botón, sin parpadeo y sin tapar la barra. Se cierran al tocar fuera.
-2. Rutinas (⋯ de una rutina), editor y entreno (⋯ del ejercicio y número de la serie), suplementos y foto de perfil: también en ventanita. El descanso sigue igual.
-3. Mi PandarIA: la misión Agua abre Agua y la de Ayuno, Ayuno. «Enviar tu opinión» abre la pantalla de sugerencias.
-4. Nutrición: pestañas Hoy, Recetas y Despensa (estas dos aún «No disponible»). En Hoy: toca las calorías (calidad del día), cambia g/%, el botón de proteína, Mis alimentos, Calidad, Comido frente a gastado, El día por horas y Tendencias.
-5. Agua y Ayuno: diseño nuevo; suma, deshaz, cambia el plan, termina el ayuno y abre las etapas. Ya no sale la franja «Ayunando» en Nutrición ni en Agua.
-6. Widgets, notificaciones, actividad en vivo y reloj: todo abre donde debe.
+1. Más y el ⋯ de Mi PandarIA: ventanita junto al botón, sin parpadeo de la pantalla ni de la barra. Se cierran al tocar fuera.
+2. Rutinas, editor, entreno, suplementos y foto de perfil: menús en ventanita. El descanso sigue igual.
+3. Nutrición › Hoy: cuatro anillos centrados (toca el de calorías para ver la calidad), g/%, proteína, Mis alimentos, Comido frente a gastado, El día por horas y Tendencias.
+4. Agua: botón «Mascotas» arriba a la derecha. Elige una; se llena con el color de cada bebida (café, té, jugo…). Mira sus retos en Historial › Retos.
+5. Ayuno: diseño nuevo; empieza, termina y abre las etapas.
+6. Reloj: las complicaciones se ponen al día al registrar algo en el iPhone.
+7. Widgets, notificaciones y actividad en vivo: todo abre donde debe.
 Si algo falla, haz una captura y envíala con «Enviar tu opinión».

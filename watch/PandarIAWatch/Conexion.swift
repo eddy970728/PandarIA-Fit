@@ -52,6 +52,14 @@ final class Conexion: NSObject, WCSessionDelegate {
     }
     func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) { leer(applicationContext) }
     func session(_ session: WCSession, didReceiveMessage message: [String: Any]) { leer(message) }
+    // 2.0 · datos para las complicaciones (llegan aunque la app del reloj esté cerrada)
+    var alComplicacion: (() -> Void)?
+    func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any] = [:]) {
+        if userInfo["c"] != nil { DispatchQueue.main.async { self.alComplicacion?() } }
+        leer(userInfo)
+    }
+    // refresco en segundo plano: vuelve a leer el último contexto que mandó el iPhone
+    func releer() { if WCSession.isSupported(), WCSession.default.activationState == .activated { leer(WCSession.default.receivedApplicationContext) } }
     func sessionReachabilityDidChange(_ session: WCSession) {
         DispatchQueue.main.async { self.alCambiar?(session.isReachable) }
         if session.isReachable { enviar(["c": "hola"]) }

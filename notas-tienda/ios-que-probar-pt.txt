@@ -1,8 +1,9 @@
-O que testar na 2.0 (teste)
-1. Mais e o ⋯ do Mi PandarIA: abrem como janelinha ao lado do botão, sem piscar e sem cobrir a barra. Toque fora para fechar.
-2. Rotinas (⋯ de uma rotina), editor e treino (⋯ do exercício e número da série), suplementos e foto do perfil: também em janelinha. O descanso continua igual.
-3. Mi PandarIA: a missão Água abre Água e a de Jejum abre Jejum. «Enviar sua opinião» abre a tela de sugestões.
-4. Nutrição: abas Hoje, Receitas e Despensa (as duas últimas ainda «Indisponível»). Em Hoje: toque nas calorias (qualidade do dia), troque g/%, o botão de proteína, Meus alimentos, Qualidade, Comido x gasto, O dia por hora e Tendências.
-5. Água e Jejum: novo visual; some, desfaça, mude o plano, termine o jejum e abra as etapas.
-6. Widgets, notificações, atividade ao vivo e relógio: tudo abre onde deve.
-Se algo falhar, faça uma captura e envie com «Enviar sua opinião».
+O que testar na 2.0 (beta)
+1. Mais e o ⋯ de Meu PandarIA: janelinha junto ao botão, sem piscar a tela nem a barra. Toque fora para fechar.
+2. Rotinas, editor, treino, suplementos e foto de perfil: menus em janelinha. O descanso continua igual.
+3. Nutrição › Hoje: quatro anéis centralizados (toque nas calorias para ver a qualidade), g/%, proteína, Meus alimentos, Comido x gasto, Seu dia por horas e Tendências.
+4. Água: botão «Mascotes» no canto superior direito. Escolha um; ele se enche com a cor de cada bebida (café, chá, suco…). Veja os desafios em Histórico › Desafios.
+5. Jejum: design novo; comece, termine e abra as etapas.
+6. Relógio: as complicações se atualizam ao registrar algo no iPhone.
+7. Widgets, notificações e atividade ao vivo: tudo abre onde deve.
+Se algo falhar, tire uma captura e envie com «Enviar sua opinião».

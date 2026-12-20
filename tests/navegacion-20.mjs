@@ -202,7 +202,7 @@ limpiar();
 ev(`(()=>{ const k=dayKey(), n=nd(); n.diario[k]=[]; const add=(m,nom,kc,p,c,g)=>n.diario[k].push({id:uid(),m,n:nom,fid:'01123',gr:100,k:kc,p,c,g,f:1,na:50,t:Date.now()});
   add('desayuno','Huevo',155,13,1,11); add('desayuno','Pan',260,9,49,3); add('almuerzo','Pollo',165,31,0,4); add('cena','Arroz',130,3,28,0); save(); S.settings.fold=Object.assign(S.settings.fold||{},{diario:true}); A.tabNav('nutricion'); })()`); a.avanzar(300);
 v = vista();
-ok('Comida: barra de calorías', /class="mac" style="margin-top:10px"><div class="mbar">/.test(v));
+ok('Comida: anillo de calorías (2.0: cuatro anillos)', /data-a="kcalRing"/.test(v));
 ok('Comida: «Te quedan» o «por encima»', /Te quedan|por encima/.test(v));
 ok('Comida: tres anillos', (v.match(/data-a="macroInfo"/g) || []).length === 3);
 for (const k of ['p', 'c', 'g']) ok(`Comida: anillo ${k}`, new RegExp(`data-a="macroInfo" data-v="${k}"`).test(v));

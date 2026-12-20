@@ -3,7 +3,7 @@
 //   node scripts/version-web.mjs carpeta    → la escribe en otra carpeta (las pruebas la comparan con docs/web)
 // Parte de la versión de Google Play (sin avisos ni descargas de GitHub) y añade premium.js, así Premium queda bloqueado:
 // en la web no hay compras, Health Connect ni copia en Drive.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,4 +27,7 @@ const aviso = `<script>window.PF_WEB=true; setTimeout(function(){ try{ if (!loca
 h = h.replace('</body>', `<script src="premium.js"></script>${aviso}</body>`);
 writeFileSync(join(OUT, 'index.html'), h);
 copyFileSync(join(RAIZ, 'www', 'premium.js'), join(OUT, 'premium.js'));
+// 2.0 · imágenes de las mascotas de Agua
+mkdirSync(join(OUT, 'img', 'mascotas'), { recursive: true });
+for (const f of readdirSync(join(RAIZ, 'www', 'img', 'mascotas'))) copyFileSync(join(RAIZ, 'www', 'img', 'mascotas', f), join(OUT, 'img', 'mascotas', f));
 console.log('Versión web lista en ' + OUT);

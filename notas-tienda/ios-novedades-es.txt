@@ -1,4 +1,5 @@
 • Nueva barra: Agua y Ayuno con botón propio; Historial y Ajustes en Más.
-• Nutrición con pestañas Hoy, Recetas y Despensa. En Hoy: calorías, anillos de macros, comidas en cuadros, calidad, comido frente a gastado, tu día por horas y tendencias.
-• Agua y Ayuno con diseño nuevo y menús en ventanitas junto a su botón.
-• Tu objetivo diario está en Ajustes › Nutrición y ayuno › Objetivo nutricional.
+• Nutrición con pestañas Hoy, Recetas y Despensa. En Hoy: cuatro anillos (calorías y macros), comidas, calidad, comido frente a gastado, tu día por horas y tendencias.
+• Agua con mascotas que se llenan del color de lo que bebes, con retos para ganarlas.
+• Ayuno con diseño nuevo y menús en ventanitas junto a su botón.
+• Complicaciones del reloj más al día.

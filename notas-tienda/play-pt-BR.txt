@@ -1,4 +1,5 @@
 • Nova barra: Água e Jejum com botão próprio; Histórico e Ajustes em Mais.
-• Nutrição com abas Hoje, Receitas e Despensa. Em Hoje: calorias, anéis de macros, refeições em quadros, qualidade, comido x gasto, seu dia por hora e tendências.
-• Água e Jejum com novo visual e menus em janelinhas ao lado do botão.
-• Sua meta diária fica em Ajustes › Nutrição e jejum › Objetivo nutricional.
+• Nutrição com abas Hoje, Receitas e Despensa. Em Hoje: quatro anéis (calorias e macros), refeições, qualidade, comido x gasto, seu dia por horas e tendências.
+• Água com mascotes que se enchem da cor do que você bebe, com desafios para ganhá-los.
+• Jejum com design novo e menus em janelinhas junto ao botão.
+• Complicações do relógio mais atualizadas.

@@ -31,7 +31,7 @@
     if (typeof MODALS !== 'undefined' && MODALS.length) return false;
     const r = nav.getBoundingClientRect(); if (!r.width || !r.height) return false;
     if (getComputedStyle(nav).display === 'none') return false;
-    if (document.elementFromPoint){ const el = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(20, r.height / 2)); if (el && !nav.contains(el)) return false; }
+    if (document.elementFromPoint){ const el = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(20, r.height / 2)); if (el && !nav.contains(el) && !(el.closest && el.closest('.pfpop'))) return false; }   // 2.0: las ventanitas no tapan la barra (antes la escondían y volvía a salir: parpadeo)
     return true;
   }
   function glassItems(){
@@ -47,7 +47,8 @@
   function glassSync(){
     glassPend = false;
     if (!window.PF_GLASS) return;
-    const on = document.querySelector('#nav button.on'), items = glassItems();
+    // 2.0 · con la ventanita de «Más» abierta, «Más» queda marcado en la barra nativa (no salta el resaltado de un lado a otro)
+    const on = document.getElementById('masPop') ? document.querySelector('#nav button[data-v="mas"]') : document.querySelector('#nav button.on'), items = glassItems();
     const st = {items, selected: on ? on.dataset.v : '', accent: glassAccent, visible: glassNavVisible()};
     const k = JSON.stringify(st); if (k === glassUlt) return; glassUlt = k;
     window.PF_GLASS_ESTADO = st;
