@@ -87,6 +87,7 @@ jobs:
           npx @capacitor/assets generate --ios --iconBackgroundColor '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a'
           node scripts/ios-extra.mjs
           npx cap sync ios
+          echo "Iconos alternativos en el proyecto:"; grep -n 'ALTERNATE_APP_ICON\|INCLUDE_ALL_APPICON\|ASSETCATALOG_COMPILER_APPICON_NAME' ios/App/App.xcodeproj/project.pbxproj; ls ios/App/App/Assets.xcassets; cat ios/App/App/Assets.xcassets/AppIcon.appiconset/Contents.json | head -20
 
       - name: Añadir la app del Apple Watch (rama apple-watch)
         if: hashFiles('watch/PandarIAWatch/ContentView.swift') != ''

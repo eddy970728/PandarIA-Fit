@@ -74,7 +74,8 @@ if (!/TARGETED_DEVICE_FAMILY = 1;/.test(pbx)) pbx = pbx.replace(/INFOPLIST_FILE 
     copyFileSync(`${DIR}/${n}.png`, `${d}/${n}.png`);
     writeFileSync(`${d}/Contents.json`, JSON.stringify({ images: [{ filename: `${n}.png`, idiom: 'universal', platform: 'ios', size: '1024x1024' }], info: { author: 'xcode', version: 1 } }, null, 2));
   }
-  const ajustes = `ASSETCATALOG_COMPILER_ALTERNATE_APP_ICON_NAMES = "${nombres.join(' ')}";`;
+  // los dos ajustes: la lista de iconos alternativos y que el catálogo los meta todos (sin el segundo, a veces no entran en Info.plist)
+  const ajustes = `ASSETCATALOG_COMPILER_ALTERNATE_APP_ICON_NAMES = "${nombres.join(' ')}";\n\t\t\t\tASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;`;
   const antes = pbx;
   pbx = pbx.replace(/(ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;)/g, `$1\n\t\t\t\t${ajustes}`);
   if (pbx === antes) fallo('no se encontró ASSETCATALOG_COMPILER_APPICON_NAME en el proyecto');
