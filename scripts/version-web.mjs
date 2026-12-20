@@ -30,4 +30,7 @@ copyFileSync(join(RAIZ, 'www', 'premium.js'), join(OUT, 'premium.js'));
 // 2.0 · imágenes de las mascotas de Agua
 mkdirSync(join(OUT, 'img', 'mascotas'), { recursive: true });
 for (const f of readdirSync(join(RAIZ, 'www', 'img', 'mascotas'))) copyFileSync(join(RAIZ, 'www', 'img', 'mascotas', f), join(OUT, 'img', 'mascotas', f));
+// 2.0 · miniaturas de los iconos de la app (Ajustes › Icono de la app)
+mkdirSync(join(OUT, 'img', 'iconos'), { recursive: true });
+for (const f of readdirSync(join(RAIZ, 'www', 'img', 'iconos'))) copyFileSync(join(RAIZ, 'www', 'img', 'iconos', f), join(OUT, 'img', 'iconos', f));
 console.log('Versión web lista en ' + OUT);

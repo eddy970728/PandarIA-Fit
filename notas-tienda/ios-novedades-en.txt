@@ -1,6 +1,6 @@
 • New bar: Water and Fasting get their own button; History and Settings are in More.
 • Nutrition › Today: four rings (calories and macros), meals, quality, eaten vs. burned, your day by the hour and trends.
-• Water has mascots that fill with the color of what you drink, and challenges to earn them.
+• Water has mascots that fill with the color of what you drink, and challenges (your history counts).
 • Fasting redesigned and menus as small pop-ups.
 • App icon by your category: pioneer, professional or pioneer pro.
 • Watch up to date and minor bug fixes.

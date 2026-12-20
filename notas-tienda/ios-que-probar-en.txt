@@ -6,5 +6,6 @@ What to test in 2.0 (beta)
 5. Fasting: new design; start, end and open the stages.
 6. Watch: complications update when you log something on the iPhone.
 7. Widgets, notifications and Live Activity: everything opens where it should.
-8. App icon: with Premium it becomes «PROfessional»; anyone who logged 70 entries since Dec 1 gets «Pioneer» (or «Pioneer PRO» with both). In the app language. iOS shows a notice when it changes; on Android it changes when you leave the app.
+8. App icon (Settings › Display › App icon, where you also see your entry count and can retry): with Premium it becomes «PROfessional»; anyone who logged 70 entries since Dec 1 gets «Pioneer» (or «Pioneer PRO» with both). In the app language. iOS shows a notice when it changes; on Android it changes when you leave the app.
+9. Mascot challenges and Bao the Pioneer: they also count what you logged before updating (never imports or other apps).
 If something fails, take a screenshot and send it with «Send your feedback».
