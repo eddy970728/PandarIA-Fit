@@ -44,3 +44,12 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL 3 (arreglado, tanda 18): el interruptor «Día de calor o de mucho sudor» (Agua y Nutrición) medía 50×30 px; todos los `.toggle` ganan una zona táctil de 38 px sin cambiar el dibujo.
 - Falsos positivos de la tanda (aceptados.txt): «Mate» (mascota, y la infusión se llama igual en inglés) y la pantalla interna «Revisión de animaciones» (apagada con ANIM_FEEDBACK=false, ningún botón la abre). «faltan N entrenos por rutina eliminada (con aviso)» ya estaba conocido.
 - Siguiente ronda: Historial (calendario, progreso, cuerpo, logros, retos).
+
+## Ronda 6 · 20 dic 12:10 UTC · Historial (calendario, progreso, récords, cuerpo, logros, retos)
+- Test nuevo: `tests/historial-20.mjs` (114 pruebas × 3 plataformas, enganchado en `pruebas.mjs`).
+- Cubre: calendario (días marcados, hoy, hueco del primer día, un entreno abre su detalle y dos preguntan cuál, meses y cambio de año), lista por meses («Ver todos», «Ver meses anteriores», orden, borrar), Progreso (12 barras, peso máximo por ejercicio), Récords (solo series hechas, sin calentamiento ni estiramientos), Cuerpo (últimas medidas, variaciones, libras, vacío, registros raros), Logros y Retos (del mes, con amigos, no se premian dos veces, el agua no se mezcla con los entrenos), datos desordenados (Historial sin comidas, agua ni ayunos), todas las subpestañas y botones en es/en/pt.
+- ERROR REAL 1 (arreglado): medidas fuera de orden (copia unida de dos teléfonos, importada o de la nube) hacían que «Peso» actual, «Últimas medidas», el peso para cálculos y el IMC tomaran la más vieja (79 kg en vez de 78,4). Reproducido. `sanearDatos` (carga, importar y nube) ahora ordena las medidas por fecha.
+- ERROR REAL 2 (arreglado): un entreno al que le falta la hora de inicio o la de fin (copia vieja o editada) enseñaba «NaN min» y «undefined NaN» en Historial. Reproducido. `sanearDatos` lo completa con la otra hora.
+- ERROR REAL 3 (arreglado): Historial › Récords enseñaba «0 reps» para un ejercicio sin ninguna serie hecha. Ahora no sale.
+- Falsos positivos de mi prueba (arreglada la prueba): «Registrar medidas» y «Peso corporal» son portugués correcto, febrero (no marzo) a tres meses de noviembre, y el estado de «Ver todos» se conserva entre casos.
+- Siguiente ronda: Ajustes, copia de seguridad, importar/exportar, nube e idiomas.
