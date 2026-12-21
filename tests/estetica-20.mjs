@@ -261,9 +261,25 @@ ok('Mascotas: con 70 registros aparece Bao el Pionero', /bao-el-pionero/.test(ev
   ev(`closeAllLayers(); for(let g=0;MODALS.length&&g<9;g++) closeModal(); window.isPremium=window.__prem`); a.avanzar(200);
   ok('Mascota: el giroscopio está apagado', ev('MASC_GIRO') === false);
   ev(`A.t1Abrir()`); a.avanzar(300); { const v1 = vista() + ev(`document.getElementById('layers')?document.getElementById('layers').innerHTML:''`); ok('Temporada 1: se abre a pantalla completa y se marca como vista', /Temporada 1/.test(v1) && ev('S.settings.t1Visto') === 1); }
-  ev(`closeAllLayers()`); a.avanzar(200);
+  ev(`closeAllLayers()`); a.avanzar(500);
   ev(`A.appGuia()`); a.avanzar(300); ok('Guía de la app: se abre por pasos', ev(`LAYERS.length&&LAYERS[LAYERS.length-1].t`) === 'appguia'); ev(`A.appGuiaPaso(1)`); a.avanzar(200); ok('Guía: avanza de paso', ev(`LAYERS[LAYERS.length-1].p.i`) === 1);
   ev(`closeAllLayers()`); a.avanzar(200);
+  // batería 4: abrir algo justo después de cerrar otra cosa no se lo lleva el «atrás» tardío
+  ev(`A.t1Abrir()`); a.avanzar(300); ev(`A.appGuia()`); a.avanzar(800);
+  ok('Batería 4: la guía desde la Temporada 1 sustituye la pantalla y se queda abierta', ev(`LAYERS.map(l=>l.t).join(',')`) === 'appguia');
+  ev(`closeAllLayers()`); a.avanzar(300); ev(`openLayer('consultaQ',{id:'iconoApp',p:{}})`); a.avanzar(200); ev(`A.appGuia()`); a.avanzar(800);
+  ok('Batería 4: la guía desde Ajustes se abre encima (atrás vuelve a donde estabas)', ev(`LAYERS.map(l=>l.t).join(',')`) === 'consultaQ,appguia');
+  ev(`closeAllLayers()`); a.avanzar(300);
+  ev(`openModal('<div class="modal" id="icoAvisoM">x</div>'); A.iconoInfo()`); a.avanzar(800);
+  ok('Batería 4: «Más información» abre la biblioteca y se queda', ev(`MODALS.length`) === 0 && ev(`LAYERS.length&&LAYERS[LAYERS.length-1].t`) === 'consultaQ');
+  ev(`closeAllLayers()`); a.avanzar(300);
+  { const css = ev(`[...document.styleSheets].map(x=>{ try{ return [...x.cssRules].map(r=>r.cssText).join(' ') }catch(e){ return '' } }).join(' ')`);
+    ok('Batería 4: las ventanitas dejan el hueco de la barra de Android', /\.scrim\s*>\s*\.modal\s*\{[^}]*margin-bottom:\s*calc\(10px \+ var\(--safe-b\)\)/.test(css) && /\.scrim\.center\s*\{[^}]*var\(--safe-b\)/.test(css)); }
+  ev(`window.__ic2=[]; window.PF_icono=n=>{ __ic2.push(n); return Promise.resolve({ok:true}); }; window.__prem2=window.isPremium; window.isPremium=()=>true; S.settings.iconoSel={c:'pro',l:'es'}; A.setLang('en')`); a.avanzar(300);
+  ok('Batería 4: al cambiar el idioma pregunta si se cambia el icono', /icoLangM/.test(ev(`document.getElementById('modals').innerHTML`)));
+  ev(`A.iconoIdiomaSi()`); await new Promise(r => setImmediate(r)); a.avanzar(300);
+  ok('Batería 4: «Cambiar» pone el icono en el idioma nuevo', ev(`__ic2[__ic2.length-1]`) === 'pro_en' && ev(`S.settings.iconoSel.l`) === 'en', ev(`JSON.stringify(__ic2)`));
+  ev(`for(let g=0;MODALS.length&&g<9;g++) closeModal(); A.setLang('es'); for(let g=0;MODALS.length&&g<9;g++) closeModal(); S.settings.iconoSel=null; window.isPremium=window.__prem2; delete window.PF_icono`); a.avanzar(300);
   { const r = J(`(()=>{ const p=S.profile, b=JSON.stringify(p); p.age=65; delete p.impactoSuave; const r=[profileBlocks('jumping_jacks')]; p.impactoSuave=true; r.push(profileBlocks('jumping_jacks'), profileBlocks('burpees')); for (const k in p) delete p[k]; Object.assign(p,JSON.parse(b)); return r; })()`);
     ok('Impacto suave 60+: bloqueado sin aceptarlo; aceptado deja los suaves y sigue bloqueando el resto', r[0] === true && r[1] === false && r[2] === true, JSON.stringify(r)); }
   { const r = J(`(()=>{ const pi=window.isPremium, ck=v3Checkin; window.isPremium=()=>true; v3Checkin=()=>({sleep:0,energy:1}); const base={base:55,m7:50,n7:7,nb:20,at:Date.now(),lb:4,lsd:0.3};

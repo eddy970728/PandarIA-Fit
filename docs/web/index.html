@@ -335,7 +335,8 @@ html:not(.native-ios) #pfSalen .layer.sale{animation:pfLayOutA .22s cubic-bezier
 @keyframes slin{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:fd .15s}
-.scrim.center{align-items:center;padding:20px}
+.scrim.center{align-items:center;padding:calc(20px + var(--safe-t)) 20px calc(20px + var(--safe-b))}
+.scrim>.modal{margin-bottom:calc(10px + var(--safe-b))} .scrim.center>.modal{margin-bottom:0}  /* batería 4: los 3 botones de Android tapaban sus botones */
 @keyframes fd{from{opacity:0}}
 @keyframes pfUp{from{transform:translateY(100%)}to{transform:none}}
 .sheet{width:100%;max-width:560px;background:var(--bg2);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + var(--safe-b));animation:pfUp .42s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow-y:auto;transition:transform .3s cubic-bezier(.32,.72,0,1)}
@@ -6506,6 +6507,10 @@ function pushNav(){ try{ history.pushState({p:LAYERS.length+MODALS.length},''); 
 // cierra lo que sobra hasta esa profundidad. Antes se contaban los «atrás» propios con un temporizador de 1,5 s: si el aviso
 // del navegador llegaba tarde (por ejemplo durante una animación), se cerraba una pantalla de más y acababas en Rutinas.
 function progBack(){ try{ history.back(); }catch(e){} }
+// 2.0 (batería 4): cerrar una ventana o capa hace un «atrás» que llega un momento después; si en ese momento ya se abrió
+// otra pantalla, ese «atrás» se la llevaba (la guía de la app y «Más información» se abrían y se cerraban solas).
+// trasAtras(fn) abre lo nuevo cuando ese «atrás» ya llegó (o a los 450 ms si no llega).
+function trasAtras(fn){ let hecho=false; const ir=()=>{ if (hecho) return; hecho=true; window.removeEventListener('popstate',al); try{ fn(); }catch(e){ console.error(e); } }; const al=()=>setTimeout(ir,0); window.addEventListener('popstate',al); setTimeout(ir,450); }
 function openLayer(t,p){
   // 1.14: el entreno es una sola pantalla. Si ya está abierta (por ejemplo, al tocar la actividad en vivo o la notificación),
   // se vuelve a ella en lugar de abrir otra encima: dos copias dejaban, al descartar, una pantalla «No hay entreno en curso».
@@ -6671,7 +6676,8 @@ function render(){
   const firma=TAB+'|'+h.replace(/"c\d+"/g,'"c"'); if (v._firma!==firma || !v.innerHTML){ v._firma=firma; v.innerHTML=h; }
   if (render.keep) v.scrollTop=st; render.keep=false;
   renderNav(); renderMini(); startAnims(); nutVentanasAlDia();
-  try{ if (TAB==='agua') mascMontar(); mascRevisar(); iconoRevisar(); t1Revisar(); }catch(e){ console.error(e); }
+  try{ if (TAB==='agua') mascMontar(); mascRevisar(); }catch(e){ console.error(e); }
+  try{ iconoRevisar(); }catch(e){ console.error(e); } try{ t1Revisar(); }catch(e){ console.error(e); }   // batería 4: un fallo de uno no salta los demás
   const ms=Math.round(performance.now()-t0); PF_PERF.ult=ms; PF_PERF.n++; if (PF_PERF.n>1) PF_PERF.max=Math.max(PF_PERF.max,ms);
 }
 function renderNav(){
@@ -8561,7 +8567,7 @@ function contactoCorreo(sel, msg){
   return {asunto, cuerpo, url:`mailto:${CONTACTO_MAIL}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`};
 }
 A.contacto=v=>{ if (S.contactoDia===dayKey()) return toast(tx('Ya enviaste una sugerencia hoy. Mañana puedes enviar otra.','You already sent a suggestion today. You can send another tomorrow.'));
-  closeModal(); openLayer('contacto',{sel:v&&CONTACTO_AP.some(([k])=>k===v)?[v]:[],msg:''}); };
+  const habia=MODALS.length; closeModal(); const ab=()=>openLayer('contacto',{sel:v&&CONTACTO_AP.some(([k])=>k===v)?[v]:[],msg:''}); if (habia) trasAtras(ab); else ab(); };
 SCREENS.contacto = p => {
   const todos=p.sel.length===CONTACTO_AP.length;
   let b=`<p class="sm mut" style="margin:0 4px 14px;line-height:1.5">${tx('Cuéntale al creador qué mejorarías. Se abrirá tu app de correo con el mensaje listo; lo puedes revisar antes de enviarlo. Puedes enviar una sugerencia al día.','Tell the creator what you would improve. Your email app will open with the message ready; you can check it before sending. You can send one suggestion a day.')}</p>
@@ -11160,7 +11166,7 @@ const iconoNombre=n=>{ const c=(n||'basico').split('_')[0];
 // Android: el icono cambia al salir de la app y algunos lanzadores quitan el acceso de la pantalla de inicio
 A.iconoAvisoAndroid=n=>{ if (document.getElementById('icoAvisoM')) return;
   openModal(`<div class="modal" id="icoAvisoM" style="text-align:center"><img src="img/iconos/${n}.webp" alt="" width="72" height="72" style="border-radius:16px;margin:0 auto 10px;display:block"><h3>${tx('Icono cambiado','Icon changed',{pt:'Ícone alterado'})}</h3><p class="sm mut" style="line-height:1.45;margin:0 0 14px">${tx(`El icono cambiará a «${iconoNombre(n)}» al salir de la app. Según tu teléfono, puede que tengas que volver a poner la app en la pantalla de inicio.`,`The icon will change to “${iconoNombre(n)}” when you leave the app. Depending on your phone, you may need to add the app to your home screen again.`,{pt:`O ícone vai mudar para «${iconoNombre(n)}» ao sair do app. Dependendo do seu celular, talvez você precise colocar o app de novo na tela inicial.`})}</p><div class="row" style="gap:8px"><button class="btn grow" data-a="closeModal">${tx('Entiendo','Got it',{pt:'Entendi'})}</button><button class="btn pri grow" data-a="iconoInfo">${tx('Más información','More info',{pt:'Mais informações'})}</button></div></div>`); };
-A.iconoInfo=()=>{ for (let g=0; MODALS.length&&g<20; g++) closeModal(); A.cqAbrir('iconoApp'); };
+A.iconoInfo=()=>{ const habia=MODALS.length; for (let g=0; MODALS.length&&g<20; g++) closeModal(); if (habia) trasAtras(()=>A.cqAbrir('iconoApp')); else A.cqAbrir('iconoApp'); };
 // ventanita «exclusivo de Premium» (iconos y mascotas): una sola, OK o «Ver Premium»
 A.premSolo=txt=>{ if (document.getElementById('premSoloM')) return;
   openModal(`<div class="modal" id="premSoloM" style="text-align:center"><h3>${tx('Exclusivo de Premium','Premium only',{pt:'Exclusivo do Premium'})}</h3><p class="sm mut" style="line-height:1.45;margin:0 0 14px">${txt}</p><div class="row" style="gap:8px"><button class="btn grow" data-a="closeModal">OK</button><button class="btn pri grow" data-a="mascVerPrem">${tx('Ver Premium','See Premium',{pt:'Ver Premium'})}</button></div></div>`); };
@@ -12868,7 +12874,7 @@ SCREENS.consultaSec=p=>{ const S0=CQ_SECS.find(x=>x.id===p.s)||CQ_SECS[0];
 A.cqAbrir=id=>{ const q=CQ.find(x=>x.id===id); if (!q) return; const p={}; if (q.p){ const o=CQ_PARAMS[q.p].ops(); p[q.p]=o.length?o[0][0]:''; } openLayer('consultaQ',{id,p}); };
 A.cqParam=v=>{ const t=LAYERS[LAYERS.length-1]; if (!t) return; const q=CQ.find(x=>x.id===t.p.id); t.p.p[q.p]=v; refreshTop(); };
 A.cqPay=()=>{ if (window.pfPay) pfPay('consulta'); };
-A.cqAccion=v=>{ const [a,x]=v.split('|'); if (a==='cqPay') return A.cqPay(); closeAllLayers(); if (a==='tab') A.tab(x); else if (a==='hseg'){ HSEG=x; A.tab('historial'); } else if (typeof A[a]==='function') A[a](x||undefined); };
+A.cqAccion=v=>{ const [a,x]=v.split('|'); if (a==='cqPay') return A.cqPay(); const habia=LAYERS.length; closeAllLayers(); if (a==='tab') A.tab(x); else if (a==='hseg'){ HSEG=x; A.tab('historial'); } else if (typeof A[a]==='function'){ const f=()=>A[a](x||undefined); if (habia) trasAtras(f); else f(); } };  // batería 4: lo que abre otra pantalla espera al «atrás»
 SCREENS.consultaQ=p=>{ const q=CQ.find(x=>x.id===p.id); if (!q) return lhdr('')+'';
   let R; try{ R=q.f(p.p||{})||{}; }catch(e){ R={corta:tx('PandarIA no pudo analizar esta pregunta con tus datos todavía.','PandarIA could not analyse this question with your data yet.'),caso:[],exp:[],ej:[],hacer:[]}; }
   const kbId=R.kb!==undefined?R.kb:q.kb;
@@ -14094,8 +14100,11 @@ function t1Existente(){ const d=mascS().desde, n=nut()||{};
     ||Object.keys(n.waterLog||{}).some(k=>k<dayKey(d))||Object.keys(n.diario||{}).some(k=>k<dayKey(d)); }
 let T1_T=0;
 function t1Revisar(){ if (T1_T||S.settings.t1Visto||!S.settings.onboarded||/jsdom/i.test(navigator.userAgent||'')) return;
-  T1_T=setTimeout(()=>{ T1_T=0; if (S.settings.t1Visto||LAYERS.length||MODALS.length||document.hidden||S.active) return;
-    if (!t1Existente()){ S.settings.t1Visto=1; save(); return; } A.t1Abrir(); },2500); }
+  // batería 4: si en ese momento hay algo abierto (check-in, avisos, un entreno) o la app está en segundo plano, vuelve a
+  // mirar cada 3 s en lugar de esperar a otro dibujado; el motivo queda en S.settings.t1Diag para el diagnóstico
+  T1_T=setTimeout(function mira(){ T1_T=0; if (S.settings.t1Visto) return;
+    if (LAYERS.length||MODALS.length||document.hidden||S.active){ S.settings.t1Diag='espera'; T1_T=setTimeout(mira,3000); return; }
+    if (!t1Existente()){ S.settings.t1Visto=1; S.settings.t1Diag='sin datos previos'; save(); return; } S.settings.t1Diag='abierta'; A.t1Abrir(); },2500); }
 A.t1Abrir=()=>{ S.settings.t1Visto=1; save(); openLayer('temporada1',{i:0}); };
 SCREENS.temporada1=p=>{ const it=t1Items(), n=it.length+2, i=Math.max(0,Math.min(n-1,p.i||0));
   let cuerpo;
@@ -14118,7 +14127,7 @@ const APPGUIA=[
   ['historial','history',['Más › Historial','More › History','Mais › Histórico'],['Tu calendario de entrenos, el progreso, tu cuerpo y medidas, los logros y los retos, incluidas las mascotas por reto.','Your workout calendar, progress, body and measurements, achievements and challenges, including challenge mascots.','Seu calendário de treinos, o progresso, seu corpo e medidas, as conquistas e os desafios, incluindo os mascotes por desafio.']],
   ['ajustes','settings',['Más › Ajustes','More › Settings','Mais › Ajustes'],['Tu perfil y objetivos, Salud o Health Connect, la copia en la nube, el idioma y el icono de la app.','Your profile and goals, Health or Health Connect, cloud backup, language and the app icon.','Seu perfil e objetivos, Saúde ou Health Connect, o backup na nuvem, o idioma e o ícone do app.']],
   ['','book',['Pregunta a PandarIA','Ask PandarIA','Pergunte à PandarIA'],['Toca el panda para ver preguntas que puedes hacer y las sugerencias que PandarIA te prepara con tus datos.','Tap the panda to see questions you can ask and the tips PandarIA prepares from your data.','Toque no panda para ver perguntas que você pode fazer e as sugestões que a PandarIA prepara com seus dados.']]];
-A.appGuia=()=>{ closeAllLayers(); openLayer('appguia',{i:0}); };
+A.appGuia=()=>{ const t=LAYERS[LAYERS.length-1]; if (t&&t.t==='temporada1') replaceLayer('appguia',{i:0}); else openLayer('appguia',{i:0}); };  // batería 4: sin cerrar antes (el «atrás» tardío se llevaba la guía)
 SCREENS.appguia=p=>{ const n=APPGUIA.length, i=Math.max(0,Math.min(n-1,p.i||0)), [tab,ic,nm,d]=APPGUIA[i], L=x=>tx(x[0],x[1],{pt:x[2]});
   return `<div class="t1"><button class="t1x" data-a="t1Cerrar" aria-label="${tx('Cerrar','Close',{pt:'Fechar'})}">${I('x',20)}</button><div class="t1c"><div class="t1ic">${I(ic,34)}</div><div class="t1k">${tx(`GUÍA · ${i+1} DE ${n}`,`GUIDE · ${i+1} OF ${n}`,{pt:`GUIA · ${i+1} DE ${n}`})}</div><h2 class="t1h">${esc(L(nm))}</h2><p class="t1p">${esc(L(d))}</p>${tab?`<button class="btn sm" style="margin-top:14px" data-a="appGuiaIr" data-v="${tab}">${tx('Llévame ahí','Take me there',{pt:'Me leve lá'})}</button>`:''}</div>
     <div class="t1dots">${APPGUIA.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('')}</div>
@@ -14948,7 +14957,14 @@ A.premigOpen=()=>{ const L=premigList(); if(!L.length) return; const p=L[L.lengt
     {icon:'history',label:'Volver a esos datos',desc:`Copia guardada ${p.date?fmtDate(p.date):''} al actualizar la app. Reemplaza tus datos actuales.`,fn:()=>confirmBox({title:'¿Volver a los datos anteriores?',text:'Perderás lo que hayas registrado después de actualizar. Te recomendamos exportar una copia antes.',danger:true,okText:tx('Volver a esos datos','Go back to that data',{pt:'Voltar a esses dados'}),noText:tx('Cancelar','Cancel',{pt:'Cancelar'}),ok:()=>{ try{ const d=JSON.parse(localStorage.getItem(premigKey(p.v))); migrateData(d,null); S=Object.assign(DEF(),d); S.settings=Object.assign(DEF().settings,d.settings||{}); loadExercises(S.customEx); applyTheme(); save(true); render(); toast('Datos anteriores recuperados'); }catch(e){ toast('No se pudo leer la copia'); } }})},
     {icon:'trash',label:'Borrar esta copia',desc:`Libera espacio. Se borra sola a los ${PREMIG_DAYS} días.`,fn:()=>{ try{ localStorage.removeItem(premigKey(p.v)); localStorage.removeItem(premigKey(p.v)+'-fecha'); }catch(e){} render(); toast('Copia borrada'); }}
   ]); };
-A.setLang=v=>{ S.settings.lang=v; save(); applyLang(); render.keep=true; render(); avisoBeta(v); };
+A.setLang=v=>{ S.settings.lang=v; save(); applyLang(); render.keep=true; render(); avisoBeta(v); iconoIdiomaPreguntar(); };
+// 2.0 (batería 4): al cambiar el idioma, si el icono elegido tiene idioma (PROfesional, Fundador…), se pregunta enseguida si
+// se cambia al nuevo (antes solo había una fila escondida en Ajustes › Pantalla que nadie encontraba)
+function iconoIdiomaPreguntar(){ const sel=S.settings.iconoSel; if (typeof window.PF_icono!=='function'||!sel||!iconoPermitido(sel.c)||sel.l===LANG()||document.getElementById('icoLangM')) return;
+  const nom={es:'Español',en:'English',pt:'Português'}[LANG()]||LANG();
+  openModal(`<div class="modal" id="icoLangM"><h3>${tx('¿Cambiar el icono a '+nom+'?','Change the icon to '+nom+'?',{pt:'Mudar o ícone para '+nom+'?'})}</h3><p class="sm mut" style="line-height:1.45;margin:0 0 14px">${tx('Tu icono de la app está en otro idioma. Puedes ponerlo en el nuevo ahora o más tarde en Ajustes › Pantalla.','Your app icon is in another language. You can switch it now or later in Settings › Display.',{pt:'Seu ícone do app está em outro idioma. Você pode mudar agora ou depois em Ajustes › Tela.'})}</p>
+    <div class="row" style="gap:8px"><button class="btn grow" data-a="closeModal">${tx('Ahora no','Not now',{pt:'Agora não'})}</button><button class="btn pri grow" data-a="iconoIdiomaSi">${tx('Cambiar','Change',{pt:'Mudar'})}</button></div></div>`); }
+A.iconoIdiomaSi=()=>{ closeModal(); A.iconoIdioma(); };
 
 /* ================= Sonidos y animaciones ================= */
 const FX_ON  = () => !!(typeof S!=='undefined'&&S&&S.settings&&S.settings.uiSound!==false);
