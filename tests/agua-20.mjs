@@ -161,6 +161,19 @@ for (const [nom, c] of [['recipiente nulo', `n.vasos=[null,{n:'Taza',ml:'250'}]`
   }
 }
 ev(`S.settings.lang='es'`);
+// ---------- Ronda 21: rachas largas, onzas en la gráfica de 14 días y «añadir con otra hora» de madrugada ----------
+base(); limpiar(); vaciar();
+ev('(()=>{ const n=nut(); for (let i=0;i<200;i++) n.water[diaMenos(i)]=4000; for (let i=201;i<450;i++) n.water[diaMenos(i)]=4000; save(true); })()');
+ok('racha actual de 200 días (sin tope de 120)', ev('wRachas().act') === 200, ev('wRachas().act'));
+ok('la mejor racha mira todo lo registrado', ev('wRachas().mej') === 249, ev('wRachas().mej'));
+vaciar(); ok('sin registros, racha 0', ev('wRachas().act') === 0 && ev('wRachas().mej') === 0);
+ev(`S.settings.uAgua='oz'; A.water(1000); A.aguaStats()`); a.avanzar(300);
+const toz = a.texto(); ok('con onzas, la gráfica de 14 días va en oz', /Últimos 14 días \(oz\)/.test(toz) && !/Últimos 14 días \(litros\)/.test(toz));
+limpiar(); ev(`S.settings.uAgua='ml'`); vaciar();
+a.avanzar(Math.max(0, ev('new Date().setHours(24,30,0,0)-Date.now()')));
+limpiar(); ev('A.wHora()'); a.avanzar(200);
+ok('de madrugada, la hora propuesta es de hoy (00:00)', ev(`document.getElementById('whT').value`) === '00:00', ev(`document.getElementById('whT').value`));
+limpiar();
 const errs = a.errores.filter(e => !DE_JSDOM.test(e));
 ok('sin errores en la consola', !errs.length, errs.slice(0, 3).join(' | '));
 console.log(`PRUEBAS ${n} MAL ${mal}`);

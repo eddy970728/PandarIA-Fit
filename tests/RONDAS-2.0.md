@@ -163,3 +163,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Pruebas en `nutricion-20` (41 × 3); `pruebas.mjs` completo correcto.
 - Sin subir aún (última subida 15:42 UTC, otra sesión; siguiente a partir de las 21:42). Tanda 50777224607 aún en curso.
 - Siguiente ronda: Agua y mascotas.
+
+## Ronda 21 · 21 dic 19:10 UTC (16:10 Montevideo) · Agua y mascotas
+- ERROR REAL (arreglado, uso normal; también en la 1.15): la racha actual y la mejor racha de agua tenían un tope de 120 días (con 200 salía 120).
+- ERROR REAL (arreglado, uso normal; también en la 1.15): con onzas, la gráfica de 14 días seguía en litros y el aviso al sumar desde el widget o el atajo decía «ml».
+- ERROR REAL (arreglado, uso normal; también en la 1.15): entre las 00:00 y la 01:00, «Añadir con otra hora» proponía las 23:xx y decía «La hora no puede ser futura».
+- Pruebas en `agua-20` (104 × 3); `pruebas.mjs` completo correcto (tarda unos 45 min en esta máquina).
+- Sin subir aún (última subida 15:42 UTC; siguiente a partir de las 21:42). Tanda 50777224607 aún en curso.
+- Siguiente ronda: Ayuno.
