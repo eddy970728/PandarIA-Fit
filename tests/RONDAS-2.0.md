@@ -178,3 +178,12 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Simulador de iPhone: llevaba varias tandas sin probar nada («la app se cerró sola» = no enlazaba, por lo que parece ML Kit sin versión arm64 de simulador); ahora compila sin el escáner y deja el error del enlazador en el registro. Comprobar en la próxima tanda.
 - Sin cambios: 18 «navigation» de jsdom, rutinas eliminadas con aviso, «0 workout» (puntos por apartado), «contacto» de usuario-vacio (abre la capa sin datos), un usuario al 60 % de espacio tras 2 años.
 - Siguiente ronda: Ayuno.
+
+## Ronda 23 · 21 dic 20:15 UTC (17:15 Montevideo) · Ayuno
+- `ayuno-20` y `ayuno-datos-20` pasan (también en hora de Madrid).
+- ERROR REAL (arreglado, uso normal; también en la 1.15.1): el recordatorio diario «Hora de empezar tu ayuno» llegaba aunque el ayuno no se recomiende por el perfil (menor de 18, IMC bajo, embarazo, TCA) o con el plan 5:2; y el widget ofrecía «Empezar» a quien tiene el ayuno vetado.
+- ERROR REAL (arreglado, solo los dos días del cambio de hora; también en la 1.15.1): el horario fijo «20:00» proponía las 19:00 o las 21:00, y «Ayer 20:00» podía ser hoy.
+- ERROR REAL (arreglado; también en la 1.15.1): a mano se podía añadir un ayuno de 5 minutos, que cortaba la racha.
+- ERROR REAL (arreglado, poco frecuente; también en la 1.15.1): «Deshacer» al borrar un ayuno quitaba uno guardado después.
+- Test nuevo: `tests/ayuno-23.mjs` (enganchado en `pruebas.mjs`).
+- Siguiente ronda: Historial.
