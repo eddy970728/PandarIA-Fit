@@ -11074,11 +11074,14 @@ A.gastoPedir=()=>{ try{ window.PF_gastoPedir&&window.PF_gastoPedir(); }catch(e){
 function nutDiaHoras(k){
   const ev=[], n=nut();
   MEALS.forEach(([m,ml])=>{ const es=dayItems(k).filter(e=>e.m===m); if (!es.length) return; const t=Math.min(...es.map(e=>+e.t||Infinity)); ev.push({t:isFinite(t)?t:null,ic:'leaf',col:'var(--okt)',txt:`${ml} · ${fmtK(Math.round(es.reduce((a,e)=>a+(+e.k||0),0)))}`,a:`data-a="mealWin" data-v="${m}"`}); });
-  wLog(k).forEach(x=>ev.push({t:x.t,ic:'drop',col:'var(--bluet)',txt:`${tx('Agua','Water',{pt:'Água'})} · ${aguaTxt(x.ml)}`,a:''}));
+  wLog(k).forEach(x=>ev.push({t:x.t,ic:'drop',col:'var(--bluet)',ml:+x.ml||0,n:1,a:''}));
   const f=n.fast||{}; (f.history||[]).forEach(x=>{ if (dayKey(x.end)===k) ev.push({t:x.end,ic:'timer',col:'var(--ayut)',txt:tx(`Fin del ayuno · ${fmtNum(Math.round((x.end-x.start)/360000)/10)} h`,`Fast ended · ${fmtNum(Math.round((x.end-x.start)/360000)/10)} h`,{pt:`Fim do jejum · ${fmtNum(Math.round((x.end-x.start)/360000)/10)} h`}),a:'data-a="tab" data-v="ayuno"'}); });
   if (f.active&&dayKey(f.active.start)===k) ev.push({t:f.active.start,ic:'timer',col:'var(--ayut)',txt:tx('Empieza el ayuno','Fast starts',{pt:'Começa o jejum'}),a:'data-a="tab" data-v="ayuno"'});
-  S.sessions.filter(s=>dayKey(s.start||s.end)===k).forEach(s=>ev.push({t:s.start||s.end,ic:'dumbbell',col:'var(--act)',txt:esc(s.name||tx('Entreno','Workout',{pt:'Treino'})),a:''}));
+  S.sessions.filter(s=>dayKey(s.start||s.end)===k).forEach(s=>ev.push({t:s.start||s.end,ic:'dumbbell',col:'var(--act)',txt:esc(histNomCorto(s.routineName||s.name||tx('Entreno','Workout',{pt:'Treino'}))),a:''}));
   ev.sort((a,b)=>(a.t||0)-(b.t||0));
+  // 2.0 (Eddy, 21 dic): los vasos de agua seguidos (sin nada en medio y a menos de 15 min) van en una sola fila
+  for (let i=ev.length-1;i>0;i--){ const a=ev[i-1], b=ev[i]; if (a.ml!=null&&b.ml!=null&&(b.t||0)-(a.t||0)<=15*60000){ a.ml+=b.ml; a.n+=b.n; ev.splice(i,1); } }
+  ev.forEach(e=>{ if (e.ml!=null) e.txt=`${tx('Agua','Water',{pt:'Água'})} · ${aguaTxt(e.ml)}${e.n>1?` (${e.n})`:''}`; });
   // 2.0 (ronda 20): sin recorte; con muchos vasos de agua, el tope de 14 escondía el desayuno
   if (!ev.length) return `<div class="sm mut" style="padding:4px 0">${tx('Anota tu primera comida o un vaso de agua para empezar tu día.','Log your first meal or a glass of water to start your day.',{pt:'Anote sua primeira refeição ou um copo de água para começar o dia.'})}</div>`;
   return `<div class="nhoras">${ev.map(e=>`<${e.a?'button':'div'} class="nh" ${e.a}><span class="xs mut nht">${e.t?hhmm(e.t):'—'}</span><span class="nhp" style="background:${e.col}"></span><span style="color:${e.col}">${I(e.ic,16)}</span><span class="sm grow">${e.txt}</span></${e.a?'button':'div'}>`).join('')}</div>`;
