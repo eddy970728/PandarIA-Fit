@@ -10885,7 +10885,7 @@ function diarioCard(){
   // 2.0 · las comidas son cuadros pequeños (3 arriba y 2 abajo) con sus calorías; un toque abre lo que comiste y el + añade
   h+=`<div class="mgrid">${MEALS.map(([m,ml],ix)=>{ const es=items.filter(e=>e.m===m), mk=Math.round(es.reduce((a,e)=>a+(+e.k||0),0));
     const sub=!es.length?tx('Vacío','Empty',{pt:'Vazio'}):hab?tx(plural(es.length,'alimento','alimentos'),es.length===1?'1 item':es.length+' items'):fmtK(mk);
-    return `<div class="mtile${ix>2?' w3':''}"><button class="mt" data-a="mealWin" data-v="${m}" aria-label="${esc(ml)}: ${esc(sub)}"><b>${ml}</b><span class="xs mut">${sub}</span></button><button class="ma" data-a="dAdd" data-v="${m}" aria-label="Añadir a ${ml}">${I('plus',16)}</button></div>`; }).join('')}</div>`;
+    return `<div class="mtile${ix>2?' w3':''}"><button class="mt" data-a="mealWin" data-v="${m}" aria-label="${esc(trS(ml))}: ${esc(sub)}"><b>${ml}</b><span class="xs mut">${sub}</span></button><button class="ma" data-a="dAdd" data-v="${m}" aria-label="Añadir a ${ml}">${I('plus',16)}</button></div>`; }).join('')}</div>`;
   h+=`<div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn sm grow" data-a="dCopy">${I('copy',16)} Copiar ${isToday?'ayer':'el día anterior'}</button><button class="btn sm grow" data-a="dSaveMeal">${I('pin',16)} Guardar comida</button></div>`;
   let mas='';
   if (!hab && prem() && calcNutrition()){ const days=[...Array(7).keys()].reverse().map(i=>dayKey(new Date(k+'T12:00').getTime()-i*DAY));

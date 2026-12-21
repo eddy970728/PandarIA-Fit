@@ -150,6 +150,9 @@ for (const [lang, q, propios, normal, resto] of [['en', /could not find that foo
   ok(`${lang}: «mis alimentos» vacío traducido`, propios.test(ev(`alList({q:'',tab:'propios'})`)));
   ev(`Object.assign(nut().fast=nut().fast||{}, {screened:true, plan:'5:2', days52:[(new Date().getDay()+1)%7]}); A.tab('ayuno')`); a.avanzar(800);
   ok(`${lang}: tarjeta del 5:2 en día normal traducida`, normal.test(ev(`document.querySelector('#view').textContent`)), ev(`document.querySelector('#view').textContent`).slice(0, 200));
+  limpiar(); ev(`A.tab('nutricion'); window.__mt=(()=>{ const d=document.createElement('div'); d.innerHTML=diarioCard(); return [...d.querySelectorAll('.mt[aria-label]')].map(e=>e.getAttribute('aria-label')).join(' | '); })()`);
+  const et = ev('window.__mt');
+  ok(`${lang}: las comidas se leen en su idioma (lector de pantalla)`, !/Desayuno|Almuerzo|Merienda|Cena/.test(et), et);
   ok(`${lang}: «igual que el ejercicio (sin descanso)» traducido`, resto.test(ev(`trS('Igual que el ejercicio (sin descanso)')`)));
 }
 console.log(`\nPRUEBAS ${n} MAL ${mal}`);
