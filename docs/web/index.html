@@ -12137,7 +12137,7 @@ const mesRango=k=>{ const [y,m]=k.split('-').map(Number); return [new Date(y,m-1
 function retoValor(tipo,d0,d1){
   if (tipo==='entrenos') return S.sessions.filter(s=>s.end>=d0&&s.end<d1).length;
   if (tipo==='minutos') return Math.round(S.sessions.filter(s=>s.end>=d0&&s.end<d1).reduce((a,s)=>a+Math.max(0,(s.end-s.start)/60000),0));
-  if (tipo==='agua'){ let n=0; for (let t=d0; t<Math.min(d1,Date.now()+DAY); t+=DAY){ const k=dayKey(t); if (waterToday(k)>=wGoalDia(k)) n++; } return n; }
+  if (tipo==='agua'){ let n=0; /* días del calendario (a mediodía): sumando 24 h desde medianoche, el mes del cambio de hora contaba un día dos veces */ for (let t=d0+DAY/2; t<d1&&dayKey(t)<=dayKey(); t+=DAY){ const k=dayKey(t); if (waterToday(k)>=wGoalDia(k)) n++; } return n; }
   if (tipo==='ayunos') return ((nut().fast||{}).history||[]).filter(x=>x.ok&&x.end>=d0&&x.end<d1).length;
   if (tipo==='diario') return Object.entries((S.nutri&&S.nutri.diario)||{}).filter(([k,L])=>{ const t=new Date(k+'T12:00').getTime(); return t>=d0&&t<d1&&(L||[]).length>=2; }).length;
   if (tipo==='checkin'){ const ks=new Set(); Object.entries(S.diaLog||{}).forEach(([k,d])=>{ const t=new Date(k+'T12:00').getTime(); if (d&&d.ck&&t>=d0&&t<d1) ks.add(k); }); S.sessions.forEach(x=>{ if (x.checkin&&x.end>=d0&&x.end<d1) ks.add(dayKey(x.end)); }); return ks.size; }

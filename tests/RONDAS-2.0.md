@@ -140,3 +140,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Tanda lanzada: bloque 24, semilla 51, 1095 días (run 50777224607).
 - Pendiente: subir a las tiendas desde las 13:01 UTC y comprobar que `ios-widgets-check` compila.
 - Siguiente ronda: Mi PandarIA y misiones (vuelta a empezar).
+
+## Ronda 18 · 21 dic 12:10 UTC (09:10 Montevideo) · Mi PandarIA y misiones con zona horaria y cambio de hora
+- `mipandaria-20` con `TZ=Europe/Madrid`: 753 pruebas correctas. Sondeo de todos los bucles que suman 24 h.
+- ERROR REAL (arreglado, uso normal; también está en la 1.15 y 1.15.1): el reto de agua del mes (y los retos de agua entre amigos) contaba dos veces el día del cambio de hora de octubre (32 de 31). Ahora recorre días del calendario hasta hoy. Prueba en `historial-datos-20`.
+- Tanda 50777224607 aún en curso; no se lanza otra. `ios-widgets-check` compiló (run 50786442401).
+- Siguiente ronda: Rutinas, editor y entreno en curso.
+

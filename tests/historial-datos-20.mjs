@@ -59,5 +59,10 @@ ev(`S.nutri={goal:'mantener',water:{'2026-03-30':300,'2026-03-29':700,'2026-03-2
 ev('A.tabNav("historial")'); ev('A.hseg("dias")'); a.avanzar(300);
 const t = a.texto();
 ok('30, 29 y 28 de marzo salen una vez', ['30', '29', '28'].every(d => t.split(`, ${d} de marzo`).length === 2), t.slice(-300));
+// Reto de agua del mes del cambio de hora (octubre tiene un día de 25 horas): cada día cuenta una sola vez
+for (let d = 1; d <= 31; d++) ev(`nut().water[dayKey(new Date(2026,9,${d},12).getTime())]=9000`);
+const reto = hoy => ev(`(()=>{ const R=Date.now; Date.now=()=>new Date(2026,9,${hoy},23,30).getTime(); try{ const [d0,d1]=mesRango('2026-10'); return retoValor('agua',d0,d1); } finally{ Date.now=R; } })()`);
+ok('octubre entero: 31 días de agua', reto(31) === 31, reto(31));
+ok('a 26 de octubre: 26 días de agua', reto(26) === 26, reto(26));
 console.log(`PRUEBAS ${n} MAL ${mal}`);
 process.exit(mal ? 1 : 0);
