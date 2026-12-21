@@ -111,6 +111,30 @@ ev('deleteRoutine("r3")');
 ok('borrar una rutina quita sus entrenos y la deja sin rastro', !ev('S.routines.some(r=>r.id==="r3")') && !ev('S.sessions.some(x=>x.routineId==="r3")'));
 
 limpiar();
+// ---------- 7b. Ronda 19: eliminar la rutina con el entreno en curso y deshacer; superseries que se quedan solas; nombre de la copia ----------
+mk('r4'); ev('A.startWorkout("r4")'); hecha('u1', 1, { kg: 60, reps: 8 });
+ev('deleteRoutine("r4")'); ok('eliminar la rutina en curso cierra el entreno', ev('S.active') === null);
+ev(`document.querySelector('.toast.undo button').click()`); a.avanzar(300);
+ok('deshacer devuelve la rutina y el entreno en curso con su serie hecha', ev('S.routines.some(r=>r.id==="r4")') && !!ev('S.active&&S.active.routineId==="r4"') && ev('wkItem("u1").sets[1].done') === true);
+ev('S.active=null; save(true)'); limpiar();
+mk('r5'); ev('(()=>{ const r=findR("r5"); r.items[0].superset="g1"; r.items[1].superset="g1"; })()'); ev('A.editRoutine("r5")'); a.avanzar(300);
+const etiquetas = () => ev(`document.querySelectorAll('#layers .eitem .suptag').length`);
+ok('el editor marca los dos ejercicios de la superserie', etiquetas() === 2, etiquetas());
+ev('(()=>{ edP().draft.items.splice(1,1); refreshTop(); })()'); a.avanzar(200);
+ok('si se borra la pareja, el que queda no dice SUPERSERIE', etiquetas() === 0, etiquetas());
+ev('A.saveEditor()'); a.avanzar(300);
+ok('al guardar no queda una superserie de un solo ejercicio', ev('findR("r5").items.every(i=>!i.superset)'));
+limpiar();
+for (const [lang, suf] of [['es', '(copia)'], ['en', '(copy)'], ['pt', '(cópia)']]) {
+  // en iPhone con Liquid Glass el menú es del sistema: se elige «Duplicar» en el menú simulado
+  ev(`(()=>{ const g=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PFGlass; if (process_glass) g.actions=async o=>({index:o.buttons.findIndex(b=>/Duplicar|Duplicate/.test(b.title||b.label||b.text||''))}); })()`.replace('process_glass', String(process.env.GLASS==='1')));
+  mk('r6'); ev(`S.settings.lang='${lang}'; applyLang&&applyLang(); A.routineMenu("r6")`); a.avanzar(300);
+  ev(`(()=>{ const b=[...document.querySelectorAll('button')].find(b=>/Duplicar|Duplicate/.test(b.textContent)); if (b) b.click(); })()`);
+  for (let k=0;k<4;k++) await new Promise(r=>setImmediate(r)); a.avanzar(600);
+  ok(`${lang}: la copia de una rutina se llama «… ${suf}»`, ev('S.routines[S.routines.length-1].name') === 'Mi rutina ' + suf, ev('S.routines[S.routines.length-1].name'));
+  ev('S.routines.pop(); save(true)'); limpiar();
+}
+ev(`S.settings.lang='es'; applyLang&&applyLang()`);
 
 // ---------- 8. Pantallas en es/en/pt ----------
 const SOLO_ES = /\b(Rutinas?|Entreno|Series?|Descanso|Empezar|Ejercicios?)\b|Terminar rutina/;

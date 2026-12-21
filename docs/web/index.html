@@ -7235,7 +7235,7 @@ A.ignoreSugg=v=>{ const [rid,sid]=v.split('|'); const r=findR(rid); r.sugg=(r.su
 A.editRoutine=id=>{ const r=findR(id); if (!r){ toast(tx('Esa rutina ya no existe','That routine no longer exists',{pt:'Essa rotina não existe mais'})); return; } openEditor(clone(r),false); };
 A.routineMenu=(id,el)=>{ const r=findR(id); if (!r) return; popMenu(r.name,[
   {icon:'edit',label:'Editar rutina',fn:()=>A.editRoutine(id)},
-  {icon:'copy',label:'Duplicar',fn:()=>{ const c=clone(r); c.id=uid(); c.name=r.name+' (copia)'; c.completions=0; c.lastDone=null; c.sugg=[]; c.exCount={}; c.programId=null; c.items.forEach(i=>i.uid=uid()); S.routines.push(c); save(); toast('Rutina duplicada'); render(); }},
+  {icon:'copy',label:'Duplicar',fn:()=>{ const c=clone(r); c.id=uid(); c.name=r.name+tx(' (copia)',' (copy)',{pt:' (cópia)'}); c.completions=0; c.lastDone=null; c.sugg=[]; c.exCount={}; c.programId=null; c.items.forEach(i=>i.uid=uid()); S.routines.push(c); save(); toast('Rutina duplicada'); render(); }},
   {icon:'upload',label:'Compartir con código',fn:()=>A.shareRoutine(id)},
   {icon:'archive',label:'Archivar',fn:()=>archiveRoutine(id)},
   {icon:'trash',label:'Eliminar rutina',danger:true,fn:()=>deleteRoutineAsk(id)}
@@ -7249,10 +7249,10 @@ function deleteRoutineAsk(id){
     okText:'Archivar en su lugar', ok:()=>archiveRoutine(id), noText:'Eliminar de todos modos', no:()=>deleteRoutine(id), danger2:true, cancelar:true});
 }
 function deleteRoutine(id){
-  const R0=S.routines.slice(), S0=S.sessions.slice(), P0=S.plan?clone(S.plan):S.plan; // 1.9.5.4: se puede deshacer (con sus entrenos)
+  const R0=S.routines.slice(), S0=S.sessions.slice(), P0=S.plan?clone(S.plan):S.plan, A0=S.active; // 1.9.5.4: se puede deshacer (con sus entrenos y el entreno en curso)
   S.routines=S.routines.filter(r=>r.id!==id); S.sessions=S.sessions.filter(s=>s.routineId!==id);
   if (S.active&&S.active.routineId===id) S.active=null;
-  save(); closeAllLayers(); toastUndo(tx('Rutina eliminada','Routine deleted',{pt:'Rotina excluída'}),()=>{ S.routines=R0; S.sessions=S0; S.plan=P0; });
+  save(); closeAllLayers(); toastUndo(tx('Rutina eliminada','Routine deleted',{pt:'Rotina excluída'}),()=>{ S.routines=R0; S.sessions=S0; S.plan=P0; if (A0 && !S.active) S.active=A0; });
 }
 
 /* ---------- Editor de rutina ---------- */
@@ -7355,6 +7355,8 @@ A.edMethod=v=>{ const p=edP(), d=p.draft; d.method=METODOS[v]?v:null; const prem
   edDirty(); refreshTop(); };
 function metodoBanner(r){ const m=r&&METODOS[r.method]; if (!m) return '';
   return `<div class="banner"><span class="ic">${I('layers',20)}</span><div class="grow sm"><b>${esc(metName(r.method))}</b> · ${esc(tx(m.g,m.gen))}</div></div>`; }
+// una superserie son ejercicios seguidos: si se borra o se aleja a la pareja, el que queda solo ya no lo es
+const supJunto = (L,i) => { const g=L[i]&&L[i].superset; return !!g && ((L[i-1]&&L[i-1].superset===g) || (L[i+1]&&L[i+1].superset===g)); };
 function openEditor(draft,isNew){ openLayer('editor',{draft,isNew,dirty:isNew?false:false,key:draft.id}); }
 // 1.12: el editor puede no estar arriba (una hoja o un aviso que se cierra con retraso, o el editor ya cerrado): se busca la capa del editor
 function edP(){ for (let i=LAYERS.length-1;i>=0;i--) if (LAYERS[i].t==='editor') return LAYERS[i].p; const t=LAYERS[LAYERS.length-1]; return t?t.p:{draft:{items:[]}}; }
@@ -7369,7 +7371,7 @@ SCREENS.editor = p => {
   b+=metChips;
   b+=`<div class="sec">${tx('Ejercicios','Exercises')} (${r.items.length})</div>`;
   r.items.forEach((it,idx)=>{
-    const ex=getEx(it.exId), sup=!!it.superset;
+    const ex=getEx(it.exId), sup=supJunto(r.items,idx);
     const supNext = sup && r.items[idx+1] && r.items[idx+1].superset===it.superset;
     b+=`<div class="eitem ${sup?'sup':''}">${sup?`<div class="suptag">SUPERSERIE</div>`:''}
       <div class="row"><button data-a="openEx" data-v="${it.exId}">${exIcon(ex)}</button><div class="grow"><div class="b" style="color:var(--bluet)">${esc(ex.n)}</div><button class="xs mut" data-a="edRest" data-v="${it.uid}">${I('timer',12).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} Descanso ${fmtTime(it.rest)}</button></div>
@@ -7409,7 +7411,7 @@ A.edItemMenu=u=>{
   const opts=[
     {icon:'swap',label:'Reemplazar ejercicio',fn:()=>openLayer('picker',{mode:'replace',from:it.exId,q:'',m:'',mine:true,onPick:id=>{ gustoCambio(it.exId,id); it.exId=id; const e=getEx(id); it.sets.forEach(s=>{ if(e.mode==='t'){s.time=s.time||30;} else {s.reps=s.reps||10;} if(e.mode!=='p') s.kg=null; else s.kg=s.kg||estimateKg(id,s.reps||10); }); if(e.mode==='t') it.range=null; edDirty(); }})},
     {icon:'flame',label:'Añadir series de calentamiento',fn:()=>{ if(ex.mode!=='p'){toast('Solo para ejercicios con peso');return;} const w=it.sets.find(s=>s.t!=='c'); const kg=w&&w.kg; [0.5,0.7].reverse().forEach(f=>it.sets.unshift({t:'c',kg:kg?roundTo(kg*f,incFor(ex)):null,reps:f===0.5?10:5})); edDirty(); refreshTop(); }},
-    it.superset?{icon:'link',label:'Quitar de la superserie',fn:()=>{ const g=it.superset; it.superset=null; const left=d.items.filter(x=>x.superset===g); if(left.length<2) left.forEach(x=>x.superset=null); edDirty(); refreshTop(); }}
+    supJunto(d.items,idx)?{icon:'link',label:'Quitar de la superserie',fn:()=>{ const g=it.superset; it.superset=null; const left=d.items.filter(x=>x.superset===g); if(left.length<2) left.forEach(x=>x.superset=null); edDirty(); refreshTop(); }}
       :{icon:'link',label:'Crear superserie con el siguiente',fn:()=>{ const n=d.items[idx+1]; if(!n){toast('Añade otro ejercicio debajo primero');return;} const g=n.superset||uid(); it.superset=g; n.superset=g; edDirty(); refreshTop(); }},
     {icon:'timer',label:'Descansos por serie',fn:()=>sheet('Descansos por serie',restPresetItems(it,()=>{edDirty();refreshTop();}))},
     {icon:'pin',label:it.sticky?'Editar nota fija':'Añadir nota fija',fn:()=>promptBox({title:'Nota fija',text:'Aparecerá siempre en este ejercicio.',value:it.sticky,area:true,ok:v=>{it.sticky=v.trim();edDirty();refreshTop();}})},
@@ -7427,6 +7429,7 @@ A.saveEditor=()=>{
   const p=edP(), d=p.draft;
   d.name=(d.name||'').trim()||'Mi rutina';
   d.items.forEach(it=>{ if (!it.sets || !it.sets.length) it.sets=[{t:'n',reps:10}]; });   // 1.15: los que quedaron sin series en versiones anteriores recuperan una al guardar
+  d.items.forEach((it,i)=>{ if (it.superset && !supJunto(d.items,i)) it.superset=null; });
   if (p.isNew){ S.routines.push(d); }
   else { const i=S.routines.findIndex(r=>r.id===d.id); if(i>=0){ const uids=new Set(d.items.map(x=>x.uid)); d.sugg=(d.sugg||[]).filter(s=>!s.uid||uids.has(s.uid)); S.routines[i]=d; } }
   save(); p.dirty=false; closeLayer();
