@@ -6205,6 +6205,10 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
   const ts=v=>{ if (typeof v==='number'||v==null) return v; if (typeof v==='string'){ if (/^\d+$/.test(v)) return +v; const t=Date.parse(v); return isNaN(t)?v:t; } return v; };
   ['routines','sessions','measures','goals','customEx'].forEach(k=>{ if (!Array.isArray(d[k])) d[k]=[]; });
   d.routines=d.routines.filter(r=>r&&typeof r==='object');
+  // 2.0 (ronda 15): una meta nula, unos logros que no son un objeto o un «nutri» que es un texto (copia dañada o editada a mano) dejaban apartados de Historial sin pintar
+  d.goals=d.goals.filter(g=>g&&typeof g==='object');
+  if ('achievements' in d&&(!d.achievements||typeof d.achievements!=='object'||Array.isArray(d.achievements))) d.achievements={};
+  if ('nutri' in d&&d.nutri!=null&&(typeof d.nutri!=='object'||Array.isArray(d.nutri))) delete d.nutri;
   // 2.0 (ronda 11): una rutina con un ejercicio o una serie nulos (copia dañada, editada a mano o unida) tumbaba la lista de Rutinas con un TypeError: se quitan los huecos;
   // y dos rutinas con el mismo id (copia unida de dos teléfonos) se quedaban peleando por abrir, editar o borrar: la segunda recibe un id nuevo y no se pierde nada
   const rid=new Set();
@@ -6214,6 +6218,7 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
     // 2.0 (ronda 6): un entreno al que le falta la hora de inicio o la de fin (copia vieja o editada) tomaba «NaN min» y «undefined NaN»: se completa con la otra
     if (!Number.isFinite(x.start)&&Number.isFinite(x.end)) x.start=x.end; else if (!Number.isFinite(x.end)&&Number.isFinite(x.start)) x.end=x.start;
     if (!Array.isArray(x.items)) x.items=[];
+    if ('vol' in x){ const v=+num(x.vol); if (Number.isFinite(v)) x.vol=v; else delete x.vol; }
     x.items=x.items.filter(it=>it&&typeof it==='object');
     x.items.forEach(it=>{ it.sets=(Array.isArray(it.sets)?it.sets:[]).filter(z=>z&&typeof z==='object'); it.sets.forEach(z=>{ z.kg=num(z.kg); z.reps=num(z.reps); z.time=num(z.time); }); }); });
   if (d.nutri&&d.nutri.water&&typeof d.nutri.water==='object') Object.keys(d.nutri.water).forEach(k=>{ const v=+num(d.nutri.water[k]); d.nutri.water[k]=Number.isFinite(v)&&v>0?v:0; });
@@ -6236,7 +6241,7 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
     ['comidas','alim','recetas'].forEach(k=>{ if (!(k in N)) return; const L=obj(N[k]); const ids=new Set(); L.forEach((x,i)=>{ { if (x.id==null||x.id===''||ids.has(x.id)) x.id=String(x.id==null||x.id===''?k[0]:x.id)+'-'+(i+1).toString(36)+Math.random().toString(36).slice(2,5); ids.add(x.id); }
       if (k!=='alim') x.items=obj(x.items); }); N[k]=L; });
     if ('fav' in N) N.fav=lista(N.fav).filter(x=>typeof x==='string'&&x); }
-  d.measures=d.measures.filter(m=>m&&typeof m==='object'); d.measures.forEach(m=>{ m.date=ts(m.date); Object.keys(m).forEach(k=>{ if (!['id','date','foto','src','nota','note'].includes(k)) m[k]=num(m[k]); }); });
+  d.measures=d.measures.filter(m=>m&&typeof m==='object'); d.measures.forEach(m=>{ m.date=ts(m.date); Object.keys(m).forEach(k=>{ if (!['id','date','foto','src','nota','note'].includes(k)) m[k]=num(m[k]); }); ['peso','grasa','cintura','pecho','brazo','cadera','muslo'].forEach(k=>{ if (k in m&&!(Number.isFinite(m[k])&&m[k]>0)) delete m[k]; }); });
   // 2.0 (ronda 6): las medidas van de la más vieja a la más nueva; «el peso de ahora» y «la última medida» se toman del final de la lista (una copia unida de dos teléfonos podía dejar la más vieja al final)
   if (d.measures.length>1&&d.measures.some((m,i)=>i&&(+m.date||0)<(+d.measures[i-1].date||0))) d.measures.sort((x,y)=>(+x.date||0)-(+y.date||0));
   if (d.profile&&typeof d.profile==='object'){ ['weight','height','age'].forEach(k=>{ if (k in d.profile) d.profile[k]=num(d.profile[k]); }); if ('injuries' in d.profile&&!Array.isArray(d.profile.injuries)) d.profile.injuries=[]; }
@@ -6413,7 +6418,7 @@ const aguaTxt=ml=>`${fmtNum(aguaN(ml))} ${uA()}`;
 const aguaLTxt=ml=>uA()==='oz'?aguaTxt(ml):`${fmtNum(Math.round((+ml||0)/100)/10)} L`;
 const aguaDe=v=>v===''||v==null||isNaN(v)?null:(uA()==='oz'?Math.round(+v*OZ):Math.round(+v));
 const fmtTime = s => { s=Math.max(0,Math.round(+s||0)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
-const fmtDur = ms => { const m=Math.round(ms/60000); return m>=60?`${Math.floor(m/60)} h ${m%60} min`:`${m} min`; };
+const fmtDur = ms => { const m=Math.round(ms/60000); if (!Number.isFinite(m)) return '—'; return m>=60?`${Math.floor(m/60)} h ${m%60} min`:`${m} min`; };
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const MESES_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const mesN=i=>LANG()==='es'?MESES[i]:new Date(2000,i,1).toLocaleDateString(LOC(),{month:'long'});
@@ -6465,8 +6470,8 @@ const calOff=d=>IDIOMAS[LANG()].dom?d.getDay():(d.getDay()+6)%7;
 const fmtDateY = ts => { const d=new Date(ts); if (d.getFullYear()===new Date().getFullYear()) return fmtDate(ts); return LANG()!=='es'?d.toLocaleDateString(LOC(),{month:'long',day:'numeric',year:'numeric'}):`${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; };
 // 1.13 (auditoría): fecha corta con el mes abreviado («7 dic», «Dec 7»): «7/12» se lee al revés en EE. UU.
 const fmtDiaMes = ts => { try{ return new Date(ts).toLocaleDateString(LOC(),{day:'numeric',month:'short'}).replace(/\.$/,'').replace(/ de /g,' '); }catch(e){ const d=new Date(ts); return d.getDate()+'/'+(d.getMonth()+1); } };
-const fmtDate = ts => { const d=new Date(ts); return LANG()!=='es'?d.toLocaleDateString(LOC(),{month:'long',day:'numeric'}):`${d.getDate()} de ${MESES[d.getMonth()]}`; };
-const fmtDateL = ts => { const d=new Date(ts); return LANG()!=='es'?d.toLocaleDateString(LOC(),{weekday:'long',month:'long',day:'numeric',year:'numeric'}):`${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; };
+const fmtDate = ts => { const d=new Date(ts); if (isNaN(d)) return '—'; return LANG()!=='es'?d.toLocaleDateString(LOC(),{month:'long',day:'numeric'}):`${d.getDate()} de ${MESES[d.getMonth()]}`; };
+const fmtDateL = ts => { const d=new Date(ts); if (isNaN(d)) return '—'; return LANG()!=='es'?d.toLocaleDateString(LOC(),{weekday:'long',month:'long',day:'numeric',year:'numeric'}):`${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; };
 function ago(ts){
   if (!ts) return 'Nunca';
   const d=Math.floor((Date.now()-ts)/DAY);
@@ -8767,8 +8772,8 @@ function histResumen(){
   const meses=todos?[...new Set(lista.map(mesK))]:[], limM=todos?meses[Math.min(meses.length,HIST_MESES)-1]:0;
   const verL=todos?lista.filter(s=>mesK(s)>=limM):lista.slice(0,5), quedan=N-verL.length;
   verL.forEach(s=>{
-    const d=new Date(s.start||s.end); const mk=`${mesN(d.getMonth())} ${d.getFullYear()}`;
-    if (mk!==lastM){ h+=`<div class="xs mut b" style="margin:14px 2px 8px;text-transform:uppercase;letter-spacing:.8px">${mk}</div>`; lastM=mk; }
+    const d=new Date(s.start||s.end); const mk=isNaN(d)?'':`${mesN(d.getMonth())} ${d.getFullYear()}`;
+    if (mk&&mk!==lastM){ h+=`<div class="xs mut b" style="margin:14px 2px 8px;text-transform:uppercase;letter-spacing:.8px">${mk}</div>`; lastM=mk; }
     h+=sessionCard(s);
   });
   if (todos&&quedan>0) h+=`<button class="btn wide sm" style="margin-top:4px" data-a="histMas">${tx(`Ver meses anteriores (quedan ${quedan})`,`See earlier months (${quedan} left)`,{pt:`Ver meses anteriores (faltam ${quedan})`})}</button>`;
@@ -8780,7 +8785,7 @@ A.histMas=()=>{ HIST_MESES+=3; render.keep=true; render(); };
 // cada día todo lo registrado (entrenos, comida, agua, ayunos, peso y check-in), que antes solo se veía en su propia pestaña.
 // Solo lee los datos; no cambia nada guardado.
 var HDIAS=14;
-function histDiaDatos(k){ const n=nut()||{}, d0=new Date(k+'T00:00').getTime(), d1=d0+DAY;
+function histDiaDatos(k){ const n=nut()||{}, d0=new Date(k+'T00:00').getTime(), dm=new Date(d0); dm.setDate(dm.getDate()+1); const d1=dm.getTime(); // el día del cambio de hora no dura 24 h
   const ses=S.sessions.filter(x=>dayKey(x.start||x.end)===k);
   const com=(n.diario||{})[k]||[], kcal=com.length?Math.round((dayTotals(k)||{}).k||0):0;
   const agua=Math.round(waterToday(k)||0);
@@ -8791,10 +8796,10 @@ function histDiaDatos(k){ const n=nut()||{}, d0=new Date(k+'T00:00').getTime(), 
 function histDias(){
   const n=nut()||{}, ts=[...S.sessions.map(x=>x.start||x.end),...Object.keys(n.diario||{}).map(k=>new Date(k+'T12:00').getTime()),...Object.keys(n.water||{}).map(k=>new Date(k+'T12:00').getTime()),
     ...(((n.fast||{}).history)||[]).map(f=>f&&f.end),...(S.measures||[]).map(m=>m&&m.date)].filter(x=>+x>0);
-  const primero=ts.length?Math.min(...ts):Date.now(), totalD=Math.min(3650,Math.floor((Date.now()-primero)/DAY)+1);
+  const primero=ts.length?Math.min(...ts):Date.now(), medio=t=>new Date(t).setHours(12,0,0,0), totalD=Math.min(3650,Math.round((medio(Date.now())-medio(primero))/DAY)+1); // días del calendario: contando horas, de madrugada se perdía el primer día
   let h=`<p class="sm mut" style="margin:0 0 12px;line-height:1.45">${tx('Todo lo que registraste cada día: entrenos, comida, agua, ayunos, peso y check-in.','Everything you logged each day: workouts, food, water, fasts, weight and check-in.',{pt:'Tudo o que você registrou a cada dia: treinos, comida, água, jejuns, peso e check-in.'})}</p>`;
   let vistos=0, dias=0;
-  for (let i=0; i<totalD && dias<HDIAS; i++){ const k=dayKey(Date.now()-i*DAY), D=histDiaDatos(k); vistos=i+1; if (!D.algo) continue; dias++;
+  for (let i=0; i<totalD && dias<HDIAS; i++){ const k=diaMenos(i), D=histDiaDatos(k); vistos=i+1; if (!D.algo) continue; dias++;
     const f=new Date(k+'T12:00').toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'});
     const fila=(ic,t,v)=>`<div class="row" style="gap:10px;padding:7px 0;align-items:flex-start"><span style="color:var(--mut);flex:none">${I(ic,18)}</span><span class="grow" style="min-width:0;overflow-wrap:anywhere">${t}</span><span class="b" style="flex:none">${v}</span></div>`;
     let c='';
@@ -8820,7 +8825,7 @@ A.calDay=ts=>{ const d=new Date(+ts).toDateString(); const s=S.sessions.filter(x
 A.openSession=id=>openLayer('session',{id,key:id});
 SCREENS.session = p => {
   const s=S.sessions.find(x=>x.id===p.id); if(!s) return lhdr('Entreno')+'<div class="empty">No encontrado</div>';
-  let b=`<div style="font-size:22px;font-weight:800">${esc(s.routineName)}</div><div class="mut sm" style="margin:4px 0 14px">${fmtDateL(s.start||s.end)} · ${new Date(s.start).toTimeString().slice(0,5)}</div>
+  let b=`<div style="font-size:22px;font-weight:800">${esc(s.routineName)}</div><div class="mut sm" style="margin:4px 0 14px">${fmtDateL(s.start||s.end)}${Number.isFinite(+new Date(s.start))?' · '+new Date(s.start).toTimeString().slice(0,5):''}</div>
   <div class="stats"><div class="stat"><div class="v">${fmtDur(s.end-s.start)}</div><div class="l">Duración</div></div><div class="stat"><div class="v">${fmtNum(toUnit(s.vol||0))}</div><div class="l">${tx('Volumen','Volume',{pt:'Volume'})} (${S.settings.unit})</div></div>${s.intensity!=null&&INT_LBL[s.intensity]!=null?`<div class="stat"><div class="v">${s.intensity}/10</div><div class="l">${INT_LBL[s.intensity]}</div></div>`:''}</div>`; /* auditoría 2: entrenos sin intensidad (del reloj, de Salud o de copias viejas) no muestran «undefined/10» */
   b+=relojHtml(s);
   s.items.forEach(it=>{ const ex=getEx(it.exId);
@@ -9717,9 +9722,9 @@ const NGOALS={bajar:'Bajar grasa',mantener:'Mantener',ganar:'Ganar músculo'};
 function sanearAyuno(f){
   const num=v=>{ if (typeof v!=='string') return v; const t=v.trim(); if (/^\d+(\.\d+)?$/.test(t)) return +t; const d=Date.parse(t); return isNaN(d)?NaN:d; };
   const hora=v=>Number.isFinite(v)&&v>0, meta=o=>{ if (o.goalH==null) return; const g=+o.goalH; o.goalH=g>0?g:null; };
-  f.history=(Array.isArray(f.history)?f.history:[]).filter(x=>{ if (!x||typeof x!=='object') return false; x.start=num(x.start); x.end=num(x.end); if (!hora(x.start)||!hora(x.end)||x.end<=x.start) return false; meta(x);
+  f.history=(Array.isArray(f.history)?f.history:[]).filter(x=>{ if (!x||typeof x!=='object') return false; x.start=num(x.start); x.end=num(x.end); if (!hora(x.start)||!hora(x.end)||x.end<=x.start) return false; meta(x); if (x.plan!=null&&typeof x.plan!=='string') delete x.plan;
     if (x.s!=null){ if (typeof x.s!=='object') delete x.s; else Object.keys(x.s).forEach(k=>{ const v=+x.s[k]; if (v===1||v===2||v===3) x.s[k]=v; else delete x.s[k]; }); } return true; });
-  if (f.plan===undefined) f.plan='14:10';
+  if (f.plan===undefined||(f.plan!=null&&typeof f.plan!=='string')) f.plan='14:10';
   const a=f.active; if (a&&typeof a==='object'){ a.start=num(a.start); if (!hora(a.start)) f.active=null; else meta(a); } else f.active=null;
   if (!Array.isArray(f.days52)) f.days52=[1,4];
   if (f.motivos!=null&&!Array.isArray(f.motivos)) delete f.motivos;
@@ -12045,7 +12050,7 @@ A.aguaStats=()=>openLayer('aguaStats',{y:new Date().getFullYear(),m:new Date().g
 SCREENS.aguaStats=p=>{ const D=n=>[...Array(n).keys()].map(i=>diaMenos(i+1)), med=L=>{ const v=L.map(wDiaMl).filter(x=>x>0); return v.length?v.reduce((a,b)=>a+b,0)/v.length:0; };
   const d30=D(30), ok30=d30.filter(k=>wDiaMl(k)>0&&wDiaMl(k)>=wGoalDia(k)).length, R=wRachas(), L1=v=>v?aguaLTxt(v):'—';
   const sem=[...Array(7).keys()].reverse().map(i=>waterToday(diaMenos(i)));
-  let b=`<div class="card" style="margin-bottom:10px"><div class="xs mut b" style="letter-spacing:1px;margin-bottom:4px">${tx('ÚLTIMOS 7 DÍAS','LAST 7 DAYS')} (${uA()==='oz'?'oz':'L'})</div>${barChart(sem.map(v=>uA()==='oz'?aguaN(v):Math.round(v/100)/10),[6,5,4,3,2,1,0].map(i=>i===0?tx('Hoy','Today'):DAYS_SHORT[new Date(Date.now()-i*DAY).getDay()]),{fmt:v=>v?v.toLocaleString(NLOC()):''})}</div>
+  let b=`<div class="card" style="margin-bottom:10px"><div class="xs mut b" style="letter-spacing:1px;margin-bottom:4px">${tx('ÚLTIMOS 7 DÍAS','LAST 7 DAYS')} (${uA()==='oz'?'oz':'L'})</div>${barChart(sem.map(v=>uA()==='oz'?aguaN(v):Math.round(v/100)/10),[6,5,4,3,2,1,0].map(i=>i===0?tx('Hoy','Today'):DAYS_SHORT[new Date(diaMenos(i)+'T12:00').getDay()]),{fmt:v=>v?v.toLocaleString(NLOC()):''})}</div>
   <div class="stats"><div class="stat"><div class="v">${L1(med(D(7)))}</div><div class="l">${tx('Media 7 días','7-day average')}</div></div><div class="stat"><div class="v">${L1(med(d30))}</div><div class="l">${tx('Media 30 días','30-day average')}</div></div><div class="stat"><div class="v">${ok30}</div><div class="l">${tx('Metas en 30 días','Goals in 30 days')}</div></div></div>
   <div class="stats" style="margin-top:8px"><div class="stat"><div class="v">${R.act}</div><div class="l">${tx('Racha actual (días)','Current streak (days)')}</div></div><div class="stat"><div class="v">${R.mej}</div><div class="l">${tx('Mejor racha','Best streak')}</div></div></div>`;
   const first=new Date(p.y,p.m,1), st=calOff(first), days=new Date(p.y,p.m+1,0).getDate(), hoy=dayKey();

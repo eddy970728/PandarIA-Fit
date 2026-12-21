@@ -116,3 +116,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERRORES REALES (arreglados, solo con copias dañadas o editadas a mano): horas del ayuno como texto → «Invalid Date»; horas vacías o al revés → «-499429:00 h», «-19 h»; «cómo te sentiste» fuera de rango → «undefined»; horario fijo sin hora → «undefined» / «Invalid Date»; motivos que no son lista → Ayuno sin pintar (TypeError); reloj atrasado → «-50 h». Todo en `sanearAyuno` (lo usan `nut()` y `sanearDatos`).
 - Tanda en curso (run 50713472579, commit 79eb113); no se lanza otra.
 - Siguiente ronda: Historial (datos desordenados en Día a día).
+
+## Ronda 15 · 21 dic 07:00 UTC (04:00 Montevideo) · Historial con datos desordenados y fechas
+- Test nuevo: `tests/historial-datos-20.mjs` (217 pruebas × 3 plataformas, en hora de Madrid, enganchado en `pruebas.mjs`).
+- ERROR REAL 1 (arreglado, uso normal): Historial › Día a día contaba horas y no días del calendario: de madrugada no salía el primer día registrado (ni el botón para verlo), y en la primera hora tras el cambio de hora se saltaba un día entero. Ahora usa `diaMenos` y días del calendario; las etiquetas de la gráfica de agua de 7 días, igual.
+- ERRORES REALES (arreglados, solo con copias dañadas o editadas a mano): metas nulas o `nutri` como texto dejaban apartados de Historial sin pintar; logros nulos tumbaban Logros y Retos; volumen o medidas que no son números → «NaN»; entreno sin ninguna hora → «undefined NaN»; plan de ayuno que no es texto → «[object Object]».
+- Tanda de 1000 en curso (run 50713472579, commit 79eb113, muchos trabajos en cola); no se lanza otra.
+- Siguiente ronda: Ajustes, copia de seguridad, idiomas.
