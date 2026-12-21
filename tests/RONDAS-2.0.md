@@ -110,3 +110,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Todo en `sanearDatos`; pruebas añadidas a `tests/agua-20.mjs` (99 × 3 plataformas).
 - Las subidas android/iOS de las 00:14 UTC (otra sesión) seguían en curso; la tanda 50697380780 fue cancelada por otra sesión.
 - Siguiente ronda: Ayuno (datos desordenados en `fast` e historial).
+
+## Ronda 14 · 21 dic 04:10 UTC (01:10 Montevideo) · Ayuno con datos desordenados
+- Test nuevo: `tests/ayuno-datos-20.mjs` (134 pruebas × 3 plataformas, enganchado en `pruebas.mjs`).
+- ERRORES REALES (arreglados, solo con copias dañadas o editadas a mano): horas del ayuno como texto → «Invalid Date»; horas vacías o al revés → «-499429:00 h», «-19 h»; «cómo te sentiste» fuera de rango → «undefined»; horario fijo sin hora → «undefined» / «Invalid Date»; motivos que no son lista → Ayuno sin pintar (TypeError); reloj atrasado → «-50 h». Todo en `sanearAyuno` (lo usan `nut()` y `sanearDatos`).
+- Tanda en curso (run 50713472579, commit 79eb113); no se lanza otra.
+- Siguiente ronda: Historial (datos desordenados en Día a día).
