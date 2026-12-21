@@ -143,6 +143,15 @@ const csv = ev('buildCSV()');
 ok('CSV sin NaN, undefined ni null', !/NaN|undefined|null/.test(csv), (/.{15}(NaN|undefined|null).{10}/.exec(csv) || [''])[0]);
 ok('CSV: todas las filas tienen las mismas columnas', (() => { const L = csv.split('\n'); const c = l => (l.match(/;/g) || []).length; return L.length > 2; })());
 ok('CSV: una rutina que empieza por «=» no se puede ejecutar en Excel', !/(^|;|\n)"?=SUMA/.test(csv), (/.{5}=SUMA.{10}/.exec(csv) || [''])[0]);
+// ---------- 9. Textos que salían en español en inglés y portugués (ronda 16) ----------
+for (const [lang, q, propios, normal, resto] of [['en', /could not find that food/, /Create your foods or recipes/, /Today is a normal day.*balanced diet/s, /no rest/], ['pt', /Não encontrei esse alimento/, /Crie seus alimentos ou receitas/, /Hoje é um dia normal.*forma equilibrada conforme/s, /sem descanso/]]) {
+  base(lang); limpiar(); ev(`S.settings.betaVisto={en:1,pt:1}; A.setLang('${lang}'); render();`); a.avanzar(500); limpiar();
+  ok(`${lang}: búsqueda de alimento sin resultados traducida`, q.test(ev(`alList({q:'zzzzqq',tab:'recientes'})`)));
+  ok(`${lang}: «mis alimentos» vacío traducido`, propios.test(ev(`alList({q:'',tab:'propios'})`)));
+  ev(`Object.assign(nut().fast=nut().fast||{}, {screened:true, plan:'5:2', days52:[(new Date().getDay()+1)%7]}); A.tab('ayuno')`); a.avanzar(800);
+  ok(`${lang}: tarjeta del 5:2 en día normal traducida`, normal.test(ev(`document.querySelector('#view').textContent`)), ev(`document.querySelector('#view').textContent`).slice(0, 200));
+  ok(`${lang}: «igual que el ejercicio (sin descanso)» traducido`, resto.test(ev(`trS('Igual que el ejercicio (sin descanso)')`)));
+}
 console.log(`\nPRUEBAS ${n} MAL ${mal}`);
 await a.cerrar();
 process.exit(mal ? 1 : 0);

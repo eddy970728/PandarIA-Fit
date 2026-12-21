@@ -123,3 +123,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERRORES REALES (arreglados, solo con copias dañadas o editadas a mano): metas nulas o `nutri` como texto dejaban apartados de Historial sin pintar; logros nulos tumbaban Logros y Retos; volumen o medidas que no son números → «NaN»; entreno sin ninguna hora → «undefined NaN»; plan de ayuno que no es texto → «[object Object]».
 - Tanda de 1000 en curso (run 50713472579, commit 79eb113, muchos trabajos en cola); no se lanza otra.
 - Siguiente ronda: Ajustes, copia de seguridad, idiomas.
+
+## Ronda 16 · 21 dic 09:20 UTC (06:20 Montevideo) · Ajustes, copia de seguridad e idiomas
+- `ajustes-20` (copias, importar/exportar, CSV) e `idiomas-recorrido` pasan; además, recorrido a toques en en/pt con el aviso de texto sin traducir y un barrido de textos sueltos del código.
+- ERROR REAL (arreglado, uso normal; también está en la 1.15): en inglés y portugués salían en español la búsqueda de alimentos sin resultados, «Mis alimentos» vacío, la tarjeta del ayuno 5:2 en día normal, el texto de los recordatorios con notificaciones (web) y, en portugués, «(sin descanso)». Pruebas añadidas a `ajustes-20`.
+- Falsos positivos: nombres propios (canciones, «Dulce de leche», «pão de queijo»).
+- Tanda 50713472579 aún en curso; subida: nada antes de las 13:01 UTC (última, 07:01).
+- Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
