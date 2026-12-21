@@ -7,4 +7,5 @@ Qué probar en la 2.0 (prueba) · batería 3
 6. Al abrir la app sale una vez «Temporada 1 de PandarIA» con las novedades una a una y la guía. También en Ajustes › Acerca de.
 7. Con 60 años o más: Ajustes › Entrenamiento › Impacto suave (60+), con sus dos condiciones.
 8. Variabilidad del pulso (con reloj): el estado del día usa el método nuevo.
+Correcciones de esta compilación: la guía de la app y «Más información» ya no se cierran solas; la Temporada 1 espera a que no haya nada abierto; al cambiar el idioma se ofrece cambiar el icono; en Android las ventanitas ya no quedan bajo la barra de 3 botones.
 Si algo falla, haz una captura y envíala con «Enviar tu opinión».
