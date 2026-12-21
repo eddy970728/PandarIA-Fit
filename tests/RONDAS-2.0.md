@@ -147,3 +147,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Tanda 50777224607 aún en curso; no se lanza otra. `ios-widgets-check` compiló (run 50786442401).
 - Siguiente ronda: Rutinas, editor y entreno en curso.
 
+
+## Ronda 19 · 21 dic 14:55 UTC (11:55 Montevideo) · Rutinas, editor y entreno en curso
+- ERROR REAL (arreglado, uso normal; también en la 1.15): eliminar la rutina que se está entrenando y tocar «Deshacer» devolvía la rutina y el historial, pero el entreno en curso se perdía.
+- ERROR REAL (arreglado, uso normal; también en la 1.15): al borrar o alejar la pareja de una superserie en el editor, el ejercicio solo seguía diciendo «SUPERSERIE» y así se guardaba.
+- ERROR REAL (arreglado, uso normal; también en la 1.15): en inglés y portugués, duplicar una rutina la llamaba «… (copia)».
+- Sin fallos: entreno tras reabrir la app y unidades en libras. Pruebas en `rutinas-20` (54 × 3); `pruebas.mjs` completo correcto.
+- Sin subir aún (última subida 13:01 UTC; siguiente a partir de las 19:01). Tanda 50777224607 aún en curso.
+- Siguiente ronda: Nutrición › Hoy y diario.
