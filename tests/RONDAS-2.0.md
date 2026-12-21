@@ -155,3 +155,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Sin fallos: entreno tras reabrir la app y unidades en libras. Pruebas en `rutinas-20` (54 × 3); `pruebas.mjs` completo correcto.
 - Sin subir aún (última subida 13:01 UTC; siguiente a partir de las 19:01). Tanda 50777224607 aún en curso.
 - Siguiente ronda: Nutrición › Hoy y diario.
+
+## Ronda 20 · 21 dic · Nutrición › Hoy y diario
+- ERROR REAL (arreglado, uso normal; también en la 1.15): con muchos vasos de agua, «El día por horas» (tope de 14) escondía el desayuno.
+- ERROR REAL (arreglado, uso normal; también en la 1.15): «Deshacer» tras quitar un alimento borraba lo anotado después de quitarlo.
+- ERROR REAL (arreglado, uso normal; los avisos de fibra y sodio también en la 1.15): al mirar un día anterior, la ficha de los anillos y la calidad decían «hoy», «súmalo hoy» y «mañana».
+- Pruebas en `nutricion-20` (41 × 3); `pruebas.mjs` completo correcto.
+- Sin subir aún (última subida 15:42 UTC, otra sesión; siguiente a partir de las 21:42). Tanda 50777224607 aún en curso.
+- Siguiente ronda: Agua y mascotas.

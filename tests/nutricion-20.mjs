@@ -125,6 +125,21 @@ for (const lang of ['es', 'en', 'pt']) {
   ok(`${lang}: ${vistos.size} botones de Hoy tocados`, vistos.size > 0);
 }
 ev(`S.settings.lang='es'`);
+// ---------- 10. Ronda 20: día por horas completo, deshacer y días anteriores ----------
+base(); vaciar();
+['desayuno', 'almuerzo', 'cena'].forEach(m => E(hoy, m, 'Plato' + m, 300, 10, 30, 5));
+ev(`(()=>{ const n=nut(), k='${hoy}'; n.waterLog=n.waterLog||{}; n.waterLog[k]=[...Array(16)].map((_,i)=>({ml:200,t:new Date(k+'T12:00').getTime()+i*60000})); })()`);
+const horas = ev(`(()=>{ const d=document.createElement('div'); d.innerHTML=nutDiaHoras('${hoy}'); return [...d.querySelectorAll('.nh')].map(e=>e.textContent).join(' | '); })()`);
+ok('el día por horas no esconde comidas aunque haya muchos vasos', /Desayuno/.test(horas) && /Almuerzo/.test(horas) && /Cena/.test(horas), horas);
+ev('render()'); ev(`dDel(dayItems(dayKey())[0].id)`); E(hoy, 'snack', 'Despues', 50, 1, 1, 1);
+ev(`document.querySelector('.toast.undo .link').click()`);
+const tras = J(`dayItems(dayKey()).map(e=>e.n)`);
+ok('deshacer devuelve lo quitado sin borrar lo anotado después', tras.join() === 'Platodesayuno,Platoalmuerzo,Platocena,Despues', tras.join());
+vaciar(); E(ayer, 'almuerzo', 'Salado', 400, 5, 5, 5); E(ayer, 'cena', 'Salado2', 400, 5, 5, 5);
+ev(`nd().diario['${ayer}'].forEach(e=>e.na=1500); A.tabNav('nutricion'); A.dDay(-1)`);
+const ficha = ev(`(()=>{ const d=document.createElement('div'); d.innerHTML=macroInfoHtml('k')+macroInfoHtml('p')+dietQualityHtml('${ayer}'); return d.textContent; })()`);
+ok('la ficha y la calidad de un día anterior no dicen «hoy» ni «mañana»', !/\bhoy\b|mañana/i.test(ficha), (/.{0,30}(\bhoy\b|mañana).{0,20}/i.exec(ficha) || [''])[0]);
+ev('NUT_DAY=null');
 const errs = a.errores.filter(e => !DE_JSDOM.test(e));
 ok('sin errores en la consola', !errs.length, errs.slice(0, 3).join(' | '));
 console.log(`PRUEBAS ${n} MAL ${mal}`);

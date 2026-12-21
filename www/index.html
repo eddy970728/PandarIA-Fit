@@ -10889,7 +10889,7 @@ function diarioCard(){
     const c=calcNutrition(), cOk=prem()&&c;
     h+=macroAnillos(T,cOk?c:null,Q,verQ);
     const left=cOk?c.kcal-T.k:null;
-    h+=`<div class="xs mut" style="margin-top:8px;line-height:1.4;text-align:center">${verQ?(Q.sumar.length?tx(`Para subir tu calidad: ${Q.sumar.join(', ')}`,`To raise your quality: ${Q.sumar.join(', ')}`,{pt:`Para subir sua qualidade: ${Q.sumar.join(', ')}`}):tx('¡Muy buen día!','Great day!',{pt:'Ótimo dia!'})):cOk?(left>=0?tx(`Te quedan ${fmtK(left)} de ${fmtK(c.kcal)}`,`${fmtK(left)} left of ${fmtK(c.kcal)}`,{pt:`Faltam ${fmtK(left)} de ${fmtK(c.kcal)}`}):tx(`${fmtK(-left)} por encima de tu objetivo de ${fmtK(c.kcal)}`,`${fmtK(-left)} over your ${fmtK(c.kcal)} goal`,{pt:`${fmtK(-left)} acima da sua meta de ${fmtK(c.kcal)}`})):''}${Q&&Q.listo&&!verQ?` · <button class="link xs" data-a="kcalRing">${tx(`Calidad ${Q.v}`,`Quality ${Q.v}`,{pt:`Qualidade ${Q.v}`})}</button>`:''}</div>`;
+    h+=`<div class="xs mut" style="margin-top:8px;line-height:1.4;text-align:center">${verQ?(Q.sumar.length?tx(`Para subir tu calidad: ${Q.sumar.join(', ')}`,`To raise your quality: ${Q.sumar.join(', ')}`,{pt:`Para subir sua qualidade: ${Q.sumar.join(', ')}`}):tx('¡Muy buen día!','Great day!',{pt:'Ótimo dia!'})):cOk?(left>=0&&!isToday?tx(`Quedaron ${fmtK(left)} de ${fmtK(c.kcal)}`,`${fmtK(left)} of ${fmtK(c.kcal)} unused that day`,{pt:`Sobraram ${fmtK(left)} de ${fmtK(c.kcal)}`}):left>=0?tx(`Te quedan ${fmtK(left)} de ${fmtK(c.kcal)}`,`${fmtK(left)} left of ${fmtK(c.kcal)}`,{pt:`Faltam ${fmtK(left)} de ${fmtK(c.kcal)}`}):tx(`${fmtK(-left)} por encima de tu objetivo de ${fmtK(c.kcal)}`,`${fmtK(-left)} over your ${fmtK(c.kcal)} goal`,{pt:`${fmtK(-left)} acima da sua meta de ${fmtK(c.kcal)}`})):''}${Q&&Q.listo&&!verQ?` · <button class="link xs" data-a="kcalRing">${tx(`Calidad ${Q.v}`,`Quality ${Q.v}`,{pt:`Qualidade ${Q.v}`})}</button>`:''}</div>`;
 
     if (prem()){
       if (c){
@@ -10928,22 +10928,22 @@ function macroAnillos(T,c,Q,verQ){
 // 2.0 (batería 3): el anillo de calorías abre su ficha, que ahora incluye la calidad del día (ya no va aparte)
 A.kcalRing=()=>A.macroInfo('k');
 function macroInfoHtml(k){
-  const MM=MACROS().concat([['k',tx('Calorías','Calories',{pt:'Calorias'}),'#3ecf8e','kcal',1]]), M=MM.find(x=>x[0]===k)||MM[0], [,l,col,ck,kc]=M, d=dayKeyOf(), T=dayTotals(d), it=dayItems(d), v=+T[k]||0, U=k==='k'?' kcal':' g';
+  const MM=MACROS().concat([['k',tx('Calorías','Calories',{pt:'Calorias'}),'#3ecf8e','kcal',1]]), M=MM.find(x=>x[0]===k)||MM[0], [,l,col,ck,kc]=M, d=dayKeyOf(), T=dayTotals(d), it=dayItems(d), v=+T[k]||0, U=k==='k'?' kcal':' g', hoy=d===dayKey(); // 2.0 (ronda 20): un día anterior no dice «hoy»
   const c=prem()&&!habitos()?calcNutrition():null, t=c?c[ck]:0;
   const pctK=T.k?Math.round(v*kc/T.k*100):0;
   const top=it.filter(e=>(+e[k]||0)>0).sort((a,b)=>(+b[k]||0)-(+a[k]||0)).slice(0,4);
   const fila=(a,b)=>`<div class="row sm" style="padding:6px 0;border-top:1px solid var(--line)"><span class="grow">${a}</span><b>${b}</b></div>`;
   let h=`<div class="modal"><div class="row" style="gap:10px;margin-bottom:8px"><span style="width:14px;height:14px;border-radius:7px;background:${col};flex:0 0 auto"></span><h3 style="margin:0">${esc(l)}</h3></div>`;
-  h+=fila(tx('Llevas hoy','So far today',{pt:'Até agora hoje'}),`${fmtNum(Math.round(v))}${U}`);
-  if (t){ h+=fila(tx('Tu objetivo','Your goal',{pt:'Seu objetivo'}),`${t}${U}`); h+=fila(v<=t?tx('Te faltan','Still to go',{pt:'Faltam'}):tx('Por encima','Over',{pt:'Acima'}),`${fmtNum(Math.round(Math.abs(t-v)))}${U}`); }
-  if (T.k&&k!=='k') h+=fila(tx('De tus calorías de hoy','Of today\'s calories',{pt:'Das suas calorias de hoje'}),`${pctK} %`);
-  if (top.length) h+=`<div class="xs mut b" style="letter-spacing:1px;margin:12px 0 2px">${tx('LO QUE MÁS APORTA HOY','TOP SOURCES TODAY',{pt:'O QUE MAIS CONTRIBUI HOJE'})}</div>`+top.map(e=>`<div class="row xs" style="padding:4px 0"><span class="grow ell">${esc(e.n)}</span><span>${fmtNum(Math.round(+e[k]||0))}${U}</span></div>`).join('');
+  h+=fila(hoy?tx('Llevas hoy','So far today',{pt:'Até agora hoje'}):tx('Total del día','Day total',{pt:'Total do dia'}),`${fmtNum(Math.round(v))}${U}`);
+  if (t){ h+=fila(tx('Tu objetivo','Your goal',{pt:'Seu objetivo'}),`${t}${U}`); h+=fila(v<=t?(hoy?tx('Te faltan','Still to go',{pt:'Faltam'}):tx('Faltaron','Short by',{pt:'Faltaram'})):tx('Por encima','Over',{pt:'Acima'}),`${fmtNum(Math.round(Math.abs(t-v)))}${U}`); }
+  if (T.k&&k!=='k') h+=fila(hoy?tx('De tus calorías de hoy','Of today\'s calories',{pt:'Das suas calorias de hoje'}):tx('De las calorías del día','Of the day\'s calories',{pt:'Das calorias do dia'}),`${pctK} %`);
+  if (top.length) h+=`<div class="xs mut b" style="letter-spacing:1px;margin:12px 0 2px">${hoy?tx('LO QUE MÁS APORTA HOY','TOP SOURCES TODAY',{pt:'O QUE MAIS CONTRIBUI HOJE'}):tx('LO QUE MÁS APORTÓ','TOP SOURCES',{pt:'O QUE MAIS CONTRIBUIU'})}</div>`+top.map(e=>`<div class="row xs" style="padding:4px 0"><span class="grow ell">${esc(e.n)}</span><span>${fmtNum(Math.round(+e[k]||0))}${U}</span></div>`).join('');
   if (!t && !habitos()) h+=`<div class="xs mut" style="margin-top:10px;line-height:1.4">${prem()?tx('Completa tu perfil para ver tu objetivo.','Complete your profile to see your goal.',{pt:'Complete seu perfil para ver seu objetivo.'}):tx('🔒 Con Premium ves tu objetivo y cuánto te falta.','🔒 With Premium you see your goal and what is left.',{pt:'🔒 Com o Premium você vê seu objetivo e quanto falta.'})}</div>`;
   if (k==='k'&&!habitos()){ // 2.0 (batería 3): la calidad del día dentro de la ficha de calorías
-    h+=`<div class="xs mut b" style="letter-spacing:1px;margin:14px 0 2px">${tx('CALIDAD DE HOY','TODAY\'S QUALITY',{pt:'QUALIDADE DE HOJE'})}</div>`;
+    h+=`<div class="xs mut b" style="letter-spacing:1px;margin:14px 0 2px">${hoy?tx('CALIDAD DE HOY','TODAY\'S QUALITY',{pt:'QUALIDADE DE HOJE'}):tx('CALIDAD DEL DÍA','DIET QUALITY',{pt:'QUALIDADE DO DIA'})}</div>`;
     if (prem()){ const Q=nutCalidad(d);
       h+=Q.listo?`<div class="row" style="align-items:baseline;gap:8px;margin:4px 0"><b style="font-size:22px">${Q.v}</b><span class="xs mut">/ 100</span><span class="grow"></span>${kbLink('dieta.grupos',tx('Cómo se calcula','How it is calculated',{pt:'Como é calculado'}))}</div><div class="xs mut" style="line-height:1.4;margin-bottom:6px">${Q.sumar.length?tx(`Para subirla: ${Q.sumar.join(', ')}`,`To raise it: ${Q.sumar.join(', ')}`,{pt:`Para subir: ${Q.sumar.join(', ')}`}):tx('¡Muy buen día!','Great day!',{pt:'Ótimo dia!'})}</div>`
-        :`<div class="xs mut" style="line-height:1.4;margin:4px 0 6px">${tx('Apunta al menos 2 comidas para ver tu nota de hoy.','Log at least 2 meals to see today\'s score.',{pt:'Anote pelo menos 2 refeições para ver sua nota de hoje.'})}</div>`;
+        :`<div class="xs mut" style="line-height:1.4;margin:4px 0 6px">${hoy?tx('Apunta al menos 2 comidas para ver tu nota de hoy.','Log at least 2 meals to see today\'s score.',{pt:'Anote pelo menos 2 refeições para ver sua nota de hoje.'}):tx('Con menos de 2 comidas anotadas no hay nota para este día.','With fewer than 2 meals logged there is no score for this day.',{pt:'Com menos de 2 refeições anotadas não há nota para este dia.'})}</div>`;
       h+=nutCalidadGrupos(d);
     } else h+=`<button class="btn sm wide" style="margin-top:6px" data-a="dPay">🔒 ${tx('Calidad de lo que comes · Premium','Diet quality · Premium',{pt:'Qualidade da alimentação · Premium'})}</button>`;
   }
@@ -11017,7 +11017,7 @@ function nutCalidadGrupos(k){
   const G=nutGrupos(k), K=kb('dieta.grupos'), isToday=k===dayKey();
   const bar=(v,max,col)=>`<div class="mbar" style="margin-top:4px"><div style="width:${Math.min(100,Math.round(v/Math.max(1,max)*100))}%;background:${col}"></div></div>`;
   const fila=(ic,l,der,cuerpo)=>`<div class="ngr"><div class="row" style="gap:8px"><span class="mut">${I(ic,16)}</span><span class="grow sm">${l}</span><span class="xs mut">${der}</span></div>${cuerpo||''}</div>`;
-  const pres=v=>v>0?`<span style="color:var(--okt)">${I('check',14)} ${tx('Hoy sí','Today, yes',{pt:'Hoje sim'})}</span>`:tx('Súmalo hoy','Add it today',{pt:'Some hoje'});
+  const pres=v=>v>0?`<span style="color:var(--okt)">${I('check',14)} ${isToday?tx('Hoy sí','Today, yes',{pt:'Hoje sim'}):tx('Sí','Yes',{pt:'Sim'})}</span>`:isToday?tx('Súmalo hoy','Add it today',{pt:'Some hoje'}):tx('No','No',{pt:'Não'});
   const wg=waterGoal(), wv=waterToday(k);
   let h=fila('leaf',tx('Verdura','Vegetables',{pt:'Verdura'}),`${fmtNum(Math.round(G.verdura))} ${tx('de','of',{pt:'de'})} ${K.verdura} g`,bar(G.verdura,K.verdura,'var(--ok)'))
    +fila('apple',tx('Fruta','Fruit',{pt:'Fruta'}),`${fmtNum(Math.round(G.fruta))} ${tx('de','of',{pt:'de'})} ${K.fruta} g`,bar(G.fruta,K.fruta,'var(--ok)'))
@@ -11028,8 +11028,8 @@ function nutCalidadGrupos(k){
    +fila('milk',tx('Lácteos o calcio','Dairy or calcium',{pt:'Laticínios ou cálcio'}),pres(G.lacteo))
    +(isToday?fila('drop',tx('Agua','Water',{pt:'Água'}),`${Math.min(100,Math.round(wv/Math.max(1,wg)*100))} %`,bar(wv,wg,'var(--blue)')):'');
   const q=dietQuality(k), av=[];
-  if (G.kt>0&&G.ultra/G.kt>K.ultra) av.push(tx('Hoy buena parte de lo que comiste fueron dulces, snacks o comidas preparadas. Mañana prueba a cambiar alguno por fruta, yogur o frutos secos.','Today a good part of what you ate was sweets, snacks or ready meals. Tomorrow try swapping one for fruit, yoghurt or nuts.',{pt:'Hoje boa parte do que você comeu foram doces, snacks ou comidas prontas. Amanhã tente trocar algum por fruta, iogurte ou castanhas.'}));
-  if (q.na>q.naMax) av.push(tx('Bastante sodio hoy: mañana prueba con menos fiambres, quesos curados, salsas y comidas preparadas.','Quite a lot of sodium today: tomorrow try fewer cold cuts, aged cheeses, sauces and ready meals.'));
+  if (G.kt>0&&G.ultra/G.kt>K.ultra) av.push(isToday?tx('Hoy buena parte de lo que comiste fueron dulces, snacks o comidas preparadas. Mañana prueba a cambiar alguno por fruta, yogur o frutos secos.','Today a good part of what you ate was sweets, snacks or ready meals. Tomorrow try swapping one for fruit, yoghurt or nuts.',{pt:'Hoje boa parte do que você comeu foram doces, snacks ou comidas prontas. Amanhã tente trocar algum por fruta, iogurte ou castanhas.'}):tx('Ese día buena parte de lo que comiste fueron dulces, snacks o comidas preparadas.','That day a good part of what you ate was sweets, snacks or ready meals.',{pt:'Nesse dia boa parte do que você comeu foram doces, snacks ou comidas prontas.'}));
+  if (q.na>q.naMax) av.push(!isToday?tx('Bastante sodio ese día.','Quite a lot of sodium that day.',{pt:'Bastante sódio nesse dia.'}):tx('Bastante sodio hoy: mañana prueba con menos fiambres, quesos curados, salsas y comidas preparadas.','Quite a lot of sodium today: tomorrow try fewer cold cuts, aged cheeses, sauces and ready meals.'));
   return h+av.map(t=>`<div class="xs" style="margin-top:8px;color:var(--bluet);line-height:1.45">${esc(t)}</div>`).join('')
     +`<div class="xs mut" style="margin-top:8px;line-height:1.4">${tx('Metas de la OMS: al menos 400 g de fruta y verdura al día.','WHO targets: at least 400 g of fruit and vegetables a day.',{pt:'Metas da OMS: pelo menos 400 g de frutas e verduras por dia.'})} ${kbLink('dieta.grupos')}</div>`;
 }
@@ -11077,8 +11077,9 @@ function nutDiaHoras(k){
   if (f.active&&dayKey(f.active.start)===k) ev.push({t:f.active.start,ic:'timer',col:'var(--ayut)',txt:tx('Empieza el ayuno','Fast starts',{pt:'Começa o jejum'}),a:'data-a="tab" data-v="ayuno"'});
   S.sessions.filter(s=>dayKey(s.start||s.end)===k).forEach(s=>ev.push({t:s.start||s.end,ic:'dumbbell',col:'var(--act)',txt:esc(s.name||tx('Entreno','Workout',{pt:'Treino'})),a:''}));
   ev.sort((a,b)=>(a.t||0)-(b.t||0));
+  // 2.0 (ronda 20): sin recorte; con muchos vasos de agua, el tope de 14 escondía el desayuno
   if (!ev.length) return `<div class="sm mut" style="padding:4px 0">${tx('Anota tu primera comida o un vaso de agua para empezar tu día.','Log your first meal or a glass of water to start your day.',{pt:'Anote sua primeira refeição ou um copo de água para começar o dia.'})}</div>`;
-  return `<div class="nhoras">${ev.slice(-14).map(e=>`<${e.a?'button':'div'} class="nh" ${e.a}><span class="xs mut nht">${e.t?hhmm(e.t):'—'}</span><span class="nhp" style="background:${e.col}"></span><span style="color:${e.col}">${I(e.ic,16)}</span><span class="sm grow">${e.txt}</span></${e.a?'button':'div'}>`).join('')}</div>`;
+  return `<div class="nhoras">${ev.map(e=>`<${e.a?'button':'div'} class="nh" ${e.a}><span class="xs mut nht">${e.t?hhmm(e.t):'—'}</span><span class="nhp" style="background:${e.col}"></span><span style="color:${e.col}">${I(e.ic,16)}</span><span class="sm grow">${e.txt}</span></${e.a?'button':'div'}>`).join('')}</div>`;
 }
 // --- tendencias de 7 días ---
 function nutTendencias(k){
@@ -11453,8 +11454,8 @@ function dietQualityHtml(k){
   const q=dietQuality(k), isToday=k===dayKey(), late=!isToday||new Date().getHours()>=20;
   const bar=(v,max,col)=>`<div class="mac" style="margin:4px 0 2px"><div class="mbar"><div style="width:${Math.min(100,Math.round(v/Math.max(1,max)*100))}%;background:${col}"></div></div></div>`;
   const tips=[];
-  if (late && q.fib<q.fibMeta*0.6) tips.push(tx('Poca fibra hoy: legumbres, pan o arroz integral, fruta con piel o verduras la suben fácil.','Low fibre today: beans, wholegrain bread or rice, fruit with skin or vegetables raise it easily.'));
-  if (q.na>q.naMax) tips.push(tx('Bastante sodio hoy: mañana prueba con menos fiambres, quesos curados, salsas y comidas preparadas.','Quite a lot of sodium today: tomorrow try fewer cold cuts, aged cheeses, sauces and ready meals.'));
+  if (late && q.fib<q.fibMeta*0.6) tips.push(!isToday?tx('Poca fibra ese día.','Low fibre that day.',{pt:'Pouca fibra nesse dia.'}):tx('Poca fibra hoy: legumbres, pan o arroz integral, fruta con piel o verduras la suben fácil.','Low fibre today: beans, wholegrain bread or rice, fruit with skin or vegetables raise it easily.'));
+  if (q.na>q.naMax) tips.push(!isToday?tx('Bastante sodio ese día.','Quite a lot of sodium that day.',{pt:'Bastante sódio nesse dia.'}):tx('Bastante sodio hoy: mañana prueba con menos fiambres, quesos curados, salsas y comidas preparadas.','Quite a lot of sodium today: tomorrow try fewer cold cuts, aged cheeses, sauces and ready meals.'));
   if (q.meals>=2 && q.okMeals<q.meals && late) tips.push(tx(`Para el músculo ayuda repartir la proteína: unos ${q.per} g en cada comida principal.`,`For muscle it helps to spread protein out: about ${q.per} g in each main meal.`,{pt:`Para o músculo ajuda dividir a proteína: uns ${q.per} g em cada refeição principal.`}));
   return `<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px"><div class="xs mut b" style="letter-spacing:1px;margin-bottom:6px">${tx('CALIDAD DEL DÍA','DIET QUALITY')}</div>
     <div class="row xs"><span class="grow">${tx('Fibra','Fibre')}${kbLink('dieta.fibra','ⓘ')}</span><span>${tx(fmtNum(q.fib)+' de '+q.fibMeta+' g',Math.round(q.fib*10)/10+' of '+q.fibMeta+' g')}${q.fibUnk?tx(' aprox.',' approx.'):''}</span></div>${bar(q.fib,q.fibMeta,'var(--ok)')}
@@ -11484,8 +11485,8 @@ function dEntry(id){ const k=dayKeyOf(); return dayItems(k).find(e=>e.id===id); 
 A.dEdit=id=>{ const e=dEntry(id); if(!e) return; const f=alimGet(e.fid);
   if (!f) return sheet(e.n,[{icon:'trash',label:'Quitar del diario',fn:()=>dDel(id)}]);
   amountModal(f,{edit:id,m:e.m,por:e.por,q:e.q,gr:e.gr}); };
-function dDel(id){ const n=nd(), k=dayKeyOf(), L0=(n.diario[k]||[]).slice(), x=L0.find(e=>e.id===id); n.diario[k]=L0.filter(e=>e.id!==id); if(!n.diario[k].length) delete n.diario[k]; save(); render.keep=true; render(); refreshTopSafe();
-  if (x) toastUndo(tx(`${x.n} quitado`,`${x.n} removed`,{pt:`${trS(x.n)} removido`}),()=>{ n.diario[k]=L0; }); }
+function dDel(id){ const n=nd(), k=dayKeyOf(), L0=(n.diario[k]||[]).slice(), i=L0.findIndex(e=>e.id===id), x=L0[i]; n.diario[k]=L0.filter(e=>e.id!==id); if(!n.diario[k].length) delete n.diario[k]; save(); render.keep=true; render(); refreshTopSafe();
+  if (x) toastUndo(tx(`${x.n} quitado`,`${x.n} removed`,{pt:`${trS(x.n)} removido`}),()=>{ const L=n.diario[k]||[]; if (!L.some(e=>e.id===x.id)) L.splice(Math.min(i,L.length),0,x); n.diario[k]=L; }); } // 2.0 (ronda 20): deshacer no borra lo que anotaste después
 const refreshTopSafe=()=>{ if (LAYERS.length) refreshTop(); };
 
 /* ---------- Buscador de alimentos ---------- */
