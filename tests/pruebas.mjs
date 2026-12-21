@@ -369,7 +369,7 @@ if (fs.existsSync(COPIA07)) {
   comprobar('alimentos: categoría válida', !mal(f => !ALI.cats.includes(f.cat)), mal(f => !ALI.cats.includes(f.cat)));
   comprobar('alimentos: valores por 100 g posibles', !mal(f => ![f.k, f.p, f.c, f.g].every(v => Number.isFinite(v) && v >= 0) || f.k > 902 || f.p + f.c + f.g > 100.5), mal(f => ![f.k, f.p, f.c, f.g].every(v => Number.isFinite(v) && v >= 0) || f.k > 902 || f.p + f.c + f.g > 100.5));
   comprobar('alimentos: porciones con gramos válidos', !mal(f => f.por.some(([l, g]) => !l || !(g > 0) || g > 2000)), mal(f => f.por.some(([l, g]) => !l || !(g > 0) || g > 2000)));
-  comprobar('alimentos: marcas de alérgenos y dieta válidas', !mal(f => /[^LHGMNSPCZAV]/.test(f.fl) || (f.fl.includes('A') && f.fl.includes('V'))), mal(f => /[^LHGMNSPCZAV]/.test(f.fl)));
+  comprobar('alimentos: marcas de alérgenos y dieta válidas', !mal(f => /[^LHGMNSPCOYUXTZAV]/.test(f.fl) || (f.fl.includes('A') && f.fl.includes('V'))), mal(f => /[^LHGMNSPCOYUXTZAV]/.test(f.fl)));
   comprobar('alimentos: carnes, aves y pescados marcados como de origen animal', !mal(f => ['carne', 'ave', 'pescado'].includes(f.cat) && !f.fl.includes('A')));
   comprobar('alimentos: lácteos marcados con leche (salvo bebidas vegetales)', !mal(f => f.cat === 'lacteo' && !/^Bebida de/.test(f.n) && !f.fl.includes('L')), mal(f => f.cat === 'lacteo' && !/^Bebida de/.test(f.n) && !f.fl.includes('L')));
   const porId = Object.fromEntries(L.map(f => [f.id, f]));
@@ -1145,6 +1145,13 @@ if (fs.existsSync(COPIA07)) {
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./guia-busqueda.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:120000}); }catch(e){ out=String(e.stdout||e.message); }
     comprobar('1.12: buscar en la guía: el cuadro no sube y baja con cada letra y al borrar no se rehace (es/en/pt)', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
+  // 2.0 (Batería 4) · Mi despensa igual que la referencia en Python y recetario seguro con perfiles simulados
+  { const { execFileSync: ef } = await import('node:child_process'); let out='';
+    try{ out=ef(process.execPath,[new URL('./despensa-paridad.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:400000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('Batería 4: Mi despensa da lo mismo que la referencia en Python (13 casos: recetas, orden, sustitutos, avisos, sugerencias, receta gratis y ración)', /✓ Mi despensa igual/.test(out), out.split('\n').filter(l=>/^ {2}- |^✗/.test(l)).join(' | ').slice(0,600));
+    out='';
+    try{ out=ef(process.execPath,[new URL('./recetario-20.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:600000}); }catch(e){ out=String(e.stdout||e.message); }
+    comprobar('Batería 4: recetario y despensa seguros con perfiles simulados, TCA sin calorías, receta gratis fija, buscador, datos de antes intactos y sin internet', /✓ Todo correcto/.test(out), out.split('\n').filter(l=>/^MAL/.test(l)).join(' | ').slice(0,600)); }
   // 1.12 · entrenos de Salud en iPhone: entran en Mi historial sin duplicar, sin lo de PandarIA, ni lo corto, ni lo que no terminó
   { const { execFileSync: ef } = await import('node:child_process'); let out='';
     try{ out=ef(process.execPath,[new URL('./salud-entrenos.mjs', import.meta.url).pathname],{encoding:'utf8',timeout:200000}); }catch(e){ out=String(e.stdout||e.message); }

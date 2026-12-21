@@ -144,7 +144,9 @@ for (const [plat, lang] of [['android', 'es'], ['android', 'en'], ['android', 'p
   t(/var cola: \[Paso\]\?/.test(datos) && /func vigente\(/.test(datos), 'reloj: las fases traen la cola de las siguientes y el reloj calcula la vigente');
   t(/f\.vigente\(ctx\.date\)/.test(iv), 'reloj: la pantalla de fases usa la fase vigente según la hora');
   t(/MonigoteVideo\(id: id\)\.id\(id\)/.test(ficha), 'reloj: el monigote cambia de vídeo al cambiar de ejercicio');
-  t(/saltar: true, cola\}/.test(wjs), 'iPhone: manda la cola de fases al reloj'); }
+  t(/saltar: true, cola\}/.test(wjs), 'iPhone: manda la cola de fases al reloj');
+  // Batería 4 (Eddy 21 dic): una serie saltada en el reloj antes de la mitad no cuenta, como en el iPhone
+  t(/func avanzar\(saltada: Bool = false\)/.test(iv) && /hecho >= max\(3, fase\.s \/ 2\)/.test(iv) && /s\.avanzar\(saltada: true\)/.test(iv), 'reloj: saltar antes de la mitad no cuenta (sesión solo en el reloj)'); }
 
 if (mal.length){ console.log(`✗ ${mal.length} fallo(s) · ${ok} bien`); mal.forEach(m => console.log('  ' + m.slice(0, 300))); process.exit(1); }
 console.log(`✓ Todo correcto · ${ok} comprobaciones`); process.exit(0);

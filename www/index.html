@@ -683,6 +683,35 @@ button.inp>span{min-width:0}
   .guiado .gui-desc{min-height:0;max-height:26vh;overflow:auto;font-size:13px}
   .guiado .ovb{height:44px}
 }
+
+/* 2.0 (Batería 4): recetario y Mi despensa */
+.rdcard{display:flex;gap:12px;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 12px;margin-bottom:8px;color:var(--tx)}
+.rdcard .rdnom{display:block;line-height:1.3}
+.rdico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--card2);display:grid;place-items:center;color:var(--act)}
+.rdico.sm{width:30px;height:30px;border-radius:9px}
+.rdesc{color:var(--bad);flex:0 0 auto}
+.rdbadge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--act);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.rdlockmini{position:absolute;bottom:-3px;right:-3px;width:16px;height:16px;border-radius:8px;background:var(--card);display:grid;place-items:center;color:var(--mut)}
+.rdtabs{display:flex;gap:4px;padding:6px 12px;overflow-x:auto;scrollbar-width:none;flex:0 0 auto}
+.rdtabs::-webkit-scrollbar{display:none}
+.rdtabs button{flex:0 0 auto;height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:600;color:var(--mut);background:transparent}
+.rdtabs button.on{background:var(--card2);color:var(--tx)}
+.rdlibro{display:flex!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0!important;scrollbar-width:none;overscroll-behavior-x:contain}
+.rdlibro::-webkit-scrollbar{display:none}
+.rdpag{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:12px 16px 24px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
+.rdportada{text-align:center;padding:16px 4px 6px}
+.rdicogrande{width:112px;height:112px;margin:0 auto;border-radius:30px;background:var(--card2);display:grid;place-items:center;color:var(--act)}
+.rdfacts{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:10px;font-size:13px;color:var(--mut)}
+.rdfacts span{display:inline-flex;align-items:center;gap:5px}
+.rdaviso{background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.rding{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.rding.cam{background:linear-gradient(90deg,rgba(52,199,89,.08),transparent)}
+.rdya{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(52,199,89,.15);color:var(--okt)}
+.rdpaso{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rdnum{flex:0 0 auto;width:26px;height:26px;border-radius:13px;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:800}
+.rdlock{text-align:center;padding:22px 14px;border-radius:14px;background:var(--card2);color:var(--mut);margin-top:10px}
+.rdflechas{display:flex;align-items:center;justify-content:center;gap:16px;padding:4px 0;flex:0 0 auto}
+.rdacc{display:flex;gap:6px;align-items:center}
 </style>
 </head>
 <body>
@@ -2655,6 +2684,13 @@ function sessionVolume(s){ return s.items.reduce((a,it)=>a+it.sets.filter(x=>x.d
 
 /* ============ Íconos ============ */
 const ICONS = {
+  // 2.0 (Batería 4): recetario y Mi despensa
+  filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  thumbup:'<path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.5 1 2.5 2.5V9h5.2c1.3 0 2.2 1.2 1.9 2.4l-1.6 6.6c-.2.9-1 1.5-1.9 1.5H7"/>',
+  thumbdown:'<path d="M17 13V4h3v9zM17 13l-4 8c-1.7 0-2.5-1-2.5-2.5V15H5.3c-1.3 0-2.2-1.2-1.9-2.4l1.6-6.6C5.2 5.1 6 4.5 6.9 4.5H17"/>',
   pause:'<path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor" stroke="none"/>',
   next:'<path d="M5 4l10 8-10 8z" fill="currentColor" stroke="none"/><path d="M18 5v14"/>',
   dumbbell:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',
@@ -6799,6 +6835,8 @@ function renderModals(){
       else g=null;
       return;
     }
+    if (!LAYERS.length && !MODALS.length && TAB==='nutricion' && NSUB!=='hoy' && document.documentElement.classList.contains('native-ios') && t.clientX<26){
+      g={k:'pest',x0:t.clientX,y0:t.clientY,t0:Date.now(),d:0,on:false}; return; } // 2.0 (Batería 4): Recetas o Despensa → Hoy
     if (LAYERS.length && document.documentElement.classList.contains('native-ios') && t.clientX<26){
       const box=$('#layers'), el=box.lastElementChild;
       if (el) g={k:'capa',el,deb:box.children[box.children.length-2]||null,x0:t.clientX,y0:t.clientY,t0:Date.now(),d:0,on:false};
@@ -6809,6 +6847,7 @@ function renderModals(){
   document.addEventListener('touchmove',e=>{
     if (!g) return;
     const t=e.touches[0], dx=t.clientX-g.x0, dy=t.clientY-g.y0;
+    if (g.k==='pest'){ if (Math.abs(dy)>Math.abs(dx)*1.2 && Math.abs(dy)>12){ g=null; return; } if (dx>60){ g=null; A.nsub('hoy'); } return; }
     if (!g.on){
       if (g.k==='hoja' && dy>8 && Math.abs(dy)>Math.abs(dx)*1.2 && g.el.scrollTop<=0) g.on=true;
       else if (g.k==='capa' && dx>8 && Math.abs(dx)>Math.abs(dy)*1.2) g.on=true;
@@ -6861,7 +6900,8 @@ const A = {
     if (v==='agua'||v==='ayuno') NSEG=v;
     TAB=v; render(); $('#view').scrollTop=0; if (ex) A.openExplorar(); },
   // un toque en la barra de abajo: Nutrición abre siempre Comida
-  tabNav(v){ if (v==='nutricion'){ NSEG='comida'; NSUB='hoy'; } A.tab(v); },
+  // 2.0 (Batería 4): al volver a Nutrición se abre la pestaña elegida ese mismo día; tocar Nutrición estando ya allí vuelve a Hoy
+  tabNav(v){ if (v==='nutricion'){ const ya=TAB==='nutricion'&&NSEG==='comida'; NSEG='comida'; const t=S.recetario&&S.recetario.tab; NSUB=(!ya&&t&&t.dia===dayKey()&&['recetas','despensa'].includes(t.v))?t.v:'hoy'; if (NSUB==='hoy'&&S.recetario&&S.recetario.tab) S.recetario.tab={dia:dayKey(),v:'hoy'}; } A.tab(v); },
   // 2.0 · «Más» abre una ventanita que sale del botón, encima de la barra (sin taparla y sin volver a pintar la pantalla de fondo)
   masMenu(){ if (masPopCerrar()) return; masPopAbrir(); },
   masIr(v){ masPopCerrar(); A.tab(v); },
@@ -9914,7 +9954,7 @@ function viewNutricion(){
   // 2.0 · Agua y Ayuno tienen su propio botón abajo: ya no hay subpestañas aquí
   let h=NSEG==='agua'?`<div class="hdr"><h1>${tx('Agua','Water',{pt:'Água'})}</h1><button class="mascbtn" data-a="mascotas" aria-label="${tx('Mascotas: elige quién se llena','Mascots: choose who fills up',{pt:'Mascotes: escolha quem se enche'})}"><img src="${mascImg('bao-sediento')}" alt=""><span>${tx('Mascotas','Mascots',{pt:'Mascotes'})}</span></button></div>`:NSEG==='ayuno'?`<div class="hdr"><h1>${tx('Ayuno','Fasting',{pt:'Jejum'})}</h1></div>`
     :`<div class="hdr"><h1>Nutrición</h1><button class="ibtn soft" data-a="nutMas" aria-label="${tx('Suplementos y menús','Supplements and menus')}">${I('pill',20)}</button></div>`;
-  if (NSEG==='comida'){ h+=nutSubTabs(); if (NSUB!=='hoy'){ h+=nutProxHtml(NSUB); return h; } }
+  if (NSEG==='comida'){ rdPedir(); rdTabHoy(); h+=nutSubTabs(); if (NSUB==='recetas'){ h+=viewRecetas(); return h; } if (NSUB==='despensa'){ h+=viewDespensa(); return h; } }
   // 2.0 (Eddy, 19 dic): la franja «Ayunando» ya no sale en Nutrición ni en Agua; el ayuno tiene su propio botón abajo
   // 1.8.2: peso bajo o comer muy poco: aviso arriba en Comida y en Ayuno, sea cual sea el objetivo
   if (NSEG!=='agua') h+=riesgoCard()+rapidoCard();
@@ -10066,7 +10106,7 @@ const ALIM_RAW=`
 09278|Plátano macho cocido|plátano hervido|fruta|116|0.8|31.1|0.2|2.3|14|5||1 taza en puré:200;1 taza en rodajas:154
 09447|Plátano maduro frito|maduros fritos,tajadas|fruta|236|1.4|40.8|7.5|3.2|21.8|6||1 taza:169
 09446|Tostones|patacones,plátano verde frito|fruta|309|1.5|49.2|11.8|3.5|3.6|2||1 taza:118;10 rebanadas:53
-09175|Mamey||fruta|51|0.5|12.5|0.5|3||15||1 unidad:846
+09175|Mamey amarillo (mammee)|mamey|fruta|51|0.5|12.5|0.5|3||15||1 unidad:846
 09062|Chirimoya|anón|fruta|75|1.6|17.7|0.7|3|12.9|7||1 unidad:235;1 taza en trozos:160
 09315|Guanábana|graviola|fruta|66|1|16.8|0.3|3.3|13.5|14||1 taza:225;1 unidad:625
 09164|Lichi|litchi|fruta|66|0.8|16.5|0.4|1.3|15.2|1||1 unidad:10;1 taza:190
@@ -10085,7 +10125,7 @@ const ALIM_RAW=`
 09174|Níspero|níspero japonés|fruta|47|0.4|12.1|0.2|1.7||1||1 unidad:10;1 taza:149;1 unidad grande:20
 09318|Frutillas congeladas|fresas congeladas|fruta|35|0.4|9.1|0.1|2.1|4.6|2||1 taza:221
 09144|Jaca|yaca,jackfruit|fruta|95|1.7|23.2|0.6|1.5|19.1|2||1 taza en rodajas:165;1 taza:151
-09079|Pasas de arándano|arándanos deshidratados|fruta|308|0.2|82.8|1.1|5.3|72.6|5||1 cucharada:10;1/4 taza:40
+09079|Pasas de arándano|arándanos secos,arándanos deshidratados,cranberries secos|fruta|308|0.2|82.8|1.1|5.3|72.6|5||1 cucharada:10;1/4 taza:40
 11529|Tomate|jitomate,tomate cherry,tomatitos,tomate perita|verdura|18|0.9|3.9|0.2|1.2|2.6|5||1 mediano:123;1 pequeño:91;1 taza:149;1 taza picada:180
 11253|Lechuga|lechuga criolla,lechuga mantecosa|verdura|15|1.4|2.9|0.1|1.3|0.8|28||1 hoja:8;1 taza rallada:36
 11251|Lechuga romana|lechuga larga|verdura|17|1.2|3.3|0.3|2.1|1.2|8||1 hoja:6;1 taza rallada:47
@@ -10119,7 +10159,7 @@ const ALIM_RAW=`
 11482|Calabaza tipo anco|zapallo anco,calabaza moscada|verdura|40|0.8|10.4|0.1|1.5||3||1 taza en cubos:140
 11209|Berenjena||verdura|25|1|5.9|0.2|3|3.5|2||1 unidad:548;1 taza en cubos:82
 11210|Berenjena cocida||verdura|35|0.8|8.7|0.2|2.5|3.2|1||1 taza:99
-11143|Apio||verdura|16|0.7|3|0.2|1.6|1.3|80||1 tallo:40;1 taza picada:101
+11143|Apio||verdura|16|0.7|3|0.2|1.6|1.3|80|Y|1 tallo:40;1 taza picada:101
 11080|Remolacha|betabel,betarraga|verdura|43|1.6|9.6|0.2|2.8|6.8|78||1 unidad:82;1 taza:136
 11081|Remolacha cocida|betabel cocido|verdura|44|1.7|10|0.2|2|8|77||1/2 taza en rodajas:85
 11429|Rabanito|rábano|verdura|16|0.7|3.4|0.1|1.6|1.9|39||1 unidad:4.5;1 taza en rodajas:116;1 unidad grande:9
@@ -10397,31 +10437,31 @@ const ALIM_RAW=`
 15262|Tilapia cocida|mojarra asada|pescado|128|26.1|0|2.6|0|0|56|AP|1 filete:87
 15020|Corvina|corvina blanca|pescado|104|17.8|0|3.2|0|0|56|AP|1 filete:79;1 porción:85
 15028|Lenguado|platija|pescado|70|12.4|0|1.9|0|0|296|AP|1 filete:163
-15034|Pescado blanco|filete de pescado|pescado|90|20|0|0.6|0|0|261|AP|1 filete:150;1 porción:85
+15034|Pescado blanco cocido (eglefino)|filete de pescado,pescado blanco|pescado|90|20|0|0.6|0|0|261|AP|1 filete:150;1 porción:85
 15088|Sardinas en aceite|sardinas en lata|pescado|208|24.6|0|11.4|0|0|307|AP|1 unidad:12;1 taza:149
 15089|Sardinas en tomate||pescado|185|20.9|0.5|10.4|0.1|0.4|414|AP|1 unidad:38;1 taza:89;1 lata:370
 15046|Caballa|macarela,verdel|pescado|205|18.6|0|13.9|0|0|90|AP|1 filete:112;1 porción:85
-15241|Trucha||pescado|168|23.8|0|7.4|0|0|61|AP|1 filete:71;1 porción:85
-15100|Pejerrey|boga,anchoa fresca|pescado|124|22.6|0|3.1|0||77|AP|1 porción:85
+15241|Trucha cocida|trucha|pescado|168|23.8|0|7.4|0|0|61|AP|1 filete:71;1 porción:85
+15100|Pejerrey cocido|pejerrey|pescado|124|22.6|0|3.1|0||77|AP|1 porción:85
 15002|Anchoas|boquerones en aceite|pescado|210|28.9|0|9.7|0|0|3668|AP|1 unidad:4
 15027|Pescado empanizado|palitos de pescado,filetes de pescado rebozados,bastones de pescado|pescado|277|11|21.7|16.2|1.5|1.6|402|AGHP|1 unidad:28;1 pieza:57
 15270|Camarones|gambas,langostinos|pescado|85|20.1|0|0.5|||119|AC|1 porción:85
 15271|Camarones cocidos|gambas cocidas,langostinos cocidos|pescado|99|24|0.2|0.3|||111|AC|1 porción:85
-15175|Calamar|calamares,rabas|pescado|92|15.6|3.1|1.4|0|0|44|AC|1 porción:85
-15176|Calamares fritos|rabas fritas|pescado|175|17.9|7.8|7.5|0||306|AC|1 porción:85
-15165|Mejillones|choros,cholgas|pescado|172|23.8|7.4|4.5|0||369|AC|1 porción:85
-15159|Almejas||pescado|148|25.6|5.1|1.9|0||1202|AC|1 porción:85;20 unidades pequeñas:190
-15230|Pulpo||pescado|164|29.8|4.4|2.1|0|0|460|AC|1 porción:85
+15175|Calamar|calamares,rabas|pescado|92|15.6|3.1|1.4|0|0|44|ACO|1 porción:85
+15176|Calamares fritos|rabas fritas|pescado|175|17.9|7.8|7.5|0||306|ACGO|1 porción:85
+15165|Mejillones|choros,cholgas|pescado|172|23.8|7.4|4.5|0||369|ACO|1 porción:85
+15159|Almejas||pescado|148|25.6|5.1|1.9|0||1202|ACO|1 porción:85;20 unidades pequeñas:190
+15230|Pulpo||pescado|164|29.8|4.4|2.1|0|0|460|ACO|1 porción:85
 15140|Cangrejo|jaiba|pescado|83|17.9|0|0.7|0|0|395|AC|1 taza:118
 15148|Langosta||pescado|89|19|0|0.9|0|0|486|AC|1 taza:145;1 porción:85
 15109|Palitos de cangrejo|surimi,kanikama|pescado|99|15.2|6.8|0.9|0|0|143|AGHPC|1 unidad:17;1 porción:85
 15181|Salmón en lata||pescado|139|19.8|0|6|0||75|AP|1 porción:85;1 lata:454
 15126|Atún blanco en agua|bonito en agua,atún albacora|pescado|128|23.6|0|3|0|0|377|AP|1 lata:120;1 porción:85
 15267|Abadejo|pollock,colín|pescado|80|19.4|0|0.3|||166|AP|1 porción:85
-15111|Pez espada|albacora|pescado|172|23.4|0|7.9|0|0|97|AP|1 porción:85;1 pieza:106
-15092|Lubina|róbalo,robalo,corvina negra|pescado|124|23.6|0|2.6|0||87|AP|1 filete:101;1 porción:85
-15194|Dorado|mahi mahi,lampuga|pescado|109|23.7|0|0.9|0||113|AP|1 porción:85;1 filete:159
-15235|Bagre|siluro|pescado|144|18.4|0|7.2|0|0|119|AP|1 filete:143;1 porción:85
+15111|Pez espada cocido|albacora,pez espada|pescado|172|23.4|0|7.9|0|0|97|AP|1 porción:85;1 pieza:106
+15092|Lubina cocida|róbalo,robalo,corvina negra,lubina|pescado|124|23.6|0|2.6|0||87|AP|1 filete:101;1 porción:85
+15194|Dorado (mahi-mahi) cocido|mahi mahi,lampuga,dorado|pescado|109|23.7|0|0.9|0||113|AP|1 porción:85;1 filete:159
+15235|Bagre cocido|siluro,bagre|pescado|144|18.4|0|7.2|0|0|119|AP|1 filete:143;1 porción:85
 12061|Almendras|almendra molida,harina de almendra|semilla|579|21.1|21.6|49.9|12.5|4.3|1|N|1 puñado:28;10 unidades:12;1 taza entera:143;1 taza en rodajas:92
 12063|Almendras tostadas||semilla|598|21|21|52.5|10.9|4.9|3|N|1 puñado:28;1 taza entera:138
 12155|Nueces|nuez de nogal|semilla|654|15.2|13.7|65.2|6.7|2.6|2|N|1 puñado:28;1 mitad:2;1 taza picada:117;1 taza molida:80
@@ -10478,9 +10518,9 @@ const ALIM_RAW=`
 14003|Cerveza|chela,birra|bebida|43|0.5|3.5|0|0|0|4|G|1 lata:356;1 vaso:240
 14006|Cerveza light||bebida|29|0.2|1.6|0|0|0.1|4|G|1 lata:354
 14305|Cerveza sin alcohol|cerveza 0,0|bebida|37|0.2|8.1|0.1|0|8.1|13|G|1 lata:355;1 taza:237
-14096|Vino tinto||bebida|85|0.1|2.6|0|0|0.6|4||1 copa:147
-14106|Vino blanco||bebida|82|0.1|2.6|0|0|1|5||1 copa:147
-14253|Vino rosado||bebida|83|0.4|3.8|0|0|3.8|5||1 copa:147
+14096|Vino tinto||bebida|85|0.1|2.6|0|0|0.6|4|X|1 copa:147
+14106|Vino blanco||bebida|82|0.1|2.6|0|0|1|5|X|1 copa:147
+14253|Vino rosado||bebida|83|0.4|3.8|0|0|3.8|5|X|1 copa:147
 14037|Ron|aguardiente,whisky,vodka,ginebra,tequila,destilado|bebida|231|0|0|0|0|0|1||1 medida:42
 14058|Proteína de suero aislada|whey isolate,proteína aislada|suplemento|359|58.1|29.1|1.2|0|1.2|372|LV|1 scoop:29;3 medidas:86
 12119|Agua de coco||bebida|19|0.7|3.7|0.2|1.1|2.6|105||1 vaso:240;1 cucharada:15
@@ -10590,7 +10630,7 @@ const ALIM_RAW=`
 36414|Sopa de mondongo|menudo,sopa de pancita|preparado|74|8.6|4.1|2.6|||411|A|1 plato:250;1 taza:200
 02047|Sal||condimento|0|0|0|0|0|0|38758||1 pizca:0.4;1 cucharadita:6;1 cucharada:18
 11935|Ketchup|salsa de tomate dulce,cátsup|condimento|101|1|27.4|0.1|0.3|21.3|907||1 cucharada:17;1 sobre:9
-02046|Mostaza||condimento|60|3.7|5.8|3.3|4|0.9|1104||1 cucharadita:5;1 taza:249
+02046|Mostaza||condimento|60|3.7|5.8|3.3|4|0.9|1104|U|1 cucharadita:5;1 taza:249
 16123|Salsa de soja|salsa de soya|condimento|53|8.1|4.9|0.6|0.8|0.4|5493|GS|1 cucharada:16;1 cucharadita:5.3
 06931|Salsa de tomate para pasta|salsa pomodoro,salsa marinara|condimento|50|1.4|7.4|1.6|1.8|4.9|437||1/2 taza:125;1 porción:132
 06631|Salsa picante|salsa tabasco,salsa de chile|condimento|93|1.9|19.2|0.9|2.2|15.1|2124||1 cucharadita:6
@@ -10600,7 +10640,7 @@ const ALIM_RAW=`
 04639|Aderezo ranch||condimento|430|1.3|5.9|44.5|0|4.7|901|HLV|1 cucharada:15;1 porción:30
 04135|Vinagreta|aliño de aceite y vinagre|condimento|449|0|2.5|50.1|0|2.5|1||1 cucharada:16;1 taza:250
 02053|Vinagre||condimento|18|0|0|0|0|0|2||1 cucharada:15;1 taza:238
-02069|Vinagre balsámico|aceto balsámico|condimento|88|0.5|17|0||14.9|23||1 cucharada:16;1 taza:255
+02069|Vinagre balsámico|aceto balsámico|condimento|88|0.5|17|0||14.9|23|X|1 cucharada:16;1 taza:255
 06264|Salsa blanca|bechamel|condimento|72|4|8.3|2.6|0.1|5.3|184|GLV|1/4 taza:60
 06626|Pesto||condimento|418|9.8|10.1|37.6|1.8|6.3|603|LNV|1 cucharada:16;1/4 taza:63
 06981|Caldo en cubo|cubito de caldo|condimento|438|16.7|64.9|13.9|0.2|14.5|1067||1 cubo:10;1 cucharadita:2.6
@@ -10633,7 +10673,7 @@ const ALIM_RAW=`
 18372|Bicarbonato de sodio|bicarbonato,bicarbonato de soda|condimento|0|0|0|0|0|0|27360||1 cucharadita:4.6
 18376|Levadura seca de panadería|levadura de panadero,levadura instantánea,levadura en polvo|condimento|325|40.4|41.2|7.6|26.9|0|51||1 sobre:7;1 cucharadita:4
 06971|Salsa inglesa|salsa Worcestershire,salsa perrins|condimento|78|0|19.5|0|0|10|980|AP|1 cucharadita:6;1 cucharada:17
-06176|Salsa de ostras|salsa de ostión|condimento|51|1.4|10.9|0.3|0.3|0|2733|C|1 cucharada:18
+06176|Salsa de ostras|salsa de ostión|condimento|51|1.4|10.9|0.3|0.3|0|2733|CO|1 cucharada:18
 02048|Vinagre de manzana|vinagre de sidra|condimento|21|0|0.9|0|0|0.4|5||1 cucharada:15
 02054|Alcaparras|alcaparra|condimento|23|2.4|4.9|0.9|3.2|0.4|2348||1 cucharada:8.6
 19304|Melaza|miel de caña,melao|dulce|290|0|74.7|0.1|0|74.7|37||1 cucharada:20
@@ -10650,19 +10690,31 @@ const ALIM_RAW=`
 16157|Harina de garbanzo|harina de garbanzos,besan|legumbre|387|22.4|57.8|6.7|10.8|10.9|64||1 taza:92;1 cucharada:6
 56107000|Ñoquis de papa|ñoquis,gnocchi,ñoqui|cereal|133|2.4|17.1|6.2|1|1|279|LGHV|1 taza:188;1 plato:250
 09294|Arándanos secos|arándanos deshidratados,cranberries secos|fruta|308|0.2|82.4|1.4|5.7|65|3||1/4 taza:40;1 cucharada:10
-09434|Pitahaya|fruta del dragón,pitaya|fruta|60|1.2|12.9|0.4|3|8|0||1 unidad:200;1 taza en cubos:180
+09434|Pitahaya|fruta del dragón,pitaya|fruta|68|0.68|16.2|0.21|1.8|12|1||1 unidad:200;1 taza en cubos:180
 01088|Suero de leche|buttermilk,leche cortada,leche agria|lacteo|40|3.3|4.8|0.9|0|4.8|105|LV|1 taza:245
 13023|Carne seca salada|tasajo,charqui,cecina,carne salada|carne|153|31.1|2.8|1.9|0|0|2790|A|1 porción:30;1 porción grande:85
-15102|Pargo|huachinango,chillo,pargo rojo|pescado|128|26.3|0|1.7|0|0|57|AP|1 filete:170
-15038|Mero|cherna,chernia,abadejo|pescado|118|24.8|0|1.3|0|0|53|AP|1 filete:200
-15060|Sierra|carite,caballa española,serrucho|pescado|158|23.6|0|6.3|0|0|66|AP|1 filete:146
-15052|Lisa|lebrancho,mújol|pescado|150|24.8|0|4.9|0|0|71|AP|1 filete:93
+15102|Pargo cocido|huachinango,chillo,pargo rojo,pargo|pescado|128|26.3|0|1.7|0|0|57|AP|1 filete:170
+15038|Mero cocido|cherna,chernia,mero|pescado|118|24.8|0|1.3|0|0|53|AP|1 filete:200
+15060|Sierra cocida|carite,caballa española,serrucho,sierra|pescado|158|23.6|0|6.3|0|0|66|AP|1 filete:146
+15052|Lisa cocida|lebrancho,mújol,lisa|pescado|150|24.8|0|4.9|0|0|71|AP|1 filete:93
 02063|Hierbabuena|menta fresca,yerbabuena,menta|verdura|44|3.3|8.4|0.7|6.8|0|30||2 cucharadas picada:3.2;10 hojas:1.5
 `;
 const ALIM_CATS={fruta:'Frutas',verdura:'Verduras',legumbre:'Legumbres',cereal:'Cereales y panes',lacteo:'Lácteos',huevo:'Huevos',carne:'Carnes',ave:'Aves',pescado:'Pescados y mariscos',
   semilla:'Frutos secos y semillas',grasa:'Aceites y grasas',bebida:'Bebidas',dulce:'Dulces y postres',snack:'Snacks',preparado:'Comidas preparadas',condimento:'Condimentos y salsas',suplemento:'Suplementos',propio:'Mis alimentos',receta:'Mis recetas'};
-const ALIM_FL={L:'leche',H:'huevo',G:'gluten',M:'maní',N:'frutos secos',S:'soja',P:'pescado',C:'mariscos',Z:'sésamo'};
-const ALIM_FL_EN={L:'milk',H:'egg',G:'gluten',M:'peanut',N:'tree nuts',S:'soy',P:'fish',C:'shellfish',Z:'sesame'};
+// 2.0 (Batería 4): los 14 alérgenos de la UE (Reglamento 1169/2011): se suman moluscos, apio, mostaza, sulfitos y altramuz.
+// «Mariscos» (C) también bloquea los moluscos (O) mientras la persona no los separe en sus preferencias (prefs.molSep).
+const ALIM_FL={L:'leche',H:'huevo',G:'gluten',M:'maní',N:'frutos secos',S:'soja',P:'pescado',C:'mariscos',O:'moluscos',Y:'apio',U:'mostaza',X:'sulfitos',T:'altramuz',Z:'sésamo'};
+const ALIM_FL_EN={L:'milk',H:'egg',G:'gluten',M:'peanut',N:'tree nuts',S:'soy',P:'fish',C:'shellfish',O:'molluscs',Y:'celery',U:'mustard',X:'sulphites',T:'lupin',Z:'sesame'};
+const ALIM_FL_PT={L:'leite',H:'ovo',G:'glúten',M:'amendoim',N:'castanhas',S:'soja',P:'peixe',C:'mariscos',O:'moluscos',Y:'aipo',U:'mostarda',X:'sulfitos',T:'tremoço',Z:'gergelim'};
+const flNom=x=>LANG()==='en'?ALIM_FL_EN[x]:LANG()==='pt'?ALIM_FL_PT[x]:ALIM_FL[x];
+// lo que la persona evita, con los moluscos dentro de «mariscos» mientras no los separe
+function evitarSet(){ const P=nd().prefs, s=new Set(P.evitar||[]); if (s.has('C') && !P.molSep) s.add('O'); return s; }
+// nombres nuevos de alimentos y recetas (es → en, pt): se suman a las tablas de traducción cuando se construyen
+const TR_EXTRA={en:new Map(), pt:new Map()};
+function trExtraAdd(es,en,pt){ if (!es) return; // (EN_MAP y PT_MAP se declaran más abajo: al arrancar todavía no existen)
+  if (en&&en!==es){ TR_EXTRA.en.set(es,en); try{ if (EN_MAP.size && !EN_MAP.has(es)) EN_MAP.set(es,en); }catch(e){} } if (pt&&pt!==es){ TR_EXTRA.pt.set(es,pt); try{ if (PT_MAP && !PT_MAP.has(es)) PT_MAP.set(es,pt); }catch(e){} } }
+// 2.0 (Batería 4): 12 alimentos de la app con el nombre corregido (los registros guardados se muestran con el nombre nuevo)
+[["Mamey amarillo (mammee)", "Mammee apple", "Abricó-do-pará"], ["Pescado blanco cocido (eglefino)", "Haddock, cooked", "Hadoque cozido"], ["Trucha cocida", "Trout, cooked", "Truta cozida"], ["Pejerrey cocido", "Silverside (smelt), cooked", "Peixe-rei cozido"], ["Pez espada cocido", "Swordfish, cooked", "Peixe-espada cozido"], ["Lubina cocida", "Sea bass, cooked", "Robalo cozido"], ["Dorado (mahi-mahi) cocido", "Mahi-mahi, cooked", "Dourado-do-mar cozido"], ["Bagre cocido", "Catfish, cooked", "Bagre cozido"], ["Pargo cocido", "Snapper, cooked", "Pargo cozido"], ["Mero cocido", "Grouper, cooked", "Garoupa cozida"], ["Sierra cocida", "Spanish mackerel, cooked", "Cavala-espanhola cozida"], ["Lisa cocida", "Mullet, cooked", "Tainha cozida"]].forEach(([es,en,pt])=>trExtraAdd(es,en,pt));
 const MEALS=[['desayuno','Desayuno'],['almuerzo','Almuerzo'],['merienda','Merienda'],['cena','Cena'],['snack','Snacks']];
 // 1.13 (auditoría): hora de una comida anotada en otro día (el ayuno usa la hora de la última comida): la de esa comida en ese día
 const MEAL_H={desayuno:8,almuerzo:13,merienda:17,cena:21,snack:11};
@@ -10678,7 +10730,8 @@ ALIM_RAW.trim().split('\n').forEach(l=>{ if(!l) return; const [id,n,syn,cat,k,p,
   ALIM[id].key=anorm(n+' '+ALIM[id].syn.join(' ')); });
 /* 1.15: el 18375 decía «Levadura de cerveza» pero sus valores (USDA) son los de la levadura seca de panadería, que ya es el 18376.
    Se queda para que las comidas, recetas y favoritos guardados con él sigan funcionando, pero ya no sale en el buscador ni en las sugerencias. */
-const ALIM_RETIRADOS=new Set(['18375']); ALIM_RETIRADOS.forEach(id=>{ if (ALIM[id]) ALIM[id].ret=true; });
+// 2.0 (Batería 4): «Arándanos secos» (09294) es el mismo alimento que 09079: sigue funcionando para quien ya lo usó
+const ALIM_RETIRADOS=new Set(['18375','09294']); ALIM_RETIRADOS.forEach(id=>{ if (ALIM[id]) ALIM[id].ret=true; });
 /* 1.9.5 · Comidas de Brasil: valores de la TACO, Tabela Brasileira de Composição de Alimentos (NEPA–UNICAMP, 4.ª ed., 2011),
    por 100 g y con el mismo formato que la base del USDA. La TACO no da azúcares: quedan vacíos. */
 const ALIM_BR_RAW=`
@@ -10746,7 +10799,7 @@ ALIM_REC_RAW.trim().split('\n').forEach(l=>{ if(!l) return; const [id,n,syn,cat,
   items.forEach(([i,g])=>{ const f=ALIM[i]; MAC_ALL.forEach(m=>v[m]+=(f[m]||0)*g); [...f.fl].forEach(x=>fl.add(x)); });
   if (fl.has('A')) fl.delete('V');
   const r1=x=>Math.round(x/tot*10)/10, i=por.lastIndexOf(':');
-  ALIM[id]={id,n,syn:syn?syn.split(','):[],cat,k:Math.round(v.k/tot),p:r1(v.p),c:r1(v.c),g:r1(v.g),f:r1(v.f),a:r1(v.a),na:Math.round(v.na/tot),fl:'LHGMNSPCZAV'.split('').filter(x=>fl.has(x)).join(''),
+  ALIM[id]={id,n,syn:syn?syn.split(','):[],cat,k:Math.round(v.k/tot),p:r1(v.p),c:r1(v.c),g:r1(v.g),f:r1(v.f),a:r1(v.a),na:Math.round(v.na/tot),fl:'LHGMNSPCOYUXTZAV'.split('').filter(x=>fl.has(x)).join(''),
     usda:false,rec:true,rac:+rac,ing:items,por:[[por.slice(0,i),+por.slice(i+1)]]};
   ALIM[id].key=anorm(n+' '+ALIM[id].syn.join(' ')); });
 // Alimentos básicos que suben un poco en la búsqueda (lo que más se come)
@@ -10772,8 +10825,12 @@ function alimGet(id){
   const n=nd(); const c=n.alim.find(x=>x.id===id);
   if (c) return Object.assign({cat:'propio',syn:[],fl:'',por:[]},c,{key:anorm(c.n),propio:true});
   const r=n.recetas.find(x=>x.id===id); if (r) return recetaFood(r);
+  if (typeof id==='string' && id.startsWith('R:')) return rdAlim(id); // 2.0 (Batería 4): añadido desde el recetario
   return null;
 }
+// 2.0 (Batería 4): un alimento de la app con el nombre corregido («Mero» → «Mero cocido») se muestra con el nombre nuevo
+const ALIM_NOMBRE_VIEJO={'09175':'Mamey','15034':'Pescado blanco','15241':'Trucha','15100':'Pejerrey','15111':'Pez espada','15092':'Lubina','15194':'Dorado','15235':'Bagre','15102':'Pargo','15038':'Mero','15060':'Sierra','15052':'Lisa'};
+function dNom(e){ const f=e&&ALIM[e.fid]; return f&&ALIM_NOMBRE_VIEJO[e.fid]&&ALIM_NOMBRE_VIEJO[e.fid]===e.n?f.n:(e&&e.n)||''; }
 function alimMac(f,g){ const o={}; MAC.forEach(m=>o[m]=f[m]==null?null:Math.round(f[m]*g/100*10)/10); o.k=Math.round(f.k*g/100); return o; }
 function dayKeyOf(){ return NUT_DAY||dayKey(); }
 // solo lectura: mirar el diario no debe crear datos vacíos (1.8)
@@ -10783,7 +10840,7 @@ function mealNow(){ const h=new Date().getHours(); return h<11?'desayuno':h<15?'
 // Qué no encaja con tus preferencias
 function alimConflicts(f){
   const P=nd().prefs, out=[]; const fl=f.fl||'';
-  (P.evitar||[]).forEach(x=>{ if (fl.includes(x)) out.push('Contiene '+ALIM_FL[x]); });
+  evitarSet().forEach(x=>{ if (fl.includes(x)) out.push('Contiene '+ALIM_FL[x]); });
   if (P.dieta==='vegetariano' && fl.includes('A')) out.push('No es vegetariano');
   if (P.dieta==='vegano' && /[AVLH]/.test(fl)) out.push('No es vegano');
   return out;
@@ -10959,8 +11016,9 @@ A.macroInfo=k=>openModal(macroInfoHtml(k),{center:true,macroWin:k});
 function mealWinHtml(m){
   const ml=(MEALS.find(x=>x[0]===m)||[m,m])[1], d=dayKeyOf(), es=dayItems(d).filter(e=>e.m===m), hab=habitos(), mk=Math.round(es.reduce((a,e)=>a+(+e.k||0),0));
   return `<div class="sheet"><div class="grab"></div><div class="row" style="gap:10px;align-items:baseline"><h3 class="grow" style="margin:0">${esc(ml)}</h3>${es.length&&!hab?`<span class="sm mut">${fmtK(mk)}</span>`:''}</div>
-    ${es.length?es.map(e=>`<div class="row tap" data-a="dEdit" data-v="${e.id}" style="padding:9px 0;gap:10px;border-bottom:1px solid var(--line)"><div class="grow" style="min-width:0"><div class="sm ell">${esc(e.n)}</div><div class="xs mut">${esc(porTxt(e))}</div></div>${hab?'':`<span class="xs mut">${fmtK(e.k)}</span>`}</div>`).join(''):`<p class="sm mut" style="margin:12px 0">${tx('Todavía no anotaste nada aquí.','Nothing logged here yet.',{pt:'Ainda não anotou nada aqui.'})}</p>`}
-    <button class="btn pri wide" style="margin-top:14px" data-a="mealAdd" data-v="${m}">${I('plus',16)} ${tx(`Añadir a ${ml}`,`Add to ${ml}`,{pt:`Adicionar a ${ml}`})}</button></div>`;
+    ${es.length?es.map(e=>`<div class="row tap" data-a="dEdit" data-v="${e.id}" style="padding:9px 0;gap:10px;border-bottom:1px solid var(--line)"><div class="grow" style="min-width:0"><div class="sm ell">${esc(dNom(e))}</div><div class="xs mut">${esc(porTxt(e))}</div></div>${hab?'':`<span class="xs mut">${fmtK(e.k)}</span>`}</div>`).join(''):`<p class="sm mut" style="margin:12px 0">${tx('Todavía no anotaste nada aquí.','Nothing logged here yet.',{pt:'Ainda não anotou nada aqui.'})}</p>`}
+    <button class="btn pri wide" style="margin-top:14px" data-a="mealAdd" data-v="${m}">${I('plus',16)} ${tx(`Añadir a ${ml}`,`Add to ${ml}`,{pt:`Adicionar a ${ml}`})}</button>
+    ${habitos()?'':`<button class="btn wide" style="margin-top:8px" data-a="mealReceta" data-v="${m}">${I('book',16)} ${tx('Desde una receta','From a recipe',{pt:'De uma receita'})}</button>`}</div>`;
 }
 A.mealWin=m=>openModal(mealWinHtml(m),{mealWin:m});
 A.mealAdd=m=>{ if (MODALS.length && MODALS[MODALS.length-1].mealWin) closeModal(); setTimeout(()=>A.dAdd(m),90); };
@@ -10982,14 +11040,31 @@ function nutProxHtml(k){
     despensa:[I('basket',30),tx('Mi despensa','My pantry',{pt:'Minha despensa'}),tx('Marca lo que tienes en casa y PandarIA te dice qué puedes cocinar hoy, qué te falta y qué vence pronto. Lo que falte pasa a la lista de la compra.','Mark what you have at home and PandarIA tells you what you can cook today, what is missing and what expires soon. Missing items go to the shopping list.',{pt:'Marque o que você tem em casa e o PandarIA diz o que dá para cozinhar hoje, o que falta e o que vence logo. O que faltar vai para a lista de compras.'})]}[k];
   return `<div class="card" style="text-align:center;padding:26px 18px"><div style="color:var(--act)">${P[0]}</div><div class="b" style="font-size:18px;margin-top:8px">${P[1]}</div><div style="margin:8px 0">${NOD()}</div><p class="sm mut" style="line-height:1.5;margin:0">${P[2]}</p></div>`;
 }
-A.nsub=v=>{ if (!['hoy','recetas','despensa'].includes(v)) v='hoy'; if (NSUB===v) return; NSUB=v; render.keep=true; render(); };
+// 2.0 (Batería 4): la pestaña elegida se recuerda el mismo día; al día siguiente Nutrición vuelve a abrir en Hoy
+A.nsub=v=>{ if (!['hoy','recetas','despensa'].includes(v)) v='hoy'; if (v==='hoy') RD_MEAL=null; if (NSUB===v) return; NSUB=v; try{ rdS().tab={dia:dayKey(), v}; save(); }catch(e){}
+  if (v!=='hoy') rdPedir(); const vw=$('#view'); if (vw) vw.scrollTop=0; render.keep=true; render(); };
+let RD_TAB_INI=false;
+function rdTabHoy(){ const t=(S.recetario&&S.recetario.tab)||null, hoy=dayKey();
+  if (!RD_TAB_INI){ RD_TAB_INI=true; if (t&&t.dia===hoy&&['recetas','despensa'].includes(t.v)) NSUB=t.v; }
+  else if (NSUB!=='hoy' && (!t||t.dia!==hoy)) NSUB='hoy'; }
 A.nutVista=()=>{ NUT_VISTA=NUT_VISTA==='kcal'?'cal':'kcal'; render.keep=true; render(); };
 A.macroModo=()=>{ S.settings.macroPct=!S.settings.macroPct; save(); render.keep=true; render(); };
 A.nutInfoEst=()=>openModal(`<div class="sheet"><div class="grab"></div><h3>${tx('Valores estimados','Estimated values',{pt:'Valores estimados'})}</h3><p class="sm" style="line-height:1.5;margin:0 4px 14px">${tx('Las calorías y los nutrientes salen de bases de datos de alimentos (USDA y TACO) y de tus raciones. Son una buena guía, pero un mismo alimento varía según la marca, la receta y cómo se cocina. Revisa siempre la etiqueta de los productos envasados.','Calories and nutrients come from food databases (USDA and TACO) and your portions. They are a good guide, but the same food varies by brand, recipe and cooking. Always check the label of packaged products.',{pt:'As calorias e os nutrientes vêm de bases de dados de alimentos (USDA e TACO) e das suas porções. São um bom guia, mas o mesmo alimento varia conforme a marca, a receita e o preparo. Confira sempre o rótulo dos produtos embalados.'})}</p><button class="btn pri wide" data-a="closeModal">${tx('Entendido','Got it',{pt:'Entendi'})}</button></div>`);
 // ventanita con las ideas para completar la proteína (antes, un recuadro grande con botones)
 A.pIdeasWin=(v,el)=>{ const pi=protIdeas(dayKeyOf()); if (!pi) return;
   const porc=f=>{ const g=(f.por&&f.por[0]&&f.por[0][1])||100; return Math.round((f.p||0)*g/100); };
-  popMenu(tx('Ideas para completar','Ideas to fill the gap',{pt:'Ideias para completar'}),[{head:tx('Ideas para completar','Ideas to fill the gap',{pt:'Ideias para completar'})}].concat(pi.ids.map(id=>{ const f=alimGet(id); return f?{icon:'plus',label:trS(f.n),desc:tx(`+${porc(f)} g de proteína por ración`,`+${porc(f)} g protein per serving`,{pt:`+${porc(f)} g de proteína por porção`}),fn:()=>A.pIdea(id)}:null; })),el); };
+  popMenu(tx('Ideas para completar','Ideas to fill the gap',{pt:'Ideias para completar'}),[{head:tx('Ideas para completar','Ideas to fill the gap',{pt:'Ideias para completar'})}].concat(pi.ids.map(id=>{ const f=alimGet(id); return f?{icon:'plus',label:trS(f.n),desc:tx(`+${porc(f)} g de proteína por ración`,`+${porc(f)} g protein per serving`,{pt:`+${porc(f)} g de proteína por porção`}),fn:()=>A.pIdea(id)}:null; })).concat(rdIdeasProt(pi)),el); };
+// 2.0 (Batería 4, Premium): también recetas que encajan con lo que queda del día (y con la despensa, si la marcó)
+function rdIdeasProt(pi){
+  if (!premOK() || !RD) return []; const P=rdPerfil(); if (P.tca) return [];
+  const rest=P.kcalRest||0, m=RD_REPARTO_OK(mealNow())?mealNow():'cena', ids=new Set(); const c=dsCalculo(P);
+  if (c) ['solo','sustituto'].forEach(n=>c.res[m][n].forEach(it=>ids.add(it.id)));
+  let L=[...ids].map(id=>RD.rec.get(id)).filter(r=>r&&r.mr[1]>=12&&(!rest||r.mr[0]<=rest*0.6));
+  if (L.length<2) L=L.concat(rdBuscar('',P,m).ok.filter(r=>r.mr[1]>=15&&(!rest||r.mr[0]<=rest*0.6)&&!ids.has(r.id)).slice(0,40));
+  L.sort((a,b)=>(b.mr[1]/Math.max(1,b.mr[0]))-(a.mr[1]/Math.max(1,a.mr[0])));
+  const out=L.slice(0,2).map(r=>({icon:'book',label:rdNom(r),desc:tx(`Receta · +${Math.round(r.mr[1])} g de proteína por ración`,`Recipe · +${Math.round(r.mr[1])} g protein per serving`,{pt:`Receita · +${Math.round(r.mr[1])} g de proteína por porção`}),fn:()=>A.rdAbrir(r.id)}));
+  return out.length?[{sep:true}].concat(out):[];
+}
 function protBoton(pi){
   return `<button class="nfalta" data-a="pIdeasWin" aria-haspopup="menu"><span class="ic">${I('flame',18)}</span><span class="grow" style="text-align:left"><b>${tx(`Te faltan ${pi.falta} g de proteína`,`You are ${pi.falta} g short on protein`,{pt:`Faltam ${pi.falta} g de proteína`})}</b><span class="xs" style="display:block;opacity:.8">${tx('Toca para ver ideas','Tap to see ideas',{pt:'Toque para ver ideias'})}</span></span>${I('right',18)}</button>`;
 }
@@ -11111,7 +11186,9 @@ function nutMisAlimentos(){
   if (fav.length) h+=`<div class="xs mut b" style="letter-spacing:1px;margin-bottom:6px">${tx('FAVORITOS','FAVOURITES',{pt:'FAVORITOS'})}</div><div class="chips" style="flex-wrap:wrap">${fav.map(f=>`<button class="chip" data-a="pIdea" data-v="${esc(f.id)}">+ ${esc(trS(f.n))}</button>`).join('')}</div>`;
   if (com.length) h+=`<div class="xs mut b" style="letter-spacing:1px;margin:10px 0 6px">${tx('COMIDAS GUARDADAS','SAVED MEALS',{pt:'REFEIÇÕES SALVAS'})}</div><div class="chips" style="flex-wrap:wrap">${com.map(c=>`<button class="chip" data-a="nutComida" data-v="${esc(c.id)}">${I('pin',14)} ${esc(c.n||tx('Comida','Meal',{pt:'Refeição'}))}</button>`).join('')}</div>`;
   if (!h) h=`<div class="sm mut" style="line-height:1.45">${tx('Marca alimentos con la estrella o guarda una comida y aparecerán aquí para repetirlos con un toque.','Star foods or save a meal and they will show up here to repeat with one tap.',{pt:'Marque alimentos com a estrela ou salve uma refeição e eles aparecerão aqui para repetir com um toque.'})}</div>`;
-  h+=`<div class="row xs" style="margin-top:10px;gap:6px;flex-wrap:wrap"><span class="mut">${tx('Recetas que te gustaron','Recipes you liked',{pt:'Receitas que você curtiu'})}</span>${NOD()}</div>`;
+  // 2.0 (Batería 4): las recetas favoritas y las que te gustaron, para repetirlas
+  if (RD){ const g=rdGustos(), ids=[...new Set(rdS().fav.concat(Object.keys(g).filter(k=>g[k]>0)))].filter(id=>RD.rec.has(id)).slice(0,6);
+    if (ids.length) h+=`<div class="xs mut b" style="letter-spacing:1px;margin:10px 0 6px">${tx('RECETAS QUE TE GUSTARON','RECIPES YOU LIKED',{pt:'RECEITAS QUE VOCÊ CURTIU'})}</div><div class="chips" style="flex-wrap:wrap">${ids.map(id=>`<button class="chip" data-a="rdAbrir" data-v="${id}">${I('book',14)} <span translate="no">${esc(rdNom(RD.rec.get(id)))}</span></button>`).join('')}</div>`; }
   return h;
 }
 A.nutComida=id=>openLayer('alimBuscar',{m:mealNow(),q:'',tab:'comidas',cat:'',day:dayKeyOf()});
@@ -11127,12 +11204,12 @@ function nutHoyExtras(k){
   if (habitos()) return '';
   const P=prem(), c=calcNutrition();
   let h='';
+  h+=rdResumenHoy(); // 2.0 (Batería 4): resumen de la despensa, debajo de las comidas
   h+=fold('nMisAl',tx('Mis alimentos','My foods',{pt:'Meus alimentos'}),tx('Repite lo de siempre con un toque','Repeat your usual with one tap',{pt:'Repita o de sempre com um toque'}),nutMisAlimentos());
   // 2.0 (batería 3): la calidad ya no va aquí, sino en la ficha del anillo de calorías
   if (c&&!esMenorNut()) h+=fold('nBal',tx('Comido frente a gastado','Eaten vs burned',{pt:'Comido x gasto'}),tx('Déficit, equilibrio o superávit (estimado)','Deficit, balance or surplus (estimate)',{pt:'Déficit, equilíbrio ou superávit (estimado)'}),P?()=>nutBalanceHtml(k):()=>`<div class="sm mut" style="line-height:1.45">${tx('Compara lo que comes con lo que gastas.','Compare what you eat with what you burn.',{pt:'Compare o que você come com o que gasta.'})}</div><button class="btn sm" style="margin-top:8px" data-a="dPay">🔒 Premium</button>`);
   h+=fold('nHoras',tx('El día por horas','Your day by the hour',{pt:'O dia por hora'}),tx('Comidas, agua, ayuno y entrenos','Meals, water, fasting and workouts',{pt:'Refeições, água, jejum e treinos'}),()=>nutDiaHoras(k)+`<button class="link xs" style="margin-top:8px" data-a="dAdd">${I('plus',14)} ${tx('Añadir comida','Add food',{pt:'Adicionar comida'})}</button>`);
   h+=fold('nTend',tx('Tendencias','Trends',{pt:'Tendências'}),tx('Tus últimos 7 días','Your last 7 days',{pt:'Seus últimos 7 dias'}),()=>nutTendencias(k));
-  h+=fold('nOtros',tx('Recetas, despensa y compra','Recipes, pantry and shopping',{pt:'Receitas, despensa e compras'}),'',nutResumenApartados());
   return h;
 }
 
@@ -11494,17 +11571,810 @@ function dDel(id){ const n=nd(), k=dayKeyOf(), L0=(n.diario[k]||[]).slice(), i=L
   if (x) toastUndo(tx(`${x.n} quitado`,`${x.n} removed`,{pt:`${trS(x.n)} removido`}),()=>{ const L=n.diario[k]||[]; if (!L.some(e=>e.id===x.id)) L.splice(Math.min(i,L.length),0,x); n.diario[k]=L; }); } // 2.0 (ronda 20): deshacer no borra lo que anotaste después
 const refreshTopSafe=()=>{ if (LAYERS.length) refreshTop(); };
 
+/* ===================== 2.0 · Batería 4: recetario y Mi despensa (Eddy, 21 dic 2026) =====================
+   Datos: www/datos/*.json, generados por scripts/app_export.py del repo privado (2.0-alimentacion/mi-despensa/salida).
+   Se cargan en segundo plano al abrir Nutrición o el buscador de comida, nunca al arrancar. Van dentro de la app: todo funciona
+   sin internet. La lógica de Mi despensa copia la referencia en Python (scripts/despensa_logica.py) y tiene que dar lo mismo
+   que ella (tests/despensa-paridad.mjs con los casos exportados). Seguridad primero: alergias, dieta, embarazo, lactancia,
+   menores, TCA y riñón mandan sobre todo lo demás. */
+let RD=null, RD_P=null, RD_ERR=0; const RD_PASOS={}, RD_PASOS_P={};
+const RD_FL={leche:'L',huevo:'H',gluten:'G',mani:'M',frutos_secos:'N',soja:'S',pescado:'P',mariscos:'C',moluscos:'O',apio:'Y',mostaza:'U',sulfitos:'X',altramuz:'T',sesamo:'Z'};
+const RD_CAT_APP={salsa:'condimento',hongo:'verdura',hierba:'condimento',otro:'preparado'};
+const RD_COMIDAS=['desayuno','almuerzo','merienda','cena','snack','postre','bebida'];
+const RD_COMIDA_DE_TIPO={guarnicion:['almuerzo','cena'], salsa:['almuerzo','cena']};
+const RD_MAX_FALTAN=2, RD_SIN_AVISOS=Object.freeze([]), RD_SIN_VENCE=new Set();
+const RDLI={es:0,en:1,pt:2};
+function rdReparto(){ try{ const R=kb('menu.ejemplo').reparto; if (R&&R.desayuno) return R; }catch(e){} return {desayuno:.25,almuerzo:.35,merienda:.12,cena:.28}; }
+function rdCargar(){
+  if (RD) return Promise.resolve(RD); if (RD_P) return RD_P;
+  if (typeof fetch!=='function') return Promise.resolve(null);
+  const j=f=>fetch('datos/'+f).then(r=>{ if (!r.ok) throw new Error(f+' '+r.status); return r.json(); });
+  const ico=fetch('datos/iconos.svg').then(r=>r.ok?r.text():'').catch(()=>'');
+  RD_P=Promise.all(['ingredientes.json','recetas.json','sustitutos.json','despensa.json','catalogos.json'].map(j).concat([ico])).then(([I,R,Su,D,C,svg])=>{
+    const t0=performance.now(); RD=rdArmar(I,R,Su,D,C); RD.ms=Math.round(performance.now()-t0);
+    if (svg && !document.getElementById('ingIconos')){ const d=document.createElement('div'); d.id='ingIconos'; d.setAttribute('aria-hidden','true'); d.style.cssText='position:absolute;width:0;height:0;overflow:hidden'; d.innerHTML=svg; document.body.appendChild(d); }
+    RD.ico=!!svg; rdListo(); return RD;
+  }).catch(e=>{ RD_P=null; RD_ERR++; try{ console.warn('PandarIA · datos de alimentación', e); }catch(_){} if (TAB==='nutricion'&&NSUB!=='hoy'){ render.keep=true; render(); } return null; });
+  return RD_P;
+}
+// las recetas y la despensa se piden al abrir Nutrición; el buscador de comida también las pide (para los 3.013 ingredientes)
+function rdPedir(){ if (!RD && !RD_P) setTimeout(()=>rdCargar(),0); }
+function rdArmar(I,R,Su,D,C){
+  const ing=new Map(), rec=new Map(), sus={};
+  I.i.forEach(a=>{ const x={id:a[0], n:a[1], cat:a[2], k:a[3], p:a[4], c:a[5], g:a[6], f:a[7], a:a[8], na:a[9], fl:a[10]||'', med:a[11]||[], bus:a[12]||'', reg:a[13]||{}, fam:a[14]||'generico', bas:a[15], con:a[16], app:a[17], fte:a[18]||'', oc:a[19]||null};
+    x.busN=anorm(x.bus); ing.set(x.id,x); });
+  R.r.forEach(a=>{ const r={id:a[0], n:a[1], bus:a[2], reg:a[3]||{}, cat:a[4], paises:a[5]||[], tc:a[6]||[], rac:a[7]||1, rg:a[8]||0, pt:a[9]||0, t:a[10]||[0,0,0], dif:a[11], ut:a[12]||[], ing:a[13]||[], emb:a[14]||[], sus:a[15]||[], mr:a[16]||[], mp:a[17]||[], al:a[18]||[], ver:a[19], tags:a[20]||[], vars:a[21]||[]};
+    r.busN=anorm(r.bus); r.fl=[...new Set(r.al.map(x=>RD_FL[x]).filter(Boolean))].join('');
+    let mx=null; r.ing.forEach(([ref,g])=>{ if (!mx||g>mx[1]) mx=[ref,g]; }); const x0=mx&&ing.get(mx[0]); r.fam=x0?x0.fam:'generico'; r.principal=mx?mx[0]:null;
+    rec.set(r.id,r); });
+  Su.forEach(a=>{ sus[a[0]]={id:a[0], original:a[1], porCada:a[2], usar:a[3]||[], tipos:a[4]||[], efecto:a[5]||[], sirve:a[6]||[], contiene:a[7]||[], noUsar:a[8]||[], est:!!a[9]}; });
+  const out={ing, rec, sus, dsp:D, cat:C, grupo_de:D.grupo_de||{}, familia_de:D.familia_de||{}};
+  // en la app: los 2.377 nuevos se suman al buscador de comida; los que ya estaban mandan con su id y ganan los nombres de otros países
+  rdUnirAlim(out);
+  return out;
+}
+function rdUnirAlim(R){
+  R.ing.forEach(x=>{
+    trExtraAdd(x.n[0],x.n[1],x.n[2]); x.med.forEach(m=>{ if (m[0]) trExtraAdd(m[0][0],m[0][1],m[0][2]); });
+    const f=ALIM[x.id];
+    if (f){ // de la app: su nombre, sus valores y su id no cambian; solo se suman nombres para encontrarlo
+      if (!f.rdK){ f.rdK=1; const extra=' '+x.busN; f.key+=extra; if (f.key0!=null) f.key0+=extra; f._kt=null; f.fam=x.fam; f.con=x.con; }
+      return; }
+    if (x.oc) return; // duplicado de otro de la app: no se ofrece
+    ALIM[x.id]={id:x.id, n:x.n[0], syn:[], cat:RD_CAT_APP[x.cat]||x.cat, k:x.k||0, p:x.p||0, c:x.c||0, g:x.g||0, f:x.f, a:x.a, na:x.na, fl:x.fl,
+      por:x.med.filter(m=>m[1]>0).map(m=>[m[0][0],m[1]]), key:anorm(x.n[0])+' '+x.busN, nuevo:true, fam:x.fam, con:x.con, fte:x.fte};
+  });
+  R.rec.forEach(r=>trExtraAdd(r.n[0],r.n[1],r.n[2]));
+  try{ if (typeof ptAlimKeys==='function' && ptAlimKeys.ok){ Object.values(ALIM).forEach(f=>{ if (f.nuevo&&f.keyPt==null){ f.key0=f.key; f.keyPt=''; } }); } }catch(e){}
+}
+function rdListo(){
+  // si la pantalla que espera los datos está abierta, se vuelve a pintar (sin parpadeo: render.keep)
+  try{
+    if (TAB==='nutricion'){ render.keep=true; render(); }
+    if (LAYERS.length){ const t=LAYERS[LAYERS.length-1].t; if (t==='alimBuscar'||t==='rdReceta'||t==='rdPais'||t==='dsAjustes') refreshTop(); }
+  }catch(e){}
+}
+function rdPasos(l){
+  l=l||rdLang(); if (RD_PASOS[l]) return Promise.resolve(RD_PASOS[l]); if (RD_PASOS_P[l]) return RD_PASOS_P[l];
+  if (typeof fetch!=='function') return Promise.resolve(null);
+  RD_PASOS_P[l]=fetch('datos/pasos-'+l+'.json').then(r=>r.ok?r.json():null).then(d=>{ RD_PASOS[l]=d; delete RD_PASOS_P[l]; if (LAYERS.length&&LAYERS[LAYERS.length-1].t==='rdReceta') refreshTop(); return d; }).catch(()=>{ delete RD_PASOS_P[l]; return null; });
+  return RD_PASOS_P[l];
+}
+
+/* ---------- Lo guardado de cada persona ---------- */
+// S.recetario: país e idioma de las recetas, favoritas, receta gratis del día ({dia, receta}) y pestaña de Nutrición del día.
+// S.despensa: lo que tiene (con fecha y «vence pronto»), básicos quitados, lista de lo que falta, utensilios, sugerencias,
+// huevos pasteurizados, receta gratis de la despensa y últimos añadidos. «Me gustó / no me gustó» se guarda aparte, solo en el
+// teléfono (no va a la copia en la nube ni a la exportación).
+function rdS(){ const R=S.recetario=(S.recetario&&typeof S.recetario==='object')?S.recetario:{}; if (!Array.isArray(R.fav)) R.fav=[]; if (!R.gratis||typeof R.gratis!=='object') R.gratis={}; return R; }
+function dsS(){ const D=S.despensa=(S.despensa&&typeof S.despensa==='object')?S.despensa:{};
+  if (!D.tengo||typeof D.tengo!=='object'||Array.isArray(D.tengo)) D.tengo={}; if (!Array.isArray(D.quitBas)) D.quitBas=[]; if (!Array.isArray(D.falta)) D.falta=[];
+  if (!Array.isArray(D.rec)) D.rec=[]; if (D.sug==null) D.sug=true; if (!D.gratis||typeof D.gratis!=='object') D.gratis={}; return D; }
+const RD_GK='pandaria-fit-gustos';
+function rdGustos(){ try{ const g=JSON.parse(localStorage.getItem(RD_GK)||'{}'); return g&&typeof g==='object'?g:{}; }catch(e){ return {}; } }
+function rdGustoSet(id,v){ const g=rdGustos(); if (v) g[id]=v; else delete g[id]; try{ localStorage.setItem(RD_GK,JSON.stringify(g)); }catch(e){} }
+// idioma y variante de las recetas: los del país elegido (la app sigue en su idioma)
+function rdLang(){ const R=rdS(); return RDLI[R.idioma]!=null?R.idioma:(RDLI[LANG()]!=null?LANG():'es'); }
+function rdVar(){ return rdS().var||null; }
+function rdT(arr,l){ if (!arr) return ''; if (typeof arr==='string') return arr; const i=RDLI[l||rdLang()]||0; return arr[i]||arr[0]||''; }
+const rdCap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+function rdNom(x){ if (!x) return ''; const l=rdLang(), v=rdVar(), r=v&&x.reg&&x.reg[l+'-'+v]; return r?rdCap(r):rdT(x.n,l); }
+function rdIco(fam,s){ s=s||22; const id='ing-'+(fam||'generico'); const ok=RD&&RD.ico&&document.getElementById(id);
+  return ok?`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><use href="#${id}"/></svg>`:I('leaf',s); }
+function rdPaisNom(c){ const P=RD&&RD.dsp.paises_idioma.paises[c]; return P?(P.nombre[LANG()]||P.nombre.es):c; }
+
+/* ---------- Perfil de seguridad (lo que la persona no puede o no quiere comer) ---------- */
+function rdPerfil(){
+  const n=nd(), pr=n.prefs||{}, ev=evitarSet(); ev.delete('A'); ev.delete('V');
+  let st=null, sal={}; try{ st=embEtapa(); }catch(e){} try{ sal=saludPerfil(); }catch(e){}
+  const Pf=S.profile||{}, age=+Pf.age||0, k=dayKeyOf(); let c=null; try{ c=calcNutrition(); }catch(e){}
+  const emb=embarazada()&&!(st&&st.t==='lac'), lac=!!(st&&st.t==='lac'), D=dsS();
+  const T=dayTotals(k), anot=new Set(dayItems(k).map(e=>e.m));
+  // la proteína por objetivo no pesa con TCA, en el embarazo ni en la lactancia (especificación, sección 10)
+  let obj=(n.goal||nut().goal||'mantener'); if (emb||lac||sal.tca) obj='mantener';
+  return {evitar:ev, dieta:['vegano','vegetariano'].includes(pr.dieta)?pr.dieta:'todo', embarazo:emb, lactancia:lac, hp:!!D.hp, tca:!!sal.tca,
+    menor:age>0&&age<18, rinon:!!(sal.rinon||sal.presion), presion:!!sal.presion, pais:rdS().pais||null, objetivo:obj,
+    kcalRest:c?Math.max(0,Math.round(c.kcal-T.k)):null, anotadas:anot, gustos:rdGustos(), ut:Array.isArray(D.ut)?new Set(D.ut):null,
+    vence:new Set(Object.keys(D.tengo).filter(i=>dsVence(i)))};
+}
+const rdIng=id=>RD&&RD.ing.get(id);
+const rdG=i=>(RD.grupo_de[i]||i);
+// memoria por perfil (P es nuevo en cada cálculo): así 2.185 recetas se calculan en pocos milisegundos
+let RD_SETID=0;
+function rdCache(P){ return P._c||(P._c={al:new Map(), di:new Map(), su:new Map()}); }
+function rdAlergico(x,P){ if (!x||!P.evitar.size) return false; const C=rdCache(P); let v=C.al.get(x.id); if (v===undefined){ v=false; for (const l of P.evitar) if (x.fl.includes(l)){ v=true; break; } C.al.set(x.id,v); } return v; }
+function rdNoDieta(x,P){ if (!x||(P.dieta!=='vegano'&&P.dieta!=='vegetariano')) return false; const C=rdCache(P); let v=C.di.get(x.id); if (v===undefined){ v=P.dieta==='vegano'?/[AV]/.test(x.fl):x.fl.includes('A'); C.di.set(x.id,v); } return v; }
+function rdIngProhibido(x,P){ return rdAlergico(x,P)||rdNoDieta(x,P); }
+// receta_permitida: ¿se puede ofrecer la receta, con los cambios (sustitutos) elegidos? Devuelve la lista de avisos o null.
+function rdPermitida(r,P,cambios){
+  const refs=r.ing.map(x=>x[0]).filter(i=>!cambios[i]); for (const k in cambios) cambios[k].usar.forEach(u=>refs.push(u[0]));
+  for (const i of refs){ const x=rdIng(i); if (rdAlergico(x,P)) return null; }
+  for (const i of refs){ const x=rdIng(i); if (rdNoDieta(x,P)) return null; }
+  const av=[];
+  if (P.embarazo) for (const [ref,mot,niv] of r.emb){ if (cambios[ref]) continue; if (mot==='huevo_crudo'&&P.hp){ av.push('huevo_pasteurizado'); continue; } if (niv==='evitar') return null; av.push(mot); }
+  if (P.lactancia && r.emb.some(([ref,mot])=>mot==='alcohol'&&!cambios[ref])) av.push('lactancia_alcohol');
+  if (P.menor) for (const [ref,mot] of r.emb) if (mot==='alcohol'&&!cambios[ref]) return null;
+  return av;
+}
+function rdProhibido(i,r,P){ if (rdIngProhibido(rdIng(i),P)) return true; if (!r.emb.length||!(P.embarazo||P.menor)) return false;
+  for (const [ref,mot,niv] of r.emb){ if (mot==='huevo_crudo'&&P.hp) continue; if (ref===i&&((P.embarazo&&niv==='evitar')||(P.menor&&mot==='alcohol'))) return true; }
+  return false; }
+// tg: grupos que tiene en casa (Mi despensa) o null (recetario: no hace falta tenerlo)
+function rdSusValido(s,P,tg){
+  const C=rdCache(P); if (tg&&!tg.__id) tg.__id=++RD_SETID; const k=s.id+'|'+(tg?tg.__id:0); let v=C.su.get(k); if (v===undefined){ v=rdSusValido0(s,P,tg); C.su.set(k,v); } return v; }
+function rdSusValido0(s,P,tg){
+  for (const a of s.contiene) if (P.evitar.has(RD_FL[a])) return false;
+  if (P.embarazo && s.noUsar.includes('embarazo')) return false;
+  if ((P.dieta==='vegano'||P.dieta==='vegetariano') && !s.sirve.includes(P.dieta)){
+    for (const [ref] of s.usar){ if (rdNoDieta(rdIng(ref),P)) return false; } }
+  return !tg || s.usar.every(([ref])=>tg.has(rdG(ref)));
+}
+// Recetario: ¿la puede comer? Con lo prohibido reemplazado por un sustituto que sirva (sin mirar la despensa).
+function rdSegura(r,P){
+  const cambios={}, bloquea=[];
+  for (const [ref] of r.ing){ if (cambios[ref]||!rdProhibido(ref,r,P)) continue;
+    let ok=false; for (const [sref,sid] of r.sus){ if (sref!==ref) continue; const s=RD.sus[sid]; if (s&&rdSusValido(s,P,null)){ cambios[ref]=s; ok=true; break; } }
+    if (!ok) bloquea.push(ref); }
+  const av=rdPermitida(r,P,cambios);
+  if (av==null){ // ¿por qué? (para «Esta receta no es apta para ti: lleva …»)
+    const por=new Set(bloquea); r.ing.forEach(([ref])=>{ if (!cambios[ref] && rdIngProhibido(rdIng(ref),P)) por.add(ref); });
+    r.emb.forEach(([ref,mot,niv])=>{ if (!cambios[ref] && ((P.embarazo&&niv==='evitar'&&!(mot==='huevo_crudo'&&P.hp))||(P.menor&&mot==='alcohol'))) por.add(ref); });
+    return {ok:false, por:[...por], cambios:{}}; }
+  return {ok:true, cambios, avisos:[...new Set(av)]};
+}
+function rdComidasDe(r){ const out=[]; (r.tc||[]).forEach(t=>(RD_COMIDA_DE_TIPO[t]||[t]).forEach(c=>{ if (RD_COMIDAS.includes(c)&&!out.includes(c)) out.push(c); })); return out; }
+const RD_UT_VAR={freidora_aire:'freidora_aire',microondas:'microondas',olla_presion:'olla_presion',parrilla:'parrilla',sarten:'sarten',plancha:'plancha',vapor:'vaporera',wok:'wok'};
+function rdVarianteSin(r,falta,tengo){ const H=new Set(['horno','fuente_horno','bandeja_horno']); if (![...falta].every(u=>H.has(u))) return false;
+  return (r.vars||[]).some(m=>RD_UT_VAR[m]&&tengo.has(RD_UT_VAR[m])); }
+function rdPasaFiltros(r,F,P){
+  const t=r.t||[0,0,0];
+  if (F.max_min && ((t[0]||0)+(t[1]||0))>F.max_min) return false;
+  if (F.dificultad && F.dificultad.length && !F.dificultad.includes(r.dif)) return false;
+  if (P.ut && F.solo_mis_utensilios!==false){ const falta=new Set((r.ut||[]).filter(u=>!P.ut.has(u))); if (falta.size && !rdVarianteSin(r,falta,P.ut)) return false; }
+  if ((P.gustos[r.id]||0)<0) return false;
+  return true;
+}
+// redondeos iguales a los de Python (round): el valor binario exacto y, en un empate exacto, al par
+function pyRound0(x){ const f=Math.floor(x), d=x-f; if (d===0.5) return f%2===0?f:f+1; return Math.round(x); }
+function pyRound2(x){ if (Number.isInteger(x*8) && Number.isInteger(x*1000) && Math.abs(Math.round(x*1000))%10===5){ const f=Math.floor(x*100); return (f%2===0?f:f+1)/100; }
+  const r=Number(x.toFixed(2)); return r===0?0:r; }
+function rdPuntaje(r,P,venc){
+  let p=0; const nec=RD.dsp.recetas_necesitan[r.id]||[];
+  venc=venc||new Set([...P.vence].map(rdG)); if (venc.size) new Set(nec).forEach(g=>{ if (venc.has(g)) p+=30; });
+  p+=20*Math.max(0,P.gustos[r.id]||0);
+  if (P.pais && (r.paises||[]).includes(P.pais)) p+=8;
+  const mr=r.mr, mp=r.mp;
+  if (!P.tca && P.kcalRest && mr[0]){ const k=mr[0], rest=Math.max(P.kcalRest,0); p+=10*Math.max(0,1-Math.abs(k-rest*0.4)/Math.max(rest,300)); }
+  if (!P.tca && P.objetivo==='ganar' && mp[0]) p+=Math.min(6,6*mp[1]*4/mp[0]/0.3);
+  if (!P.tca && P.objetivo==='bajar' && mr[0]) p+=Math.min(6,6*(mr[1]*4/mr[0])/0.3);
+  if (P.rinon && mr[6]!=null) p-=Math.min(6,mr[6]/400);
+  if (r.ver!=='verificada') p-=2;
+  if ((r.tc||[]).every(t=>t==='salsa'||t==='guarnicion')) p-=15;
+  return pyRound2(p);
+}
+const rdOrden=(a,b)=>b.puntaje-a.puntaje||(a.id<b.id?-1:a.id>b.id?1:0);
+// Recetas con lo que tengo. tengo: ids marcados (con los básicos que no se quitaron). Devuelve {res:{comida:{solo,sustituto,faltan}}, teFaltan}
+function rdCalcular(tengo,P,F){
+  F=F||{}; const tg=new Set([...tengo].map(rdG)), tf={}, venc=new Set([...P.vence].map(rdG));
+  // sin alergias, dieta, embarazo, lactancia ni minoría de edad no hay nada que quitar: se salta esa parte
+  const libre=!P.evitar.size&&P.dieta==='todo'&&!P.embarazo&&!P.menor&&!P.lactancia;
+  tg.forEach(gr=>{ const f=RD.familia_de[gr]; if (f && !(f in tf)) tf[f]=gr; });
+  const res={}; RD_COMIDAS.forEach(c=>res[c]={solo:[],sustituto:[],faltan:[]}); const abre={};
+  for (const rid in RD.dsp.recetas_necesitan){
+    const r=RD.rec.get(rid); if (!r || !rdPasaFiltros(r,F,P)) continue;
+    const nec=RD.dsp.recetas_necesitan[rid], usaTu=[], faltan=[];
+    for (const gr of nec){ if (tg.has(gr)) continue; const f=RD.familia_de[gr]; if (f && (f in tf)){ usaTu.push([gr,tf[f]]); continue; } faltan.push(gr); }
+    // poda: si ni con todos sus sustitutos posibles bajaría a 2 faltantes, la receta no sale (mismo resultado, mucho más rápido)
+    if (faltan.length>RD_MAX_FALTAN){ const sg=r.susG||(r.susG=new Set(r.sus.map(x=>rdG(x[0])))); let n=0; for (const gr of faltan) if (!sg.has(gr)) n++; if (n>RD_MAX_FALTAN) continue; }
+    const cambios={};
+    if (faltan.length){ for (const [ref,sid] of r.sus){ const gr=rdG(ref); if (faltan.includes(gr) && !cambios[ref]){ const s=RD.sus[sid]; if (s && rdSusValido(s,P,tg)) cambios[ref]=s; } } }
+    if (!libre) for (const [ref] of r.ing){ if (cambios[ref] || !rdProhibido(ref,r,P)) continue;
+      for (const [sref,sid] of r.sus){ if (sref===ref){ const s=RD.sus[sid]; if (s && rdSusValido(s,P,tg)){ cambios[ref]=s; break; } } } }
+    const nc=Object.keys(cambios).length;
+    const av=libre&&!nc?RD_SIN_AVISOS:rdPermitida(r,P,cambios); if (av==null) continue;
+    let ft=faltan; if (nc&&faltan.length){ const cub=new Set(Object.keys(cambios).map(rdG)); ft=faltan.filter(gr=>!cub.has(gr)); }
+    if (ft.length>RD_MAX_FALTAN) continue;
+    const cid={}; for (const k in cambios) cid[k]=cambios[k].id;
+    const item={id:rid, usaTu, cambios:cid, faltan:ft, avisos:av, puntaje:rdPuntaje(r,P,venc)};
+    let nivel;
+    if (!ft.length && !nc) nivel='solo'; else if (!ft.length) nivel='sustituto';
+    else if (ft.length<=RD_MAX_FALTAN){ nivel='faltan'; ft.forEach(gr=>abre[gr]=(abre[gr]||0)+(ft.length===1?2:1)); }
+    else continue;
+    (r.comidas||(r.comidas=rdComidasDe(r))).forEach(c=>res[c][nivel].push(item));
+  }
+  for (const c in res) for (const n in res[c]) res[c][n].sort(rdOrden);
+  const teFaltan=Object.entries(abre).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:a[0]>b[0]?1:0)).slice(0,10);
+  return {res, teFaltan};
+}
+function rdGrupoPermitido(gr,P){
+  const G=RD.dsp.grupos[gr], ms=G?G.miembros:[gr];
+  for (const i of ms){ const x=rdIng(i); if (!x) continue; for (const l of P.evitar) if (x.fl.includes(l)) return false;
+    if (P.dieta==='vegano'&&/[AV]/.test(x.fl)) return false; if (P.dieta==='vegetariano'&&x.fl.includes('A')) return false; }
+  if (P.embarazo||P.menor){ const E=RD.dsp.emb_ing||{}, N=RD.dsp.emb_nivel||{};
+    for (const i of ms){ const mo=E[i]; if (mo && ((P.embarazo&&N[mo]==='evitar')||(P.menor&&mo==='alcohol'))) return false; } }
+  return true;
+}
+function rdSugerencias(tengo,P,recientes,teFaltan,nMax){
+  nMax=nMax||8; const tg=new Set([...tengo].map(rdG)), out=[], vistos=new Set();
+  for (const [gr,n] of teFaltan){ if (!vistos.has(gr) && rdGrupoPermitido(gr,P)){ out.push({tipo:'abre',grupo:gr,recetas:n}); vistos.add(gr); } }
+  for (const i of (recientes||[]).slice(-3).reverse()){
+    for (const s of (RD.dsp.suelen_ir_con[rdG(i)]||[])){ const gr=s.grupo;
+      if (tg.has(gr)||vistos.has(gr)||!rdGrupoPermitido(gr,P)) continue; out.push({tipo:'suele',grupo:gr,con:rdG(i)}); vistos.add(gr); break; } }
+  return out.slice(0,nMax);
+}
+// gratis: una receta al día en Mi despensa; queda fija hasta el día siguiente aunque cambie la despensa
+function rdRecetaGratisDespensa(estado,hoy,tengo,P,comida){
+  if (estado && estado.dia===hoy) return {estado, receta:estado.receta||null};
+  const {res}=rdCalcular(tengo,P); const orden=[comida].concat(RD_COMIDAS.filter(c=>c!==comida));
+  for (const nivel of ['solo','sustituto','faltan']) for (const c of orden){ if (res[c][nivel].length){ const rid=res[c][nivel][0].id; return {estado:{dia:hoy,receta:rid,comida:c}, receta:rid}; } }
+  return {estado:{dia:hoy,receta:null}, receta:null};
+}
+// ración a tu medida: gramos para cuadrar con lo que queda hoy (null con TCA, menores o sin datos)
+function rdRacionAMedida(r,comida,P){
+  if (P.tca||P.menor||!P.kcalRest||!r.mp[0]) return null;
+  const REP=rdReparto(), faltan=Object.keys(REP).filter(c=>!P.anotadas.has(c));
+  if (!(comida in REP) || !faltan.includes(comida)) return null;
+  const cuota=P.kcalRest*REP[comida]/faltan.reduce((a,c)=>a+REP[c],0);
+  let g=cuota/r.mp[0]*100; const lo=r.rg*((P.embarazo||P.lactancia)?1:0.5);
+  g=Math.min(Math.max(g,lo),r.rg*1.5);
+  return pyRound0(g/10)*10;
+}
+// macros de una ración con los sustitutos elegidos: la ración de la receta más la diferencia de los ingredientes cambiados
+function rdMacrosRacion(r,cambiosIds){
+  const m=r.mr.slice(); const K=['k','p','c','g','f','a','na'];
+  for (const ref in (cambiosIds||{})){ const s=RD.sus[cambiosIds[ref]], it=r.ing.find(x=>x[0]===ref); if (!s||!it) continue;
+    const fac=(r.sus.find(x=>x[0]===ref&&x[1]===s.id)||[0,0,it[1]/(s.porCada||it[1]||1)])[2]||1, x0=rdIng(ref);
+    K.forEach((k,j)=>{ let d=-((x0&&x0[k])||0)*it[1]/100; s.usar.forEach(([u,g])=>{ const xu=rdIng(u); d+=((xu&&xu[k])||0)*g*fac/100; }); m[j]=(m[j]==null?null:Math.max(0,m[j]+d/(r.rac||1))); }); }
+  return m;
+}
+
+
+// textos de Premium del recetario (premium.js los escribe en español; la tabla de traducción los pasa a inglés y portugués)
+[['Las 2.185 recetas completas (raciones a tu medida, variantes, filtros, favoritas y sustitutos) son parte de Premium. Gratis tienes 1 receta completa al día.','All 2,185 full recipes (portions that fit you, variants, filters, favourites and substitutes) are part of Premium. Free gives you 1 full recipe a day.','As 2.185 receitas completas (porções sob medida, variantes, filtros, favoritas e substitutos) fazem parte do Premium. Grátis você tem 1 receita completa por dia.'],
+ ['Mi despensa completa (todas las recetas con lo que tienes, sugerencias y lo que falta) es parte de Premium. Gratis tienes 1 receta al día.','The full My pantry (every recipe with what you have, suggestions and missing items) is part of Premium. Free gives you 1 recipe a day.','A Minha despensa completa (todas as receitas com o que você tem, sugestões e o que falta) faz parte do Premium. Grátis você tem 1 receita por dia.'],
+ ['1 ración','1 serving','1 porção']].forEach(x=>trExtraAdd(x[0],x[1],x[2]));
+/* ---------- Recetario: pantalla, búsqueda y receta gratis del día ---------- */
+// Memoria por perfil: la seguridad de cada receta se calcula una vez por combinación de alergias, dieta y etapa
+let RD_SEG={sig:null, m:new Map()};
+function rdSig(P){ return [[...P.evitar].sort().join(''),P.dieta,P.embarazo,P.lactancia,P.hp,P.menor].join('|'); }
+function rdSeg(r,P){ const s=rdSig(P); if (RD_SEG.sig!==s){ RD_SEG={sig:s, m:new Map()}; } let v=RD_SEG.m.get(r.id); if (!v){ v=rdSegura(r,P); RD_SEG.m.set(r.id,v); } return v; }
+const rdSoloAcomp=r=>(r.tc||[]).every(t=>t==='salsa'||t==='guarnicion');
+// Gratis: cada día 1 receta completa al azar entre las que encajan con el perfil, los alérgenos y el país. El azar queda fijo
+// todo el día ({dia, receta}); al día siguiente sale otra. Nunca una receta prohibida: si el perfil cambia, se elige otra.
+function rdGratisHoy(P){
+  if (!RD) return null; P=P||rdPerfil(); const R=rdS(), hoy=dayKey();
+  if (R.gratis.dia===hoy){ const r=R.gratis.receta&&RD.rec.get(R.gratis.receta); if (!R.gratis.receta) return null; if (r){ const s=rdSeg(r,P); if (s.ok&&!Object.keys(s.cambios).length&&(P.gustos[r.id]||0)>=0) return r.id; } }
+  const elegir=conPais=>{ const L=[]; RD.rec.forEach(r=>{ if ((P.gustos[r.id]||0)<0||rdSoloAcomp(r)) return; if (conPais&&P.pais&&!(r.paises||[]).includes(P.pais)) return;
+    const s=rdSeg(r,P); if (s.ok&&!Object.keys(s.cambios).length) L.push(r.id); }); return L; };
+  let L=elegir(true); if (!L.length) L=elegir(false);
+  const rid=L.length?L[Math.floor(Math.random()*L.length)]:null; R.gratis={dia:hoy, receta:rid}; save(); return rid;
+}
+function rdAcceso(rid){ if (premOK()) return true; const R=rdS(); return !!rid && R.gratis.dia===dayKey() && R.gratis.receta===rid; }
+// estado de la pantalla Recetas (no se guarda: al volver se empieza limpio)
+const RDV={q:'', comida:null, n:30};
+function rdFiltros(){ const R=rdS(); const F=R.filtros=(R.filtros&&typeof R.filtros==='object')?R.filtros:{}; if (!premOK()) return {}; return F; }
+function rdFiltrosActivos(){ const F=rdFiltros(); return (F.paises&&F.paises.length?1:0)+(F.max_min?1:0)+(F.dificultad&&F.dificultad.length?1:0)+(F.metodo?1:0)+(F.misUt?1:0)+(F.tags&&F.tags.length?F.tags.length:0); }
+function rdPasaFiltroRecetario(r,F,P){
+  if (F.paises&&F.paises.length&&!(r.paises||[]).some(c=>F.paises.includes(c))) return false;
+  const t=r.t||[0,0,0]; if (F.max_min && ((t[0]||0)+(t[1]||0))>F.max_min) return false;
+  if (F.dificultad&&F.dificultad.length&&!F.dificultad.includes(r.dif)) return false;
+  if (F.metodo && !(r.vars||[]).includes(F.metodo)) return false;
+  if (F.misUt && P.ut){ const falta=new Set((r.ut||[]).filter(u=>!P.ut.has(u))); if (falta.size && !rdVarianteSin(r,falta,P.ut)) return false; }
+  if (F.tags&&F.tags.length&&!F.tags.every(t=>(r.tags||[]).includes(t))) return false;
+  return true;
+}
+const RD_CHIPS=[['desayuno','Desayuno','Breakfast','Café da manhã'],['almuerzo','Almuerzo','Lunch','Almoço'],['merienda','Merienda','Afternoon snack','Lanche da tarde'],['cena','Cena','Dinner','Jantar'],['postre','Postres','Desserts','Sobremesas'],['guarnicion','Guarniciones','Side dishes','Acompanhamentos']];
+function rdBuscar(q,P,comida){
+  const F=rdFiltros(), words=anorm(q||'').trim().split(/\s+/).filter(Boolean), qq=words.join(' ');
+  const ok=[], noAptas=[];
+  RD.rec.forEach(r=>{
+    if (comida && !(r.tc||[]).includes(comida)) return;
+    if (words.length && !words.every(w=>r.busN.includes(w))) return;
+    if (!rdPasaFiltroRecetario(r,F,P)) return;
+    if (!words.length && (P.gustos[r.id]||0)<0) return;
+    const s=rdSeg(r,P); if (!s.ok){ if (words.length) noAptas.push([r,s]); return; }
+    let sc=rdPuntaje(r,P,RD_SIN_VENCE);
+    if (words.length){ const nm=anorm(rdNom(r)); sc+= nm===qq?60: nm.startsWith(qq)?40: nm.split(/[\s,()-]+/).some(t=>t.startsWith(words[0]))?25: 0; }
+    ok.push([r,sc]); });
+  ok.sort((a,b)=>b[1]-a[1]||(a[0].id<b[0].id?-1:1));
+  return {ok:ok.map(x=>x[0]), noAptas:noAptas.slice(0,3)};
+}
+function rdTiempo(r){ const t=r.t||[0,0,0], m=(t[0]||0)+(t[1]||0)+(t[2]||0); if (!m) return ''; const h=Math.floor(m/60), mm=m%60; return h?(mm?`${h} h ${mm} min`:`${h} h`):`${m} min`; }
+function rdAvisaPara(r,P,s){ return !!(s&&((s.avisos&&s.avisos.length)||Object.keys(s.cambios||{}).length)) || (P.evitar.size && r.al.length) ; }
+function rdCard(r,P,o){
+  o=o||{}; const s=rdSeg(r,P), acc=rdAcceso(r.id), kc=r.mr[0], pais=(r.paises||[]).slice(0,2).map(rdPaisNom).join(' · ');
+  const esc2=x=>esc(x);
+  return `<button class="rdcard" data-a="rdAbrir" data-v="${r.id}"><span class="rdico">${rdIco(r.fam,26)}</span><span class="grow" style="min-width:0;text-align:left">
+    <span class="b rdnom" translate="no">${esc2(rdNom(r))}</span><span class="xs mut" style="display:block;margin-top:2px">${esc(pais)}${rdTiempo(r)?' · '+rdTiempo(r):''}${!P.tca&&kc?' · '+fmtK(kc)+' '+tx('por ración','per serving',{pt:'por porção'}):''}</span>
+    ${o.extra||''}</span>${rdAvisaPara(r,P,s)&&(s.avisos.length||Object.keys(s.cambios).length)?`<span class="rdesc" title="${tx('Tiene un aviso para ti','Has a note for you',{pt:'Tem um aviso para você'})}">${I('shield',18)}</span>`:''}${acc?'':`<span class="mut">${I('lock',16)}</span>`}</button>`;
+}
+function viewRecetas(){
+  if (!RD){ rdPedir(); return rdPreparando(); }
+  if (!rdS().pais && !rdS().otro) return rdPaisCard('recetas');
+  const P=rdPerfil(), pr=premOK(), F=rdFiltros(), nf=rdFiltrosActivos();
+  let h=`<div class="row" style="gap:8px;margin-bottom:10px"><div class="search grow">${I('search',20)}<input class="inp" id="rdQ" placeholder="${tx('Busca una receta o un ingrediente','Search a recipe or an ingredient',{pt:'Busque uma receita ou um ingrediente'})}" value="${esc(RDV.q)}" data-in="rdQ" autocomplete="off"></div>
+    <button class="ibtn" style="flex:0 0 auto;background:var(--card2);position:relative" data-a="rdFiltrosAbrir" aria-label="${tx('Filtros','Filters',{pt:'Filtros'})}">${I('filter',20)}${nf?`<span class="rdbadge">${nf}</span>`:pr?'':`<span class="rdlockmini">${I('lock',10)}</span>`}</button></div>
+    <div class="chips scroll" style="margin-bottom:10px">${RD_CHIPS.map(([k,es,en,pt])=>`<button class="chip ${RDV.comida===k?'on':''}" data-a="rdComida" data-v="${k}" aria-pressed="${RDV.comida===k}">${tx(es,en,{pt})}</button>`).join('')}</div>`;
+  h+=rdDestacada(P);
+  h+=`<div id="rdlista">${rdListaHtml(P)}</div>`;
+  return h;
+}
+function rdDestacada(P){
+  if (RDV.q) return '';
+  if (!premOK()){
+    const rid=rdGratisHoy(P), r=rid&&RD.rec.get(rid);
+    if (!r) return '';
+    return `<div class="sec" style="margin-top:4px">${tx('Tu receta de hoy','Your recipe of the day',{pt:'Sua receita de hoje'})}</div>${rdCard(r,P,{extra:`<span class="xs" style="display:block;margin-top:4px;color:var(--okt)">${tx('Completa solo hoy · mañana sale otra','Complete today only · a new one tomorrow',{pt:'Completa só hoje · amanhã sai outra'})}</span>`})}
+      <p class="xs mut" style="margin:2px 4px 12px;line-height:1.4">${tx('Las demás se ven con candado. Con Premium tienes todas completas.','The rest are locked. With Premium you get all of them in full.',{pt:'As outras aparecem com cadeado. Com Premium você tem todas completas.'})}</p>`;
+  }
+  const m=RDV.comida&&RD_REPARTO_OK(RDV.comida)?RDV.comida:mealNow(), r=rdProxima(P,m);
+  if (!r) return '';
+  return `<div class="sec" style="margin-top:4px">${tx('Para tu próxima comida','For your next meal',{pt:'Para a sua próxima refeição'})}</div>${rdCard(r,P)}`;
+}
+const RD_REPARTO_OK=m=>['desayuno','almuerzo','merienda','cena'].includes(m);
+// receta sugerida para la próxima comida: con lo que tiene en casa si marcó su despensa; si no, la mejor del recetario
+function rdProxima(P,m){
+  m=RD_REPARTO_OK(m)?m:'cena';
+  const c=dsCalculo(P); if (c){ for (const nivel of ['solo','sustituto']){ const L=c.res[m][nivel]; if (L.length) return RD.rec.get(L[0].id); } }
+  const L=rdBuscar('',P,m).ok; return L[0]||null;
+}
+function rdListaHtml(P){
+  P=P||rdPerfil(); const {ok,noAptas}=rdBuscar(RDV.q,P,RDV.comida);
+  let h='';
+  noAptas.forEach(([r,s])=>{ const nom=s.por.slice(0,3).map(i=>rdNom(rdIng(i))).filter(Boolean).join(', ');
+    h+=`<div class="card xs mut" style="display:flex;gap:10px;align-items:flex-start"><span>${I('shield',18)}</span><span class="grow" style="line-height:1.45"><b translate="no">${esc(rdNom(r))}</b>: ${tx('esta receta no es apta para ti','this recipe is not suitable for you',{pt:'esta receita não é adequada para você'})}${nom?`: ${tx('lleva','it has',{pt:'leva'})} <span translate="no">${esc(nom)}</span>`:''}.</span></div>`; });
+  if (!ok.length) return h+`<p class="sm mut" style="text-align:center;margin:24px 8px;line-height:1.5">${RDV.q?tx('No hay recetas con ese nombre que puedas comer.','No recipes with that name that you can eat.',{pt:'Não há receitas com esse nome que você possa comer.'}):tx('No hay recetas con estos filtros.','No recipes with these filters.',{pt:'Não há receitas com estes filtros.'})}</p>`;
+  h+=`<div class="xs mut" style="margin:6px 4px 6px">${tx(`${ok.length} recetas`,`${ok.length} recipes`,{pt:`${ok.length} receitas`})}</div>`;
+  h+=ok.slice(0,RDV.n).map(r=>rdCard(r,P)).join('');
+  if (ok.length>RDV.n) h+=`<button class="btn wide" style="margin-top:6px" data-a="rdMas">${tx('Ver más recetas','See more recipes',{pt:'Ver mais receitas'})}</button>`;
+  return h;
+}
+let RD_QT=null;
+IN.rdQ=el=>{ RDV.q=el.value; RDV.n=30; clearTimeout(RD_QT); RD_QT=setTimeout(()=>{ const b=document.getElementById('rdlista'); if (b) b.innerHTML=rdListaHtml(); },120); };
+A.rdComida=v=>{ RDV.comida=RDV.comida===v?null:v; RDV.n=30; render.keep=true; render(); };
+A.rdMas=()=>{ RDV.n+=30; const b=document.getElementById('rdlista'); if (b) b.innerHTML=rdListaHtml(); };
+A.rdAbrir=id=>{ if (!RD||!RD.rec.has(id)) return; rdPasos(); openLayer('rdReceta',{id, pg:0, key:id, m:RD_MEAL||RDV.comida||null}); };
+function rdPreparando(){ return `<div class="card" style="text-align:center;padding:28px 18px"><div style="color:var(--act)">${I('book',30)}</div><div class="b" style="margin-top:10px">${RD_ERR?tx('No se pudieron abrir las recetas','The recipes could not be opened',{pt:'Não foi possível abrir as receitas'}):tx('Preparando las recetas…','Preparing the recipes…',{pt:'Preparando as receitas…'})}</div>${RD_ERR?`<button class="btn wide" style="margin-top:12px" data-a="rdReintentar">${tx('Reintentar','Try again',{pt:'Tentar de novo'})}</button>`:''}</div>`; }
+A.rdReintentar=()=>{ RD_ERR=0; rdCargar(); render.keep=true; render(); };
+
+/* ---------- País de las recetas (la primera vez que entra a Recetas o Despensa) ---------- */
+function rdPaisCard(){
+  const reg=regionUsuario(), P=RD.dsp.paises_idioma.paises, sug=P[reg]?reg:null;
+  return `<div class="card" style="padding:18px 16px"><div style="color:var(--act)">${I('globe',28)}</div><div class="b" style="font-size:17px;margin-top:8px">${tx('¿De qué país son tus recetas?','Which country are your recipes from?',{pt:'De que país são suas receitas?'})}</div>
+    <p class="sm mut" style="line-height:1.5;margin:6px 0 12px">${tx('Las recetas y los alimentos salen con los nombres de allí (palta o aguacate, frutilla o fresa). La app sigue en su idioma y lo cambias cuando quieras en los ajustes de Mi despensa.','Recipes and foods use the names from there. The app keeps its language, and you can change this anytime in My pantry settings.',{pt:'As receitas e os alimentos aparecem com os nomes de lá. O app continua no seu idioma e você muda isso quando quiser nos ajustes da Minha despensa.'})}</p>
+    ${sug?`<button class="btn pri wide" data-a="rdPaisSet" data-v="${sug}">${esc(rdPaisNom(sug))}</button>`:''}
+    <button class="btn wide" style="margin-top:8px" data-a="rdPaisLista">${sug?tx('Elegir otro país','Choose another country',{pt:'Escolher outro país'}):tx('Elegir mi país','Choose my country',{pt:'Escolher meu país'})}</button></div>`;
+}
+A.rdPaisLista=()=>openLayer('rdPais',{q:''});
+SCREENS.rdPais=p=>{
+  if (!RD) return lhdr(tx('País de las recetas','Recipe country',{pt:'País das receitas'}))+`<div class="lbody">${rdPreparando()}</div>`;
+  const P=RD.dsp.paises_idioma.paises, L=LANG(), q=anorm(p.q||''), cur=rdS().pais;
+  const lista=Object.keys(P).map(c=>[c,P[c].nombre[L]||P[c].nombre.es]).filter(([c,n])=>!q||anorm(n).includes(q)).sort((a,b)=>a[1].localeCompare(b[1],L));
+  const O=RD.dsp.paises_idioma.otros_paises;
+  return lhdr(tx('País de las recetas','Recipe country',{pt:'País das receitas'}))+`<div class="lbody" style="padding-top:12px">
+    <div class="search">${I('search',20)}<input class="inp" placeholder="${tx('Buscar país','Search country',{pt:'Buscar país'})}" value="${esc(p.q||'')}" data-in="rdPaisQ" autocomplete="off"></div>
+    <div class="card" style="padding:4px 14px;margin-top:12px" id="rdpaislist">${lista.map(([c,n])=>`<button class="row" style="width:100%;padding:12px 0;gap:10px;border-bottom:1px solid var(--line);text-align:left" data-a="rdPaisSet" data-v="${c}"><span class="grow">${esc(n)}</span>${cur===c?`<span style="color:var(--act)">${I('check',18)}</span>`:''}</button>`).join('')||`<p class="sm mut">${tx('No está en la lista: elige el idioma abajo.','Not on the list: choose the language below.',{pt:'Não está na lista: escolha o idioma abaixo.'})}</p>`}</div>
+    <div class="sec">${tx('Mi país no está','My country is not listed',{pt:'Meu país não está'})}</div>
+    <div class="card" style="padding:4px 14px">${Object.entries(O).map(([l,o])=>`<button class="row" style="width:100%;padding:12px 0;gap:10px;border-bottom:1px solid var(--line);text-align:left" data-a="rdOtroIdioma" data-v="${l}"><span class="grow">${esc(o[L]||o.es)}</span>${!cur&&rdS().otro&&rdS().idioma===l?`<span style="color:var(--act)">${I('check',18)}</span>`:''}</button>`).join('')}</div>
+    <p class="xs mut" style="margin:10px 4px;line-height:1.45">${tx('Pronto habrá recetas de más países.','Recipes from more countries are coming soon.',{pt:'Em breve haverá receitas de mais países.'})}</p></div>`;
+};
+IN.rdPaisQ=el=>{ const l=LAYERS[LAYERS.length-1]; if (!l||l.t!=='rdPais') return; l.p.q=el.value; const b=document.getElementById('rdpaislist'); const tmp=document.createElement('div'); tmp.innerHTML=SCREENS.rdPais(l.p); const nb=tmp.querySelector('#rdpaislist'); if (b&&nb) b.innerHTML=nb.innerHTML; };
+A.rdPaisSet=c=>{ const P=RD&&RD.dsp.paises_idioma.paises[c]; if (!P) return; const R=rdS(), L=LANG();
+  R.pais=c; R.otro=false; R.idioma=P.idiomas.includes(L)?L:P.idiomas[0]; R.var=P.variante||c; RD_SEG.sig=null; save();
+  if (LAYERS.length&&LAYERS[LAYERS.length-1].t==='rdPais') closeLayer(); else { render.keep=true; render(); } };
+A.rdOtroIdioma=l=>{ const O=RD&&RD.dsp.paises_idioma.otros_paises[l]; if (!O) return; const R=rdS(); R.pais=null; R.otro=true; R.idioma=l; R.var=O.variante; save();
+  if (LAYERS.length&&LAYERS[LAYERS.length-1].t==='rdPais') closeLayer(); else { render.keep=true; render(); } };
+
+/* ---------- Filtros del recetario (Premium) ---------- */
+A.rdFiltrosAbrir=()=>{ if (!premOK()) return rdLimite('filtros'); openLayer('rdFiltros',{}); };
+SCREENS.rdFiltros=()=>{
+  const F=rdFiltros(), C=RD.cat, L=LANG(), P=RD.dsp.paises_idioma.paises;
+  const chip=(act,v,lab,on)=>`<button class="chip ${on?'on':''}" data-a="${act}" data-v="${v}" aria-pressed="${!!on}">${esc(lab)}</button>`;
+  const conRec=new Set(); RD.rec.forEach(r=>(r.paises||[]).forEach(c=>conRec.add(c)));
+  const paises=[...conRec].filter(c=>P[c]||C.paises[c]).map(c=>[c,(P[c]?P[c].nombre[L]||P[c].nombre.es:(C.paises[c][L]||C.paises[c].es))]).sort((a,b)=>a[1].localeCompare(b[1],L));
+  const T=C.etiquetas||{};
+  return lhdr(tx('Filtros','Filters',{pt:'Filtros'}))+`<div class="lbody" style="padding-top:8px">
+    <div class="sec">${tx('País de la receta','Recipe country',{pt:'País da receita'})}</div><div class="chips">${chip('rdfPais','',tx('Todos','All',{pt:'Todos'}),!(F.paises&&F.paises.length))}${paises.map(([c,n])=>chip('rdfPais',c,n,(F.paises||[]).includes(c))).join('')}</div>
+    <p class="xs mut" style="margin:6px 4px 0">${tx('Pronto habrá más países.','More countries coming soon.',{pt:'Em breve haverá mais países.'})}</p>
+    <div class="sec">${tx('Tiempo','Time',{pt:'Tempo'})}</div><div class="chips">${[[0,tx('Cualquiera','Any',{pt:'Qualquer'})],[20,'≤ 20 min'],[40,'≤ 40 min'],[60,'≤ 1 h']].map(([v,l])=>chip('rdfTiempo',v,l,(F.max_min||0)===v)).join('')}</div>
+    <div class="sec">${tx('Dificultad','Difficulty',{pt:'Dificuldade'})}</div><div class="chips">${Object.entries(C.dificultad).map(([k,o])=>chip('rdfDif',k,o[L]||o.es,(F.dificultad||[]).includes(k))).join('')}</div>
+    <div class="sec">${tx('Método','Method',{pt:'Método'})}</div><div class="chips">${chip('rdfMet','',tx('Cualquiera','Any',{pt:'Qualquer'}),!F.metodo)}${Object.entries(C.metodos).map(([k,o])=>chip('rdfMet',k,o[L]||o.es,F.metodo===k)).join('')}</div>
+    <div class="sec">${tx('Utensilios','Utensils',{pt:'Utensílios'})}</div><div class="chips">${chip('rdfUt','1',tx('Solo con mis utensilios','Only with my utensils',{pt:'Só com meus utensílios'}),!!F.misUt)}</div>
+    ${F.misUt&&!Array.isArray(dsS().ut)?`<p class="xs mut" style="margin:6px 4px 0">${tx('Elige tus utensilios en los ajustes de Mi despensa.','Choose your utensils in My pantry settings.',{pt:'Escolha seus utensílios nos ajustes da Minha despensa.'})}</p>`:''}
+    <div class="sec">${tx('Dieta y etiquetas','Diet and labels',{pt:'Dieta e rótulos'})}</div><div class="chips">${Object.entries(T).map(([k,o])=>`<span class="row" style="gap:2px;display:inline-flex">${chip('rdfTag',k,rdTagNom(k),(F.tags||[]).includes(k))}${RD_TAG_INFO[k]?`<button class="ibtn sm" style="width:30px;height:30px" data-a="rdTagInfo" data-v="${k}" aria-label="${tx('Qué significa','What it means',{pt:'O que significa'})}">${I('info',15)}</button>`:''}</span>`).join('')}</div>
+    <p class="xs mut" style="margin:8px 4px 0;line-height:1.45">${tx('«Compatible» no es lo mismo que «certificado»: revisa siempre la etiqueta de lo que compras.','“Compatible” is not the same as “certified”: always check the label of what you buy.',{pt:'“Compatível” não é o mesmo que “certificado”: confira sempre o rótulo do que você compra.'})}</p></div>
+    <div class="lfoot" style="display:flex;gap:8px"><button class="btn grow" data-a="rdfLimpiar">${tx('Quitar filtros','Clear filters',{pt:'Limpar filtros'})}</button><button class="btn pri grow" data-a="back">${tx('Ver recetas','See recipes',{pt:'Ver receitas'})}</button></div>`;
+};
+const RD_TAG_N={vegano:['Vegana','Vegan','Vegana'],vegetariano:['Vegetariana','Vegetarian','Vegetariana'],apto_celiaco:['Apta para celíacos','Coeliac-friendly','Apta para celíacos'],sin_lacteos:['Sin lácteos','Dairy-free','Sem laticínios'],sin_alcohol:['Sin alcohol','Alcohol-free','Sem álcool'],keto:['Keto','Keto','Keto'],low_carb:['Baja en carbohidratos','Low carb','Baixo carboidrato'],paleo:['Paleo','Paleo','Paleo'],halal:['Compatible con halal','Halal-compatible','Compatível com halal'],kosher:['Compatible con kosher','Kosher-compatible','Compatível com kosher'],pescetariano:['Pescetariana','Pescatarian','Pescetariana'],alto_en_proteina:['Alta en proteína','High protein','Rica em proteína'],fuente_de_proteina:['Fuente de proteína','Source of protein','Fonte de proteína'],alto_en_fibra:['Alta en fibra','High fibre','Rica em fibras'],bajo_en_sodio:['Baja en sodio','Low sodium','Baixo sódio'],bajo_en_grasa:['Baja en grasa','Low fat','Baixo teor de gordura'],bajo_en_azucares:['Baja en azúcares','Low sugar','Baixo açúcar'],mediterranea:['Mediterránea','Mediterranean','Mediterrânea'],dash:['DASH','DASH','DASH'],mind:['MIND','MIND','MIND']};
+function rdTagNom(k){ const n=RD_TAG_N[k]; return n?tx(n[0],n[1],{pt:n[2]}):k; }
+const RD_TAG_INFO={
+  keto:['Muy pocos carbohidratos: unos 20 a 50 g al día, o menos del 10 % de la energía. PandarIA la marca cuando una ración tiene muy pocos carbohidratos netos.','Very low in carbs: about 20 to 50 g a day, or under 10% of energy. PandarIA marks it when a serving has very few net carbs.','Muito pouco carboidrato: uns 20 a 50 g por dia, ou menos de 10 % da energia. O PandarIA marca quando uma porção tem muito pouco carboidrato líquido.'],
+  low_carb:['Baja en carbohidratos: menos de unos 130 g al día, o menos del 26 % de la energía. No hay una definición oficial única.','Low carb: under about 130 g a day, or under 26% of energy. There is no single official definition.','Baixo carboidrato: menos de uns 130 g por dia, ou menos de 26 % da energia. Não há uma definição oficial única.'],
+  paleo:['Sin cereales, legumbres, lácteos, azúcar refinado ni ultraprocesados. La definen sus propios autores, no un organismo oficial.','No grains, legumes, dairy, refined sugar or ultra-processed foods. Defined by its own authors, not by an official body.','Sem cereais, leguminosas, laticínios, açúcar refinado nem ultraprocessados. Definida pelos próprios autores, não por um órgão oficial.']};
+A.rdTagInfo=k=>{ const o=RD_TAG_INFO[k]; openModal(`<div class="sheet"><div class="grab"></div><h3>${esc(rdTagNom(k))}</h3><p class="sm" style="line-height:1.5;margin:0 4px 10px">${tx('Es una convención propia de esa dieta, no una norma oficial. PandarIA la marca así:','It is that diet’s own convention, not an official standard. PandarIA marks it like this:',{pt:'É uma convenção própria dessa dieta, não uma norma oficial. O PandarIA marca assim:'})}</p>${o?`<p class="sm" style="line-height:1.5;margin:0 4px 14px">${esc(tx(o[0],o[1],{pt:o[2]}))}</p>`:''}<button class="btn pri wide" data-a="closeModal">OK</button></div>`); };
+function rdfSet(fn){ const F=rdFiltros(); fn(F); save(); refreshTop(); }
+A.rdfPais=v=>rdfSet(F=>{ if (!v){ F.paises=[]; return; } const L=F.paises=F.paises||[]; const i=L.indexOf(v); if (i>=0) L.splice(i,1); else L.push(v); });
+A.rdfTiempo=v=>rdfSet(F=>{ F.max_min=+v||0; });
+A.rdfDif=v=>rdfSet(F=>{ const L=F.dificultad=F.dificultad||[]; const i=L.indexOf(v); if (i>=0) L.splice(i,1); else L.push(v); });
+A.rdfMet=v=>rdfSet(F=>{ F.metodo=v||null; });
+A.rdfUt=()=>rdfSet(F=>{ F.misUt=!F.misUt; });
+A.rdfTag=v=>rdfSet(F=>{ const L=F.tags=F.tags||[]; const i=L.indexOf(v); if (i>=0) L.splice(i,1); else L.push(v); });
+A.rdfLimpiar=()=>rdfSet(F=>{ Object.keys(F).forEach(k=>delete F[k]); });
+
+/* ---------- Ficha de la receta: un libro de 4 páginas ---------- */
+// 1 Portada · 2 Ingredientes · 3 Preparación · 4 Nutrición y avisos. Se pasa con el dedo o con las flechas. Los avisos de
+// seguridad salen también en la portada, con un escudo. Gratis: portada e ingredientes (sin cantidades a medida); el resto
+// con candado, salvo la receta del día.
+const RD_PAGS=[['Portada','Cover','Capa'],['Ingredientes','Ingredients','Ingredientes'],['Preparación','Method','Preparo'],['Nutrición y avisos','Nutrition and notes','Nutrição e avisos']];
+function rdAvisosTxt(r,P,s){
+  const C=RD.cat, l=LANG(), out=[], av=new Set(s.avisos||[]);
+  av.forEach(m=>{ if (m==='lactancia_alcohol'){ const o=C.lactancia.alcohol; out.push(['alcohol',o[l]||o.es]); return; }
+    if (m==='huevo_pasteurizado'){ const o=C.avisos_extra.huevo_pasteurizado; out.push(['huevo',o[l]||o.es]); return; }
+    const o=C.embarazo[m]; if (o) out.push([m,o[l]||o.es]); });
+  Object.keys(s.cambios||{}).forEach(ref=>{ const su=s.cambios[ref]; out.push(['sus',tx(`Sustituto temporal de ${rdNom(rdIng(ref))}: ${rdSusNom(su,r,ref)}`,`Temporary substitute for ${rdNom(rdIng(ref))}: ${rdSusNom(su,r,ref)}`,{pt:`Substituto temporário de ${rdNom(rdIng(ref))}: ${rdSusNom(su,r,ref)}`})]); });
+  if (P.evitar.size) out.push(['etiqueta',tx('Revisa la etiqueta de los productos que compras: pueden cambiar.','Check the label of the products you buy: they can change.',{pt:'Confira o rótulo dos produtos que você compra: eles podem mudar.'})]);
+  return out;
+}
+function rdSusFac(r,ref,su){ const e=r.sus.find(x=>x[0]===ref&&x[1]===su.id); if (e) return e[2]||1; const it=r.ing.find(x=>x[0]===ref); return it?it[1]/(su.porCada||it[1]):1; }
+function rdSusNom(su,r,ref){ const f=rdSusFac(r,ref,su); return su.usar.map(([u,g])=>`${fmtNum(Math.round(g*f))} g ${tx('de','of',{pt:'de'})} ${rdNom(rdIng(u)).toLowerCase()}`).join(' + '); }
+function rdEnDespensa(ref){ if (!RD) return false; const T=dsTengoSet(); if (!T.size) return false; const g=rdG(ref); for (const i of T) if (rdG(i)===g) return true;
+  const f=RD.familia_de[g]; if (f) for (const i of T) if (RD.familia_de[rdG(i)]===f) return true; return false; }
+SCREENS.rdReceta=p=>{
+  if (!RD) return lhdr(tx('Receta','Recipe',{pt:'Receita'}))+`<div class="lbody">${rdPreparando()}</div>`;
+  const r=RD.rec.get(p.id); if (!r) return lhdr(tx('Receta','Recipe',{pt:'Receita'}))+`<div class="lbody"><p class="mut">${tx('Esta receta ya no está.','This recipe is no longer available.',{pt:'Esta receita não está mais disponível.'})}</p></div>`;
+  const P=rdPerfil(), s=rdSeg(r,P), acc=rdAcceso(r.id), pr=premOK(), R=rdS(), fav=R.fav.includes(r.id), gu=P.gustos[r.id]||0;
+  if (!s.ok) return lhdr(tx('Receta','Recipe',{pt:'Receita'}))+`<div class="lbody"><div class="banner" style="border-color:var(--bad)"><span class="ic" style="color:var(--bad)">${I('shield',20)}</span><div class="grow sm" style="line-height:1.5">${tx('Esta receta no es apta para ti','This recipe is not suitable for you',{pt:'Esta receita não é adequada para você'})}: ${tx('lleva','it has',{pt:'leva'})} <span translate="no">${esc(s.por.map(i=>rdNom(rdIng(i))).filter(Boolean).join(', '))}</span>.</div></div></div>`;
+  const rac=p.rac||r.rac, fac=rac/(r.rac||1), avs=rdAvisosTxt(r,P,s), l=LANG();
+  const pags=RD_PAGS.map(([a,b,c])=>tx(a,b,{pt:c}));
+  const lock=(t)=>`<div class="rdlock"><div>${I('lock',26)}</div><div class="b" style="margin-top:6px">${t||tx('Desbloquear con Premium','Unlock with Premium',{pt:'Desbloquear com Premium'})}</div><button class="btn pri" style="margin-top:10px" data-a="rdPremium">${tx('Ver Premium','See Premium',{pt:'Ver Premium'})}</button></div>`;
+  const tags=(r.tags||[]).slice(0,6).map(t=>`<span class="chip" style="height:26px;font-size:12px">${esc(rdTagNom(t))}</span>`).join('');
+  const escudo=avs.length?`<div class="rdaviso">${avs.map(([k,t])=>`<div class="row" style="gap:8px;align-items:flex-start"><span style="color:${k==='etiqueta'||k==='sus'?'var(--mut)':'var(--bad)'}">${I(k==='sus'?'swap':'shield',16)}</span><span class="grow xs" style="line-height:1.45" translate="no">${esc(t)}</span></div>`).join('')}</div>`:'';
+  // 1 · portada
+  const p1=`<div class="rdpag" data-pg="0"><div class="rdportada"><div class="rdicogrande">${rdIco(r.fam,64)}</div>
+    <h2 style="margin:12px 0 4px;text-wrap:balance" translate="no">${esc(rdNom(r))}</h2>
+    <div class="sm mut">${esc((r.paises||[]).map(rdPaisNom).join(' · '))}</div>
+    <div class="rdfacts">${rdTiempo(r)?`<span>${I('clock',16)} ${rdTiempo(r)}</span>`:''}${r.dif&&RD.cat.dificultad[r.dif]?`<span>${esc(RD.cat.dificultad[r.dif][l]||RD.cat.dificultad[r.dif].es)}</span>`:''}<span>${tx(`${r.rac} raciones`,`${r.rac} servings`,{pt:`${r.rac} porções`})}</span></div>
+    ${tags?`<div class="chips" style="justify-content:center;margin-top:8px">${tags}</div>`:''}
+    ${r.ver!=='verificada'?`<div class="xs mut" style="margin-top:8px">${tx('Por verificar','Not yet verified',{pt:'A verificar'})}</div>`:''}</div>${escudo}
+    ${!acc?`<p class="xs mut" style="text-align:center;line-height:1.45;margin:12px 8px 0">${tx('En la versión gratis ves el nombre, el país, los ingredientes y las calorías. Tu receta de hoy se ve completa.','In the free version you see the name, country, ingredients and calories. Your recipe of the day is shown in full.',{pt:'Na versão grátis você vê o nome, o país, os ingredientes e as calorias. Sua receita de hoje aparece completa.'})}</p>`:''}</div>`;
+  // 2 · ingredientes
+  const susHay=r.sus.length;
+  const ingL=r.ing.map(([ref,g])=>{ const x=rdIng(ref), cam=s.cambios[ref], ya=rdEnDespensa(ref);
+    return `<div class="rding${cam?' cam':''}"><span class="rdico sm">${rdIco(x&&x.fam,20)}</span><span class="grow" style="min-width:0"><span translate="no" class="sm">${esc(rdNom(x)||ref)}</span>${ya?`<span class="rdya">${tx('Ya tienes','You have it',{pt:'Você tem'})}</span>`:''}
+      ${cam?`<span class="xs" style="display:block;color:var(--okt);margin-top:2px;line-height:1.4" translate="no">${esc(tx('Sustituto temporal','Temporary substitute',{pt:'Substituto temporário'}))}: ${esc(rdSusNom(cam,r,ref))}</span>`:''}</span>
+      <span class="sm mut" style="white-space:nowrap">${fmtNum(Math.round(g*fac))} g</span></div>`; }).join('');
+  const susLista=pr&&acc?r.sus.filter(([ref])=>!s.cambios[ref]).map(([ref,sid])=>{ const su=RD.sus[sid]; if (!su||!rdSusValido(su,P,null)) return ''; return `<div class="xs" style="padding:8px 0;border-top:1px solid var(--line);line-height:1.45"><b translate="no">${esc(rdNom(rdIng(ref)))}</b> → <span translate="no">${esc(rdSusNom(su,r,ref))}</span><span class="mut" style="display:block" translate="no">${esc(rdT(su.efecto,l))}${su.est?' '+tx('(proporción estimada)','(estimated ratio)',{pt:'(proporção estimada)'}):''}</span></div>`; }).join(''):'';
+  const medida=acc&&pr?rdRacionAMedida(r,RD_REPARTO_OK(p.m||'')?p.m:mealNow(),P):null;
+  const p2=`<div class="rdpag" data-pg="1"><div class="row" style="gap:10px;margin-bottom:8px"><b class="grow">${tx('Ingredientes','Ingredients',{pt:'Ingredientes'})}</b>
+      ${acc?`<div class="row" style="gap:6px"><button class="btn sm" data-a="rdRac" data-v="-1" aria-label="${tx('Menos raciones','Fewer servings',{pt:'Menos porções'})}">−</button><span class="sm" style="min-width:76px;text-align:center">${tx(`${rac} raciones`,`${rac} servings`,{pt:`${rac} porções`})}</span><button class="btn sm" data-a="rdRac" data-v="1" aria-label="${tx('Más raciones','More servings',{pt:'Mais porções'})}">+</button></div>`:''}</div>
+    ${ingL}
+    ${medida?`<div class="banner" style="margin-top:10px"><span class="ic">${I('target',18)}</span><div class="grow sm" style="line-height:1.45"><b>${tx('Ración a tu medida','Your portion',{pt:'Porção sob medida'})}: ${fmtNum(medida)} g</b><span class="xs mut" style="display:block">${tx('Lo que te toca para cuadrar lo que te queda hoy.','What fits what you have left today.',{pt:'O que cabe no que falta hoje.'})}</span></div></div>`:''}
+    ${susHay?(pr&&acc?(susLista?`<div class="sec">${tx('Sustitutos','Substitutes',{pt:'Substitutos'})}</div>${susLista}`:''):`<button class="row card" style="width:100%;gap:10px;margin-top:10px" data-a="rdPremium"><span class="mut">${I('lock',16)}</span><span class="grow sm" style="text-align:left">${tx(`${susHay} sustitutos posibles`,`${susHay} possible substitutes`,{pt:`${susHay} substitutos possíveis`})}</span></button>`):''}</div>`;
+  // 3 · preparación
+  let p3;
+  if (!acc) p3=`<div class="rdpag" data-pg="2">${lock()}</div>`;
+  else { const PS=RD_PASOS[rdLang()], d=PS&&PS[r.id]; if (!PS) rdPasos();
+    const met=p.met&&d&&d.v[p.met]?p.met:null;
+    p3=`<div class="rdpag" data-pg="2"><b>${tx('Preparación','Method',{pt:'Preparo'})}</b>
+      ${d&&Object.keys(d.v).length?`<div class="chips scroll" style="margin:10px 0">${[['',tx('Como en la receta','As in the recipe',{pt:'Como na receita'})]].concat(Object.keys(d.v).map(k=>[k,(RD.cat.metodos[k]||{})[l]||(RD.cat.metodos[k]||{}).es||k])).map(([k,n])=>`<button class="chip ${(met||'')===k?'on':''}" data-a="rdMet" data-v="${k}">${esc(n)}</button>`).join('')}</div>`:''}
+      ${met?`<div class="banner"><span class="ic">${I('info',18)}</span><div class="grow sm" style="line-height:1.45" translate="no">${esc(d.v[met])}</div></div>`:''}
+      ${d?d.p.map(([t,ts],i)=>`<div class="rdpaso"><span class="rdnum">${i+1}</span><div class="grow"><div class="sm" style="line-height:1.55" translate="no">${esc(t)}</div>${ts?`<button class="btn sm" style="margin-top:6px" data-a="rdTimer" data-v="${i}" id="rdt${i}">${I('timer',14)} ${rdMin(ts)}</button>`:''}</div></div>`).join('')+(d.n.length?`<div class="xs mut" style="margin-top:10px;line-height:1.5" translate="no">${d.n.map(esc).join('<br>')}</div>`:''):`<p class="sm mut">${tx('Cargando los pasos…','Loading the steps…',{pt:'Carregando os passos…'})}</p>`}
+      ${d&&pr?`<button class="btn wide" style="margin-top:12px" data-a="rdCocina">${I('book',16)} ${tx('Modo cocina','Cooking mode',{pt:'Modo cozinha'})}</button>`:''}</div>`; }
+  // 4 · nutrición y avisos
+  const mr=rdMacrosRacion(r,Object.fromEntries(Object.entries(s.cambios).map(([k,v])=>[k,v.id])));
+  const MN=[[tx('Calorías','Calories',{pt:'Calorias'}),0,'kcal'],[tx('Proteína','Protein',{pt:'Proteína'}),1,'g'],[tx('Carbohidratos','Carbs',{pt:'Carboidratos'}),2,'g'],[tx('Grasas','Fat',{pt:'Gorduras'}),3,'g'],[tx('Fibra','Fibre',{pt:'Fibra'}),4,'g'],[tx('Azúcares','Sugars',{pt:'Açúcares'}),5,'g'],[tx('Sodio','Sodium',{pt:'Sódio'}),6,'mg']];
+  if (P.rinon) MN.unshift(MN.pop()); // con riñón o presión alta, el sodio primero
+  const fila=([n,i,u])=>`<div class="kv"><span class="mut">${n}</span><span>${mr[i]==null?'—':fmtNum(Math.round(mr[i]*(i===0||i===6?1:10))/(i===0||i===6?1:10))+' '+u}</span><span class="mut xs" style="min-width:64px;text-align:right">${r.mp[i]==null?'—':fmtNum(Math.round(r.mp[i]*(i===0||i===6?1:10))/(i===0||i===6?1:10))+' '+u}</span></div>`;
+  const p4=`<div class="rdpag" data-pg="3">${P.tca?'':(acc?`<b>${tx('Nutrición','Nutrition',{pt:'Nutrição'})}</b><div class="kv xs mut" style="margin-top:6px"><span></span><span>${tx('Por ración','Per serving',{pt:'Por porção'})} (${fmtNum(r.rg)} g)</span><span style="min-width:64px;text-align:right">100 g</span></div>${MN.map(fila).join('')}
+      <button class="link xs" style="margin-top:6px" data-a="rdInfoEst">${I('info',14)} ${tx('Valores estimados','Estimated values',{pt:'Valores estimados'})}</button>`:`<b>${tx('Nutrición','Nutrition',{pt:'Nutrição'})}</b><div class="kv" style="margin-top:6px"><span class="mut">${tx('Calorías por ración','Calories per serving',{pt:'Calorias por porção'})}</span><span>${fmtK(r.mr[0])}</span></div>`+lock(tx('Macros completos con Premium','Full macros with Premium',{pt:'Macros completos com Premium'})))}
+    ${avs.length?`<div class="sec">${tx('Avisos para ti','Notes for you',{pt:'Avisos para você'})}</div>${escudo}`:''}
+    ${r.al.length?`<div class="sec">${tx('Alérgenos','Allergens',{pt:'Alérgenos'})}</div><div class="sm" style="line-height:1.5">${esc([...new Set(r.al.map(a=>RD_FL[a]).filter(Boolean))].map(flNom).join(', '))}</div>`:''}
+    <div class="sec">${tx('Fuente','Source',{pt:'Fonte'})}</div><div class="xs mut" style="line-height:1.5" translate="no" data-cita="1">${esc((RD_PASOS[rdLang()]&&RD_PASOS[rdLang()][r.id]&&RD_PASOS[rdLang()][r.id].f)||'')}</div>
+    <p class="xs mut" style="line-height:1.5;margin-top:10px">${tx('Las cantidades y los valores son estimados: cambian con la variedad, la cocción, la marca y el tamaño. PandarIA trabaja para que sean cada vez más exactos.','Amounts and values are estimates: they change with variety, cooking, brand and size. PandarIA keeps working to make them more accurate.',{pt:'As quantidades e os valores são estimados: mudam com a variedade, o cozimento, a marca e o tamanho. O PandarIA trabalha para que sejam cada vez mais exatos.'})}</p></div>`;
+  const pg=Math.max(0,Math.min(3,p.pg||0));
+  const acciones=`<div class="lfoot rdacc"><button class="ibtn" data-a="rdFav" aria-pressed="${fav}" aria-label="${tx('Favorita','Favourite',{pt:'Favorita'})}" style="color:${fav?'var(--bad)':'inherit'}">${I('heart',20)}</button>
+    <button class="ibtn" data-a="rdGusto" data-v="1" aria-pressed="${gu>0}" aria-label="${tx('Me gustó','I liked it',{pt:'Gostei'})}" style="color:${gu>0?'var(--okt)':'inherit'}">${I('thumbup',20)}</button>
+    <button class="ibtn" data-a="rdGusto" data-v="-1" aria-pressed="${gu<0}" aria-label="${tx('No me gustó','I did not like it',{pt:'Não gostei'})}" style="color:${gu<0?'var(--bad)':'inherit'}">${I('thumbdown',20)}</button>
+    <button class="btn pri grow" data-a="rdDiario">${acc?'':I('lock',14)+' '}${tx('Añadir al diario','Add to diary',{pt:'Adicionar ao diário'})}</button></div>`;
+  return lhdr(tx('Receta','Recipe',{pt:'Receita'}))+`<div class="rdtabs" role="tablist">${pags.map((t,i)=>`<button role="tab" class="${i===pg?'on':''}" aria-selected="${i===pg}" data-a="rdPg" data-v="${i}">${t}</button>`).join('')}</div>
+    <div class="lbody rdlibro" data-noswipe="1" id="rdlibro">${p1}${p2}${p3}${p4}</div>
+    <div class="rdflechas"><button class="ibtn" data-a="rdPg" data-v="${pg-1}" ${pg<=0?'disabled':''} aria-label="${tx('Página anterior','Previous page',{pt:'Página anterior'})}">${I('back',20)}</button><span class="xs mut">${pg+1} / 4</span><button class="ibtn" data-a="rdPg" data-v="${pg+1}" ${pg>=3?'disabled':''} aria-label="${tx('Página siguiente','Next page',{pt:'Próxima página'})}">${I('right',20)}</button></div>`+acciones;
+};
+function rdMin(s){ const m=Math.round(s/60); return m>=60?`${Math.floor(m/60)} h ${m%60?m%60+' min':''}`.trim():`${Math.max(1,m)} min`; }
+const rdP=()=>{ const l=LAYERS[LAYERS.length-1]; return l&&l.t==='rdReceta'?l.p:null; };
+A.rdPg=v=>{ const p=rdP(); if (!p) return; p.pg=Math.max(0,Math.min(3,+v||0)); const b=document.getElementById('rdlibro');
+  if (b){ const w=b.clientWidth||1; try{ b.scrollTo({left:p.pg*w,behavior:ANIM_ON()?'smooth':'auto'}); }catch(e){ b.scrollLeft=p.pg*w; } }
+  rdMarcarPag(p.pg); };
+function rdMarcarPag(pg){ document.querySelectorAll('.rdtabs button').forEach((b,i)=>{ b.classList.toggle('on',i===pg); b.setAttribute('aria-selected',String(i===pg)); });
+  const f=document.querySelector('.rdflechas'); if (f){ const bs=f.querySelectorAll('button'); bs[0].dataset.v=pg-1; bs[0].disabled=pg<=0; bs[1].dataset.v=pg+1; bs[1].disabled=pg>=3; const s=f.querySelector('span'); if (s) s.textContent=`${pg+1} / 4`; } }
+// al pasar con el dedo: se marca la página sin volver a pintar
+document.addEventListener('scroll',e=>{ const b=e.target; if (!b||!b.classList||!b.classList.contains('rdlibro')) return; const p=rdP(); if (!p) return;
+  const pg=Math.round(b.scrollLeft/Math.max(1,b.clientWidth)); if (pg!==p.pg){ p.pg=pg; rdMarcarPag(pg); } },true);
+// al volver a pintar la ficha (raciones, método) se queda en la misma página
+const RD_PG_FIX=()=>{ const p=rdP(), b=document.getElementById('rdlibro'); if (p&&b&&p.pg){ const x=p.pg*(b.clientWidth||0); if (Math.abs(b.scrollLeft-x)>2) b.scrollLeft=x; } };
+A.rdRac=v=>{ const p=rdP(); if (!p) return; const r=RD.rec.get(p.id); p.rac=Math.max(1,Math.min(24,(p.rac||r.rac)+(+v))); refreshTop(); RD_PG_FIX(); };
+A.rdMet=v=>{ const p=rdP(); if (!p) return; if (!premOK()&&v) return rdLimite('variantes'); p.met=v||null; refreshTop(); RD_PG_FIX(); };
+A.rdPremium=()=>rdLimite('recetas');
+A.rdInfoEst=()=>A.nutInfoEst();
+A.rdFav=()=>{ const p=rdP(); if (!p) return; if (!premOK()) return rdLimite('favoritos'); const F=rdS().fav, i=F.indexOf(p.id); if (i>=0) F.splice(i,1); else F.push(p.id); save(); refreshTop(); RD_PG_FIX();
+  toast(i>=0?tx('Quitada de favoritas','Removed from favourites',{pt:'Removida das favoritas'}):tx('Guardada en favoritas','Saved to favourites',{pt:'Salva nas favoritas'})); };
+A.rdGusto=v=>{ const p=rdP(); if (!p) return; if (!premOK()) return rdLimite('gustos'); const g=rdGustos(), cur=g[p.id]||0, nv=cur===+v?0:+v; rdGustoSet(p.id,nv); RD_SEG.sig=null; DS_CALC.k=null; refreshTop(); RD_PG_FIX();
+  if (nv<0) toast(tx('No la verás en la lista. Puedes volver a mostrarla en «Recetas ocultas».','You will not see it in the list. You can show it again in “Hidden recipes”.',{pt:'Você não a verá na lista. Pode mostrá-la de novo em “Receitas ocultas”.'})); };
+// temporizador de un paso (sigue aunque cambies de página; vibra al terminar)
+const RD_TIM={};
+A.rdTimer=i=>{ const p=rdP(); if (!p) return; const PS=RD_PASOS[rdLang()], d=PS&&PS[p.id], ts=d&&d.p[+i]&&d.p[+i][1]; if (!ts) return; const k=p.id+':'+i;
+  if (RD_TIM[k]){ clearInterval(RD_TIM[k].iv); delete RD_TIM[k]; const b=document.getElementById('rdt'+i); if (b) b.innerHTML=`${I('timer',14)} ${rdMin(ts)}`; return; }
+  const fin=Date.now()+ts*1000; const pinta=()=>{ const b=document.getElementById('rdt'+i), q=Math.max(0,Math.round((fin-Date.now())/1000)); if (b) b.innerHTML=`${I('timer',14)} ${Math.floor(q/60)}:${String(q%60).padStart(2,'0')}`;
+    if (q<=0){ clearInterval(RD_TIM[k].iv); delete RD_TIM[k]; vibrate([200,100,200]); toast(tx(`Listo: paso ${+i+1}`,`Done: step ${+i+1}`,{pt:`Pronto: passo ${+i+1}`})); if (b) b.innerHTML=`${I('check',14)} ${tx('Listo','Done',{pt:'Pronto'})}`; } };
+  RD_TIM[k]={iv:setInterval(pinta,1000)}; pinta(); };
+// Modo cocina (Premium): pasos grandes, pantalla encendida, temporizadores y voz
+A.rdCocina=()=>{ const p=rdP(); if (!p) return; if (!premOK()) return rdLimite('cocina'); openLayer('rdCocina',{id:p.id,i:0}); try{ keepAwake(); }catch(e){} };
+SCREENS.rdCocina=p=>{ const r=RD&&RD.rec.get(p.id), PS=RD_PASOS[rdLang()], d=PS&&PS[p.id]; if (!r||!d) return lhdr(tx('Modo cocina','Cooking mode',{pt:'Modo cozinha'}))+`<div class="lbody">${rdPreparando()}</div>`;
+  const i=Math.max(0,Math.min(d.p.length-1,p.i||0)), [t,ts]=d.p[i];
+ return lhdr(tx('Modo cocina','Cooking mode',{pt:'Modo cozinha'}),'','rdCocinaSalir')+`<div class="lbody" style="display:flex;flex-direction:column;gap:16px;padding-top:16px"><div class="xs mut b" style="letter-spacing:1px">${tx(`PASO ${i+1} DE ${d.p.length}`,`STEP ${i+1} OF ${d.p.length}`,{pt:`PASSO ${i+1} DE ${d.p.length}`})}</div>
+    <div style="font-size:22px;line-height:1.5" translate="no">${esc(t)}</div>${ts?`<button class="btn" data-a="rdTimer" data-v="${i}" id="rdt${i}">${I('timer',16)} ${rdMin(ts)}</button>`:''}
+    ${'speechSynthesis' in window?`<button class="btn ghost" data-a="rdVoz">${I('volume',16)} ${tx('Leer en voz alta','Read aloud',{pt:'Ler em voz alta'})}</button>`:''}</div>
+    <div class="lfoot" style="display:flex;gap:8px"><button class="btn grow" data-a="rdPaso" data-v="-1" ${i<=0?'disabled':''}>${tx('Anterior','Previous',{pt:'Anterior'})}</button><button class="btn pri grow" data-a="rdPaso" data-v="1">${i>=d.p.length-1?tx('Terminar','Finish',{pt:'Terminar'}):tx('Siguiente','Next',{pt:'Próximo'})}</button></div>`; };
+A.rdPaso=v=>{ const l=LAYERS[LAYERS.length-1]; if (!l||l.t!=='rdCocina') return; const d=RD_PASOS[rdLang()][l.p.id]; const n=(l.p.i||0)+(+v); if (n>=d.p.length){ A.rdCocinaSalir(); return; } l.p.i=Math.max(0,n); refreshTop(); };
+A.rdCocinaSalir=()=>{ try{ speechSynthesis.cancel(); }catch(e){} try{ if (!S.active) releaseAwake(); }catch(e){} goBack(); };
+A.rdVoz=()=>{ const l=LAYERS[LAYERS.length-1]; if (!l||l.t!=='rdCocina') return; const d=RD_PASOS[rdLang()][l.p.id]; try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(d.p[l.p.i||0][0]); u.lang={es:'es-ES',en:'en-US',pt:'pt-BR'}[rdLang()]; speechSynthesis.speak(u); }catch(e){} };
+
+/* ---------- Añadir al diario desde una receta ---------- */
+// Se guarda como cualquier comida (suma en los anillos, el reloj y los widgets), con el id de la receta (fid «R:<id>»).
+function rdAlim(id){ // la receta como un alimento más (para editar lo añadido)
+  if (!RD) return null; const r=RD.rec.get(String(id).slice(2)); if (!r) return null; const mp=r.mp;
+  return {id:'R:'+r.id, n:r.n[0], syn:[], cat:'receta', k:mp[0]||0, p:mp[1]||0, c:mp[2]||0, g:mp[3]||0, f:mp[4], a:mp[5], na:mp[6], fl:r.fl+(r.ing.some(([i])=>{ const x=rdIng(i); return x&&x.fl.includes('A'); })?'A':''), por:[['1 ración',r.rg]], key:anorm(r.n[0]), receta:true, rd:true};
+}
+A.rdDiario=()=>{ const p=rdP(); if (!p) return; if (!rdAcceso(p.id)) return rdLimite('diario');
+  const r=RD.rec.get(p.id), P=rdPerfil(), s=rdSeg(r,P), m0=p.m&&MEALS.some(x=>x[0]===p.m)?p.m:mealNow(), med=premOK()?rdRacionAMedida(r,m0,P):null;
+  RD_AQ={id:r.id, m:m0, g:med||r.rg, cam:Object.fromEntries(Object.entries(s.cambios).map(([k,v])=>[k,v.id]))};
+  const prev=()=>{ if (P.tca) return ''; const mr=rdMacrosRacion(r,RD_AQ.cam), f=(+RD_AQ.g||0)/(r.rg||1); return `${fmtK(mr[0]*f)} · ${tx('P','P')} ${fmtNum(Math.round(mr[1]*f))} g · ${tx('C','C')} ${fmtNum(Math.round(mr[2]*f))} g · ${tx('G','F',{pt:'G'})} ${fmtNum(Math.round(mr[3]*f))} g`; };
+  A.rdaqMeal=v=>{ RD_AQ.m=v; document.querySelectorAll('[data-a=rdaqMeal]').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); };
+  IN.rdaqG=el=>{ RD_AQ.g=el.value===''?0:+el.value.replace(',','.'); const e=document.getElementById('rdaqprev'); if (e) e.textContent=prev(); };
+  const ok=cb(()=>{ rdAnotar(r,RD_AQ); });
+  openModal(`<div class="sheet"><div class="grab"></div><h3 style="margin-bottom:4px" translate="no">${esc(rdNom(r))}</h3>
+    <div class="row" style="gap:8px;margin:10px 0"><span class="sm grow">${tx('Gramos','Grams',{pt:'Gramas'})}</span><input class="inp" style="width:110px;text-align:center" type="text" inputmode="decimal" autocomplete="off" value="${RD_AQ.g}" data-in="rdaqG"></div>
+    <div class="xs mut" style="margin:-4px 4px 10px">${tx(`1 ración: ${fmtNum(r.rg)} g`,`1 serving: ${fmtNum(r.rg)} g`,{pt:`1 porção: ${fmtNum(r.rg)} g`})}${med?' · '+tx(`a tu medida: ${fmtNum(med)} g`,`your portion: ${fmtNum(med)} g`,{pt:`sob medida: ${fmtNum(med)} g`}):''}</div>
+    <div id="rdaqprev" class="sm" style="margin:4px 4px 12px">${prev()}</div>
+    <div class="chips" style="margin-bottom:12px">${MEALS.map(([m,lb])=>`<button class="chip ${RD_AQ.m===m?'on':''}" data-a="rdaqMeal" data-v="${m}">${lb}</button>`).join('')}</div>
+    <button class="btn pri big" data-a="cbm" data-v="${ok}">${tx('Añadir','Add',{pt:'Adicionar'})}</button></div>`);
+};
+let RD_AQ=null;
+function rdAnotar(r,q){
+  const g=+q.g||0; if (!(g>0)) return toast(tx('Indica una cantidad','Enter an amount',{pt:'Indique uma quantidade'}));
+  const n=nd(), k=dayKeyOf(), mr=rdMacrosRacion(r,q.cam), f=g/(r.rg||1), K=['k','p','c','g','f','a','na'];
+  const e={id:uid(), fid:'R:'+r.id, n:r.n[0], gr:Math.round(g*10)/10, por:null, q:null, m:q.m, t:horaEn(k,q.m), rec:r.id};
+  K.forEach((x,j)=>{ e[x]=mr[j]==null?null:Math.round(mr[j]*f*10)/10; }); e.k=Math.round(e.k||0);
+  if (Object.keys(q.cam||{}).length) e.sus=q.cam;
+  const arr=n.diario[k]=n.diario[k]||[]; arr.push(e); diarioAbre([e]); save(); closeModal(); render.keep=true; render(); if (LAYERS.length) refreshTop();
+  toast(tx(`${rdNom(r)} añadida`,`${rdNom(r)} added`,{pt:`${rdNom(r)} adicionada`})); vibrate(15); diarioAdded(k,[e]);
+  const R=rdS(); if (!R.estVisto){ R.estVisto=1; save(); setTimeout(()=>{ if (!MODALS.length) A.nutInfoEst(); },400); }
+  if (!premOK()) setTimeout(()=>rdOferta('gratisUsada'),900);
+}
+
+/* ---------- Premium: límites y ventanitas ---------- */
+// Lo bloqueado se ve con candado. Como mucho una ventanita de Premium al día, nunca durante un entreno ni un ayuno, nunca por
+// la seguridad ni por ver lo registrado. Con TCA, sin calorías, peso ni raciones. A menores, sin ofertas por tiempo limitado.
+function rdLimite(motivo){
+  const R=rdS(), sem=Math.floor(Date.now()/(7*86400000)); if (R.limSem!==sem){ R.limSem=sem; R.lim=0; } R.lim=(R.lim||0)+1; save();
+  payFor(motivo==='despensa'?'despensa':'recetas');
+}
+function rdOferta(motivo){
+  const R=rdS(), hoy=dayKey(); if (premOK()||R.ofertaDia===hoy) return false;
+  if (S.active || (typeof INT!=='undefined'&&INT) || (S.nutri&&S.nutri.fast&&S.nutri.fast.active)) return false;
+  if (MODALS.length || LAYERS.some(l=>l.t==='premium')) return false;
+  R.ofertaDia=hoy; save(); const tca=rdPerfil().tca;
+  const txt={gratisUsada:tx('Ya usaste tu receta gratis de hoy. Con Premium tienes las 2.185 recetas completas, Mi despensa y los sustitutos.','You used today’s free recipe. With Premium you get all 2,185 recipes, My pantry and substitutes.',{pt:'Você já usou sua receita grátis de hoje. Com Premium você tem as 2.185 receitas completas, a Minha despensa e os substitutos.'}),
+    despensa:tx('Mañana puedes cambiar tu despensa y ver otra receta. Con Premium, todas las recetas con lo que tienes, cuando quieras.','Tomorrow you can change your pantry and see another recipe. With Premium, every recipe with what you have, anytime.',{pt:'Amanhã você pode mudar sua despensa e ver outra receita. Com Premium, todas as receitas com o que você tem, quando quiser.'})}[motivo]||'';
+  const ok=cb(()=>{ closeModal(); setTimeout(()=>payFor(motivo==='despensa'?'despensa':'recetas'),120); });
+  openModal(`<div class="modal"><div style="color:var(--act)">${I('book',26)}</div><h3 style="margin-top:8px">${tx('PandarIA Fit Premium','PandarIA Fit Premium')}</h3><p class="mut sm" style="line-height:1.5;margin:0 0 16px">${esc(tca?txt.replace(/\s*\(?\d[\d.,]*\s*(kcal|calorías|calories)\)?/gi,''):txt)}</p>
+    <div class="col" style="gap:8px"><button class="btn pri wide" data-a="cbm" data-v="${ok}">${tx('Ver Premium','See Premium',{pt:'Ver Premium'})}</button><button class="btn wide" data-a="closeModal">OK</button></div></div>`,{center:true});
+  return true;
+}
+
+/* ---------- Mi despensa ---------- */
+function dsBasicos(){ return (RD&&RD.dsp.basicos)||[]; }
+// lo que tiene: los básicos (salvo los que quitó) y lo que marcó
+function dsTengoSet(){ if (!RD) return new Set(); const D=dsS(), q=new Set(D.quitBas), T=new Set(Object.keys(D.tengo)); dsBasicos().forEach(i=>{ if (!q.has(i)) T.add(i); }); return T; }
+function dsMarcados(){ return Object.keys(dsS().tengo); }
+function dsDias(f){ if (!f) return null; const a=new Date(f+'T12:00:00'), b=new Date(dayKey()+'T12:00:00'); return Math.round((a-b)/86400000); }
+function dsVence(i){ const it=dsS().tengo[i]; if (!it) return false; if (it.vp) return true; const d=dsDias(it.f); return d!=null&&d>=0&&d<=3; }
+function dsVencio(i){ const it=dsS().tengo[i]; const d=it&&dsDias(it.f); return d!=null&&d<0; }
+// cálculo guardado: se rehace solo si cambia la despensa, el perfil, el día o los filtros (y como mucho cada 300 ms al marcar)
+let DS_CALC={k:null, v:null}, DS_T=null;
+function dsCalculo(P){
+  if (!RD) return null; P=P||rdPerfil(); const T=dsTengoSet(); if (!dsMarcados().length) return null;
+  const k=[[...T].sort().join(','), rdSig(P), P.pais, P.objetivo, P.tca, P.rinon, P.kcalRest!=null?Math.round(P.kcalRest/50):'', [...P.vence].sort().join(','), JSON.stringify(P.gustos), P.ut?[...P.ut].sort().join(','):'-', dayKey()].join('#');
+  if (DS_CALC.k===k) return DS_CALC.v;
+  const t0=performance.now(); const v=rdCalcular(T,P,{}); v.ms=performance.now()-t0; DS_CALC={k,v}; return v;
+}
+function dsUnicas(c,niveles){ const s=new Set(); RD_COMIDAS.forEach(m=>niveles.forEach(n=>c.res[m][n].forEach(it=>s.add(it.id)))); return s.size; }
+const DSV={q:'', comida:null, nivel:'solo'};
+function dsNomGrupo(g){ const G=RD.dsp.grupos[g]; if (G) return rdT(G.nombre); const x=rdIng(g); return x?rdNom(x):g; }
+function dsMuestra(g){ const G=RD.dsp.grupos[g]; return G?(G.muestra||G.miembros[0]):g; }
+function dsTieneGrupo(g){ for (const i of dsTengoSet()) if (rdG(i)===g) return true; return false; }
+function viewDespensa(){
+  if (!RD){ rdPedir(); return rdPreparando(); }
+  if (!rdS().pais && !rdS().otro) return rdPaisCard('despensa');
+  const P=rdPerfil(), pr=premOK(), D=dsS(), hoy=dayKey();
+  // gratis: 1 entrada al día y 1 receta (nombre e ingredientes), fija hasta mañana
+  if (!pr && D.gratis.dia===hoy) return dsGratisLectura(P);
+  let h=`<div class="row" style="gap:8px;margin-bottom:10px"><div class="search grow">${I('search',20)}<input class="inp" id="dsQ" placeholder="${tx('Añade lo que tienes: arroz, palta…','Add what you have: rice, avocado…',{pt:'Adicione o que você tem: arroz, abacate…'})}" value="${esc(DSV.q)}" data-in="dsQ" autocomplete="off"></div>
+    <button class="ibtn" style="flex:0 0 auto;background:var(--card2)" data-a="dsAjustes" aria-label="${tx('Ajustes de Mi despensa','My pantry settings',{pt:'Ajustes da Minha despensa'})}">${I('settings',20)}</button></div>
+    <div id="dsres">${dsBuscarHtml()}</div>`;
+  if (!pr) h+=`<div class="banner"><span class="ic">${I('info',18)}</span><div class="grow sm" style="line-height:1.45">${tx('Gratis: marca lo que tienes y mira tu receta de hoy (1 al día, con nombre e ingredientes).','Free: mark what you have and see your recipe of the day (1 a day, with name and ingredients).',{pt:'Grátis: marque o que você tem e veja sua receita de hoje (1 por dia, com nome e ingredientes).'})}</div></div>
+    <button class="btn pri wide" style="margin-bottom:12px" data-a="dsGratisVer">${tx('Ver mi receta de hoy','See my recipe of the day',{pt:'Ver minha receita de hoje'})}</button>`;
+  else h+=dsRecetasHtml(P);
+  h+=dsSugerenciasHtml(P);
+  h+=dsListasHtml();
+  h+=dsMiDespensaHtml(true);
+  h+=dsFaltaHtml();
+  h+=`<p class="xs mut" style="text-align:center;margin:14px 8px;line-height:1.45">${tx('Mira siempre la fecha del envase. PandarIA no decide si algo se puede comer.','Always check the date on the package. PandarIA does not decide whether something is safe to eat.',{pt:'Confira sempre a data da embalagem. O PandarIA não decide se algo pode ser consumido.'})}</p>`;
+  return h;
+}
+function dsBuscarHtml(){
+  const q=anorm(DSV.q||'').trim(); if (!q) return '';
+  const pri=[], sec=[]; RD.ing.forEach(x=>{ if (x.oc) return; const ns=x.busN; if (!ns.includes(q)) return; const ws=ns.split('|'); if (ws.some(n=>n.startsWith(q)||n.includes(' '+q))) pri.push(x); else sec.push(x); });
+  const L=pri.concat(sec).slice(0,20), T=dsTengoSet();
+  if (!L.length) return `<p class="sm mut" style="margin:4px 4px 12px">${tx('No encontré ese ingrediente.','I could not find that ingredient.',{pt:'Não encontrei esse ingrediente.'})}</p>`;
+  return `<div class="card" style="padding:2px 12px">${L.map(x=>{ const on=T.has(x.id); return `<button class="row" style="width:100%;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-align:left" data-a="dsToggle" data-v="${x.id}" aria-pressed="${on}"><span class="rdico sm">${rdIco(x.fam,20)}</span><span class="grow sm" translate="no">${esc(rdNom(x))}</span><span style="color:${on?'var(--okt)':'var(--mut)'}">${I(on?'check':'plus',18)}</span></button>`; }).join('')}</div>`;
+}
+let DS_QT=null;
+IN.dsQ=el=>{ DSV.q=el.value; clearTimeout(DS_QT); DS_QT=setTimeout(()=>{ const b=document.getElementById('dsres'); if (b) b.innerHTML=dsBuscarHtml(); },120); };
+function dsPuedeEditar(){ const D=dsS(); return premOK() || D.gratis.dia!==dayKey(); }
+A.dsToggle=id=>{ if (!dsPuedeEditar()) return dsLecturaAviso(); const D=dsS();
+  const esBas=dsBasicos().includes(id);
+  if (D.tengo[id]){ delete D.tengo[id]; } else if (esBas){ const i=D.quitBas.indexOf(id); if (i>=0) D.quitBas.splice(i,1); else D.quitBas.push(id); }
+  else { D.tengo[id]={t:Date.now()}; D.rec=D.rec.filter(x=>x!==id); D.rec.push(id); if (D.rec.length>6) D.rec.shift(); }
+  save(); dsRepintar(); };
+// se recalcula como mucho cada 300 ms mientras se marcan ingredientes seguidos
+function dsRepintar(){ const b=document.getElementById('dsres'); if (b) b.innerHTML=dsBuscarHtml(); clearTimeout(DS_T); DS_T=setTimeout(()=>{ if (TAB==='nutricion'&&NSUB==='despensa'){ render.keep=true; render(); } else if (LAYERS.length&&LAYERS[LAYERS.length-1].t==='dsLista') refreshTop(); },300); if (LAYERS.length&&LAYERS[LAYERS.length-1].t==='dsLista') refreshTop(); }
+function dsLecturaAviso(){ toast(tx('Mañana puedes cambiar tu despensa y ver otra receta','Tomorrow you can change your pantry and see another recipe',{pt:'Amanhã você pode mudar sua despensa e ver outra receita'})); }
+function dsRecetasHtml(P){
+  const c=dsCalculo(P);
+  if (!c) return `<div class="card" style="text-align:center;padding:20px 16px"><div style="color:var(--act)">${I('basket',28)}</div><div class="b" style="margin-top:8px">${tx('Marca lo que tienes en casa y te digo qué puedes cocinar','Mark what you have at home and I will tell you what you can cook',{pt:'Marque o que você tem em casa e eu digo o que dá para cozinhar'})}</div><p class="xs mut" style="margin:6px 0 0;line-height:1.45">${tx('Los básicos (sal, aceite, azúcar…) ya están marcados.','Staples (salt, oil, sugar…) are already marked.',{pt:'Os básicos (sal, óleo, açúcar…) já estão marcados.'})}</p></div>`;
+  const ms=['desayuno','almuerzo','merienda','cena','snack','postre'], m=DSV.comida||(RD_REPARTO_OK(mealNow())?mealNow():'cena');
+  const N={solo:tx('Con lo que tienes','With what you have',{pt:'Com o que você tem'}),sustituto:tx('Con un sustituto temporal','With a temporary substitute',{pt:'Com um substituto temporário'}),faltan:tx('Te falta 1 o 2','Missing 1 or 2',{pt:'Falta 1 ou 2'})};
+  const L=c.res[m][DSV.nivel]||[];
+  const nm={desayuno:tx('Desayuno','Breakfast',{pt:'Café da manhã'}),almuerzo:tx('Almuerzo','Lunch',{pt:'Almoço'}),merienda:tx('Merienda','Afternoon snack',{pt:'Lanche da tarde'}),cena:tx('Cena','Dinner',{pt:'Jantar'}),snack:tx('Snack','Snack',{pt:'Lanche'}),postre:tx('Postre','Dessert',{pt:'Sobremesa'})};
+  let h=`<div class="sec" style="margin-top:4px">${tx('Recetas con lo que tengo','Recipes with what I have',{pt:'Receitas com o que eu tenho'})}</div>
+    <div class="chips scroll" style="margin-bottom:8px">${ms.map(k=>`<button class="chip ${m===k?'on':''}" data-a="dsComida" data-v="${k}">${nm[k]} · ${c.res[k].solo.length+c.res[k].sustituto.length}</button>`).join('')}</div>
+    <div class="seg" role="tablist" style="margin-bottom:10px">${['solo','sustituto','faltan'].map(n=>`<button role="tab" class="${DSV.nivel===n?'on':''}" aria-selected="${DSV.nivel===n}" data-a="dsNivel" data-v="${n}">${N[n]} (${c.res[m][n].length})</button>`).join('')}</div>`;
+  if (!L.length) h+=`<p class="sm mut" style="margin:10px 4px 14px;line-height:1.45">${tx('Nada en este grupo todavía. Prueba otra comida o añade ingredientes.','Nothing here yet. Try another meal or add ingredients.',{pt:'Nada aqui ainda. Tente outra refeição ou adicione ingredientes.'})}</p>`;
+  h+=L.slice(0,25).map(it=>{ const r=RD.rec.get(it.id); let ex='';
+    it.usaTu.forEach(([gr,tuyo])=>{ ex+=`<span class="xs" style="display:block;margin-top:3px;color:var(--okt)" translate="no">${esc(tx('Usa tu','Use your',{pt:'Use seu'}))} ${esc(dsNomGrupo(tuyo).toLowerCase())}</span>`; });
+    Object.entries(it.cambios).forEach(([ref,sid])=>{ const su=RD.sus[sid]; if (su) ex+=`<span class="xs" style="display:block;margin-top:3px;color:var(--okt)" translate="no">${esc(tx('Sustituto temporal de','Temporary substitute for',{pt:'Substituto temporário de'}))} ${esc(rdNom(rdIng(ref)).toLowerCase())}: ${esc(rdSusNom(su,r,ref))}</span>`; });
+    if (it.faltan.length) ex+=`<span class="xs" style="display:block;margin-top:3px;color:var(--bad)" translate="no">${esc(tx('Te falta','Missing',{pt:'Falta'}))}: ${esc(it.faltan.map(dsNomGrupo).join(', '))}</span>`;
+    return rdCard(r,P,{extra:ex})+(it.faltan.length?`<button class="link xs" style="margin:-4px 0 10px 50px" data-a="dsFaltaAdd" data-v="${it.faltan.join(',')}">${I('plus',13)} ${tx('Añadir a lo que falta','Add to missing list',{pt:'Adicionar ao que falta'})}</button>`:''); }).join('');
+  return h;
+}
+A.dsComida=v=>{ DSV.comida=v; render.keep=true; render(); };
+A.dsNivel=v=>{ DSV.nivel=['solo','sustituto','faltan'].includes(v)?v:'solo'; render.keep=true; render(); };
+function dsSugerenciasHtml(P){
+  const D=dsS(); if (!D.sug || !premOK()) return ''; const c=dsCalculo(P); if (!c) return '';
+  const S2=rdSugerencias(dsTengoSet(),P,D.rec,c.teFaltan,8); if (!S2.length) return '';
+  return `<div class="sec">${tx('Sugerencias para ti','Suggestions for you',{pt:'Sugestões para você'})}</div><div class="chips" style="margin-bottom:8px">${S2.map(s=>`<button class="chip" data-a="dsSug" data-v="${s.grupo}" translate="no">+ ${esc(dsNomGrupo(s.grupo))} · ${s.tipo==='abre'?esc(tx(`abre ${s.recetas} recetas`,`opens ${s.recetas} recipes`,{pt:`abre ${s.recetas} receitas`})):esc(tx(`suele ir con ${dsNomGrupo(s.con).toLowerCase()}`,`goes with ${dsNomGrupo(s.con).toLowerCase()}`,{pt:`costuma ir com ${dsNomGrupo(s.con).toLowerCase()}`}))}</button>`).join('')}</div>`;
+}
+A.dsSug=g=>{ const id=dsMuestra(g); if (!dsS().tengo[id]) A.dsToggle(id); };
+function dsListasHtml(){
+  const L=RD.dsp.listas_rapidas||[];
+  return `<div class="sec">${tx('Listas rápidas','Quick lists',{pt:'Listas rápidas'})}</div><div class="chips scroll" style="margin-bottom:8px">${L.map(x=>`<button class="chip" data-a="dsLista" data-v="${esc(x.clave)}">${esc(rdT(x.nombre,LANG()))}</button>`).join('')}</div>`;
+}
+A.dsLista=k=>openLayer('dsLista',{k});
+SCREENS.dsLista=p=>{ const x=(RD.dsp.listas_rapidas||[]).find(y=>y.clave===p.k); if (!x) return lhdr('')+'<div class="lbody"></div>';
+  const ed=dsPuedeEditar();
+  return lhdr(rdT(x.nombre,LANG()))+`<div class="lbody" style="padding-top:10px"><div class="card" style="padding:2px 12px">${x.grupos.map(g=>{ const on=dsTieneGrupo(g), id=dsMuestra(g), xi=rdIng(id);
+    return `<button class="row" style="width:100%;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-align:left" data-a="dsGrupo" data-v="${g}" aria-pressed="${on}"${ed?'':' disabled'}><span class="rdico sm">${rdIco(xi&&xi.fam,20)}</span><span class="grow sm" translate="no">${esc(dsNomGrupo(g))}</span><span style="color:${on?'var(--okt)':'var(--mut)'}">${I(on?'check':'plus',18)}</span></button>`; }).join('')}</div></div>`; };
+A.dsGrupo=g=>{ if (!dsPuedeEditar()) return dsLecturaAviso(); const D=dsS(), T=dsTengoSet(), tiene=[...T].filter(i=>rdG(i)===g);
+  if (tiene.length){ tiene.forEach(i=>{ if (D.tengo[i]) delete D.tengo[i]; else if (dsBasicos().includes(i) && !D.quitBas.includes(i)) D.quitBas.push(i); }); save(); dsRepintar(); }
+  else A.dsToggle(dsMuestra(g)); };
+function dsMiDespensaHtml(editable){
+  const D=dsS(), ids=Object.keys(D.tengo).filter(i=>rdIng(i)).sort((a,b)=>(dsVencio(b)-dsVencio(a))||(dsVence(b)-dsVence(a))||rdNom(rdIng(a)).localeCompare(rdNom(rdIng(b))));
+  const bas=dsBasicos().filter(i=>!D.quitBas.includes(i)).length;
+  let h=`<div class="sec">${tx(`Mi despensa · ${ids.length+bas}`,`My pantry · ${ids.length+bas}`,{pt:`Minha despensa · ${ids.length+bas}`})}</div>`;
+  if (!ids.length) h+=`<p class="sm mut" style="margin:0 4px 8px">${tx('Todavía no marcaste nada (además de los básicos).','You have not marked anything yet (besides the staples).',{pt:'Você ainda não marcou nada (além dos básicos).'})}</p>`;
+  else h+=`<div class="card" style="padding:2px 12px">${ids.map(i=>{ const x=rdIng(i), it=D.tengo[i], vc=dsVencio(i), vp=dsVence(i);
+    return `<button class="row" style="width:100%;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-align:left" data-a="${editable?'dsItem':'dsLecturaAvisoA'}" data-v="${i}"><span class="rdico sm">${rdIco(x.fam,20)}</span><span class="grow" style="min-width:0"><span class="sm" translate="no">${esc(rdNom(x))}</span>${vc?`<span class="xs b" style="display:block;color:var(--bad)">${tx('Venció','Expired',{pt:'Venceu'})}${it.f?' · '+esc(fmtFechaCorta(it.f)):''}</span>`:vp?`<span class="xs" style="display:block;color:var(--act)">${tx('Vence pronto','Expires soon',{pt:'Vence logo'})}${it.f?' · '+esc(fmtFechaCorta(it.f)):''}</span>`:''}</span>${I('more',18)}</button>`; }).join('')}</div>`;
+  h+=`<button class="link xs" style="margin:6px 4px 0" data-a="dsBasicosVer">${tx(`Básicos marcados: ${bas} de ${dsBasicos().length}`,`Staples marked: ${bas} of ${dsBasicos().length}`,{pt:`Básicos marcados: ${bas} de ${dsBasicos().length}`})}</button>`;
+  return h;
+}
+A.dsLecturaAvisoA=()=>dsLecturaAviso();
+function fmtFechaCorta(f){ try{ return new Date(f+'T12:00:00').toLocaleDateString(NLOC(),{day:'numeric',month:'short'}); }catch(e){ return f; } }
+A.dsBasicosVer=()=>openLayer('dsLista',{k:'basicos'});
+A.dsItem=(i,el)=>{ const D=dsS(), it=D.tengo[i]; if (!it) return; const x=rdIng(i), vc=dsVencio(i);
+  popMenu(rdNom(x),[
+    vc?{icon:'trash',label:tx('Venció: ¿lo quitas de tu despensa?','Expired: remove it from your pantry?',{pt:'Venceu: tirar da sua despensa?'}),danger:true,fn:()=>{ delete D.tengo[i]; save(); dsRepintar(); }}:null,
+    {icon:'alert',label:it.vp?tx('Quitar «vence pronto»','Remove “expires soon”',{pt:'Tirar “vence logo”'}):tx('Vence pronto','Expires soon',{pt:'Vence logo'}),fn:()=>{ it.vp=!it.vp; save(); dsRepintar(); }},
+    {icon:'calendar',label:it.f?tx('Cambiar la fecha','Change the date',{pt:'Mudar a data'}):tx('Poner la fecha del envase','Set the package date',{pt:'Pôr a data da embalagem'}),fn:()=>promptBox({title:tx('Fecha de vencimiento','Expiry date',{pt:'Data de validade'}),type:'date',value:it.f||dayKey(),ok:v=>{ if (/^\d{4}-\d{2}-\d{2}$/.test(v)){ it.f=v; } else delete it.f; save(); closeModal(); dsRepintar(); }})},
+    {icon:'trash',label:tx('Ya no lo tengo','I no longer have it',{pt:'Não tenho mais'}),danger:true,fn:()=>{ delete D.tengo[i]; save(); dsRepintar(); }}
+  ].filter(Boolean),el); };
+function dsFaltaHtml(){
+  const D=dsS(); if (!D.falta.length) return '';
+  return `<div class="sec">${tx('Lo que falta','Missing items',{pt:'O que falta'})}</div><div class="card" style="padding:2px 12px">${D.falta.map((g,k)=>`<div class="row" style="gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><button class="ibtn sm" data-a="dsComprado" data-v="${k}" aria-label="${tx('Comprado','Bought',{pt:'Comprado'})}">${I('check',18)}</button><span class="grow sm" translate="no">${esc(dsNomGrupo(g))}</span><button class="ibtn sm" data-a="dsFaltaQuitar" data-v="${k}" aria-label="${tx('Quitar','Remove',{pt:'Remover'})}">${I('x',16)}</button></div>`).join('')}</div>
+    <p class="xs mut" style="margin:6px 4px 0">${tx('Marca ✓ cuando lo compres: pasa a tu despensa.','Tap ✓ when you buy it: it moves to your pantry.',{pt:'Toque ✓ quando comprar: vai para a sua despensa.'})}</p>`;
+}
+A.dsFaltaAdd=v=>{ if (!premOK()) return rdLimite('despensa'); const D=dsS(); String(v).split(',').filter(Boolean).forEach(g=>{ if (!D.falta.includes(g)) D.falta.push(g); }); save(); toast(tx('Añadido a lo que falta','Added to missing items',{pt:'Adicionado ao que falta'})); render.keep=true; render(); };
+A.dsComprado=k=>{ const D=dsS(), g=D.falta[+k]; if (g==null) return; D.falta.splice(+k,1); const id=dsMuestra(g); if (!D.tengo[id]) D.tengo[id]={t:Date.now()}; save(); render.keep=true; render(); };
+A.dsFaltaQuitar=k=>{ const D=dsS(); D.falta.splice(+k,1); save(); render.keep=true; render(); };
+// Gratis: «Ver mi receta de hoy» elige la receta y la deja fija hasta mañana
+A.dsGratisVer=()=>{ const D=dsS(), P=rdPerfil(); const m=RD_REPARTO_OK(mealNow())?mealNow():'cena';
+  const o=rdRecetaGratisDespensa(D.gratis,dayKey(),dsTengoSet(),P,m); D.gratis=o.estado; save(); render.keep=true; render(); };
+function dsGratisLectura(P){
+  const D=dsS(), r=D.gratis.receta&&RD.rec.get(D.gratis.receta);
+  let h=`<div class="banner"><span class="ic">${I('info',18)}</span><div class="grow sm" style="line-height:1.45">${tx('Mañana puedes cambiar tu despensa y ver otra receta.','Tomorrow you can change your pantry and see another recipe.',{pt:'Amanhã você pode mudar sua despensa e ver outra receita.'})}</div></div>`;
+  if (r){ const s=rdSeg(r,P);
+    h+=`<div class="sec">${tx('Tu receta de hoy','Your recipe of the day',{pt:'Sua receita de hoje'})}</div><div class="card"><div class="row" style="gap:10px"><span class="rdico">${rdIco(r.fam,26)}</span><b class="grow" translate="no">${esc(rdNom(r))}</b>${s.ok&&(s.avisos.length||Object.keys(s.cambios).length)?I('shield',18):''}</div>
+      <div style="margin-top:10px">${r.ing.map(([ref])=>`<div class="sm" style="padding:4px 0" translate="no">• ${esc(rdNom(rdIng(ref)))}</div>`).join('')}</div>
+      ${s.ok?rdAvisosTxt(r,P,s).map(([k,t])=>`<div class="xs" style="margin-top:6px;line-height:1.45" translate="no">${I('shield',13)} ${esc(t)}</div>`).join(''):''}
+      <div class="rdlock" style="margin-top:12px"><div style="filter:blur(4px);opacity:.5" aria-hidden="true">${P.tca?'':'— kcal · — g · '}${tx('Pasos, raciones y sustitutos','Steps, portions and substitutes',{pt:'Passos, porções e substitutos'})}</div><div style="margin-top:8px">${I('lock',20)}</div><button class="btn pri" style="margin-top:8px" data-a="rdPremiumDs">${tx('Desbloquear con Premium','Unlock with Premium',{pt:'Desbloquear com Premium'})}</button></div></div>`; }
+  else h+=`<p class="sm mut" style="margin:10px 4px">${tx('Con lo que marcaste hoy no salió ninguna receta. Mañana puedes probar con otros ingredientes.','No recipe came up with what you marked today. Tomorrow you can try other ingredients.',{pt:'Nenhuma receita saiu com o que você marcou hoje. Amanhã você pode tentar outros ingredientes.'})}</p>`;
+  h+=dsMiDespensaHtml(false);
+  setTimeout(()=>rdOferta('despensa'),700);
+  return h;
+}
+A.rdPremiumDs=()=>rdLimite('despensa');
+
+/* ---------- Ajustes de Mi despensa ---------- */
+A.dsAjustes=()=>openLayer('dsAjustes',{});
+SCREENS.dsAjustes=()=>{
+  if (!RD) return lhdr(tx('Ajustes de Mi despensa','My pantry settings',{pt:'Ajustes da Minha despensa'}))+`<div class="lbody">${rdPreparando()}</div>`;
+  const R=rdS(), D=dsS(), L=LANG(), U=RD.cat.utensilios, P=rdPerfil(), g=P.gustos, ocultas=Object.keys(g).filter(k=>g[k]<0&&RD.rec.has(k));
+  const pais=R.pais?rdPaisNom(R.pais):(R.otro&&RD.dsp.paises_idioma.otros_paises[R.idioma]?(RD.dsp.paises_idioma.otros_paises[R.idioma][L]||''):'—');
+  const tw=(on,act,lab,desc)=>`<button class="row" style="width:100%;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-align:left" data-a="${act}" role="switch" aria-checked="${on}"><span class="grow"><span class="sm b">${lab}</span>${desc?`<span class="xs mut" style="display:block;line-height:1.4;margin-top:2px">${desc}</span>`:''}</span><span class="toggle ${on?'on':''}"></span></button>`;
+  return lhdr(tx('Ajustes de Mi despensa','My pantry settings',{pt:'Ajustes da Minha despensa'}))+`<div class="lbody" style="padding-top:8px">
+    <div class="card" style="padding:2px 14px"><button class="row" style="width:100%;gap:10px;padding:12px 0;text-align:left" data-a="rdPaisLista"><span class="grow"><span class="sm b">${tx('País e idioma de las recetas','Recipe country and language',{pt:'País e idioma das receitas'})}</span><span class="xs mut" style="display:block">${esc(pais)}</span></span>${I('right',18)}</button></div>
+    <div class="sec">${tx('Utensilios que tengo','Utensils I have',{pt:'Utensílios que tenho'})}</div>
+    <div class="chips">${`<button class="chip ${!Array.isArray(D.ut)?'on':''}" data-a="dsUtTodos">${tx('Tengo de todo','I have everything',{pt:'Tenho de tudo'})}</button>`}${Object.entries(U).map(([k,o])=>`<button class="chip ${Array.isArray(D.ut)&&D.ut.includes(k)?'on':''}" data-a="dsUt" data-v="${k}">${esc(o[L]||o.es)}</button>`).join('')}</div>
+    <p class="xs mut" style="margin:6px 4px 0;line-height:1.4">${tx('Si eliges tus utensilios, solo verás recetas que puedes hacer con ellos (o con otra forma, como la freidora de aire en vez del horno).','If you choose your utensils, you only see recipes you can make with them (or another way, like the air fryer instead of the oven).',{pt:'Se você escolher seus utensílios, só verá receitas que pode fazer com eles (ou de outro jeito, como a air fryer em vez do forno).'})}</p>
+    <div class="card" style="padding:2px 14px;margin-top:12px">${tw(!!D.sug,'dsSugTgl',tx('Sugerencias de ingredientes','Ingredient suggestions',{pt:'Sugestões de ingredientes'}),tx('«+ Limón · abre 73 recetas»','“+ Lemon · opens 73 recipes”',{pt:'“+ Limão · abre 73 receitas”'}))}
+      ${P.embarazo?tw(!!D.hp,'dsHpTgl',tx('Uso huevos pasteurizados','I use pasteurized eggs',{pt:'Uso ovos pasteurizados'}),tx('Lo dice el envase. Así aparecen las recetas con huevo crudo, con su aviso.','The carton says so. Recipes with raw egg then show up, with their note.',{pt:'Está escrito na embalagem. Assim aparecem as receitas com ovo cru, com o aviso.'})):''}</div>
+    <div class="sec">${tx('Recetas ocultas','Hidden recipes',{pt:'Receitas ocultas'})}</div>
+    ${ocultas.length?`<div class="card" style="padding:2px 14px">${ocultas.map(k=>`<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><span class="grow sm" translate="no">${esc(rdNom(RD.rec.get(k)))}</span><button class="btn sm" data-a="dsMostrar" data-v="${k}">${tx('Mostrar','Show',{pt:'Mostrar'})}</button></div>`).join('')}</div>`:`<p class="sm mut" style="margin:0 4px">${tx('Ninguna. Las que marques con «No me gustó» aparecen aquí.','None. Recipes you mark “I did not like it” appear here.',{pt:'Nenhuma. As que você marcar com “Não gostei” aparecem aqui.'})}</p>`}
+    <p class="xs mut" style="margin:14px 4px;line-height:1.45">${tx('Lo que te gustó o no te gustó se guarda solo en este teléfono. Tu despensa y lo que falta van en tu copia de seguridad.','What you liked or disliked is stored only on this phone. Your pantry and missing items go in your backup.',{pt:'O que você gostou ou não fica só neste telefone. Sua despensa e o que falta vão no seu backup.'})}</p></div>`;
+};
+A.dsUtTodos=()=>{ dsS().ut=null; save(); refreshTop(); };
+A.dsUt=k=>{ const D=dsS(); if (!Array.isArray(D.ut)) D.ut=[]; const i=D.ut.indexOf(k); if (i>=0) D.ut.splice(i,1); else D.ut.push(k); save(); refreshTop(); };
+A.dsSugTgl=()=>{ const D=dsS(); D.sug=!D.sug; save(); refreshTop(); };
+A.dsHpTgl=()=>{ const D=dsS(); D.hp=!D.hp; RD_SEG.sig=null; save(); refreshTop(); };
+A.dsMostrar=k=>{ rdGustoSet(k,0); RD_SEG.sig=null; refreshTop(); };
+
+/* ---------- Resumen en Hoy y enlaces ---------- */
+function rdResumenHoy(){
+  if (!RD){ rdPedir(); return `<div class="card row" style="gap:10px"><span style="color:var(--act)">${I('basket',20)}</span><span class="grow sm mut">${tx('Preparando las recetas…','Preparing the recipes…',{pt:'Preparando as receitas…'})}</span></div>`; }
+  const P=rdPerfil(), pr=premOK(), n=dsMarcados().length;
+  if (!n) return `<button class="card row" style="width:100%;gap:12px;text-align:left" data-a="nsub" data-v="despensa"><span style="color:var(--act)">${I('basket',22)}</span><span class="grow sm" style="line-height:1.45">${tx('Marca lo que tienes en casa y te digo qué puedes cocinar','Mark what you have at home and I will tell you what you can cook',{pt:'Marque o que você tem em casa e eu digo o que dá para cozinhar'})}</span>${I('right',18)}</button>`;
+  const c=dsCalculo(P), nr=c?dsUnicas(c,['solo','sustituto']):0, ni=dsTengoSet().size;
+  let h=`<div class="card"><button class="row" style="width:100%;gap:12px;text-align:left" data-a="nsub" data-v="despensa"><span style="color:var(--act)">${I('basket',22)}</span><span class="grow"><span class="b sm">${tx(`${ni} ingredientes · ${nr} recetas con lo que tienes`,`${ni} ingredients · ${nr} recipes with what you have`,{pt:`${ni} ingredientes · ${nr} receitas com o que você tem`})}</span></span>${pr?I('right',18):I('lock',16)}</button>`;
+  if (pr){ const r=rdProxima(P,mealNow()); if (r) h+=`<div style="margin-top:10px">${rdCard(r,P,{extra:`<span class="xs" style="display:block;margin-top:3px;color:var(--okt)">${tx('Para tu próxima comida','For your next meal',{pt:'Para a sua próxima refeição'})}</span>`})}</div>`; }
+  else { const D=dsS(), r=D.gratis.dia===dayKey()&&D.gratis.receta&&RD.rec.get(D.gratis.receta); if (r) h+=`<div style="margin-top:10px">${rdCard(r,P,{extra:`<span class="xs" style="display:block;margin-top:3px">${tx('Tu receta de hoy','Your recipe of the day',{pt:'Sua receita de hoje'})}</span>`})}</div>`; }
+  return h+'</div>';
+}
+A.mealReceta=m=>{ RDV.comida=['desayuno','almuerzo','merienda','cena'].includes(m)?m:null; RDV.q=''; RDV.n=30; RD_MEAL=MEALS.some(x=>x[0]===m)?m:null; rdIrA('recetas'); };
+let RD_MEAL=null; // la comida desde la que se abrió el recetario («Desde una receta»): «Añadir al diario» va ahí
+function rdIrA(v){ const ir=()=>{ if (TAB!=='nutricion') A.tab('nutricion'); NSEG='comida'; if (NSUB!==v) A.nsub(v); else { render.keep=true; render(); } };
+  if (LAYERS.length||MODALS.length){ if (MODALS.length) closeModal(); if (LAYERS.length) closeAllLayers(); trasAtras(ir); } else ir(); }
+A.menuDespensa=m=>{ DSV.comida=m; DSV.nivel='solo'; rdIrA('despensa'); };
+
 /* ---------- Buscador de alimentos ---------- */
 const alP = () => LAYERS[LAYERS.length-1].p;
 function alRow(f){
   const fav=nd().fav.includes(f.id), cf=alimConflicts(f), hab=habitos();
   const sub=hab? (f.por[0]?f.por[0][0]:'') : (f.por[0]?`${f.por[0][0]} · ${fmtK(f.k*f.por[0][1]/100)}`:`100 g · ${fmtK(f.k)}`);
-  return `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><button class="grow" style="text-align:left;min-width:0" data-a="alPick" data-v="${esc(f.id)}"><div class="sm b ell">${esc(f.n)}</div>
+  return `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><button class="grow" style="text-align:left;min-width:0" data-a="alPick" data-v="${esc(f.id)}"><div class="sm b" style="line-height:1.3">${esc(alNomPais(f))}</div>
     <div class="xs mut ell">${esc(sub)}${f.propio?' · propio':f.receta?' · receta':''}</div>${cf.length?`<div class="xs" style="color:var(--bad);margin-top:2px">${esc(cf.join(' · '))}</div>`:''}</button>
     <button class="ibtn" style="width:34px;height:34px;color:${fav?'var(--goldt)':'var(--mut)'}" data-a="alFav" data-v="${esc(f.id)}" aria-label="Favorito">${fav?'★':'☆'}</button></div>`;
 }
+// 2.0 (Batería 4): en español, el alimento se muestra con el nombre del país de las recetas («Palta» en Uruguay); si se
+// encontró por el nombre de otro país, se añade entre paréntesis: «Caraotas negras (porotos negros)»
+let AL_Q='';
+function alNomPais(f){
+  if (LANG()!=='es' || !RD || !f || !RD.ing.has(f.id) || f.propio) return f.n; const x=rdIng(f.id); let nm=f.n;
+  if (rdLang()==='es' && rdVar()){ const r=x.reg['es-'+rdVar()]; if (r) nm=rdCap(r); }
+  const q=anorm(AL_Q||'').trim();
+  if (q && !q.split(/\s+/).every(w=>anorm(nm).includes(w))){ const alt=(x.bus||'').split('|').find(s=>q.split(/\s+/).every(w=>anorm(s).includes(w))); if (alt && anorm(alt)!==anorm(nm)) nm+=` (${alt.toLowerCase()})`; }
+  return nm; }
 function alList(p){
-  const n=nd(); let list=[];
+  AL_Q=p.q||''; const n=nd(); let list=[];
   if (p.q) list=alimSearch(p.q);
   else if (p.tab==='recientes') list=alimRecent();
   else if (p.tab==='favoritos') list=n.fav.map(alimGet).filter(Boolean);
@@ -11516,6 +12386,7 @@ function alList(p){
   return (p.cat&&!p.q?`<button class="link sm" style="margin:8px 0" data-a="alCat" data-v="">‹ Todas las categorías</button>`:'')+list.map(alRow).join('');
 }
 SCREENS.alimBuscar=p=>{
+  rdPedir(); // 2.0 (Batería 4): los 3.013 ingredientes se suman al buscador en cuanto terminan de cargar
   const ml=(MEALS.find(x=>x[0]===p.m)||[0,'Comida'])[1];
   const tabs=[['todo','Buscar'],['recientes','Recientes'],['favoritos','Favoritos'],['propios','Mis alimentos'],['comidas','Comidas guardadas']];
   return lhdr(p.receta?'Añadir ingrediente':p.m&&MEALS.some(x=>x[0]===p.m)?'Añadir a '+ml.toLowerCase():tx('Añadir alimento','Add food',{pt:'Adicionar alimento'}))+`<div class="lbody" style="padding-top:12px">
@@ -11566,7 +12437,8 @@ function amountModal(f, o){
     const e=Object.assign(alimMac(f,g),{id:AQ.edit||uid(),fid:f.id,n:f.n,gr:Math.round(g*10)/10,por:por==='100 g'?null:por,q:AQ.pi>=0&&por!=='100 g'?AQ.q:null,m:AQ.m,t:antes&&antes.t?antes.t:horaEn(k,AQ.m)});
     if (por==='100 g'){ e.por=null; e.q=null; }
     const arr=n.diario[k]=n.diario[k]||[]; const i=arr.findIndex(x=>x.id===e.id); if (i>=0) arr[i]=e; else arr.push(e);
-    const isNew=!AQ.edit; if (isNew) diarioAbre([e]); save(); if (isNew && LAYERS.length && LAYERS[LAYERS.length-1].t==='alimBuscar') closeLayer(); render.keep=true; render(); if(isNew) toast(`${f.n} añadido`); vibrate(15); if (isNew) diarioAdded(k,[e]); });
+    const isNew=!AQ.edit; if (isNew) diarioAbre([e]); save(); if (isNew && LAYERS.length && LAYERS[LAYERS.length-1].t==='alimBuscar') closeLayer(); render.keep=true; render(); if(isNew) toast(`${f.n} añadido`); vibrate(15); if (isNew) diarioAdded(k,[e]);
+    if (isNew && (f.nuevo||f.rd) && !rdS().estVisto){ rdS().estVisto=1; save(); setTimeout(()=>{ if (!MODALS.length) A.nutInfoEst(); },450); } });
   const del=o.edit?cb(()=>dDel(o.edit)):null;
   openModal(`<div class="sheet"><div class="grab"></div><h3 style="margin-bottom:4px">${esc(f.n)}</h3>
     ${f.syn.length&&LANG()==='es'?`<div class="xs mut" style="margin:0 4px 10px">También: ${esc(f.syn.slice(0,4).join(', '))}</div>`:''}
@@ -11578,7 +12450,8 @@ function amountModal(f, o){
     <div class="chips" style="margin-bottom:12px">${MEALS.map(([m,l])=>`<button class="chip ${AQ.m===m?'on':''}" data-a="aqMeal" data-v="${m}">${l}</button>`).join('')}</div>
     <button class="btn pri big" data-a="cbm" data-v="${ok}">${o.edit?'Guardar cambios':'Añadir'}</button>
     ${del?`<button class="btn ghost wide" style="margin-top:6px;color:var(--bad)" data-a="cbm" data-v="${del}">Quitar del diario</button>`:''}
-    ${f.usda?`<div class="xs mut" style="margin:10px 4px 0">Fuente: USDA, base de datos de nutrientes de referencia.</div>`:f.taco?`<div class="xs mut" style="margin:10px 4px 0">Fuente: TACO, Tabela Brasileira de Composição de Alimentos (NEPA–UNICAMP).</div>`:''}${f.rec?recIngHtml(f):''}</div>`);
+    ${f.nuevo&&f.fte?`<div class="xs mut" style="margin:10px 4px 0;line-height:1.45">${tx('Fuente','Source',{pt:'Fonte'})}: <span translate="no" data-cita="1">${esc(f.fte)}</span> · <button class="link xs" data-a="nutInfoEst">${tx('Valores estimados','Estimated values',{pt:'Valores estimados'})}</button></div>`:''}
+    ${f.nuevo?'':f.usda?`<div class="xs mut" style="margin:10px 4px 0">Fuente: USDA, base de datos de nutrientes de referencia.</div>`:f.taco?`<div class="xs mut" style="margin:10px 4px 0">Fuente: TACO, Tabela Brasileira de Composição de Alimentos (NEPA–UNICAMP).</div>`:''}${f.rec?recIngHtml(f):''}</div>`);
 }
 
 // Receta típica: qué lleva y de dónde salen los números
@@ -11711,13 +12584,16 @@ A.recRemove=()=>confirmBox({title:'¿Borrar la receta?',text:'Lo que ya registra
 A.dPrefs=()=>{ const P=nd().prefs, hab=habitos();
   openModal(`<div class="sheet"><div class="grab"></div><h3>Preferencias de comida</h3>
     <div class="field"><label>Alimentación</label><div class="seg">${[['todo','Como de todo'],['vegetariano','Vegetariana'],['vegano','Vegana']].map(([k,l])=>`<button class="${P.dieta===k?'on':''}" data-a="dpDieta" data-v="${k}">${l}</button>`).join('')}</div></div>
-    <div class="field"><label>Alergias o alimentos que evito</label><div class="chips">${Object.entries(ALIM_FL).map(([k,v])=>`<button class="chip ${P.evitar.includes(k)?'on':''}" data-a="dpEv" data-v="${k}">${esc(v)}</button>`).join('')}</div>
+    <div class="field"><label>Alergias o alimentos que evito</label><div class="chips">${(()=>{ const ev=evitarSet(); return Object.entries(ALIM_FL).map(([k,v])=>`<button class="chip ${ev.has(k)?'on':''}" data-a="dpEv" data-v="${k}" aria-pressed="${ev.has(k)}">${esc(v)}</button>`).join(''); })()}</div>${P.evitar.includes('C')&&!P.molSep?`<div class="xs mut" style="margin-top:6px;line-height:1.4">${tx('«Mariscos» incluye los moluscos (calamar, pulpo, mejillones). Toca «moluscos» si puedes comerlos.','“Shellfish” includes molluscs (squid, octopus, mussels). Tap “molluscs” if you can eat them.',{pt:'“Mariscos” inclui os moluscos (lula, polvo, mexilhões). Toque em “moluscos” se pode comê-los.'})}</div>`:''}
       <div class="xs mut" style="margin-top:8px;line-height:1.4">PandarIA te avisa cuando un alimento los contiene. Es una ayuda, no una garantía: en productos envasados revisa siempre la etiqueta.</div></div>
     <button class="srow" data-a="dpHab"><span class="toggle ${hab?'on':''}" style="transform:scale(.85)"></span><span class="grow"><span class="b sm">Modo hábitos</span><br><span class="xs mut">Registra lo que comes sin ver calorías ni números.</span></span></button>
     <button class="btn pri big" style="margin-top:12px" data-a="cbm" data-v="${cb(()=>{})}">Listo</button></div>`); };
 const dpRepaint = () => { closeModal(); A.dPrefs(); render.keep=true; render(); };
 A.dpDieta=v=>{ nd().prefs.dieta=v; save(); dpRepaint(); };
-A.dpEv=k=>{ const e=nd().prefs.evitar; const i=e.indexOf(k); if(i>=0) e.splice(i,1); else e.push(k); save(); dpRepaint(); };
+A.dpEv=k=>{ const P=nd().prefs, e=P.evitar;
+  // 2.0 (Batería 4): «moluscos» va dentro de «mariscos» hasta que la persona lo separa con un toque
+  if (k==='O' && e.includes('C') && !P.molSep && !e.includes('O')){ P.molSep=true; save(); dpRepaint(); return; }
+  const i=e.indexOf(k); if(i>=0) e.splice(i,1); else e.push(k); if (k==='O' && e.includes('O')) P.molSep=true; save(); dpRepaint(); };
 A.dpHab=()=>{ const go=()=>{ nut().habitos=!habitos(); save(); dpRepaint(); };
   // auditoría 1.13: con un trastorno de la conducta alimentaria marcado, se avisa antes de volver a ver cifras
   if (habitos() && saludPerfil().tca) return confirmBox({title:tx('¿Volver a ver calorías y cifras?','Show calories and figures again?',{pt:'Voltar a ver calorias e números?'}),text:esc(tx('Marcaste un trastorno de la conducta alimentaria. Ver calorías y gramos puede no ayudarte. Si lo haces, mejor con el acuerdo de tu equipo de salud.','You marked an eating disorder. Seeing calories and grams may not help you. If you do it, it is best agreed with your health team.',{pt:'Você marcou um transtorno alimentar. Ver calorias e gramas pode não ajudar. Se fizer isso, é melhor com o acordo da sua equipe de saúde.'})),okText:tx('Sí, mostrar cifras','Yes, show figures',{pt:'Sim, mostrar números'}),noText:tx('Seguir en modo hábitos','Stay in habits mode',{pt:'Continuar no modo hábitos'}),ok:go});
@@ -14041,7 +14917,8 @@ SCREENS.menu=p=>{
   if (!hab && mn.T.p<c.prot*0.85) b+=`<div class="xs" style="color:var(--bluet);margin:-2px 2px 10px;line-height:1.4">${tx('Este menú se queda algo corto de proteína: súmale un yogur griego, un vaso de leche o de bebida de soja, o pide otro menú.','This menu is a little short on protein: add a Greek yogurt, a glass of milk or soy milk, or ask for another menu.')}</div>`;
   mn.meals.forEach(M=>{ if (!M.items.length) return; const ml=(MEALS.find(x=>x[0]===M.m)||[,M.m])[1];
     b+=`<div class="card" style="margin-bottom:10px"><div class="row" style="margin-bottom:6px"><b class="grow">${ml}</b>${hab?'':`<span class="xs mut" style="margin-right:8px">${fmtK(M.mac.k)} · P ${Math.round(M.mac.p)} g</span>`}<button class="btn sm" data-a="menuAdd" data-v="${M.m}" aria-label="${tx('Añadir al diario','Add to diary')}">${I('plus',16)}</button></div>
-      ${M.items.map(it=>`<div class="row sm" style="padding:4px 0;gap:10px"><span class="grow">${esc(ALIM[it.id].n)}</span><span class="xs mut">${esc(porTxt({gr:it.gr,por:it.por,q:it.q}))}</span></div>`).join('')}</div>`; });
+      ${M.items.map(it=>`<div class="row sm" style="padding:4px 0;gap:10px"><span class="grow">${esc(ALIM[it.id].n)}</span><span class="xs mut">${esc(porTxt({gr:it.gr,por:it.por,q:it.q}))}</span></div>`).join('')}
+      ${['desayuno','almuerzo','merienda','cena'].includes(M.m)?`<button class="link xs" style="margin-top:6px" data-a="menuDespensa" data-v="${M.m}">${I('basket',14)} ${tx('Ver recetas con lo que tengo','See recipes with what I have',{pt:'Ver receitas com o que eu tenho'})}</button>`:''}</div>`; });
   b+=`<div class="row" style="gap:8px;margin-top:6px"><button class="btn grow" data-a="menuOtro">${I('refresh',18)} ${tx('Otro menú','Another menu')}</button><button class="btn pri grow" data-a="menuAdd" data-v="all">${I('plus',18)} ${tx('Añadir todo a hoy','Add all to today')}</button></div>
     <p class="xs mut" style="line-height:1.45;margin-top:14px">${tx('Datos de alimentos: USDA (dominio público). Un ejemplo orientativo, no una dieta médica. Si tienes una condición de salud, consulta a un profesional.','Food data: USDA (public domain). A guiding example, not a medical diet. If you have a health condition, see a professional.')}</p>`;
   return lhdr(tx('Ejemplo de menú','Sample menu'))+`<div class="lbody">${b}</div>`;
@@ -16068,10 +16945,10 @@ const ALIM_EN_RAW=`02020|Garlic powder
 09434|Dragon fruit
 01088|Buttermilk
 13023|Salted dried beef (tasajo)
-15102|Red snapper
-15038|Grouper
-15060|Spanish mackerel
-15052|Mullet
+15102|Snapper, cooked
+15038|Grouper, cooked
+15060|Spanish mackerel, cooked
+15052|Mullet, cooked
 02063|Spearmint (mint)
 09003|Apple with skin
 09004|Peeled apple
@@ -16117,7 +16994,7 @@ const ALIM_EN_RAW=`02020|Garlic powder
 09278|Cooked plantain
 09447|Fried ripe plantain
 09446|Tostones
-09175|Mamey
+09175|Mammee apple
 09062|Cherimoya
 09315|Soursop
 09164|Lychee
@@ -16448,12 +17325,12 @@ const ALIM_EN_RAW=`02020|Garlic powder
 15262|Cooked tilapia
 15020|Croaker
 15028|Sole
-15034|White fish
+15034|Haddock, cooked
 15088|Sardines in oil
 15089|Sardines in tomato
 15046|Mackerel
-15241|Trout
-15100|Silverside
+15241|Trout, cooked
+15100|Silverside (smelt), cooked
 15002|Anchovies
 15027|Breaded fish
 15270|Shrimp
@@ -16469,10 +17346,10 @@ const ALIM_EN_RAW=`02020|Garlic powder
 15181|Canned salmon
 15126|Albacore tuna in water
 15267|Pollock
-15111|Swordfish
-15092|Sea bass
-15194|Mahi-mahi
-15235|Catfish
+15111|Swordfish, cooked
+15092|Sea bass, cooked
+15194|Mahi-mahi, cooked
+15235|Catfish, cooked
 12061|Almonds
 12063|Roasted almonds
 12155|Walnuts
@@ -17092,6 +17969,7 @@ EN_08_RX.push([/^(\d+(?:\/\d+)?|\d+ ×) ([a-zñáéíóú ]+)$/,(m,q,p)=>p.split
 
 function buildEN(){
   if (EN_MAP.size) return;
+  TR_EXTRA.en.forEach((v,k)=>EN_MAP.set(k,v)); // 2.0 (Batería 4): alimentos y recetas nuevos (lo de abajo manda si coincide)
   EN_08.split('\n').forEach(l=>{ const i=l.indexOf('|'); if(i>0) EN_MAP.set(l.slice(0,i).trim(),l.slice(i+1).trim()); });
   Object.values(ALIM).forEach(f=>{ if (ALIM_EN[f.id]) EN_MAP.set(f.n,ALIM_EN[f.id]); });
   KB_RULES.forEach(r=>{ if (KB_EN_T[r.id]) EN_MAP.set(r.t,KB_EN_T[r.id]); });
@@ -19872,7 +20750,7 @@ const TR={ en:{build:()=>buildEN(), tr:t=>trEN(t)}, pt:{build:()=>buildPT(), tr:
 /* 1.9.5 · Portugués: PT_MAP (español → portugués), PT_RX (textos con datos) y PT_PHR (nombres sueltos dentro de frases, con las mismas claves que el inglés) */
 let PT_MAP=null, PT_PHR=null, PT_PHR_RX=null;
 function buildPT(){
-  if (PT_MAP) return; PT_MAP=new Map(ptDatos());
+  if (PT_MAP) return; PT_MAP=new Map(ptDatos()); TR_EXTRA.pt.forEach((v,k)=>{ if (!PT_MAP.has(k)) PT_MAP.set(k,v); });
   PT_MAP.set('Movilidad y flexibilidad','Mobilidade e flexibilidade'); PT_MAP.set('Sesión de PandarIA','Sessão do PandarIA'); if (!PT_MAP.has('Piernas')) PT_MAP.set('Piernas','Pernas');
   try{ MP_EXTRAS.forEach(x=>{ if (x.n&&x.n[2]){ PT_MAP.set(x.n[0],x.n[2]); PT_MAP.set('Mi PandarIA · '+x.n[0],'Mi PandarIA · '+x.n[2]); if (x.n[1]) PT_MAP.set('Mi PandarIA · '+x.n[1],'Mi PandarIA · '+x.n[2]); } }); }catch(e){}
   buildEN();

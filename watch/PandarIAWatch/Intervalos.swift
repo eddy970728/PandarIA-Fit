@@ -47,8 +47,11 @@ final class SesionIntervalos: ObservableObject {
         trabajo += seg
         if let ex = f.ex { porEjercicio[ex, default: 0] += seg }
     }
-    func avanzar() {
-        contar(fase, fase.s - quedan())
+    // 2.0 (Batería 4, Eddy 21 dic): como en el iPhone, una serie saltada antes de la mitad (o de 3 s) no cuenta;
+    // después de la mitad cuenta con el tiempo que hiciste de verdad
+    func avanzar(saltada: Bool = false) {
+        let hecho = fase.s - quedan()
+        if !saltada || hecho >= max(3, fase.s / 2) { contar(fase, hecho) }
         if i + 1 >= fases.count { terminar(true); return }
         i += 1
         pausa = nil
@@ -96,7 +99,7 @@ struct IntervalosView: View {
                 HStack(spacing: 6) {
                     Button { s.pausarOSeguir() } label: { Image(systemName: s.pausa == nil ? "pause.fill" : "play.fill").frame(maxWidth: .infinity) }
                         .buttonStyle(.bordered).tint(.pfNaranja)
-                    Button { s.avanzar() } label: { Image(systemName: "forward.end.fill").frame(maxWidth: .infinity) }
+                    Button { s.avanzar(saltada: true) } label: { Image(systemName: "forward.end.fill").frame(maxWidth: .infinity) }
                         .buttonStyle(.bordered).tint(.pfNaranja)
                     Button { s.preguntar = true } label: { Image(systemName: "xmark").frame(maxWidth: .infinity) }
                         .buttonStyle(.bordered).tint(.red)

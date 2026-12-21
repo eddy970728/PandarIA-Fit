@@ -164,7 +164,9 @@ let v = vista();
 ok('Nutrición: pestañas Hoy · Recetas · Despensa', /data-a="nsub" data-v="hoy"/.test(v) && /data-v="recetas"/.test(v) && /data-v="despensa"/.test(v));
 ok('Nutrición: abre en Hoy', /class="on"[^>]*data-a="nsub" data-v="hoy"/.test(v));
 ok('Nutrición: sin la franja «Ayunando»', !/<b>Ayunando<\/b>/.test(v) && !/data-a="nseg" data-v="ayuno"/.test(v));
-for (const [k, t] of [['nMisAl', 'Mis alimentos'], ['nBal', 'Comido frente a gastado'], ['nHoras', 'El día por horas'], ['nTend', 'Tendencias'], ['nOtros', 'Recetas, despensa y compra']]) ok(`Hoy: «${t}»`, v.includes(t));
+for (const [k, t] of [['nMisAl', 'Mis alimentos'], ['nBal', 'Comido frente a gastado'], ['nHoras', 'El día por horas'], ['nTend', 'Tendencias']]) ok(`Hoy: «${t}»`, v.includes(t));
+ok('Batería 4: Hoy ya no tiene «Recetas, despensa y compra» (ahora son pestañas)', !v.includes('Recetas, despensa y compra'));
+ok('Batería 4: Hoy tiene el resumen de la despensa debajo de las comidas', /Marca lo que tienes en casa|Preparando las recetas|recetas con lo que tienes/.test(v));
 ok('Hoy: la calidad ya no va en un apartado aparte (va en el anillo de calorías)', !/data-v="nCalGr"/.test(v));
 ok('Hoy: botón «i» de valores estimados', /data-a="nutInfoEst"/.test(v));
 ev(`A.nutInfoEst()`); a.avanzar(300); ok('«i» abre la explicación', /USDA/.test(ev(`document.getElementById('modals').textContent`))); ev('closeModal()'); a.avanzar(200);
@@ -178,7 +180,7 @@ ev(`A.kcalRing()`); a.avanzar(250); { const m = ev(`document.getElementById('mod
 const q = J(`nutCalidad(dayKey())`); ok('La calidad va de 0 a 100', q.v >= 0 && q.v <= 100, q.v);
 for (const k of ['p','c','g']) { ev(`A.macroInfo('${k}')`); a.avanzar(200); ok('Anillo '+k+': «¿Por qué esta cantidad?»', /Por qué esta cantidad/.test(ev(`document.getElementById('modals').innerHTML`))); ev('closeModal()'); a.avanzar(150); }
 const g = J(`nutGrupos(dayKey())`); ok('Grupos: cuenta verdura, fruta y pescado', g.verdura === 150 && g.fruta === 120 && g.pescado === 180, JSON.stringify(g));
-ev(`['nBal','nHoras','nTend','nOtros','nMisAl'].forEach(k=>{ if (!foldOpen(k)) A.fold(k); })`); a.avanzar(300);
+ev(`['nBal','nHoras','nTend','nMisAl'].forEach(k=>{ if (!foldOpen(k)) A.fold(k); })`); a.avanzar(300);
 ok('Hoy: los apartados se despliegan sin errores', /class="nhoras"/.test(vista()) && /CALORÍAS · 7 DÍAS/.test(vista()));
 const html = J(`[nutCalidadGrupos(dayKey()),nutBalanceHtml(dayKey()),nutDiaHoras(dayKey()),nutTendencias(dayKey()),nutResumenApartados(),nutMisAlimentos()]`);
 ok('Calidad: barras de verdura y fruta con la meta de la OMS', /de 240 g/.test(html[0]) && /de 160 g/.test(html[0]) && /OMS/.test(html[0]));
@@ -193,8 +195,7 @@ ok('Comido frente a gastado: hasta ahora y previsto al final del día', /(Défic
   ok('Batería 4 (Eddy 21 dic): el día por horas junta los vasos seguidos y nombra el entreno', /Agua · 2[,.]?0? ?L? ?\(4\)|Agua · 2 L \(4\)|\(4\)/.test(h) && /Caminar · Apple Watch/.test(h) && !/Eddy Orlando/.test(h), h.slice(0, 300)); }
 ok('El día por horas: comidas en orden y el ayuno', /Desayuno[\s\S]*Almuerzo[\s\S]*Empieza el ayuno[\s\S]*Cena/.test(html[2]), html[2].replace(/<[^>]+>/g, ' ').slice(0, 300));
 ok('Tendencias: calorías, calidad, macros, agua y ayunos (Premium)', /CALORÍAS · 7 DÍAS/.test(html[3]) && /CALIDAD DE LA SEMANA/.test(html[3]) && /EQUILIBRIO DE MACROS/.test(html[3]) && /AGUA/.test(html[3]) && /AYUNOS/.test(html[3]));
-ok('Resumen de apartados futuros con «No disponible en este momento»', (html[4].match(/No disponible en este momento/g) || []).length === 3);
-ok('Mis alimentos: «Recetas que te gustaron» no disponible todavía', /Recetas que te gustaron[\s\S]*No disponible/.test(html[5]));
+ok('Batería 4: Mis alimentos ya no dice «No disponible» para las recetas', !/No disponible/.test(html[5]));
 for (const t of html) ok('Hoy: sin textos raros (NaN, undefined…)', !RAROS.test(t.replace(/<[^>]+>/g, ' ')), t.replace(/<[^>]+>/g, ' ').match(RAROS));
 // sin Premium
 ev(`window.isPremium=()=>false; render();`); a.avanzar(200);
@@ -211,8 +212,10 @@ ev(`delete S.nutri.habitos; render();`); a.avanzar(200);
 ev(`S.profile.age=16; render();`); a.avanzar(200); ok('Menor de edad: sin «Comido frente a gastado»', !/Comido frente a gastado/.test(vista())); ev(`S.profile.age=34; render();`); a.avanzar(200);
 // pestañas Recetas y Despensa
 ev(`A.tabNav('nutricion')`); a.avanzar(200);
-for (const s of ['recetas', 'despensa']) { ev(`A.nsub('${s}')`); a.avanzar(200); v = vista(); if (!/No disponible en este momento/.test(v)) console.log('DBG', ev('TAB'), ev('NSUB'), v.replace(/<[^>]+>/g,' ').slice(0,300)); ok(`Nutrición › ${s}: «No disponible en este momento»`, /No disponible en este momento/.test(v) && new RegExp(`class="on"[^>]*data-a="nsub" data-v="${s}"`).test(v)); ok(`Nutrición › ${s}: la barra sigue en Nutrición`, ev('TAB') === 'nutricion'); }
-ev(`A.tabNav('agua'); A.tabNav('nutricion')`); a.avanzar(300); ok('Tocar Nutrición en la barra vuelve a Hoy', ev('NSUB') === 'hoy');
+for (const s of ['recetas', 'despensa']) { ev(`A.nsub('${s}')`); a.avanzar(200); v = vista(); ok(`Batería 4: Nutrición › ${s} abierta (país, «Preparando» o la lista)`, /De qué país son tus recetas|Preparando las recetas|rdcard|Ver mi receta de hoy|Recetas con lo que tengo/.test(v) && !/No disponible en este momento/.test(v), v.replace(/<[^>]+>/g,' ').slice(0,200)); }
+ok('Batería 4: la pestaña elegida se recuerda al volver a Nutrición el mismo día', (ev(`A.tabNav('agua'); A.tabNav('nutricion'); NSUB`)) === 'despensa');
+ev(`A.tabNav('nutricion')`); a.avanzar(200); ok('Batería 4: tocar Nutrición estando en Despensa vuelve a Hoy', ev('NSUB') === 'hoy');
+ev(`A.tabNav('agua'); A.tabNav('nutricion')`); a.avanzar(300); ok('Tocar Nutrición en la barra (desde Hoy) abre Hoy', ev('NSUB') === 'hoy');
 // proteína: botón y ventanita
 ev(`nut().goal='ganar'; nd().diario[dayKey()]=nd().diario[dayKey()].filter(e=>e.id!=='e3'); save(); render();`); a.avanzar(200);
 const pi = J('protIdeas(dayKey())');

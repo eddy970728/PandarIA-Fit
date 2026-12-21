@@ -212,6 +212,8 @@
       if (top.t === 'onboard') return;
       goBack(); return;
     }
+    // 2.0 (Batería 4): desde Recetas o Despensa, «atrás» vuelve primero a Hoy
+    if (TAB === 'nutricion' && typeof NSUB !== 'undefined' && NSUB !== 'hoy'){ A.nsub('hoy'); return; }
     if (TAB !== 'rutinas'){ A.tab('rutinas'); return; }
     const busy = !!S.active || (typeof INT !== 'undefined' && INT);
     if (Date.now() - lastBack < 2000){

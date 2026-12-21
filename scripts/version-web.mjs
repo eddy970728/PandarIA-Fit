@@ -33,4 +33,7 @@ for (const f of readdirSync(join(RAIZ, 'www', 'img', 'mascotas'))) copyFileSync(
 // 2.0 · miniaturas de los iconos de la app (Ajustes › Icono de la app)
 mkdirSync(join(OUT, 'img', 'iconos'), { recursive: true });
 for (const f of readdirSync(join(RAIZ, 'www', 'img', 'iconos'))) copyFileSync(join(RAIZ, 'www', 'img', 'iconos', f), join(OUT, 'img', 'iconos', f));
+// 2.0 (Batería 4) · datos de alimentación (recetas, ingredientes, despensa e iconos): la app los carga de datos/
+mkdirSync(join(OUT, 'datos'), { recursive: true });
+for (const f of readdirSync(join(RAIZ, 'www', 'datos'))) copyFileSync(join(RAIZ, 'www', 'datos', f), join(OUT, 'datos', f));
 console.log('Versión web lista en ' + OUT);

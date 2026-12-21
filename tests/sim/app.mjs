@@ -40,6 +40,18 @@ function montar(wwwDir, fuente) {
   return (fuente ? fuente.idx : fs.readFileSync(wwwDir + 'index.html', 'utf8')).replace(/<\/body>(?![\s\S]*<\/body>)/, () => `<script>${fuente ? fuente.pre : fs.readFileSync(wwwDir + 'premium.js', 'utf8')}</script>${glass ? `<script>${glass}</script>` : ''}${wat ? `<script>${wat}</script>` : ''}${nat ? `<script>${nat}</script>` : ''}</body>`);
 }
 const HTML = montar(WWW, FUENTE);
+// 2.0 (Batería 4): los datos de alimentación (www/datos) se piden con fetch, como en la app. jsdom no trae fetch: este lo sirve
+// desde el disco. Se leen y se interpretan una sola vez para todas las personas simuladas (la app no los modifica).
+const DATOS_DIR = path.join(WWW, 'datos'); const DATOS_CACHE = new Map();
+export function fetchDatos(u) {
+  const m = String(u).match(/(?:^|\/)datos\/([\w.-]+)$/);
+  if (!m || process.env.PF_SIN_DATOS) return Promise.reject(new TypeError('Failed to fetch'));
+  const f = path.join(DATOS_DIR, m[1]);
+  if (!DATOS_CACHE.has(f)) { if (!fs.existsSync(f)) return Promise.resolve({ ok: false, status: 404, json: async () => null, text: async () => '' });
+    const txt = fs.readFileSync(f, 'utf8'); DATOS_CACHE.set(f, { txt, obj: null }); }
+  const c = DATOS_CACHE.get(f);
+  return Promise.resolve({ ok: true, status: 200, text: async () => c.txt, json: async () => (c.obj || (c.obj = JSON.parse(c.txt))) });
+}
 const VIEJAS = {};
 // La app de una versión publicada (rama o etiqueta de git: v1.13, v1.14, v1.14.1…), lista para abrirApp({ html }). null si no está en git.
 export function versionVieja(ref) {
@@ -68,6 +80,7 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null, launc
       // MutationObserver (barra de vidrio) se acumulaban sin entregarse y agotaban la memoria. avanzar() los entrega a mano.
       { const MO = w.MutationObserver; w.__MOS = [];
         w.MutationObserver = class extends MO { constructor(cb){ super(cb); this.__cb = cb; w.__MOS.push(this); } }; }
+      w.fetch = fetchDatos;
       w.PF_REGION = 'ES'; // 1.9.2: unidades métricas en las pruebas, aunque el navegador simulado sea de EE. UU.
       w.open = () => null;
       if (IOS) { w.PF_IOS = true; w.Capacitor = { getPlatform: () => 'ios', isNativePlatform: () => false, Plugins: {} }; }
