@@ -41,7 +41,8 @@ struct Monigote: View {
     let id: String
     var animado = true
     var body: some View {
-        if animado { MonigoteVideo(id: id) } else { MonigoteQuieto(id: id) }
+        // 2.0 (Eddy, 21 dic): .id(id) para que el vídeo cambie con el ejercicio (el @StateObject se quedaba con el primero)
+        if animado { MonigoteVideo(id: id).id(id) } else { MonigoteQuieto(id: id).id(id) }
     }
 }
 

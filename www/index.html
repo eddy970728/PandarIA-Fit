@@ -8498,9 +8498,11 @@ A.intRound=()=>{ INT.rounds++; vibrate(40); refreshTop(); };
 function intNext(skipped){
   const p=intCur();
   if (p && p.type==='work'){ const el=Math.round((INT.paused||Date.now())-INT.t0)/1000; INT.done.push({ex:p.ex,time:Math.max(1,Math.round(Math.min(p.dur,el)))}); }
-  INT.i++; INT.t0=Date.now(); INT.paused=null; INT.lastSec=null;
+  // 2.0 (Eddy, 21 dic): si la fase terminó sola (p. ej. con la app en segundo plano), la siguiente empieza cuando terminó la anterior, no al volver
+  const fin0=(!skipped&&p&&!INT.paused)?INT.t0+p.dur*1000:0;
+  INT.i++; INT.t0=fin0&&fin0<=Date.now()?fin0:Date.now(); INT.paused=null; INT.lastSec=null;
   if (!intCur()){ intFinish(); return; }
-  intAnnounce(); refreshTop();
+  if (intLeft()>0) intAnnounce(); refreshTop();
 }
 A.intStop=()=>confirmBox({title:INT&&INT.cfg.fmt==='cardio'?tx('¿Terminar el cardio?','Finish cardio?',{pt:'Terminar o cardio?'}):tx('¿Terminar los intervalos?','Finish the intervals?',{pt:'Terminar os intervalos?'}),text:tx('Puedes guardar lo que hiciste hasta ahora o descartarlo.','You can save what you did so far or discard it.',{pt:'Você pode salvar o que fez até agora ou descartar.'}),okText:tx('Guardar y terminar','Save and finish',{pt:'Salvar e terminar'}),ok:()=>intFinish(),cancelar:tx('Seguir','Keep going',{pt:'Continuar'}),noText:tx('Descartar','Discard',{pt:'Descartar'}),no:()=>{ INT=null; delete S.intActivo; save(true); releaseAwake(); closeLayer(); toast(tx('Intervalos descartados','Intervals discarded',{pt:'Intervalos descartados'})); }});
 function intTick(){
@@ -8511,7 +8513,7 @@ function intTick(){
   const arc=document.getElementById('iarc'); if(arc) arc.setAttribute('stroke-dashoffset',(326.7*(1-left/p.dur)).toFixed(1));
   document.querySelectorAll('.tick-int').forEach(e=>e.textContent=fmtTime((Date.now()-INT.start)/1000));
   if (sec!==INT.lastSec){ INT.lastSec=sec; if (sec<=3 && sec>0) shortBeep(); if ((p.amrap||(INT.cfg.fmt==='cardio'&&p.type==='work'&&p.dur>120)) && sec===60) speak(tx('Último minuto','Last minute')); }
-  if (left<=0) intNext(false);
+  if (left<=0){ let n=0; do { intNext(false); } while (INT&&!INT.paused&&intCur()&&intLeft()<=0&&++n<500); }   // 2.0: se pone al día de golpe al volver
 }
 setInterval(intTick,200);
 function intFinish(fin){
@@ -8800,7 +8802,7 @@ A.histMas=()=>{ HIST_MESES+=3; render.keep=true; render(); };
 // Solo lee los datos; no cambia nada guardado.
 var HDIAS=14;
 // «Caminar · Apple Watch de Eddy Orlando» → «Caminar · Apple Watch»: el nombre del dispositivo trae el del dueño
-function histNomCorto(n){ return String(n).replace(/(Apple Watch|iPhone|iPad|Galaxy Watch|Pixel Watch)\s+(de|da|do|di|von)\s+[^·,]+$/i,'$1').replace(/[^·,]+?['’]s\s+(Apple Watch|iPhone|iPad|Galaxy Watch|Pixel Watch)\s*$/i,m=>m.replace(/^.*?['’]s\s+/,' ')).trim(); }
+function histNomCorto(n){ return String(n).replace(/[\u00a0\u202f\u2007]/g,' ').replace(/(Apple Watch|iPhone|iPad|Galaxy Watch|Pixel Watch)\s+(de|da|do|di|von)\s+[^·,]+$/i,'$1').replace(/[^·,]+?['’]s\s+(Apple Watch|iPhone|iPad|Galaxy Watch|Pixel Watch)\s*$/i,m=>m.replace(/^.*?['’]s\s+/,' ')).trim(); }
 function histDiaDatos(k){ const n=nut()||{}, d0=new Date(k+'T00:00').getTime(), dm=new Date(d0); dm.setDate(dm.getDate()+1); const d1=dm.getTime(); // el día del cambio de hora no dura 24 h
   const ses=S.sessions.filter(x=>dayKey(x.start||x.end)===k);
   const com=(n.diario||{})[k]||[], kcal=com.length?Math.round((dayTotals(k)||{}).k||0):0;
@@ -8835,8 +8837,8 @@ function histDias(){
 A.histDiasMas=()=>{ HDIAS+=14; render.keep=true; render(); };
 function sessionCard(s){
   const r=findR(s.routineId);
-  return `<div class="card tap" data-a="openSession" data-v="${s.id}"><div class="row"><div class="grow"><div class="ttl ell">${esc(s.routineName)}</div><div class="xs mut" style="margin-top:3px">${fmtDateL(s.start||s.end)}${r&&r.archived?' · archivada':''}</div></div>${s.prs&&s.prs.length?`<span class="tag" style="background:rgba(255,200,61,.15);color:var(--goldt)">★ ${s.prs.length}</span>`:''}</div>
-    <div class="row xs mut" style="gap:14px;margin-top:10px"><span>${I('timer',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtDur(s.end-s.start)}</span><span>${I('weight',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtNum(toUnit(s.vol||0))} ${S.settings.unit}</span>${s.intensity!=null&&INT_EMO[s.intensity]!=null?`<span>${INT_EMO[s.intensity]} ${s.intensity}/10</span>`:''}</div>
+  return `<div class="card tap" data-a="openSession" data-v="${s.id}"><div class="row"><div class="grow"><div class="ttl ell">${esc(histNomCorto(s.routineName||""))}</div><div class="xs mut" style="margin-top:3px">${fmtDateL(s.start||s.end)}${r&&r.archived?' · archivada':''}</div></div>${s.prs&&s.prs.length?`<span class="tag" style="background:rgba(255,200,61,.15);color:var(--goldt)">★ ${s.prs.length}</span>`:''}</div>
+    <div class="row xs mut" style="gap:14px;margin-top:10px"><span>${I('timer',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtDur(s.end-s.start)}</span>${(s.vol||0)>0?`<span>${I('weight',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtNum(toUnit(s.vol))} ${S.settings.unit}</span>`:''}${s.intensity!=null&&INT_EMO[s.intensity]!=null?`<span>${INT_EMO[s.intensity]} ${s.intensity}/10</span>`:''}</div>
     <div class="exs sm mut" style="margin-top:8px">${s.int?`${s.int.rounds?`${s.int.rounds} rondas · `:''}${fmtTime(s.int.work||0)} de trabajo${s.items.length?'<br>':''}`:''}${s.items.map(i=>`${i.sets.length} × ${esc(getEx(i.exId).n)}`).join('<br>')}</div></div>`;
 }
 A.calNav=v=>{ HM.m+=(+v); if(HM.m<0){HM.m=11;HM.y--;} if(HM.m>11){HM.m=0;HM.y++;} render.keep=true; render(); };
@@ -8845,7 +8847,7 @@ A.openSession=id=>openLayer('session',{id,key:id});
 SCREENS.session = p => {
   const s=S.sessions.find(x=>x.id===p.id); if(!s) return lhdr('Entreno')+'<div class="empty">No encontrado</div>';
   let b=`<div style="font-size:22px;font-weight:800">${esc(s.routineName)}</div><div class="mut sm" style="margin:4px 0 14px">${fmtDateL(s.start||s.end)}${Number.isFinite(+new Date(s.start))?' · '+new Date(s.start).toTimeString().slice(0,5):''}</div>
-  <div class="stats"><div class="stat"><div class="v">${fmtDur(s.end-s.start)}</div><div class="l">Duración</div></div><div class="stat"><div class="v">${fmtNum(toUnit(s.vol||0))}</div><div class="l">${tx('Volumen','Volume',{pt:'Volume'})} (${S.settings.unit})</div></div>${s.intensity!=null&&INT_LBL[s.intensity]!=null?`<div class="stat"><div class="v">${s.intensity}/10</div><div class="l">${INT_LBL[s.intensity]}</div></div>`:''}</div>`; /* auditoría 2: entrenos sin intensidad (del reloj, de Salud o de copias viejas) no muestran «undefined/10» */
+  <div class="stats"><div class="stat"><div class="v">${fmtDur(s.end-s.start)}</div><div class="l">Duración</div></div>${(s.vol||0)>0?`<div class="stat"><div class="v">${fmtNum(toUnit(s.vol))}</div><div class="l">${tx('Volumen','Volume',{pt:'Volume'})} (${S.settings.unit})</div></div>`:`<div class="stat"><div class="v">${(s.items||[]).reduce((a,i)=>a+((i.sets||[]).length),0)}</div><div class="l">${tx('Series','Sets',{pt:'Séries'})}</div></div>`}${s.intensity!=null&&INT_LBL[s.intensity]!=null?`<div class="stat"><div class="v">${s.intensity}/10</div><div class="l">${INT_LBL[s.intensity]}</div></div>`:''}</div>`; /* auditoría 2: entrenos sin intensidad (del reloj, de Salud o de copias viejas) no muestran «undefined/10» */
   b+=relojHtml(s);
   s.items.forEach(it=>{ const ex=getEx(it.exId);
     b+=`<div class="card"><div class="row" data-a="openEx" data-v="${ex.id}">${exIcon(ex)}<div class="grow b">${esc(ex.n)}</div>${I('right',18)}</div>${it.note?`<div class="note sm mut" style="margin-top:8px">📝 ${esc(it.note)}</div>`:''}

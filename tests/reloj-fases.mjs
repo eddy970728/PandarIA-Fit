@@ -139,5 +139,12 @@ for (const [plat, lang] of [['android', 'es'], ['android', 'en'], ['android', 'p
   if (plat !== 'ios') t(!/(^|•)\s*En iPhone|In iPhone|On iPhone|No iPhone/.test(todo), `${plat} ${lang}: el historial no enseña cosas «solo de iPhone»`);
 }
 
+// 2.0 (Eddy, 21 dic): el reloj sigue solo si el iPhone se congela, y el monigote cambia con el ejercicio
+{ const datos = leer('watch/PandarIAWatch/Datos.swift'), iv = leer('watch/PandarIAWatch/Intervalos.swift'), ficha = leer('watch/PandarIAWatch/Ficha.swift'), wjs = leer('www/watch.js');
+  t(/var cola: \[Paso\]\?/.test(datos) && /func vigente\(/.test(datos), 'reloj: las fases traen la cola de las siguientes y el reloj calcula la vigente');
+  t(/f\.vigente\(ctx\.date\)/.test(iv), 'reloj: la pantalla de fases usa la fase vigente según la hora');
+  t(/MonigoteVideo\(id: id\)\.id\(id\)/.test(ficha), 'reloj: el monigote cambia de vídeo al cambiar de ejercicio');
+  t(/saltar: true, cola\}/.test(wjs), 'iPhone: manda la cola de fases al reloj'); }
+
 if (mal.length){ console.log(`✗ ${mal.length} fallo(s) · ${ok} bien`); mal.forEach(m => console.log('  ' + m.slice(0, 300))); process.exit(1); }
 console.log(`✓ Todo correcto · ${ok} comprobaciones`); process.exit(0);

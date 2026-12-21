@@ -264,6 +264,10 @@ ok('Mascotas: con 70 registros aparece Bao el Pionero', /bao-el-pionero/.test(ev
   ok('Mascota: el giroscopio está apagado', ev('MASC_GIRO') === false);
   ev(`A.t1Abrir()`); a.avanzar(300); { const v1 = vista() + ev(`document.getElementById('layers')?document.getElementById('layers').innerHTML:''`); ok('Temporada 1: se abre a pantalla completa y se marca como vista', /Temporada 1/.test(v1) && ev('S.settings.t1Visto') === 1); }
   ev(`closeAllLayers()`); a.avanzar(500);
+  ok('Batería 4 (Eddy 21 dic): «Apple Watch de …» con espacio duro de iOS también se acorta', ev(`histNomCorto('Caminar · Apple\\u00a0Watch de Eddy Orlando')`) === 'Caminar · Apple Watch', ev(`histNomCorto('Caminar · Apple\\u00a0Watch de Eddy Orlando')`));
+  { const r = J(`(()=>{ const c={fmt:'tabata',ex:[]}; const ph=[{type:'prep',dur:5},{type:'work',dur:20,ex:null,round:1,rounds:2},{type:'rest',dur:10,round:1,rounds:2},{type:'work',dur:20,ex:null,round:2,rounds:2},{type:'rest',dur:10,round:2,rounds:2}];
+      INT={cfg:c, ph, i:0, t0:Date.now()-50000, paused:null, rounds:0, start:Date.now()-50000, done:[], lastSec:null}; intTick(); const o={i:INT.i, left:Math.round(intLeft()), work:INT.done.reduce((a,d)=>a+d.time,0)}; INT=null; delete S.intActivo; return o; })()`);
+    ok('Batería 4 (Eddy 21 dic): intervalos con la app minimizada: al volver se ponen al día con la hora real', r.i === 3 && r.left === 5 && r.work === 20, JSON.stringify(r)); }
   { ev(`closeAllLayers()`); a.avanzar(400); ev(`A.ajGrupo('acerca')`); a.avanzar(400); ev(`A.appGuia()`); a.avanzar(400); ev(`A.t1Cerrar()`); a.avanzar(800);
     ok('Batería 4 (Eddy 21 dic): cerrar la guía vuelve a Acerca de, no a Ajustes', ev(`LAYERS.length&&LAYERS[LAYERS.length-1].t==='ajGrupo'&&LAYERS[LAYERS.length-1].p.g`) === 'acerca', ev(`JSON.stringify(LAYERS.map(l=>l.t))`));
     ev(`A.t1Abrir()`); a.avanzar(400); ev(`A.t1Cerrar()`); a.avanzar(800);

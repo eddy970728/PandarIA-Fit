@@ -794,7 +794,7 @@
     if (st.mode !== 'none') svcOn = true;
     PN.workout(st).then(() => { svcOn = st.mode !== 'none'; }).catch(() => { svcOn = false; });
   }
-  setInterval(() => { if (!document.hidden) svcSync(); }, 600);
+  setInterval(() => { if (!document.hidden || PW) svcSync(); }, 600);   // 2.0 (Eddy, 21 dic): en iPhone la actividad en vivo sigue avanzando con la app minimizada (si iOS la deja despierta, p. ej. con música)
   const _beepN = beep; beep = function(){ if (nativeTiming()) return; return _beepN.apply(this, arguments); };
   const _sbN = shortBeep; shortBeep = function(){ if (nativeTiming()) return; return _sbN.apply(this, arguments); };
   const _spN = speak; speak = function(t){ if (nativeTiming()) return; return _spN(t); };

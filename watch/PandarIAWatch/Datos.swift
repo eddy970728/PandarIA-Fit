@@ -194,7 +194,31 @@ struct FasesIPhone: Decodable, Equatable {
     let amrap: Bool?
     let hecho: Bool?
     let saltar: Bool?
+    // 2.0 (Eddy, 21 dic): las fases que vienen; si iOS congela la app del iPhone, el reloj sigue solo con ellas
+    var cola: [Paso]? = nil
+    struct Paso: Decodable, Equatable {
+        let fase: String
+        let etiqueta: String
+        let sub: String
+        let ex: String?
+        let ejercicio: String
+        let sig: String?
+        let dur: Double
+    }
     func quedan(_ ahora: Date = Date()) -> Double { pausa ?? max(0, (fin ?? 0) - ahora.timeIntervalSince1970) }
+    /// La fase que toca ahora según el reloj: la que mandó el iPhone o, si ya terminó, la siguiente de la cola.
+    func vigente(_ ahora: Date = Date()) -> FasesIPhone {
+        guard pausa == nil, var finA = fin, let c = cola, !c.isEmpty else { return self }
+        let t = ahora.timeIntervalSince1970
+        if t < finA { return self }
+        var k = -1
+        while k + 1 < c.count && t >= finA { k += 1; finA += c[k].dur }
+        guard k >= 0 else { return self }
+        let p = c[k]
+        return FasesIPhone(tipo: tipo, clase: clase, id: id + "-r\(k)", nombre: nombre, fase: p.fase, etiqueta: p.etiqueta, sub: p.sub,
+                           ex: p.ex, ejercicio: p.ejercicio, ahora: p.fase == "work", sig: p.sig ?? "", fin: finA, dur: p.dur, pausa: nil,
+                           inicio: inicio, amrap: amrap, hecho: hecho, saltar: saltar, cola: nil)
+    }
 }
 
 extension DatosIPhone.R {

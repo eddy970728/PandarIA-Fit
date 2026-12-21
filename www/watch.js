@@ -300,17 +300,21 @@
     const c = INT.cfg, cdo = c.fmt === 'cardio', sig = INT.ph.slice(INT.i + 1).find(x => x.type === 'work');
     const ahora = INT.paused || Date.now(), quedan = Math.max(0, p.dur - (ahora - INT.t0) / 1000);
     const exN = id => id && getEx(id) ? trS(getEx(id).n) : '';
-    const etiqueta = p.type === 'work' ? (cdo ? (typeof cardioActN === 'function' ? trS(cardioActN(c.act)) : T('Cardio', 'Cardio', 'Cardio')) : p.amrap ? 'AMRAP' : p.emom ? 'EMOM' : T('TRABAJO', 'WORK', 'TRABALHO'))
+    const etiq = p => p.type === 'work' ? (cdo ? (typeof cardioActN === 'function' ? trS(cardioActN(c.act)) : T('Cardio', 'Cardio', 'Cardio')) : p.amrap ? 'AMRAP' : p.emom ? 'EMOM' : T('TRABAJO', 'WORK', 'TRABALHO'))
       : p.type === 'rest' ? (p.kind === 'tanda' ? T('DESCANSO ENTRE TANDAS', 'REST BETWEEN BLOCKS', 'DESCANSO ENTRE BLOCOS') : T('DESCANSO', 'REST', 'DESCANSO')) : T('PREPÁRATE', 'GET READY', 'PREPARE-SE');
-    const sub = p.amrap ? T(`${INT.rounds || 0} rondas`, `${INT.rounds || 0} rounds`, `${INT.rounds || 0} rodadas`)
+    const subDe = p => p.amrap ? T(`${INT.rounds || 0} rondas`, `${INT.rounds || 0} rounds`, `${INT.rounds || 0} rodadas`)
       : p.emom ? T(`Minuto ${p.round} de ${p.rounds}`, `Minute ${p.round} of ${p.rounds}`, `Minuto ${p.round} de ${p.rounds}`) + (c.emomReps ? ` · ${c.emomReps} reps` : '')
       : p.round && !cdo ? T(`Ronda ${p.round} de ${p.rounds}`, `Round ${p.round} of ${p.rounds}`, `Rodada ${p.round} de ${p.rounds}`) + (p.sets > 1 ? ' · ' + T(`Tanda ${p.set} de ${p.sets}`, `Block ${p.set} of ${p.sets}`, `Bloco ${p.set} de ${p.sets}`) : '') : '';
+    const etiqueta = etiq(p), sub = subDe(p);
     const ver = p.type === 'work' ? p.ex : (sig && sig.ex);
+    // 2.0 (Eddy, 21 dic): las fases que vienen, para que el reloj siga solo si iOS congela la app del iPhone en segundo plano
+    const cola = INT.paused ? null : INT.ph.slice(INT.i + 1, INT.i + 61).map((q, k, arr) => { const sq = arr.slice(k + 1).find(x => x.type === 'work'), vq = q.type === 'work' ? q.ex : (sq && sq.ex);
+      return {fase: q.type, etiqueta: etiq(q), sub: subDe(q), ex: vq ? exReloj(vq) : null, ejercicio: exN(vq), sig: sq && q.type === 'work' ? exN(sq.ex) : '', dur: q.dur}; });
     return {tipo: 'intervalos', clase: cdo ? 'cardio:' + (c.act || 'otro') : 'hiit', id: INT.start + '-' + INT.i,
       nombre: c.nombre ? trS(c.nombre) : (cdo ? T('Cardio', 'Cardio', 'Cardio') : (INT_FMT[c.fmt] || {}).n || 'HIIT'),
       fase: p.type, etiqueta, sub, ex: ver ? exReloj(ver) : null, ejercicio: exN(ver), ahora: p.type === 'work',
       sig: sig && p.type === 'work' ? exN(sig.ex) : '', fin: segFin(INT.t0, p.dur, INT.paused), dur: p.dur, pausa: INT.paused ? Math.round(quedan) : null,
-      inicio: INT.start / 1000, amrap: !!p.amrap, saltar: true};
+      inicio: INT.start / 1000, amrap: !!p.amrap, saltar: true, cola};
   }
   function fasesGui(){
     if (typeof GUI === 'undefined' || !GUI || !S.active || !LAYERS.some(l => l.t === 'guiado')) return null;
