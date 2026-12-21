@@ -91,3 +91,14 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Prueba arreglada (falso positivo): `auditoria/cambio-idioma-seguido.mjs` buscaba los botones de idioma en Ajustes › Pantalla, ahora están en el grupo «Idioma» y la bienvenida del primer arranque se abría encima tras un temporizador; por eso salía «marca en «»» y una palabra suelta («Continue»). Ahora abre el grupo correcto y la marca coincide en las 5 secuencias.
 - ERROR REAL (arreglado): una rutina con un ejercicio o una serie nulos (copia dañada, editada a mano o unida de dos teléfonos) hacía que la lista de Rutinas lanzara `TypeError … reading 'warm'` y se quedara sin pintar (sección inaccesible). Dos rutinas con el mismo id (copia unida) también se pisaban. `sanearDatos` ahora quita los huecos de items y series (rutinas y entrenos) y da id nuevo a la repetida, sin perder ninguna. Reproducido antes y después con `tests/rutinas-datos-20.mjs` (139 pruebas × 3 plataformas, enganchado en `pruebas.mjs`).
 - Siguiente ronda: Nutrición › Hoy y diario con datos desordenados (comidas nulas, alimentos borrados, días repetidos).
+
+## Ronda 12 · 20 dic 00:10 UTC (21:10 Montevideo) · Nutrición › Hoy y diario con datos desordenados
+- Test nuevo: `tests/nutricion-datos-20.mjs` (142 pruebas × 3 plataformas, enganchado en `pruebas.mjs`).
+- Cubre: un diario de copia dañada, editada a mano o unida (comidas nulas, días que no son lista, números como texto, ids repetidos, entradas sin calorías ni gramos, comidas guardadas/alimentos propios/recetas con huecos, favoritos raros, ayuno en curso sin hora) pasa por `sanearDatos`; después se abren Nutrición, Agua, Ayuno, Historial, Mi PandarIA y Rutinas, cada día con datos y cada botón de Hoy en es/en/pt sin NaN ni errores.
+- ERROR REAL 1 (arreglado): una comida nula o un día que no era lista en el diario hacía que `dayTotals` lanzara `TypeError … reading 'k'` y Nutrición no se pintara (sección inaccesible). Reproducido. `sanearDatos` ahora quita los huecos, pasa los números de texto a número (sin negativos) y da id nuevo a la entrada repetida, sin perder ninguna; también limpia comidas guardadas, alimentos propios, recetas y favoritos.
+- ERROR REAL 2 (arreglado): un ayuno en curso sin hora de inicio válida (copia dañada) dejaba «NaN h» en Ayuno. `nut()` lo descarta.
+- ERROR REAL 3 (arreglado): `fmtK`/`fmtG` mostraban «NaN kcal»/«NaN g» con una entrada sin calorías o sin gramos; ahora 0.
+- Falso positivo de mi prueba: tocaba botones sin su `data-v` («mealWin undefined»); ahora toca cada par acción+valor.
+- Notas de tienda y CHANGELOG 2.0: ya traían «correcciones de errores menores» (es/en/pt), sin cambios.
+- Tanda en curso (run 50697380780, en cola desde las 23:54 UTC, otra sesión); no se lanza otra. Subidas android/iOS en cola de las 00:05 UTC (otra sesión); no subo.
+- Siguiente ronda: Agua y mascotas con datos desordenados.

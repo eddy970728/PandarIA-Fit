@@ -6218,6 +6218,18 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
     x.items.forEach(it=>{ it.sets=(Array.isArray(it.sets)?it.sets:[]).filter(z=>z&&typeof z==='object'); it.sets.forEach(z=>{ z.kg=num(z.kg); z.reps=num(z.reps); z.time=num(z.time); }); }); });
   if (d.nutri&&d.nutri.water&&typeof d.nutri.water==='object') Object.keys(d.nutri.water).forEach(k=>{ const v=+num(d.nutri.water[k]); d.nutri.water[k]=Number.isFinite(v)&&v>0?v:0; });
   if (d.nutri&&d.nutri.waterLog&&typeof d.nutri.waterLog==='object') Object.keys(d.nutri.waterLog).forEach(k=>{ const L=d.nutri.waterLog[k]; d.nutri.waterLog[k]=Array.isArray(L)?L.filter(x=>x&&typeof x==='object').map(x=>Object.assign(x,{ml:+num(x.ml)||0,t:ts(x.t)})):[]; });
+  // 2.0 (ronda 12): el diario de comidas de una copia dañada, editada a mano o unida de dos teléfonos (un día que no es lista, una comida nula, un número como texto, un id repetido)
+  // hacía que dayTotals lanzara un TypeError y Nutrición se quedara sin pintar: se quitan los huecos, los números pasan a número y la entrada repetida recibe un id nuevo (no se pierde ninguna)
+  if (d.nutri&&typeof d.nutri==='object'){ const N=d.nutri, vistos=new Set();
+    const lista=v=>Array.isArray(v)?v:(v&&typeof v==='object'?Object.values(v):[]);
+    const obj=L=>lista(L).filter(x=>x&&typeof x==='object'&&!Array.isArray(x));
+    const nuevoId=(x,i)=>{ if (x.id==null||x.id===''||vistos.has(x.id)) x.id=String(x.id==null||x.id===''?'e':x.id)+'-'+i.toString(36)+Math.random().toString(36).slice(2,5); vistos.add(x.id); };
+    if (N.diario&&typeof N.diario==='object'&&!Array.isArray(N.diario)){ let i=0; Object.keys(N.diario).forEach(k=>{ const L=obj(N.diario[k]); N.diario[k]=L;
+      L.forEach(e=>{ ['k','p','c','g','f','a','na','gr'].forEach(m=>{ if (!(m in e)||e[m]==null) return; const v=+num(e[m]); if (Number.isFinite(v)) e[m]=Math.max(0,v); else delete e[m]; }); nuevoId(e,i++); }); }); }
+    else if ('diario' in N) N.diario={};
+    ['comidas','alim','recetas'].forEach(k=>{ if (!(k in N)) return; const L=obj(N[k]); const ids=new Set(); L.forEach((x,i)=>{ { if (x.id==null||x.id===''||ids.has(x.id)) x.id=String(x.id==null||x.id===''?k[0]:x.id)+'-'+(i+1).toString(36)+Math.random().toString(36).slice(2,5); ids.add(x.id); }
+      if (k!=='alim') x.items=obj(x.items); }); N[k]=L; });
+    if ('fav' in N) N.fav=lista(N.fav).filter(x=>typeof x==='string'&&x); }
   d.measures=d.measures.filter(m=>m&&typeof m==='object'); d.measures.forEach(m=>{ m.date=ts(m.date); Object.keys(m).forEach(k=>{ if (!['id','date','foto','src','nota','note'].includes(k)) m[k]=num(m[k]); }); });
   // 2.0 (ronda 6): las medidas van de la más vieja a la más nueva; «el peso de ahora» y «la última medida» se toman del final de la lista (una copia unida de dos teléfonos podía dejar la más vieja al final)
   if (d.measures.length>1&&d.measures.some((m,i)=>i&&(+m.date||0)<(+d.measures[i-1].date||0))) d.measures.sort((x,y)=>(+x.date||0)-(+y.date||0));
@@ -9698,7 +9710,7 @@ function nut(){ S.nutri=S.nutri||{goal:'mantener',water:{},fast:{plan:'14:10',ac
   // 1.13 (auditoría): una copia vieja o tocada a mano puede traer «nutri» sin el ayuno o sin el agua: se completa lo que falte
   const n=S.nutri; if (!n.water||typeof n.water!=='object') n.water={};
   if (!n.fast||typeof n.fast!=='object') n.fast={plan:'14:10',active:null,history:[],screened:false,blocked:false,days52:[1,4]};
-  else { if (!Array.isArray(n.fast.history)) n.fast.history=[]; n.fast.history=n.fast.history.filter(x=>x&&typeof x==='object'&&isFinite(x.start)&&isFinite(x.end)); /* 1.15: sin huecos en el historial de ayunos */ if (n.fast.plan===undefined) n.fast.plan='14:10'; if (n.fast.active===undefined) n.fast.active=null; if (!Array.isArray(n.fast.days52)) n.fast.days52=[1,4]; }
+  else { if (!Array.isArray(n.fast.history)) n.fast.history=[]; n.fast.history=n.fast.history.filter(x=>x&&typeof x==='object'&&isFinite(x.start)&&isFinite(x.end)); /* 1.15: sin huecos en el historial de ayunos */ if (n.fast.plan===undefined) n.fast.plan='14:10'; if (n.fast.active===undefined||(n.fast.active&&(typeof n.fast.active!=='object'||!isFinite(n.fast.active.start)))) n.fast.active=null; /* 2.0 (ronda 12): un ayuno en curso sin hora de inicio válida (copia dañada) tumbaba Ayuno con «NaN h» */ if (!Array.isArray(n.fast.days52)) n.fast.days52=[1,4]; }
   return n; }
 const dayKey = ts => { const d=new Date(ts||Date.now()); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 // 1.13 (auditoría): «hace n días» por fecha y no restando milisegundos: con el cambio de hora, cerca de medianoche, faltaba o se repetía un día
@@ -10764,8 +10776,8 @@ function alimSearch(q, opts){
 }
 function alimRecent(){ const n=nd(), seen=new Set(), out=[]; const days=Object.keys(n.diario).sort().reverse();
   for (const d of days){ for (const e of n.diario[d].slice().reverse()){ if (!seen.has(e.fid)){ seen.add(e.fid); const f=alimGet(e.fid); if (f) out.push(f); if (out.length>=30) return out; } } } return out; }
-const fmtG = g => (Math.round(g*10)/10).toLocaleString(NLOC())+' g';
-const fmtK = k => Math.round(k).toLocaleString(NLOC())+' kcal';
+const fmtG = g => (Math.round((+g||0)*10)/10).toLocaleString(NLOC())+' g'; // 2.0 (ronda 12): una entrada sin gramos ya no sale «NaN g»
+const fmtK = k => Math.round(+k||0).toLocaleString(NLOC())+' kcal'; // 2.0 (ronda 12): una entrada sin calorías ya no sale «NaN kcal»
 const porTxt = e => !e.por ? fmtG(e.gr) : (!e.q||e.q===1) ? `${e.por} · ${fmtG(e.gr)}` : `${fmtNum(e.q)} × ${/^1 /.test(e.por)?e.por.slice(2):e.por} · ${fmtG(e.gr)}`;
 
 /* ---------- Tarjeta del diario en Nutrición ---------- */
