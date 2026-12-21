@@ -185,6 +185,8 @@ ok('Calidad: barras de verdura y fruta con la meta de la OMS', /de 240 g/.test(h
 ok('Calidad: pescado marcado hoy', /Pescado[\s\S]{0,300}Hoy sí/.test(html[0]));
 ok('Comido frente a gastado: hasta ahora y previsto al final del día', /(Déficit|Equilibrio|Superávit)/.test(html[1]) && /Gastado hasta ahora/.test(html[1]) && /Previsto al final del día/.test(html[1]) && /puede variar/.test(html[1]));
 { const g = J(`(()=>{ const k=dayKey(); const a=nutGasto(k); window.PF_GASTO={act:420,basal:900,at:Date.now(),dia:k}; const b=nutGasto(k); delete window.PF_GASTO; return {a,b}; })()`); ok('Gasto: «hasta ahora» nunca supera el previsto y con Salud usa sus datos', g.a.ahora <= g.a.previsto && g.a.fuente === 'app' && g.b.fuente === 'salud' && Math.round(g.b.ahora) >= 1320, JSON.stringify(g)); }
+{ const e = J(`(()=>{ const k=dayKey(); window.PF_GASTO={act:390,basal:5,at:Date.now(),dia:k}; const b=nutGasto(k); const h=nutBalanceHtml(k); delete window.PF_GASTO; return {est:b.basalEst, h:/estimada/.test(h)}; })()`);
+  ok('Batería 4: si Salud aún no tiene el reposo, se dice que es estimado', e.est === true && e.h === true, JSON.stringify(e)); }
 ok('El día por horas: comidas en orden y el ayuno', /Desayuno[\s\S]*Almuerzo[\s\S]*Empieza el ayuno[\s\S]*Cena/.test(html[2]), html[2].replace(/<[^>]+>/g, ' ').slice(0, 300));
 ok('Tendencias: calorías, calidad, macros, agua y ayunos (Premium)', /CALORÍAS · 7 DÍAS/.test(html[3]) && /CALIDAD DE LA SEMANA/.test(html[3]) && /EQUILIBRIO DE MACROS/.test(html[3]) && /AGUA/.test(html[3]) && /AYUNOS/.test(html[3]));
 ok('Resumen de apartados futuros con «No disponible en este momento»', (html[4].match(/No disponible en este momento/g) || []).length === 3);

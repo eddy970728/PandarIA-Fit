@@ -11034,9 +11034,10 @@ function nutGasto(k){
   const ses=S.sessions.filter(s=>dayKey(s.start||s.end)===k), ent=Math.round(ses.reduce((a,s)=>a+(gastoActivo(s)||0),0));
   const G=window.PF_GASTO, salud=hoy&&G&&G.dia===k&&Date.now()-(G.at||0)<6*3600000&&(+G.act>0||+G.basal>0);
   if (salud){
-    const esperado=c.bmr*f, basal=+G.basal>esperado*0.5&&+G.basal<esperado*1.6?+G.basal:esperado;   // sin reloj Salud no siempre da el reposo
+    const esperado=c.bmr*f, okB=+G.basal>esperado*0.5&&+G.basal<esperado*1.6, basal=okB?+G.basal:esperado;   // sin reloj Salud no siempre da el reposo
     const ahora=Math.round(basal+(+G.act||0)), previsto=Math.round(ahora+c.bmr*(1-f)*1.15);
-    return {ahora, previsto, total:previsto, base, ent, fuente:'salud', act:Math.round(+G.act||0), basal:Math.round(basal)};
+    if (Date.now()-(G.at||0)>10*60000 && window.PF_gastoRefrescar && !nutGasto._t){ nutGasto._t=setTimeout(()=>{ nutGasto._t=0; },10*60000); setTimeout(()=>window.PF_gastoRefrescar(),0); }
+    return {ahora, previsto, total:previsto, base, ent, fuente:'salud', act:Math.round(+G.act||0), basal:Math.round(basal), basalEst:!okB};
   }
   const ahora=Math.round(base*f+ent), previsto=Math.round(base+ent);
   return {ahora, previsto, total:previsto, base, ent, fuente:'app'};
@@ -11051,6 +11052,7 @@ function nutBalanceHtml(k){
     <div class="row sm" style="margin-top:8px;gap:12px;flex-wrap:wrap"><span>${tx('Comido','Eaten',{pt:'Comido'})}: <b>${fmtK(T.k)}</b></span>${hoy?`<span>${tx('Gastado hasta ahora','Burned so far',{pt:'Gasto até agora'})}: <b>${fmtK(g.ahora)}</b></span>`:''}<span>${hoy?tx('Previsto al final del día','Expected by the end of the day',{pt:'Previsto no fim do dia'}):tx('Gastado','Burned',{pt:'Gasto'})}: <b>${fmtK(g.previsto)}</b></span></div>
     <div class="xs mut" style="margin-top:6px;line-height:1.4">${app
       ?tx(`Calculado con tus datos de la app; puede variar. Reposo y vida diaria (${fmtK(g.base)} al día) más tus entrenos de hoy en PandarIA (${fmtK(g.ent)}).`,`Calculated from your app data; it may vary. Rest and daily life (${fmtK(g.base)} a day) plus today's PandarIA workouts (${fmtK(g.ent)}).`,{pt:`Calculado com seus dados do app; pode variar. Repouso e vida diária (${fmtK(g.base)} por dia) mais seus treinos de hoje no PandarIA (${fmtK(g.ent)}).`})
+      :g.basalEst?tx(`Energía activa de ${SAL} (${fmtK(g.act)}: reloj, pasos y entrenos) más tu energía en reposo estimada (${fmtK(g.basal)}), porque ${SAL} todavía no la tiene al día.`,`Active energy from ${SAL} (${fmtK(g.act)}: watch, steps and workouts) plus your estimated resting energy (${fmtK(g.basal)}), because ${SAL} doesn't have it up to date yet.`,{pt:`Energia ativa de ${SAL} (${fmtK(g.act)}: relógio, passos e treinos) mais sua energia em repouso estimada (${fmtK(g.basal)}), porque ${SAL} ainda não a tem atualizada.`})
       :tx(`Con tus datos de ${SAL}: energía en reposo (${fmtK(g.basal)}) y activa (${fmtK(g.act)}) de hoy, que incluye el reloj, los pasos y los entrenos.`,`With your ${SAL} data: today's resting (${fmtK(g.basal)}) and active energy (${fmtK(g.act)}), including your watch, steps and workouts.`,{pt:`Com seus dados de ${SAL}: energia em repouso (${fmtK(g.basal)}) e ativa (${fmtK(g.act)}) de hoje, incluindo o relógio, os passos e os treinos.`})}${kbLink('nut.metabolismo',tx('Cómo se calcula','How it is calculated',{pt:'Como é calculado'}))}</div>
     ${app&&window.PF_gastoPedir&&!(window.PF_gastoListo&&window.PF_gastoListo())?`<button class="btn sm wide" style="margin-top:8px" data-a="gastoPedir">${I('heart',16)} ${tx(`Usar mi gasto real de ${SAL}`,`Use my real energy from ${SAL}`,{pt:`Usar meu gasto real de ${SAL}`})}</button>`:''}`;
 }

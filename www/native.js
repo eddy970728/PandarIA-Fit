@@ -1499,6 +1499,8 @@
   // 1.3: pide los permisos nuevos (sueño y variabilidad del pulso) a quien ya tenía Health Connect conectado
   // 2.0 (batería 3) · permiso nuevo para el gasto real (energía activa y en reposo)
   if (HC) window.PF_gastoListo = () => !!(HCS().on && HCS().perm20);
+  // batería 4: el gasto de Salud se vuelve a leer al mirar Nutrición si el dato tiene más de 10 min (antes podía tener horas)
+  if (HC) window.PF_gastoRefrescar = () => { const s = HCS(); if (!s.on || !s.perm20 || document.hidden) return; hcSync(false).then(() => { try{ if (TAB === 'nutricion'){ render.keep = true; render(); } }catch(e){} }); };
   if (HC) window.PF_gastoPedir = () => { const s = HCS(); if (!s.on) return A.hcMenu ? A.hcMenu() : null;
     hcAviso(async () => { try{ await HC.requestAuthorization({read: HC_READ_WK, write: HC_WRITE}); }catch(e){} const t = HCS(); t.perm20 = true; save(); await hcSync(true); refreshHc(); try{ render.keep = true; render(); }catch(e){} }); };
   A.hcPerm13 = () => hcAviso(async () => { try{ await HC.requestAuthorization({read: HC_READ, write: HC_WRITE}); }catch(e){} const s = HCS(); s.perm13 = true; save(); await hcSync(true); refreshHc(); });
