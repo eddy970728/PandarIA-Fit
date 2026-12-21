@@ -272,6 +272,7 @@ ok('Mascotas: con 70 registros aparece Bao el Pionero', /bao-el-pionero/.test(ev
     const t = ev(`document.getElementById('view').textContent`);
     ok('Historial › Día a día: junta entreno, comida, agua, ayuno, peso y check-in del día', /Día a día/.test(t) && /350 kcal/.test(t) && /Agua/.test(t) && /Ayuno/.test(t) && /61,8/.test(t) && /Check-in del día/.test(t), t.replace(/\s+/g, ' ').slice(0, 300));
     ok('Historial › Día a día: sin NaN, undefined ni null', !/\bNaN\b|undefined|\bnull\b|Infinity/.test(t));
+    ok('Historial › Día a día: el entreno del reloj sin el nombre del dueño y la fecha con «de» en minúscula', ev(`histNomCorto('Caminar · Apple Watch de Eddy Orlando')`) === 'Caminar · Apple Watch' && ev(`histNomCorto('Running · Eddy’s Apple Watch')`) === 'Running · Apple Watch' && !/ De [A-ZÁÉ]/.test(t));
     ev(`(()=>{ const n=nut(); n.fast.history=n.fast.history.filter(f=>!f._t); S.measures=S.measures.filter(m=>m.id!=='mDia'); delete n.diario[dayKey()]; save(); A.hseg('resumen'); })()`); a.avanzar(200); }
   // batería 4: abrir algo justo después de cerrar otra cosa no se lo lleva el «atrás» tardío
   ev(`A.t1Abrir()`); a.avanzar(300); ev(`A.appGuia()`); a.avanzar(800);

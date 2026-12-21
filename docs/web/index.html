@@ -8787,6 +8787,8 @@ A.histMas=()=>{ HIST_MESES+=3; render.keep=true; render(); };
 // cada día todo lo registrado (entrenos, comida, agua, ayunos, peso y check-in), que antes solo se veía en su propia pestaña.
 // Solo lee los datos; no cambia nada guardado.
 var HDIAS=14;
+// «Caminar · Apple Watch de Eddy Orlando» → «Caminar · Apple Watch»: el nombre del dispositivo trae el del dueño
+function histNomCorto(n){ return String(n).replace(/(Apple Watch|iPhone|iPad|Galaxy Watch|Pixel Watch)\s+(de|da|do|di|von)\s+[^·,]+$/i,'$1').replace(/[^·,]+?['’]s\s+(Apple Watch|iPhone|iPad|Galaxy Watch|Pixel Watch)\s*$/i,m=>m.replace(/^.*?['’]s\s+/,' ')).trim(); }
 function histDiaDatos(k){ const n=nut()||{}, d0=new Date(k+'T00:00').getTime(), dm=new Date(d0); dm.setDate(dm.getDate()+1); const d1=dm.getTime(); // el día del cambio de hora no dura 24 h
   const ses=S.sessions.filter(x=>dayKey(x.start||x.end)===k);
   const com=(n.diario||{})[k]||[], kcal=com.length?Math.round((dayTotals(k)||{}).k||0):0;
@@ -8802,16 +8804,19 @@ function histDias(){
   let h=`<p class="sm mut" style="margin:0 0 12px;line-height:1.45">${tx('Todo lo que registraste cada día: entrenos, comida, agua, ayunos, peso y check-in.','Everything you logged each day: workouts, food, water, fasts, weight and check-in.',{pt:'Tudo o que você registrou a cada dia: treinos, comida, água, jejuns, peso e check-in.'})}</p>`;
   let vistos=0, dias=0;
   for (let i=0; i<totalD && dias<HDIAS; i++){ const k=diaMenos(i), D=histDiaDatos(k); vistos=i+1; if (!D.algo) continue; dias++;
-    const f=new Date(k+'T12:00').toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'});
+    const f0=new Date(k+'T12:00').toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'}), f=f0.charAt(0).toUpperCase()+f0.slice(1);  // solo la primera letra en mayúscula («Domingo, 20 de diciembre»)
     const fila=(ic,t,v)=>`<div class="row" style="gap:10px;padding:7px 0;align-items:flex-start"><span style="color:var(--mut);flex:none">${I(ic,18)}</span><span class="grow" style="min-width:0;overflow-wrap:anywhere">${t}</span><span class="b" style="flex:none">${v}</span></div>`;
     let c='';
-    if (D.ses.length) c+=fila('dumbbell',D.ses.map(x=>esc(x.routineName||tx('Entreno','Workout',{pt:'Treino'}))).join(', '),`${D.ses.length}`);
+    if (D.ses.length){ // agrupa los iguales («Caminar · Apple Watch ×2»), sin el nombre del dueño del reloj, y a la derecha los minutos
+      const g={}; D.ses.forEach(x=>{ const n=histNomCorto(x.routineName||tx('Entreno','Workout',{pt:'Treino'})); g[n]=(g[n]||0)+1; });
+      const min=Math.round(D.ses.reduce((a,x)=>a+Math.max(0,((x.end||x.start)-x.start)/60000),0));
+      c+=fila('dumbbell',Object.entries(g).map(([n,k])=>esc(n)+(k>1?` ×${k}`:'')).join(', '),min>0?`${fmtNum(min)} min`:`${D.ses.length}`); }
     if (D.com) c+=fila('apple',tx(`Comida (${D.com} alimentos)`,`Food (${D.com} items)`,{pt:`Comida (${D.com} alimentos)`}),`${fmtNum(D.kcal)} kcal`);
     if (D.agua>0) c+=fila('drop',tx('Agua','Water',{pt:'Água'}),aguaTxt(D.agua));
     D.ay.forEach(a=>{ const hh=Math.round((a.end-a.start)/360000)/10; c+=fila('timer',tx('Ayuno','Fast',{pt:'Jejum'})+(a.plan?` · ${esc(a.plan)}`:''),`${fmtNum(hh)} h`); });
     if (D.pes) c+=fila('weight',tx('Peso','Weight',{pt:'Peso'}),`${fmtNum(pesoN(+D.pes.peso))} ${uP()}`);
     if (D.ck) c+=fila('check',tx('Check-in del día','Daily check-in',{pt:'Check-in do dia'}),'✓');
-    h+=`<div class="sec" style="text-transform:capitalize">${f}</div><div class="card" style="padding:4px 14px">${c}</div>`; }
+    h+=`<div class="sec" style="text-transform:none;letter-spacing:0;font-size:15px">${f}</div><div class="card" style="padding:4px 14px">${c}</div>`; }
   if (!dias) h+=`<div class="empty">${tx('Aún no hay nada registrado.','Nothing logged yet.',{pt:'Ainda não há nada registrado.'})}</div>`;
   if (vistos<totalD) h+=`<button class="btn wide" style="margin-top:12px" data-a="histDiasMas">${tx('Ver días anteriores','Show earlier days',{pt:'Ver dias anteriores'})}</button>`;
   return h; }
