@@ -50,12 +50,36 @@ for (const lang of ['es', 'en', 'pt']){
     if (!root) continue;
     for (const t of textos(root)) if ((lang === 'en' ? ES_EN : ES_PT).test(t)){ const m = hall[lang]; if (!m.has(t)) m.set(t, `${tipo}:${k}`); }
   }
+  // 2.0 (Batería 4, Eddy 21 dic): pantallas y ventanitas nuevas que el recorrido no abría solo (Temporada 1 y guía página a página,
+  // avisos y selector de icono, mascotas, «¿Por qué esta cantidad?» de los 4 anillos, impacto suave, Historial › Día a día)
+  const EXTRA = [];
+  const nT1 = w.eval('t1Items().length+2'), nG = w.eval('APPGUIA.length');
+  for (let i = 0; i < nT1; i++) EXTRA.push([`t1:${i}`, `openLayer('temporada1',{i:${i}})`, 'layer']);
+  for (let i = 0; i < nG; i++) EXTRA.push([`guia:${i}`, `openLayer('appguia',{i:${i}})`, 'layer']);
+  EXTRA.push(['icono-idioma', `window.PF_icono=window.PF_icono||(()=>{}); S.settings.iconoSel={c:'basico',l:'zz'}; iconoIdiomaPreguntar()`, 'modal']);
+  EXTRA.push(['icono-aviso', `A.iconoAvisoAndroid('basico')`, 'modal']);
+  EXTRA.push(['prem-solo', `A.premSolo(tx('Este icono es exclusivo de Premium.','This icon is exclusive to Premium.',{pt:'Este ícone é exclusivo do Premium.'}))`, 'modal']);
+  EXTRA.push(['mascotas', `A.mascotas()`, 'modal']);
+  EXTRA.push(['masc-prem', `A.mascPrem((MASC.find(m=>m.t==='p')||MASC[2]).id)`, 'modal']);
+  for (const k of ['k','p','c','g']) EXTRA.push([`anillo:${k}`, `A.macroInfo('${k}')`, 'modal']);
+  EXTRA.push(['dia-a-dia', `A.tab('historial'); HSEG='dias'; render()`, 'view']);
+  EXTRA.push(['dia-por-horas', `A.tab('nutricion'); render(); document.body.dataset.x=nutDiaHoras(dayKey())`, 'none']);
+  for (const [k, code, donde] of EXTRA){
+    const n0 = errs.length; SITIO = `extra:${k}`;
+    try{ w.eval(`MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();`); w.eval(code); }catch(e){ errs.push(e.message); }
+    await espera(5);
+    if (errs.length > n0) fallos.push(`${lang} extra:${k} → ${errs.slice(n0).join(' | ').slice(0, 200)}`);
+    if (lang === 'es' || donde === 'none') continue;
+    const root = donde === 'layer' ? w.document.querySelector('#layers .layer:last-child') : donde === 'modal' ? w.document.querySelector('#modals') : w.document.querySelector('#view');
+    if (!root) { fallos.push(`${lang} extra:${k} → no se abrió`); continue; }
+    for (const t of textos(root)) if ((lang === 'en' ? ES_EN : ES_PT).test(t)){ const m = hall[lang]; if (!m.has(t)) m.set(t, `extra:${k}`); }
+  }
 }
 // Pantallas que solo se abren con datos de un elemento concreto (en la app siempre los llevan)
 const CON_DATOS = new Set(['editor','wizGrupo','wizPandaria','intervals','contacto','cardio','tpl','plan','alimNuevo','receta','photoCmp','retoNuevo','mpDia']);
 // Textos que se escriben igual en otro idioma o que son nombres propios
 const IGUAL = [/^Español$/, /pão de queijo/, /Y-T-W/, /^(www\.|doi\.org)/, /^Anatomía del mal – Jordi Wild/, /^[^–]{2,80} – [^–]{2,60} \(\d{4}\)$/];   // títulos de libros y canciones («Título – Autor (año)»): no se traducen; el que sale depende del día
-const err = fallos.filter(f => !CON_DATOS.has(f.split(' ')[1].split(':')[1]));
+const err = fallos.filter(f => f.split(' ')[1].startsWith('extra:') || !CON_DATOS.has(f.split(' ')[1].split(':')[1]));
 const quedan = {};
 for (const l of ['en','pt']) quedan[l] = [...hall[l]].filter(([t]) => !IGUAL.some(rx => rx.test(t)));
 if (err.length || quedan.en.length || quedan.pt.length){
