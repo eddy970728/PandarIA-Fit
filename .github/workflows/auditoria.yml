@@ -325,6 +325,7 @@ jobs:
         # Xcode 27 en arm64: sin ARCHS la app salía solo x86_64 y el simulador no la instalaba (bloque 4)
         run: |
           set +e; mkdir -p out
+          node -e "const fs=require('fs'),p=JSON.parse(fs.readFileSync('package.json'));delete p.dependencies['@capacitor-mlkit/barcode-scanning'];fs.writeFileSync('package.json',JSON.stringify(p,null,1))"
           ( npm install \
             && node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"premium.js\"></script></body>');fs.writeFileSync('www/index.html',h)" \
             && node scripts/version-play.mjs www/index.html && node scripts/version-ios.mjs \
@@ -333,7 +334,8 @@ jobs:
             && node scripts/ios-extra.mjs && npx cap sync ios \
             && xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
                ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS= \
-               -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 40 ) > out/sim-compilar.log 2>&1
+               -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee out/sim-xcodebuild.log | tail -n 40 ) > out/sim-compilar.log 2>&1
+          grep -E -A4 "Undefined symbol|building for|ld: " out/sim-xcodebuild.log | head -n 30 >> out/sim-compilar.log; grep -E -A4 "Undefined symbol|building for|ld: " out/sim-xcodebuild.log | head -n 30
           echo "exit $?" >> out/sim-compilar.log; tail -n 30 out/sim-compilar.log
           echo '--- plugins nativos registrados en la app de iPhone:'; python3 -c "import json;print(json.load(open('ios/App/App/capacitor.config.json')).get('packageClassList'))" 2>&1 | tee -a out/sim-compilar.log
       - name: Abrir en el simulador

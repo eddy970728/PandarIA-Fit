@@ -164,6 +164,11 @@ const e0 = a.errores.length;
 a.tocar('cbm', ev(`(()=>{ const b=document.querySelector('#modals [data-a=cbm]'); return b?b.dataset.v:''; })()`) || undefined); a.avanzar(300);
 ok('«Guardar y terminar» con la sesión ya terminada no da error', a.errores.slice(e0).filter(e => !DE_JSDOM.test(e)).length === 0, a.errores.slice(e0).join(' | ').slice(0, 200));
 limpiar();
+// ---------- Ronda 22: con el check-in de la mañana hecho, si el entreno no empieza se ve por qué ----------
+base(); limpiar(); ev(`S.settings.checkin=true; S.routines=[{id:'r22',name:'Vacía',items:[]}]; S.checkinDia={day:dayKey(),sleep:2,energy:2,sore:2}; save(true); A.startWorkout('r22')`); a.avanzar(100);
+const t22 = ev(`[...document.querySelectorAll('.toast')].map(t=>t.textContent).join(' / ')`);
+ok('rutina vacía con check-in hecho: avisa que faltan ejercicios', /Añade ejercicios/.test(t22) && !ev('!!S.active'), t22);
+base(); limpiar();
 const errs = a.errores.filter(e => !DE_JSDOM.test(e));
 ok('sin errores en la consola', !errs.length, errs.slice(0, 3).join(' | '));
 console.log(`PRUEBAS ${n} MAL ${mal}`);

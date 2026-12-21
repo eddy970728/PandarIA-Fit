@@ -24,7 +24,7 @@ if (page) {
   if (!nat.nativo || nat.plat !== 'android') mal('la app no se reconoce como Android nativa');
   if (!nat.premiumJs) mal('premium.js no está cargado en la APK');
   // datos de una persona y recorrido por las pantallas, con capturas del emulador (lo que se ve de verdad en Android)
-  await page.evaluate(() => { S.settings.onboarded = true; S.settings.cloudAsked = true; S.settings.notif = Object.assign(S.settings.notif || {}, { asked: true });
+  await page.evaluate(() => { S.settings.onboarded = true; S.settings.cloudAsked = true; S.settings.t1Visto = 1; S.settings.notif = Object.assign(S.settings.notif || {}, { asked: true });
     S.profile = Object.assign(S.profile || {}, { name: 'Emu', age: 33, height: 176, weight: 79, sex: 'h', fitness: 'activo', injuries: [] });
     S.measures.push({ id: 'm0', date: Date.now() - 20 * DAY, peso: 80 }, { id: 'm1', date: Date.now() - DAY, peso: 79 }); const n = nut(); n.goal = 'mantener'; n.fast.screened = true; n.fast.plan = '16:8';
     save(true); LAYERS.length = 0; renderLayers(); MODALS.length = 0; renderModals(); render(); });

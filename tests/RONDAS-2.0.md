@@ -171,3 +171,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Pruebas en `agua-20` (104 × 3); `pruebas.mjs` completo correcto (tarda unos 45 min en esta máquina).
 - Sin subir aún (última subida 15:42 UTC; siguiente a partir de las 21:42). Tanda 50777224607 aún en curso.
 - Siguiente ronda: Ayuno.
+
+## Ronda 22 · 21 dic 19:50 UTC · Revisión de la tanda 50777224607 (bloque 24, semilla 51, 1095 días)
+- ERROR REAL (arreglado, poco frecuente; también en la 1.15): con el check-in de la mañana ya hecho, si el entreno no podía empezar (modo viaje sin material, rutina vacía o borrada) el aviso «Check-in aplicado» tapaba la explicación.
+- Falsos positivos (arreglada la prueba): «atrás no cerró» del emulador y «fuera» en horizontal eran la ventana Temporada 1 encima (capturas y emulador ya marcan `t1Visto`).
+- Simulador de iPhone: llevaba varias tandas sin probar nada («la app se cerró sola» = no enlazaba, por lo que parece ML Kit sin versión arm64 de simulador); ahora compila sin el escáner y deja el error del enlazador en el registro. Comprobar en la próxima tanda.
+- Sin cambios: 18 «navigation» de jsdom, rutinas eliminadas con aviso, «0 workout» (puntos por apartado), «contacto» de usuario-vacio (abre la capa sin datos), un usuario al 60 % de espacio tras 2 años.
+- Siguiente ronda: Ayuno.

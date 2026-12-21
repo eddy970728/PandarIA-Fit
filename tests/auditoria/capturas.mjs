@@ -30,7 +30,7 @@ for (const f of ['premium.js', 'native.js', 'watch.js']) await pag.addScriptTag(
 await pag.waitForTimeout(600);
 await pag.evaluate(() => {
   window.isPremium = () => true; window.confetti = () => {}; window.sfx = () => {};
-  S.settings.onboarded = true; S.settings.notif = Object.assign(S.settings.notif || {}, {asked: true});
+  S.settings.onboarded = true; S.settings.t1Visto = 1; S.settings.notif = Object.assign(S.settings.notif || {}, {asked: true});
   S.profile = Object.assign(S.profile || {}, {name: 'Eddy', age: 30, height: 178, weight: 80, sex: 'h', fitness: 'activo', injuries: []});
   S.measures.push({id: 'm0', date: Date.now() - 30 * DAY, peso: 81}, {id: 'm1', date: Date.now() - 2 * DAY, peso: 80});
   const prog = generateProgram({goal: 'musculo', days: 3, minutes: 60, level: LEVELS[1] || 1, priorities: [], equip: S.settings.equip});
