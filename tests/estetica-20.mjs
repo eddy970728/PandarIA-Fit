@@ -264,6 +264,15 @@ ok('Mascotas: con 70 registros aparece Bao el Pionero', /bao-el-pionero/.test(ev
   ev(`closeAllLayers()`); a.avanzar(500);
   ev(`A.appGuia()`); a.avanzar(300); ok('Guía de la app: se abre por pasos', ev(`LAYERS.length&&LAYERS[LAYERS.length-1].t`) === 'appguia'); ev(`A.appGuiaPaso(1)`); a.avanzar(200); ok('Guía: avanza de paso', ev(`LAYERS[LAYERS.length-1].p.i`) === 1);
   ev(`closeAllLayers()`); a.avanzar(200);
+  { // Historial › Día a día (Eddy: todo lo registrado tiene que estar en Historial)
+    ev(`(()=>{ const n=nut(), k=dayKey(); n.diario=n.diario||{}; n.diario[k]=[{n:'Arroz',k:350,p:7,c:76,g:1,f:1,m:'almuerzo'}]; n.water=n.water||{}; n.water[k]=1800;
+      n.fast=n.fast||{history:[]}; n.fast.history=n.fast.history||[]; n.fast.history.push({start:Date.now()-17*3600e3,end:Date.now()-3600e3,ok:true,plan:'16:8',_t:1});
+      S.measures.push({id:'mDia',date:Date.now()-1800e3,peso:61.8}); mpS().ck=mpS().ck||{}; mpS().ck[k]=1; save(); })()`);
+    ev(`A.tab('historial'); A.hseg('dias')`); a.avanzar(300);
+    const t = ev(`document.getElementById('view').textContent`);
+    ok('Historial › Día a día: junta entreno, comida, agua, ayuno, peso y check-in del día', /Día a día/.test(t) && /350 kcal/.test(t) && /Agua/.test(t) && /Ayuno/.test(t) && /61,8/.test(t) && /Check-in del día/.test(t), t.replace(/\s+/g, ' ').slice(0, 300));
+    ok('Historial › Día a día: sin NaN, undefined ni null', !/\bNaN\b|undefined|\bnull\b|Infinity/.test(t));
+    ev(`(()=>{ const n=nut(); n.fast.history=n.fast.history.filter(f=>!f._t); S.measures=S.measures.filter(m=>m.id!=='mDia'); delete n.diario[dayKey()]; save(); A.hseg('resumen'); })()`); a.avanzar(200); }
   // batería 4: abrir algo justo después de cerrar otra cosa no se lo lleva el «atrás» tardío
   ev(`A.t1Abrir()`); a.avanzar(300); ev(`A.appGuia()`); a.avanzar(800);
   ok('Batería 4: la guía desde la Temporada 1 sustituye la pantalla y se queda abierta', ev(`LAYERS.map(l=>l.t).join(',')`) === 'appguia');

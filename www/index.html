@@ -8705,12 +8705,13 @@ function viewHistorial(){
   else if (HSEG==='metas') h+=histMetas();
   else if (HSEG==='informes') h+=histInformes();
   else if (HSEG==='retos') h+=histRetos();
+  else if (HSEG==='dias') h+=histDias();
   else h+=histLogros();
   return h;
 }
 A.hseg=v=>{ HSEG=v; render(); };
 const HGRUPOS={
-  resumen:{n:()=>tx('Resumen','Summary'),s:[['resumen',()=>tx('Entrenos','Workouts')],['informes',()=>tx('Informes','Reports')]]},
+  resumen:{n:()=>tx('Resumen','Summary'),s:[['resumen',()=>tx('Entrenos','Workouts')],['dias',()=>tx('Día a día','Day by day',{pt:'Dia a dia'})],['informes',()=>tx('Informes','Reports')]]},
   progreso:{n:()=>tx('Progreso','Progress'),s:[['progreso',()=>tx('Gráficas','Charts')],['records',()=>tx('Récords','Records')],['metas',()=>tx('Metas','Goals')]]},
   cuerpo:{n:()=>tx('Cuerpo','Body'),s:[['cuerpo',()=>tx('Cuerpo','Body')]]},
   logros:{n:()=>tx('Logros','Achievements'),s:[['logros',()=>tx('Logros','Achievements')],['retos',()=>tx('Retos','Challenges')]]}};
@@ -8757,6 +8758,39 @@ function histResumen(){
   return h;
 }
 A.histMas=()=>{ HIST_MESES+=3; render.keep=true; render(); };
+// 2.0 (Eddy, 20 dic: «que no haya cosas del historial que no estén en Historial»): Historial › Resumen › Día a día junta
+// cada día todo lo registrado (entrenos, comida, agua, ayunos, peso y check-in), que antes solo se veía en su propia pestaña.
+// Solo lee los datos; no cambia nada guardado.
+var HDIAS=14;
+function histDiaDatos(k){ const n=nut()||{}, d0=new Date(k+'T00:00').getTime(), d1=d0+DAY;
+  const ses=S.sessions.filter(x=>dayKey(x.start||x.end)===k);
+  const com=(n.diario||{})[k]||[], kcal=com.length?Math.round((dayTotals(k)||{}).k||0):0;
+  const agua=Math.round(waterToday(k)||0);
+  const ay=((n.fast||{}).history||[]).filter(f=>f&&f.end&&f.end>=d0&&f.end<d1);
+  const pes=(S.measures||[]).filter(m=>m&&m.peso&&m.date>=d0&&m.date<d1).sort((a,b)=>b.date-a.date)[0];
+  const ck=!!((mpS().ck||{})[k]);
+  return {ses,kcal,com:com.length,agua,ay,pes,ck,algo:ses.length||com.length||agua>0||ay.length||!!pes||ck}; }
+function histDias(){
+  const n=nut()||{}, ts=[...S.sessions.map(x=>x.start||x.end),...Object.keys(n.diario||{}).map(k=>new Date(k+'T12:00').getTime()),...Object.keys(n.water||{}).map(k=>new Date(k+'T12:00').getTime()),
+    ...(((n.fast||{}).history)||[]).map(f=>f&&f.end),...(S.measures||[]).map(m=>m&&m.date)].filter(x=>+x>0);
+  const primero=ts.length?Math.min(...ts):Date.now(), totalD=Math.min(3650,Math.floor((Date.now()-primero)/DAY)+1);
+  let h=`<p class="sm mut" style="margin:0 0 12px;line-height:1.45">${tx('Todo lo que registraste cada día: entrenos, comida, agua, ayunos, peso y check-in.','Everything you logged each day: workouts, food, water, fasts, weight and check-in.',{pt:'Tudo o que você registrou a cada dia: treinos, comida, água, jejuns, peso e check-in.'})}</p>`;
+  let vistos=0, dias=0;
+  for (let i=0; i<totalD && dias<HDIAS; i++){ const k=dayKey(Date.now()-i*DAY), D=histDiaDatos(k); vistos=i+1; if (!D.algo) continue; dias++;
+    const f=new Date(k+'T12:00').toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'});
+    const fila=(ic,t,v)=>`<div class="row" style="gap:10px;padding:7px 0;align-items:flex-start"><span style="color:var(--mut);flex:none">${I(ic,18)}</span><span class="grow" style="min-width:0;overflow-wrap:anywhere">${t}</span><span class="b" style="flex:none">${v}</span></div>`;
+    let c='';
+    if (D.ses.length) c+=fila('dumbbell',D.ses.map(x=>esc(x.routineName||tx('Entreno','Workout',{pt:'Treino'}))).join(', '),`${D.ses.length}`);
+    if (D.com) c+=fila('apple',tx(`Comida (${D.com} alimentos)`,`Food (${D.com} items)`,{pt:`Comida (${D.com} alimentos)`}),`${fmtNum(D.kcal)} kcal`);
+    if (D.agua>0) c+=fila('drop',tx('Agua','Water',{pt:'Água'}),aguaTxt(D.agua));
+    D.ay.forEach(a=>{ const hh=Math.round((a.end-a.start)/360000)/10; c+=fila('timer',tx('Ayuno','Fast',{pt:'Jejum'})+(a.plan?` · ${esc(a.plan)}`:''),`${fmtNum(hh)} h`); });
+    if (D.pes) c+=fila('weight',tx('Peso','Weight',{pt:'Peso'}),`${fmtNum(pesoN(+D.pes.peso))} ${uP()}`);
+    if (D.ck) c+=fila('check',tx('Check-in del día','Daily check-in',{pt:'Check-in do dia'}),'✓');
+    h+=`<div class="sec" style="text-transform:capitalize">${f}</div><div class="card" style="padding:4px 14px">${c}</div>`; }
+  if (!dias) h+=`<div class="empty">${tx('Aún no hay nada registrado.','Nothing logged yet.',{pt:'Ainda não há nada registrado.'})}</div>`;
+  if (vistos<totalD) h+=`<button class="btn wide" style="margin-top:12px" data-a="histDiasMas">${tx('Ver días anteriores','Show earlier days',{pt:'Ver dias anteriores'})}</button>`;
+  return h; }
+A.histDiasMas=()=>{ HDIAS+=14; render.keep=true; render(); };
 function sessionCard(s){
   const r=findR(s.routineId);
   return `<div class="card tap" data-a="openSession" data-v="${s.id}"><div class="row"><div class="grow"><div class="ttl ell">${esc(s.routineName)}</div><div class="xs mut" style="margin-top:3px">${fmtDateL(s.start||s.end)}${r&&r.archived?' · archivada':''}</div></div>${s.prs&&s.prs.length?`<span class="tag" style="background:rgba(255,200,61,.15);color:var(--goldt)">★ ${s.prs.length}</span>`:''}</div>

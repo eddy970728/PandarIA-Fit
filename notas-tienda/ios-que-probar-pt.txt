@@ -7,5 +7,5 @@ O que testar na 2.0 (beta) · bateria 3
 6. Ao abrir o app aparece uma vez «Temporada 1 da PandarIA» com as novidades uma a uma e o guia. Também em Ajustes › Sobre.
 7. Com 60 anos ou mais: Ajustes › Treino › Impacto suave (60+), com as duas condições.
 8. Variabilidade da frequência cardíaca (com relógio): o estado do dia usa o método novo.
-Correções desta compilação: o guia do app e «Mais informações» não fecham mais sozinhos; a Temporada 1 espera até não haver nada aberto; ao mudar o idioma é oferecido mudar o ícone; no Android as janelinhas não ficam mais sob a barra de 3 botões.
+Correções desta compilação: o guia do app e «Mais informações» não fecham mais sozinhos; a Temporada 1 espera até não haver nada aberto; ao mudar o idioma é oferecido mudar o ícone; no Android as janelinhas não ficam mais sob a barra de 3 botões. Novo em Histórico › Resumo › Dia a dia: cada dia com treinos, comida, água, jejuns, peso e check-in.
 Se algo falhar, tire uma captura e envie com «Enviar sua opinião».

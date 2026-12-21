@@ -7,5 +7,5 @@ What to test in 2.0 (beta) · batch 3
 6. On opening the app, “PandarIA Season 1” shows once with the news one by one and the guide. Also in Settings › About.
 7. Aged 60 or over: Settings › Training › Gentle impact (60+), with its two conditions.
 8. Heart rate variability (with a watch): the state of the day uses the new method.
-Fixes in this build: the app guide and “More info” no longer close on their own; Season 1 waits until nothing else is open; changing the language offers to change the icon; on Android, small windows no longer sit under the 3-button bar.
+Fixes in this build: the app guide and “More info” no longer close on their own; Season 1 waits until nothing else is open; changing the language offers to change the icon; on Android, small windows no longer sit under the 3-button bar. New in History › Summary › Day by day: each day with workouts, food, water, fasts, weight and check-in.
 If something fails, take a screenshot and send it with “Send your feedback”.
