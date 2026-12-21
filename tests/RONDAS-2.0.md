@@ -187,3 +187,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL (arreglado, poco frecuente; también en la 1.15.1): «Deshacer» al borrar un ayuno quitaba uno guardado después.
 - Test nuevo: `tests/ayuno-23.mjs` (enganchado en `pruebas.mjs`).
 - Siguiente ronda: Historial.
+
+## Ronda 24 · 21 dic 22:15 UTC (19:15 Montevideo) · Historial
+- ERROR REAL (arreglado, poco frecuente; también en la 1.15): «Deshacer» al borrar un entreno, una medida o una fecha del ciclo devolvía la lista guardada antes de borrar y quitaba lo guardado durante los 6 segundos (p. ej. un entreno terminado). Ahora solo se devuelve lo borrado, en su sitio.
+- Test nuevo: `tests/historial-23.mjs` (enganchado en `pruebas.mjs`; falla sin el arreglo, 4 de 5).
+- La tanda 50884686540 sigue en cola desde las 19:49 UTC; no se lanza otra.
+- Siguiente ronda: Ajustes, copia de seguridad, importar/exportar, nube e idiomas.
