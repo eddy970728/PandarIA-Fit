@@ -335,7 +335,7 @@
     const fi = fasesInt(); if (fi) return {fases: fi};
     // intervalos terminados que esperan «Guardar» o «Descartar» en el iPhone
     if (ivInicio && S.intPend) return {fases: {tipo: 'intervalos', clase: 'hiit', id: 'fin-' + ivInicio, fase: 'fin', nombre: '', etiqueta: T('TERMINADO', 'DONE', 'CONCLUÍDO'),
-      sub: T('Guarda o descarta en el iPhone', 'Save or discard on your iPhone', 'Salve ou descarte no iPhone'), ex: null, ejercicio: '', ahora: false, sig: '', fin: null, dur: 0, pausa: null, inicio: ivInicio / 1000}};
+      sub: T('Guarda o descarta aquí o en el iPhone', 'Save or discard here or on your iPhone', 'Salve ou descarte aqui ou no iPhone'), ex: null, ejercicio: '', ahora: false, sig: '', fin: null, dur: 0, pausa: null, inicio: ivInicio / 1000}};
     const a = S.active; if (!a) return null;
     // 1.14 (Eddy): en modo viaje el reloj no ofrece «Guardar y actualizar rutina» (la rutina de gimnasio no se toca)
     return {fases: fasesGui(), rid: a.routineId, nombre: trS(a.name), inicio: a.start / 1000, viaje: !!a.viaje,
@@ -423,10 +423,14 @@
       // 1.13 · el reloj ya pregunta (Guardar / Guardar y actualizar la rutina / Descartar); sin modo, se abre la hoja del iPhone
       case 'terminar': if (a){
         if (o.modo === 'descartar'){ S.active = null; try{ closeRestOv(); }catch(e){} save(true); try{ releaseAwake(); }catch(e){} while (LAYERS.length && LAYERS[LAYERS.length - 1].t === 'workout') closeLayer(); toast(T('Entreno descartado desde el reloj', 'Workout discarded from your watch', 'Treino descartado pelo relógio')); }
-        else if (o.modo === 'guardar' || o.modo === 'actualizar'){ while (MODALS.length) closeModal(); finishWorkout(o.modo === 'actualizar' ? 'update' : 'keep'); }
-        else { if (!LAYERS.some(l => l.t === 'workout')) openLayer('workout'); A.wkFinish(); } } break;
+        else if (o.modo === 'guardar' || o.modo === 'actualizar'){ if (+o.esf >= 1 && +o.esf <= 10) a.intensity = Math.round(+o.esf); delete a.finPend; while (MODALS.length) closeModal(); finishWorkout(o.modo === 'actualizar' ? 'update' : 'keep'); }   // 2.0: el esfuerzo elegido en el reloj
+        else { a.finPend = 1; save(); if (!LAYERS.some(l => l.t === 'workout')) openLayer('workout'); A.wkFinish(); } } break;
       // 1.13 · entreno hecho solo con el reloj (sin el iPhone cerca): llega después y se guarda una sola vez
       case 'sesionReloj': guardarSesionReloj(o.s); break;
+      // 2.0 (Eddy, 21 dic) · intervalos terminados: se guardan o descartan también desde el reloj, con el esfuerzo elegido ahí
+      case 'ivGuardar': if (S.intPend && S.intPend.session){ const ses = S.intPend.session; if (+o.esf >= 1 && +o.esf <= 10) ses.intensity = Math.round(+o.esf);
+        const habia = MODALS.length; while (MODALS.length) closeModal(); const g = () => saveIntSession(ses); if (habia && typeof trasAtras === 'function') trasAtras(g); else g(); } break;
+      case 'ivDescartar': if (S.intPend){ delete S.intPend; save(true); while (MODALS.length) closeModal(); toast(T('No se guardó', 'Not saved', 'Não foi salvo')); } break;
       case 'empezar': {
         const r = findR(o.rid); if (!r) break;
         // 1.13 (decidido el 6 dic): empezar desde el reloj es Premium. Gratis empieza en el iPhone y el reloj se abre solo.
@@ -465,7 +469,7 @@
       return {exId, note: '', sets: (e.series || []).filter(z => z.hecha).map(z => t ? {t: 'n', time: +z.reps || 0, done: true} : {t: z.calent ? 'c' : 'n', kg: +z.kg || 0, reps: +z.reps || 0, done: true})};
     }).filter(i => i && i.sets.length);
     if (!items.length) return;
-    const ses = {id, relojId: x.id, relojAW: true, routineId: r ? r.id : (x.rid || null), routineName: r ? r.name : (x.nombre || 'Apple Watch'), start: x.inicio * 1000, end: x.fin * 1000, intensity: 6, checkin: null, items, planned: items.map(i => i.exId), prs: []};
+    const ses = {id, relojId: x.id, relojAW: true, routineId: r ? r.id : (x.rid || null), routineName: r ? r.name : (x.nombre || 'Apple Watch'), start: x.inicio * 1000, end: x.fin * 1000, intensity: +x.esf >= 1 && +x.esf <= 10 ? Math.round(+x.esf) : 6, checkin: null, items, planned: items.map(i => i.exId), prs: []};
     try{ ses.vol = sessionVolume(ses); }catch(e){ ses.vol = 0; }
     const dr = datosReloj(x.datos); if (dr) ses.relojDatos = dr;
     S.sessions.push(ses); S.sessions.sort((p, q) => p.end - q.end); save(true);

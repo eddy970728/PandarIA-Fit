@@ -264,6 +264,16 @@ ok('Mascotas: con 70 registros aparece Bao el Pionero', /bao-el-pionero/.test(ev
   ok('Mascota: el giroscopio está apagado', ev('MASC_GIRO') === false);
   ev(`A.t1Abrir()`); a.avanzar(300); { const v1 = vista() + ev(`document.getElementById('layers')?document.getElementById('layers').innerHTML:''`); ok('Temporada 1: se abre a pantalla completa y se marca como vista', /Temporada 1/.test(v1) && ev('S.settings.t1Visto') === 1); }
   ev(`closeAllLayers()`); a.avanzar(500);
+  { ev(`closeAllLayers()`); a.avanzar(400); ev(`A.ajGrupo('acerca')`); a.avanzar(400); ev(`A.appGuia()`); a.avanzar(400); ev(`A.t1Cerrar()`); a.avanzar(800);
+    ok('Batería 4 (Eddy 21 dic): cerrar la guía vuelve a Acerca de, no a Ajustes', ev(`LAYERS.length&&LAYERS[LAYERS.length-1].t==='ajGrupo'&&LAYERS[LAYERS.length-1].p.g`) === 'acerca', ev(`JSON.stringify(LAYERS.map(l=>l.t))`));
+    ev(`A.t1Abrir()`); a.avanzar(400); ev(`A.t1Cerrar()`); a.avanzar(800);
+    ok('Batería 4: cerrar la Temporada 1 desde Acerca de también vuelve ahí', ev(`LAYERS.length&&LAYERS[LAYERS.length-1].p.g`) === 'acerca');
+    ev(`closeAllLayers()`); a.avanzar(400); }
+  { ev(`Object.defineProperty(document,'hidden',{value:false,configurable:true})`); ev(`S.intPend={session:{id:'tpend',routineId:'__int',routineName:'Yoga breve',start:Date.now()-600000,end:Date.now(),intensity:6,items:[],prs:[],vol:0,int:{fmt:'tabata',rounds:null,work:500}},cdo:false}; while(MODALS.length) closeModal(); finPendRevisar()`); a.avanzar(300);
+    ok('Batería 4 (Eddy 21 dic): intervalos terminados con la pantalla apagada: la ventana de guardar vuelve sola', ev(`!!document.getElementById('intPendM')`));
+    ev(`while(MODALS.length) closeModal(); openLayer('intRun')`); a.avanzar(600);
+    ok('Batería 4: la pantalla de intervalos nunca queda vacía («Sin sesión activa» ya no existe)', !/Sin sesión activa/.test(ev(`document.body.innerText`)) && ev(`!!document.getElementById('intPendM')`));
+    ev(`while(MODALS.length) closeModal(); delete S.intPend; closeAllLayers(); delete document.hidden`); a.avanzar(400); }
   ev(`A.appGuia()`); a.avanzar(300); ok('Guía de la app: se abre por pasos', ev(`LAYERS.length&&LAYERS[LAYERS.length-1].t`) === 'appguia'); ev(`A.appGuiaPaso(1)`); a.avanzar(200); ok('Guía: avanza de paso', ev(`LAYERS[LAYERS.length-1].p.i`) === 1);
   ev(`closeAllLayers()`); a.avanzar(200);
   { // Historial › Día a día (Eddy: todo lo registrado tiene que estar en Historial)

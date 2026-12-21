@@ -7855,7 +7855,7 @@ function restBarHtml(){
 }
 SCREENS.workout = () => {
   const a=S.active;
-  if (!a) return lhdr('Entreno')+'<div class="empty">No hay entreno en curso.</div>';
+  if (!a){ setTimeout(()=>{ if (!S.active&&LAYERS.length&&LAYERS[LAYERS.length-1].t==='workout'){ closeLayer(); setTimeout(finPendRevisar,500); } },0); return lhdr('Entreno')+'<div class="empty">No hay entreno en curso.</div>'; }   // 2.0 (Eddy, 21 dic): se cierra sola en vez de quedarse en negro
   const r=findR(a.routineId);
   let b=`<div style="padding:4px 0 10px"><div style="font-size:22px;font-weight:800">${esc(a.name)}</div><div class="xs mut" style="margin-top:4px">${fmtDateL(a.start)}${pIA(r)?` · <span style="color:var(--act)">PandarIA sugiere en gris</span>`:''}</div></div>`;
   if (deloadActive()) b+=`<div class="banner blue"><span class="ic">${I('refresh',20)}</span><div class="grow sm">Semana de descarga: pesos un 10 % más livianos, una serie menos y concéntrate en la técnica.</div></div>`;
@@ -8166,11 +8166,20 @@ A.wkFinish=()=>{
     <div class="xs mut" style="padding:0 12px 6px">Con ambas opciones el entreno se guarda en tu historial.</div>
     <button class="opt danger" data-a="finDo" data-v="discard"><span class="oi">${I('x',24)}</span><span class="grow"><div class="b">Descartar</div><div class="od">No se guarda nada de esta sesión.</div></span></button>`;
   }
-  h+=`<button class="btn ghost wide" data-a="closeModal">Seguir entrenando</button></div>`;
+  h+=`<button class="btn ghost wide" data-a="finSeguir">Seguir entrenando</button></div>`;
+  if (document.querySelector('#modals [data-a="finDo"]')) return;
   openModal(h);
 };
+A.finSeguir=()=>{ if (S.active){ delete S.active.finPend; save(); } closeModal(); };
+// 2.0 (Eddy, 21 dic): si una sesión terminó con la app en segundo plano y su ventana de guardar se perdió (el «atrás» tardío,
+// la pantalla apagada…), vuelve a salir sola al volver a la app, sin tener que cerrarla y abrirla
+function finPendRevisar(){ if (document.hidden||MODALS.length) return;
+  if (S.intPend&&S.intPend.session){ intPedirGuardar(S.intPend.session,S.intPend.cdo); return; }
+  if (S.active&&S.active.finPend&&!(typeof GUI!=='undefined'&&GUI)) A.wkFinish(); }
+document.addEventListener('visibilitychange',()=>{ if (!document.hidden) setTimeout(finPendRevisar,800); });
 IN.finInt=el=>{ const v=+el.value; S.active.intensity=v; $('#intv').textContent=`${INT_EMO[v]} ${v}/10 · ${INT_LBL[v]}`; };
 A.finDo=v=>{
+  if (S.active) delete S.active.finPend;
   closeModal();
   if (v==='discard'){ setTimeout(()=>A.wkDiscard(),90); return; }
   setTimeout(()=>finishWorkout(v),90);
@@ -8449,7 +8458,8 @@ function intAnnounce(){
 }
 const phaseColor = p => !p?'#333':p.type==='work'?'linear-gradient(170deg,#ff7a1a,#e0400f)':p.type==='rest'?'linear-gradient(170deg,#1e5fbf,#123a7a)':'linear-gradient(170deg,#d99511,#9a6a05)';
 SCREENS.intRun = () => {
-  if (!INT) return lhdr('Intervalos')+'<div class="empty">Sin sesión activa</div>';
+  if (!INT){ if (S.intPend&&S.intPend.session) setTimeout(finPendRevisar,0); else setTimeout(()=>{ if (!INT&&LAYERS.length&&LAYERS[LAYERS.length-1].t==='intRun') closeLayer(); },0);   // 2.0: nunca una pantalla vacía
+    return lhdr('Intervalos')+'<div class="empty">'+tx('Sesión terminada','Session finished',{pt:'Sessão concluída'})+'</div>'; }
   const p=intCur(), c=INT.cfg;
   if (!p) return '';
   const nextWork=INT.ph.slice(INT.i+1).find(x=>x.type==='work');
@@ -8533,7 +8543,8 @@ function cardioDatosHtml(session){ const imp=S.settings.unit==='lb', du=imp?'mi'
   return `<details class="card" style="padding:8px 14px"><summary class="sm b">${tx('Datos de la máquina (opcional)','Machine data (optional)',{pt:'Dados da máquina (opcional)'})}</summary>${f('dist',tx('Distancia','Distance',{pt:'Distância'}),du)}${f('vel',tx('Velocidad media','Average speed',{pt:'Velocidade média'}),vu)}${f('nivel',tx('Nivel','Level',{pt:'Nível'}),'')}${f('incl',tx('Inclinación','Incline',{pt:'Inclinação'}),'%')}${f('pulso',tx('Pulso medio','Average heart rate',{pt:'Frequência média'}),tx('lpm','bpm'))}</details>`; }
 function intPedirGuardar(session, cdo){
   const iv=session.intensity;
-  openModal(`<div class="sheet"><div class="grab"></div><h3>${cdo?tx('¡Cardio completado!','Cardio done!',{pt:'Cardio concluído!'}):tx('¡Intervalos completados!','Intervals complete!',{pt:'Intervalos concluídos!'})}</h3>
+  if (document.getElementById('intPendM')) return;
+  openModal(`<div class="sheet" id="intPendM"><div class="grab"></div><h3>${cdo?tx('¡Cardio completado!','Cardio done!',{pt:'Cardio concluído!'}):tx('¡Intervalos completados!','Intervals complete!',{pt:'Intervalos concluídos!'})}</h3>
     <div class="card int-wrap"><div class="b" style="text-align:center">¿Cómo te fue hoy?</div><div class="int-val" id="intv">${INT_EMO[iv]} ${iv}/10 · ${INT_LBL[iv]}</div>
     <input type="range" min="1" max="10" step="1" value="${iv}" data-in="intInt"></div>
     ${cdo?cardioDatosHtml(session):''}
@@ -13559,7 +13570,7 @@ function guiAvanzar(hecho){ const p=guiPaso(); if (!p) return;
 // widget o una notificación). Antes se cerraba la de arriba, la clase seguía debajo sin datos y volvía a empezar desde la primera postura.
 function cerrarGuiado(){ const i=LAYERS.map(l=>l.t).lastIndexOf('guiado'); if (i<0) return; if (i===LAYERS.length-1) return closeLayer(); LAYERS.splice(i,1); renderLayers(); render.keep=true; render(); progBack(); }
 function guiFin(){ speak(tx('Clase terminada. Buen trabajo.','Class complete. Great work.',{pt:'Aula concluída. Bom trabalho.'})); beep(); vibrate([300,100,300]);
-  GUI=null; if (S.active) delete S.active.guiado; save(); cerrarGuiado(); setTimeout(()=>A.wkFinish(),350); }
+  GUI=null; if (S.active){ delete S.active.guiado; S.active.finPend=1; } save(); const habia=LAYERS.some(l=>l.t==='guiado'); cerrarGuiado(); if (habia) trasAtras(()=>A.wkFinish()); else A.wkFinish(); }  // 2.0 (Eddy, 21 dic): con la pantalla apagada el «atrás» tardío se llevaba la ventana de terminar
 function guiTick(){ if (!GUI||GUI.paused||!S.active) return; const p=guiPaso(); if (!p) return;
   const left=guiLeft(), sec=Math.ceil(left);
   const t=document.getElementById('gt'); if (t) t.textContent=fmtTime(sec);
@@ -13572,7 +13583,7 @@ function guiTick(){ if (!GUI||GUI.paused||!S.active) return; const p=guiPaso(); 
   if (left<=0) guiAvanzar(false); }
 setInterval(guiTick,200);
 SCREENS.guiado=()=>{
-  if (!S.active) return lhdr(tx('Clase guiada','Guided class',{pt:'Aula guiada'}))+`<div class="empty">${tx('Sin entreno en curso','No workout in progress',{pt:'Sem treino em andamento'})}</div>`;
+  if (!S.active){ setTimeout(()=>{ if (!S.active) cerrarGuiado(); },0); return lhdr(tx('Clase guiada','Guided class',{pt:'Aula guiada'}))+`<div class="empty">${tx('Sin entreno en curso','No workout in progress',{pt:'Sem treino em andamento'})}</div>`; }   // 2.0: se cierra sola
   if (!GUI){ const g=S.active.guiado; GUI=guiNuevo(); if (g && GUI && g.k<GUI.pasos.length){ GUI.k=g.k; GUI.dichos=g.dichos||[]; } }
   const p=guiPaso(); if (!p) return lhdr(tx('Clase guiada','Guided class',{pt:'Aula guiada'}))+`<div class="empty">${tx('Esta rutina no tiene posturas','This routine has no poses',{pt:'Esta rotina não tem posturas'})}</div>`;
   const ex=getEx(p.ex), sig=GUI.pasos[GUI.k+1], exS=sig?getEx(sig.ex):null, f=GUI.fase;
@@ -14194,7 +14205,7 @@ SCREENS.temporada1=p=>{ const it=t1Items(), n=it.length+2, i=Math.max(0,Math.min
     :`<div class="row" style="gap:8px"><button class="btn grow" data-a="t1Cerrar">${tx('Ahora no','Not now',{pt:'Agora não'})}</button><button class="btn pri grow" data-a="appGuia">${tx('Ver la guía','See the guide',{pt:'Ver o guia'})}</button></div>`;
   return `<div class="t1"><button class="t1x" data-a="t1Cerrar" aria-label="${tx('Cerrar','Close',{pt:'Fechar'})}">${I('x',20)}</button><div class="t1c" data-a="t1Ir" data-v="${i<n-1?i+1:i}">${cuerpo}</div>${dots}${pie}</div>`; };
 A.t1Ir=v=>{ const t=LAYERS[LAYERS.length-1]; if (!t||t.t!=='temporada1') return; t.p.i=+v||0; refreshTop(); };
-A.t1Cerrar=()=>{ closeAllLayers(); };
+A.t1Cerrar=()=>{ const t=LAYERS[LAYERS.length-1]; if (t&&(t.t==='temporada1'||t.t==='appguia')) closeLayer(); else closeAllLayers(); };  // Eddy 21 dic: cerrar la guía o la T1 vuelve a donde estabas (Acerca de), no a Ajustes
 // La guía de la app: una tarjeta por sección, con lo que se puede hacer y un botón para ir
 const APPGUIA=[
   ['mipandaria','spark',['Mi PandarIA','My PandarIA','Meu PandarIA'],['Tu estado del día de 0 a 100, el check-in de cada mañana, la recuperación de cada músculo, las misiones, los rangos y los retos.','Your state of the day from 0 to 100, the morning check-in, each muscle’s recovery, missions, ranks and challenges.','Seu estado do dia de 0 a 100, o check-in de cada manhã, a recuperação de cada músculo, as missões, os ranks e os desafios.']],

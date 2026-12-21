@@ -23,6 +23,8 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     @Published var fase: Fase = .serie
     @Published var verFicha = false
     @Published var preguntarFin = false
+    @Published var esfuerzo = 6              // 2.0 (Eddy, 21 dic): esfuerzo 1–10 al terminar, elegido en el reloj
+    @Published var modoEsfuerzo: String?     // «guardar» o «actualizar» mientras se elige el esfuerzo
     @Published var enViaje = false       // 1.14 · modo viaje: no se puede actualizar la rutina
     let premium: Bool
     let inicio: Date
@@ -347,7 +349,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
 
     // ---------- Terminar: «guardar», «actualizar» (guardar y actualizar la rutina) o «descartar» ----------
     func terminar(_ modo: String) {
-        if let enviar { enviar(["c": "terminar", "modo": modo]) } else { alTerminarLocal?(modo) }
+        if let enviar { var o: [String: Any] = ["c": "terminar", "modo": modo]; if modo != "descartar" { o["esf"] = esfuerzo }; enviar(o) } else { alTerminarLocal?(modo) }
         fase = .fin
         WKInterfaceDevice.current().play(modo == "descartar" ? .failure : .stop)
     }
@@ -375,7 +377,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
 
     // Para guardar el entreno hecho sin iPhone
     func resumenJSON(id: String) -> [String: Any] {
-        ["id": id, "rid": rutina.id, "nombre": rutina.nombre, "inicio": inicio.timeIntervalSince1970, "fin": Date().timeIntervalSince1970,
+        ["id": id, "rid": rutina.id, "nombre": rutina.nombre, "inicio": inicio.timeIntervalSince1970, "fin": Date().timeIntervalSince1970, "esf": esfuerzo,
          "ejercicios": rutina.ejercicios.map { x in
              ["id": x.id, "ex": x.ex, "nombre": x.nombre, "porTiempo": x.porTiempo,
               "series": x.series.map { ["kg": $0.kg, "reps": $0.reps, "hecha": $0.hecha, "calent": $0.calent] }] as [String: Any]

@@ -27,13 +27,51 @@ struct EnVivoView: View {
         // Terminar: lo mismo que en el iPhone
         .confirmationDialog(L("¿Terminar el entreno?", "Finish the workout?", "Terminar o treino?"), isPresented: $e.preguntarFin, titleVisibility: .visible) {
             if e.seriesHechas > 0 {
-                Button(L("Guardar", "Save", "Salvar")) { e.terminar("guardar") }
-                if !e.enViaje { Button(L("Guardar y actualizar rutina", "Save and update routine", "Salvar e atualizar rotina")) { e.terminar("actualizar") } }
+                Button(L("Guardar", "Save", "Salvar")) { e.modoEsfuerzo = "guardar" }
+                if !e.enViaje { Button(L("Guardar y actualizar rutina", "Save and update routine", "Salvar e atualizar rotina")) { e.modoEsfuerzo = "actualizar" } }
             }
             Button(L("Descartar", "Discard", "Descartar"), role: .destructive) { e.terminar("descartar") }
             Button(L("Seguir entrenando", "Keep training", "Continuar treinando"), role: .cancel) {}
         } message: {
             Text("\(e.seriesHechas) " + L("de", "of", "de") + " \(e.seriesTotales) " + L("series", "sets", "séries"))
+        }
+        // 2.0 (Eddy, 21 dic): antes de guardar se elige el esfuerzo en el reloj (antes quedaba siempre en 6)
+        .sheet(isPresented: Binding(get: { e.modoEsfuerzo != nil }, set: { if !$0 { e.modoEsfuerzo = nil } })) {
+            EsfuerzoView(valor: $e.esfuerzo) { let m = e.modoEsfuerzo ?? "guardar"; e.modoEsfuerzo = nil; e.terminar(m) }
+        }
+    }
+}
+
+// 2.0 (Eddy, 21 dic) · «¿Cómo te fue?» en el reloj: 1–10 con la corona o con − y +, como la barra del iPhone
+struct EsfuerzoView: View {
+    @Binding var valor: Int
+    var alGuardar: () -> Void
+    @State private var corona: Double = 6
+    var body: some View {
+        VStack(spacing: 6) {
+            Text(L("¿Cómo te fue?", "How did it go?", "Como foi?")).font(.system(size: 14, weight: .semibold))
+            HStack(spacing: 10) {
+                Button { valor = max(1, valor - 1); corona = Double(valor) } label: { Image(systemName: "minus") }.buttonStyle(.bordered).frame(width: 44)
+                VStack(spacing: 0) {
+                    Text("\(valor)").font(.system(size: 34, weight: .bold, design: .rounded)).monospacedDigit()
+                    Text(EsfuerzoView.etiqueta(valor)).font(.system(size: 11)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.6)
+                }.frame(minWidth: 70)
+                Button { valor = min(10, valor + 1); corona = Double(valor) } label: { Image(systemName: "plus") }.buttonStyle(.bordered).frame(width: 44)
+            }
+            Button(L("Guardar", "Save", "Salvar"), action: alGuardar).buttonStyle(.borderedProminent).tint(.pfNaranja)
+        }
+        .focusable()
+        .digitalCrownRotation($corona, from: 1, through: 10, by: 1, sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true)
+        .onChange(of: corona) { _, v in valor = min(10, max(1, Int(v.rounded()))) }
+        .onAppear { corona = Double(valor) }
+    }
+    static func etiqueta(_ v: Int) -> String {
+        switch v {
+        case ...2: return L("Muy fácil", "Very easy", "Muito fácil")
+        case 3...4: return L("Fácil", "Easy", "Fácil")
+        case 5...6: return L("Moderado", "Moderate", "Moderado")
+        case 7...8: return L("Duro", "Hard", "Difícil")
+        default: return L("Al límite", "All out", "No limite")
         }
     }
 }
