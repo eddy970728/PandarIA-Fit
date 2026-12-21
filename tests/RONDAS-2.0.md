@@ -128,7 +128,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - `ajustes-20` (copias, importar/exportar, CSV) e `idiomas-recorrido` pasan; además, recorrido a toques en en/pt con el aviso de texto sin traducir y un barrido de textos sueltos del código.
 - ERROR REAL (arreglado, uso normal; también está en la 1.15): en inglés y portugués salían en español la búsqueda de alimentos sin resultados, «Mis alimentos» vacío, la tarjeta del ayuno 5:2 en día normal, el texto de los recordatorios con notificaciones (web) y, en portugués, «(sin descanso)»; además el lector de pantalla leía en español el nombre de cada comida en Nutrición. Pruebas añadidas a `ajustes-20`.
 - Falsos positivos: nombres propios (canciones, «Dulce de leche», «pão de queijo»).
-- Tanda 50713472579 aún en curso; subida: nada antes de las 13:01 UTC (última, 07:01).
+- Subida: nada antes de las 13:01 UTC (última, 07:01).
 - Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
 - Revisión de la tanda completa 50713472579 (commit 79eb113): 1003 personas; 32 «errores» jsdom navigation y 35 «datos» de rutinas eliminadas (aceptados); «contenido» del widget es una clave, «Invalid Date» de usuario-vacio sale de abrir estadísticas sin mes (no pasa en la app). Sin errores reales nuevos.
-- Siguiente tanda lanzada: bloque 24, semilla 51, 1095 días.
+- Ya había otra tanda en curso (run 50777224607, lanzada a las 10:09 UTC); no se lanza otra.
