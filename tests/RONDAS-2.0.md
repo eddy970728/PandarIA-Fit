@@ -132,3 +132,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
 - Revisión de la tanda completa 50713472579 (commit 79eb113): 1003 personas; 32 «errores» jsdom navigation y 35 «datos» de rutinas eliminadas (aceptados); «contenido» del widget es una clave, «Invalid Date» de usuario-vacio sale de abrir estadísticas sin mes (no pasa en la app). Sin errores reales nuevos.
 - Ya había otra tanda en curso (run 50777224607, lanzada a las 10:09 UTC); no se lanza otra.
+
+
+## Ronda 17 · 21 dic 11:05 UTC (08:05 Montevideo) · Widgets, avisos, actividad en vivo, Liquid Glass, reloj e icono
+- Pasan `nativo-20`, `widgets-114`, `liquid-glass`, `acciones-nativas`, `reloj-fases`, `reloj-idiomas`, `reloj-iphone`.
+- ERROR REAL (arreglado, uso normal; también está en la 1.15): sin abrir la app, al día siguiente el widget seguía diciendo «¡Hecho por hoy!» (sin botón Empezar), «Hoy ya cumpliste» y los puntos de ayer. Ahora la app deja preparados los 7 días siguientes (`today.luego`) y iPhone (`PFDatos.para`) y Android (`alDia`) enseñan el de la fecha; en iPhone cada entrada de la línea de tiempo usa su fecha (antes la de medianoche se dibujaba con los datos de la víspera). El reloj ya miraba la fecha. Pruebas añadidas a `widgets-20`.
+- Tanda lanzada: bloque 24, semilla 51, 1095 días (run 50777224607).
+- Pendiente: subir a las tiendas desde las 13:01 UTC y comprobar que `ios-widgets-check` compila.
+- Siguiente ronda: Mi PandarIA y misiones (vuelta a empezar).

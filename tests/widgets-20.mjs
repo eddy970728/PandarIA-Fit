@@ -33,4 +33,26 @@ for (const lang of ['es', 'en', 'pt']) {
   }
   ok(`[${lang}] sin errores`, !a.errores.length, a.errores.join(' | '));
 }
+// 21 dic (ronda 17): si la app no se abre, el widget del día siguiente no puede seguir diciendo «¡Hecho por hoy!». Van preparados 7 días
+// y cada uno es lo mismo que daría la app si se abriera ese día (con plan fijo, sin plan y con entreno hecho hoy)
+for (const [caso, plan] of [['sin plan', 'null'], ['plan lun-mié-vie', `{days:[1,3,5],order:S.routines.slice(0,2).map(r=>r.id)}`], ['plan de todos los días', `{days:[0,1,2,3,4,5,6],order:S.routines.slice(0,2).map(r=>r.id)}`]]) {
+  for (const lang of ['es', 'en', 'pt']) {
+    base(lang);
+    ev(`(()=>{ S.routines=['r1','r2'].map((id,i)=>({id,name:i?'Tirón':'Empuje',items:[{uid:'u'+i,exId:'press_banca',sets:[{t:'n',kg:60,reps:8}]}]})); const r=S.routines[0]; S.plan=${plan}; S.sessions.push({id:'hoy',routineId:r.id,routineName:r.name,start:Date.now()-3600000,end:Date.now()-600000,items:[{exId:'press_banca',sets:[{t:'n',kg:60,reps:8,done:true}]}],prs:[],vol:480}); save(true); })()`);
+    const d = J('pfWidgetData()');
+    ok(`[${caso} ${lang}] hoy lleva su fecha`, d.today.day === ev('dayKey()') && d.today.done === true, JSON.stringify(d.today).slice(0, 150));
+    ok(`[${caso} ${lang}] 7 días siguientes, seguidos y sin repetir`, d.today.luego.length === 7 && new Set(d.today.luego.map(x => x.day)).size === 7 && !d.today.luego.some(x => x.day === d.today.day));
+    ok(`[${caso} ${lang}] los días siguientes sin «hecho» ni NaN`, !d.today.luego.some(x => /Hecho por hoy|Done for today|Feito por hoje/.test(x.title) || RAROS.test(x.title + x.sub + x.label)), JSON.stringify(d.today.luego).slice(0, 300));
+  }
+}
+// oráculo: el día que la app prepara para mañana (y pasado) es el que daría al abrirse ese día
+base('es'); ev(`S.routines=['r1','r2'].map((id,i)=>({id,name:i?'Tirón':'Empuje',items:[{uid:'u'+i,exId:'press_banca',sets:[{t:'n',kg:60,reps:8}]}]})); S.plan={days:[1,3,5],order:['r1','r2']}; save(true);`);
+{ const prep = J('pfWidgetData().today.luego');
+  for (let i = 0; i < 3; i++) { a.avanzar(DAY); const t = J('pfWidgetData().today'), p = prep[i];
+    ok(`día +${i + 1} preparado = día real`, p.day === t.day && p.title === t.title && p.rid === t.rid && p.label === t.label, JSON.stringify(p) + ' vs ' + JSON.stringify({ day: t.day, title: t.title, rid: t.rid, label: t.label })); } }
+// iPhone y Android usan la fecha preparada
+{ const fs = await import('node:fs'); const leer = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  ok('iPhone: cada entrada de la línea de tiempo usa su fecha', leer('ios-widgets/Extension/PFWidgetsVistas.swift').includes('d.para($0)'));
+  ok('iPhone: las dos copias de PFDatos.swift son iguales', leer('ios-widgets/Compartido/PFDatos.swift') === leer('plugins/pandaria-widgets/ios/Sources/PFWidgetsPlugin/PFDatos.swift'));
+  ok('Android: los datos del widget se ponen al día', leer('scripts/android-extra.mjs').includes('return alDia(new JSONObject(')); }
 console.log(`PRUEBAS ${n} MAL ${mal}`); process.exit(mal ? 1 : 0);
