@@ -150,6 +150,16 @@ for (const lang of ['es', 'en', 'pt']) {
   for (const k of ac) { if (vistos.has(k) || /^(del|reset|borrar|wipe|logout|cloud|sig|dPay|payOpen|premium)/i.test(k)) continue; vistos.add(k); a.tocar(k); limpiar(); a.avanzar(100); ev('A.tabNav("agua")'); a.avanzar(150); }
   ok(`${lang}: ${vistos.size} botones de Agua tocados`, vistos.size > 0);
 }
+// ---------- Ronda 13: copia dañada o editada a mano (recipientes, día de calor, hora de un vaso, mascotas) ----------
+for (const [nom, c] of [['recipiente nulo', `n.vasos=[null,{n:'Taza',ml:'250'}]`], ['recipientes sin cantidad', `n.vasos=[{n:'x'}]`], ['día de calor como texto', `n.waterExtra={[dayKey()]:'500'}`], ['vaso sin hora', `n.waterLog={[dayKey()]:[{ml:250}]}; n.water={[dayKey()]:250}`], ['mascotas como texto', `S.masc='x'`]]) {
+  for (const lang of ['es', 'en', 'pt']) {
+    base(); ev(`S.settings.lang='${lang}'; (()=>{ const n=nut(); ${c}; S=sanearDatos(JSON.parse(JSON.stringify(S))); save(true); render(); })()`); a.errores.splice(0); limpiar();
+    let t2 = vista(); ok(`${nom} (${lang}): Agua se pinta`, ev(`!!document.querySelector('.mascbtn')`));
+    ok(`${nom} (${lang}): meta razonable`, ev('waterGoal()') < 6000, ev('waterGoal()'));
+    for (const act of ['A.wVaso(0)', 'A.wVasos()', 'closeModal()', 'A.mascotas()', 'closeModal()']) { try { ev(act); a.avanzar(2000); t2 += ' ' + a.texto(); } catch (e) { ok(`${nom} (${lang}): ${act}`, false, e.message); } }
+    ok(`${nom} (${lang}): sin NaN ni «Invalid Date»`, !RAROS.test(t2) && !/Invalid Date/.test(t2), (RAROS.exec(t2) || /Invalid Date/.exec(t2) || [''])[0]);
+  }
+}
 ev(`S.settings.lang='es'`);
 const errs = a.errores.filter(e => !DE_JSDOM.test(e));
 ok('sin errores en la consola', !errs.length, errs.slice(0, 3).join(' | '));

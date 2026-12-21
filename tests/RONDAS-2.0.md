@@ -102,3 +102,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Notas de tienda y CHANGELOG 2.0: ya traían «correcciones de errores menores» (es/en/pt), sin cambios.
 - Tanda en curso (run 50697380780, en cola desde las 23:54 UTC, otra sesión); no se lanza otra. Subidas android/iOS en cola de las 00:05 UTC (otra sesión); no subo.
 - Siguiente ronda: Agua y mascotas con datos desordenados.
+
+## Ronda 13 · 21 dic 02:10 UTC (20 dic 23:10 Montevideo) · Agua y mascotas con datos desordenados
+- ERROR REAL (arreglado): un recipiente nulo en `nutri.vasos` (copia dañada o editada a mano) hacía que Agua lanzara TypeError y no se pintara.
+- ERROR REAL (arreglado): el «día de calor» guardado como texto («500») subía la meta de agua a 20 000 L.
+- ERROR REAL (arreglado): un vaso sin hora válida enseñaba «Invalid Date» en el registro de hoy (ahora «—»); `S.masc` dañado tumbaba la ventana de mascotas.
+- Todo en `sanearDatos`; pruebas añadidas a `tests/agua-20.mjs` (99 × 3 plataformas).
+- Las subidas android/iOS de las 00:14 UTC (otra sesión) seguían en curso; la tanda 50697380780 fue cancelada por otra sesión.
+- Siguiente ronda: Ayuno (datos desordenados en `fast` e historial).
