@@ -7501,7 +7501,9 @@ function activeItemFrom(tplItem, r){
 }
 A.startWorkout=rid=>{
   const r=findR(rid);
+  if (!r){ toast(tx('Esa rutina ya no existe','That routine no longer exists',{pt:'Essa rotina não existe mais'})); return; }   // 1.15.1 (de la ronda 3 de la 2.0): widget, atajo o aviso con una rutina borrada
   if (!r.items.length){ toast('Añade ejercicios a la rutina primero'); return; }
+
   const go=()=>{
     const rec=records(); const snap={}; r.items.forEach(i=>{ if(rec[i.exId]) snap[i.exId]=Object.assign({},rec[i.exId]); });
     const vj=viajeActivo(r), vUsed=[], vEq=vj?VIAJE_EQ[vj.eq]||VIAJE_EQ.pc:null;
