@@ -6072,11 +6072,16 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
   ['routines','sessions','measures','goals','customEx'].forEach(k=>{ if (!Array.isArray(d[k])) d[k]=[]; });
   d.routines.forEach(r=>{ if (r&&!Array.isArray(r.items)) r.items=[]; (r&&r.items||[]).forEach(it=>{ if (it&&!Array.isArray(it.sets)) it.sets=[]; }); });
   d.routines=d.routines.filter(r=>r&&typeof r==='object');
-  d.sessions=d.sessions.filter(x=>x&&typeof x==='object'); d.sessions.forEach(x=>{ x.start=ts(x.start); x.end=ts(x.end); if (!Array.isArray(x.items)) x.items=[];
+  d.sessions=d.sessions.filter(x=>x&&typeof x==='object'); d.sessions.forEach(x=>{ x.start=ts(x.start); x.end=ts(x.end);
+    // 2.0 (ronda 6): un entreno al que le falta la hora de inicio o la de fin (copia vieja o editada) tomaba «NaN min» y «undefined NaN»: se completa con la otra
+    if (!Number.isFinite(x.start)&&Number.isFinite(x.end)) x.start=x.end; else if (!Number.isFinite(x.end)&&Number.isFinite(x.start)) x.end=x.start;
+    if (!Array.isArray(x.items)) x.items=[];
     x.items.forEach(it=>{ if (it&&!Array.isArray(it.sets)) it.sets=[]; (it&&it.sets||[]).forEach(z=>{ if (z){ z.kg=num(z.kg); z.reps=num(z.reps); z.time=num(z.time); } }); }); });
   if (d.nutri&&d.nutri.water&&typeof d.nutri.water==='object') Object.keys(d.nutri.water).forEach(k=>{ const v=+num(d.nutri.water[k]); d.nutri.water[k]=Number.isFinite(v)&&v>0?v:0; });
   if (d.nutri&&d.nutri.waterLog&&typeof d.nutri.waterLog==='object') Object.keys(d.nutri.waterLog).forEach(k=>{ const L=d.nutri.waterLog[k]; d.nutri.waterLog[k]=Array.isArray(L)?L.filter(x=>x&&typeof x==='object').map(x=>Object.assign(x,{ml:+num(x.ml)||0,t:ts(x.t)})):[]; });
   d.measures=d.measures.filter(m=>m&&typeof m==='object'); d.measures.forEach(m=>{ m.date=ts(m.date); Object.keys(m).forEach(k=>{ if (!['id','date','foto','src','nota','note'].includes(k)) m[k]=num(m[k]); }); });
+  // 2.0 (ronda 6): las medidas van de la más vieja a la más nueva; «el peso de ahora» y «la última medida» se toman del final de la lista (una copia unida de dos teléfonos podía dejar la más vieja al final)
+  if (d.measures.length>1&&d.measures.some((m,i)=>i&&(+m.date||0)<(+d.measures[i-1].date||0))) d.measures.sort((x,y)=>(+x.date||0)-(+y.date||0));
   if (d.profile&&typeof d.profile==='object'){ ['weight','height','age'].forEach(k=>{ if (k in d.profile) d.profile[k]=num(d.profile[k]); }); if ('injuries' in d.profile&&!Array.isArray(d.profile.injuries)) d.profile.injuries=[]; }
   return d; }
 function premigList(){ const out=[]; for (let v=1; v<DATA_VER; v++){ try{ const raw=localStorage.getItem(premigKey(v)); if (raw) out.push({v, date:+localStorage.getItem(premigKey(v)+'-fecha')||null, size:raw.length}); }catch(e){} } return out; }
@@ -8521,7 +8526,7 @@ SCREENS.session = p => {
 A.delSession=id=>confirmBox({title:'¿Eliminar entreno?',text:'Se quitará del historial y de tus estadísticas.',danger:true,okText:'Eliminar',ok:()=>{ const quitado=S.sessions.find(s=>s.id===id); S.sessions=S.sessions.filter(s=>s.id!==id); save(); closeLayer(); toastUndo(tx('Entreno eliminado','Workout deleted'),()=>{ if (!quitado||S.sessions.some(s=>s.id===id)) return; S.sessions.push(quitado); S.sessions.sort((x,y)=>(+x.start||0)-(+y.start||0)); }); }});
 
 function histRecords(){
-  const rec=records(); const ids=Object.keys(rec).filter(id=>exExiste(id)||id.startsWith('c_'));
+  const rec=records(); const ids=Object.keys(rec).filter(id=>(exExiste(id)||id.startsWith('c_'))&&(rec[id].kg>0||rec[id].reps>0||rec[id].time>0||rec[id].kgReps>0)); // 2.0 (ronda 6): sin series hechas no hay récord (salía «0 reps»)
   if (!ids.length) return `<div class="empty"><div class="big">🏆</div>Tus récords aparecerán aquí cuando completes entrenos.</div>`;
   ids.sort((a,b)=>(rec[b].date||0)-(rec[a].date||0));
   return `<div class="card" style="padding:4px 14px">${ids.map(id=>{ const e=getEx(id), r=rec[id];
