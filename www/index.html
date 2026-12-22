@@ -6074,6 +6074,8 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
   d.routines=d.routines.filter(r=>r&&typeof r==='object');
   d.sessions=d.sessions.filter(x=>x&&typeof x==='object'); d.sessions.forEach(x=>{ x.start=ts(x.start); x.end=ts(x.end); if (!Array.isArray(x.items)) x.items=[];
     x.items.forEach(it=>{ if (it&&!Array.isArray(it.sets)) it.sets=[]; (it&&it.sets||[]).forEach(z=>{ if (z){ z.kg=num(z.kg); z.reps=num(z.reps); z.time=num(z.time); } }); }); });
+  if (d.nutri&&d.nutri.water&&typeof d.nutri.water==='object') Object.keys(d.nutri.water).forEach(k=>{ const v=+num(d.nutri.water[k]); d.nutri.water[k]=Number.isFinite(v)&&v>0?v:0; });
+  if (d.nutri&&d.nutri.waterLog&&typeof d.nutri.waterLog==='object') Object.keys(d.nutri.waterLog).forEach(k=>{ const L=d.nutri.waterLog[k]; d.nutri.waterLog[k]=Array.isArray(L)?L.filter(x=>x&&typeof x==='object').map(x=>Object.assign(x,{ml:+num(x.ml)||0,t:ts(x.t)})):[]; });
   d.measures=d.measures.filter(m=>m&&typeof m==='object'); d.measures.forEach(m=>{ m.date=ts(m.date); Object.keys(m).forEach(k=>{ if (!['id','date','foto','src','nota','note'].includes(k)) m[k]=num(m[k]); }); });
   if (d.profile&&typeof d.profile==='object'){ ['weight','height','age'].forEach(k=>{ if (k in d.profile) d.profile[k]=num(d.profile[k]); }); if ('injuries' in d.profile&&!Array.isArray(d.profile.injuries)) d.profile.injuries=[]; }
   return d; }
