@@ -6070,13 +6070,18 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
   const num=v=>typeof v==='string'&&v.trim()!==''&&!isNaN(+v.replace(',','.'))?+v.replace(',','.'):v;
   const ts=v=>{ if (typeof v==='number'||v==null) return v; if (typeof v==='string'){ if (/^\d+$/.test(v)) return +v; const t=Date.parse(v); return isNaN(t)?v:t; } return v; };
   ['routines','sessions','measures','goals','customEx'].forEach(k=>{ if (!Array.isArray(d[k])) d[k]=[]; });
-  d.routines.forEach(r=>{ if (r&&!Array.isArray(r.items)) r.items=[]; (r&&r.items||[]).forEach(it=>{ if (it&&!Array.isArray(it.sets)) it.sets=[]; }); });
   d.routines=d.routines.filter(r=>r&&typeof r==='object');
+  // 2.0 (ronda 11): una rutina con un ejercicio o una serie nulos (copia dañada, editada a mano o unida) tumbaba la lista de Rutinas con un TypeError: se quitan los huecos;
+  // y dos rutinas con el mismo id (copia unida de dos teléfonos) se quedaban peleando por abrir, editar o borrar: la segunda recibe un id nuevo y no se pierde nada
+  const rid=new Set();
+  d.routines.forEach((r,i)=>{ r.items=(Array.isArray(r.items)?r.items:[]).filter(it=>it&&typeof it==='object'); r.items.forEach(it=>{ it.sets=(Array.isArray(it.sets)?it.sets:[]).filter(z=>z&&typeof z==='object'); });
+    if (r.id==null||r.id===''||rid.has(r.id)) r.id=String(r.id==null||r.id===''?'r':r.id)+'-'+(i+1).toString(36)+Math.random().toString(36).slice(2,5); rid.add(r.id); });
   d.sessions=d.sessions.filter(x=>x&&typeof x==='object'); d.sessions.forEach(x=>{ x.start=ts(x.start); x.end=ts(x.end);
     // 2.0 (ronda 6): un entreno al que le falta la hora de inicio o la de fin (copia vieja o editada) tomaba «NaN min» y «undefined NaN»: se completa con la otra
     if (!Number.isFinite(x.start)&&Number.isFinite(x.end)) x.start=x.end; else if (!Number.isFinite(x.end)&&Number.isFinite(x.start)) x.end=x.start;
     if (!Array.isArray(x.items)) x.items=[];
-    x.items.forEach(it=>{ if (it&&!Array.isArray(it.sets)) it.sets=[]; (it&&it.sets||[]).forEach(z=>{ if (z){ z.kg=num(z.kg); z.reps=num(z.reps); z.time=num(z.time); } }); }); });
+    x.items=x.items.filter(it=>it&&typeof it==='object');
+    x.items.forEach(it=>{ it.sets=(Array.isArray(it.sets)?it.sets:[]).filter(z=>z&&typeof z==='object'); it.sets.forEach(z=>{ z.kg=num(z.kg); z.reps=num(z.reps); z.time=num(z.time); }); }); });
   if (d.nutri&&d.nutri.water&&typeof d.nutri.water==='object') Object.keys(d.nutri.water).forEach(k=>{ const v=+num(d.nutri.water[k]); d.nutri.water[k]=Number.isFinite(v)&&v>0?v:0; });
   if (d.nutri&&d.nutri.waterLog&&typeof d.nutri.waterLog==='object') Object.keys(d.nutri.waterLog).forEach(k=>{ const L=d.nutri.waterLog[k]; d.nutri.waterLog[k]=Array.isArray(L)?L.filter(x=>x&&typeof x==='object').map(x=>Object.assign(x,{ml:+num(x.ml)||0,t:ts(x.t)})):[]; });
   d.measures=d.measures.filter(m=>m&&typeof m==='object'); d.measures.forEach(m=>{ m.date=ts(m.date); Object.keys(m).forEach(k=>{ if (!['id','date','foto','src','nota','note'].includes(k)) m[k]=num(m[k]); }); });
