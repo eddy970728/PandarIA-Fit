@@ -6088,6 +6088,8 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
   if (d.nutri&&typeof d.nutri==='object'){ const N=d.nutri;
     ['waterExtra','waterGoalDia'].forEach(k=>{ if (!(k in N)) return; const o=N[k]; if (!o||typeof o!=='object'||Array.isArray(o)){ delete N[k]; return; } Object.keys(o).forEach(x=>{ const v=+num(o[x]); if (Number.isFinite(v)&&v>0) o[x]=v; else delete o[x]; }); });
     if ('vasos' in N){ const L=(Array.isArray(N.vasos)?N.vasos:[]).filter(v=>v&&typeof v==='object').map(v=>Object.assign(v,{n:String(v.n==null?'':v.n),ml:+num(v.ml)})).filter(v=>v.ml>=20&&v.ml<=3000); if (L.length) N.vasos=L; else delete N.vasos; } }
+  if (d.nutri&&d.nutri.fast&&typeof d.nutri.fast==='object') sanearAyuno(d.nutri.fast);
+
   // 2.0 (ronda 12): el diario de comidas de una copia dañada, editada a mano o unida de dos teléfonos (un día que no es lista, una comida nula, un número como texto, un id repetido)
   // hacía que dayTotals lanzara un TypeError y Nutrición se quedara sin pintar: se quitan los huecos, los números pasan a número y la entrada repetida recibe un id nuevo (no se pierde ninguna)
   if (d.nutri&&typeof d.nutri==='object'){ const N=d.nutri, vistos=new Set();
@@ -9425,11 +9427,24 @@ function balanceBanner(){
 const FAST_PLANS={libre:{n:'Libre',h:null,d:'Empiezas y terminas cuando quieras.'},'12:12':{n:'12:12',h:12,d:'Ideal para empezar.'},'14:10':{n:'14:10',h:14,d:'Paso siguiente, fácil de sostener.'},
   '16:8':{n:'16:8',h:16,d:'El más popular.'},'18:6':{n:'18:6',h:18,d:'Para quien ya tiene experiencia.'},'20:4':{n:'20:4',h:20,d:'Exigente; no recomendado para empezar.'},'23:1':{n:'23:1',h:23,d:'Una sola comida al día. Muy exigente.'},'5:2':{n:'5:2',h:null,d:'5 días normales y 2 días de 500–600 kcal.'}};
 const NGOALS={bajar:'Bajar grasa',mantener:'Mantener',ganar:'Ganar músculo'};
+// 2.0 (ronda 14): el ayuno de una copia dañada o editada a mano: horas como texto («Invalid Date»), vacías o al revés (duraciones negativas),
+// «cómo te sentiste» fuera de rango («undefined»), horario fijo sin hora y motivos que no son lista (Ayuno sin pintar)
+function sanearAyuno(f){
+  const num=v=>{ if (typeof v!=='string') return v; const t=v.trim(); if (/^\d+(\.\d+)?$/.test(t)) return +t; const d=Date.parse(t); return isNaN(d)?NaN:d; };
+  const hora=v=>Number.isFinite(v)&&v>0, meta=o=>{ if (o.goalH==null) return; const g=+o.goalH; o.goalH=g>0?g:null; };
+  f.history=(Array.isArray(f.history)?f.history:[]).filter(x=>{ if (!x||typeof x!=='object') return false; x.start=num(x.start); x.end=num(x.end); if (!hora(x.start)||!hora(x.end)||x.end<=x.start) return false; meta(x);
+    if (x.s!=null){ if (typeof x.s!=='object') delete x.s; else Object.keys(x.s).forEach(k=>{ const v=+x.s[k]; if (v===1||v===2||v===3) x.s[k]=v; else delete x.s[k]; }); } return true; });
+  if (f.plan===undefined) f.plan='14:10';
+  const a=f.active; if (a&&typeof a==='object'){ a.start=num(a.start); if (!hora(a.start)) f.active=null; else meta(a); } else f.active=null;
+  if (!Array.isArray(f.days52)) f.days52=[1,4];
+  if (f.motivos!=null&&!Array.isArray(f.motivos)) delete f.motivos;
+  if (f.horario!=null&&(typeof f.horario!=='object'||!/^([01]?\d|2[0-3]):[0-5]\d$/.test(f.horario.hora))) delete f.horario;
+  return f; }
 function nut(){ S.nutri=S.nutri||{goal:'mantener',water:{},fast:{plan:'14:10',active:null,history:[],screened:false,blocked:false,days52:[1,4]}};
   // 1.13 (auditoría): una copia vieja o tocada a mano puede traer «nutri» sin el ayuno o sin el agua: se completa lo que falte
   const n=S.nutri; if (!n.water||typeof n.water!=='object') n.water={};
   if (!n.fast||typeof n.fast!=='object') n.fast={plan:'14:10',active:null,history:[],screened:false,blocked:false,days52:[1,4]};
-  else { if (!Array.isArray(n.fast.history)) n.fast.history=[]; n.fast.history=n.fast.history.filter(x=>x&&typeof x==='object'&&isFinite(x.start)&&isFinite(x.end)); /* 1.15: sin huecos en el historial de ayunos */ if (n.fast.plan===undefined) n.fast.plan='14:10'; if (n.fast.active===undefined||(n.fast.active&&(typeof n.fast.active!=='object'||!isFinite(n.fast.active.start)))) n.fast.active=null; /* 2.0 (ronda 12): un ayuno en curso sin hora de inicio válida (copia dañada) tumbaba Ayuno con «NaN h» */ if (!Array.isArray(n.fast.days52)) n.fast.days52=[1,4]; }
+  else sanearAyuno(n.fast);
   return n; }
 const dayKey = ts => { const d=new Date(ts||Date.now()); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 // 1.13 (auditoría): «hace n días» por fecha y no restando milisegundos: con el cambio de hora, cerca de medianoche, faltaba o se repetía un día
@@ -10890,7 +10905,7 @@ function fastCard(enNut){
   }
   const a=f.active;
   if (a){
-    const el=(Date.now()-a.start)/3600000, goal=a.goalH; const pct=goal?Math.min(100,el/goal*100):Math.min(100,el/16*100);
+    const el=Math.max(0,(Date.now()-a.start)/3600000), goal=a.goalH; const pct=goal?Math.min(100,el/goal*100):Math.min(100,el/16*100);
     const reached=goal && el>=goal;
     h+=`<div class="card" style="text-align:center"><div class="xs mut b" style="letter-spacing:1px">${reached?'META ALCANZADA':'AYUNANDO'}</div>
       <div class="fring" style="--p:${pct.toFixed(1)};--c:${reached?'var(--ok)':'var(--ayu)'}"><div><div class="tick-fast" data-long="1" style="font-size:30px;font-weight:900;font-variant-numeric:tabular-nums">${fmtHMl(el)}</div><div class="xs mut">${goal?`de ${goal} h · ${plan.n}`:'ayuno libre'}</div></div></div>
@@ -11053,7 +11068,7 @@ function fastReanudarHtml(){ const d=nut().fast.deshacer; if (!d || Date.now()-d
   return `<div class="row" style="gap:6px;justify-content:center;margin:0 auto 12px"><button class="link sm" data-a="fastReanudar">${I('refresh',14)} ${tx(`¿Lo terminaste sin querer? Reanudar el ayuno de las ${hhmm(d.a.start)}`,`Ended it by mistake? Resume the fast from ${hhmm(d.a.start)}`,{pt:`Terminou sem querer? Retomar o jejum das ${hhmm(d.a.start)}`})}</button><button class="ibtn" style="width:30px;height:30px" data-a="fastReanudarNo" aria-label="${tx('Quitar','Dismiss')}">${I('close',14)}</button></div>`; }
 A.fastReanudarNo=()=>{ delete nut().fast.deshacer; save(); render.keep=true; render(); };
 A.fastUnwell=()=>confirmBox({title:tx('Escucha a tu cuerpo','Listen to your body'),text:tx('Si sientes mareo, debilidad, dolor de cabeza fuerte o malestar, lo recomendable es <b>terminar el ayuno ahora</b> y comer algo con hidratos y proteína. Si los síntomas son intensos o no pasan, busca atención médica.','If you feel dizzy, weak, have a strong headache or feel unwell, the best thing is to <b>end the fast now</b> and eat something with carbs and protein. If the symptoms are intense or do not go away, seek medical care.'),okText:tx('Terminar ayuno y comer','End fast and eat'),ok:()=>A.fastEndNow(),noText:tx('Ya me siento mejor','I feel better now')});
-function fastTick(){ const f=S&&S.nutri&&S.nutri.fast&&S.nutri.fast.active; if(!f) return; const el=document.querySelectorAll('.tick-fast'); if(!el.length) return; const hh=(Date.now()-f.start)/3600000; el.forEach(e=>e.textContent=e.dataset.long?fmtHMl(hh):fmtHM(hh)); }
+function fastTick(){ const f=S&&S.nutri&&S.nutri.fast&&S.nutri.fast.active; if(!f) return; const el=document.querySelectorAll('.tick-fast'); if(!el.length) return; const hh=Math.max(0,(Date.now()-f.start)/3600000); el.forEach(e=>e.textContent=e.dataset.long?fmtHMl(hh):fmtHM(hh)); }
 setInterval(fastTick,10000);
 
 /* ---------- 1.5 · Ayuno completo ----------

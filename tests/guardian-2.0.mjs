@@ -13,6 +13,8 @@ const PERMITIDOS = {
   quitadas: 'arreglo 1 (ronda 24): «Deshacer» de una fecha del ciclo (variable local)',
   nube: 'arreglo 5 (ronda 7): importar no cambia la cuenta de Drive (variable local)',
   nuevoId: 'arreglo 9 (ronda 12): diario de comidas dañado o unido (función local)',
+  sanearAyuno: 'arreglo 9 (ronda 14): Ayuno con una copia dañada o editada a mano',
+  hora: 'arreglo 9 (ronda 14): comprobación local dentro de sanearAyuno',
   datosParaExportar: 'arreglo 5 (ronda 7): el archivo exportado no lleva la cuenta de Google',
 };
 
