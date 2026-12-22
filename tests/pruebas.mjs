@@ -705,7 +705,7 @@ if (fs.existsSync(COPIA07)) {
     A.wCalor(); out.a5calor=waterGoal()===g0+500; A.wCalor(); out.a5calorOff=waterGoal()===g0;
     LAYERS.push({t:'aguaStats',p:{y:new Date().getFullYear(),m:new Date().getMonth()}}); renderLayers(); out.a5stats=/Media 7 días/.test(document.querySelector('.layer:last-child').textContent); LAYERS.length=0; renderLayers();
     return JSON.stringify(out); })()`));
-  comprobar('Consulta a PandarIA (1.9.7): 80 preguntas o más en las 12 secciones, todas responden con sus datos y su regla', r.consulta.preguntas >= 80 && r.consulta.secciones === 12 && !r.consulta.malos.length, JSON.stringify(r.consulta));
+  comprobar('Consulta a PandarIA (1.9.7; 2.0: 13 secciones con «Recetas y despensa»): 80 preguntas o más, todas responden con sus datos y su regla', r.consulta.preguntas >= 80 && r.consulta.secciones === 13 && !r.consulta.malos.length, JSON.stringify(r.consulta));
   comprobar('Consulta: ve el estancamiento del press de banca y calcula la proteína (2 g/kg al bajar… 1,6 al mantener: 128 g)', /no sube desde hace/.test(r.estanco) && /128 g/.test(r.proteina), JSON.stringify([r.estanco, r.proteina]));
   comprobar('Consulta: el buscador encuentra «creatina»', r.buscar === 'creatina', r.buscar);
   comprobar('Consulta: con Premium el informe completo; gratis solo la respuesta corta con candado', r.premCompleto && r.gratis);

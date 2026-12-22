@@ -155,10 +155,39 @@ console.log(`Cálculo de recetas (mediana en el simulador): ${ms} ms · carga de
 // ---------- 6. Sin internet ----------
 { process.env.PF_SIN_DATOS = '1'; const a2 = await abrirApp({ t0: T0 });
   a2.ev(`closeAllLayers(); S.settings.onboarded=true; A.tab('nutricion'); NSEG='comida'; A.nsub('recetas');`); for (let i = 0; i < 10; i++) { await espera(20); a2.avanzar(200); }
+  // los consejos de los libros también avisan sin datos, sin pedirlos una y otra vez
+  a2.ev(`A.openConsejos();`); for (let i = 0; i < 6; i++) { await espera(20); a2.avanzar(200); }
+  ok(/No se pudieron abrir los consejos/.test(a2.ev('$("#layers .layer:last-child").textContent')) && a2.ev('CS_ERR') === 1, `sin datos: los consejos no avisan o se piden de nuevo (${a2.ev('CS_ERR')})`);
+  a2.ev(`closeAllLayers();`);
   delete process.env.PF_SIN_DATOS;
   ok(!a2.ev('!!RD') && /No se pudieron abrir las recetas|Preparando las recetas/.test(a2.ev('$("#view").textContent')), 'sin datos: no muestra el aviso');
   a2.ev(`A.nsub('hoy');`); a2.avanzar(300); ok(a2.ev('$("#view").textContent').length > 200, 'sin datos: Hoy no se pinta');
   ok(!a2.errores.length, 'sin datos: errores ' + a2.errores.slice(0, 3).join(' | ')); }
+
+// ---------- 7. Biblioteca: consejos de los libros fuente y dietas religiosas ----------
+ev(`closeAllLayers(); A.openCiencia(); A.kbArea('alimentacion');`); avanzar(300);
+ok(ev(`!!document.querySelector('#layers .layer:last-child [data-a="openConsejos"]')`), 'la biblioteca no enlaza los consejos de los libros');
+ok(ev(`!!KB['alim.religiosas'] && /kosher/.test(KB_EN_T['alim.religiosas']||'')`), 'falta la regla de dietas religiosas o su inglés');
+ev(`closeAllLayers(); A.openConsejos();`); for (let i = 0; i < 40 && !ev('!!CS'); i++) { await espera(20); avanzar(100); }
+ok(ev('!!CS') && ev('CS.c.length') === 284 && ev('CS.c.filter(x=>x.nota).length') === 59, `consejos incompletos: ${ev('CS&&CS.c.length')}`);
+ok(ev(`CS.c.every(x=>x.t.length===3&&x.t.every(t=>t&&t.length>8)&&(!x.nota||x.nota.every(t=>t&&t.length>8))&&CS.fuentes[x.f])`), 'un consejo sin traducir o sin fuente');
+ok(ev(`CS.c.every(x=>CS_TIPOS.includes(x.tipo)&&x.paises.length)`), 'un consejo con un tipo desconocido o sin país');
+const capa = () => ev('$("#layers .layer:last-child").textContent');
+ok(/Matiz de PandarIA/.test(capa()) && /Fuente:/.test(capa()) && ev(`document.querySelectorAll('#cslista .card').length`) === 30, 'la lista de consejos no se pinta bien');
+ev(`A.csMas();`); ok(ev(`document.querySelectorAll('#cslista .card').length`) === 70, '«Ver más consejos» no suma');
+ev(`A.csTipo('higiene');`); avanzar(200); const nh = ev(`CS.c.filter(x=>x.tipo==='higiene').length`);
+ok(ev(`document.querySelectorAll('#cslista .card').length`) === Math.min(30, nh), 'el filtro por tipo no funciona');
+ev(`A.csTipo('all'); A.csPais('VE');`); avanzar(200); ok(new RegExp(`${ev(`CS.c.filter(x=>x.paises.includes('VE')).length`)} consejos`).test(capa()), 'el filtro por país no funciona');
+ev(`A.csPais('all'); const el=document.querySelector('#layers .layer:last-child input[data-in="csQ"]'); el.value='quinoa'; IN.csQ(el);`); await espera(200); avanzar(200);
+ok(ev(`document.querySelectorAll('#cslista .card').length`) >= 1 && /quinoa/i.test(ev('$("#cslista").textContent')), 'la búsqueda de consejos no encuentra «quinoa»');
+for (const [l, rx] of [['en', /PandarIA’s note/], ['pt', /Observação do PandarIA/]]) {
+  ev(`closeAllLayers(); S.settings.lang='${l}'; applyLang&&applyLang(); A.openConsejos();`); avanzar(300);
+  const t = capa(); ok(rx.test(t) && t.includes(ev(`CS.c[0].t[${l === 'en' ? 1 : 2}]`)), `los consejos no salen en ${l}`);
+}
+ev(`closeAllLayers(); S.settings.lang='es'; applyLang&&applyLang();`);
+// la pestaña Recetas también lleva a los consejos
+ev(`A.tab('nutricion'); NSEG='comida'; RDV.q=''; A.nsub('recetas');`); avanzar(300);
+ok(ev(`!!document.querySelector('#view [data-a="openConsejos"]')`), 'Recetas no enlaza los consejos de cocina');
 
 ok(!errores.length, 'errores de la app: ' + errores.slice(0, 5).join(' | '));
 if (MAL.length) { MAL.forEach(m => console.log('MAL ' + m)); process.exit(1); }

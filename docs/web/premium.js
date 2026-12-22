@@ -381,7 +381,7 @@
   const _start = A.startWorkout;
   A.startWorkout = rid => { if (!locked()) return _start(rid); const c = S.settings.checkin; S.settings.checkin = false; try{ return _start(rid); } finally { S.settings.checkin = c; } };
   const _rb = reportBanner; reportBanner = function(){ return locked() ? '' : _rb.call(this); };
-  const _bb = balanceBanner; balanceBanner = function(){ return locked() ? '' : _bb.call(this); };
+  // 2.0 (Batería 4): ya no hay aviso de desequilibrio (balanceBanner): el equilibrio queda como dato en el informe semanal
 
   // Explorar: niveles Medio y Difícil, y secciones especiales
   const PREM_SECTIONS = ['fuerza','kettlebell','running','boxeo'];

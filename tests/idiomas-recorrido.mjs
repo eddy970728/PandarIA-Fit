@@ -98,6 +98,12 @@ for (const lang of ['es', 'en', 'pt']){
   EXTRA.push(['ds-oferta', pre + ` window.isPremium=()=>false; rdS().ofertaDia=null; rdOferta('gratisUsada'); window.isPremium=()=>true`, 'modal']);
   EXTRA.push(['hoy-resumen', pre + ` NSUB='hoy'; render()`, 'view']);
   EXTRA.push(['comida-receta', pre + ` NSUB='hoy'; render(); A.mealWin('cena')`, 'modal']);
+  // 2.0 (Batería 4 · entrega 4): biblioteca «Alimentación y recetas» y consejos de los libros fuente
+  w.eval(`csCargar()`); for (let i = 0; i < 20 && !w.eval('!!CS'); i++) await espera(10);
+  EXTRA.push(['biblio-alim', `A.openCiencia(); A.kbArea('alimentacion')`, 'layer']);
+  EXTRA.push(['kb-religiosas', `A.kbOpen('alim.religiosas')`, 'modal']);
+  EXTRA.push(['consejos', `A.openConsejos()`, 'layer']);
+  EXTRA.push(['consejos-higiene', `A.openConsejos(); A.csTipo('salud'); A.csPais('VE')`, 'layer']);
   EXTRA.push(['ideas-prot', pre + ` document.body.dataset.x=JSON.stringify(rdIdeasProt({falta:40}).map(x=>x.label+' '+(x.desc||'')))`, 'none']);
   for (const [k, code, donde] of EXTRA){
     const n0 = errs.length; SITIO = `extra:${k}`;
