@@ -149,8 +149,9 @@ ok('#49 «Reto sin pesas» sin ejercicio con banco', /\{n:'Reto sin pesas',l:3,g
 // --- #39 porciones
 ok('#39 porciones engañosas corregidas', /1 entera:1660/.test(html) && !/1 taza:528/.test(html) && !/1 porción:653/.test(html) && !/1 porción:510/.test(html) && /1 entera:863/.test(html));
 // --- #36 Sierra
-{ const w = await app({lang: 'en'}); const r = JSON.parse(w.eval(`JSON.stringify({pez:trS('Sierra'), ej:trS(getEx('pil_sierra').n)})`));
-  ok('#36 «Sierra» el pescado y «La sierra» de Pilates se traducen bien', r.pez === 'Spanish mackerel' && r.ej === 'Saw', JSON.stringify(r)); }
+// Desde la Batería 4 el pescado se llama «Sierra cocida»; las entradas viejas del diario con «Sierra» pasan por dNom.
+{ const w = await app({lang: 'en'}); const r = JSON.parse(w.eval(`JSON.stringify({pez:trS(ALIM['15060'].n), viejo:trS(dNom({fid:'15060', n:'Sierra'})), ej:trS(getEx('pil_sierra').n)})`));
+  ok('#36 «Sierra» el pescado y «La sierra» de Pilates se traducen bien', r.pez === 'Spanish mackerel, cooked' && r.viejo === 'Spanish mackerel, cooked' && r.ej === 'Saw', JSON.stringify(r)); }
 // --- #74 temporada terminada
 ok('#74 texto de la pantalla de desbloqueo con la temporada terminada', /mpTerminada\(\)\?tx\('Esta temporada ya terminó/.test(html));
 
