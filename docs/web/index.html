@@ -6533,6 +6533,63 @@ window.datosCompletosJSON=datosCompletosJSON; window.fotosListo=fotosListo;
 // 2.0 (ronda 7): el archivo que se exporta o se copia a mano no lleva la cuenta de Google (correo, nombre, id): se manda por mensaje o se guarda en cualquier sitio
 function datosParaExportar(){ try{ const d=JSON.parse(datosCompletosJSON()); if (d&&d.settings) delete d.settings.cloud; return JSON.stringify(d); }catch(e){ return datosCompletosJSON(); } }
 let S;
+/* ---------- 2.0 · Batería 5 (entrega 1): guardado en archivos ----------
+   Plan: documentos/proyecto/2.0-bateria5-plan-tecnico.md (repo privado). Regla de oro (Eddy, 22 dic): el guardado no puede
+   fallar. El almacenamiento de siempre (localStorage) se sigue escribiendo igual; los archivos son una capa más.
+   Aquí, las piezas puras: partir los datos en archivos, volver a unirlos y comprobarlos. unir(partir(S)) da exactamente S. */
+const ALM_VER=1;
+// Huella rápida de un texto (FNV-1a de 32 bits): solo para notar un archivo dañado o escrito a medias
+function almSuma(t){ let h=0x811c9dc5; t=String(t); for (let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return ('0000000'+h.toString(16)).slice(-8)+':'+t.length; }
+// Igualdad de datos sin depender del orden de las claves (lo que importa es el contenido)
+function almIgual(a,b){ if (a===b) return true; if (typeof a!==typeof b || a===null || b===null || typeof a!=='object') return Number.isNaN(a)&&Number.isNaN(b);
+  if (Array.isArray(a)!==Array.isArray(b)) return false;
+  if (Array.isArray(a)){ if (a.length!==b.length) return false; for (let i=0;i<a.length;i++) if (!almIgual(a[i],b[i])) return false; return true; }
+  const ka=Object.keys(a).filter(k=>a[k]!==undefined), kb=Object.keys(b).filter(k=>b[k]!==undefined); if (ka.length!==kb.length) return false;
+  for (const k of ka){ if (!Object.prototype.hasOwnProperty.call(b,k) || !almIgual(a[k],b[k])) return false; } return true; }
+const almAnio=t=>{ const n=+t; if (!Number.isFinite(n)||n<=0) return 'sin'; const y=new Date(n).getFullYear(); return y>=1990&&y<=2200?String(y):'sin'; };
+const almAnioK=k=>/^\d{4}-\d{2}-\d{2}/.test(String(k))?String(k).slice(0,4):'sin';
+// Parte los datos (ya como objeto JSON puro, p. ej. JSON.parse(datosJSON())) en archivos: núcleo, entrenos y nutrición por
+// año, cuerpo y Mi PandarIA. Todo lo que no se conoce se queda en el núcleo: una versión futura con campos nuevos no pierde nada.
+function almPartir(D){
+  const P={}, nuc=Object.assign({},D), meta={ver:ALM_VER};
+  // entrenos por año, con su posición original (así el orden vuelve exacto)
+  if (Array.isArray(D.sessions)){ meta.ses=D.sessions.length; D.sessions.forEach((s,i)=>{ const y=almAnio(s&&(s.end||s.start)), f='entrenos-'+y+'.json'; (P[f]=P[f]||{i:[],d:[]}); P[f].i.push(i); P[f].d.push(s); }); delete nuc.sessions; }
+  if (Array.isArray(D.measures)){ P['cuerpo.json']={d:D.measures}; delete nuc.measures; }
+  if (D.mp!==undefined){ P['mipandaria.json']={mp:D.mp}; delete nuc.mp; }
+  // nutrición: los días (diario, agua y su registro) y los ayunos por año; el resto de la nutrición, en su base
+  if (D.nutri && typeof D.nutri==='object' && !Array.isArray(D.nutri)){
+    const n=Object.assign({},D.nutri), base={};
+    for (const c of ['diario','water','waterLog']){ const o=n[c]; if (o&&typeof o==='object'&&!Array.isArray(o)){ base[c]=1; Object.keys(o).forEach(k=>{ const f='nutricion-'+almAnioK(k)+'.json'; P[f]=P[f]||{}; (P[f][c]=P[f][c]||{})[k]=o[k]; }); delete n[c]; } }
+    if (n.fast&&typeof n.fast==='object'&&Array.isArray(n.fast.history)){ const fa=Object.assign({},n.fast); base.ayunos=fa.history.length;
+      fa.history.forEach((x,i)=>{ const f='nutricion-'+almAnio(x&&x.start)+'.json'; P[f]=P[f]||{}; (P[f].ay=P[f].ay||{i:[],d:[]}); P[f].ay.i.push(i); P[f].ay.d.push(x); }); delete fa.history; n.fast=fa; }
+    P['nutricion-base.json']={n, base}; delete nuc.nutri; }
+  P['nucleo.json']={meta, d:nuc};
+  return P; }
+function almUnir(P){
+  const N=P['nucleo.json']; if (!N||!N.d||!N.meta) throw new Error('falta el núcleo');
+  const D=Object.assign({},N.d), files=Object.keys(P);
+  if (N.meta.ses!=null){ const ses=new Array(N.meta.ses); let n=0;
+    files.filter(f=>/^entrenos-/.test(f)).forEach(f=>{ const x=P[f]; x.i.forEach((i,j)=>{ ses[i]=x.d[j]; n++; }); });
+    if (n!==N.meta.ses) throw new Error('faltan entrenos'); D.sessions=ses; }
+  if (P['cuerpo.json']) D.measures=P['cuerpo.json'].d;
+  if (P['mipandaria.json']) D.mp=P['mipandaria.json'].mp;
+  const B=P['nutricion-base.json'];
+  if (B){ const n=Object.assign({},B.n);
+    for (const c of ['diario','water','waterLog']) if (B.base[c]) n[c]={};
+    let hist=null; if (B.base.ayunos!=null){ hist=new Array(B.base.ayunos); n.fast=Object.assign({},n.fast); }
+    let na=0; files.filter(f=>/^nutricion-(\d{4}|sin)\.json$/.test(f)).sort().forEach(f=>{ const x=P[f];
+      for (const c of ['diario','water','waterLog']) if (x[c]) Object.assign(n[c],x[c]);
+      if (x.ay&&hist) x.ay.i.forEach((i,j)=>{ hist[i]=x.ay.d[j]; na++; }); });
+    if (hist){ if (na!==B.base.ayunos) throw new Error('faltan ayunos'); n.fast.history=hist; }
+    D.nutri=n; }
+  return D; }
+// Textos de cada archivo y el índice con la huella de cada uno
+function almTextos(D,gen){ const P=almPartir(D), T={}, ind={ver:ALM_VER, gen:gen||0, t:Date.now(), f:{}};
+  Object.keys(P).sort().forEach(f=>{ T[f]=JSON.stringify(P[f]); ind.f[f]=almSuma(T[f]); }); return {T, ind}; }
+// De los textos leídos (y el índice) a los datos; si falta algo o una huella no cuadra, error (no se usan datos a medias)
+function almLeerTextos(T,ind){ if (!ind||!ind.f) throw new Error('sin índice'); const P={};
+  for (const f of Object.keys(ind.f)){ const t=T[f]; if (typeof t!=='string') throw new Error('falta '+f); if (almSuma(t)!==ind.f[f]) throw new Error('huella distinta en '+f); P[f]=JSON.parse(t); }
+  return almUnir(P); }
 function load(){
   let migrated=false;
   try { const raw=localStorage.getItem(KEY); if (raw){ const d=JSON.parse(raw); migrated=migrateData(d, raw); S=Object.assign(DEF(), d); } else { S=DEF(); unidadesIniciales(); idiomaInicial(); } }
