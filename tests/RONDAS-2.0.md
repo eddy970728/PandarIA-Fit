@@ -237,3 +237,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL (arreglado, solo con copia dañada o editada a mano; 2.0 nada más): un `nutri.waterLog` o `nutri.water` que no son un objeto (texto, número o lista) rompía con TypeError (`forEach is not a function`) el recuento de mascotas / Bao el Pionero, Ajustes y al sumar agua (Android e iPhone). Ahora `sanearDatos` descarta ese dato si no es un objeto.
 - Test nuevo: `tests/agua-datos-23.mjs` (23 casos × gratis/Premium × es/en/pt × 6 pantallas, incluida la ventanita de mascotas; 14 fallos por plataforma sin el arreglo, 0 con él; enganchado en `pruebas.mjs`).
 - Siguiente ronda: Ayuno.
+
+## Ronda 31 · 22 dic 12:10 UTC (09:10 Montevideo) · Ayuno
+- Cola de GitHub: 3 tandas de auditoría en cola y la subida de TestFlight en marcha desde las 10:39 UTC; no se lanza otra tanda ni otra subida.
+- Pasan `ayuno-20`, `ayuno-23` y `ayuno-datos-20`.
+- Prueba nueva `tests/ayuno-24.mjs`: 60 ayunos en 90 días, etapas con el ayuno a 0,2 · 3 · 9 · 13 · 17 · 19 · 25 · 40 · 100 h, «Tus ayunos» (ayunos de 30 días = historial, tope de 60 filas) en es/en/pt y 3 plataformas (110 comprobaciones por plataforma): sin NaN/undefined, sin «…» ni español en en/pt. SIN ERRORES REALES. (Dos falsos positivos de mi propia prueba corregidos: jsdom no tiene `innerText` y «Etapas» es también portugués.)
+- Siguiente ronda: Historial.
