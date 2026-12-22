@@ -26,8 +26,8 @@ const DIAS = +process.argv[2] || 730, REAB = +process.env.REAB || 45;
 const [DESDE, HASTA] = (process.argv[3] || '0-127').split('-').map(Number);
 const LISTA = process.env.LISTA ? process.env.LISTA.split(',').map(Number) : null; // p. ej. LISTA=1,5,9: solo esas personas
 const T0 = process.env.INICIO ? Date.parse(process.env.INICIO + "T07:00:00Z") : Date.UTC(2026, 2, 2, 7, 0, 0), H = 3600000, D = 24 * H;
-// 2.0 (Batería 4): «peixe gordo», «tripa gorda»… son cocina (consejos y pasos de las recetas), no hablan del cuerpo de nadie
-const COMIDA_GORDA = /\b(peixes? gordos?|tripa gorda|n[aã]o muito gorda|muy gorda la carne|gordo: atum)/gi;
+// 2.0 (Batería 4): «peixe gordo», «tripa gorda», «pimienta gorda» (Q521, semilla 2)… son cocina (consejos y pasos de las recetas), no hablan del cuerpo de nadie
+const COMIDA_GORDA = /\b(peixes? gordos?|tripa gorda|n[aã]o muito gorda|muy gorda la carne|gordo: atum|pimienta gorda|sal gorda|leite (?:meio-)?gordo|meio-gordo)/gi;
 const CULPA = /\bvago\b|\bfloj[oa]\b|fracas|deber[ií]as avergonz|sin excusas|no tienes excusa|\bgord[oa]\b|\blazy\b|you failed|no excuses|\bpregui[cç]os/i;
 const BLOQ = /^(wipeData|cloud|exportFile|exportCSV|exportCopy|importData|importCode|updDownload|kbUrl|obGoogle|ciGoogle|alScan|mPhoto|retoCompartir|shareSession|shareRoutine|copyCode|openPremium|pfRegalo|buy|restore|setLang|ciLogin|mpLogin|logout)/;
 const LES = ['rodilla', 'lumbar', 'hombro', 'muneca', 'tobillo', 'codo', 'cadera', 'cuello'];
