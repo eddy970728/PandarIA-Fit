@@ -6243,18 +6243,22 @@ function load(){
   loadExercises(S.customEx);
   try{ animRedo(); }catch(e){}
   fotosPrep(); fotosCargar();
+  try{ regMarcar(); }catch(e){}   // 1.15.1: lo que ya estaba queda sin tReg («no consta»)
   if (migrated) save(true);
 }
 let saveT=null;
 // 1.15.1 · base para el cierre de la Temporada 1 (25 ene): cada dato nuevo guarda cuándo se registró de verdad (tReg) y la app
-// recuerda el momento más reciente que vio (tVisto), para notar si la hora del teléfono vuelve atrás. Lo que ya estaba al
-// llegar la 1.15.1 queda con tReg:0 («no consta»). No cambia nada de lo que se ve.
-function regMarcar(){ if (!S||!S.settings) return; const st=S.settings, ahora=Date.now();
-  st.tVisto=Math.max(+st.tVisto||0,ahora); const prim=!st.regDesde; if (prim) st.regDesde=ahora; const t=prim?0:st.tVisto;
-  const m=x=>{ if (x&&typeof x==='object'&&!Array.isArray(x)&&!('tReg' in x)) x.tReg=t; };
-  (S.sessions||[]).forEach(m); (S.measures||[]).forEach(m);
-  const n=S.nutri; if (n&&typeof n==='object'){ [n.diario,n.waterLog].forEach(o=>{ if (o&&typeof o==='object') Object.keys(o).forEach(k=>{ if (Array.isArray(o[k])) o[k].forEach(m); }); }); if (n.fast&&Array.isArray(n.fast.history)) n.fast.history.forEach(m); } }
-
+// recuerda el momento más reciente que vio (tVisto), para notar si la hora del teléfono vuelve atrás (lo nuevo se marca entonces
+// con ese momento). Lo que ya estaba al abrir (o al importar una copia) no se toca: sin tReg quiere decir «no consta».
+// No cambia nada de lo que se ve.
+let REG_S=null, REG_VIEJOS=new WeakSet();
+function regRecorrer(fn){ const ok=x=>x&&typeof x==='object'&&!Array.isArray(x), v=x=>{ if (ok(x)) fn(x); };
+  (S.sessions||[]).forEach(v); (S.measures||[]).forEach(v);
+  const n=S.nutri; if (ok(n)){ [n.diario,n.waterLog].forEach(o=>{ if (ok(o)) Object.keys(o).forEach(k=>{ if (Array.isArray(o[k])) o[k].forEach(v); }); }); if (ok(n.fast)&&Array.isArray(n.fast.history)) n.fast.history.forEach(v); } }
+function regMarcar(){ if (!S||!S.settings) return; const st=S.settings;
+  st.tVisto=Math.max(+st.tVisto||0,Date.now()); if (!st.regDesde) st.regDesde=Date.now();
+  if (REG_S!==S){ REG_S=S; REG_VIEJOS=new WeakSet(); regRecorrer(x=>REG_VIEJOS.add(x)); return; }   // datos recién abiertos o importados
+  regRecorrer(x=>{ if (!('tReg' in x) && !REG_VIEJOS.has(x)){ x.tReg=st.tVisto; REG_VIEJOS.add(x); } }); }
 function save(now){
   clearTimeout(saveT);
   const go=()=>{ fotosPrep(); try{ regMarcar(); }catch(e){} try{ localStorage.setItem(KEY, datosJSON()); }catch(e){ liberarEspacio(); } fotosSync(); };
@@ -6926,13 +6930,13 @@ function usoDatosHtml(){ const u=usoDatos(), mb=v=>(Math.round(v/1024/1024*100)/
   return `<div class="srow" style="cursor:default"><span class="si">${I('chart',20)}</span><span class="grow"><span class="b">${tx('Espacio usado','Storage used')}</span><span class="xs mut" style="display:block">${tx(`${mb(u.c)} MB de unos 5 MB · las fotos van aparte`,`${mb(u.c)} MB of about 5 MB · photos are stored separately`,{pt:`${mb(u.c)} MB de uns 5 MB · as fotos ficam à parte`})}</span></span><span class="b" style="color:${u.pct>=70?'var(--bad)':'var(--mut)'}">${String(u.pct).replace('.',EN_LANG()?'.':',')} %</span></div>`; }
 // 1.15.1 · estado de la red de seguridad para la 2.0 (Ajustes › Tus datos): la copia «antes de la 2.0» y la última revisión de los datos
 function antes20Html(){ let m=null, r=null; try{ m=JSON.parse(localStorage.getItem(KEY+'-antes20')||'null'); r=JSON.parse(localStorage.getItem(KEY+'-revision')||'null'); }catch(e){}
-  if (!m&&!r) return '';
-  const fila=(t,s)=>`<div class="srow" style="cursor:default"><span class="si">${I('check',20)}</span><span class="grow"><span class="b">${t}</span><span class="xs mut" style="display:block">${s}</span></span></div>`;
-  let h='';
-  if (m&&m.f) h+=fila(tx('Copia para la próxima gran actualización','Backup for the next big update',{pt:'Cópia para a próxima grande atualização'}),tx(`Guardada ${hace(m.f)}${m.fotos?` · con ${m.fotosOk} de ${m.fotos} fotos`:''}. Se renueva sola cada día.`,`Saved ${hace(m.f)}${m.fotos?` · with ${m.fotosOk} of ${m.fotos} photos`:''}. It renews itself every day.`,{pt:`Salva ${hace(m.f)}${m.fotos?` · com ${m.fotosOk} de ${m.fotos} fotos`:''}. Renova-se sozinha todo dia.`}));
-  if (r&&r.f) h+=fila(tx('Revisión de tus datos','Check of your data',{pt:'Revisão dos seus dados'}),tx(`Se arreglaron datos dañados de una copia ${hace(r.f)}. La versión de antes quedó guardada aparte.`,`Damaged data from a backup was fixed ${hace(r.f)}. The previous version was kept separately.`,{pt:`Dados danificados de uma cópia foram corrigidos ${hace(r.f)}. A versão anterior ficou guardada à parte.`})
-);
-  return h; }
+  if (!(m&&m.f)&&!(r&&r.f)) return '';
+  // una sola fila (Ajustes agrupa las filas por su acción y estas no tienen): la copia y, debajo, la revisión si la hubo
+  const lin=[];
+  if (m&&m.f) lin.push(tx(`Guardada ${hace(m.f)}${m.fotos?` · con ${m.fotosOk} de ${m.fotos} fotos`:''}. Se renueva sola cada día.`,`Saved ${hace(m.f)}${m.fotos?` · with ${m.fotosOk} of ${m.fotos} photos`:''}. It renews itself every day.`,{pt:`Salva ${hace(m.f)}${m.fotos?` · com ${m.fotosOk} de ${m.fotos} fotos`:''}. Renova-se sozinha todo dia.`}));
+  if (r&&r.f) lin.push(tx(`Revisión de tus datos: se arreglaron datos dañados de una copia ${hace(r.f)}. La versión de antes quedó guardada aparte.`,`Check of your data: damaged data from a backup was fixed ${hace(r.f)}. The previous version was kept separately.`,{pt:`Revisão dos seus dados: dados danificados de uma cópia foram corrigidos ${hace(r.f)}. A versão anterior ficou guardada à parte.`}));
+  const tit=m&&m.f?tx('Copia para la próxima gran actualización','Backup for the next big update',{pt:'Cópia para a próxima grande atualização'}):tx('Revisión de tus datos','Check of your data',{pt:'Revisão dos seus dados'});
+  return `<div class="srow" style="cursor:default"><span class="si">${I('check',20)}</span><span class="grow"><span class="b">${tit}</span>${lin.map(x=>`<span class="xs mut" style="display:block">${x}</span>`).join('')}</span></div>`; }
 function velocidadHtml(){ if (PF_PERF.boot==null) return ''; return `<div class="xs mut" style="text-align:center;margin-top:6px">${tx(`Abre en ${PF_PERF.boot} ms · última pantalla en ${PF_PERF.ult} ms`,`Opens in ${PF_PERF.boot} ms · last screen in ${PF_PERF.ult} ms`,{pt:`Abre em ${PF_PERF.boot} ms · última tela em ${PF_PERF.ult} ms`})}</div>`; }
 // auditoría 1.13 · la app guarda la edad (no la fecha de nacimiento): cada año que pasa desde que se escribió, suma uno.
 // Si la persona cambia la edad, se vuelve a contar desde ese día.

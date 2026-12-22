@@ -4,5 +4,5 @@ Qué probar en la 1.15.1
 3. Mira que los widgets cambian de día sin abrir la app.
 4. En el reloj, termina un entreno, elige el esfuerzo con la corona y guárdalo o descártalo desde el reloj.
 5. Haz unos intervalos con el iPhone minimizado: el reloj tiene que seguir pasando de fase.
-6. En Ajustes › Tus datos debe aparecer «Copia para la próxima gran actualización» guardada hoy.
+6. En Ajustes › Mi cuenta debe aparecer «Copia para la próxima gran actualización» guardada hoy.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

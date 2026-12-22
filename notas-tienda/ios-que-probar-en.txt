@@ -4,5 +4,5 @@ What to test in 1.15.1
 3. Check that the widgets change day without opening the app.
 4. On the watch, finish a workout, choose the effort with the Digital Crown and save or discard it from the watch.
 5. Run some intervals with the iPhone minimised: the watch must keep moving through the phases.
-6. In Settings › Your data you should see “Backup for the next big update” saved today.
+6. In Settings › My account you should see “Backup for the next big update” saved today.
 If something fails, take a screenshot and send it with “Contact the creator”.
