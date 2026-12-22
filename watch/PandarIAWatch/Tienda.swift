@@ -632,7 +632,7 @@ final class Tienda: ObservableObject {
         if antes == nil {
             ruta = NavigationPath()
             WKInterfaceDevice.current().play(.start)
-        } else if antes?.id != f.id {
+        } else if antes?.id != f.id && !(antes?.vigente().fase == f.fase && abs((antes?.vigente().fin ?? 0) - (f.fin ?? -9)) < 2) {   // 2.0: no vibrar dos veces si el reloj ya pasó de fase solo
             WKInterfaceDevice.current().play(f.fase == "fin" ? .success : (f.fase == "work" ? .start : .stop))
         } else if (antes?.pausa == nil) != (f.pausa == nil) {
             WKInterfaceDevice.current().play(.click)

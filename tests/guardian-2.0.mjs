@@ -20,6 +20,11 @@ const PERMITIDOS = {
   habia: 'fallo de Eddy (Batería 4, punto 6): variable local de trasAtras',
   finPendRevisar: 'arreglo 24 (Batería 4): la ventana de guardar vuelve sola si se pierde',
   finSeguir: 'arreglo 24 (Batería 4): «Seguir entrenando» quita el aviso pendiente',
+  cola: 'arreglo 25 (Batería 4): el iPhone manda al reloj las fases que vienen (variable local)',
+  etiq: 'arreglo 25 (Batería 4): nombre de cada fase en la cola del reloj (función local)',
+  subDe: 'arreglo 25 (Batería 4): subtítulo de cada fase en la cola del reloj (función local)',
+  fin0: 'arreglo 25 (Batería 4): los intervalos se ponen al día con la hora real (variable local)',
+  histNomCorto: 'arreglo 26 (Batería 4): «Apple Watch» sin el nombre del dueño en los entrenos',
   datosParaExportar: 'arreglo 5 (ronda 7): el archivo exportado no lleva la cuenta de Google',
 };
 

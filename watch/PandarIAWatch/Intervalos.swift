@@ -129,7 +129,21 @@ struct IntervalosView: View {
 
 // 1.13 · Intervalos y clases guiadas que se hacen en el iPhone: el reloj enseña la fase, la cuenta atrás, el ejercicio
 // o la postura y lo que viene; vibra al cambiar de fase y hace de mando (pausa, saltar, +1 ronda, «Hecho»). Para todos.
+// 2.0 (Eddy, 21 dic): con la app del iPhone congelada en segundo plano, el reloj pasa de fase solo con la cola que mandó
 struct FasesVivoView: View {
+    let f: FasesIPhone
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.5)) { ctx in
+            let v = f.vigente(ctx.date)
+            FasesVivoCuerpo(f: v)
+                .onChange(of: v.id) { _, n in
+                    if n.contains("-r") { WKInterfaceDevice.current().play(v.fase == "work" ? .start : .stop) }
+                }
+        }
+    }
+}
+
+struct FasesVivoCuerpo: View {
     @EnvironmentObject var tienda: Tienda
     let f: FasesIPhone
     @Environment(\.isLuminanceReduced) private var aod
