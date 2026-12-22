@@ -254,3 +254,8 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Prueba nueva `tests/ajustes-idiomas-24.mjs`: cada botón de los 8 grupos de Ajustes en inglés y portugués × 3 plataformas (~640 comprobaciones por plataforma): lo que se abre no trae español, «…» (salvo listas de los textos largos), NaN ni errores de consola. SIN ERRORES REALES. Falsos positivos de mi propia prueba corregidos en la prueba: el selector de idioma lleva «Español», las pistas de música son nombres propios, «Ajustes», «Cancelar» y «está» también son portugués, y `\b` no entiende letras con tilde («sinônimos»).
 - Exportar → importar, textos inválidos, nube, borrar todo y CSV ya los cubre `ajustes-20` (siguen pasando).
 - Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
+
+## Ronda 34 · 22 dic 18:30 UTC (15:30 Montevideo) · Icono de la app (parte de widgets, avisos, Liquid Glass, reloj e icono)
+- Cola de GitHub: no hay tandas de auditoría en curso (las 3 de semillas 1-3 terminaron); la API de GitHub devolvió 502 al pedir el job «informe» de la tercera (51056233123), todos sus jobs de pruebas salieron en verde; se revisa en la próxima ejecución. No se lanza otra tanda todavía.
+- Prueba nueva `tests/iconos-datos-24.mjs`: `iconoSel`, `iconoRes` e `iconoApp` desordenados (texto, número, lista, categoría o idioma inventados, mensaje largo) × gratis/Premium × es/en/pt: Ajustes › Pantalla, el selector, el cambio de idioma y `iconoRevisar` sin errores, sin NaN (504 comprobaciones por plataforma). SIN ERRORES REALES.
+- Siguiente ronda: vuelta a empezar con Mi PandarIA y misiones.
