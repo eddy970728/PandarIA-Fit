@@ -133,6 +133,8 @@ struct FasesVivoView: View {
     @EnvironmentObject var tienda: Tienda
     let f: FasesIPhone
     @Environment(\.isLuminanceReduced) private var aod
+    @State private var esf = 6
+    @State private var eligiendo = false
     var body: some View {
         TimelineView(.periodic(from: .now, by: 0.25)) { ctx in
             let q = f.quedan(ctx.date), color = colorFase
@@ -165,6 +167,16 @@ struct FasesVivoView: View {
                 if !f.sub.isEmpty {
                     Text(f.sub).font(.system(size: 10)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
                 }
+                if f.fase == "fin" && f.tipo == "intervalos" {
+                    HStack(spacing: 6) {
+                        Button { eligiendo = true } label: { Text(L("Guardar", "Save", "Salvar")).frame(maxWidth: .infinity) }
+                            .buttonStyle(.borderedProminent).tint(.pfVerde)
+                        Button(role: .destructive) { tienda.ordenFases("descartar") } label: { Image(systemName: "xmark").frame(maxWidth: .infinity) }
+                            .buttonStyle(.bordered)
+                            .accessibilityLabel(L("Descartar", "Discard", "Descartar"))
+                    }
+                    .font(.system(size: 14))
+                }
                 if f.fase != "fin" {
                     HStack(spacing: 6) {
                         Button { tienda.ordenFases("pausa") } label: { Image(systemName: f.pausa == nil ? "pause.fill" : "play.fill").frame(maxWidth: .infinity) }
@@ -191,6 +203,7 @@ struct FasesVivoView: View {
             .padding(.horizontal, 4)
         }
         .background(Color.black.ignoresSafeArea())
+        .sheet(isPresented: $eligiendo) { EsfuerzoView(valor: $esf) { eligiendo = false; tienda.ordenFases("guardar", esf: esf) } }
     }
     var colorFase: Color {
         switch f.fase {

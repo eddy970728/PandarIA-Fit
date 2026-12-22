@@ -644,7 +644,7 @@ final class Tienda: ObservableObject {
         }
     }
     // Pausa, saltar, +1 ronda y «Hecho» (son el mando del iPhone, para todos)
-    func ordenFases(_ c: String) {
+    func ordenFases(_ c: String, esf: Int? = nil) {
         guard let f = fasesVivo else { return }
         let iv = f.tipo == "intervalos"
         var o: [String: Any] = ["t": Date().timeIntervalSince1970, "id": f.id]
@@ -653,6 +653,9 @@ final class Tienda: ObservableObject {
         case "saltar": o["c"] = iv ? "ivSaltar" : "guiSaltar"
         case "ronda": o["c"] = "ivRonda"
         case "hecho": o["c"] = "guiHecho"
+        // 2.0 (Eddy, 21 dic): al terminar unos intervalos se guarda o descarta también desde el reloj (antes se quedaba esperando al iPhone)
+        case "guardar": o["c"] = "ivGuardar"; if let esf { o["esf"] = esf }
+        case "descartar": o["c"] = "ivDescartar"
         default: return
         }
         conexion.enviar(o)
