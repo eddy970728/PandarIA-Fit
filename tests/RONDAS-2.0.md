@@ -243,3 +243,8 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Pasan `ayuno-20`, `ayuno-23` y `ayuno-datos-20`.
 - Prueba nueva `tests/ayuno-24.mjs`: 60 ayunos en 90 días, etapas con el ayuno a 0,2 · 3 · 9 · 13 · 17 · 19 · 25 · 40 · 100 h, «Tus ayunos» (ayunos de 30 días = historial, tope de 60 filas) en es/en/pt y 3 plataformas (110 comprobaciones por plataforma): sin NaN/undefined, sin «…» ni español en en/pt. SIN ERRORES REALES. (Dos falsos positivos de mi propia prueba corregidos: jsdom no tiene `innerText` y «Etapas» es también portugués.)
 - Siguiente ronda: Historial.
+
+## Ronda 32 · 22 dic 16:10 UTC (13:10 Montevideo) · Historial
+- Cola de GitHub: 3 tandas de auditoría y la subida de TestFlight siguen en cola desde las 12:11 UTC; no se lanza otra tanda ni otra subida. Android compiló bien (12:11).
+- Prueba nueva `tests/historial-24.mjs`: 300 entrenos en ~2,5 años y 40 medidas; las 8 subpestañas (Resumen, Récords, Progreso, Cuerpo, Metas, Informes, Retos, Día a día), el detalle de un entreno y «Ver todos» en es/en/pt y 3 plataformas (123 comprobaciones por plataforma): sin NaN/undefined, sin «…», sin errores de consola, sin español en en/pt y totales que cuadran. SIN ERRORES REALES. (Falsos positivos de mi propia prueba corregidos: había que llamar `applyLang()` tras cambiar el idioma; «Peso», «Cintura» y «semana» son también portugués; la capa de bienvenida impedía refrescar «Ver todos».)
+- Siguiente ronda: Ajustes, copia de seguridad, importar/exportar, nube e idiomas.
