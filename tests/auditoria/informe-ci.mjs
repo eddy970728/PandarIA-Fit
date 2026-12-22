@@ -28,6 +28,16 @@ const aceptado = x => ACEPT.some(r => r.test(String(x)));
     if (Object.keys(ex).length) P(`\nComportamientos extra repartidos: ${Object.entries(ex).map(([k, v]) => k + ' ' + v).join(' · ')}`); }
   { let t = 0, di = 0; for (const f of res) for (const l of lee(f).trim().split('\n')){ try{ const d = JSON.parse(l); t += (d.cuenta || {}).accTocadas || 0; di += (d.cuenta || {}).accDirectas || 0; }catch(e){} }
     if (t + di) P(`\nBotones probados a propósito por las personas (repartidos, 3 personas por botón): ${t} tocando el botón en su pantalla · ${di} sin encontrar el botón (se llamó a la acción directamente)`); }
+  // 2.0 (Batería 4): uso de la alimentación por las personas y hallazgos únicos (sin el día ni la persona), para revisarlos todos
+  { const b = {}, perf = { alergias: 0, vegano: 0, vegetariano: 0, tca: 0, embarazo: 0, menor: 0 }; let nb = 0; const uni = {};
+    for (const f of res) for (const l of lee(f).trim().split('\n')){ let d; try{ d = JSON.parse(l); }catch(e){ continue; }
+      if (d.b4){ nb++; for (const [k, v] of Object.entries(d.b4)) if (typeof v === 'number') b[k] = (b[k] || 0) + v; const q = d.b4.perfil || {};
+        if (q.evitar) perf.alergias++; if (q.dieta === 'vegano') perf.vegano++; if (q.dieta === 'vegetariano') perf.vegetariano++; if (q.tca) perf.tca++; if (q.embarazo) perf.embarazo++; if (q.menor) perf.menor++; }
+      for (const k of ['errores', 'raros', 'ciencia', 'identidad', 'datos', 'numeros', 'reglas']) for (const x of d[k] || []){ const m = String(x).replace(/\s*\(día \d+\)/g, '').replace(/\bQ\d+\b/g, 'Q…').slice(0, 200); const u = (uni[k] = uni[k] || {}); u[m] = (u[m] || 0) + 1; } }
+    if (nb){ P(`\n**Alimentación (Batería 4)** · ${nb} personas: ${Object.entries(b).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
+      P(`Perfiles de comida: ${Object.entries(perf).map(([k, v]) => `${k} ${v}`).join(' · ')}`); }
+    const U = Object.entries(uni).filter(([, o]) => Object.keys(o).length);
+    if (U.length){ P('\n**Hallazgos únicos** (cuántas personas los tuvieron)'); for (const [k, o] of U){ P(`\n_${k}_`); Object.entries(o).sort((a, c) => c[1] - a[1]).slice(0, 60).forEach(([m, n]) => P(`- ${n} × ${m}`)); } } }
   for (const [k, L] of Object.entries(ej)) if (L.length){ P(`\n**${k}** (${tot[k]})`); L.forEach(x => P(`- ${x}`)); if (['errores', 'ciencia', 'datos', 'numeros', 'reglas'].includes(k)) alertas.push(`simulación: ${tot[k]} ${k}`); }
   P(''); }
 

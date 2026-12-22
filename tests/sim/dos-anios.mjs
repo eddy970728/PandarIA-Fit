@@ -8,6 +8,7 @@
 import { abrirApp, rng, RAROS, IOS, versionVieja } from './app.mjs';
 import fs from 'node:fs';
 import { oraculoJS } from './oraculo.mjs';
+import { usarB4 } from './b4.mjs';
 // Auditoría 4: botones que nadie tocaba, repartidos entre las 200 personas (cada acción la prueban 3 personas distintas)
 import { probarAcciones, RUTAS_F } from './acciones.mjs';
 const RUTAS = fs.existsSync(RUTAS_F) ? JSON.parse(fs.readFileSync(RUTAS_F, 'utf8')) : {};
@@ -25,6 +26,8 @@ const DIAS = +process.argv[2] || 730, REAB = +process.env.REAB || 45;
 const [DESDE, HASTA] = (process.argv[3] || '0-127').split('-').map(Number);
 const LISTA = process.env.LISTA ? process.env.LISTA.split(',').map(Number) : null; // p. ej. LISTA=1,5,9: solo esas personas
 const T0 = process.env.INICIO ? Date.parse(process.env.INICIO + "T07:00:00Z") : Date.UTC(2026, 2, 2, 7, 0, 0), H = 3600000, D = 24 * H;
+// 2.0 (Batería 4): «peixe gordo», «tripa gorda»… son cocina (consejos y pasos de las recetas), no hablan del cuerpo de nadie
+const COMIDA_GORDA = /\b(peixes? gordos?|tripa gorda|n[aã]o muito gorda|muy gorda la carne|gordo: atum)/gi;
 const CULPA = /\bvago\b|\bfloj[oa]\b|fracas|deber[ií]as avergonz|sin excusas|no tienes excusa|\bgord[oa]\b|\blazy\b|you failed|no excuses|\bpregui[cç]os/i;
 const BLOQ = /^(wipeData|cloud|exportFile|exportCSV|exportCopy|importData|importCode|updDownload|kbUrl|obGoogle|ciGoogle|alScan|mPhoto|retoCompartir|shareSession|shareRoutine|copyCode|openPremium|pfRegalo|buy|restore|setLang|ciLogin|mpLogin|logout)/;
 const LES = ['rodilla', 'lumbar', 'hombro', 'muneca', 'tobillo', 'codo', 'cadera', 'cuello'];
@@ -283,7 +286,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
   const gl = { barras: 0, visibles: 0, avisos: 0, menus: 0 }; const sumaGlass = () => { const g = a.w.__GLASS; if (g) for (const k in gl) gl[k] += g[k]; };
   const misIds = [];
   const raro = donde => { const t = a.texto(); const m = t.match(RAROS); if (m) f.raros.add(`${donde}: «${t.slice(Math.max(0, m.index - 50), m.index + 30).replace(/\s+/g, ' ').trim()}»`);
-    const c = t.match(CULPA); if (c) f.identidad.add(`${donde}: «${t.slice(Math.max(0, c.index - 50), c.index + 30).replace(/\s+/g, ' ').trim()}»`); };
+    const c = t.replace(COMIDA_GORDA, '').match(CULPA); if (c) f.identidad.add(`${donde}: «${t.slice(Math.max(0, c.index - 50), c.index + 30).replace(/\s+/g, ' ').trim()}»`); };
   const elegir = x => x[Math.floor(r() * x.length)];
   const limpiar = () => a.ev(`if (S.active) S.active=null; MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();`);
   const erroresDe = donde => { a.errores.splice(0).forEach(e => f.errores.add(`${htmlVieja ? '[en la ' + p.vIni + ', antes de actualizar] ' : ''}${donde}: ${e.slice(0, 260)}`)); RECH.splice(0).forEach(e => f.errores.add(`${donde}: ${e.slice(0, 260)}`)); };
@@ -424,6 +427,10 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
           a.ev(`(()=>{ const n=nd(), k=dayKey(), L=[['20038',70,'desayuno'],['01077',250,'desayuno'],['09040',120,'desayuno'],['05062',180,'almuerzo'],['20045',200,'almuerzo'],['04053',10,'almuerzo'],['01116',125,'merienda'],['15121',120,'cena'],['16070',200,'cena'],['18069',60,'cena']];
             const add=L.filter(()=>Math.random()<0.7).map(([id,gr,m])=>{ const f=alimGet(id); return Object.assign(alimMac(f,gr*${fac}*(0.8+Math.random()*0.5)),{id:uid(),fid:id,n:f.n,gr:Math.round(gr*${fac}),m,t:Date.now()}); });
             n.diario[k]=(n.diario[k]||[]).concat(add); save(); diarioAdded(k,add); })()`); }
+        // 2.0 (Batería 4): recetas, ficha, diario, Mi despensa, consejos, biblioteca y guía, con su oráculo de seguridad (tests/sim/b4.mjs).
+        // Avanzados cada 4 días, promedio cada 7 y simples cada 14; B4=0 lo apaga
+        { const B4C = p.nivelUso === 'avanzado' ? 4 : p.nivelUso === 'simple' ? 14 : 7;
+          if (process.env.B4 !== '0' && !htmlVieja && dia % B4C === (p.i % B4C)) { a.w.__T = b0 + 6 * H; await usarB4({ a, p, st, r, f, erroresDe, limpiar, raro, reg, dia }); } }
         // ayuno: termina a mediodía y empieza a las 20 h
         if (st.ayuno && st.ayuno !== '5:2') { a.w.__T = b0 + 5 * H; a.ev(`if (nut().fast.active) A.fastEndNow();`); a.avanzar(500); limpiar(); }
         // 1.13.2: en el editor de la rutina cambia un ejercicio a la otra unidad (kg ↔ lb, también los de lastre), escribe el peso
@@ -764,7 +771,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
       const v=ex.mode==='p'?Math.max(0,...d.map(x=>+x.kg||0)):ex.mode==='t'?Math.max(0,...d.map(x=>+x.time||0)):Math.max(0,...d.map(x=>+x.reps||0)); if (v>0&&v<1000) (m[it.exId]=m[it.exId]||[]).push(v); }));
     const o={ejercicios:0,suben:0,igual:0,bajan:0}; Object.values(m).filter(v=>v.length>=10).forEach(v=>{ const a=v.slice(0,5).reduce((x,y)=>x+y,0)/5, b=v.slice(-5).reduce((x,y)=>x+y,0)/5; o.ejercicios++; if (b>a*1.03) o.suben++; else if (b<a*0.97) o.bajan++; else o.igual++; }); return o; })())`));
   const lento = Object.fromEntries(Object.entries(f.lento).map(([k, v]) => [k, { primero: v[0] ? v[0][1] : 0, ultimo: v.length ? v[v.length - 1][1] : 0, max: Math.max(0, ...v.map(x => x[1])) }]));
-  const res = { guiadas: nGui, ia, prem: !!p.premium, p: desc(p), combo: p.uso ? { uso: p.uso, salud: p.salud, plat: p.plat, reloj: !!p.reloj, glass: !!p.glass, saludApp: !!p.saludApp } : undefined, saludApp: salud, relojRes: reloj, errores: [...f.errores], raros: [...f.raros], ciencia: [...f.ciencia], identidad: [...f.identidad], datos: [...f.datos], numeros: [...f.numeros], reglas: [...f.reglas], oraculo: f.oraculo, cuenta: Object.fromEntries(Object.entries(f.cuenta).map(([k, v]) => [k, v.length])), lento, fin, reaperturas: f.reaperturas, toques: f.toques, intentos, s: Math.round((Date.now() - t0) / 1000) };
+  const res = { guiadas: nGui, ia, prem: !!p.premium, p: desc(p), combo: p.uso ? { uso: p.uso, salud: p.salud, plat: p.plat, reloj: !!p.reloj, glass: !!p.glass, saludApp: !!p.saludApp } : undefined, saludApp: salud, relojRes: reloj, errores: [...f.errores], raros: [...f.raros], ciencia: [...f.ciencia], identidad: [...f.identidad], datos: [...f.datos], numeros: [...f.numeros], reglas: [...f.reglas], oraculo: f.oraculo, cuenta: Object.fromEntries(Object.entries(f.cuenta).map(([k, v]) => [k, v.length])), b4: f.b4 ? Object.assign({}, f.b4, { msDespensa: f.b4.msDespensa.length ? Math.max(...f.b4.msDespensa) : null }) : undefined, lento, fin, reaperturas: f.reaperturas, toques: f.toques, intentos, s: Math.round((Date.now() - t0) / 1000) };
   sumaGlass(); if (a.w.__GLASS) res.glass = gl;
   fs.appendFileSync(OUT, JSON.stringify(res) + '\n');
   console.log(`${res.p}: ${res.errores.length} err · ${res.raros.length} raros · ${res.ciencia.length} ciencia · ${res.identidad.length} ident · ${res.datos.length} datos · ${res.numeros.length} números · ${res.reglas.length} reglas (${f.oraculo} comprobaciones) · ${fin.ses} entrenos · ${fin.kb} KB · ${res.s} s${res.glass ? ` · vidrio: ${gl.visibles} barras, ${gl.avisos} avisos, ${gl.menus} menús` : ''}`);

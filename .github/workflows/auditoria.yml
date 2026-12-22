@@ -31,6 +31,9 @@ on:
       extremo:
         description: 'Con combos=1, desde qué persona el uso es extremo e intensivo (vacío = ninguna; 500 = la mitad de 1000)'
         default: ''
+      solo_sim:
+        description: '1 = solo la simulación de personas y el informe (sin batería, pruebas, idiomas, capturas, emuladores ni mutaciones): para tandas grandes de usuarios'
+        default: '0'
   push:
     branches: [auditoria]
 
@@ -133,6 +136,7 @@ jobs:
 
   # 3 personas × 2 años (pasa por el fin de la Temporada 0 y un segundo año entero), una por máquina
   simulacion-2anios:
+    if: github.event.inputs.solo_sim != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -155,6 +159,7 @@ jobs:
 
   # Batería completa de siempre
   bateria:
+    if: github.event.inputs.solo_sim != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -171,6 +176,7 @@ jobs:
 
   # Las pruebas de tests/auditoria y las sueltas de tests/, repartidas en 8 máquinas
   pruebas:
+    if: github.event.inputs.solo_sim != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -217,6 +223,7 @@ jobs:
 
   # Recorrido tocando todo, en inglés y portugués, iPhone y Android (y sin Premium)
   idiomas:
+    if: github.event.inputs.solo_sim != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -237,6 +244,7 @@ jobs:
 
   # Capturas en un Chrome real: textos cortados, botones tapados, letra grande y zonas táctiles
   capturas:
+    if: github.event.inputs.solo_sim != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -269,6 +277,7 @@ jobs:
 
   # Auditoría 2 · la APK real (de depuración, sin firmas ni secretos) en un emulador de Android 14 con Health Connect de serie
   android-emulador:
+    if: github.event.inputs.solo_sim != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -310,6 +319,7 @@ jobs:
 
   # Auditoría 2 · la app de iPhone compilada para el simulador: abre, sin cierres ni errores de JavaScript, en claro, oscuro y letra grande
   iphone-simulador:
+    if: github.event.inputs.solo_sim != '1'
     runs-on: xcode-27   # 1.15: las máquinas macos-26 ya no toman trabajos (bloque 3 cancelado dos veces); Xcode 27 como la subida a TestFlight
     timeout-minutes: 75
     steps:
@@ -371,6 +381,7 @@ jobs:
 
   # Auditoría 2 · romper la app a propósito (mutaciones) para ver si las pruebas lo notan; cada noche otras 32
   mutaciones:
+    if: github.event.inputs.solo_sim != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy:
