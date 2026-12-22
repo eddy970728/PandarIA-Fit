@@ -267,3 +267,8 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Test nuevo: `tests/mipandaria-memo-24.mjs` (6 casos; 5 fallan sin el arreglo; enganchado en `pruebas.mjs`).
 - Siguiente ronda: Rutinas, editor y entreno en curso.
 
+
+## Ronda 36 · 22 dic 22:10 UTC (19:10 Montevideo) · Rutinas, editor y entreno en curso
+- Cola de GitHub: no había tandas en curso; lanzada la tanda bloque 33, semilla 54, 1095 días (run 51182675586). La subida de TestFlight de las 20:49 UTC salió «failure» por «The job was not acquired by Runner … even after multiple attempts» (el runner de GitHub no arrancó, no es de la app). El informe de 51056233123 sigue dando 502 en la API; sus jobs de pruebas habían salido en verde. Sin subida nueva (no hay arreglos pendientes).
+- Prueba nueva `tests/editor-24.mjs` (195 comprobaciones en 3 plataformas): el editor de rutinas (el que menos cubrían los tests: casi no se tocaba `A.ed*`) en es/en/pt: abrir, tocar cada botón, añadir/mover/quitar series y ejercicios, tipos de serie, superseries tras mover, guardar con y sin nombre y sin ejercicios, buscador desde el editor y la lista de Rutinas después. SIN ERRORES REALES. Falsos positivos de mi propia prueba corregidos en la prueba: «Descanso», «Máquinas» y «Peso corporal» son portugués correcto.
+- Siguiente ronda: Nutrición › Hoy y diario.
