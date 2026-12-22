@@ -6088,6 +6088,8 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
     if ('vol' in x){ const v=+num(x.vol); if (Number.isFinite(v)) x.vol=v; else delete x.vol; }
     x.items=x.items.filter(it=>it&&typeof it==='object');
     x.items.forEach(it=>{ it.sets=(Array.isArray(it.sets)?it.sets:[]).filter(z=>z&&typeof z==='object'); it.sets.forEach(z=>{ z.kg=num(z.kg); z.reps=num(z.reps); z.time=num(z.time); }); }); });
+  // 2.0 (ronda 30): «water» o «waterLog» que no son un objeto (texto, número o lista; copia dañada) hacían fallar la actividad de las mascotas, Ajustes y al sumar agua
+  if (d.nutri&&typeof d.nutri==='object') ['water','waterLog'].forEach(k=>{ const v=d.nutri[k]; if (v!=null&&(typeof v!=='object'||Array.isArray(v))) delete d.nutri[k]; });
   if (d.nutri&&d.nutri.water&&typeof d.nutri.water==='object') Object.keys(d.nutri.water).forEach(k=>{ const v=+num(d.nutri.water[k]); d.nutri.water[k]=Number.isFinite(v)&&v>0?v:0; });
   if (d.nutri&&d.nutri.waterLog&&typeof d.nutri.waterLog==='object') Object.keys(d.nutri.waterLog).forEach(k=>{ const L=d.nutri.waterLog[k]; d.nutri.waterLog[k]=Array.isArray(L)?L.filter(x=>x&&typeof x==='object').map(x=>{ const t=ts(x.t); return Object.assign(x,{ml:+num(x.ml)||0,t:Number.isFinite(t)&&t>0?t:0}); }):[]; });
   // 2.0 (ronda 13): recipientes, «día de calor», meta guardada de cada día y mascotas de una copia dañada o editada a mano (un recipiente nulo dejaba Agua sin pintar; «500» como texto subía la meta a 20 000 L)
