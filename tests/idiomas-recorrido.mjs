@@ -33,7 +33,8 @@ w.eval(`for (const l of ['en','pt']){ const T=TR[l], f=T.tr; T.tr=t=>{ const r=f
 const sesId = w.eval('S.sessions[0].id'), rId = w.eval('S.routines[0].id');
 const ES_EN = /[ñ¿¡]|(?<![A-Za-zÀ-ÿ-])(de|del|el|los|las|tu|tus|con|para|una|que|por|más|sin|hoy|semana|días|también|aquí|cómo|qué|entreno|entrenos|ejercicio|ejercicios|comida|agua|ajustes|añadir|quitar|foto)(?![A-Za-zÀ-ÿ-])/i;
 const ES_PT = /[ñ¿¡]|(?<![A-Za-zÀ-ÿ-])(del|los|hoy|aquí|también|ahora|qué|cómo|entreno|entrenos|ejercicio|ejercicios|pesas|añadir|quitar|tus|mañana|pierna|piernas|espalda|hombro|hombros)(?![A-Za-zÀ-ÿ-])/i;
-const textos = root => { const out = []; const it = w.document.createTreeWalker(root, 4); let n; while ((n = it.nextNode())){ if (n.parentNode && n.parentNode.closest && n.parentNode.closest('[data-cita]')) continue; const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (t.length > 2 && !/^[\d\s.,:%+\-–—/·×()kgcmlbs]+$/i.test(t)) out.push(t); } return out; };
+// 2.0: lo marcado translate="no" son datos con su nombre propio (recetas como «chili con carne», ingredientes de otro país): la app no los traduce
+const textos = root => { const out = []; const it = w.document.createTreeWalker(root, 4); let n; while ((n = it.nextNode())){ if (n.parentNode && n.parentNode.closest && n.parentNode.closest('[data-cita],[translate="no"]')) continue; const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (t.length > 2 && !/^[\d\s.,:%+\-–—/·×()kgcmlbs]+$/i.test(t)) out.push(t); } return out; };
 const PANT = {exercise: {id: 'sentadilla'}, routine: {id: rId}, session: {id: sesId}, summary: {id: sesId}, workout: null, editor: {id: rId}};
 const hall = {en: new Map(), pt: new Map()}, fallos = [];
 for (const lang of ['es', 'en', 'pt']){
