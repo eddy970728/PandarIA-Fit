@@ -59,6 +59,7 @@ final class Tienda: ObservableObject {
     private var vigilar: AnyCancellable?
     private var ultimaComp: DatosComplicacion?
     private var ultimaRecarga = Date.distantPast
+    var forzarComplicacion = false
     struct ResumenFin: Equatable {
         var nombre: String
         var segundos: Int
@@ -89,6 +90,7 @@ final class Tienda: ObservableObject {
         conexion.alRecibirVivo = { [weak self] d in self?.aplicarVivo(d) }
         salud.alEmpezar = { [weak self] in self?.conexion.enviar(["c": "sesion", "on": true]) }
         conexion.alActivar = { [weak self] in self?.mandarPendientes() }
+        conexion.alComplicacion = { [weak self] in self?.forzarComplicacion = true }
         conexion.alCambiar = { [weak self] ok in self?.iphoneCerca = ok; if ok { self?.mandarPendientes() } }
         // complicaciones: tras cualquier cambio (2 s de calma) se guarda el resumen para la esfera
         vigilar = objectWillChange.debounce(for: .seconds(2), scheduler: RunLoop.main).sink { [weak self] _ in self?.actualizarComplicaciones() }
@@ -533,7 +535,13 @@ final class Tienda: ObservableObject {
         LlaveroComplicaciones.guardar(d)
         // con la app delante no gasta del cupo de recargas; en segundo plano, como mucho cada 15 min
         let delante = WKApplication.shared().applicationState == .active
-        if delante || Date().timeIntervalSince(ultimaRecarga) > 900 { ultimaRecarga = Date(); WidgetCenter.shared.reloadAllTimelines() }
+        // 2.0 · si los datos llegaron para las complicaciones (o en un refresco de fondo), se recarga ya
+        if delante || forzarComplicacion || Date().timeIntervalSince(ultimaRecarga) > 900 { forzarComplicacion = false; ultimaRecarga = Date(); WidgetCenter.shared.reloadAllTimelines() }
+    }
+    // 2.0 · refresco de fondo (cada ~30 min y al llegar datos del iPhone): relee el contexto y pone las complicaciones al día
+    func refrescoFondo() {
+        conexion.releer()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in self?.forzarComplicacion = true; self?.actualizarComplicaciones() }
     }
     // capturas: lo que mostrarían las complicaciones con los datos de ejemplo
     func datosComplicacionDemo() -> DatosComplicacion {
