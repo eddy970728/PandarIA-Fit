@@ -775,6 +775,8 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
   sumaGlass(); if (a.w.__GLASS) res.glass = gl;
   fs.appendFileSync(OUT, JSON.stringify(res) + '\n');
   console.log(`${res.p}: ${res.errores.length} err · ${res.raros.length} raros · ${res.ciencia.length} ciencia · ${res.identidad.length} ident · ${res.datos.length} datos · ${res.numeros.length} números · ${res.reglas.length} reglas (${f.oraculo} comprobaciones) · ${fin.ses} entrenos · ${fin.kb} KB · ${res.s} s${res.glass ? ` · vidrio: ${gl.visibles} barras, ${gl.avisos} avisos, ${gl.menus} menús` : ''}`);
+  // 22 dic (auditoría de los 3000): el detalle de cada hallazgo también en el registro del trabajo, para revisarlo sin bajar los artefactos
+  for (const k of ['errores', 'raros', 'ciencia', 'identidad', 'datos', 'numeros', 'reglas']) for (const x of res[k].slice(0, 6)) console.log(`   · ${k} · ${String(x).replace(/\s+/g, ' ').slice(0, 300)}`);
   await a.cerrar();
 }
 process.exit(0);
