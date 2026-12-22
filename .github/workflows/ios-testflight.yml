@@ -66,6 +66,7 @@ jobs:
 
       - name: Pruebas automaticas (si fallan, no se sube)
         run: |
+          node tests/guardian-2.0.mjs   # 1.15.x: nada de la 2.0 por error (regla de Eddy, 22 dic)
           npm install --no-save jsdom@25
           node tests/pruebas.mjs
 
