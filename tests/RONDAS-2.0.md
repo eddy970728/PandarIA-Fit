@@ -230,3 +230,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL (arreglado, poco frecuente; también en la 1.15): «Deshacer» al eliminar una rutina (con sus entrenos), al eliminar una rutina archivada o al limpiar entrenos y ayunos de prueba devolvía la lista vieja entera y quitaba lo guardado después (un entreno terminado, una rutina creada) en los 6 s del aviso; además, al eliminar una rutina, «Deshacer» devolvía el plan semanal viejo y borraba cambios hechos después. Ahora reinserta solo lo borrado, en su sitio (`reponerItems`), y no toca el plan. Misma clase de fallo que las rondas 23 y 24.
 - Test nuevo: `tests/borrar-23.mjs` (10 comprobaciones × 3 plataformas; 19 fallos sin el arreglo, 0 con él; enganchado en `pruebas.mjs`). Nota: con iPhone + Liquid Glass las preguntas de confirmar son avisos nativos (el simulador no las dibuja), por eso la prueba acepta la pregunta sin dibujarla.
 - Siguiente ronda: Agua y mascotas.
+
+## Ronda 30 · 22 dic 10:30 UTC (07:30 Montevideo) · Agua y mascotas
+- Cola de GitHub: tanda 51013889461 en curso y otras 2 en cola, más la subida de TestFlight; no se lanza otra tanda ni otra subida (Android compiló bien a las 08:44 UTC).
+- Pasa `agua-20` (312 comprobaciones en 3 plataformas).
+- ERROR REAL (arreglado, solo con copia dañada o editada a mano; 2.0 nada más): un `nutri.waterLog` o `nutri.water` que no son un objeto (texto, número o lista) rompía con TypeError (`forEach is not a function`) el recuento de mascotas / Bao el Pionero, Ajustes y al sumar agua (Android e iPhone). Ahora `sanearDatos` descarta ese dato si no es un objeto.
+- Test nuevo: `tests/agua-datos-23.mjs` (23 casos × gratis/Premium × es/en/pt × 6 pantallas, incluida la ventanita de mascotas; 14 fallos por plataforma sin el arreglo, 0 con él; enganchado en `pruebas.mjs`).
+- Siguiente ronda: Ayuno.
