@@ -11648,7 +11648,7 @@ function rdPasos(l){
 // teléfono (no va a la copia en la nube ni a la exportación).
 function rdS(){ const R=S.recetario=(S.recetario&&typeof S.recetario==='object')?S.recetario:{}; if (!Array.isArray(R.fav)) R.fav=[]; if (!R.gratis||typeof R.gratis!=='object') R.gratis={}; return R; }
 function dsS(){ const D=S.despensa=(S.despensa&&typeof S.despensa==='object')?S.despensa:{};
-  if (!D.tengo||typeof D.tengo!=='object'||Array.isArray(D.tengo)) D.tengo={}; if (!Array.isArray(D.quitBas)) D.quitBas=[]; if (!Array.isArray(D.falta)) D.falta=[];
+  if (!D.tengo||typeof D.tengo!=='object'||Array.isArray(D.tengo)) D.tengo={}; if (!Array.isArray(D.quitBas)) D.quitBas=[]; if (!Array.isArray(D.falta)) D.falta=[]; else if (D.falta.some(g=>typeof g!=='string'||!g)) D.falta=[...new Set(D.falta.filter(g=>(typeof g==='string'&&g)||typeof g==='number').map(String))];
   if (!Array.isArray(D.rec)) D.rec=[]; if (D.sug==null) D.sug=true; if (!D.gratis||typeof D.gratis!=='object') D.gratis={}; return D; }
 const RD_GK='pandaria-fit-gustos';
 function rdGustos(){ try{ const g=JSON.parse(localStorage.getItem(RD_GK)||'{}'); return g&&typeof g==='object'?g:{}; }catch(e){ return {}; } }

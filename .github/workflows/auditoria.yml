@@ -363,7 +363,7 @@ jobs:
             # cada error con la llamada nativa que lo provocó (línea «To Native -> Plugin método» anterior)
             awk '/To Native ->/{sub(/^.*To Native -> */,""); u3=u2; u2=u1; u1=substr($0,1,60)} /⚡️  \[error\]|Uncaught|JS Eval error|TypeError|ReferenceError/{print "[" u3 " · " u2 " · " u1 "] ⇒ " substr($0,1,240)}' out/sim-iphone/consola-$modo.txt | sort -u | head -6 | while read -r x; do echo " - $modo: $x" >> $L; done
           done
-          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i "App\|pandaria" | head -3 | while read -r x; do echo " - informe de cierre: $x" >> $L; done
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -iE "^App-|pandaria" | head -3 | while read -r x; do echo " - informe de cierre: $x" >> $L; done
           echo "$(grep -c '^ - ' $L) hallazgos · consola $(wc -l < out/sim-iphone/consola-claro.txt) líneas" >> $L; echo "exit 0" >> $L; cat $L
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4 (fijada: nadie puede cambiarla por detrás)
         if: always()

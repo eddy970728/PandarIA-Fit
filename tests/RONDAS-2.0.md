@@ -193,3 +193,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Test nuevo: `tests/historial-23.mjs` (enganchado en `pruebas.mjs`; falla sin el arreglo, 4 de 5).
 - La tanda 50884686540 sigue en cola desde las 19:49 UTC; no se lanza otra.
 - Siguiente ronda: Ajustes, copia de seguridad, importar/exportar, nube e idiomas.
+
+## Ronda 25 · 22 dic 00:10 UTC (21:10 Montevideo) · Revisión de la tanda 50884686540 (bloque 27, semilla 52) y Ajustes, copias e importar/exportar (con Mi despensa y Recetario de la batería 4)
+- Tanda 50884686540 limpia: 0 nuevos reales, 18 «navigation» de jsdom, rutinas eliminadas con aviso, «Mate», «Revisión de animaciones» y citas en inglés (aceptados). Un «nuevo»: `AppIntentsLiveEntityService-….ips`, que no es de la app sino un servicio del sistema del runner (el filtro del simulador de iPhone cogía cualquier «App…»). FALSO POSITIVO: arreglado el filtro en `auditoria.yml` (solo `App-…` y «pandaria»).
+- ERROR REAL (arreglado, solo con copia dañada o editada a mano; 2.0 nada más): en Mi despensa, una lista «Lo que falta» con elementos que no son texto (nulos, objetos) se pintaba como «[object Object]». Ahora `dsS()` los descarta y quita repetidos.
+- Test nuevo: `tests/despensa-datos-23.mjs` (19 copias dañadas × gratis/Premium × Hoy, Recetas y Despensa; enganchado en `pruebas.mjs`). Falló 2 de 38 antes del arreglo.
+- `ajustes-20`, `recetario-20`, `despensa-paridad` y `nutricion-20` pasan.
+- Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app (y lanzar la tanda siguiente: bloque 30, semilla 53, 730 días).
+
