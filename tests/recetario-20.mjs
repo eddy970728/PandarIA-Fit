@@ -136,6 +136,14 @@ const hoyCard = ev(`(()=>{ const d=document.createElement('div'); d.innerHTML=rd
 ok(!kcalRe.test(hoyCard), 'TCA: el resumen de Hoy muestra calorías');
 ok(ev('rdRacionAMedida(RD.rec.get("AR1"),"almuerzo",rdPerfil())') === null, 'TCA: hay ración a tu medida');
 ev(`S.profile.salud.tca=false; RD_SEG.sig=null; DS_CALC.k=null;`);
+// auditoría de los 3000 (Q733): el modo hábitos tampoco enseña calorías en Recetas, la ficha ni Mi despensa
+ev(`nut().habitos=true; closeAllLayers(); NSEG='comida'; A.tab('nutricion'); A.nsub('recetas'); render();`); avanzar(200);
+ok(!/\d\s?kcal/i.test(ev('$("#view").textContent')), 'modo hábitos: Recetas muestra calorías');
+ev(`rdPasos(); openLayer('rdReceta',{id:'AR1',pg:0}); A.rdPg(3);`); avanzar(200);
+ok(!/\d\s?kcal/i.test(ev(`($('#layers .layer:last-child')||{}).textContent||''`)), 'modo hábitos: la ficha muestra calorías');
+ev(`closeAllLayers(); A.nsub('despensa'); render();`); avanzar(200);
+ok(!/\d\s?kcal/i.test(ev('$("#view").textContent')), 'modo hábitos: Mi despensa muestra calorías');
+ev(`nut().habitos=false; A.nsub('hoy'); render();`);
 
 // ---------- 4. Datos de antes intactos ----------
 ok(ev(`['09003','15038','15100','18375','09294','09434'].every(id=>ALIM[id])`), 'falta un alimento de la app');

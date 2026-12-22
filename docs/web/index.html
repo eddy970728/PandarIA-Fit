@@ -11797,8 +11797,8 @@ function rdPerfil(){
   const emb=embarazada()&&!(st&&st.t==='lac'), lac=!!(st&&st.t==='lac'), D=dsS();
   const T=dayTotals(k), anot=new Set(dayItems(k).map(e=>e.m));
   // la proteína por objetivo no pesa con TCA, en el embarazo ni en la lactancia (especificación, sección 10)
-  let obj=(n.goal||nut().goal||'mantener'); if (emb||lac||sal.tca) obj='mantener';
-  return {evitar:ev, dieta:['vegano','vegetariano'].includes(pr.dieta)?pr.dieta:'todo', embarazo:emb, lactancia:lac, hp:!!D.hp, tca:!!sal.tca,
+  let obj=(n.goal||nut().goal||'mantener'); if (emb||lac||sal.tca||habitos()) obj='mantener';
+  return {evitar:ev, dieta:['vegano','vegetariano'].includes(pr.dieta)?pr.dieta:'todo', embarazo:emb, lactancia:lac, hp:!!D.hp, tca:!!sal.tca||habitos(), /* 2.0 (auditoría de los 3000, Q733): el modo hábitos tampoco enseña calorías */
     menor:age>0&&age<18, rinon:!!(sal.rinon||sal.presion), presion:!!sal.presion, pais:rdS().pais||null, objetivo:obj,
     kcalRest:c?Math.max(0,Math.round(c.kcal-T.k)):null, anotadas:anot, gustos:rdGustos(), ut:Array.isArray(D.ut)?new Set(D.ut):null,
     vence:new Set(Object.keys(D.tengo).filter(i=>dsVence(i)))};
