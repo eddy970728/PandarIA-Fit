@@ -9,6 +9,10 @@ import { definidos, clavesDatos, permisos } from './guardian-2.0-lib.mjs';
 const G = JSON.parse(readFileSync(new URL('./guardian-2.0.json', import.meta.url)));
 const PERMITIDOS = {
   // nombre: 'motivo (arreglo de la tabla de 1.15.1-plan.md)',
+  quitado: 'arreglo 1 (ronda 24): «Deshacer» devuelve solo lo borrado (variable local)',
+  quitadas: 'arreglo 1 (ronda 24): «Deshacer» de una fecha del ciclo (variable local)',
+  nube: 'arreglo 5 (ronda 7): importar no cambia la cuenta de Drive (variable local)',
+  datosParaExportar: 'arreglo 5 (ronda 7): el archivo exportado no lleva la cuenta de Google',
 };
 
 const WEB = ['www/index.html', 'www/native.js', 'www/premium.js', 'www/watch.js', 'www/glass.js'];
