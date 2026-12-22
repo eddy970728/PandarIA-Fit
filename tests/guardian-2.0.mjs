@@ -16,6 +16,10 @@ const PERMITIDOS = {
   sanearAyuno: 'arreglo 9 (ronda 14): Ayuno con una copia dañada o editada a mano',
   hora: 'arreglo 9 (ronda 14): comprobación local dentro de sanearAyuno',
   supJunto: 'arreglo 13 (ronda 19): una superserie que se queda sola deja de serlo',
+  trasAtras: 'fallo de Eddy (Batería 4, punto 6): abrir algo justo después de cerrar otra cosa ya no se cierra solo',
+  habia: 'fallo de Eddy (Batería 4, punto 6): variable local de trasAtras',
+  finPendRevisar: 'arreglo 24 (Batería 4): la ventana de guardar vuelve sola si se pierde',
+  finSeguir: 'arreglo 24 (Batería 4): «Seguir entrenando» quita el aviso pendiente',
   datosParaExportar: 'arreglo 5 (ronda 7): el archivo exportado no lleva la cuenta de Google',
 };
 

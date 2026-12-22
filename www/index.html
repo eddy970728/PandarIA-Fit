@@ -231,7 +231,8 @@ html:not(.native-ios) #pfSalen .layer.sale{animation:pfLayOutA .22s cubic-bezier
 @keyframes slin{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:fd .15s}
-.scrim.center{align-items:center;padding:20px}
+.scrim.center{align-items:center;padding:calc(20px + var(--safe-t)) 20px calc(20px + var(--safe-b))}
+.scrim>.modal{margin-bottom:calc(10px + var(--safe-b))} .scrim.center>.modal{margin-bottom:0}  /* batería 4: los 3 botones de Android tapaban sus botones */
 @keyframes fd{from{opacity:0}}
 @keyframes pfUp{from{transform:translateY(100%)}to{transform:none}}
 .sheet{width:100%;max-width:560px;background:var(--bg2);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + var(--safe-b));animation:pfUp .42s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow-y:auto;transition:transform .3s cubic-bezier(.32,.72,0,1)}
@@ -6394,6 +6395,10 @@ function pushNav(){ try{ history.pushState({p:LAYERS.length+MODALS.length},''); 
 // cierra lo que sobra hasta esa profundidad. Antes se contaban los «atrás» propios con un temporizador de 1,5 s: si el aviso
 // del navegador llegaba tarde (por ejemplo durante una animación), se cerraba una pantalla de más y acababas en Rutinas.
 function progBack(){ try{ history.back(); }catch(e){} }
+// 2.0 (batería 4): cerrar una ventana o capa hace un «atrás» que llega un momento después; si en ese momento ya se abrió
+// otra pantalla, ese «atrás» se la llevaba (la guía de la app y «Más información» se abrían y se cerraban solas).
+// trasAtras(fn) abre lo nuevo cuando ese «atrás» ya llegó (o a los 450 ms si no llega).
+function trasAtras(fn){ let hecho=false; const ir=()=>{ if (hecho) return; hecho=true; window.removeEventListener('popstate',al); try{ fn(); }catch(e){ console.error(e); } }; const al=()=>setTimeout(ir,0); window.addEventListener('popstate',al); setTimeout(ir,450); }
 function openLayer(t,p){
   // 1.14: el entreno es una sola pantalla. Si ya está abierta (por ejemplo, al tocar la actividad en vivo o la notificación),
   // se vuelve a ella en lugar de abrir otra encima: dos copias dejaban, al descartar, una pantalla «No hay entreno en curso».
@@ -7608,7 +7613,7 @@ function restBarHtml(){
 }
 SCREENS.workout = () => {
   const a=S.active;
-  if (!a) return lhdr('Entreno')+'<div class="empty">No hay entreno en curso.</div>';
+  if (!a){ setTimeout(()=>{ if (!S.active&&LAYERS.length&&LAYERS[LAYERS.length-1].t==='workout'){ closeLayer(); setTimeout(finPendRevisar,500); } },0); return lhdr('Entreno')+'<div class="empty">No hay entreno en curso.</div>'; }   // 2.0 (Eddy, 21 dic): se cierra sola en vez de quedarse en negro
   const r=findR(a.routineId);
   let b=`<div style="padding:4px 0 10px"><div style="font-size:22px;font-weight:800">${esc(a.name)}</div><div class="xs mut" style="margin-top:4px">${fmtDateL(a.start)}${pIA(r)?` · <span style="color:var(--act)">PandarIA sugiere en gris</span>`:''}</div></div>`;
   if (deloadActive()) b+=`<div class="banner blue"><span class="ic">${I('refresh',20)}</span><div class="grow sm">Semana de descarga: pesos un 10 % más livianos, una serie menos y concéntrate en la técnica.</div></div>`;
@@ -7919,11 +7924,20 @@ A.wkFinish=()=>{
     <div class="xs mut" style="padding:0 12px 6px">Con ambas opciones el entreno se guarda en tu historial.</div>
     <button class="opt danger" data-a="finDo" data-v="discard"><span class="oi">${I('x',24)}</span><span class="grow"><div class="b">Descartar</div><div class="od">No se guarda nada de esta sesión.</div></span></button>`;
   }
-  h+=`<button class="btn ghost wide" data-a="closeModal">Seguir entrenando</button></div>`;
+  h+=`<button class="btn ghost wide" data-a="finSeguir">Seguir entrenando</button></div>`;
+  if (document.querySelector('#modals [data-a="finDo"]')) return;
   openModal(h);
 };
+A.finSeguir=()=>{ if (S.active){ delete S.active.finPend; save(); } closeModal(); };
+// 2.0 (Eddy, 21 dic): si una sesión terminó con la app en segundo plano y su ventana de guardar se perdió (el «atrás» tardío,
+// la pantalla apagada…), vuelve a salir sola al volver a la app, sin tener que cerrarla y abrirla
+function finPendRevisar(){ if (document.hidden||MODALS.length) return;
+  if (S.intPend&&S.intPend.session){ intPedirGuardar(S.intPend.session,S.intPend.cdo); return; }
+  if (S.active&&S.active.finPend&&!(typeof GUI!=='undefined'&&GUI)) A.wkFinish(); }
+document.addEventListener('visibilitychange',()=>{ if (!document.hidden) setTimeout(finPendRevisar,800); });
 IN.finInt=el=>{ const v=+el.value; S.active.intensity=v; $('#intv').textContent=`${INT_EMO[v]} ${v}/10 · ${INT_LBL[v]}`; };
 A.finDo=v=>{
+  if (S.active) delete S.active.finPend;
   closeModal();
   if (v==='discard'){ setTimeout(()=>A.wkDiscard(),90); return; }
   setTimeout(()=>finishWorkout(v),90);
@@ -8202,7 +8216,8 @@ function intAnnounce(){
 }
 const phaseColor = p => !p?'#333':p.type==='work'?'linear-gradient(170deg,#ff7a1a,#e0400f)':p.type==='rest'?'linear-gradient(170deg,#1e5fbf,#123a7a)':'linear-gradient(170deg,#d99511,#9a6a05)';
 SCREENS.intRun = () => {
-  if (!INT) return lhdr('Intervalos')+'<div class="empty">Sin sesión activa</div>';
+  if (!INT){ if (S.intPend&&S.intPend.session) setTimeout(finPendRevisar,0); else setTimeout(()=>{ if (!INT&&LAYERS.length&&LAYERS[LAYERS.length-1].t==='intRun') closeLayer(); },0);   // 2.0: nunca una pantalla vacía
+    return lhdr('Intervalos')+'<div class="empty">'+tx('Sesión terminada','Session finished',{pt:'Sessão concluída'})+'</div>'; }
   const p=intCur(), c=INT.cfg;
   if (!p) return '';
   const nextWork=INT.ph.slice(INT.i+1).find(x=>x.type==='work');
@@ -8286,7 +8301,8 @@ function cardioDatosHtml(session){ const imp=S.settings.unit==='lb', du=imp?'mi'
   return `<details class="card" style="padding:8px 14px"><summary class="sm b">${tx('Datos de la máquina (opcional)','Machine data (optional)',{pt:'Dados da máquina (opcional)'})}</summary>${f('dist',tx('Distancia','Distance',{pt:'Distância'}),du)}${f('vel',tx('Velocidad media','Average speed',{pt:'Velocidade média'}),vu)}${f('nivel',tx('Nivel','Level',{pt:'Nível'}),'')}${f('incl',tx('Inclinación','Incline',{pt:'Inclinação'}),'%')}${f('pulso',tx('Pulso medio','Average heart rate',{pt:'Frequência média'}),tx('lpm','bpm'))}</details>`; }
 function intPedirGuardar(session, cdo){
   const iv=session.intensity;
-  openModal(`<div class="sheet"><div class="grab"></div><h3>${cdo?tx('¡Cardio completado!','Cardio done!',{pt:'Cardio concluído!'}):tx('¡Intervalos completados!','Intervals complete!',{pt:'Intervalos concluídos!'})}</h3>
+  if (document.getElementById('intPendM')) return;
+  openModal(`<div class="sheet" id="intPendM"><div class="grab"></div><h3>${cdo?tx('¡Cardio completado!','Cardio done!',{pt:'Cardio concluído!'}):tx('¡Intervalos completados!','Intervals complete!',{pt:'Intervalos concluídos!'})}</h3>
     <div class="card int-wrap"><div class="b" style="text-align:center">¿Cómo te fue hoy?</div><div class="int-val" id="intv">${INT_EMO[iv]} ${iv}/10 · ${INT_LBL[iv]}</div>
     <input type="range" min="1" max="10" step="1" value="${iv}" data-in="intInt"></div>
     ${cdo?cardioDatosHtml(session):''}
@@ -8344,7 +8360,7 @@ function contactoCorreo(sel, msg){
   return {asunto, cuerpo, url:`mailto:${CONTACTO_MAIL}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`};
 }
 A.contacto=v=>{ if (S.contactoDia===dayKey()) return toast(tx('Ya enviaste una sugerencia hoy. Mañana puedes enviar otra.','You already sent a suggestion today. You can send another tomorrow.'));
-  closeModal(); openLayer('contacto',{sel:v&&CONTACTO_AP.some(([k])=>k===v)?[v]:[],msg:''}); };
+  const habia=MODALS.length; closeModal(); const ab=()=>openLayer('contacto',{sel:v&&CONTACTO_AP.some(([k])=>k===v)?[v]:[],msg:''}); if (habia) trasAtras(ab); else ab(); };
 SCREENS.contacto = p => {
   const todos=p.sel.length===CONTACTO_AP.length;
   let b=`<p class="sm mut" style="margin:0 4px 14px;line-height:1.5">${tx('Cuéntale al creador qué mejorarías. Se abrirá tu app de correo con el mensaje listo; lo puedes revisar antes de enviarlo. Puedes enviar una sugerencia al día.','Tell the creator what you would improve. Your email app will open with the message ready; you can check it before sending. You can send one suggestion a day.')}</p>
@@ -12107,7 +12123,7 @@ SCREENS.consultaSec=p=>{ const S0=CQ_SECS.find(x=>x.id===p.s)||CQ_SECS[0];
 A.cqAbrir=id=>{ const q=CQ.find(x=>x.id===id); if (!q) return; const p={}; if (q.p){ const o=CQ_PARAMS[q.p].ops(); p[q.p]=o.length?o[0][0]:''; } openLayer('consultaQ',{id,p}); };
 A.cqParam=v=>{ const t=LAYERS[LAYERS.length-1]; if (!t) return; const q=CQ.find(x=>x.id===t.p.id); t.p.p[q.p]=v; refreshTop(); };
 A.cqPay=()=>{ if (window.pfPay) pfPay('consulta'); };
-A.cqAccion=v=>{ const [a,x]=v.split('|'); if (a==='cqPay') return A.cqPay(); closeAllLayers(); if (a==='tab') A.tab(x); else if (a==='hseg'){ HSEG=x; A.tab('historial'); } else if (typeof A[a]==='function') A[a](x||undefined); };
+A.cqAccion=v=>{ const [a,x]=v.split('|'); if (a==='cqPay') return A.cqPay(); const habia=LAYERS.length; closeAllLayers(); if (a==='tab') A.tab(x); else if (a==='hseg'){ HSEG=x; A.tab('historial'); } else if (typeof A[a]==='function'){ const f=()=>A[a](x||undefined); if (habia) trasAtras(f); else f(); } };  // batería 4: lo que abre otra pantalla espera al «atrás»
 SCREENS.consultaQ=p=>{ const q=CQ.find(x=>x.id===p.id); if (!q) return lhdr('')+'';
   let R; try{ R=q.f(p.p||{})||{}; }catch(e){ R={corta:tx('PandarIA no pudo analizar esta pregunta con tus datos todavía.','PandarIA could not analyse this question with your data yet.'),caso:[],exp:[],ej:[],hacer:[]}; }
   const kbId=R.kb!==undefined?R.kb:q.kb;
@@ -12714,7 +12730,7 @@ function guiAvanzar(hecho){ const p=guiPaso(); if (!p) return;
 // widget o una notificación). Antes se cerraba la de arriba, la clase seguía debajo sin datos y volvía a empezar desde la primera postura.
 function cerrarGuiado(){ const i=LAYERS.map(l=>l.t).lastIndexOf('guiado'); if (i<0) return; if (i===LAYERS.length-1) return closeLayer(); LAYERS.splice(i,1); renderLayers(); render.keep=true; render(); progBack(); }
 function guiFin(){ speak(tx('Clase terminada. Buen trabajo.','Class complete. Great work.',{pt:'Aula concluída. Bom trabalho.'})); beep(); vibrate([300,100,300]);
-  GUI=null; if (S.active) delete S.active.guiado; save(); cerrarGuiado(); setTimeout(()=>A.wkFinish(),350); }
+  GUI=null; if (S.active){ delete S.active.guiado; S.active.finPend=1; } save(); const habia=LAYERS.some(l=>l.t==='guiado'); cerrarGuiado(); if (habia) trasAtras(()=>A.wkFinish()); else A.wkFinish(); }  // 2.0 (Eddy, 21 dic): con la pantalla apagada el «atrás» tardío se llevaba la ventana de terminar
 function guiTick(){ if (!GUI||GUI.paused||!S.active) return; const p=guiPaso(); if (!p) return;
   const left=guiLeft(), sec=Math.ceil(left);
   const t=document.getElementById('gt'); if (t) t.textContent=fmtTime(sec);
@@ -12727,7 +12743,7 @@ function guiTick(){ if (!GUI||GUI.paused||!S.active) return; const p=guiPaso(); 
   if (left<=0) guiAvanzar(false); }
 setInterval(guiTick,200);
 SCREENS.guiado=()=>{
-  if (!S.active) return lhdr(tx('Clase guiada','Guided class',{pt:'Aula guiada'}))+`<div class="empty">${tx('Sin entreno en curso','No workout in progress',{pt:'Sem treino em andamento'})}</div>`;
+  if (!S.active){ setTimeout(()=>{ if (!S.active) cerrarGuiado(); },0); return lhdr(tx('Clase guiada','Guided class',{pt:'Aula guiada'}))+`<div class="empty">${tx('Sin entreno en curso','No workout in progress',{pt:'Sem treino em andamento'})}</div>`; }   // 2.0: se cierra sola
   if (!GUI){ const g=S.active.guiado; GUI=guiNuevo(); if (g && GUI && g.k<GUI.pasos.length){ GUI.k=g.k; GUI.dichos=g.dichos||[]; } }
   const p=guiPaso(); if (!p) return lhdr(tx('Clase guiada','Guided class',{pt:'Aula guiada'}))+`<div class="empty">${tx('Esta rutina no tiene posturas','This routine has no poses',{pt:'Esta rotina não tem posturas'})}</div>`;
   const ex=getEx(p.ex), sig=GUI.pasos[GUI.k+1], exS=sig?getEx(sig.ex):null, f=GUI.fase;
