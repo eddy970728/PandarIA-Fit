@@ -11369,7 +11369,7 @@ SCREENS.periodo=p=>{ const D=periodoDatos(p.t);
   if (!D.entrenos) b+=`<div class="empty"><div class="big">📅</div>${tx('Todavía no hay entrenos en este período.','No workouts in this period yet.')}</div>`;
   return lhdr(D.titulo)+`<div class="lbody">${b}<button class="btn pri big" style="margin-top:12px" data-a="periodoCompartir" data-v="${p.t}">${I('upload',20)} ${tx('Compartir tarjeta','Share card',{pt:'Compartilhar cartão'})}</button></div>`; };
 function periodoCanvas(D){
-  const c=document.createElement('canvas'); c.width=1080; c.height=1350; const g=c.getContext('2d');
+  const c=document.createElement('canvas'); c.width=1080; c.height=1350; const g=c.getContext('2d'); if (!g) return null;
   const grd=g.createLinearGradient(0,0,1080,1350); grd.addColorStop(0,'#ff7a1a'); grd.addColorStop(1,'#a3240f'); g.fillStyle=grd; g.fillRect(0,0,1080,1350);
   g.fillStyle='rgba(0,0,0,.18)'; g.beginPath(); g.arc(940,160,230,0,7); g.fill(); g.font='190px system-ui,"Noto Color Emoji",sans-serif'; g.fillText('🐼',830,230);
   g.fillStyle='#fff'; g.font='800 46px system-ui,Roboto,sans-serif'; g.fillText('PandarIA Fit',80,120);
@@ -11383,7 +11383,7 @@ function periodoCanvas(D){
   return c;
 }
 function compartirCanvas(c,titulo){ hojaCompartir(c,titulo,'','pandaria-fit.png'); }
-A.periodoCompartir=t=>{ const D=periodoDatos(t); compartirCanvas(periodoCanvas(D),D.titulo); };
+A.periodoCompartir=t=>{ const D=periodoDatos(t), c=periodoCanvas(D); if (!c) return toast(tx('No se pudo crear la imagen','Could not create the image',{pt:'Não foi possível criar a imagem'})); compartirCanvas(c,D.titulo); };
 
 /* ============ 1.4 · Consulta a PandarIA (EXPERIMENTAL · Premium) ============
    Sin chat y sin internet: eliges una sección y una pregunta (algunas se completan tocando opciones).
@@ -12857,7 +12857,7 @@ A.lpBorrar=()=>{ if (!LP_SEL.size) return; const S0=S.sessions.slice(), f=nut().
 // 1.13 · traducida (antes la imagen salía en español en inglés y portugués) y en dos formatos: post (4:5) e historia (9:16)
 function shareCardCanvas(s,fmt){
   const H=fmt==='historia'?1920:1350, Y0=fmt==='historia'?260:0;
-  const c=document.createElement('canvas'); c.width=1080; c.height=H; const g=c.getContext('2d');
+  const c=document.createElement('canvas'); c.width=1080; c.height=H; const g=c.getContext('2d'); if (!g) return null;
   const grd=g.createLinearGradient(0,0,1080,H); grd.addColorStop(0,'#ff7a1a'); grd.addColorStop(1,'#d9361b'); g.fillStyle=grd; g.fillRect(0,0,1080,H);
   g.fillStyle='rgba(0,0,0,.18)'; g.beginPath(); g.arc(980,120+Y0,260,0,7); g.fill();
   g.font='170px system-ui,"Noto Color Emoji",sans-serif'; g.fillText('🐼',870,200+Y0); // 1.4: el panda en la tarjeta
@@ -12904,7 +12904,8 @@ A.shareSession=(sid,fmt)=>window.PF_shareSessionWeb(sid,fmt);
 window.PF_shareSessionWeb=(sid,fmt,reemplazar)=>{
   const s=S.sessions.find(x=>x.id===sid); if(!s) return; fmt=fmt||S.settings.shareFmt||'post'; S.settings.shareFmt=fmt;
   const seg=`<div class="seg" style="margin:0 0 10px"><button class="${fmt==='post'?'on':''}" data-a="shareFmt" data-v="${sid}|post">Post</button><button class="${fmt==='historia'?'on':''}" data-a="shareFmt" data-v="${sid}|historia">${tx('Historia','Story',{pt:'Story'})}</button></div>`;
-  hojaCompartir(shareCardCanvas(s,fmt),tx('Compartir entreno','Share workout',{pt:'Compartilhar treino'}),seg,'pandaria-fit-entreno.png',reemplazar);
+  const cv=shareCardCanvas(s,fmt); if (!cv) return toast(tx('No se pudo crear la imagen','Could not create the image',{pt:'Não foi possível criar a imagem'}));
+  hojaCompartir(cv,tx('Compartir entreno','Share workout',{pt:'Compartilhar treino'}),seg,'pandaria-fit-entreno.png',reemplazar);
 };
 
 A.shareFmt=v=>{ const [sid,fmt]=v.split('|'); window.PF_shareSessionWeb(sid,fmt,true); };
