@@ -1,4 +1,4 @@
-• Pesos más acertados: el peso de un ejercicio nuevo sale de tus últimas sesiones, y un mal día o un error al escribir ya no lo cambian.
-• Ayuno más fiable: tu historial ya no guarda ayunos repetidos, que se pisen ni de menos de 1 hora, también desde el widget.
-• Entreno más estable: los menús abiertos ya no fallan si terminas el entreno desde la notificación.
-• Otras correcciones de errores menores.
+• Tus datos, más protegidos: la app guarda una copia completa para que todo pase intacto a la próxima gran actualización.
+• «Deshacer» ya no borra lo que guardaste después.
+• Arreglos en entrenos, rutinas, ayuno, agua y widgets, y mejores traducciones.
+La Temporada 0 de Mi PandarIA termina el 31 de enero: júgala, llévate la insignia de Pionero y registra todo hasta entonces, que cuenta para lo que viene. Muy pronto llega la 2.0, con algunas sorpresas.

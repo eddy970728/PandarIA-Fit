@@ -1,6 +1,4 @@
-• Pesos mais certeiros: o peso de um exercício novo vem das suas últimas sessões, e um dia ruim ou um erro de digitação não o mudam mais.
-• Apple Watch: botão −15 no descanso, Cardio agora e Modo intervalos também abrem o relógio, e com a tela sempre ativa os botões aparecem esmaecidos.
-• Apple Watch: pular o descanso não o abre de novo, e o aviso de um descanso que você pulou ou mudou não toca mais.
-• Jejum mais confiável: seu histórico não guarda mais jejuns repetidos, sobrepostos ou com menos de 1 hora, também pelo widget e pelo Apple Watch.
-• Treino mais estável: os menus abertos não falham mais se você terminar o treino pelo relógio ou pela notificação.
-• Outras correções de erros menores.
+• Seus dados mais protegidos: o app guarda uma cópia completa para que tudo passe intacto para a próxima grande atualização.
+• «Desfazer» não apaga mais o que você salvou depois.
+• Correções em treinos, rotinas, jejum, água, widgets e Apple Watch, e traduções melhores.
+A Temporada 0 do Mi PandarIA termina em 31 de janeiro: jogue, leve a insígnia de Pioneiro e registre tudo até lá, que conta para o que vem aí. Em breve chega a 2.0, com algumas surpresas.

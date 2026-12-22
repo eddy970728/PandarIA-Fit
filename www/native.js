@@ -114,9 +114,40 @@
   // 1.13 (auditoría): «Borrar todos los datos» también borra las copias internas y las de antes de cada actualización
   window.PF_borrarCopias = async () => {
     lastPrevDay = new Date().toDateString();   // que la próxima copia no rote la vieja a «anterior»
-    for (const path of [BACKUP, BACKUP_PREV]) { try{ await FS.deleteFile({path, directory:'DATA'}); }catch(e){} }
-    try{ const r = await FS.readdir({path:'', directory:'DATA'}); for (const f of (r.files || [])){ const n = typeof f === 'string' ? f : f.name; if (/^pandaria-antes-v\d+\.json$/.test(n || '')) try{ await FS.deleteFile({path:n, directory:'DATA'}); }catch(e){} } }catch(e){}
+    for (const path of [BACKUP, BACKUP_PREV, ANTES20]) { try{ await FS.deleteFile({path, directory:'DATA'}); }catch(e){} }
+    try{ localStorage.removeItem(KEY + '-antes20'); localStorage.removeItem(KEY + '-revision'); }catch(e){}
+    try{ const r = await FS.readdir({path:'', directory:'DATA'}); for (const f of (r.files || [])){ const n = typeof f === 'string' ? f : f.name; if (/^pandaria-antes-v\d+\.json$|^pandaria-revision-\d{4}-\d\d-\d\d\.json$/.test(n || '')) try{ await FS.deleteFile({path:n, directory:'DATA'}); }catch(e){} } }catch(e){}
   };
+  /* ---------- 1.15.1 · Copia «antes de la 2.0» ----------
+     Una copia completa (con las fotos) en un archivo aparte, renovada una vez al día. La 2.0 cambia dónde se guardan los datos
+     y la usa si su cambio falla o si encuentra los datos vacíos o dañados. Nunca se pisa una copia con datos por otra vacía
+     (un borrado del WebView no se lleva también esta red). «Borrar todos los datos» sí la borra. */
+  const ANTES20 = 'pandaria-antes-2.0.json';
+  const pesoDatos = d => (d.sessions || []).length + (d.measures || []).length + Object.keys((d.nutri && d.nutri.diario) || {}).length + Object.keys((d.nutri && d.nutri.water) || {}).length;
+  async function writeAntes20(){
+    try{
+      if (!localStorage.getItem(KEY) || window.PF_DANADO) return;
+      const m = JSON.parse(localStorage.getItem(KEY + '-antes20') || 'null');
+      if (m && m.f && new Date(m.f).toDateString() === new Date().toDateString() && m.f <= Date.now()) return;   // ya hay una de hoy
+      if (typeof window.fotosListo === 'function') await window.fotosListo();
+      const data = typeof window.datosCompletosJSON === 'function' ? window.datosCompletosJSON() : localStorage.getItem(KEY);
+      const d = JSON.parse(data);
+      if (!d || !Array.isArray(d.routines) || !Array.isArray(d.sessions)) return;
+      try{ const old = JSON.parse((await FS.readFile({path:ANTES20, directory:'DATA', encoding:'utf8'})).data); if (pesoDatos(old) > 0 && pesoDatos(d) === 0) return; }catch(e){}
+      await FS.writeFile({path:ANTES20, directory:'DATA', encoding:'utf8', data});
+      const fotos = (d.measures || []).filter(x => x && x.foto), fotosOk = fotos.filter(x => x.foto !== 'idb').length;
+      localStorage.setItem(KEY + '-antes20', JSON.stringify({f: Date.now(), v: typeof DATA_VER !== 'undefined' ? DATA_VER : null, app: typeof verTxt === 'function' ? verTxt() : '', n: data.length, entrenos: d.sessions.length, fotos: fotos.length, fotosOk}));
+    }catch(e){}
+  }
+  window.PF_writeAntes20 = writeAntes20;
+  // 1.15.1 · si al abrir la revisión de los datos arregló algo, el texto de antes se guarda aparte (uno por día, nunca se pisa)
+  async function writeRevision(){
+    const R = window.PF_REVISION; if (!R || !R.raw) return;
+    const path = 'pandaria-revision-' + new Date(R.f).toISOString().slice(0, 10) + '.json';
+    try{ await FS.stat({path, directory:'DATA'}); }catch(e){ try{ await FS.writeFile({path, directory:'DATA', encoding:'utf8', data:R.raw}); }catch(_){} }
+    window.PF_REVISION = null;
+  }
+
   const scheduleBackup = () => { clearTimeout(bkT); bkT = setTimeout(writeBackup, 3000); };
   const _save = save;
   save = function(now){ _save(now); if (now) setTimeout(writeBackup, 50); else scheduleBackup(); if (scheduleNotifs) scheduleNotifs(); if (window.pushWidgets) window.pushWidgets(); };
@@ -1573,7 +1604,7 @@
     syncBars();
     if (App){
       if (!IOS) App.addListener('backButton', onBack);
-      App.addListener('pause', () => { save(true); writeBackup(); onPauseNotif(); svcSync(true); pushWidgets(true); });
+      App.addListener('pause', () => { save(true); writeBackup(); writeAntes20(); onPauseNotif(); svcSync(true); pushWidgets(true); });
       App.addListener('resume', () => { onResumeNotif(); svcResync(); consumeWidget(); hcSync(false); if (S.active || (typeof INT !== 'undefined' && INT)) { awakeOn = false; keepAwake(); } render.keep = true; render(); if (LAYERS.length && !capaConCampos()) refreshTop(); });
     }
     if (S.active) keepAwake();
@@ -1582,6 +1613,8 @@
     setTimeout(() => safe(() => Splash.hide({fadeOutDuration: 250})), 150);
     if (sessionStorage.getItem('pf-restored')){ sessionStorage.removeItem('pf-restored'); setTimeout(() => toast('Recuperamos tus datos de la copia interna'), 800); }
     setTimeout(writeBackup, 4000);
+    setTimeout(() => { writeRevision(); writeAntes20(); }, 6000);   // 1.15.1: red de seguridad para pasar a la 2.0
+
     // Copia exacta de los datos de antes de una actualización (la crea load() al migrar). No se sobrescribe nunca.
     if (window.PF_PREMIG){ const p = window.PF_PREMIG, path = 'pandaria-antes-v' + p.from + '.json';
       FS.stat({path, directory:'DATA'}).catch(() => FS.writeFile({path, directory:'DATA', encoding:'utf8', data:p.raw})).catch(()=>{}); }

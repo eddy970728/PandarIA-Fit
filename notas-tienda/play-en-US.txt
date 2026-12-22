@@ -1,4 +1,4 @@
-• Smarter weights: the weight for a new exercise comes from your latest sessions, and one bad day or a typo no longer changes it.
-• More reliable fasting: your history no longer keeps repeated, overlapping or under-1-hour fasts, also from the widget.
-• More stable workouts: open menus no longer fail if you end the workout from the notification.
-• Other minor bug fixes.
+• Your data, better protected: the app keeps a full backup so everything moves safely to the next big update.
+• Undo no longer removes what you saved afterwards.
+• Fixes for workouts, routines, fasting, water and widgets, plus better translations.
+Season 0 of Mi PandarIA ends on 31 January: play it, earn the Pioneer badge and log everything until then, as it counts for what’s coming. Version 2.0 is coming soon, with a few surprises.

@@ -1,8 +1,8 @@
-Qué probar en la 1.15
-1. Ayuno: empieza y termina ayunos desde la app, el widget y el Apple Watch. En el historial no tiene que haber ayunos repetidos, que se pisen ni de menos de 1 hora, y la pantalla de Ayuno abre sin error.
-2. Entreno: abre un menú (descanso, tipo de serie, reemplazar) y, sin cerrarlo, termina el entreno desde el reloj, el widget o la notificación. Al tocar una opción del menú tiene que salir «Ese entreno ya terminó» y nada más.
-3. Descanso de una serie: cambia el descanso de una serie y después bórrala; no tiene que salir ningún error.
-4. Clase guiada (yoga, pilates o movilidad): déjala correr entera con pausas y saltos; tiene que terminar sola.
-5. Peso al cambiar de ejercicio: cambia un ejercicio por otro parecido (por ejemplo, press con barra por press con mancuernas); el peso sugerido tiene que ser razonable para ti.
-6. Apple Watch: en el descanso prueba −15, +30 y Saltar; con la muñeca bajada los botones se ven atenuados. Empieza Cardio ahora o Modo intervalos y el reloj se tiene que abrir.
+Qué probar en la 1.15.1
+1. Instala la 1.15.1 encima de la 1.15 de la App Store (no encima de la beta de la 2.0). Comprueba que siguen tus entrenos, rutinas, diario, agua, ayunos, medidas y fotos.
+2. Borra un entreno y una medida, añade algo nuevo y pulsa «Deshacer»: lo nuevo tiene que seguir ahí.
+3. Mira que los widgets cambian de día sin abrir la app.
+4. En el reloj, termina un entreno, elige el esfuerzo con la corona y guárdalo o descártalo desde el reloj.
+5. Haz unos intervalos con el iPhone minimizado: el reloj tiene que seguir pasando de fase.
+6. En Ajustes › Tus datos debe aparecer «Copia para la próxima gran actualización» guardada hoy.
 Si algo falla, haz una captura y envíala con «Contacta al creador».
