@@ -10644,8 +10644,8 @@ function dietQualityHtml(k){
   const q=dietQuality(k), isToday=k===dayKey(), late=!isToday||new Date().getHours()>=20;
   const bar=(v,max,col)=>`<div class="mac" style="margin:4px 0 2px"><div class="mbar"><div style="width:${Math.min(100,Math.round(v/Math.max(1,max)*100))}%;background:${col}"></div></div></div>`;
   const tips=[];
-  if (late && q.fib<q.fibMeta*0.6) tips.push(tx('Poca fibra hoy: legumbres, pan o arroz integral, fruta con piel o verduras la suben fácil.','Low fibre today: beans, wholegrain bread or rice, fruit with skin or vegetables raise it easily.'));
-  if (q.na>q.naMax) tips.push(tx('Bastante sodio hoy: mañana prueba con menos fiambres, quesos curados, salsas y comidas preparadas.','Quite a lot of sodium today: tomorrow try fewer cold cuts, aged cheeses, sauces and ready meals.'));
+  if (late && q.fib<q.fibMeta*0.6) tips.push(!isToday?tx('Poca fibra ese día.','Low fibre that day.',{pt:'Pouca fibra nesse dia.'}):tx('Poca fibra hoy: legumbres, pan o arroz integral, fruta con piel o verduras la suben fácil.','Low fibre today: beans, wholegrain bread or rice, fruit with skin or vegetables raise it easily.'));
+  if (q.na>q.naMax) tips.push(!isToday?tx('Bastante sodio ese día.','Quite a lot of sodium that day.',{pt:'Bastante sódio nesse dia.'}):tx('Bastante sodio hoy: mañana prueba con menos fiambres, quesos curados, salsas y comidas preparadas.','Quite a lot of sodium today: tomorrow try fewer cold cuts, aged cheeses, sauces and ready meals.'));
   if (q.meals>=2 && q.okMeals<q.meals && late) tips.push(tx(`Para el músculo ayuda repartir la proteína: unos ${q.per} g en cada comida principal.`,`For muscle it helps to spread protein out: about ${q.per} g in each main meal.`,{pt:`Para o músculo ajuda dividir a proteína: uns ${q.per} g em cada refeição principal.`}));
   return `<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px"><div class="xs mut b" style="letter-spacing:1px;margin-bottom:6px">${tx('CALIDAD DEL DÍA','DIET QUALITY')}</div>
     <div class="row xs"><span class="grow">${tx('Fibra','Fibre')}${kbLink('dieta.fibra','ⓘ')}</span><span>${tx(fmtNum(q.fib)+' de '+q.fibMeta+' g',Math.round(q.fib*10)/10+' of '+q.fibMeta+' g')}${q.fibUnk?tx(' aprox.',' approx.'):''}</span></div>${bar(q.fib,q.fibMeta,'var(--ok)')}
@@ -10675,8 +10675,8 @@ function dEntry(id){ const k=dayKeyOf(); return dayItems(k).find(e=>e.id===id); 
 A.dEdit=id=>{ const e=dEntry(id); if(!e) return; const f=alimGet(e.fid);
   if (!f) return sheet(e.n,[{icon:'trash',label:'Quitar del diario',fn:()=>dDel(id)}]);
   amountModal(f,{edit:id,m:e.m,por:e.por,q:e.q,gr:e.gr}); };
-function dDel(id){ const n=nd(), k=dayKeyOf(), L0=(n.diario[k]||[]).slice(), x=L0.find(e=>e.id===id); n.diario[k]=L0.filter(e=>e.id!==id); if(!n.diario[k].length) delete n.diario[k]; save(); render.keep=true; render(); refreshTopSafe();
-  if (x) toastUndo(tx(`${x.n} quitado`,`${x.n} removed`,{pt:`${trS(x.n)} removido`}),()=>{ n.diario[k]=L0; }); }
+function dDel(id){ const n=nd(), k=dayKeyOf(), L0=(n.diario[k]||[]).slice(), i=L0.findIndex(e=>e.id===id), x=L0[i]; n.diario[k]=L0.filter(e=>e.id!==id); if(!n.diario[k].length) delete n.diario[k]; save(); render.keep=true; render(); refreshTopSafe();
+  if (x) toastUndo(tx(`${x.n} quitado`,`${x.n} removed`,{pt:`${trS(x.n)} removido`}),()=>{ const L=n.diario[k]||[]; if (!L.some(e=>e.id===x.id)) L.splice(Math.min(i,L.length),0,x); n.diario[k]=L; }); } // 2.0 (ronda 20): deshacer no borra lo que anotaste después
 const refreshTopSafe=()=>{ if (LAYERS.length) refreshTop(); };
 
 /* ---------- Buscador de alimentos ---------- */
