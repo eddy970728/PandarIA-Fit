@@ -259,3 +259,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Cola de GitHub: no hay tandas de auditoría en curso (las 3 de semillas 1-3 terminaron); la API de GitHub devolvió 502 al pedir el job «informe» de la tercera (51056233123), todos sus jobs de pruebas salieron en verde; se revisa en la próxima ejecución. No se lanza otra tanda todavía.
 - Prueba nueva `tests/iconos-datos-24.mjs`: `iconoSel`, `iconoRes` e `iconoApp` desordenados (texto, número, lista, categoría o idioma inventados, mensaje largo) × gratis/Premium × es/en/pt: Ajustes › Pantalla, el selector, el cambio de idioma y `iconoRevisar` sin errores, sin NaN (504 comprobaciones por plataforma). SIN ERRORES REALES.
 - Siguiente ronda: vuelta a empezar con Mi PandarIA y misiones.
+
+## Ronda 35 · 22 dic 20:10 UTC (17:10 Montevideo) · Mi PandarIA y misiones
+- Cola de GitHub: no hay tandas de auditoría en curso (la última terminó a las 16:28 UTC; sigue sin leerse el informe de 51056233123 porque la API devuelve 502). Android compilando (otra sesión); la subida de TestFlight de las 19:47 UTC salió «failure» con el job cancelado (no es de la app). No se lanza otra tanda ni subida.
+- Pasan `mipandaria-20` (753) y `mipandaria-datos-23` (864).
+- ERROR REAL (arreglado, 2.0): la memoria de cuentas de Mi PandarIA (`MP_MEMO`) solo miraba el día de hoy, cuántos entrenos hay y alguna cosa más. Si cambiabas comidas o agua de un día pasado, la duración de un entreno o editabas un ayuno, el total, los puntos y el rango no se actualizaban hasta cambiar de día o el número de entrenos. Ahora `save()` borra la memoria en cada cambio de datos.
+- Test nuevo: `tests/mipandaria-memo-24.mjs` (6 casos; 5 fallan sin el arreglo; enganchado en `pruebas.mjs`).
+- Siguiente ronda: Rutinas, editor y entreno en curso.
+

@@ -6496,6 +6496,7 @@ function load(){
 let saveT=null;
 function save(now){
   clearTimeout(saveT);
+  try{ MP_MEMO=null; }catch(e){}   // 22 dic (ronda 35): cualquier cambio de datos recalcula Mi PandarIA (antes la memoria no veía cambios en días pasados, la duración de un entreno ni un ayuno editado)
   const go=()=>{ fotosPrep(); try{ localStorage.setItem(KEY, datosJSON()); }catch(e){ liberarEspacio(); } fotosSync(); };
   if (now) go(); else saveT=setTimeout(go,250);
   if (typeof achPronto==='function' && S && S.settings && S.settings.onboarded) achPronto();
