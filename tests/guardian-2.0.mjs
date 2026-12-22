@@ -25,6 +25,7 @@ const PERMITIDOS = {
   subDe: 'arreglo 25 (Batería 4): subtítulo de cada fase en la cola del reloj (función local)',
   fin0: 'arreglo 25 (Batería 4): los intervalos se ponen al día con la hora real (variable local)',
   histNomCorto: 'arreglo 26 (Batería 4): «Apple Watch» sin el nombre del dueño en los entrenos',
+  reponerItems: 'arreglo 2 (ronda 29): «Deshacer» devuelve solo lo borrado al eliminar rutinas o limpiar pruebas',
   datosParaExportar: 'arreglo 5 (ronda 7): el archivo exportado no lleva la cuenta de Google',
 };
 
