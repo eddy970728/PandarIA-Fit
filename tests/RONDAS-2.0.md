@@ -202,3 +202,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Tanda lanzada: bloque 30, semilla 53, 730 días (commit 2f832d2).
 - Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
 
+
+## Ronda 26 · 22 dic 02:35 UTC (23:35 Montevideo) · Widgets, avisos, actividad en vivo, Liquid Glass, reloj e icono de la app
+- Subidas en curso desde las 01:41 UTC (Android y TestFlight, con los arreglos de las rondas 20-25); no se sube otra. Fallo de TestFlight de las 23:52: era la prueba de idiomas («con» de «chili con carne»), ya arreglada en 307d210; la siguiente subida (00:34) salió bien. La tanda de auditoría 50933138684 sigue en cola.
+- Pasan: widgets-20 (iPhone y Android, 58), widgets-114, nativo-20 (215), liquid-glass, reloj-vivo-20 (57), reloj-idiomas, reloj-fases (115), acciones-nativas (1134 combinaciones). Nota: en un entorno nuevo hace falta `npm install --no-save --ignore-scripts jsdom@26.1.0`.
+- Test nuevo: `tests/widgets-datos-23.mjs` (12 casos de datos desordenados × es/en/pt × iPhone con reloj y Android: datos del widget, del reloj y de la actividad en vivo sin NaN ni errores; enganchado en `pruebas.mjs`). Sin errores reales en la app. Falsos positivos propios (primer borrador de la prueba inyectaba sin pasar por `sanearDatos`): corregido en la prueba.
+- Iconos de la app: la lógica de selección es de la batería 3 (no se toca).
+- Siguiente ronda: Mi PandarIA y misiones (vuelta a empezar).
