@@ -6633,6 +6633,11 @@ function toastUndo(msg, fn){
   const b=document.createElement('button'); b.className='link'; b.textContent=tx('Deshacer','Undo');
   b.addEventListener('click',e=>{ e.stopPropagation(); t.remove(); try{ fn(); }catch(err){} save(); render.keep=true; render(); refreshTopSafe(); toast(tx('Deshecho','Undone')); });
   t.appendChild(b); document.body.appendChild(t); setTimeout(()=>t.remove(),6000); }
+// 2.0 (ronda 29): «Deshacer» reinserta solo lo que se borró, en su sitio, sin devolver la lista vieja entera (así no quita lo que anotaste después)
+function reponerItems(actual, antes, quitados, clave){ const L=Array.isArray(actual)?actual:[], ids=new Set(L.map(x=>x&&x[clave]));
+  quitados.forEach(q=>{ if (!q||ids.has(q[clave])) return; const i0=antes.indexOf(q); let pos=L.length;
+    for (let j=i0+1;j<antes.length&&i0>=0;j++){ const k=L.findIndex(x=>x&&antes[j]&&x[clave]===antes[j][clave]); if (k>=0){ pos=k; break; } }
+    L.splice(pos,0,q); ids.add(q[clave]); }); return L; }
 let audioCtx=null;
 function beep(){
   if (!S.settings.sound) return;
@@ -7391,10 +7396,11 @@ function deleteRoutineAsk(id){
     okText:'Archivar en su lugar', ok:()=>archiveRoutine(id), noText:'Eliminar de todos modos', no:()=>deleteRoutine(id), danger2:true, cancelar:true});
 }
 function deleteRoutine(id){
-  const R0=S.routines.slice(), S0=S.sessions.slice(), P0=S.plan?clone(S.plan):S.plan, A0=S.active; // 1.9.5.4: se puede deshacer (con sus entrenos y el entreno en curso)
+  const R0=S.routines.slice(), S0=S.sessions.slice(), A0=S.active; // 1.9.5.4: se puede deshacer (con sus entrenos y el entreno en curso)
+  const QR=R0.filter(r=>r&&r.id===id), QS=S0.filter(s=>s&&s.routineId===id);
   S.routines=S.routines.filter(r=>r.id!==id); S.sessions=S.sessions.filter(s=>s.routineId!==id);
   if (S.active&&S.active.routineId===id) S.active=null;
-  save(); closeAllLayers(); toastUndo(tx('Rutina eliminada','Routine deleted',{pt:'Rotina excluída'}),()=>{ S.routines=R0; S.sessions=S0; S.plan=P0; if (A0 && !S.active) S.active=A0; });
+  save(); closeAllLayers(); toastUndo(tx('Rutina eliminada','Routine deleted',{pt:'Rotina excluída'}),()=>{ S.routines=reponerItems(S.routines,R0,QR,'id'); S.sessions=reponerItems(S.sessions,S0,QS,'id').sort((x,y)=>(+x.start||0)-(+y.start||0)); if (A0 && !S.active) S.active=A0; }); // 2.0 (ronda 29): no devuelve las listas viejas enteras
 }
 
 /* ---------- Editor de rutina ---------- */
@@ -7894,7 +7900,7 @@ SCREENS.archived = () => {
   <div class="row" style="gap:8px;margin-top:12px"><button class="btn sm grow" data-a="unarchive" data-v="${r.id}">${I('refresh',16)} Restaurar</button><button class="btn sm danger grow" data-a="delArchived" data-v="${r.id}">${I('trash',16)} Eliminar</button></div></div>`).join(''):'<div class="empty"><div class="big">🗂️</div>No tienes rutinas archivadas.</div>'}</div>`;
 };
 A.unarchive=id=>{ findR(id).archived=false; save(); refreshTop(); toast('Rutina restaurada'); };
-A.delArchived=id=>confirmBox({title:'¿Eliminar definitivamente?',text:'La rutina y todos sus entrenos desaparecerán del historial.',danger:true,okText:'Eliminar',ok:()=>{ const R0=S.routines.slice(), S0=S.sessions.slice(); S.routines=S.routines.filter(r=>r.id!==id); S.sessions=S.sessions.filter(s=>s.routineId!==id); save(); refreshTop(); toastUndo(tx('Eliminada','Deleted',{pt:'Excluída'}),()=>{ S.routines=R0; S.sessions=S0; }); }});
+A.delArchived=id=>confirmBox({title:'¿Eliminar definitivamente?',text:'La rutina y todos sus entrenos desaparecerán del historial.',danger:true,okText:'Eliminar',ok:()=>{ const R0=S.routines.slice(), S0=S.sessions.slice(), QR=R0.filter(r=>r&&r.id===id), QS=S0.filter(s=>s&&s.routineId===id); S.routines=S.routines.filter(r=>r.id!==id); S.sessions=S.sessions.filter(s=>s.routineId!==id); save(); refreshTop(); toastUndo(tx('Eliminada','Deleted',{pt:'Excluída'}),()=>{ S.routines=reponerItems(S.routines,R0,QR,'id'); S.sessions=reponerItems(S.sessions,S0,QS,'id').sort((x,y)=>(+x.start||0)-(+y.start||0)); }); }});
 SCREENS.avoid = () => {
   const a=S.settings.avoid||{}; const ids=Object.keys(a);
   return lhdr('Ejercicios evitados')+`<div class="lbody"><p class="mut sm" style="margin-top:0">PandarIA no usará estos ejercicios al crear rutinas. Márcalos desde la ficha de cada ejercicio.</p>
@@ -14854,8 +14860,9 @@ const lpRedraw=()=>{ const m=MODALS[MODALS.length-1]; if (!m) return; m.html=lim
 A.limpiarPruebas=()=>{ const {ent,ay}=pruebasDatos(); LP_SEL=new Set([...ent.map(s=>'s:'+s.id),...ay.map(x=>'f:'+x.start)]); openModal(limpiarHtml()); };
 A.lpTog=v=>{ if (LP_SEL.has(v)) LP_SEL.delete(v); else LP_SEL.add(v); lpRedraw(); };
 A.lpBorrar=()=>{ if (!LP_SEL.size) return; const S0=S.sessions.slice(), f=nut().fast, H0=f.history.slice(), n=LP_SEL.size;
+  const QS=S0.filter(s=>s&&LP_SEL.has('s:'+s.id)), QH=H0.filter(x=>x&&LP_SEL.has('f:'+x.start));
   S.sessions=S.sessions.filter(s=>!LP_SEL.has('s:'+s.id)); f.history=f.history.filter(x=>!LP_SEL.has('f:'+x.start)); save(); closeModal(); render.keep=true; render();
-  toastUndo(tx(`${n} borrados`,`${n} deleted`,{pt:`${n} apagados`}),()=>{ S.sessions=S0; f.history=H0; }); };
+  toastUndo(tx(`${n} borrados`,`${n} deleted`,{pt:`${n} apagados`}),()=>{ S.sessions=reponerItems(S.sessions,S0,QS,'id').sort((x,y)=>(+x.start||0)-(+y.start||0)); const f2=nut().fast; f2.history=reponerItems(f2.history,H0,QH,'start'); }); }; // 2.0 (ronda 29): reinserta solo lo borrado
 /* ---------- Tarjeta para compartir ---------- */
 // 1.13 · traducida (antes la imagen salía en español en inglés y portugués) y en dos formatos: post (4:5) e historia (9:16)
 function shareCardCanvas(s,fmt){
