@@ -15,6 +15,7 @@ const PERMITIDOS = {
   nuevoId: 'arreglo 9 (ronda 12): diario de comidas dañado o unido (función local)',
   sanearAyuno: 'arreglo 9 (ronda 14): Ayuno con una copia dañada o editada a mano',
   hora: 'arreglo 9 (ronda 14): comprobación local dentro de sanearAyuno',
+  supJunto: 'arreglo 13 (ronda 19): una superserie que se queda sola deja de serlo',
   datosParaExportar: 'arreglo 5 (ronda 7): el archivo exportado no lleva la cuenta de Google',
 };
 
