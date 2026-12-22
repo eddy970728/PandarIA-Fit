@@ -6269,6 +6269,9 @@ function animLoop(ts){
   els.forEach(el=>{ const ex=getEx(el.dataset.anim); if(ex.custom&&!ex.like) return;
     if (!el.isConnected) return;
     if (arriba && !arriba.contains(el) && !el.closest('#modals')) return;
+    // mientras la pantalla nueva entra (0,42 s), su figura se queda en su primera postura (ya viene dibujada): así el primer
+    // fotograma de la animación no carga con medir y dibujar la figura
+    if (arriba && arriba._t0 && ts-arriba._t0<420 && arriba.contains(el)) return;
     if (el.closest('#pfSalen')) return;
     if (!el.getClientRects().length) return;
     // 1.10 · fluidez y batería: las figuras fuera de la pantalla no se dibujan, y las miniaturas van a 30 fps (la grande, a 60)
@@ -6970,7 +6973,7 @@ function renderLayers(){
       // (el temporizador de reserva no retiene la pantalla: WeakRef, como en salirAnim; sin animaciones no se marca)
       if (contOK()){ el.style.willChange='transform'; el.addEventListener('animationend',()=>{ el.style.willChange=''; },{once:true});
         const ref=typeof WeakRef==='function'?new WeakRef(el):{deref:()=>el}; setTimeout(()=>{ const x=ref.deref(); if (x) x.style.willChange=''; },700); }
-      box.appendChild(el); }
+      el._t0=performance.now(); box.appendChild(el); }
     else el.style.animation='none';
     if (el.dataset.t!==l.t+(l.p.key||'')){ el.dataset.t=l.t+(l.p.key||''); el.innerHTML=''; }
     if (i===LAYERS.length-1 || !el.innerHTML) paintLayer(el,l);
@@ -7063,7 +7066,7 @@ function contAplicar(root,antes){
 }
 function refreshTop(){ const box=$('#layers'); const i=LAYERS.length-1; if(i>=0) paintLayer(box.children[i],LAYERS[i]); renderMini(); }
 function renderModals(){
-  const box=$('#modals'); pfAnimando(400);
+  const box=$('#modals'); pfAnimando(480);   // las hojas suben en 0,42 s
   // 1.13 · las ventanas que siguen igual no se rehacen (antes, al cerrar una, la de debajo volvía a entrar con su animación);
   // la que se cierra sale deslizándose hacia abajo
   const vivas=new Set(MODALS.map(m=>m._el).filter(Boolean));
@@ -16545,7 +16548,7 @@ function applyAnim(){ document.documentElement.dataset.fx=ANIM_ON()?'on':'off'; 
   // pestañas: entrada escalonada
   const tab0=A.tab;
   // 2.0 (batería 3) · «Más» solo abre o cierra su ventanita: sin la animación de entrada de pantalla, que era el parpadeo
-  A.tab=v=>{ if (v==='mas') return tab0(v); const ch=v!==TAB; tab0(v); if(!ch) return; sfx('tab'); const nb=document.querySelector('#nav button.on'); if(nb){ nb.classList.add('fx-splash'); } const vw=$('#view'); if (vw && ANIM_ON()){ const c=vw.classList.contains('enter')?'enter2':'enter'; vw.classList.remove('enter','enter2'); vw.classList.add(c); clearTimeout(vw._enterT); vw._enterT=setTimeout(()=>vw.classList.remove('enter','enter2'),700); pfAnimando(500); } };
+  A.tab=v=>{ if (v==='mas') return tab0(v); const ch=v!==TAB; tab0(v); if(!ch) return; sfx('tab'); const nb=document.querySelector('#nav button.on'); if(nb){ nb.classList.add('fx-splash'); } const vw=$('#view'); if (vw && ANIM_ON()){ const c=vw.classList.contains('enter')?'enter2':'enter'; vw.classList.remove('enter','enter2'); vw.classList.add(c); clearTimeout(vw._enterT); vw._enterT=setTimeout(()=>vw.classList.remove('enter','enter2'),700); pfAnimando(720); } };   // (los anillos terminan a los 0,7 s)
   // series
   const cs0=completeSet;
   completeSet=function(u,i,seguro){
