@@ -199,5 +199,6 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL (arreglado, solo con copia dañada o editada a mano; 2.0 nada más): en Mi despensa, una lista «Lo que falta» con elementos que no son texto (nulos, objetos) se pintaba como «[object Object]». Ahora `dsS()` los descarta y quita repetidos.
 - Test nuevo: `tests/despensa-datos-23.mjs` (19 copias dañadas × gratis/Premium × Hoy, Recetas y Despensa; enganchado en `pruebas.mjs`). Falló 2 de 38 antes del arreglo.
 - `ajustes-20`, `recetario-20`, `despensa-paridad` y `nutricion-20` pasan.
-- Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app (y lanzar la tanda siguiente: bloque 30, semilla 53, 730 días).
+- Tanda lanzada: bloque 30, semilla 53, 730 días (commit 2f832d2).
+- Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
 
