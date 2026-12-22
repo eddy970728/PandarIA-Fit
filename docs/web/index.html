@@ -6349,6 +6349,13 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
     if ('vasos' in N){ const L=(Array.isArray(N.vasos)?N.vasos:[]).filter(v=>v&&typeof v==='object').map(v=>Object.assign(v,{n:String(v.n==null?'':v.n),ml:+num(v.ml)})).filter(v=>v.ml>=20&&v.ml<=3000); if (L.length) N.vasos=L; else delete N.vasos; } }
   if (d.nutri&&d.nutri.fast&&typeof d.nutri.fast==='object') sanearAyuno(d.nutri.fast);
   if ('masc' in d){ const esObj=v=>v&&typeof v==='object'&&!Array.isArray(v); if (!esObj(d.masc)) delete d.masc; else ['got','pio'].forEach(k=>{ if (k in d.masc&&!esObj(d.masc[k])) delete d.masc[k]; }); }
+  // 2.0 (ronda 28): un entreno en curso de una copia dañada, editada a mano o bajada de la nube (sin ejercicios, series nulas, hora de inicio de texto, descanso raro) tumbaba Rutinas y el temporizador al abrir la app
+  if ('active' in d&&d.active!=null){ const A=d.active;
+    if (typeof A!=='object'||Array.isArray(A)) d.active=null;
+    else { A.start=ts(A.start); A.items=(Array.isArray(A.items)?A.items:[]).filter(it=>it&&typeof it==='object');
+      if (!Number.isFinite(A.start)||!A.items.length) d.active=null;
+      else { A.name=String(A.name==null?'':A.name); A.items.forEach(it=>{ it.sets=(Array.isArray(it.sets)?it.sets:[]).filter(z=>z&&typeof z==='object'); it.sets.forEach(z=>{ z.kg=num(z.kg); z.reps=num(z.reps); z.time=num(z.time); }); });
+        const R=A.rest; if (R!=null&&(typeof R!=='object'||Array.isArray(R)||!Number.isFinite(+num(R.end)))) A.rest=null; else if (R){ R.end=+num(R.end); R.total=+num(R.total)||1; } } } }
   // 2.0 (ronda 27): el plan semanal, Mi PandarIA (plan guardado por fechas, pausa, puntos máximos, días vistos) y el diario del día de una copia dañada o editada a mano
   // (un plan sin lista de días, un historial de plan con huecos o una pausa sin fechas) tumbaban Mi PandarIA y, con ella, todas las pestañas con un TypeError
   { const esO=v=>v&&typeof v==='object'&&!Array.isArray(v);

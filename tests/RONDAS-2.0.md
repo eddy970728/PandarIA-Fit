@@ -215,3 +215,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL (arreglado, solo con copia dañada o editada a mano; 2.0 nada más): un plan semanal sin lista de días (`plan.days` nulo o texto), un historial del plan de Mi PandarIA con huecos o que no es lista, o una rutina de un entreno con número en vez de texto lanzaban un TypeError al abrir cualquier pestaña (Mi PandarIA calcula en cada render). `sanearDatos` ahora normaliza `plan`, `diaLog`, `mp` (vis, ck, unl, plan, pausa, maxTot) y `mp` de cada entreno; `mpCalc` tolera `routineId` numérico.
 - Test nuevo: `tests/mipandaria-datos-23.mjs` (16 copias dañadas × es/en/pt × 5 pestañas, en 3 plataformas; 252 fallos sin el arreglo, 0 con él; enganchado en `pruebas.mjs`).
 - Siguiente ronda: Rutinas, editor y entreno en curso.
+
+## Ronda 28 · 22 dic 05:30 UTC (02:30 Montevideo) · Rutinas, editor y entreno en curso
+- Cola de GitHub: 4 tandas de auditoría y la subida de TestFlight siguen en cola desde las 04:37 UTC; no se lanza otra tanda ni otra subida.
+- Pasan: rutinas-20, rutinas-datos-20, rutina-archivar, nombres-rutinas, salud-entrenos.
+- ERROR REAL (arreglado, solo con copia dañada, editada a mano o bajada de la nube; 2.0 nada más): un entreno EN CURSO con ejercicios nulos o sin series, hora de inicio de texto o descanso raro (`S.active`) no pasaba por `sanearDatos`: TypeError al abrir el entreno y en el temporizador de música (`tipoRutina`). Ahora `sanearDatos` normaliza `active` (series y números, descanso) y lo descarta si no tiene hora de inicio ni ejercicios (no hay nada guardado que perder).
+- Test nuevo: `tests/entreno-curso-23.mjs` (11 casos × es/en/pt × 3 plataformas; 84 fallos sin el arreglo, 0 con él; enganchado en `pruebas.mjs`).
+- Siguiente ronda: Nutrición › Hoy y diario.
