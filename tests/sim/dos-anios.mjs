@@ -286,7 +286,9 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
   const gl = { barras: 0, visibles: 0, avisos: 0, menus: 0 }; const sumaGlass = () => { const g = a.w.__GLASS; if (g) for (const k in gl) gl[k] += g[k]; };
   const misIds = [];
   const raro = donde => { const t = a.texto(); const m = t.match(RAROS); if (m) f.raros.add(`${donde}: «${t.slice(Math.max(0, m.index - 50), m.index + 30).replace(/\s+/g, ' ').trim()}»`);
-    const c = t.replace(COMIDA_GORDA, '').match(CULPA); if (c) f.identidad.add(`${donde}: «${t.slice(Math.max(0, c.index - 50), c.index + 30).replace(/\s+/g, ' ').trim()}»`); };
+    const tApp = CULPA.test(t) ? a.ev(`(()=>{ let s=''; for (const q of ['#view','#layers','#modals','#nav']){ const r=document.querySelector(q); if (!r) continue; const it=document.createTreeWalker(r,4); let n; while ((n=it.nextNode())){ if (n.parentNode&&n.parentNode.closest&&n.parentNode.closest('[translate="no"]')) continue; s+=n.nodeValue+' '; } } return s; })()`) : t;
+    // 22 dic (auditoría de los 3000): la culpa se busca en lo que dice la app, no en los datos de los libros (pasos «cierra flojo», «almíbar flojo», nombres de alimentos), que van con translate="no"
+    const c = tApp.replace(COMIDA_GORDA, '').match(CULPA); if (c) f.identidad.add(`${donde}: «${tApp.slice(Math.max(0, c.index - 50), c.index + 30).replace(/\s+/g, ' ').trim()}»`); };
   const elegir = x => x[Math.floor(r() * x.length)];
   const limpiar = () => a.ev(`if (S.active) S.active=null; MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();`);
   const erroresDe = donde => { a.errores.splice(0).forEach(e => f.errores.add(`${htmlVieja ? '[en la ' + p.vIni + ', antes de actualizar] ' : ''}${donde}: ${e.slice(0, 260)}`)); RECH.splice(0).forEach(e => f.errores.add(`${donde}: ${e.slice(0, 260)}`)); };

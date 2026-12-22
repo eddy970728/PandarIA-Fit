@@ -8635,7 +8635,8 @@ SCREENS.intRun = () => {
   </div>`;
 };
 A.intPause=()=>{ if(!INT) return; if (INT.paused){ INT.t0+=Date.now()-INT.paused; INT.paused=null; } else INT.paused=Date.now(); refreshTop(); };
-A.intSkip=()=>{ intNext(true); };
+// 2.0 (auditoría de los 3000, Q252 y Q272): un toque en «Saltar» o en la X de una pantalla de intervalos que ya terminó (quedó un momento a la vista) no rompe nada
+A.intSkip=()=>{ if (!INT){ refreshTop(); return; } intNext(true); };
 A.intAdj=v=>{
   const p=intCur(); if(!INT||!p||p.type!=='rest') return;
   const el=((INT.paused||Date.now())-INT.t0)/1000;
@@ -8657,7 +8658,7 @@ function intNext(skipped){
   if (!intCur()){ intFinish(); return; }
   if (intLeft()>0) intAnnounce(); refreshTop();
 }
-A.intStop=()=>confirmBox({title:INT&&INT.cfg.fmt==='cardio'?tx('¿Terminar el cardio?','Finish cardio?',{pt:'Terminar o cardio?'}):tx('¿Terminar los intervalos?','Finish the intervals?',{pt:'Terminar os intervalos?'}),text:tx('Puedes guardar lo que hiciste hasta ahora o descartarlo.','You can save what you did so far or discard it.',{pt:'Você pode salvar o que fez até agora ou descartar.'}),okText:tx('Guardar y terminar','Save and finish',{pt:'Salvar e terminar'}),ok:()=>intFinish(),cancelar:tx('Seguir','Keep going',{pt:'Continuar'}),noText:tx('Descartar','Discard',{pt:'Descartar'}),no:()=>{ INT=null; delete S.intActivo; save(true); releaseAwake(); closeLayer(); toast(tx('Intervalos descartados','Intervals discarded',{pt:'Intervalos descartados'})); }});
+A.intStop=()=>!INT?refreshTop():confirmBox({title:INT&&INT.cfg.fmt==='cardio'?tx('¿Terminar el cardio?','Finish cardio?',{pt:'Terminar o cardio?'}):tx('¿Terminar los intervalos?','Finish the intervals?',{pt:'Terminar os intervalos?'}),text:tx('Puedes guardar lo que hiciste hasta ahora o descartarlo.','You can save what you did so far or discard it.',{pt:'Você pode salvar o que fez até agora ou descartar.'}),okText:tx('Guardar y terminar','Save and finish',{pt:'Salvar e terminar'}),ok:()=>intFinish(),cancelar:tx('Seguir','Keep going',{pt:'Continuar'}),noText:tx('Descartar','Discard',{pt:'Descartar'}),no:()=>{ INT=null; delete S.intActivo; save(true); releaseAwake(); closeLayer(); toast(tx('Intervalos descartados','Intervals discarded',{pt:'Intervalos descartados'})); }});
 function intTick(){
   if (!INT || INT.paused) return;
   const p=intCur(); if(!p) return;

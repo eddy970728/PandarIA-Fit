@@ -206,6 +206,9 @@ ev(`closeAllLayers(); S.settings.lang='es'; applyLang&&applyLang();`);
 ev(`A.tab('nutricion'); NSEG='comida'; RDV.q=''; A.nsub('recetas');`); avanzar(300);
 ok(ev(`!!document.querySelector('#view [data-a="openConsejos"]')`), 'Recetas no enlaza los consejos de cocina');
 
+// auditoría de los 3000 (Q252, Q272): «Saltar» o la X de unos intervalos que ya terminaron no rompen nada
+{ const n0 = errores.length; ev(`INT=null; A.intSkip(); A.intStop();`); avanzar(300); ok(errores.length === n0, 'intervalos terminados: «Saltar» o «Terminar» dan error'); ev(`closeAllLayers(); MODALS.length=0; renderModals();`); }
+
 ok(!errores.length, 'errores de la app: ' + errores.slice(0, 5).join(' | '));
 if (MAL.length) { MAL.forEach(m => console.log('MAL ' + m)); process.exit(1); }
 console.log('✓ Todo correcto'); process.exit(0);
