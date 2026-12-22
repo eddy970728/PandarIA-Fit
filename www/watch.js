@@ -434,7 +434,8 @@
       // 2.0 (Eddy, 21 dic) · intervalos terminados: se guardan o descartan también desde el reloj, con el esfuerzo elegido ahí
       case 'ivGuardar': if (S.intPend && S.intPend.session){ const ses = S.intPend.session; if (+o.esf >= 1 && +o.esf <= 10) ses.intensity = Math.round(+o.esf);
         const habia = MODALS.length; while (MODALS.length) closeModal(); const g = () => saveIntSession(ses); if (habia && typeof trasAtras === 'function') trasAtras(g); else g(); } break;
-      case 'ivDescartar': if (S.intPend){ delete S.intPend; save(true); while (MODALS.length) closeModal(); toast(T('No se guardó', 'Not saved', 'Não foi salvo')); } break;
+      case 'ivDescartar': if (S.intPend){ delete S.intPend; save(true); while (MODALS.length) closeModal(); toast(T('No se guardó', 'Not saved', 'Não foi salvo'));
+        setTimeout(() => { if (LAYERS.length && LAYERS[LAYERS.length - 1].t === 'intRun') closeLayer(); }, 500); } break;   // 2.0: se cierra la pantalla (y con ella la música de la sesión) sin esperar a abrir la app
       case 'empezar': {
         const r = findR(o.rid); if (!r) break;
         // 1.13 (decidido el 6 dic): empezar desde el reloj es Premium. Gratis empieza en el iPhone y el reloj se abre solo.

@@ -83,6 +83,9 @@ struct ResumenView: View {
         if let z = r.zonas, z.reduce(0, +) > 0 {
             Rotulo(t: L("Zonas de pulso", "Heart rate zones", "Zonas de frequência"))
             ZonasBarras(z: z)
+            // 2.0 (Eddy, 21 dic): en un yoga suave casi todo queda por debajo de Z1; se dice, para que no parezca que faltan minutos
+            let bajo = Int(((Double(r.segundos) - z.reduce(0, +)) / 60).rounded())
+            if bajo >= 1 { Text(L("Por debajo de Z1", "Below Z1", "Abaixo da Z1") + ": \(bajo) min").font(.system(size: 11)).foregroundStyle(Color.pfGris) }
             if r.pulsoMedio > 0 { Text(L("Pulso medio", "Average heart rate", "Frequência média") + ": \(r.pulsoMedio) " + L("lpm", "bpm", "bpm")).font(.system(size: 11)).foregroundStyle(Color.pfGris) }
         }
         if let prs = r.res?.prs, !prs.isEmpty {
