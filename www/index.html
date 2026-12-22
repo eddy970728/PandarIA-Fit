@@ -7375,7 +7375,7 @@ A.revW=v=>{ const b=document.querySelector(`#revw [data-v="${v}"]`); if(b) b.cla
 A.animFbSend=()=>{ const R=S.animRev||{}; const ids=Object.keys(R).filter(k=>EX[k]);
   const lines=REV_GROUPS.map(([g,n])=>{ const mine=ids.filter(k=>revGroup(EX[k])===g); if(!mine.length) return ''; return `== ${n} ==\n`+mine.map(k=>`${R[k].v==='ok'?'OK':'MAL'} ${k} (${EX[k].n})${R[k].n?' - '+R[k].n:''}`).join('\n'); }).filter(Boolean);
   const body=`Revisión de animaciones · versión ${APP_VERSION}\n${ids.filter(k=>R[k].v==='ok').length} correctas, ${ids.filter(k=>R[k].v==='bad').length} incorrectas\n\n${lines.join('\n\n')||'Sin votos todavía'}`;
-  openModal(`<div class="modal"><h3>${tx('Tus votos de animaciones','Your animation votes',{pt:'Seus votos de animações'})}</h3><p class="sm mut" style="line-height:1.45">${tx('Envía esta lista al creador (o cópiala y pégala en el chat) para aprobar las correctas y arreglar las demás.','Send this list to the creator (or copy and paste it in the chat) so the right ones are approved and the rest fixed. It stays in Spanish so the creator can read it.',{pt:'Envie esta lista ao criador (ou copie e cole no chat) para aprovar as corretas e corrigir as demais. Ela fica em espanhol para o criador poder ler.'})}</p><textarea class="inp" id="fbt" rows="7" style="width:100%;font-size:13px">${esc(body)}</textarea>
+  openModal(`<div class="modal"><h3>${tx('Tus votos de animaciones','Your animation votes',{pt:'Seus votos de animações'})}</h3><p class="sm mut" style="line-height:1.45">${tx('Envía esta lista al creador (o cópiala y pégala en el chat) para aprobar las correctas y arreglar las demás.','Send this list to the creator (or copy and paste it in the chat) so the right ones are approved and the rest fixed. It stays in Spanish so the creator can read it.',{pt:'Envie esta lista ao criador (ou copie e cole no chat) para aprovar as corretas e corrigir as demais. Ela fica em espanhol para o criador poder ler.'})}</p><textarea class="inp" id="fbt" rows="7" style="width:100%;font-size:13px" translate="no">${esc(body)}</textarea>
     <p class="xs mut">Correo: lunadoggybrustudios@gmail.com</p><div class="row" style="gap:8px;margin-top:10px"><button class="btn grow" data-a="closeModal">Cerrar</button><button class="btn grow" data-a="fbCopy">Copiar</button><a class="btn pri grow" style="text-align:center;text-decoration:none" href="mailto:lunadoggybrustudios@gmail.com?subject=${encodeURIComponent('PandarIA Fit · animaciones')}&body=${encodeURIComponent(body)}">Enviar</a></div></div>`,{center:true}); };
 A.fbCopy=()=>{ const t=$('#fbt').value; try{ navigator.clipboard.writeText(t).then(()=>toast('Copiado'),()=>fallbackCopy(t)); }catch(e){ fallbackCopy(t); } };
 SCREENS.exercise = p => {
@@ -11361,12 +11361,13 @@ A.exportCSV=()=>sheet('Exportar a Excel (CSV)',[
    Retos con amigos: un código lleva el reto (tipo, meta y fechas); cada uno ve su progreso en su teléfono.
    Para comparar, cada uno comparte un código de progreso que el otro pega. Sin servidor y sin cuentas. */
 const RETO_TIPOS={
-  entrenos:{n:'Entrenos',en:'Workouts',ic:'🏋️',u:['entrenos','workouts']},
-  minutos:{n:'Minutos entrenando',en:'Minutes training',ic:'⏱️',u:['min','min']},
-  agua:{n:'Días con la meta de agua',en:'Days hitting your water goal',ic:'💧',u:['días','days']},
-  ayunos:{n:'Ayunos completados',en:'Completed fasts',ic:'🌙',u:['ayunos','fasts']},
-  diario:{n:'Días con diario de comida',en:'Days with a food diary',ic:'🥗',u:['días','days']},
-  checkin:{n:'Días con check-in',en:'Days with a check-in',ic:'🌤️',u:['días','days']}
+  // 2.0 (auditoría de los 3000): con su portugués (antes «ayunos» salía sin traducir al compartir un reto en portugués)
+  entrenos:{n:'Entrenos',en:'Workouts',pt:'Treinos',ic:'🏋️',u:['entrenos','workouts','treinos']},
+  minutos:{n:'Minutos entrenando',en:'Minutes training',pt:'Minutos treinando',ic:'⏱️',u:['min','min','min']},
+  agua:{n:'Días con la meta de agua',en:'Days hitting your water goal',pt:'Dias com a meta de água',ic:'💧',u:['días','days','dias']},
+  ayunos:{n:'Ayunos completados',en:'Completed fasts',pt:'Jejuns concluídos',ic:'🌙',u:['ayunos','fasts','jejuns']},
+  diario:{n:'Días con diario de comida',en:'Days with a food diary',pt:'Dias com diário alimentar',ic:'🥗',u:['días','days','dias']},
+  checkin:{n:'Días con check-in',en:'Days with a check-in',pt:'Dias com check-in',ic:'🌤️',u:['días','days','dias']}
 };
 const mesKey=t=>{ const d=new Date(t); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
 const mesRango=k=>{ const [y,m]=k.split('-').map(Number); return [new Date(y,m-1,1).getTime(), new Date(y,m,1).getTime()]; };
@@ -11398,7 +11399,7 @@ function retoEstrella(k,d0,d1,dias,sem){ const nd=Math.round((d1-d0)/DAY), hace=
 }
 function retosPremios(){ const R0=S.retos=S.retos||{logros:{},amigos:[]}; let nuevo=null;
   retosMes().forEach(r=>{ const key=r.k+'|'+r.id; if (r.v>=r.meta && !R0.logros[key]){ R0.logros[key]=Date.now(); nuevo=r; } });
-  if (nuevo){ save(); setTimeout(()=>{ toast(tx(`🏅 ¡Reto del mes cumplido: ${RETO_TIPOS[nuevo.id].n}!`,`🏅 Monthly challenge done: ${RETO_TIPOS[nuevo.id].en}!`,{pt:`🏅 Desafio do mês cumprido: ${trS(RETO_TIPOS[nuevo.id].n)}!`}),'pr'); if (typeof confetti==='function') confetti({n:120}); },600); } }
+  if (nuevo){ save(); setTimeout(()=>{ toast(tx(`🏅 ¡Reto del mes cumplido: ${RETO_TIPOS[nuevo.id].n}!`,`🏅 Monthly challenge done: ${RETO_TIPOS[nuevo.id].en}!`,{pt:`🏅 Desafio do mês cumprido: ${RETO_TIPOS[nuevo.id].pt}!`}),'pr'); if (typeof confetti==='function') confetti({n:120}); },600); } }
 const b64u={enc:o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
   dec:s=>{ try{ s=String(s).trim().replace(/^PF[RP]-/,'').replace(/\s/g,''); s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; return JSON.parse(decodeURIComponent(escape(atob(s)))); }catch(e){ return null; } }};
 const retoCodigo=r=>'PFR-'+b64u.enc({v:1,id:r.id,n:r.n,t:r.t,m:r.m,d0:r.d0,d1:r.d1});
@@ -11407,14 +11408,14 @@ function barra(v,m){ const p=Math.min(100,Math.round(v/m*100)); return `<div sty
 function histRetos(){
   retosPremios(); const R0=S.retos=S.retos||{logros:{},amigos:[]}, now=Date.now();
   let h=`<div class="sec">${tx('Retos del mes','This month’s challenges')} · ${mesN(new Date().getMonth())}</div><div class="card" style="padding:4px 14px">`;
-  h+=retosMes().map((r,i)=>{ const T=RETO_TIPOS[r.id]; return `<div style="padding:10px 0;${i?'border-top:1px solid var(--line)':''}"><div class="row"><span style="font-size:20px">${r.estrella?'⭐':T.ic}</span><span class="grow b">${r.estrella?tx('Reto estrella: ','Star challenge: '):''}${tx(T.n,T.en)}</span><b style="color:${r.v>=r.meta?'var(--okt)':'var(--tx)'}">${r.v} / ${r.meta}${r.v>=r.meta?' ✓':''}</b></div>${barra(r.v,r.meta)}</div>`; }).join('')+`</div>`;
+  h+=retosMes().map((r,i)=>{ const T=RETO_TIPOS[r.id]; return `<div style="padding:10px 0;${i?'border-top:1px solid var(--line)':''}"><div class="row"><span style="font-size:20px">${r.estrella?'⭐':T.ic}</span><span class="grow b">${r.estrella?tx('Reto estrella: ','Star challenge: '):''}${tx(T.n,T.en,{pt:T.pt})}</span><b style="color:${r.v>=r.meta?'var(--okt)':'var(--tx)'}">${r.v} / ${r.meta}${r.v>=r.meta?' ✓':''}</b></div>${barra(r.v,r.meta)}</div>`; }).join('')+`</div>`;
   const med=Object.keys(R0.logros).length; if (med) h+=`<div class="xs mut" style="margin:-4px 2px 10px">🏅 ${tx(`${med} ${med===1?'reto del mes cumplido':'retos del mes cumplidos'} en total`,`${med} monthly ${med===1?'challenge':'challenges'} completed in total`,{pt:`${med} ${med===1?'desafio do mês cumprido':'desafios do mês cumpridos'} no total`})}</div>`;
   h+=`<div class="sec">${tx('Retos con amigos','Challenges with friends')}</div>`;
   const act=R0.amigos.filter(r=>r.d1>now-14*DAY);
   if (!act.length) h+=`<div class="card sm mut" style="line-height:1.5">${tx('Crea un reto, compártelo por WhatsApp con su código y comparad quién llega antes a la meta. Sin cuentas ni servidores: todo queda en vuestros teléfonos.','Create a challenge, share its code on WhatsApp and see who reaches the goal first. No accounts or servers: everything stays on your phones.')}</div>`;
   act.forEach(r=>{ const T=RETO_TIPOS[r.t], v=retoValor(r.t,r.d0,Math.min(r.d1,now+1)), fin=now>r.d1;
     const rivales=(r.rivales||[]).slice().sort((a,b)=>b.v-a.v);
-    h+=`<div class="card"><div class="row"><span style="font-size:22px">${T.ic}</span><div class="grow"><div class="b">${esc(r.n)}</div><div class="xs mut">${tx(T.n,T.en)} · ${tx('meta','goal')} ${r.m} · ${fin?tx('terminó el','ended on'):tx('hasta el','until')} ${fmtDate(r.d1-1)}</div></div></div>
+    h+=`<div class="card"><div class="row"><span style="font-size:22px">${T.ic}</span><div class="grow"><div class="b">${esc(r.n)}</div><div class="xs mut">${tx(T.n,T.en,{pt:T.pt})} · ${tx('meta','goal')} ${r.m} · ${fin?tx('terminó el','ended on'):tx('hasta el','until')} ${fmtDate(r.d1-1)}</div></div></div>
       <div class="row" style="margin-top:10px"><span class="grow sm b">${tx('Tú','You')}</span><b>${v} / ${r.m}${v>=r.m?' ✓':''}</b></div>${barra(v,r.m)}
       ${rivales.map(x=>`<div class="row" style="margin-top:8px"><span class="grow sm">${esc(x.n)}</span><span class="sm">${x.v} / ${r.m}</span></div>${barra(x.v,r.m)}<div class="xs mut">${tx('Actualizado','Updated')} ${fmtDate(x.at)}</div>`).join('')}
       <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm grow" data-a="retoCompartir" data-v="${r.id}">${I('upload',16)} ${tx('Invitar','Invite')}</button><button class="btn sm grow" data-a="retoProgreso" data-v="${r.id}">${I('chart',16)} ${tx('Mi progreso','My progress')}</button><button class="btn sm ghost" data-a="retoQuitar" data-v="${r.id}" aria-label="${tx('Quitar','Remove')}">${I('trash',16)}</button></div></div>`; });
@@ -11424,8 +11425,8 @@ function histRetos(){
 A.retoNuevo=()=>openLayer('retoNuevo',{t:'entrenos',m:12,dias:30,n:''});
 SCREENS.retoNuevo=p=>lhdr(tx('Crear reto','Create challenge'))+`<div class="lbody">
   <div class="field"><label>${tx('Nombre del reto','Challenge name')}</label><input class="inp" maxlength="40" placeholder="${tx('Ej.: Diciembre fuerte','E.g. Strong December')}" value="${esc(p.n)}" data-in="retoN"></div>
-  <div class="field"><label>${tx('Qué contamos','What we count')}</label><div class="chips">${Object.entries(RETO_TIPOS).map(([k,T])=>`<button class="chip ${p.t===k?'on':''}" data-a="retoT" data-v="${k}">${T.ic} ${tx(T.n,T.en)}</button>`).join('')}</div></div>
-  <div class="field"><label>${tx('Meta','Goal')} (${tx(RETO_TIPOS[p.t].u[0],RETO_TIPOS[p.t].u[1])})</label><input class="inp" type="number" inputmode="numeric" value="${p.m}" data-in="retoM"></div>
+  <div class="field"><label>${tx('Qué contamos','What we count')}</label><div class="chips">${Object.entries(RETO_TIPOS).map(([k,T])=>`<button class="chip ${p.t===k?'on':''}" data-a="retoT" data-v="${k}">${T.ic} ${tx(T.n,T.en,{pt:T.pt})}</button>`).join('')}</div></div>
+  <div class="field"><label>${tx('Meta','Goal')} (${tx(RETO_TIPOS[p.t].u[0],RETO_TIPOS[p.t].u[1],{pt:RETO_TIPOS[p.t].u[2]})})</label><input class="inp" type="number" inputmode="numeric" value="${p.m}" data-in="retoM"></div>
   <div class="field"><label>${tx('Duración','Length')}</label><div class="seg">${[[7,tx('1 semana','1 week')],[14,tx('2 semanas','2 weeks')],[30,tx('30 días','30 days')]].map(([d,l])=>`<button class="${p.dias===d?'on':''}" data-a="retoD" data-v="${d}">${l}</button>`).join('')}</div></div>
   <p class="xs mut" style="line-height:1.45">${tx('Empieza hoy. Cuentan los datos que registras en PandarIA Fit.','It starts today. What you log in PandarIA Fit counts.')}</p></div>
   <div class="lfoot"><button class="btn pri big" data-a="retoCrear">${tx('Crear y compartir','Create and share')}</button></div>`;
@@ -11437,7 +11438,7 @@ A.retoCrear=()=>{ const p=pkP(); const n=(p.n||'').trim()||tx('Reto PandarIA','P
   const d0=new Date(); d0.setHours(0,0,0,0); const r={id:uid(),n:n.slice(0,40),t:p.t,m:Math.round(p.m),d0:d0.getTime(),d1:d0.getTime()+p.dias*DAY,rivales:[]};
   const R0=S.retos=S.retos||{logros:{},amigos:[]}; R0.amigos.unshift(r); save(); closeLayer(); HSEG='retos'; render(); A.retoCompartir(r.id); };
 function retoMsg(r){ const T=RETO_TIPOS[r.t]; return tx(`¡Te reto en PandarIA Fit! «${r.n}»: ${r.m} ${T.u[0]} hasta el ${fmtDate(r.d1-1)}. Abre la app, ve a Mi historial › Retos › Pegar código y pega esto:\n${retoCodigo(r)}`,
-  `I challenge you on PandarIA Fit! «${r.n}»: ${r.m} ${T.u[1]} until ${fmtDate(r.d1-1)}. Open the app, go to My history › Challenges › Paste code and paste this:\n${retoCodigo(r)}`,{pt:`Desafio você no PandarIA Fit! «${r.n}»: ${r.m} ${trS(T.u[0])} até ${fmtDate(r.d1-1)}. Abra o app, vá em Meu histórico › Desafios › Colar código e cole isto:\n${retoCodigo(r)}`}); }
+  `I challenge you on PandarIA Fit! «${r.n}»: ${r.m} ${T.u[1]} until ${fmtDate(r.d1-1)}. Open the app, go to My history › Challenges › Paste code and paste this:\n${retoCodigo(r)}`,{pt:`Desafio você no PandarIA Fit! «${r.n}»: ${r.m} ${T.u[2]} até ${fmtDate(r.d1-1)}. Abra o app, vá em Meu histórico › Desafios › Colar código e cole isto:\n${retoCodigo(r)}`}); }
 function compartirTexto(t,titulo){ const Sh=capPlugin('Share'); if (Sh) return Sh.share({title:titulo,text:t,dialogTitle:titulo}).catch(()=>{}); if (navigator.share) return navigator.share({title:titulo,text:t}).catch(()=>{}); try{ navigator.clipboard.writeText(t).then(()=>toast(tx('Copiado','Copied')),()=>fallbackCopy(t)); }catch(e){ fallbackCopy(t); } }
 A.retoCompartir=id=>{ const r=((S.retos||{}).amigos||[]).find(x=>x.id===id); if (r) compartirTexto(retoMsg(r),tx('Reto de PandarIA Fit','PandarIA Fit challenge')); };
 A.retoProgreso=id=>{ const r=((S.retos||{}).amigos||[]).find(x=>x.id===id); if (!r) return; const v=retoValor(r.t,r.d0,Math.min(r.d1,Date.now()+1));
