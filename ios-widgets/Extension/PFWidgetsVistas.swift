@@ -22,15 +22,15 @@ struct PFEntrada: TimelineEntry {
 struct PFProveedor: TimelineProvider {
     func placeholder(in context: Context) -> PFEntrada { PFEntrada(date: Date(), d: .ejemplo) }
     func getSnapshot(in context: Context, completion: @escaping (PFEntrada) -> Void) {
-        completion(PFEntrada(date: Date(), d: context.isPreview ? .ejemplo : (PFDatos.leer() ?? .ejemplo)))
+        completion(PFEntrada(date: Date(), d: context.isPreview ? .ejemplo : (PFDatos.leer()?.para(Date()) ?? .ejemplo)))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<PFEntrada>) -> Void) {
         let d = PFDatos.leer() ?? PFWidgetDatos()
         let ahora = Date(), cal = Calendar.current
         // cada 15 min durante 2 h (la fase del ayuno y «te quedan X h» avanzan solos) y a medianoche (lo del día vuelve a cero)
         var fechas = (0..<9).map { ahora.addingTimeInterval(Double($0) * 900) }
-        if let manana = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: ahora)), manana < ahora.addingTimeInterval(2 * 3600) { fechas.append(manana) }
-        completion(Timeline(entries: fechas.sorted().map { PFEntrada(date: $0, d: d) }, policy: .after(ahora.addingTimeInterval(2 * 3600))))
+        if let manana = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: ahora)), manana < ahora.addingTimeInterval(24 * 3600) { fechas.append(manana) }
+        completion(Timeline(entries: fechas.sorted().map { PFEntrada(date: $0, d: d.para($0)) }, policy: .after(ahora.addingTimeInterval(2 * 3600))))
     }
 }
 

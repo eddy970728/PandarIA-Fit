@@ -842,13 +842,18 @@
     const nx = typeof nextInPlan === 'function' ? nextInPlan() : null, r = nx && nx.r;
     const dow = new Date().getDay(), done = trainedToday().length > 0;
     const anyR = S.routines.find(x => !x.archived);
-    let today;
     // 1.14 · Hoy toca y Racha son widgets gratis (antes, Premium)
-    if (done) today = {label:tx('HOY','TODAY'), title:tx('¡Hecho por hoy! 💪','Done for today! 💪'), sub: r ? tx('Próxima: ','Next: ',{pt:'Próxima: '}) + trS(r.name) : tx('Descansa y recupera','Rest and recover'), rid:''};
-    else if (r && (!S.plan || S.plan.days.includes(dow))) today = {label:tx('HOY TOCA','UP TODAY'), title: trS(r.name), sub: `~${routineMinutes(r)} min · ${plural(r.items.filter(i => !i.warm && !i.cool).length,tx('ejercicio','exercise'),tx('ejercicios','exercises'))}`, rid: r.id};
-    else if (r) today = {label:tx('HOY','TODAY'), title:tx('Día de descanso','Rest day'), sub:tx('Próxima: ','Next: ',{pt:'Próxima: '}) + trS(r.name), rid:''};
-    else if (anyR) today = {label:tx('TUS RUTINAS','YOUR ROUTINES'), title: trS(anyR.name), sub:tx('Toca para empezar','Tap to start'), rid: anyR.id};
-    else today = {label:tx('HOY TOCA','UP TODAY'), title:tx('Crea tu primera rutina','Create your first routine'), sub:tx('Toca para abrir la app','Tap to open the app'), rid:''};
+    const toca = (dw, hecho) => {
+      if (hecho) return {label:tx('HOY','TODAY'), title:tx('¡Hecho por hoy! 💪','Done for today! 💪'), sub: r ? tx('Próxima: ','Next: ',{pt:'Próxima: '}) + trS(r.name) : tx('Descansa y recupera','Rest and recover'), rid:''};
+      if (r && (!S.plan || S.plan.days.includes(dw))) return {label:tx('HOY TOCA','UP TODAY'), title: trS(r.name), sub: `~${routineMinutes(r)} min · ${plural(r.items.filter(i => !i.warm && !i.cool).length,tx('ejercicio','exercise'),tx('ejercicios','exercises'))}`, rid: r.id};
+      if (r) return {label:tx('HOY','TODAY'), title:tx('Día de descanso','Rest day'), sub:tx('Próxima: ','Next: ',{pt:'Próxima: '}) + trS(r.name), rid:''};
+      if (anyR) return {label:tx('TUS RUTINAS','YOUR ROUTINES'), title: trS(anyR.name), sub:tx('Toca para empezar','Tap to start'), rid: anyR.id};
+      return {label:tx('HOY TOCA','UP TODAY'), title:tx('Crea tu primera rutina','Create your first routine'), sub:tx('Toca para abrir la app','Tap to open the app'), rid:''};
+    };
+    const today = toca(dow, done);
+    // El widget sigue vivo aunque la app no se abra: van preparados los 7 días siguientes (sin ellos, al otro día seguía «¡Hecho por hoy!»)
+    today.day = dayKey();
+    today.luego = [1, 2, 3, 4, 5, 6, 7].map(i => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); return Object.assign({day: dayKey(d.getTime())}, toca(d.getDay(), false)); });
     if (today.rid === undefined) today.rid = '';
     today.done = done;
     // 1.8: el estado del día también en el widget Mi día

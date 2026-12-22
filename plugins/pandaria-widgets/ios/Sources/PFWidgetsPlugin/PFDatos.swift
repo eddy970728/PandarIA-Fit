@@ -31,7 +31,8 @@ enum PFLlavero {
 }
 
 // ---------- Lo que manda la app (widgetData() en native.js) ----------
-struct WToday: Codable { var label: String?; var title: String?; var sub: String?; var rid: String?; var done: Bool?; var estado: String? }
+struct WDia: Codable { var day: String?; var label: String?; var title: String?; var sub: String?; var rid: String? }
+struct WToday: Codable { var label: String?; var title: String?; var sub: String?; var rid: String?; var done: Bool?; var estado: String?; var day: String?; var luego: [WDia]? }
 struct WFase: Codable { var h: Double?; var n: String? }
 struct WFast: Codable { var active: Bool?; var start: Double?; var goalH: Double?; var plan: String?; var canStart: Bool?; var planH: Double?; var phases: [WFase]?; var desde: Double? }
 struct WVaso: Codable { var n: String?; var ml: Double? }
@@ -79,6 +80,32 @@ struct PFWidgetDatos: Codable {
         return n
     }
     var mpAbierta: Bool { (mp?.vis ?? false) && (mp?.abierta ?? false) && !(mp?.terminada ?? false) && mp?.rango != nil }
+
+    /// Lo que se ve en una fecha aunque la app no se haya abierto ese día: lo del día empieza de cero y «Hoy toca» es el de esa fecha
+    func para(_ fecha: Date) -> PFWidgetDatos {
+        var d = self
+        let c = PFWidgetDatos.hoyClave(fecha), ahora = PFWidgetDatos.hoyClave()
+        if let w = d.water?.day, w != c { d.water?.ml = 0; d.water?.day = ahora }
+        if let k = d.kcal?.day, k != c { d.kcal?.k = 0; d.kcal?.p = 0; d.kcal?.c = 0; d.kcal?.g = 0; d.kcal?.day = ahora }
+        guard let dia = d.today?.day, dia != c else { return d }
+        let luego = d.today?.luego ?? []
+        if let n = luego.first(where: { $0.day == c }) {
+            if n.rid != d.today?.rid { d.rutina = nil }
+            d.today = WToday(label: n.label, title: n.title, sub: n.sub, rid: n.rid, done: false, estado: "", day: c, luego: luego)
+        } else {
+            d.rutina = nil
+            d.today = WToday(label: t("HOY TOCA", "UP TODAY", "HOJE"), title: t("Abre la app", "Open the app", "Abra o app"), sub: "", rid: "", done: false, estado: "", day: c, luego: luego)
+        }
+        d.calor = 0; d.aguaUlt = nil
+        d.mp?.puntos = 0
+        if let acts = d.mp?.acts { d.mp?.acts = acts.map { (x: WAct) -> WAct in var a = x; a.ok = false; return a } }
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
+        var cal = Calendar(identifier: .gregorian); cal.firstWeekday = 2; cal.minimumDaysInFirstWeek = 4
+        if let antes = f.date(from: dia), !cal.isDate(antes, equalTo: fecha, toGranularity: .weekOfYear) {
+            d.streak?.done = 0; d.semDias = [false, false, false, false, false, false, false]
+        }
+        return d
+    }
 
     static var ejemplo: PFWidgetDatos {
         let i = PFDatos.idiomaSistema, ahora = Date().timeIntervalSince1970 * 1000
