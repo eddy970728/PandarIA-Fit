@@ -65,13 +65,15 @@ export async function usarB4({ a, p, st, r, f, erroresDe, limpiar, raro, reg, di
       if (tca && kcal(t)) malo('reglas', `TCA: la ficha de ${id} muestra calorías`);
       raro('B4 ficha');
       if (a.ev(`rdAcceso('${id}')`) && r() < (premium ? 0.5 : 0.3)) {
-        const antes = a.ev(`(nd().diario[dayKey()]||[]).filter(x=>x.fid==='R:${id}').length`);
+        const dk = a.ev('dayKeyOf()'), otroDia = dk !== a.ev('dayKey()'); const antes = a.ev(`(nd().diario['${dk}']||[]).filter(x=>x.fid==='R:${id}').length`);
         a.tocar('rdDiario');
         // la ventana de «Añadir al diario» (la de los gramos y la comida); si encima salió otra cosa (un entreno que terminó), no cuenta
+        // 22 dic (Q777): si el diario está en otro día, la ventana tiene que decir a qué día va
+        if (otroDia && !a.ev(`/Se añade al|It will be added to|Será adicionada em/.test((document.querySelector('#modals')||{}).textContent||'')`) && a.ev(`!!document.querySelector('#modals [data-a="rdaqMeal"]')`)) malo('datos', `«Añadir al diario» va al ${dk} sin decirlo`);
         const v = a.ev(`(()=>{ const m=[...document.querySelectorAll('#modals .scrim')].find(x=>x.querySelector('[data-a="rdaqMeal"]')); if (!m) return MODALS.length?'otra':'ninguna'; const b=m.querySelector('.btn.pri[data-a="cbm"]'); if (!b) return 'sin botón'; b.click(); return 'ok'; })()`);
         a.avanzar(400);
-        if (v === 'ok') { const desp = a.ev(`(nd().diario[dayKey()]||[]).filter(x=>x.fid==='R:${id}').length`);
-          if (desp <= antes) malo('datos', `«Añadir al diario» no guardó la receta ${id}`); else c.diario++; }
+        if (v === 'ok') { const desp = a.ev(`(nd().diario['${dk}']||[]).filter(x=>x.fid==='R:${id}').length`);
+          if (desp <= antes) malo('datos', `«Añadir al diario» no guardó la receta ${id} en ${dk}`); else c.diario++; }
         else if (v !== 'otra') malo('datos', `«Añadir al diario» de ${id}: ${v === 'ninguna' ? 'no abre su ventana' : 'la ventana no tiene botón'}`);
         else c.diarioTapado = (c.diarioTapado || 0) + 1;
       }

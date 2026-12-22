@@ -164,6 +164,15 @@ console.log(`Cálculo de recetas (mediana en el simulador): ${ms} ms · carga de
   a2.ev(`A.nsub('hoy');`); a2.avanzar(300); ok(a2.ev('$("#view").textContent').length > 200, 'sin datos: Hoy no se pinta');
   ok(!a2.errores.length, 'sin datos: errores ' + a2.errores.slice(0, 3).join(' | ')); }
 
+// ---------- 6b. El día que se mira en el diario (auditoría de los 3000, Q777) ----------
+ev(`closeAllLayers(); NUT_DAY=null; NUT_DAY_DIA=null; A.dDay(-1);`);
+const ayer = ev('dayKeyOf()'); ok(ayer !== ev('dayKey()'), 'A.dDay(-1) no cambia el día del diario');
+ev(`window.isPremium=()=>true; rdPasos(); openLayer('rdReceta',{id:'AR1',pg:0}); A.rdDiario();`); avanzar(300);
+ok(/Se añade al/.test(ev(`($('#modals')||{}).textContent||''`)), '«Añadir al diario» en otro día no dice a qué día va');
+ev(`closeAllLayers(); MODALS.length=0; renderModals();`);
+w.__T += 24 * 3600e3; avanzar(100);
+ok(ev('dayKeyOf()') === ev('dayKey()'), 'al día siguiente el diario no vuelve a hoy');
+
 // ---------- 7. Biblioteca: consejos de los libros fuente y dietas religiosas ----------
 ev(`closeAllLayers(); A.openCiencia(); A.kbArea('alimentacion');`); avanzar(300);
 ok(ev(`!!document.querySelector('#layers .layer:last-child [data-a="openConsejos"]')`), 'la biblioteca no enlaza los consejos de los libros');

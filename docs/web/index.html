@@ -10909,7 +10909,9 @@ ALIM_REC_RAW.trim().split('\n').forEach(l=>{ if(!l) return; const [id,n,syn,cat,
 const ALIM_POP=new Set(['20045','18069','01123','01077','09040','09003','05064','23562','11367','16015','20038','04053','01228','01116','11529','11253','14209','09200','16070','16057','01026','15121','20121','05062','01129']);
 const ALIM_CAT_RANK={propio:0,receta:0,fruta:1,verdura:1,legumbre:1,cereal:2,lacteo:2,huevo:2,carne:2,ave:2,pescado:2,semilla:3,grasa:3,bebida:3,condimento:4,suplemento:4,dulce:4,snack:5,preparado:5};
 const MAC=['k','p','c','g','f','a','na'];
-let NUT_DAY=null; // día que se está viendo en el diario (null = hoy)
+let NUT_DAY=null, NUT_DAY_DIA=null; // día que se está viendo en el diario (null = hoy) y el día en que se eligió
+// 2.0 (auditoría de los 3000, 22 dic): si se eligió otro día y ya es otro día (la app siguió abierta), se vuelve a hoy;
+// antes una receta añadida desde Recetas días después iba sin aviso al día que se había mirado
 const prem = () => typeof isPremium!=='function' || isPremium();
 const payFor = r => (typeof A.pfGo==='function' ? A.pfGo(r) : toast('Disponible con PandarIA Fit Premium'));
 function nd(){ const n=nut(); n.diario=n.diario||{}; n.alim=n.alim||[]; n.recetas=n.recetas||[]; n.comidas=n.comidas||[]; n.fav=n.fav||[];
@@ -10935,7 +10937,7 @@ function alimGet(id){
 const ALIM_NOMBRE_VIEJO={'09175':'Mamey','15034':'Pescado blanco','15241':'Trucha','15100':'Pejerrey','15111':'Pez espada','15092':'Lubina','15194':'Dorado','15235':'Bagre','15102':'Pargo','15038':'Mero','15060':'Sierra','15052':'Lisa'};
 function dNom(e){ const f=e&&ALIM[e.fid]; return f&&ALIM_NOMBRE_VIEJO[e.fid]&&ALIM_NOMBRE_VIEJO[e.fid]===e.n?f.n:(e&&e.n)||''; }
 function alimMac(f,g){ const o={}; MAC.forEach(m=>o[m]=f[m]==null?null:Math.round(f[m]*g/100*10)/10); o.k=Math.round(f.k*g/100); return o; }
-function dayKeyOf(){ return NUT_DAY||dayKey(); }
+function dayKeyOf(){ if (NUT_DAY && NUT_DAY_DIA && NUT_DAY_DIA!==dayKey()) NUT_DAY=null; return NUT_DAY||dayKey(); }
 // solo lectura: mirar el diario no debe crear datos vacíos (1.8)
 function dayItems(k){ const D=S.nutri&&S.nutri.diario; return (D&&D[k||dayKeyOf()])||[]; }
 function dayTotals(k){ const t={k:0,p:0,c:0,g:0,f:0,a:0,na:0}; dayItems(k).forEach(e=>MAC.forEach(m=>t[m]+=+e[m]||0)); MAC.forEach(m=>t[m]=Math.round(t[m]*10)/10); t.k=Math.round(t.k); return t; }
@@ -11623,7 +11625,7 @@ function habitosResumen(k){
   const row=(ic,t,v)=>`<div class="row" style="gap:10px;padding:4px 0"><span style="color:var(--okt)">${I(ic,18)}</span><span class="grow sm">${t}</span><b class="sm">${v}</b></div>`;
   return `<div class="sm mut" style="line-height:1.45;margin-bottom:6px">Modo hábitos: registras lo que comes sin contar calorías.</div>${row('check','Comidas del día',meals)}${row('leaf','Frutas y verduras',fv)}${row('dumbbell','Comidas con proteína',prot)}`;
 }
-A.dDay=v=>{ const cur=new Date(dayKeyOf()+'T12:00').getTime()+(+v)*DAY; const k=dayKey(cur); NUT_DAY = k===dayKey()||cur>Date.now()?null:k; render.keep=true; render(); };
+A.dDay=v=>{ const cur=new Date(dayKeyOf()+'T12:00').getTime()+(+v)*DAY; const k=dayKey(cur); NUT_DAY = k===dayKey()||cur>Date.now()?null:k; NUT_DAY_DIA=NUT_DAY?dayKey():null; render.keep=true; render(); };
 A.dPay=()=>payFor('diario');
 A.dQPay=()=>payFor('calidad');
 // Calidad del día: fibra (EFSA), sodio (OMS) y proteína repartida (ISSN). Avisos suaves, nunca alarmas.
@@ -12266,6 +12268,7 @@ A.rdDiario=()=>{ const p=rdP(); if (!p) return; if (!rdAcceso(p.id)) return rdLi
     <div class="row" style="gap:8px;margin:10px 0"><span class="sm grow">${tx('Gramos','Grams',{pt:'Gramas'})}</span><input class="inp" style="width:110px;text-align:center" type="text" inputmode="decimal" autocomplete="off" value="${RD_AQ.g}" data-in="rdaqG"></div>
     <div class="xs mut" style="margin:-4px 4px 10px">${tx(`1 ración: ${fmtNum(r.rg)} g`,`1 serving: ${fmtNum(r.rg)} g`,{pt:`1 porção: ${fmtNum(r.rg)} g`})}${med?' · '+tx(`a tu medida: ${fmtNum(med)} g`,`your portion: ${fmtNum(med)} g`,{pt:`sob medida: ${fmtNum(med)} g`}):''}</div>
     <div id="rdaqprev" class="sm" style="margin:4px 4px 12px">${prev()}</div>
+    ${dayKeyOf()!==dayKey()?`<div class="xs" style="margin:0 4px 10px;color:var(--bluet)">${tx(`Se añade al ${fmtDate(new Date(dayKeyOf()+'T12:00').getTime())}, el día que estás viendo en el diario.`,`It will be added to ${fmtDate(new Date(dayKeyOf()+'T12:00').getTime())}, the day you are viewing in the diary.`,{pt:`Será adicionada em ${fmtDate(new Date(dayKeyOf()+'T12:00').getTime())}, o dia que você está vendo no diário.`})}</div>`:''}
     <div class="chips" style="margin-bottom:12px">${MEALS.map(([m,lb])=>`<button class="chip ${RD_AQ.m===m?'on':''}" data-a="rdaqMeal" data-v="${m}">${lb}</button>`).join('')}</div>
     <button class="btn pri big" data-a="cbm" data-v="${ok}">${tx('Añadir','Add',{pt:'Adicionar'})}</button></div>`);
 };
