@@ -209,3 +209,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Test nuevo: `tests/widgets-datos-23.mjs` (12 casos de datos desordenados × es/en/pt × iPhone con reloj y Android: datos del widget, del reloj y de la actividad en vivo sin NaN ni errores; enganchado en `pruebas.mjs`). Sin errores reales en la app. Falsos positivos propios (primer borrador de la prueba inyectaba sin pasar por `sanearDatos`): corregido en la prueba.
 - Iconos de la app: la lógica de selección es de la batería 3 (no se toca).
 - Siguiente ronda: Mi PandarIA y misiones (vuelta a empezar).
+
+## Ronda 27 · 22 dic 04:15 UTC (01:15 Montevideo) · Mi PandarIA y misiones (vuelta a empezar)
+- Cola de GitHub: 7 tandas de auditoría en cola desde las 00:15 UTC (nadie las ejecuta); no se lanza otra.
+- ERROR REAL (arreglado, solo con copia dañada o editada a mano; 2.0 nada más): un plan semanal sin lista de días (`plan.days` nulo o texto), un historial del plan de Mi PandarIA con huecos o que no es lista, o una rutina de un entreno con número en vez de texto lanzaban un TypeError al abrir cualquier pestaña (Mi PandarIA calcula en cada render). `sanearDatos` ahora normaliza `plan`, `diaLog`, `mp` (vis, ck, unl, plan, pausa, maxTot) y `mp` de cada entreno; `mpCalc` tolera `routineId` numérico.
+- Test nuevo: `tests/mipandaria-datos-23.mjs` (16 copias dañadas × es/en/pt × 5 pestañas, en 3 plataformas; 252 fallos sin el arreglo, 0 con él; enganchado en `pruebas.mjs`).
+- Siguiente ronda: Rutinas, editor y entreno en curso.

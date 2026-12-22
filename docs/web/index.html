@@ -6349,6 +6349,19 @@ function sanearDatos(d){ if (!d||typeof d!=='object') return d;
     if ('vasos' in N){ const L=(Array.isArray(N.vasos)?N.vasos:[]).filter(v=>v&&typeof v==='object').map(v=>Object.assign(v,{n:String(v.n==null?'':v.n),ml:+num(v.ml)})).filter(v=>v.ml>=20&&v.ml<=3000); if (L.length) N.vasos=L; else delete N.vasos; } }
   if (d.nutri&&d.nutri.fast&&typeof d.nutri.fast==='object') sanearAyuno(d.nutri.fast);
   if ('masc' in d){ const esObj=v=>v&&typeof v==='object'&&!Array.isArray(v); if (!esObj(d.masc)) delete d.masc; else ['got','pio'].forEach(k=>{ if (k in d.masc&&!esObj(d.masc[k])) delete d.masc[k]; }); }
+  // 2.0 (ronda 27): el plan semanal, Mi PandarIA (plan guardado por fechas, pausa, puntos máximos, días vistos) y el diario del día de una copia dañada o editada a mano
+  // (un plan sin lista de días, un historial de plan con huecos o una pausa sin fechas) tumbaban Mi PandarIA y, con ella, todas las pestañas con un TypeError
+  { const esO=v=>v&&typeof v==='object'&&!Array.isArray(v);
+    if ('plan' in d&&d.plan!=null){ if (!esO(d.plan)||!Array.isArray(d.plan.days)) d.plan=null; else d.plan.days=[...new Set(d.plan.days.map(v=>+num(v)).filter(v=>Number.isInteger(v)&&v>=0&&v<=6))]; }
+    if ('diaLog' in d&&!esO(d.diaLog)) d.diaLog={};
+    if ('mp' in d){ if (!esO(d.mp)) delete d.mp; else { const M=d.mp;
+      if ('vis' in M&&!esO(M.vis)) M.vis={};
+      if ('ck' in M&&!esO(M.ck)) delete M.ck;
+      if ('unl' in M&&M.unl&&typeof M.unl!=='string') M.unl=dayKey();
+      if ('plan' in M) M.plan=(Array.isArray(M.plan)?M.plan:[]).filter(x=>esO(x)&&typeof x.desde==='string'&&Array.isArray(x.days));
+      if ('pausa' in M&&M.pausa!=null&&!(esO(M.pausa)&&typeof M.pausa.a==='string'&&typeof M.pausa.b==='string')) delete M.pausa;
+      if ('maxTot' in M){ const v=+num(M.maxTot); if (Number.isFinite(v)&&v>=0) M.maxTot=v; else delete M.maxTot; } } }
+    d.sessions.forEach(x=>{ if ('mp' in x&&x.mp!=null&&!esO(x.mp)) delete x.mp; }); }
   // 2.0 (ronda 12): el diario de comidas de una copia dañada, editada a mano o unida de dos teléfonos (un día que no es lista, una comida nula, un número como texto, un id repetido)
   // hacía que dayTotals lanzara un TypeError y Nutrición se quedara sin pintar: se quitan los huecos, los números pasan a número y la entrada repetida recibe un id nuevo (no se pierde ninguna)
   if (d.nutri&&typeof d.nutri==='object'){ const N=d.nutri, vistos=new Set();
@@ -21300,7 +21313,7 @@ function mpCalc(){
   const hasta=mpHasta();
   for (let k=MP_INI;k<=hasta;k=mpSum(k,1)){
     const ss=ses[k]||[], norm=ss.filter(s=>!s.mp&&!(s.ext&&s.ext.manual)&&((s.end||0)-(s.start||0))>=10*60000), /* 1.12: lo escrito a mano en Salud no da puntos */ acts=[...new Set(ss.filter(s=>s.mp&&s.mp.ok).map(s=>s.mp.k))];
-    const plan=mpPlanDia(k), rutina=norm.some(s=>s.routineId&&s.routineId.indexOf('__')!==0);
+    const plan=mpPlanDia(k), rutina=norm.some(s=>s.routineId&&String(s.routineId).indexOf('__')!==0);
     // 1.13 · arreglo: antes sumaba solo los vasos apuntados; ahora la misma cuenta que el anillo de Agua (vasos, bebidas del diario y el resto)
     const agua=waterToday(k), comidas=(Dd[k]||[]).length;
     const ck=!!(L[k]&&L[k].ck)||!!(mpS().ck&&mpS().ck[k])||(k===hoy&&typeof v3Checkin==='function'&&!!v3Checkin());
