@@ -467,7 +467,7 @@
           push(mk(ID.fastWin, tx(`Tu ventana de comida cierra en ${fmtEvery(lead / 60000)}`, `Your eating window closes in ${fmtEvery(lead / 60000)}`,{pt:`Sua janela de alimentação fecha em ${trS(fmtEvery(lead / 60000))}`}), tx('Buen momento para tu última comida, con proteína.', 'Good time for your last meal, with protein.'), new Date(close - lead), 'ayuno', {go:'fast'}), 'move');
           push(mk(ID.fastStart, tx('Hora de empezar tu ayuno ⏱️', 'Time to start your fast ⏱️'), tx(`Plan ${plan.n}. Toca para empezarlo.`, `${plan.n} plan. Tap to start it.`,{pt:`Plano ${plan.n}. Toque para começar.`}), new Date(close), 'ayuno', {go:'fast'}, 'AYUNO'), 'move');
         }
-        if (n.fastDaily) for (let d = 0; d < 2; d++)
+        if (n.fastDaily && f.plan !== '5:2' && !(typeof ayunoVetado === 'function' && ayunoVetado())) for (let d = 0; d < 2; d++)   // 2.0 (ronda 23): ni con el ayuno no recomendado ni con 5:2
           push(mk(ID.fastDaily + d, tx('Hora de empezar tu ayuno ⏱️', 'Time to start your fast ⏱️'), tx(`Plan ${(plan && plan.n) || 'libre'}. Toca Empezar ayuno.`, `${(plan && plan.n) || 'Free'} plan. Tap Start fast.`,{pt:`Plano ${(plan && plan.n) || 'livre'}. Toque em Começar jejum.`}), atTime(now + d * DAYMS, n.fastDailyTime), 'ayuno', {go:'fast'}, 'AYUNO'), 'none');
       }
     }
@@ -860,7 +860,7 @@
     try { const E = prem && !done && typeof estadoDia === 'function' ? estadoDia() : null; today.estado = E && E.score != null ? `${E.score} · ${E.word}` : ''; } catch (e) { today.estado = ''; }
     const f = S.nutri && S.nutri.fast;
     const planO = f ? (FAST_PLANS[f.plan] || {}) : {}, planN = f ? trN(planO.n || '') : '';
-    const canStart = !!(f && f.screened && !f.blocked && f.plan !== '5:2');
+    const canStart = !!(f && f.screened && !f.blocked && f.plan !== '5:2' && !(typeof ayunoVetado === 'function' && ayunoVetado()));
     let desde = 0; try{ if (f && f.horario && f.horario.on && planO.h && typeof fastHorarioIni === 'function'){ const s = fastHorarioIni(); if (Date.now() < s + planO.h * 3600000) desde = s; } }catch(e){}
     const phases = typeof fastFases === 'function' ? fastFases().map(x => ({h: x.h, n: x.n})) : [];
     const fast = f && f.active ? {active: true, start: f.active.start, goalH: f.active.goalH || 0, plan: planN, canStart, planH: planO.h || 0, phases}
