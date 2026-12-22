@@ -9268,7 +9268,7 @@ const INJURIES = {
 };
 // 2.0 (Batería 4, Eddy 21 dic): condiciones opcionales del perfil, como «Embarazada o dando el pecho»
 const CONDICIONES={
-  osteoporosis:{n:'Osteoporosis u osteopenia', kb:'osteo.ejercicio', ex:['crunch','crunch_bici','crunch_declinado','crunch_fitball','crunch_inverso','crunch_maq','crunch_polea','v_ups','pil_teaser','pil_roll_up','pil_rodar','russian_twist','abdominales','encogimientos']},
+  osteoporosis:{n:'Osteoporosis u osteopenia', kb:'osteo.ejercicio', ex:['crunch','crunch_bici','crunch_declinado','crunch_fitball','crunch_inverso','crunch_maq','crunch_polea','v_ups','pil_teaser','pil_roll_up','pil_rodar','russian_twist','toes_to_bar','encogimientos']}, // 22 dic: «abdominales» no era un ejercicio; toes to bar enrolla la columna
   artrosis:{n:'Artrosis de rodilla o cadera', kb:'artrosis.ejercicio', ex:[]},
   lumbalgia:{n:'Dolor lumbar de más de 3 meses', kb:'lumbalgia.activo', ex:[]}};
 const HIGH_IMPACT=['burpees','box_jump','sentadilla_salto','zancada_salto','skater','sprint','saltar_comba','jumping_jacks','flexiones_pliometricas','skipping','sentadilla_pistol','wall_ball','cinta_curva','cuerdas_golpes','balon_suelo','muscle_up'];
@@ -10975,7 +10975,7 @@ function mealNow(){ const h=new Date().getHours(); return h<11?'desayuno':h<15?'
 // Qué no encaja con tus preferencias
 function alimConflicts(f){
   const P=nd().prefs, out=[]; const fl=f.fl||'';
-  evitarSet().forEach(x=>{ if (fl.includes(x)) out.push('Contiene '+ALIM_FL[x]); });
+  evitarSet().forEach(x=>{ if (fl.includes(x)) out.push(tx('Contiene '+ALIM_FL[x],'Contains '+ALIM_FL_EN[x],{pt:'Contém '+ALIM_FL_PT[x]})); }); // 2.0: los 5 alérgenos nuevos no estaban en el traductor («Contains apio»)
   if (P.dieta==='vegetariano' && fl.includes('A')) out.push('No es vegetariano');
   if (P.dieta==='vegano' && /[AVLH]/.test(fl)) out.push('No es vegano');
   return out;
@@ -14077,14 +14077,23 @@ const CQ_VACIAS=new Set('puedo puede debo debe deberia como cual cuales cuando c
 const CQ_SIN={gym:'gimnasio',adelgazar:'bajar peso grasa',barriga:'cintura grasa',panza:'cintura grasa',dieta:'comida calorias',kilos:'peso',musculos:'musculo',cansado:'cansancio rendimiento',cansada:'cansancio rendimiento',triste:'animo',deprimido:'animo',agotado:'cansancio',lesion:'dolor molestia',duele:'dolor molestia',caminar:'pasos',andar:'pasos',hidratacion:'agua',beber:'agua',creatine:'creatina',sleep:'sueno',protein:'proteina',fasting:'ayuno',jejum:'ayuno',treino:'entreno',academia:'gimnasio'};
 // distancia de edición ≤ 1 (una letra de más, de menos o cambiada)
 function cqCasi(a,b){ if (a===b) return true; const la=a.length, lb=b.length; if (Math.abs(la-lb)>1||la<5) return false; let i=0,j=0,d=0; while (i<la&&j<lb){ if (a[i]===b[j]){ i++; j++; continue; } if (++d>1) return false; if (la>lb) i++; else if (lb>la) j++; else { i++; j++; } } return d+(la-i)+(lb-j)<=1; }
-function cqBuscar(sec,qs){ const L=CQ.filter(q=>!sec||q.s===sec); let w=cqNorm(qs).replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(x=>x.length>2&&!CQ_VACIAS.has(x)); w=w.concat(...w.map(x=>CQ_SIN[x]?CQ_SIN[x].split(' '):[])); if (!w.length) return sec?L:[];
-  return L.map(q=>{ const h=cqNorm(tx(q.q[0],q.q[1])+' '+q.alias), hw=h.replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/); return [w.filter(x=>h.includes(x)||h.includes(x.slice(0,-1))||hw.some(y=>cqCasi(x,y))).length,q]; }).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]); }
+// 2.0 (pruebas de Eddy, 22 dic): «que» o «como puedo» solo tienen palabras vacías y salía «No está en la guía»;
+// ahora se busca la frase tal cual (primero las preguntas que empiezan así) y, con menos de 3 letras, se pide seguir escribiendo
+const cqFrase=qs=>cqNorm(qs).replace(/[^a-z0-9ñ ]/g,' ').replace(/\s+/g,' ').trim();
+const cqCorta=qs=>{ const f=cqFrase(qs); return !!f && f.replace(/ /g,'').length<3; };
+const cqSigue=()=>tx('Sigue escribiendo para buscar…','Keep typing to search…',{pt:'Continue digitando para buscar…'});
+function cqBuscar(sec,qs){ const L=CQ.filter(q=>!sec||q.s===sec), fr=cqFrase(qs); let w=fr.split(' ').filter(x=>x.length>2&&!CQ_VACIAS.has(x)); w=w.concat(...w.map(x=>CQ_SIN[x]?CQ_SIN[x].split(' '):[]));
+  const plano=q=>' '+cqFrase(tx(q.q[0],q.q[1])+' '+q.alias)+' ';
+  if (!w.length){ if (fr.replace(/ /g,'').length<3) return sec?L:[];
+    return L.map(q=>{ const t=' '+cqFrase(tx(q.q[0],q.q[1])), i=t.indexOf(' '+fr); return [i<0&&!plano(q).includes(' '+fr)?-1:(i===0?2:1),q]; }).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]); }
+  return L.map(q=>{ const h=cqNorm(tx(q.q[0],q.q[1])+' '+q.alias), hw=h.replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/); let n=w.filter(x=>h.includes(x)||h.includes(x.slice(0,-1))||hw.some(y=>cqCasi(x,y))).length; if (n && fr.length>3 && plano(q).includes(' '+fr)) n+=2; return [n,q]; }).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]); }
 const CQ_BADGE=()=>`<span class="tag" style="background:var(--blues);color:var(--bluet)">${tx('Función en desarrollo (experimental)','Feature in development (experimental)')}</span>`;
 A.consulta=()=>openLayer('consulta',{q:''});
 SCREENS.consulta=p=>{ const L=p.q?cqBuscar(null,p.q):null;
   let b=`<div style="margin-bottom:10px">${CQ_BADGE()}</div><p class="sm mut" style="margin-top:0;line-height:1.5">${tx('Elige un tema y una pregunta. PandarIA mira tus datos y te responde con un informe a tu medida, sin internet.','Pick a topic and a question. PandarIA looks at your data and answers with a report tailored to you, offline.')}</p>
   <div class="search">${I('search',20)}<input class="inp" placeholder="${tx('Buscar una pregunta…','Search a question…')}" value="${esc(p.q)}" data-in="cqQ"></div>`;
-  if (L) b+=L.length?`<div class="card" style="padding:4px 14px;margin-top:12px">${L.slice(0,12).map((q,i)=>`<button class="row" style="width:100%;text-align:left;padding:11px 0;${i?'border-top:1px solid var(--line)':''}" data-a="cqAbrir" data-v="${q.id}"><span class="grow sm">${cqTexto(q,{})}${cqTag(q)}</span>${I('right',16)}</button>`).join('')}</div>`:`<p class="sm mut" style="margin-top:12px">${tx('No encontré esa pregunta. Prueba con otras palabras o elige un tema.','I could not find that question. Try other words or pick a topic.')}</p>`;
+  if (L && cqCorta(p.q)) b+=`<p class="sm mut" style="margin-top:12px">${cqSigue()}</p>`;
+  else if (L) b+=L.length?`<div class="card" style="padding:4px 14px;margin-top:12px">${L.slice(0,12).map((q,i)=>`<button class="row" style="width:100%;text-align:left;padding:11px 0;${i?'border-top:1px solid var(--line)':''}" data-a="cqAbrir" data-v="${q.id}"><span class="grow sm">${cqTexto(q,{})}${cqTag(q)}</span>${I('right',16)}</button>`).join('')}</div>`:`<p class="sm mut" style="margin-top:12px">${tx('No encontré esa pregunta. Prueba con otras palabras o elige un tema.','I could not find that question. Try other words or pick a topic.')}</p>`;
   b+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">${CQ_SECS.map(s=>`<button class="card" style="margin:0;text-align:left;padding:14px" data-a="cqSec" data-v="${s.id}"><div style="font-size:26px">${s.ic}</div><div class="b sm" style="margin-top:6px">${tx(s.n,s.en)}</div><div class="xs mut">${CQ.filter(q=>q.s===s.id).length} ${tx('preguntas','questions')}</div></button>`).join('')}</div>`;
   b+=`<p class="xs mut" style="text-align:center;margin:16px 8px 0;line-height:1.5">${tx('Orientación general basada en la biblioteca de evidencia de PandarIA. No sustituye a un profesional de la salud.','General guidance based on PandarIA’s evidence library. It does not replace a health professional.')}</p>`;
   return lhdr(tx('Consulta a PandarIA','Ask PandarIA'))+`<div class="lbody">${b}</div>`; };
@@ -14778,7 +14787,7 @@ A.guiaPar=v=>{ const q=CQ.find(x=>x.id===GUIA.id); if (!q||!q.p) return; GUIA.p=
 A.guiaInforme=()=>{ const id=GUIA.id, p=Object.assign({},GUIA.p); closeModal(); setTimeout(()=>{ if (premOK()) openLayer('consultaQ',{id,p}); else A.cqPay(); },90); };
 A.guiaTodo=()=>{ closeModal(); setTimeout(()=>A.consulta(),90); };
 const guiaFila=(q,i)=>`<button class="pfg-f" data-a="guiaQ" data-v="${q.id}" ${i?'':'style="border-top:0"'}><span class="grow">${cqTexto(q,q.p&&GUIA.ctx.p&&GUIA.ctx.p[q.p]?GUIA.ctx.p:{})}${cqTag(q)}</span>${I('right',16)}</button>`;
-function guiaLista(){ const L=cqBuscar(null,GUIA.q).slice(0,10);
+function guiaLista(){ if (cqCorta(GUIA.q)) return `<p class="sm mut" style="padding:10px 2px;line-height:1.45">${cqSigue()}</p>`; const L=cqBuscar(null,GUIA.q).slice(0,10);
   return L.length?L.map(guiaFila).join(''):`<p class="sm mut" style="padding:10px 2px;line-height:1.45">${tx('No está en la guía todavía. Prueba con otras palabras o mira los temas.','It is not in the guide yet. Try other words or browse the topics.')}</p>`; }
 function guiaCuerpo(){ const G=GUIA;
   if (G.v==='sec'){ const s=CQ_SECS.find(x=>x.id===G.s)||CQ_SECS[0];
@@ -15158,7 +15167,7 @@ SCREENS.menu=p=>{
   const c=calcNutrition(); if (!c) return lhdr(tx('Ejemplo de menú','Sample menu'))+`<div class="lbody"><p class="sm mut">${tx('Completa tu perfil.','Complete your profile.')}</p></div>`;
   const mn=buildMenu(c,p.seed), P=nd().prefs, hab=habitos();
   const dieta=({en:{todo:'',vegetariano:' · vegetarian',vegano:' · vegan'},pt:{todo:'',vegetariano:' · vegetariana',vegano:' · vegana'}}[LANG()]||{todo:'',vegetariano:' · vegetariana',vegano:' · vegana'})[P.dieta]||'';
-  const evi=P.evitar.map(x=>EN_LANG()?ALIM_FL_EN[x]:trS(ALIM_FL[x])).join(', ');
+  const evi=P.evitar.map(x=>flNom(x)||ALIM_FL[x]).join(', ');
   let b=`<p class="sm mut" style="margin-top:0;line-height:1.5">${tx('Una idea de día','An idea for one day')}${hab?'':tx(` para tus ${fmtK(c.kcal)} y ${c.prot} g de proteína`,` for your ${Math.round(c.kcal)} kcal and ${c.prot} g of protein`,{pt:` para suas ${fmtK(c.kcal)} e ${c.prot} g de proteína`})}${esc(dieta)}${P.evitar.length?tx(`, sin ${esc(evi)}`,`, without ${esc(evi)}`,{pt:`, sem ${trS(evi)}`}):''}. ${tx('Cocina con poca sal y cambia lo que quieras.','Cook with little salt and swap whatever you like.')}${kbLink('menu.ejemplo',tx('Cómo se arma','How it works'))}</p>`;
   if (!hab) b+=`<div class="stats"><div class="stat"><div class="v">${fmtK(mn.T.k)}</div><div class="l">${tx('de '+fmtK(c.kcal),'of '+Math.round(c.kcal)+' kcal')}</div></div><div class="stat"><div class="v">${Math.round(mn.T.p)} g</div><div class="l">${tx('proteína de '+c.prot+' g','protein of '+c.prot+' g')}</div></div><div class="stat"><div class="v">${Math.round(mn.T.f||0)} g</div><div class="l">${tx('fibra','fibre')}</div></div></div>`;
   if (!hab && mn.T.p<c.prot*0.85) b+=`<div class="xs" style="color:var(--bluet);margin:-2px 2px 10px;line-height:1.4">${tx('Este menú se queda algo corto de proteína: súmale un yogur griego, un vaso de leche o de bebida de soja, o pide otro menú.','This menu is a little short on protein: add a Greek yogurt, a glass of milk or soy milk, or ask for another menu.')}</div>`;
