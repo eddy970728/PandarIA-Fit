@@ -706,6 +706,7 @@ button.inp>span{min-width:0}
 .rdaviso{background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:12px;display:flex;flex-direction:column;gap:8px}
 .rding{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
 .rding.cam{background:linear-gradient(90deg,rgba(52,199,89,.08),transparent)}
+.rdcant{display:flex;flex-direction:column;align-items:flex-end;text-align:right;white-space:nowrap;line-height:1.3}
 .rdya{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(52,199,89,.15);color:var(--okt)}
 .rdpaso{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .rdnum{flex:0 0 auto;width:26px;height:26px;border-radius:13px;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:800}
@@ -11749,9 +11750,42 @@ function rdArmar(I,R,Su,D,C){
     rec.set(r.id,r); });
   Su.forEach(a=>{ sus[a[0]]={id:a[0], original:a[1], porCada:a[2], usar:a[3]||[], tipos:a[4]||[], efecto:a[5]||[], sirve:a[6]||[], contiene:a[7]||[], noUsar:a[8]||[], est:!!a[9]}; });
   const out={ing, rec, sus, dsp:D, cat:C, grupo_de:D.grupo_de||{}, familia_de:D.familia_de||{}};
+  rdContables(out);
   // en la app: los 2.377 nuevos se suman al buscador de comida; los que ya estaban mandan con su id y ganan los nombres de otros países
   rdUnirAlim(out);
   return out;
+}
+// Punto 26 (Eddy, 22 dic): los ingredientes que se cuentan (huevos, dientes de ajo, cebollas…) dicen cuántos en la ficha.
+// Se elige la medida contable de cada ingrediente que mejor cuadra con las cantidades de las recetas (primero la mediana o la unidad).
+const RD_CONT_A=['mediana','mediano','unidad mediana','unidad','diente','yema','clara','hoja','hoja mediana','tallo','tortilla','tortilla mediana','salchicha','mazorca','mazorca mediana','aceituna','hígado','pancito','zanahoria','pepino'];
+const RD_CONT_B=['unidad grande','grande','unidad pequeña','pequeña','pequeño','tallo grande','tallo pequeño','mazorca pequeña','mazorca grande','hoja grande','unidad extra grande','unidad extra pequeña','unidad jumbo'];
+const RD_CONT_NOCAT={ave:1, lacteo:1}; // cortes de ave y quesos: el peso de «1 unidad» no es el de la pieza que se compra
+const RD_CONT_NOID={'11531':1, '11090':1, '11959':1}; // tomate triturado, brócoli (tallo), rúcula (hojas sueltas)
+function rdContLab(t){ const m=/^1\s+(.+)$/.exec(t||''); return m?m[1].replace(/\s*\(.*$/,'').trim():''; }
+function rdCuentaLimpia(n){ if (n<0.4||n>24) return false; const r=Math.max(0.5,Math.round(n*2)/2); return Math.abs(n-r)/r<=0.1; }
+function rdContables(R){
+  const gs={}; R.rec.forEach(r=>r.ing.forEach(([ref,g])=>{ if (g>0) (gs[ref]=gs[ref]||[]).push(g); }));
+  Object.keys(gs).forEach(ref=>{ const x=R.ing.get(ref); if (!x||RD_CONT_NOCAT[x.cat]||RD_CONT_NOID[ref]) return; const L=gs[ref];
+    for (const grupo of [RD_CONT_A,RD_CONT_B]){ let mejor=null; // dentro de cada grupo, la que mejor cuadra; a igualdad, la que va antes
+      grupo.forEach((w,o)=>x.med.forEach(m=>{ if (!m[0]||!(m[1]>0)||rdContLab(m[0][0])!==w) return;
+        const sc=L.filter(g=>rdCuentaLimpia(g/m[1])).length/L.length;
+        if ((sc>=0.5||m[1]<=2) && (!mejor||sc>mejor.sc+1e-9)) mejor={sc,m}; }));
+      if (mejor){ x.cont={w:mejor.m[1], t:mejor.m[0].map(rdContLab)}; return; } } });
+}
+function rdPluralMed(t,l,uno){
+  if (l==='en'){ const ADJ=/^(small|medium|large|extra|jumbo|whole)$/, w=t.replace(/,/g,'').split(' ');
+    while (w.length>1 && ADJ.test(w[w.length-1]) && w.some(x=>!ADJ.test(x))) w.unshift(w.pop()); // «ear medium», «fruit, small» → «medium ear», «small fruit»
+    const i=w.length-1; if (uno||ADJ.test(w[i])) return w.join(' ');
+    w[i]=w[i]==='leaf'?'leaves':/[^aeiou]y$/.test(w[i])?w[i].slice(0,-1)+'ies':/(s|x|ch|sh)$/.test(w[i])?w[i]+'es':w[i]+'s'; return w.join(' '); }
+  if (uno) return t;
+  return t.split(' ').map(w=>/^(extra|jumbo)$/.test(w)?w:/[aeiouáéíóú]$/i.test(w)?w+'s':/z$/.test(w)?w.slice(0,-1)+'ces':(l==='pt'&&/m$/.test(w))?w.slice(0,-1)+'ns':(l==='pt'&&/l$/.test(w))?w.slice(0,-1)+'is':w+'es').join(' ');
+}
+// «≈ 2 unidades», «1 mediana», «3 dientes»; '' si no se cuenta o la cantidad no da para contarla
+function rdCuenta(x,g){
+  if (!x||!x.cont||!(g>0)) return ''; const n=g/x.cont.w; if (n<0.4||n>24) return '';
+  const r=Math.max(0.5,Math.round(n*2)/2), l=LANG(), li=l==='en'?1:l==='pt'?2:0, t=(x.cont.t[li]||x.cont.t[0]||'').trim(); if (!t) return '';
+  const ent=Math.floor(r), num=(ent?String(ent):'')+(r%1?'½':'');
+  return (Math.abs(n-r)/r>0.05?'≈ ':'')+num+' '+rdPluralMed(t,l,r<=1);
 }
 function rdUnirAlim(R){
   R.ing.forEach(x=>{
@@ -12201,7 +12235,7 @@ SCREENS.rdReceta=p=>{
   const ingL=r.ing.map(([ref,g])=>{ const x=rdIng(ref), cam=s.cambios[ref], ya=rdEnDespensa(ref);
     return `<div class="rding${cam?' cam':''}"><span class="rdico sm">${rdIco(x&&x.fam,20)}</span><span class="grow" style="min-width:0"><span translate="no" class="sm">${esc(rdNom(x)||ref)}</span>${ya?`<span class="rdya">${tx('Ya tienes','You have it',{pt:'Você tem'})}</span>`:''}
       ${cam?`<span class="xs" style="display:block;color:var(--okt);margin-top:2px;line-height:1.4" translate="no">${esc(tx('Sustituto temporal','Temporary substitute',{pt:'Substituto temporário'}))}: ${esc(rdSusNom(cam,r,ref))}</span>`:''}</span>
-      <span class="sm mut" style="white-space:nowrap">${fmtNum(Math.round(g*fac))} g</span></div>`; }).join('');
+      ${(()=>{ const gg=Math.round(g*fac), cu=cam?'':rdCuenta(x,g*fac); return cu?`<span class="rdcant"><span class="sm" translate="no">${esc(cu)}</span><span class="xs mut">${fmtNum(gg)} g</span></span>`:`<span class="sm mut" style="white-space:nowrap">${fmtNum(gg)} g</span>`; })()}</div>`; }).join('');
   const susLista=pr&&acc?r.sus.filter(([ref])=>!s.cambios[ref]).map(([ref,sid])=>{ const su=RD.sus[sid]; if (!su||!rdSusValido(su,P,null)) return ''; return `<div class="xs" style="padding:8px 0;border-top:1px solid var(--line);line-height:1.45"><b translate="no">${esc(rdNom(rdIng(ref)))}</b> → <span translate="no">${esc(rdSusNom(su,r,ref))}</span><span class="mut" style="display:block" translate="no">${esc(rdT(su.efecto,l))}${su.est?' '+tx('(proporción estimada)','(estimated ratio)',{pt:'(proporção estimada)'}):''}</span></div>`; }).join(''):'';
   const medida=acc&&pr?rdRacionAMedida(r,RD_REPARTO_OK(p.m||'')?p.m:mealNow(),P):null;
   const p2=`<div class="rdpag" data-pg="1"><div class="row" style="gap:10px;margin-bottom:8px"><b class="grow">${tx('Ingredientes','Ingredients',{pt:'Ingredientes'})}</b>

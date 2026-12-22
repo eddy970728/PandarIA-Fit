@@ -206,6 +206,19 @@ ev(`closeAllLayers(); S.settings.lang='es'; applyLang&&applyLang();`);
 ev(`A.tab('nutricion'); NSEG='comida'; RDV.q=''; A.nsub('recetas');`); avanzar(300);
 ok(ev(`!!document.querySelector('#view [data-a="openConsejos"]')`), 'Recetas no enlaza los consejos de cocina');
 
+// ---------- 8. Punto 26: los ingredientes que se cuentan dicen cuántos ----------
+ev(`closeAllLayers(); S.settings.lang='es'; applyLang&&applyLang();`);
+{ const c = JSON.parse(ev(`JSON.stringify({h:rdCuenta(RD.ing.get('01123'),100), a:rdCuenta(RD.ing.get('11215'),6), ce:rdCuenta(RD.ing.get('11282'),110), ce2:rdCuenta(RD.ing.get('11282'),200), l:rdCuenta(RD.ing.get('02004'),1), tt:rdCuenta(RD.ing.get('11531'),150), sal:rdCuenta(RD.ing.get('02047'),4), poco:rdCuenta(RD.ing.get('11282'),20)})`));
+  ok(c.h === '2 unidades' && c.a === '2 dientes' && c.ce === '1 mediana' && c.ce2 === '≈ 2 medianas' && c.l === '≈ 1½ hojas', 'cuántos: ' + JSON.stringify(c));
+  ok(c.tt === '' && c.sal === '' && c.poco === '', 'cuenta lo que no se cuenta (tomate triturado, sal, 20 g de cebolla): ' + JSON.stringify(c));
+  const n = ev(`[...RD.ing.values()].filter(x=>x.cont).length`); ok(n >= 100 && n <= 160, 'ingredientes contables: ' + n);
+  const raros = ev(`JSON.stringify([...RD.ing.values()].filter(x=>x.cont&&(!(x.cont.w>0)||x.cont.t.some(t=>!t||/\\d|\\(/.test(t)))).map(x=>x.id))`); ok(raros === '[]', 'medidas contables mal leídas: ' + raros);
+  const huevo = ev(`[...RD.rec.values()].find(r=>r.ing.some(([ref,g])=>ref==='01123'&&g===100)).id`);
+  ev(`rdPasos(); openLayer('rdReceta',{id:'${huevo}',pg:0}); A.rdPg(1);`); avanzar(200);
+  ok(/2 unidades/.test(ev(`[...document.querySelectorAll('.rdcant')].map(e=>e.textContent).join(' | ')`)), 'la ficha no dice «2 unidades» de huevo: ' + ev(`[...document.querySelectorAll('.rdcant')].map(e=>e.textContent).join(' | ')`).slice(0, 200));
+  for (const [l, h, a] of [['en', '2 units', '2 cloves'], ['pt', '2 unidades', '2 dentes']]) { ev(`S.settings.lang='${l}'; applyLang&&applyLang();`); const r = ev(`rdCuenta(RD.ing.get('01123'),100)+'|'+rdCuenta(RD.ing.get('11215'),6)`); ok(r === h + '|' + a, `cuántos en ${l}: ` + r); }
+  ev(`closeAllLayers(); S.settings.lang='es'; applyLang&&applyLang();`); }
+
 // auditoría de los 3000 (Q252, Q272): «Saltar» o la X de unos intervalos que ya terminaron no rompen nada
 { const n0 = errores.length; ev(`INT=null; A.intSkip(); A.intStop();`); avanzar(300); ok(errores.length === n0, 'intervalos terminados: «Saltar» o «Terminar» dan error'); ev(`closeAllLayers(); MODALS.length=0; renderModals();`); }
 
