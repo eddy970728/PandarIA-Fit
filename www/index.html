@@ -102,6 +102,12 @@ html.kb .pfguia{max-height:calc(var(--vvh,100vh) - 16px);margin-bottom:8px}
 #nav button .pill{width:56px;height:30px;border-radius:15px;display:grid;place-items:center;transition:.2s}
 #nav button.on{color:var(--tx)}
 #nav button.on .pill{background:var(--acs);color:var(--act)}
+/* 2.0 (fluidez): indicador que se desliza (ver renderNav); hasta medirlo se usa el fondo de siempre del botón encendido */
+#nav button{z-index:1}
+#nav .navind{position:absolute;left:0;top:var(--nt,0);height:var(--nh,30px);width:calc(100% / var(--n,5));transform:translateX(calc(var(--i,0) * 100%));transition:transform .32s cubic-bezier(.2,0,0,1);pointer-events:none;z-index:0;display:flex;justify-content:center;opacity:0}
+#nav .navind i{display:block;width:var(--pw,56px);height:100%;border-radius:15px;background:var(--acs)}
+#nav.navok .navind{opacity:1}
+#nav.navok button.on .pill{background:transparent}
 #nav.n6 button{font-size:10.5px;letter-spacing:-.1px;gap:3px;min-width:0}
 #nav.n6 button .pill{width:44px}
 #nav.n6 button .nl{white-space:nowrap;max-width:100%}
@@ -210,8 +216,9 @@ body:has(.t1) #pfBub{display:none}
 .brand{display:flex;align-items:center;gap:8px}
 .brand b{color:var(--act)}
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:14px;font-weight:700;background:var(--card2);color:var(--tx);transition:transform .08s}
-.btn:active{transform:scale(.97)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:14px;font-weight:700;background:var(--card2);color:var(--tx);transition:transform .22s cubic-bezier(.34,1.45,.64,1)}
+/* 2.0 (fluidez): al apretar se encoge en 0,1 s y al soltar vuelve con un rebote leve (0,22 s), en vez de volver de golpe */
+.btn:active{transform:scale(.97);transition:transform .1s ease-out}
 .btn.pri{background:var(--ac);color:#1a0d02}
 .btn.ok{background:var(--ok);color:#03200f}
 .btn.ayu{background:var(--ayu);color:var(--ayuTx)}
@@ -302,7 +309,11 @@ button.ibtn:not([data-a=edMove])::after{inset:auto;left:50%;top:50%;width:max(ca
 .exi.lg{width:96px;height:96px;border-radius:24px}
 .exi .ini{font-weight:800;font-size:16px}
 /* Layers */
-.layer{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;max-width:560px;margin:0 auto;animation:slin .22s ease;padding-top:var(--safe-t);transition:transform .32s cubic-bezier(.32,.72,0,1),filter .32s}
+.layer{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;max-width:560px;margin:0 auto;animation:slin .22s ease;padding-top:var(--safe-t);transition:transform .32s cubic-bezier(.32,.72,0,1)}
+/* 2.0 (fluidez): la pantalla de atrás se oscurece con una capa negra encima (la mueve la tarjeta gráfica), no con un filtro de brillo
+   que el teléfono tenía que recalcular en cada fotograma y en cada movimiento del dedo al deslizar para volver */
+.layer::after{content:'';position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;z-index:99;transition:opacity .32s cubic-bezier(.32,.72,0,1)}
+.layer.arrastre::after{transition:none}
 /* 1.13 · transiciones fluidas: iPhone con la curva de iOS (entra desde la derecha, la de debajo se aparta un poco);
    Android con la de Material (entra deslizando y apareciendo); al cerrar, salen en sentido contrario */
 @keyframes pfLayIn{from{transform:translateX(100%)}to{transform:none}}
@@ -313,26 +324,35 @@ button.ibtn:not([data-a=edMove])::after{inset:auto;left:50%;top:50%;width:max(ca
 @keyframes pfDown{to{transform:translateY(100%)}}
 @keyframes pfPopOut{to{transform:scale(.94);opacity:0}}
 html.native-ios .layer{animation:pfLayIn .38s cubic-bezier(.32,.72,0,1);box-shadow:-8px 0 24px rgba(0,0,0,.18)}
-html.native-ios .layer.atras{transform:translateX(-24%);filter:brightness(.82)}
+html.native-ios .layer.atras{transform:translateX(-24%);--dim:.18}
 html:not(.native-ios) .layer{animation:pfLayInA .3s cubic-bezier(.05,.7,.1,1)}
-html:not(.native-ios) .layer.atras{filter:brightness(.92)}
+html:not(.native-ios) .layer.atras{--dim:.08}
 #pfSalen{position:fixed;inset:0;z-index:60;pointer-events:none}
+.layer.vt{animation:none!important}
+::view-transition-group(pf-hero){animation-duration:.4s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+::view-transition-old(pf-hero),::view-transition-new(pf-hero){height:100%;object-fit:cover}
 #pfSalen .layer.sale{z-index:31}
 html.native-ios #pfSalen .layer.sale{animation:pfLayOut .3s cubic-bezier(.32,.72,0,1) forwards}
-html:not(.native-ios) #pfSalen .layer.sale{animation:pfLayOutA .22s cubic-bezier(.3,0,.8,.15) forwards}
+html:not(.native-ios) #pfSalen .layer.sale{animation:pfLayOutA .2s cubic-bezier(.3,0,.8,.15) forwards}
 #pfSalen .scrim.sale{animation:pfFdOut .26s ease forwards}
 #pfSalen .scrim.sale .sheet{animation:pfDown .28s cubic-bezier(.32,.72,0,1) forwards}
 #pfSalen .scrim.sale .modal{animation:pfPopOut .2s ease forwards}
 .scrim.quieta,.scrim.quieta .sheet,.scrim.quieta .modal{animation:none}
 .layer.arrastre,.sheet.arrastre{transition:none!important;animation:none!important}
-@media (prefers-reduced-motion:reduce){ .layer,.sheet,.modal,.scrim{animation:none!important;transition:none!important} .layer.atras{transform:none!important} }
+@media (prefers-reduced-motion:reduce){ .layer,.sheet,.modal,.scrim,.scrim::before{animation:none!important;transition:none!important} .layer.atras{transform:none!important} #nav .navind{transition:none} }
 .layer .lhdr{display:flex;align-items:center;gap:6px;padding:10px 8px;min-height:62px;border-bottom:1px solid var(--line);background:var(--bg2);margin-top:calc(-1 * var(--safe-t));padding-top:calc(10px + var(--safe-t));min-height:calc(62px + var(--safe-t))}
 .layer .lhdr h2{flex:1;margin:0;font-size:18px;font-weight:700;padding-left:4px}
 .layer .lbody{flex:1;overflow-y:auto;padding:16px 16px 40px}
 .layer .lfoot{padding:12px 16px calc(12px + var(--safe-b));border-top:1px solid var(--line);background:var(--bg2)}
 @keyframes slin{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:fd .15s}
+.scrim{position:fixed;inset:0;z-index:50;background:transparent;display:flex;align-items:flex-end;justify-content:center;--scrim:rgba(0,0,0,.55)}
+/* 2.0 (fluidez): el fondo oscuro aparece al ritmo de la hoja (0,3 s, antes 0,15 s) y solo se funde el fondo, no la hoja;
+   al bajar la hoja con el dedo se va aclarando con ella (--sa). Lo mueve la tarjeta gráfica (opacidad). */
+.scrim::before{content:'';position:absolute;inset:0;background:var(--scrim);opacity:var(--sa,1);z-index:-1;animation:fd .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.scrim.quieta::before{animation:none}
+.scrim::before{transition:opacity .25s cubic-bezier(.32,.72,0,1)} .scrim.arrastre::before{transition:none}
 .scrim.center{align-items:center;padding:calc(20px + var(--safe-t)) 20px calc(20px + var(--safe-b))}
 .scrim>.modal{margin-bottom:calc(10px + var(--safe-b))} .scrim.center>.modal{margin-bottom:0}  /* batería 4: los 3 botones de Android tapaban sus botones */
 @keyframes fd{from{opacity:0}}
@@ -340,7 +360,8 @@ html:not(.native-ios) #pfSalen .layer.sale{animation:pfLayOutA .22s cubic-bezier
 .sheet{width:100%;max-width:560px;background:var(--bg2);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + var(--safe-b));animation:pfUp .42s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow-y:auto;transition:transform .3s cubic-bezier(.32,.72,0,1)}
 .sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 12px}
 .sheet h3{margin:4px 4px 14px;font-size:19px}
-.modal{width:100%;max-width:420px;background:var(--bg2);border-radius:22px;padding:22px;animation:up .2s}
+@keyframes popIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.modal{width:100%;max-width:420px;background:var(--bg2);border-radius:22px;padding:22px;animation:popIn .26s cubic-bezier(.2,.8,.2,1)}
 .modal h3{margin:0 0 8px;font-size:20px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 10px;border-radius:14px;text-align:left}
 .opt:active{background:var(--card2)}
@@ -409,7 +430,9 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 .erest.on{color:var(--act);font-weight:700;background:rgba(255,122,26,.1)}
 .restbar button.fix{width:46px;font-size:12px;background:rgba(0,0,0,.18)}
 .restbar{position:relative;height:44px;border-radius:12px;background:var(--card2);overflow:hidden;margin:6px 0;display:flex;align-items:center}
-.restbar .fill{position:absolute;inset:0 auto 0 0;background:var(--blue);transition:width 1s linear}
+.restbar .fill{position:absolute;inset:0;background:var(--blue);transform-origin:left center;transform:scaleX(var(--f,1));transition:transform .26s linear}
+/* 2.0 (fluidez): la barra del descanso y del temporizador baja de forma continua (se escala en la tarjeta gráfica) en vez de
+   recalcular su ancho 4 veces por segundo con una transición de 1 s que iba por detrás */
 .restbar .t{position:relative;flex:1;text-align:center;font-weight:800;font-size:18px;color:#fff;font-variant-numeric:tabular-nums}
 .restbar button{position:relative;width:52px;height:100%;font-weight:700;color:#fff;font-size:13px}
 .ssup{border-left:3px solid var(--ac);padding-left:10px;margin-left:-13px}
@@ -488,6 +511,7 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 }
 
 .exi .exfig{width:86%;height:86%}
+.exi .exfig img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .exanim{position:relative;border-radius:22px;aspect-ratio:1;width:100%;max-width:260px;margin:0 auto;padding:3%;overflow:hidden;background:linear-gradient(170deg,#262e3a,#12161c);background:radial-gradient(110% 80% at 15% 0%,color-mix(in srgb,var(--exc) 45%,transparent),transparent 62%),linear-gradient(170deg,#262e3a,#12161c)}
 .exanim svg{display:block}
 .exanim .exsvg{width:100%;height:100%}
@@ -573,13 +597,24 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 @keyframes glow{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 2px #ffd23f,0 10px 34px rgba(255,180,40,.45)}}
 @keyframes obGira{to{transform:rotate(360deg)}}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
-html[data-fx=on] #view.enter>*{animation:rise .38s cubic-bezier(.2,.8,.2,1) both}
-html[data-fx=on] #view.enter>*:nth-child(2){animation-delay:.04s}
-html[data-fx=on] #view.enter>*:nth-child(3){animation-delay:.08s}
-html[data-fx=on] #view.enter>*:nth-child(4){animation-delay:.12s}
-html[data-fx=on] #view.enter>*:nth-child(5){animation-delay:.16s}
-html[data-fx=on] #view.enter>*:nth-child(n+6){animation-delay:.2s}
-html[data-fx=on] #view.enter .wring,html[data-fx=on] #view.enter .fring,.fx-ring{animation:ringIn 1s cubic-bezier(.2,.8,.2,1) both}
+/* 2.0 (fluidez): al cambiar de pestaña, un fundido corto de toda la pantalla y las primeras tarjetas suben 8 px en 0,28 s
+   (antes 14 px, 0,38 s y hasta 0,2 s de espera: casi 0,6 s). Las de más abajo no se animan (no se ven al entrar).
+   «enter» y «enter2» se alternan para volver a empezar la animación sin obligar al teléfono a recalcular la pantalla. */
+@keyframes riseQ{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes riseQ2{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes vwIn{from{opacity:.4}to{opacity:1}}
+@keyframes vwIn2{from{opacity:.4}to{opacity:1}}
+html[data-fx=on] #view.enter{animation:vwIn .18s ease-out both}
+html[data-fx=on] #view.enter2{animation:vwIn2 .18s ease-out both}
+html[data-fx=on] #view.enter>*{animation:riseQ .28s cubic-bezier(.2,.8,.2,1) both}
+html[data-fx=on] #view.enter2>*{animation:riseQ2 .28s cubic-bezier(.2,.8,.2,1) both}
+html[data-fx=on] #view.enter>*:nth-child(2),html[data-fx=on] #view.enter2>*:nth-child(2){animation-delay:.03s}
+html[data-fx=on] #view.enter>*:nth-child(3),html[data-fx=on] #view.enter2>*:nth-child(3){animation-delay:.06s}
+html[data-fx=on] #view.enter>*:nth-child(n+4),html[data-fx=on] #view.enter2>*:nth-child(n+4){animation-delay:.09s}
+html[data-fx=on] #view.enter>*:nth-child(n+7),html[data-fx=on] #view.enter2>*:nth-child(n+7){animation:none}
+/* los anillos se llenan en 0,6 s (antes 1 s), cuando la pestaña ya entró */
+html[data-fx=on] #view.enter .wring,html[data-fx=on] #view.enter .fring,html[data-fx=on] #view.enter2 .wring,html[data-fx=on] #view.enter2 .fring{animation:ringIn .6s cubic-bezier(.2,.8,.2,1) .1s both}
+.fx-ring{animation:ringIn 1s cubic-bezier(.2,.8,.2,1) both}
 html[data-fx=on] .fx-pop{animation:popRow .45s ease}
 html[data-fx=on] .fx-pr{animation:prRow .9s ease;position:relative;z-index:2;border-radius:12px}
 html[data-fx=on] .fx-splash{animation:splash .5s ease}
@@ -591,7 +626,7 @@ html[data-fx=on] button:active,html[data-fx=on] .chip:active,html[data-fx=on] .r
 html[data-fx=on] .rcard,html[data-fx=on] .card{transition:transform .15s}
 html[data-fx=on] .tick-fast{animation:breathe 4s ease-in-out infinite}
 html[data-fx=on] #nav button.fx-splash .pill{animation:splash .4s ease}
-html[data-fx=off] *,html[data-fx=off] *::before{animation:none!important;transition:none!important}
+html[data-fx=off] *,html[data-fx=off] *::before,html[data-fx=off] *::after{animation:none!important;transition:none!important}
 
 
 /* ---------- 1.6 · Estilo propio de iPhone ----------
@@ -601,6 +636,8 @@ html[data-fx=off] *,html[data-fx=off] *::before{animation:none!important;transit
 html.native-ios #nav{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 72%,transparent);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-top:.5px solid color-mix(in srgb,var(--line) 70%,transparent)}
 html.native-ios #nav button{font-size:10.5px;font-weight:600;letter-spacing:.1px;gap:2px}
 html.native-ios #nav button .pill{background:none!important;height:28px}
+html.native-ios #nav .navind{transition:transform .38s cubic-bezier(.32,.72,0,1)}
+html.native-ios #nav .navind i{border-radius:16px;background:color-mix(in srgb,var(--act) 13%,transparent)}
 html.native-ios #nav button.on{color:var(--act)}
 html.native-ios .hdr{background:var(--bg);background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
 html.native-ios h1{letter-spacing:-.6px}
@@ -619,9 +656,10 @@ html.native-ios .sheet{border-radius:14px 14px 0 0}
 html.glass-wait #nav{opacity:0}
 html.glass-ios #nav{opacity:0;background:transparent;border-top:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 html.glass-ios #nav button{pointer-events:none}
-html.native-ios .scrim{background:rgba(0,0,0,.4)}
-html.native-ios .btn,html.native-ios .ibtn,html.native-ios .srow,html.native-ios .chip{transition:opacity .12s}
-html.native-ios .btn:active,html.native-ios .ibtn:active,html.native-ios .srow:active,html.native-ios .chip:active{opacity:.55;transform:none}
+html.native-ios .scrim{--scrim:rgba(0,0,0,.4)}
+html.native-ios .btn,html.native-ios .ibtn,html.native-ios .srow,html.native-ios .chip{transition:opacity .2s ease-out}
+/* 2.0 (fluidez): como en iOS, se atenúa al instante al tocar y vuelve poco a poco (0,2 s) al soltar */
+html.native-ios .btn:active,html.native-ios .ibtn:active,html.native-ios .srow:active,html.native-ios .chip:active{opacity:.55;transform:none;transition:none}
 html.native-ios .sinp,html.native-ios .inp{border-radius:10px}
 html.native-ios .sck{border-radius:50%;width:36px}
 
@@ -686,6 +724,8 @@ button.inp>span{min-width:0}
 
 /* 2.0 (Batería 4): recetario y Mi despensa */
 .rdcard{display:flex;gap:12px;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 12px;margin-bottom:8px;color:var(--tx)}
+/* 2.0 (fluidez): en listas largas (recetas, historial) el teléfono no dibuja lo que está lejos de la pantalla hasta que te acercas */
+.rdcard,.card.cv{content-visibility:auto;contain-intrinsic-size:auto 74px}
 .rdcard .rdnom{display:block;line-height:1.3}
 .rdico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--card2);display:grid;place-items:center;color:var(--act)}
 .rdico.sm{width:30px;height:30px;border-radius:9px}
@@ -6176,8 +6216,13 @@ function exIcon(ex, big){
   const cls = big==='sm'?'exi sm':big?'exi lg':'exi';
   const c = exColor(ex);
   if (ex.custom && !ex.like) return `<div class="${cls}" style="background:${c}22;color:${c}"><span class="ini">${esc((ex.n||'?').slice(0,2).toUpperCase())}</span></div>`;
-  return `<div class="${cls}" style="background:linear-gradient(145deg,${c},${c}c8)"><div class="exfig">${exFigureStatic(ex)}</div></div>`;
+  return `<div class="${cls}" style="background:linear-gradient(145deg,${c},${c}c8)"><div class="exfig"><img src="${exFigImg(ex)}" alt="" draggable="false" decoding="async"></div></div>`;
 }
+// 2.0 (fluidez): la miniatura quieta de cada ejercicio va como una imagen (la misma figura, con sus colores fijos) y no como
+// ~95 piezas sueltas en la página: abrir una rutina con 6 ejercicios metía ~600 piezas que el teléfono tenía que montar y medir
+const ICON_IMG={};
+function exFigImg(ex){ const svg=exFigureStatic(ex);
+  return ICON_IMG[svg] || (ICON_IMG[svg]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))); }
 /* músculos resaltados: Premium y se pueden apagar */
 function animMusOn(){ return S && S.settings && S.settings.animMus!==false && (typeof isPremium!=='function' || isPremium()); }
 function exMus(ex){ return animMusOn()?ex:Object.assign({},ex,{prim:[],sec:[]}); }
@@ -6216,8 +6261,14 @@ function animLoop(ts){
   // 1.14 · rendimiento: primero se mide qué figuras se ven y después se dibujan. Medir entre dibujo y dibujo obligaba
   // al navegador a recalcular la página entera una vez por figura y por fotograma (tirones en la lista del entreno).
   const vh=window.innerHeight||800, vis=[];
+  // 2.0 (fluidez): las figuras de una pantalla tapada por otra (la de debajo, o la portada con una pantalla encima) se quedan
+  // quietas y ni se miden; tampoco las de la pantalla que se está yendo. Las de las ventanitas de abajo sí se ven.
+  const capas=document.getElementById('layers'), arriba=LAYERS.length&&capas?capas.lastElementChild:null;
   els.forEach(el=>{ const ex=getEx(el.dataset.anim); if(ex.custom&&!ex.like) return;
-    if (!el.isConnected || !el.getClientRects().length) return;
+    if (!el.isConnected) return;
+    if (arriba && !arriba.contains(el) && !el.closest('#modals')) return;
+    if (el.closest('#pfSalen')) return;
+    if (!el.getClientRects().length) return;
     // 1.10 · fluidez y batería: las figuras fuera de la pantalla no se dibujan, y las miniaturas van a 30 fps (la grande, a 60)
     const rc=el.getBoundingClientRect(); if (rc.height && (rc.bottom<-40 || rc.top>vh+40)) return; vis.push(el); });
   vis.forEach(el=>{
@@ -6493,18 +6544,31 @@ function load(){
   fotosPrep(); fotosCargar();
   if (migrated) save(true);
 }
-let saveT=null;
+let saveT=null, saveT0=0, PF_GUARDADO=null, PF_ANIM_HASTA=0;
+let PF_DV=0;
+// 2.0 (fluidez): las pantallas, ventanas y pestañas avisan de que se están moviendo; el guardado espera a que terminen
+// (como mucho 1 s desde el primer cambio sin guardar). Al salir de la app o bloquear el teléfono se guarda al momento.
+function pfAnimando(ms){ PF_ANIM_HASTA=Math.max(PF_ANIM_HASTA, Date.now()+(ms||450)); }
+// Si los datos quedaron exactamente como lo último que se escribió, no se vuelve a escribir (solo save() y liberarEspacio escriben KEY)
+function guardarYa(){ fotosPrep(); try{ const j=datosJSON(); if (j!==PF_GUARDADO){ localStorage.setItem(KEY, j); PF_GUARDADO=j; } }catch(e){ PF_GUARDADO=null; liberarEspacio(); } fotosSync(); }
 function save(now){
+  PF_DV++;   // 2.0 (fluidez): cuenta los cambios de datos (lo que se calcula una vez mientras no cambien, como los retos del panda)
   clearTimeout(saveT);
   try{ MP_MEMO=null; }catch(e){}   // 22 dic (ronda 35): cualquier cambio de datos recalcula Mi PandarIA (antes la memoria no veía cambios en días pasados, la duración de un entreno ni un ayuno editado)
-  const go=()=>{ fotosPrep(); try{ localStorage.setItem(KEY, datosJSON()); }catch(e){ liberarEspacio(); } fotosSync(); };
-  if (now) go(); else saveT=setTimeout(go,250);
+  if (now){ saveT0=0; guardarYa(); }
+  else {
+    if (!saveT0) saveT0=Date.now();
+    const plan=()=>{ const t=Date.now(), falta=PF_ANIM_HASTA-t, llevo=t-saveT0;
+      if (falta>0 && llevo<1000){ saveT=setTimeout(plan, Math.max(16, Math.min(falta+40, 1000-llevo))); return; }
+      saveT0=0; guardarYa(); };
+    saveT=setTimeout(plan, Math.max(0, Math.min(250, 1000-(Date.now()-saveT0))));
+  }
   if (typeof achPronto==='function' && S && S.settings && S.settings.onboarded) achPronto();
 }
 // Si la memoria se llena, primero se borra la copia de antes de actualizar y luego las fotos más antiguas
 // (nunca la primera), hasta que los datos se puedan guardar. Los entrenos no se pierden.
 function liberarEspacio(){
-  const intenta=()=>{ try{ localStorage.setItem(KEY, datosJSON()); return true; }catch(e){ return false; } };
+  const intenta=()=>{ try{ const j=datosJSON(); localStorage.setItem(KEY, j); PF_GUARDADO=j; return true; }catch(e){ return false; } };
   try{ Object.keys(localStorage).filter(k=>/^pandaria-fit-antes-v/.test(k)||k.startsWith(KEY+'-rescate')).forEach(k=>localStorage.removeItem(k)); }catch(e){}   // 1.13: también la copia de rescate, antes que las fotos
   if (intenta()) return toast(tx('Memoria casi llena: se borró la copia de antes de actualizar.','Memory almost full: the pre-update copy was deleted.'));
   let n=0; const ph=()=>S.measures.filter(x=>x.foto).sort((a,b)=>a.date-b.date);
@@ -6693,7 +6757,7 @@ window.pfCapLog=()=>CAPLOG;
 // Cierra capas hasta dejar n. Con tope y sin bucle infinito: si una capa no se deja cerrar (pide confirmación), para ahí.
 // (auditoría de 1000, 12 dic: un bucle sin tope agotó la memoria de una persona simulada)
 function cerrarHasta(n){ for (let k=0; k<50 && LAYERS.length>n; k++){ const antes=LAYERS.length; closeLayer(); if (LAYERS.length>=antes) break; } }
-function closeLayer(){ if(!LAYERS.length) return; LAYERS.pop(); renderLayers(); render.keep=true; render(); progBack(); }
+function closeLayer(){ if(!LAYERS.length) return; LAYERS.pop(); renderLayers(); renderTrasCerrar(); progBack(); }
 function closeAllLayers(){ const n=LAYERS.length; if(!n) return; LAYERS.length=0; renderLayers(); render(); try{ history.go(-n); }catch(e){} }
 function replaceLayer(t,p){ LAYERS.pop(); LAYERS.push({t,p:p||{}}); renderLayers(); }
 function openModal(html, opts){ MODALS.push(Object.assign({html},opts||{})); pushNav(); renderModals(); }
@@ -6708,7 +6772,7 @@ function handleBack(fromPop){
   if (MODALS.length){ const m=MODALS[MODALS.length-1]; if (m.locked){ if(fromPop) pushNav(); return false; } MODALS.pop(); renderModals(); return true; }
   if (LAYERS.length){ const top=LAYERS[LAYERS.length-1];
     if (top.t==='editor' && top.p.dirty){ if(fromPop) pushNav(); confirmDiscardEditor(); return false; }
-    LAYERS.pop(); renderLayers(); render.keep=true; render(); return true; }
+    LAYERS.pop(); renderLayers(); renderTrasCerrar(); return true; }
   // 1.13 · sin pantallas ni ventanas abiertas, «atrás» no hace nada aquí (antes te mandaba a Rutinas: con un doble toque en
   // la flecha o un gesto de más acababas en el principio). El botón atrás de Android ya lleva a Rutinas por su cuenta.
   return false;
@@ -6841,13 +6905,25 @@ function render(){
   if (TAB==='mipandaria'&&!mpVisible()) TAB='rutinas';
   const h = TAB==='rutinas'?viewRutinas(): (TAB==='nutricion'||TAB==='agua'||TAB==='ayuno')?viewNutricion(): TAB==='historial'?viewHistorial(): TAB==='mipandaria'?viewMP(): viewAjustes();
   // 1.13 · sin cambios, no se rehace (al cerrar una pantalla la de debajo parpadeaba al pintarse otra vez igual)
-  const firma=TAB+'|'+h.replace(/"c\d+"/g,'"c"'); if (v._firma!==firma || !v.innerHTML){ v._firma=firma; v.innerHTML=h; }
+  const clave=vistaClave(), antes=(v._clave===clave && v.innerHTML)?contFoto(v):null;
+  let rehecha=false;
+  const firma=TAB+'|'+h.replace(/"c\d+"/g,'"c"'); if (v._firma!==firma || !v.innerHTML){ v._firma=firma; v.innerHTML=h; rehecha=true; }
+  VISTA.dv=PF_DV; VISTA.t=Date.now(); VISTA.k=clave; v._clave=clave;
   if (render.keep) v.scrollTop=st; render.keep=false;
+  if (rehecha && antes) contAplicar(v,antes);
   renderNav(); renderMini(); startAnims(); nutVentanasAlDia();
   try{ if (TAB==='agua') mascMontar(); mascRevisar(); }catch(e){ console.error(e); }
   try{ iconoRevisar(); }catch(e){ console.error(e); } try{ t1Revisar(); }catch(e){ console.error(e); }   // batería 4: un fallo de uno no salta los demás
   const ms=Math.round(performance.now()-t0); PF_PERF.ult=ms; PF_PERF.n++; if (PF_PERF.n>1) PF_PERF.max=Math.max(PF_PERF.max,ms);
 }
+// 2.0 (fluidez): al cerrar una pantalla, la de debajo solo se rehace si algo cambió mientras estaba tapada (datos guardados,
+// pestaña, idioma) o si hace más de 20 s que se pintó (horas y cuentas que avanzan). Si no, ya está igual: rehacerla justo
+// cuando empieza la animación de salida era lo que daba el tirón al cerrar.
+const VISTA={dv:-1,t:0,k:''};
+function vistaClave(){ try{ return [TAB,NSEG,NSUB,LANG(),S&&S.settings&&S.settings.theme].join('|'); }catch(e){ return 'x'+Math.random(); } }   // (al arrancar, antes de que exista todo, nunca coincide)
+function renderTrasCerrar(){ const v=$('#view');
+  if (v && v._firma && v.innerHTML && VISTA.dv===PF_DV && Date.now()-VISTA.t<20000 && VISTA.k===vistaClave()){ renderNav(); renderMini(); return; }
+  render.keep=true; render(); }
 function renderNav(){
   const anySugg=premOK() && S.routines.some(r=>!r.archived && (r.sugg||[]).length);
   // 1.13 · nombres ya traducidos y cortos (en portugués «Ajustes», como en iOS: «Configurações» no cabía y salía cortado)
@@ -6855,9 +6931,23 @@ function renderNav(){
   const tabs=[['rutinas',tx('Rutinas','Routines',{pt:'Rotinas'}),'dumbbell'],['nutricion',tx('Nutrición','Nutrition',{pt:'Nutrição'}),'leaf'],['agua',tx('Agua','Water',{pt:'Água'}),'drop'],['ayuno',tx('Ayuno','Fasting',{pt:'Jejum'}),'timer'],['mas',tx('Más','More',{pt:'Mais'}),'more']];
   if (mpVisible()) tabs.unshift(['mipandaria','Mi PandarIA',mpS().unl?'trophy':'lock']); // 1.9.6: con candado hasta ganársela
   const onK=TAB==='historial'||TAB==='ajustes'?'mas':TAB;
-  $('#nav').classList.toggle('n6',tabs.length>5);
-  $('#nav').innerHTML=tabs.map(([k,n,ic])=>`<button class="${onK===k?'on':''}" data-a="tabNav" data-v="${k}" ${k==='mas'?'aria-haspopup="menu"':''}><span class="pill">${I(ic,22)}</span><span class="nl" translate="no">${n}</span>${k==='rutinas'&&anySugg?'<span class="dot"></span>':''}</button>`).join('');
+  const nav=$('#nav'); nav.classList.toggle('n6',tabs.length>5);
+  // 2.0 (fluidez, aprobado por Eddy el 22 dic): un indicador que se desliza hasta la pestaña elegida (en Android, la píldora
+  // de Material 3 detrás del icono; en iPhone, una píldora suave detrás del botón). La barra solo se rehace si cambian sus
+  // botones; al cambiar de pestaña solo se mueve el indicador (--i) y cambia cuál está encendido.
+  const html=tabs.map(([k,n,ic])=>`<button class="${onK===k?'on':''}" data-a="tabNav" data-v="${k}" ${k==='mas'?'aria-haspopup="menu"':''}><span class="pill">${I(ic,22)}</span><span class="nl" translate="no">${n}</span>${k==='rutinas'&&anySugg?'<span class="dot"></span>':''}</button>`).join('');
+  const est=html.replace(/<button class="on"/g,'<button class=""'), i=Math.max(0,tabs.findIndex(t=>t[0]===onK));
+  nav.style.setProperty('--n',tabs.length); nav.style.setProperty('--i',i);
+  if (nav._est!==est || !nav.querySelector('.navind')){ nav._est=est; nav.innerHTML=html+'<span class="navind" aria-hidden="true"><i></i></span>'; navMedir(nav); }
+  else nav.querySelectorAll('button[data-v]').forEach(b=>{ const on=b.dataset.v===onK; if (b.classList.contains('on')!==on){ b.classList.toggle('on',on); b.classList.remove('fx-splash'); } });
 }
+// Dónde va la píldora (se mide una vez al rehacer la barra y al girar el teléfono, no en cada pestaña)
+function navMedir(nav){ requestAnimationFrame(()=>{ const ind=nav.querySelector('.navind'), b=nav.querySelector('button'), pl=b&&b.querySelector('.pill'); if (!ind||!b||!pl) return;
+  const ios=document.documentElement.classList.contains('native-ios');
+  if (ios){ nav.style.setProperty('--nt',(b.offsetTop+3)+'px'); nav.style.setProperty('--nh',Math.max(0,b.offsetHeight-6)+'px'); nav.style.setProperty('--pw','calc(100% - 8px)'); }
+  else { nav.style.setProperty('--nt',(b.offsetTop+pl.offsetTop)+'px'); nav.style.setProperty('--nh',pl.offsetHeight+'px'); nav.style.setProperty('--pw',pl.offsetWidth+'px'); }
+  nav.classList.add('navok'); }); }
+addEventListener('resize',()=>{ const nav=document.getElementById('nav'); if (nav&&nav.querySelector('.navind')) navMedir(nav); });
 function renderMini(){
   const m=$('#mini');
   const show = S.active && !LAYERS.some(l=>l.t==='workout');
@@ -6865,7 +6955,7 @@ function renderMini(){
   if (show) m.innerHTML=`${I('dumbbell',20)}<span class="grow ell">Entreno en curso · ${esc(S.active.name)}</span><span class="tick-clock">${fmtTime((Date.now()-S.active.start)/1000)}</span>${I('up',20)}`;
 }
 function renderLayers(){
-  const box=$('#layers');
+  const box=$('#layers'); pfAnimando(450);
   // 1.13 · las pantallas que se cierran salen deslizándose (antes desaparecían de golpe)
   // 1.14 · nunca dos pantallas de entreno: si por cualquier camino quedara una copia, se quita (la de arriba)
   for (let g=0, i0=LAYERS.findIndex(l=>l.t==='workout'); i0>=0 && g<5; g++){ const j=LAYERS.findIndex((l,k)=>k>i0&&l.t==='workout'); if (j<0) break; LAYERS.splice(j,1); capLog('copia-quitada'); }
@@ -6873,7 +6963,12 @@ function renderLayers(){
   document.body.classList.toggle('in-layer', LAYERS.length>0);
   LAYERS.forEach((l,i)=>{
     let el=box.children[i];
-    if (!el){ el=document.createElement('div'); el.className='layer'; box.appendChild(el); }
+    if (!el){ el=document.createElement('div'); el.className='layer';
+      // 2.0 (fluidez): mientras entra, el teléfono la prepara como una capa aparte (se quita al terminar, para no gastar memoria)
+      // (el temporizador de reserva no retiene la pantalla: WeakRef, como en salirAnim; sin animaciones no se marca)
+      if (contOK()){ el.style.willChange='transform'; el.addEventListener('animationend',()=>{ el.style.willChange=''; },{once:true});
+        const ref=typeof WeakRef==='function'?new WeakRef(el):{deref:()=>el}; setTimeout(()=>{ const x=ref.deref(); if (x) x.style.willChange=''; },700); }
+      box.appendChild(el); }
     else el.style.animation='none';
     if (el.dataset.t!==l.t+(l.p.key||'')){ el.dataset.t=l.t+(l.p.key||''); el.innerHTML=''; }
     if (i===LAYERS.length-1 || !el.innerHTML) paintLayer(el,l);
@@ -6907,13 +7002,66 @@ function paintLayer(el,l){
   // animaciones y se veía un parpadeo. Las acciones (c123) cambian de número en cada pintado y no cuentan como cambio.
   const firma=h.replace(/"c\d+"/g,'"c"');
   if (el._firma===firma && el.innerHTML){ return; }
+  const antes=el.innerHTML?contFoto(el):null;   // la misma pantalla que se repinta (p. ej. el entreno al añadir una serie)
   el._firma=firma; el.innerHTML = h;
   const nb=el.querySelector('.lbody'); if (nb) nb.scrollTop=st;
+  if (antes) contAplicar(el,antes);
   startAnims();
+}
+/* 2.0 (fluidez) · Continuidad al repintar la misma pantalla (Eddy aprobó el 22 dic: filas que aparecen y se pliegan,
+   números que cuentan y anillos que avanzan). La pantalla se sigue rehaciendo igual que siempre; esto solo anima el paso:
+   - filas con data-fk (comidas del diario, vasos de agua, series): las que siguen se deslizan a su sitio nuevo, una nueva
+     aparece con un fundido y una borrada se pliega (si cambian más de 3 de golpe, p. ej. otro día, no se animan);
+   - anillos (calorías, macros, ayuno): avanzan desde el valor de antes;
+   - números de los anillos y del agua: cuentan hasta el nuevo valor (al terminar queda exactamente el texto de siempre).
+   Con «reducir movimiento», con las animaciones apagadas o en las pruebas automáticas no hace nada. */
+const CONT_ANILLO='.nring,.fring', CONT_NUM='.nring .rgin>b,.mascnum>b';
+function contOK(){ try{ return ANIM_ON() && !window.__pfSinSalida && !document.hidden && typeof Element.prototype.animate==='function'; }catch(e){ return false; } }
+function contFoto(root){
+  if (!root || !contOK()) return null;
+  const filas=new Map(); root.querySelectorAll('[data-fk]').forEach(el=>{ const r=el.getBoundingClientRect(); if (r.height) filas.set(el.dataset.fk,{r,el}); });
+  const anillos=[...root.querySelectorAll(CONT_ANILLO)].map(el=>parseFloat(el.style.getPropertyValue('--p')));
+  const nums=[...root.querySelectorAll(CONT_NUM)].map(el=>el.textContent);
+  return {filas,anillos,nums};
+}
+function contNum(t){ const m=String(t).match(/\d[\d.,\u00a0\u202f ]*\d|\d/); if (!m) return null;
+  const dec=decSep(), tok=m[0], limpio=tok.split(dec).map(x=>x.replace(/[^\d]/g,'')); if (limpio.length>2) return null;
+  const v=parseFloat(limpio.join('.')); if (!Number.isFinite(v)) return null; return {tok, v, d:limpio[1]?limpio[1].length:0}; }
+function contAplicar(root,antes){
+  if (!contOK()) return;
+  const vh=VPT.h||innerHeight, ease='cubic-bezier(.2,.8,.2,1)';
+  // filas
+  const ahora=new Map(); root.querySelectorAll('[data-fk]').forEach(el=>ahora.set(el.dataset.fk,el));
+  let nuevas=0, idas=0; ahora.forEach((el,k)=>{ if (!antes.filas.has(k)) nuevas++; }); antes.filas.forEach((a,k)=>{ if (!ahora.has(k)) idas++; });
+  if (antes.filas.size || ahora.size){
+    const pocas=nuevas<=3 && idas<=3;
+    ahora.forEach((el,k)=>{ const a=antes.filas.get(k);
+      if (!a){ if (pocas && antes.filas.size) el.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:220,easing:ease}); return; }
+      const r=el.getBoundingClientRect(); if (r.bottom<-40||r.top>vh+40) return;
+      const dy=a.r.top-r.top; if (Math.abs(dy)>1 && Math.abs(dy)<320) el.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:240,easing:ease}); });
+    if (pocas) antes.filas.forEach((a,k)=>{ if (ahora.has(k) || a.r.bottom<0 || a.r.top>vh) return;
+      // la fila borrada se pliega en su sitio (una copia quieta encima, sin acciones, que se va en 0,2 s)
+      const g=a.el.cloneNode(true); g.querySelectorAll('[data-a],[id]').forEach(x=>{ x.removeAttribute('data-a'); x.removeAttribute('id'); }); g.removeAttribute('data-a'); g.removeAttribute('id'); g.removeAttribute('data-fk');
+      g.setAttribute('aria-hidden','true'); Object.assign(g.style,{position:'fixed',left:a.r.left+'px',top:a.r.top+'px',width:a.r.width+'px',height:a.r.height+'px',margin:'0',pointerEvents:'none',zIndex:'25',background:'var(--card)',transformOrigin:'top',boxSizing:'border-box'});
+      document.body.appendChild(g); const an=g.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scaleY(.6)'}],{duration:200,easing:'ease-in',fill:'forwards'});
+      an.onfinish=()=>g.remove(); setTimeout(()=>g.remove(),400); }); }
+  // anillos
+  const an=[...root.querySelectorAll(CONT_ANILLO)];
+  if (an.length===antes.anillos.length) an.forEach((el,i)=>{ const p0=antes.anillos[i], p1=parseFloat(el.style.getPropertyValue('--p'));
+    if (!Number.isFinite(p0)||!Number.isFinite(p1)||Math.abs(p1-p0)<.5) return;
+    el.animate([{'--p':p0},{'--p':p1}],{duration:500,easing:ease}); });
+  // números
+  const nu=[...root.querySelectorAll(CONT_NUM)];
+  if (nu.length===antes.nums.length) nu.forEach((el,i)=>{ const T1=el.textContent, T0=antes.nums[i]; if (T1===T0) return;
+    const a=contNum(T0), b=contNum(T1); if (!a||!b||a.v===b.v) return;
+    const t0=performance.now(), dur=420, d=b.d, fmt=x=>x.toLocaleString(NLOC(),{minimumFractionDigits:d?Math.min(d,1):0,maximumFractionDigits:d});
+    const paso=t=>{ if (!el.isConnected) return; const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+      if (k>=1){ el.textContent=T1; return; } el.textContent=T1.replace(b.tok,fmt(a.v+(b.v-a.v)*e)); requestAnimationFrame(paso); };
+    el.textContent=T1.replace(b.tok,fmt(a.v)); requestAnimationFrame(paso); });
 }
 function refreshTop(){ const box=$('#layers'); const i=LAYERS.length-1; if(i>=0) paintLayer(box.children[i],LAYERS[i]); renderMini(); }
 function renderModals(){
-  const box=$('#modals');
+  const box=$('#modals'); pfAnimando(400);
   // 1.13 · las ventanas que siguen igual no se rehacen (antes, al cerrar una, la de debajo volvía a entrar con su animación);
   // la que se cierra sale deslizándose hacia abajo
   const vivas=new Set(MODALS.map(m=>m._el).filter(Boolean));
@@ -6925,7 +7073,10 @@ function renderModals(){
     if (nuevo){ d=document.createElement('div'); m._el=d;
       d.addEventListener('click',e=>{ if(e.target===d && !m.locked && Date.now()-m.t0>450) goBack(); }); }
     d.className='scrim'+(m.center?' center':'')+(nuevo?'':' quieta'); m._c=(m.center?' center':'');
+    // 2.0 (fluidez): la misma ventana que cambia (p. ej. borrar una comida): las filas se deslizan; solo si no estaba desplazada
+    const sh0=!nuevo&&d.querySelector('.sheet'), antes=sh0&&!sh0.scrollTop?contFoto(d):null;
     d.innerHTML=m.html; m._h=m.html; d.dataset.i=i;
+    if (antes) contAplicar(d,antes);
     if (!m.t0) m.t0=Date.now();
     box.appendChild(d);
   });
@@ -6965,11 +7116,12 @@ function renderModals(){
       else if (Math.abs(dx)>12||Math.abs(dy)>12){ g=null; return; }
       if (!g.on) return;
       g.el.classList.add('arrastre'); if (g.deb) g.deb.classList.add('arrastre');
+      if (g.k==='hoja'){ g.sc=g.el.closest('.scrim'); g.h=Math.max(200,g.el.offsetHeight); if (g.sc) g.sc.classList.add('arrastre'); }
     }
     e.preventDefault();
-    if (g.k==='hoja'){ g.d=Math.max(0,dy); g.el.style.transform=`translateY(${g.d}px)`; }
+    if (g.k==='hoja'){ g.d=Math.max(0,dy); g.el.style.transform=`translateY(${g.d}px)`; if (g.sc) g.sc.style.setProperty('--sa',Math.max(0,1-g.d/g.h).toFixed(3)); }   // 2.0: el fondo se aclara con el dedo
     else { const w=innerWidth; g.d=Math.max(0,dx); g.el.style.transform=`translateX(${g.d}px)`;
-      if (g.deb){ const f=Math.min(1,g.d/w); g.deb.style.transform=`translateX(${-24*(1-f)}%)`; g.deb.style.filter=`brightness(${.82+.18*f})`; } }
+      if (g.deb){ const f=Math.min(1,g.d/w); g.deb.style.transform=`translateX(${-24*(1-f)}%)`; g.deb.style.setProperty('--dim',(.18*(1-f)).toFixed(3)); } }
   },{passive:false});
   const fin=()=>{
     if (!g||!g.on){ g=null; return; }
@@ -6978,24 +7130,25 @@ function renderModals(){
     // sin esto, al quitar «arrastre» volvía a arrancar la animación de entrada y la pantalla (u hoja) volvía a entrar un
     // instante antes de cerrarse: el tirón al soltar rápido
     o.el.style.animation='none'; if (o.deb) o.deb.style.animation='none';
-    o.el.classList.remove('arrastre'); if (o.deb) o.deb.classList.remove('arrastre');
+    o.el.classList.remove('arrastre'); if (o.deb) o.deb.classList.remove('arrastre'); if (o.sc) o.sc.classList.remove('arrastre');
     const cerrar=o.d>lim || (v>.55 && o.d>40);
     if (cerrar){
       o.el.style.transition='transform .22s cubic-bezier(.32,.72,0,1)';
       o.el.style.transform=o.k==='hoja'?'translateY(100%)':'translateX(100%)';
       // la de debajo termina de entrar desde donde la dejó el dedo, hacia delante (antes volvía a su sitio de «atrás» y luego
       // saltaba hacia delante: un tirón al soltar rápido)
-      if (o.deb){ o.deb.style.transition='transform .22s cubic-bezier(.32,.72,0,1), filter .22s'; o.deb.style.transform='translateX(0)'; o.deb.style.filter='brightness(1)'; }
+      if (o.deb){ o.deb.style.transition='transform .22s cubic-bezier(.32,.72,0,1)'; o.deb.style.transform='translateX(0)'; o.deb.style.setProperty('--dim','0'); }
       const caja=o.k==='hoja'?o.el.closest('.scrim'):o.el;
       // un gesto cierra como mucho una cosa, y si ya no queda pantalla ni ventana no hace nada (no te manda a Rutinas)
       const n0=LAYERS.length+MODALS.length;
       setTimeout(()=>{ if (caja) caja.dataset.ya='1'; if (o.k==='hoja' && caja){ caja.style.transition='opacity .15s'; caja.style.opacity='0'; }
         if (LAYERS.length+MODALS.length===n0 && n0>0) goBack();
         // ya cerrada la de arriba, la de debajo no tiene «atrás»: se quitan los estilos del gesto sin que se mueva
-        if (o.deb) requestAnimationFrame(()=>{ o.deb.style.transition='none'; o.deb.style.transform=''; o.deb.style.filter=''; requestAnimationFrame(()=>{ if (o.deb) o.deb.style.transition=''; }); }); }, 230);
+        if (o.deb) requestAnimationFrame(()=>{ o.deb.style.transition='none'; o.deb.style.transform=''; o.deb.style.removeProperty('--dim'); requestAnimationFrame(()=>{ if (o.deb) o.deb.style.transition=''; }); }); }, 230);
     } else {
       o.el.style.transition=''; o.el.style.transform='';
-      if (o.deb){ o.deb.style.transform=''; o.deb.style.filter=''; }
+      if (o.sc) o.sc.style.removeProperty('--sa');
+      if (o.deb){ o.deb.style.transform=''; o.deb.style.removeProperty('--dim'); }
     }
   };
   document.addEventListener('touchend',fin,{passive:true});
@@ -7159,7 +7312,19 @@ A.newRoutine=()=>{ const crea=fn=>()=>{ if (window.pfRoomFor && !pfRoomFor(1)) r
   {icon:'timer',label:'Modo intervalos',desc:'Tabata, HIIT, EMOM o AMRAP con temporizador automático, avisos y registro en tu historial.',fn:()=>A.openIntervals()}
 ]); };
 function newRoutine(o){ return Object.assign({id:uid(),name:'Rutina',items:[],created:Date.now(),archived:false,pandaria:true,goal:'musculo',level:S.settings.level,sugg:[],completions:0,exCount:{},source:'propia'},o); }
-A.openRoutine=id=>openLayer('routine',{id,key:id});
+A.openRoutine=(id,el)=>{ const card=el&&el.closest&&el.closest('.rcard');
+  if (card && vtOK()) return vtAbrir(card,()=>openLayer('routine',{id,key:id}));
+  openLayer('routine',{id,key:id}); };
+/* 2.0 (fluidez, aprobado por Eddy el 22 dic): la tarjeta de la rutina crece hasta ser la cabecera de su pantalla (View
+   Transitions: Android y iPhone con iOS 18 o más; donde no existe, se abre como siempre). Al cerrar sale como siempre. */
+let VT_PEND=false;
+function vtOK(){ return typeof document.startViewTransition==='function' && contOK() && !VT_PEND && !LAYERS.length && !MODALS.length; }
+function vtAbrir(src,abrir){ VT_PEND=true; src.style.viewTransitionName='pf-hero'; let h=null;
+  let t; try{ t=document.startViewTransition(()=>{ src.style.viewTransitionName=''; try{ abrir(); }finally{ VT_PEND=false; }
+    const L=document.querySelector('#layers .layer:last-child'); if (L){ L.classList.add('vt'); h=L.querySelector('.lhdr')||L; h.style.viewTransitionName='pf-hero'; } }); }
+  catch(e){ VT_PEND=false; src.style.viewTransitionName=''; return abrir(); }
+  const fin=()=>{ VT_PEND=false; if (h) h.style.viewTransitionName=''; src.style.viewTransitionName=''; };
+  if (t && t.finished) t.finished.then(fin,fin); else fin(); }
 
 /* =================== AJUSTES =================== */
 // (La pantalla de Ajustes está más abajo, en «Ajustes reorganizados».)
@@ -7272,6 +7437,11 @@ function usoDatosHtml(){ const u=usoDatos(), mb=v=>(Math.round(v/1024/1024*100)/
   // 1.10: solo aparece si de verdad hace falta (más del 60 % usado); con un uso normal caben muchos años de datos
   if (u.pct<60) return '';
   return `<div class="srow" style="cursor:default"><span class="si">${I('chart',20)}</span><span class="grow"><span class="b">${tx('Espacio usado','Storage used')}</span><span class="xs mut" style="display:block">${tx(`${mb(u.c)} MB de unos 5 MB · las fotos van aparte`,`${mb(u.c)} MB of about 5 MB · photos are stored separately`,{pt:`${mb(u.c)} MB de uns 5 MB · as fotos ficam à parte`})}</span></span><span class="b" style="color:${u.pct>=70?'var(--bad)':'var(--mut)'}">${String(u.pct).replace('.',EN_LANG()?'.':',')} %</span></div>`; }
+// 2.0 (fluidez): la primera vez que se da formato a números y fechas el teléfono carga sus tablas de idioma (unos 70 ms);
+// se hace en un hueco libre después de abrir, y no al tocar la primera pestaña
+function pfCalentar(){ const go=()=>{ try{ numFmt(); fmtNum(1234.5); (12.5).toLocaleString(NLOC(),{maximumFractionDigits:1});
+  new Date().toLocaleDateString(NLOC(),{weekday:'long',day:'numeric',month:'long'}); new Date().toLocaleTimeString(NLOC(),{hour:'2-digit',minute:'2-digit'}); }catch(e){} };
+  if (window.requestIdleCallback) requestIdleCallback(go,{timeout:2000}); else go(); }
 function velocidadHtml(){ if (PF_PERF.boot==null) return ''; return `<div class="xs mut" style="text-align:center;margin-top:6px">${tx(`Abre en ${PF_PERF.boot} ms · última pantalla en ${PF_PERF.ult} ms`,`Opens in ${PF_PERF.boot} ms · last screen in ${PF_PERF.ult} ms`,{pt:`Abre em ${PF_PERF.boot} ms · última tela em ${PF_PERF.ult} ms`})}</div>`; }
 // auditoría 1.13 · la app guarda la edad (no la fecha de nacimiento): cada año que pasa desde que se escribió, suma uno.
 // Si la persona cambia la edad, se vuelve a contar desde ese día.
@@ -7291,6 +7461,7 @@ function boot(){
   document.getElementById('app').innerHTML=`<div id="view"></div><nav id="nav"></nav><div id="mini" class="minibar hide" data-a="resumeWorkout"></div><div id="layers"></div><div id="modals"></div>`;
   try{ compactarDatos(); }catch(e){}
   render(); PF_PERF.boot=Math.round(performance.now()-PF_T0);
+  setTimeout(pfCalentar,900);
   setInterval(tick,250);
   scheduleReminder();
   if (!S.settings.onboarded) setTimeout(()=>openLayer('onboard',{step:0,level:'principiante',preset:null}),300);
@@ -8014,7 +8185,7 @@ function restLineHtml(it,i,done){ const s=it.sets[i]||{}; const cus=restCustom(i
 function restBarHtml(){
   const r=S.active.rest; const left=Math.max(0,(r.end-Date.now())/1000);
   const it=r.uid&&wkItem(r.uid); const fix=it && r.plan!=null && r.total!==r.plan;
-  return `<div class="restbar" id="rb"><div class="fill" style="width:${(left/r.total*100).toFixed(1)}%"></div><button data-a="wkRestAdj" data-v="-15">−15</button><span class="t" id="rbt">${fmtTime(left)}</span><button data-a="wkRestAdj" data-v="15">+15</button>${fix?`<button class="fix" data-a="wkRestFix">Fijar</button>`:''}<button data-a="wkRestAdj" data-v="skip">Saltar</button></div>`;
+  return `<div class="restbar" id="rb"><div class="fill" style="--f:${Math.max(0,Math.min(1,left/r.total)).toFixed(4)}"></div><button data-a="wkRestAdj" data-v="-15">−15</button><span class="t" id="rbt">${fmtTime(left)}</span><button data-a="wkRestAdj" data-v="15">+15</button>${fix?`<button class="fix" data-a="wkRestFix">Fijar</button>`:''}<button data-a="wkRestAdj" data-v="skip">Saltar</button></div>`;
 }
 SCREENS.workout = () => {
   const a=S.active;
@@ -8041,7 +8212,7 @@ SCREENS.workout = () => {
       if (s.t!=='c') wn++;
       const lbl=s.t==='c'?'C':s.t==='f'?'F':s.t==='d'?'D':wn;
       const prev=prevText(it.exId, Math.max(0,wn-1), mode);
-      b+=`<div class="sgrid srw ${mode!=='p'?'nokg':''} ${s.done?'done':''}" id="sr-${it.uid}-${i}">
+      b+=`<div class="sgrid srw ${mode!=='p'?'nokg':''} ${s.done?'done':''}" id="sr-${it.uid}-${i}" data-fk="s${it.uid}-${i}">
         <button class="snum ${s.t}" data-a="wkSetType" data-v="${it.uid}|${i}">${lbl}</button>
         <div class="sprev">${s.t==='c'?'<span style="color:var(--goldt)">Calent.</span>':(prev||'—')}${s.pr?' <span style="color:var(--goldt)">★</span>':''}</div>
         ${mode==='p'?`<input class="sinp" type="text" inputmode="decimal" autocomplete="off" step="any" value="${numIn(toUnit(s.kg, it.exId))}" placeholder="${numIn(toUnit(s.sk, it.exId))}" data-in="wk" data-u="${it.uid}" data-i="${i}" data-f="kg">`:''}
@@ -8080,7 +8251,7 @@ function rirHtml(it,i,s){
 }
 function timerBarHtml(){
   const t=S.active.timer; const left=Math.max(0,(t.end-Date.now())/1000);
-  return `<div class="restbar tbar" id="tb"><div class="fill" style="width:${(left/t.total*100).toFixed(1)}%"></div><button data-a="wkTimerStop" data-v="cancel">${I('x',18)}</button><span class="t" id="tbt">${fmtTime(Math.ceil(left))}</span><button data-a="wkTimerStop" data-v="done" style="width:70px">Hecho</button></div>`;
+  return `<div class="restbar tbar" id="tb"><div class="fill" style="--f:${Math.max(0,Math.min(1,left/t.total)).toFixed(4)}"></div><button data-a="wkTimerStop" data-v="cancel">${I('x',18)}</button><span class="t" id="tbt">${fmtTime(Math.ceil(left))}</span><button data-a="wkTimerStop" data-v="done" style="width:70px">Hecho</button></div>`;
 }
 A.wkStep=v=>{
   const [u,i,f,d]=v.split('|'); const it=wkItem(u), s=it.sets[+i], ex=getEx(it.exId);
@@ -8469,7 +8640,7 @@ function tick(){
   if (tm){
     const left=(tm.end-Date.now())/1000, run=left<=tm.secs;
     const tb=document.getElementById('tb');
-    if (tb){ const tt=document.getElementById('tbt'); if(tt) tt.textContent= run?fmtTime(Math.ceil(left)):`Prepárate ${Math.ceil(left-tm.secs)}`; tb.querySelector('.fill').style.width=(run?left/tm.secs*100:100).toFixed(1)+'%'; tb.classList.toggle('pre',!run); }
+    if (tb){ const tt=document.getElementById('tbt'); if(tt) tt.textContent= run?fmtTime(Math.ceil(left)):`Prepárate ${Math.ceil(left-tm.secs)}`; tb.querySelector('.fill').style.setProperty('--f',(run?Math.max(0,Math.min(1,left/tm.secs)):1).toFixed(4)); tb.classList.toggle('pre',!run); }
     const sec=Math.ceil(left); if (sec!==tm.last){ tm.last=sec; if ((sec<=3&&sec>0) || (sec-tm.secs<=3 && sec-tm.secs>0)) shortBeep(); if (sec===tm.secs) { shortBeep(1); speak('¡Ya!'); } }
     if (left<=0){ S.active.timer=null; beep(); vibrate([200,80,200]); const it=wkItem(tm.uid); if(it){ it.sets[tm.i].time=tm.secs; completeSet(tm.uid,tm.i); } }
   }
@@ -8486,7 +8657,7 @@ function tick(){
     if (!LAYERS.some(l=>l.t==='workout')) toast('⏱️ ¡Descanso terminado!');
     return;
   }
-  if (rb){ rb.querySelector('.fill').style.width=(left/r.total*100).toFixed(1)+'%'; const tt=document.getElementById('rbt'), ft=fmtTime(left); if(tt&&tt.textContent!==ft) tt.textContent=ft; }
+  if (rb){ rb.querySelector('.fill').style.setProperty('--f',Math.max(0,Math.min(1,left/r.total)).toFixed(4)); const tt=document.getElementById('rbt'), ft=fmtTime(left); if(tt&&tt.textContent!==ft) tt.textContent=ft; }
 }
 
 function shortBeep(hi){
@@ -9001,7 +9172,7 @@ function histDias(){
 A.histDiasMas=()=>{ HDIAS+=14; render.keep=true; render(); };
 function sessionCard(s){
   const r=findR(s.routineId);
-  return `<div class="card tap" data-a="openSession" data-v="${s.id}"><div class="row"><div class="grow"><div class="ttl ell">${esc(histNomCorto(s.routineName||""))}</div><div class="xs mut" style="margin-top:3px">${fmtDateL(s.start||s.end)}${r&&r.archived?' · archivada':''}</div></div>${s.prs&&s.prs.length?`<span class="tag" style="background:rgba(255,200,61,.15);color:var(--goldt)">★ ${s.prs.length}</span>`:''}</div>
+  return `<div class="card tap cv" data-a="openSession" data-v="${s.id}"><div class="row"><div class="grow"><div class="ttl ell">${esc(histNomCorto(s.routineName||""))}</div><div class="xs mut" style="margin-top:3px">${fmtDateL(s.start||s.end)}${r&&r.archived?' · archivada':''}</div></div>${s.prs&&s.prs.length?`<span class="tag" style="background:rgba(255,200,61,.15);color:var(--goldt)">★ ${s.prs.length}</span>`:''}</div>
     <div class="row xs mut" style="gap:14px;margin-top:10px"><span>${I('timer',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtDur(s.end-s.start)}</span>${(s.vol||0)>0?`<span>${I('weight',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${fmtNum(toUnit(s.vol))} ${S.settings.unit}</span>`:''}${s.intensity!=null&&INT_EMO[s.intensity]!=null?`<span>${INT_EMO[s.intensity]} ${s.intensity}/10</span>`:''}</div>
     <div class="exs sm mut" style="margin-top:8px">${s.int?`${s.int.rounds?`${s.int.rounds} rondas · `:''}${fmtTime(s.int.work||0)} de trabajo${s.items.length?'<br>':''}`:''}${s.items.map(i=>`${i.sets.length} × ${esc(getEx(i.exId).n)}`).join('<br>')}</div></div>`;
 }
@@ -9923,12 +10094,32 @@ function sanearAyuno(f){
   if (f.motivos!=null&&!Array.isArray(f.motivos)) delete f.motivos;
   if (f.horario!=null&&(typeof f.horario!=='object'||!/^([01]?\d|2[0-3]):[0-5]\d$/.test(f.horario.hora))) delete f.horario;
   return f; }
+// 2.0 (fluidez): ¿el ayuno ya está como lo deja sanearAyuno? Se comprueba sin copiar nada (antes se rehacía la lista entera
+// en cada nut(): decenas de veces por pantalla, 60–120 ms en un teléfono lento con años de ayunos). Si algo no cuadra
+// (copia vieja, importada, de la nube o del reloj, o tocada a mano), se sanea igual que siempre: el resultado es el mismo.
+function ayunoLimpio(f){
+  const ok=v=>Number.isFinite(v)&&v>0, H=f.history;
+  if (!Array.isArray(H) || typeof f.plan!=='string' && f.plan!==null || !Array.isArray(f.days52)) return false;
+  for (let i=0;i<H.length;i++){ const x=H[i];
+    if (!x||typeof x!=='object'||!ok(x.start)||!ok(x.end)||x.end<=x.start) return false;
+    if (x.goalH!=null && !(typeof x.goalH==='number' && x.goalH>0)) return false;
+    if (x.plan!=null && typeof x.plan!=='string') return false;
+    if (x.s!=null){ if (typeof x.s!=='object') return false; for (const k in x.s){ const v=x.s[k]; if (v!==1&&v!==2&&v!==3) return false; } } }
+  const a=f.active; if (a!==null){ if (!a||typeof a!=='object'||!ok(a.start)) return false; if (a.goalH!=null && !(typeof a.goalH==='number' && a.goalH>0)) return false; }
+  if (f.motivos!=null&&!Array.isArray(f.motivos)) return false;
+  if (f.horario!=null&&(typeof f.horario!=='object'||!/^([01]?\d|2[0-3]):[0-5]\d$/.test(f.horario.hora))) return false;
+  return true; }
 function nut(){ S.nutri=S.nutri||{goal:'mantener',water:{},fast:{plan:'14:10',active:null,history:[],screened:false,blocked:false,days52:[1,4]}};
   // 1.13 (auditoría): una copia vieja o tocada a mano puede traer «nutri» sin el ayuno o sin el agua: se completa lo que falte
   const n=S.nutri; if (!n.water||typeof n.water!=='object') n.water={};
   if (!n.fast||typeof n.fast!=='object') n.fast={plan:'14:10',active:null,history:[],screened:false,blocked:false,days52:[1,4]};
-  else sanearAyuno(n.fast);
+  else { const f=n.fast, N=NUT_OK;
+    // ya revisado y sin cambios desde entonces (mismos datos, misma lista, mismo largo y sin guardar nada nuevo): no se repasa
+    if (!(N.f===f && N.h===f.history && N.n===(f.history&&f.history.length) && N.a===f.active && N.dv===PF_DV)){
+      if (!ayunoLimpio(f)) sanearAyuno(f);
+      N.f=f; N.h=f.history; N.n=f.history.length; N.a=f.active; N.dv=PF_DV; } }
   return n; }
+const NUT_OK={f:null,h:null,n:-1,a:undefined,dv:-1};
 const dayKey = ts => { const d=new Date(ts||Date.now()); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 // 1.13 (auditoría): «hace n días» por fecha y no restando milisegundos: con el cambio de hora, cerca de medianoche, faltaba o se repetía un día
 function diaMenos(n,desde){ const d=new Date(desde==null?Date.now():desde); d.setHours(12,0,0,0); d.setDate(d.getDate()-n); return dayKey(d.getTime()); }
@@ -11150,7 +11341,7 @@ A.macroInfo=k=>openModal(macroInfoHtml(k),{center:true,macroWin:k});
 function mealWinHtml(m){
   const ml=(MEALS.find(x=>x[0]===m)||[m,m])[1], d=dayKeyOf(), es=dayItems(d).filter(e=>e.m===m), hab=habitos(), mk=Math.round(es.reduce((a,e)=>a+(+e.k||0),0));
   return `<div class="sheet"><div class="grab"></div><div class="row" style="gap:10px;align-items:baseline"><h3 class="grow" style="margin:0">${esc(ml)}</h3>${es.length&&!hab?`<span class="sm mut">${fmtK(mk)}</span>`:''}</div>
-    ${es.length?es.map(e=>`<div class="row tap" data-a="dEdit" data-v="${e.id}" style="padding:9px 0;gap:10px;border-bottom:1px solid var(--line)"><div class="grow" style="min-width:0"><div class="sm ell">${esc(dNom(e))}</div><div class="xs mut">${esc(porTxt(e))}</div></div>${hab?'':`<span class="xs mut">${fmtK(e.k)}</span>`}</div>`).join(''):`<p class="sm mut" style="margin:12px 0">${tx('Todavía no anotaste nada aquí.','Nothing logged here yet.',{pt:'Ainda não anotou nada aqui.'})}</p>`}
+    ${es.length?es.map(e=>`<div class="row tap" data-a="dEdit" data-v="${e.id}" data-fk="d${esc(e.id)}" style="padding:9px 0;gap:10px;border-bottom:1px solid var(--line)"><div class="grow" style="min-width:0"><div class="sm ell">${esc(dNom(e))}</div><div class="xs mut">${esc(porTxt(e))}</div></div>${hab?'':`<span class="xs mut">${fmtK(e.k)}</span>`}</div>`).join(''):`<p class="sm mut" style="margin:12px 0">${tx('Todavía no anotaste nada aquí.','Nothing logged here yet.',{pt:'Ainda não anotou nada aqui.'})}</p>`}
     <button class="btn pri wide" style="margin-top:14px" data-a="mealAdd" data-v="${m}">${I('plus',16)} ${tx(`Añadir a ${ml}`,`Add to ${ml}`,{pt:`Adicionar a ${ml}`})}</button>
     ${habitos()?'':`<button class="btn wide" style="margin-top:8px" data-a="mealReceta" data-v="${m}">${I('book',16)} ${tx('Desde una receta','From a recipe',{pt:'De uma receita'})}</button>`}</div>`;
 }
@@ -11398,7 +11589,14 @@ function mascS(){ const m=S.masc=S.masc||{}; if (!m.desde) m.desde=Date.now(); i
 const mascVivo=(t,k)=>t&&dayKey(t)===k;   // anotado el mismo día que su fecha (lo anotado con fecha pasada no cuenta)
 const mascReal=(x,t)=>x&&!x.ext&&!(+t<=((S.masc&&+S.masc.imp)||0));   // ni de otra app ni importado (anterior a la copia)
 const sesVivas=d0=>S.sessions.filter(s=>mascReal(s,s.end||s.start)&&(s.end||s.start||0)>=d0&&((s.end||0)-(s.start||0))>=10*60000);
-function mascRetoVal(id){
+// 2.0 (fluidez): el valor de cada reto se calcula una vez mientras los datos no cambien (cada cambio pasa por save()),
+// el mismo día. Antes, cada pantalla recorría todos los entrenos, comidas y vasos varias veces.
+const MRV={dv:-1,dia:'',S:null,ns:-1,v:{}};
+function mascRetoVal(id){ const dia=dayKey(), ns=(S.sessions||[]).length;
+  if (MRV.dv!==PF_DV||MRV.dia!==dia||MRV.S!==S||MRV.ns!==ns){ MRV.dv=PF_DV; MRV.dia=dia; MRV.S=S; MRV.ns=ns; MRV.v={}; }
+  if (!(id in MRV.v)) MRV.v[id]=mascRetoVal0(id);
+  return MRV.v[id]; }
+function mascRetoVal0(id){
   const d0=0, k0='', hoy=dayKey(), w0=-Infinity, R=S.repes||{};
   if (id==='botella'){ const n=nut(), ks=new Set(Object.keys(n.waterLog||{}).concat(Object.keys(n.water||{}))); let c=0; ks.forEach(k=>{ if (k>=k0&&k<=hoy&&wLog(k).some(x=>mascReal(x,x.t)&&mascVivo(x.t,k))&&waterToday(k)>=wGoalDia(k)) c++; }); return c; }
   if (id==='glaciar') return (R.agua||[]).filter(w=>w>=w0).length;
@@ -13116,7 +13314,7 @@ function wGuardaMeta(){ const n=nut(); n.waterGoalDia=n.waterGoalDia||{}; n.wate
 function aguaCalorHtml(){ const ex=waterExtraHoy();
   return `<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:4px"><div class="srow" style="width:100%"><span class="grow" style="text-align:left"><div class="b sm">${tx('Día de calor o de mucho sudor','Hot day or heavy sweating')}</div><div class="xs mut">${ex?tx(`Meta de hoy +${aguaTxt(ex)}`,`Today's goal +${aguaTxt(ex)}`,{pt:`Meta de hoje +${aguaTxt(ex)}`}):tx(`Suma ${aguaTxt(kb('agua.calor').ml)} a la meta de hoy`,`Adds ${aguaTxt(kb('agua.calor').ml)} to today's goal`,{pt:`Some ${aguaTxt(kb('agua.calor').ml)} à meta de hoje`})}</div><div class="xs" style="margin-top:2px">${kbLink('agua.calor',uA()==='oz'?tx('Por qué esta cantidad','Why this amount'):tx('Por qué medio litro','Why half a litre'))}</div></span><button class="toggle ${ex?'on':''}" data-a="wCalor" role="switch" aria-checked="${ex?'true':'false'}" aria-label="${tx('Día de calor o de mucho sudor','Hot day or heavy sweating')}"></button></div></div>`; }
 function aguaHoyHtml(){ const n=nut(), k=dayKey(), L=wLog(k), sum=L.reduce((a,x)=>a+x.ml,0), resto=Math.max(0,((n.water||{})[k]||0)-sum);
-  const body=`<button class="link sm" style="white-space:nowrap;margin:-2px 0 4px" data-a="wHora">${I('plus',14)} ${tx('Añadir con otra hora','Add at another time')}</button>${!L.length&&!resto?`<div class="sm mut" style="padding:4px 0">${tx('Todavía no registraste agua hoy.','You have not logged any water today.')}</div>`:`${L.map((x,i)=>[x,i]).reverse().map(([x,i])=>`<div class="nh"><span class="xs mut nht">${x.t?hhmm(x.t):'—'}</span><span class="nhp" style="background:var(--bluet)"></span><span class="sm grow"><b>${aguaTxt(x.ml)}</b>${x.n?` <span class="mut xs">· ${esc(vasoN(x.n))}</span>`:''}</span><button class="ibtn" style="width:32px;height:32px" data-a="wDel" data-v="${i}" aria-label="${tx('Borrar','Delete')}">${I('close',16)}</button></div>`).join('')}
+  const body=`<button class="link sm" style="white-space:nowrap;margin:-2px 0 4px" data-a="wHora">${I('plus',14)} ${tx('Añadir con otra hora','Add at another time')}</button>${!L.length&&!resto?`<div class="sm mut" style="padding:4px 0">${tx('Todavía no registraste agua hoy.','You have not logged any water today.')}</div>`:`${L.map((x,i)=>[x,i]).reverse().map(([x,i])=>`<div class="nh" data-fk="w${x.t||'i'+i}"><span class="xs mut nht">${x.t?hhmm(x.t):'—'}</span><span class="nhp" style="background:var(--bluet)"></span><span class="sm grow"><b>${aguaTxt(x.ml)}</b>${x.n?` <span class="mut xs">· ${esc(vasoN(x.n))}</span>`:''}</span><button class="ibtn" style="width:32px;height:32px" data-a="wDel" data-v="${i}" aria-label="${tx('Borrar','Delete')}">${I('close',16)}</button></div>`).join('')}
     ${resto?`<div class="kv"><span>${I('drop',14)} <b>${aguaTxt(resto)}</b></span><span class="mut xs">${tx('sin hora (widget o aviso)','no time (widget or notification)')}</span></div>`:''}`}`;
   const ult=L.length?L[L.length-1]:null, sinHora=ult&&!ult.t;
   return fold('aguaHoy',tx('Registro de agua hoy','Water log today'),sinHora?plural(L.length,tx('registro','entry',{pt:'registro'}),tx('registros','entries',{pt:'registros'})):L.length?tx(`${plural(L.length,'registro','registros')} · el último a las ${hhmm(ult.t)}`,`${L.length} ${L.length===1?'entry':'entries'} · last at ${hhmm(ult.t)}`,{pt:`${plural(L.length,'registro','registros')} · o último às ${hhmm(ult.t)}`}):tx('Sin registros todavía','No entries yet'),body,{st:'margin-top:4px'}); }
@@ -14148,7 +14346,11 @@ function bubVisible(){ if (S.settings.burbuja===false || !S.settings.onboarded) 
   // 1.11: en una rutina donde el panda de la música pregunta, la guía no sale (un solo panda en pantalla)
   if (top&&top.t==='routine'&&typeof musPregunta==='function'){ const r=findR(top.p.id); if (r&&musPregunta(r)) return false; }
   return !(top&&BUB_OCULTA.includes(top.t)); }
-function bubPos(b){ const P=S.settings.bubPos||{l:0,y:.62}; const H=innerHeight, W=Math.min(innerWidth,9999);
+// 2.0 (fluidez): el tamaño de la pantalla se lee una vez y al girar o cambiar de tamaño; leerlo justo después de rehacer
+// una pantalla obligaba al teléfono a recalcularla entera antes de tiempo (unos 30 ms en cada cambio de pestaña)
+const VPT={w:0,h:0}; function vpMedir(){ VPT.w=innerWidth; VPT.h=innerHeight; }
+addEventListener('resize',vpMedir); addEventListener('orientationchange',vpMedir);
+function bubPos(b){ if (!VPT.w) vpMedir(); const P=S.settings.bubPos||{l:0,y:.62}; const H=VPT.h, W=Math.min(VPT.w,9999), innerWidth=VPT.w;
   const y=Math.max(70,Math.min(H-150,P.y*H)), k=y+'|'+P.l+'|'+innerWidth; if (b.dataset.pos===k) return; b.dataset.pos=k; // 1.10.1: sin tocar el estilo si no cambió (cada pantalla lo llamaba)
   const m=(window.matchMedia&&matchMedia('(orientation:landscape) and (max-height:560px)').matches)?0:Math.max(0,Math.round((innerWidth-560)/2));   /* 1.13: en horizontal la app ocupa todo el ancho */ /* margen de la columna de la app (#app mide 560 como máximo), sin leer el diseño, que al girar el móvil aún puede ser el anterior */ b.style.top=y+'px'; b.style.left=P.l?(m+6)+'px':''; b.style.right=P.l?'':(m+6)+'px'; b.classList.toggle('izq',!!P.l); void W; }
 function bubSync(){ let b=document.getElementById('pfBub');
@@ -16388,7 +16590,7 @@ function applyAnim(){ document.documentElement.dataset.fx=ANIM_ON()?'on':'off'; 
   // pestañas: entrada escalonada
   const tab0=A.tab;
   // 2.0 (batería 3) · «Más» solo abre o cierra su ventanita: sin la animación de entrada de pantalla, que era el parpadeo
-  A.tab=v=>{ if (v==='mas') return tab0(v); const ch=v!==TAB; tab0(v); if(!ch) return; sfx('tab'); const nb=document.querySelector('#nav button.on'); if(nb){ nb.classList.add('fx-splash'); } const vw=$('#view'); if (vw && ANIM_ON()){ vw.classList.remove('enter'); void vw.offsetWidth; vw.classList.add('enter'); setTimeout(()=>vw.classList.remove('enter'),900); } };
+  A.tab=v=>{ if (v==='mas') return tab0(v); const ch=v!==TAB; tab0(v); if(!ch) return; sfx('tab'); const nb=document.querySelector('#nav button.on'); if(nb){ nb.classList.add('fx-splash'); } const vw=$('#view'); if (vw && ANIM_ON()){ const c=vw.classList.contains('enter')?'enter2':'enter'; vw.classList.remove('enter','enter2'); vw.classList.add(c); clearTimeout(vw._enterT); vw._enterT=setTimeout(()=>vw.classList.remove('enter','enter2'),700); pfAnimando(500); } };
   // series
   const cs0=completeSet;
   completeSet=function(u,i,seguro){

@@ -75,8 +75,10 @@ async function gesto(nombre, js, ms = 600){
   R.gestos.push(Object.assign({nombre}, r)); await pag.waitForTimeout(250); return r;
 }
 const rid = await pag.evaluate(() => S.routines[0].id);
+const RONDAS = +(process.env.RONDAS || 3);
+for (let ronda = 0; ronda < RONDAS; ronda++){
 for (const t of ['nutricion', 'agua', 'ayuno', 'historial', 'mipandaria', 'ajustes', 'rutinas']) await gesto('pestaña ' + t, `A.tab('${t}')`);
-for (const t of ['rutinas', 'nutricion', 'historial', 'ajustes']){ await pag.evaluate(t => { TAB = t; }, t); R.render[t] = await pag.evaluate(() => { const ms = []; for (let i = 0; i < 3; i++){ const t = performance.now(); document.getElementById('view')._firma = null; render(); ms.push(performance.now() - t); } return Math.round(ms.sort((a, b) => a - b)[1]); }); R.dom[t] = await pag.evaluate(() => document.getElementById('view').querySelectorAll('*').length); }
+if (ronda === 0) for (const t of ['rutinas', 'nutricion', 'historial', 'ajustes']){ await pag.evaluate(t => { TAB = t; }, t); R.render[t] = await pag.evaluate(() => { const ms = []; for (let i = 0; i < 3; i++){ const t = performance.now(); document.getElementById('view')._firma = null; render(); ms.push(performance.now() - t); } return Math.round(ms.sort((a, b) => a - b)[1]); }); R.dom[t] = await pag.evaluate(() => document.getElementById('view').querySelectorAll('*').length); }
 await pag.evaluate(() => { TAB = 'rutinas'; render(); });
 await gesto('abrir rutina', `openLayer('routine',{id:'${rid}'})`);
 await gesto('cerrar rutina', `goBack()`);
@@ -109,6 +111,12 @@ for (const t of ['historial', 'nutricion']){
   for (let i = 0; i < 12; i++){ await pag.mouse.move(200, 500); await pag.mouse.wheel(0, 300); await pag.waitForTimeout(60); }
   R.gestos.push(Object.assign({nombre: 'desplazar ' + t, bloqueo: 0}, await med));
 }
+await pag.evaluate(() => { TAB = 'rutinas'; LAYERS.length = 0; renderLayers(); render(); });
+}
+// mediana de las rondas por gesto
+{ const por = new Map(); for (const g of R.gestos){ if (!por.has(g.nombre)) por.set(g.nombre, []); por.get(g.nombre).push(g); }
+  const med = a => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
+  R.rondas = R.gestos; R.gestos = [...por.entries()].map(([nombre, L]) => ({nombre, bloqueo: med(L.map(g => g.bloqueo || 0)), n: med(L.map(g => g.n || 0)), tirones: med(L.map(g => g.tirones || 0)), max: med(L.map(g => g.max || 0)), largos: med(L.map(g => g.largos || 0)), error: L.find(g => g.error)?.error, top: L.find(g => g.top)?.top})); }
 // qué hace trabajar de más
 R.css = await pag.evaluate(() => { const all = [...document.querySelectorAll('*')]; const cs = el => getComputedStyle(el);
   return {nodos: all.length, blur: all.filter(e => { const s = cs(e); return (s.backdropFilter && s.backdropFilter !== 'none') || (s.webkitBackdropFilter && s.webkitBackdropFilter !== 'none'); }).length,
@@ -119,4 +127,12 @@ fs.writeFileSync(OUT, JSON.stringify(R, null, 1));
 console.log(JSON.stringify(R.arranque), JSON.stringify(R.guardar), JSON.stringify(R.render), JSON.stringify(R.dom), JSON.stringify(R.css));
 for (const g of R.gestos) console.log(`${g.nombre.padEnd(36)} bloqueo ${String(g.bloqueo).padStart(5)} ms · fotogramas ${g.n} · tirones ${g.tirones} · peor ${g.max} ms${g.error ? ' · ERROR ' + g.error : ''}`);
 if (errores.length) console.log('Errores:', errores.slice(0, 5).join(' | '));
+// Requisito para subir versiones (Eddy, 22 dic): 50 ms de bloqueo como máximo por gesto y ningún fotograma de más de 50 ms
+// al abrir o cerrar pantallas y ventanitas (medianas de 3 rondas). Con LIMITES=1 la prueba falla si no se cumple.
+const LIM = +(process.env.LIM_MS || 50);
+const fallos = R.gestos.filter(g => (g.bloqueo || 0) > LIM || (/^(abrir|cerrar)|Historial ›|añadir comida|buscador/.test(g.nombre) && (g.max || 0) > LIM));
+R.limites = {ms: LIM, fallos: fallos.map(g => `${g.nombre}: bloqueo ${g.bloqueo} ms, peor fotograma ${g.max} ms`)};
+fs.writeFileSync(OUT, JSON.stringify(R, null, 1));
+console.log(fallos.length ? `✗ ${fallos.length} gestos pasan de ${LIM} ms:\n  ` + R.limites.fallos.join('\n  ') : `✓ Fluidez dentro de los límites (${LIM} ms)`);
 await nav.close();
+if (process.env.LIMITES === '1' && fallos.length) process.exit(1);

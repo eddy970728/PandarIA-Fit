@@ -91,6 +91,8 @@ struct IntervalosView: View {
                             Monigote(id: ex, animado: s.premium && !aod).frame(width: 46, height: 46).clipShape(Circle()).opacity(aod ? 0.5 : 1)
                         }
                         Text("\(Int(q.rounded(.up)))").font(.system(size: f.t == "work" ? 26 : 34, weight: .semibold, design: .rounded)).monospacedDigit()
+                            .contentTransition(.numericText(countsDown: true))   // 2.0 (fluidez): los números pasan suave de uno al siguiente
+                            .animation(aod ? nil : .snappy(duration: 0.25), value: Int(q.rounded(.up)))
                     }
                 }
                 .frame(width: 104, height: 104)
@@ -173,6 +175,8 @@ struct FasesVivoCuerpo: View {
                             Image(systemName: "checkmark").font(.system(size: 30, weight: .bold)).foregroundStyle(color)
                         } else {
                             Text(tiempo(q)).font(.system(size: f.ex == nil ? 30 : 22, weight: .semibold, design: .rounded)).monospacedDigit()
+                                .contentTransition(.numericText(countsDown: true))
+                                .animation(aod ? nil : .snappy(duration: 0.25), value: Int(q.rounded(.up)))
                                 .opacity(f.pausa != nil && Int(ctx.date.timeIntervalSince1970 * 2) % 2 == 0 ? 0.35 : 1)
                         }
                     }

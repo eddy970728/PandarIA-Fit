@@ -7,6 +7,7 @@ struct Anillo: View {
     let progreso: Double
     let color: Color
     var grosor: CGFloat = 8
+    @Environment(\.isLuminanceReduced) private var aodAnillo
     var body: some View {
         let p = max(0, progreso)
         ZStack {
@@ -20,7 +21,8 @@ struct Anillo: View {
                     .rotationEffect(.degrees(-90))
             }
         }
-        .animation(.easeOut(duration: 0.35), value: p)
+        // 2.0 (fluidez): con la pantalla atenuada (muñeca bajada) el anillo no se anima: ahorra batería
+        .animation(aodAnillo ? nil : .easeOut(duration: 0.35), value: p)
     }
 }
 

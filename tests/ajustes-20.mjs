@@ -134,6 +134,8 @@ base('es'); poblar(); const r0 = resumen();
 for (const l of ['en', 'pt', 'es']) { ev(`A.setLang('${l}')`); a.avanzar(300); }
 const r1 = resumen();
 ok('cambiar de idioma tres veces deja los datos iguales', JSON.stringify({ ...r0, lang: 0 }) === JSON.stringify({ ...r1, lang: 0 }), JSON.stringify(r0) + JSON.stringify(r1));
+// 2.0 (fluidez, 22 dic): el guardado espera a que termine la animación en curso (como mucho 1 s); al salir de la app es al momento
+a.avanzar(1100);
 ok('el idioma queda guardado', ev('S.settings.lang') === 'es' && ev('JSON.parse(localStorage.getItem(KEY)).settings.lang') === 'es');
 
 // ---------- 8. CSV con datos desordenados ----------

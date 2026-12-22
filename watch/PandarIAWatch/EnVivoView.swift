@@ -296,10 +296,15 @@ struct CronoView: View {
                 Text(e.ejercicio.nombre).font(.caption).lineLimit(1).minimumScaleFactor(0.7)
                 ZStack {
                     Circle().stroke(aod ? Color.clear : Color.pfTarjeta2, lineWidth: 8)
+                    // 2.0 (fluidez): el arco baja de forma continua entre una actualización y otra (antes, a saltos de 0,25 s)
+                    // y los números pasan de uno al siguiente con la transición del reloj; con la muñeca bajada, sin animación
                     Circle().trim(from: 0, to: CGFloat(queda / Double(max(total, 1))))
                         .stroke(aod ? Color.pfVerde.opacity(0.45) : Color.pfVerde, style: StrokeStyle(lineWidth: aod ? 4 : 8, lineCap: .round))
                         .rotationEffect(.degrees(-90))
+                        .animation(aod ? nil : .linear(duration: 0.25), value: queda)
                     Text(textoTiempo(Int(queda.rounded(.up)))).font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit()
+                        .contentTransition(.numericText(countsDown: true))
+                        .animation(aod ? nil : .snappy(duration: 0.25), value: Int(queda.rounded(.up)))
                 }
                 .frame(width: 100, height: 100)
                 Button { e.terminarCronoYa() } label: { Label(L("Hecho", "Done", "Feito"), systemImage: "checkmark").frame(maxWidth: .infinity) }
@@ -352,7 +357,10 @@ struct DescansoView: View {
                     Circle().trim(from: 0, to: CGFloat(queda / Double(max(total, 1))))
                         .stroke(aod ? Color.pfNaranja.opacity(0.45) : Color.pfNaranja, style: StrokeStyle(lineWidth: aod ? 4 : 7, lineCap: .round))
                         .rotationEffect(.degrees(-90))
+                        .animation(aod ? nil : .linear(duration: 0.25), value: queda)
                     Text(textoTiempo(Int(queda.rounded(.up)))).font(.system(size: 26, weight: .semibold, design: .rounded)).monospacedDigit()
+                        .contentTransition(.numericText(countsDown: true))
+                        .animation(aod ? nil : .snappy(duration: 0.25), value: Int(queda.rounded(.up)))
                         .foregroundStyle(aod ? Color.white.opacity(0.8) : .white)
                 }
                 .frame(width: 92, height: 92)
