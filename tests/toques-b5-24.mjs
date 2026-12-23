@@ -12,6 +12,7 @@ for (const semilla of SEMILLAS) for (const modo of MODOS) {
   const B = fondo(); const IDB = new Map(base.IDB);
   const a = await abrir({ B, ls: base.ls, idb: IDB, antes: w => { w.speechSynthesis = { speak() {}, cancel() {}, getVoices: () => [] }; w.URL.createObjectURL = () => 'blob:x'; w.URL.revokeObjectURL = () => {}; w.HTMLMediaElement.prototype.play = () => Promise.resolve(); w.HTMLMediaElement.prototype.pause = () => {}; w.Element.prototype.scrollTo = () => {}; w.Element.prototype.scrollBy = () => {}; } });
   await espera(300); await a.cola();
+  if (process.env.IDIOMA) a.ev(`S.settings.lang=${JSON.stringify(process.env.IDIOMA)}`);   // (IDIOMA=en o pt: los mismos toques en otro idioma)
   a.ev(`window.confetti=()=>{}; ${modo === 'premium' ? '' : 'window.isPremium=()=>false;'} ${modo === 'fundador' ? "S.masc=S.masc||{}; S.masc.pio=Object.assign(S.masc.pio||{},{ok:true});" : ''} MODALS.length=0; cuadAprender(); save(); render();`);
   const abrirNuevo = ['A.fzAbrir()', "A.fzEj('sentadilla')", "A.fzEj('press_banca')", 'A.cuadAbrir&&A.cuadAbrir()', "openLayer('premium')", "TAB='historial'; render()", "TAB='mi'; render()", "TAB='nutricion'; render()"];
   const errAntes = a.errores.length; const vistas = new Set();
