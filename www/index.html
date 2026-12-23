@@ -11421,7 +11421,7 @@ function retosMes(k){
   k=k||mesKey(Date.now()); const [d0,d1]=mesRango(k), sem=(d1-d0)/(7*DAY);
   const dias=S.plan&&S.plan.days.length?S.plan.days.length:3;
   const L=[{id:'entrenos',meta:Math.max(4,Math.round(dias*sem*0.8))},{id:'agua',meta:Math.round((d1-d0)/DAY*0.6)}];
-  const f=nut().fast; if (f&&((f.history||[]).length||f.active)) L.push({id:'ayunos',meta:Math.max(4,Math.round(sem*3))});
+  const f=nut().fast; if (f&&((f.history||[]).length||f.active)&&!ayunoVetado()&&!riesgoPeso()) L.push({id:'ayunos',meta:Math.max(4,Math.round(sem*3))});
   // 1.9: reto estrella: cada mes uno distinto entre lo que usas, un 10 % más que tu mes anterior y con tope (regla logros.infinitos)
   const es=retoEstrella(k,d0,d1,dias,sem); if (es) L.push(es);
   return L.map(r=>Object.assign(r,{v:retoValor(r.id,d0,d1),d0,d1,k}));
@@ -19472,7 +19472,7 @@ function viewMP(){
   const mis=[];
   mis.push({ok:D.moverte,ic:'dumbbell',t:tx('Moverte','Move',{pt:'Mexer-se'}),d:D.moverte?(D.plan?tx('Entreno hecho','Workout done',{pt:'Treino feito'}):tx('Hecho','Done',{pt:'Feito'})):D.plan?(r?esc(r.name):tx('Toca tu rutina','Your routine is due',{pt:'Hora da sua rotina'})):tx('Una actividad o un entreno','An activity or a workout',{pt:'Uma atividade ou um treino'}),pts:D.plan?50:30,a:D.plan&&r?`data-a="startWorkout" data-v="${r.id}"`:''});
   if (C.usaAgua||!C.usaComida) mis.push({ok:D.P.agua>0,ic:'drop',t:tx('Agua','Water',{pt:'Água'}),d:`${fmtNum(Math.round(D.agua/100)/10)} / ${fmtNum(Math.round(waterGoal()/100)/10)} L`,pts:10,a:'data-a="tab" data-v="nutricion"'});
-  if (C.usaAyuno) mis.push({ok:D.ayuno,ic:'timer',t:tx('Tu ayuno','Your fast',{pt:'Seu jejum'}),d:D.ayuno?tx('Completado','Completed',{pt:'Concluído'}):tx('Complétalo hoy','Complete it today',{pt:'Conclua hoje'}),pts:10,a:'data-a="tab" data-v="ayuno"'});
+  if (C.usaAyuno&&!ayunoVetado()&&!riesgoPeso()) mis.push({ok:D.ayuno,ic:'timer',t:tx('Tu ayuno','Your fast',{pt:'Seu jejum'}),d:D.ayuno?tx('Completado','Completed',{pt:'Concluído'}):tx('Complétalo hoy','Complete it today',{pt:'Conclua hoje'}),pts:10,a:'data-a="tab" data-v="ayuno"'});
   else if (C.usaComida) mis.push({ok:D.P.comida>0,ic:'leaf',t:tx('Comida','Food',{pt:'Comida'}),d:tx(`${Math.min(2,D.comidas)} de 2 comidas`,`${Math.min(2,D.comidas)} of 2 meals`,{pt:`${Math.min(2,D.comidas)} de 2 refeições`}),pts:10,a:'data-a="tab" data-v="nutricion"'});
   else mis.push({ok:D.ck,ic:'heart',t:'Check-in',d:D.ck?tx('Hecho','Done',{pt:'Feito'}):tx('¿Cómo llegas hoy?','How are you today?',{pt:'Como você está hoje?'}),pts:5,a:'data-a="checkinHoy"'});
   mis.push({ok:D.acts.length>0||!!mpS().vis[k],ic:'spark',t:tx('Extra','Extra',{pt:'Extra'}),d:tx('Una actividad o el contenido del día','An activity or the content of the day',{pt:'Uma atividade ou o conteúdo do dia'}),pts:15,a:''});
