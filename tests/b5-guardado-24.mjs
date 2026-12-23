@@ -86,6 +86,10 @@ const leerDisco = async (a, F) => { a.w.__discoTmp = fondo(copiaDisco(F)); retur
 
 // ---------- usuario de N años (con fotos) ----------
 const FOTO = i => 'data:image/jpeg;base64,' + Buffer.from('foto-' + i + '-' + 'x'.repeat(600 + (i * 37) % 900)).toString('base64');
+// espera a que IndexedDB confirme todas las fotos (en la máquina Mac de GitHub tardaba más de 600 ms: 174 de 200)
+async function fotosConfirmadas(a, n, max = 60000) { const t0 = Date.now(); let k = 0;
+  while (Date.now() - t0 < max) { k = a.ev('S.measures.filter(m=>m.foto&&FOTOS_OK.has(fotoKey(m))).length'); if (k >= n) return k; await espera(100); }
+  return k; }
 function generar(a, anios, fotos) {
   a.w.__FOTO = FOTO;
   return a.ev(`(()=>{ S.settings.onboarded=true; S.profile=Object.assign(S.profile||{}, {name:'Eddy',age:30,height:178,weight:80,sex:'h'});
@@ -103,7 +107,7 @@ function anotarIntentos(a) { a.ev(`window.__intentos=[]; { const _t=almTextosS; 
   return set => { const L = a.ev('window.__intentos.splice(0)'); for (const j of L) set.add(JSON.stringify(orden(sinVisto(JSON.parse(j))))); return set; }; }
 // la app «de antes» (sin archivos) con N años de uso y sus fotos ya guardadas en IndexedDB: devuelve su localStorage y su IndexedDB
 async function prepara(anios, fotos, antesDeCerrar) { const IDB = new Map(); const a = await abrir({ B: null, sinArchivos: true, idb: IDB });
-  generar(a, anios, fotos); await espera(200); await a.ev('fotosListo()'); await espera(100); a.ev('save(true)'); if (antesDeCerrar) antesDeCerrar(a);
+  generar(a, anios, fotos); await espera(200); await a.ev('fotosListo()'); await fotosConfirmadas(a, fotos); a.ev('save(true)'); if (antesDeCerrar) antesDeCerrar(a);
   const ls = lsDe(a); a.cerrar(); return { ls, IDB }; }
 // cambios al azar como los de un usuario (añadir, editar, borrar; fotos nuevas y quitadas)
 function cambio(a, i) {
@@ -123,7 +127,7 @@ let B0 = fondo(), idb0 = new Map(), LS0;
 if (corre(1) || corre(2)) {
   // primero, la app «de antes»: sin almacén de archivos (como la 1.15), con sus fotos en IndexedDB
   const g = await abrir({ B: null, idb: idb0, sinArchivos: true });
-  const ns = generar(g, 5, 200); await espera(300); await g.ev('fotosListo()'); await espera(300); g.ev('save(true)');
+  const ns = generar(g, 5, 200); await espera(300); await g.ev('fotosListo()'); await fotosConfirmadas(g, 200); g.ev('save(true)');
   const nf = g.ev(`S.measures.filter(m=>m.foto&&FOTOS_OK.has(fotoKey(m))).length`);
   ok(`usuario de 5 años preparado: ${ns} entrenos, ${nf} fotos en IndexedDB`, ns > 800 && nf === 200, nf);
   LS0 = lsDe(g); g.cerrar();
@@ -148,6 +152,19 @@ if (corre(1) || corre(2)) { const a1 = await abrir({ B: B0, ls: LS0, idb: idb0 }
   LS1 = lsDe(a1); a1.cerrar();
 }
 
+// 1b · fotos que IndexedDB aún no había confirmado al mudarse (móvil lento): siguen en localStorage y pasan a archivos al confirmarse
+if (corre(1)) {
+  const g = await abrir({ B: null, idb: new Map(), sinArchivos: true });
+  generar(g, 1, 20); const LSg = lsDe(g); g.cerrar();   // se cierra sin esperar a IndexedDB: las fotos van dentro de localStorage
+  const enLS = (LSg[KEY].match(/data:image\/jpeg/g) || []).length;
+  const Bf = fondo(), a = await abrir({ B: Bf, ls: LSg, idb: new Map() });
+  await a.ev('fotosListo()'); await a.ev('almArrancar()'); await a.cola();
+  const nOk = await fotosConfirmadas(a, 20); await espera(300); await a.ev('almPedir(true)'); await a.cola();   // (como al salir de la app: sin esperar los 4 s de calma)
+  const L = JSON.parse(Bf.F.get('fotos/lista.json') || '{}');
+  ok(`fotos sin confirmar al mudarse (${enLS} dentro de localStorage): al confirmarlas IndexedDB también quedan en archivos`, enLS === 20 && nOk === 20 && Object.keys(L).length === 20 && [...Bf.F.keys()].filter(k => /^fotos\/.*\.foto$/.test(k)).length === 20, `${enLS} · ${nOk} · ${Object.keys(L).length}`);
+  ok('y ninguna foto se pierde', a.ev(`S.measures.filter(m=>fotoReal(m.foto)||m.foto===FOTO_CARGANDO).length`) === 20 && !a.errores.length, a.errores.join(' | '));
+  a.cerrar();
+}
 // =============== 2 · guardar – cerrar – abrir 50 veces ===============
 if (corre(2)) {
   let ls = LS1, idb = idb0, esperado = null, esperadoC = null, fallos = [], recupLS = 0, recupFotos = 0;
