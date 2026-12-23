@@ -7058,7 +7058,8 @@ function regRecorrer(fn){ const ok=x=>x&&typeof x==='object'&&!Array.isArray(x),
 function regMarcar(){ if (!S||!S.settings) return; const st=S.settings, ahora=Date.now();
   if (!(+st.tVisto) || ahora>(+st.tVisto)+60000) st.tVisto=Math.max(+st.tVisto||0,ahora); if (!st.regDesde) st.regDesde=ahora;
   if (REG_S!==S){ REG_S=S; REG_VIEJOS=new WeakSet(); regRecorrer(x=>REG_VIEJOS.add(x)); return; }   // datos recién abiertos o importados
-  const t=Math.max(+st.tVisto||0,ahora); regRecorrer(x=>{ if (!('tReg' in x) && !REG_VIEJOS.has(x)){ x.tReg=t; REG_VIEJOS.add(x); } }); }
+  const t=Math.max(+st.tVisto||0,ahora); let n=0; regRecorrer(x=>{ if (!('tReg' in x) && !REG_VIEJOS.has(x)){ x.tReg=t; REG_VIEJOS.add(x); n++; } });
+  if (n){ try{ PF_DV++; }catch(e){} } }   // 23 dic (pruebas nocturnas): poner la hora de registro es un cambio de datos; si el guardado en archivos ya había salido entre save() y aquí, sin esto la hora no llegaba nunca a los archivos
 let saveT=null, saveT0=0, PF_GUARDADO=null, PF_ANIM_HASTA=0;
 let PF_DV=0;
 // 2.0 (fluidez): las pantallas, ventanas y pestañas avisan de que se están moviendo; el guardado espera a que terminen
@@ -15907,7 +15908,7 @@ function limpiarHtml(){ const {ent,ay}=pruebasDatos(), n=LP_SEL.size;
   const dur=ms=>ms<60000?`${Math.round(ms/1000)} s`:`${Math.round(ms/60000)} min`;
   return `<div class="sheet"><div class="grab"></div><h3>${tx('Limpiar datos de prueba','Clean up test data')}</h3><p class="sm mut" style="margin:-6px 4px 12px;line-height:1.45">${tx('Entrenos de menos de 3 minutos o sin series hechas, y ayunos de menos de 1 hora. Marca lo que quieras borrar: PandarIA dejará de tenerlo en cuenta.','Workouts under 3 minutes or with no sets done, and fasts under 1 hour. Tick what you want to delete: PandarIA will stop using it.')}</p>
   ${!ent.length&&!ay.length?`<div class="card sm mut">${tx('No hay datos que parezcan de prueba. ¡Todo limpio!','Nothing looks like test data. All clean!')}</div>`:''}
-  ${ent.length?`<div class="sec">${tx('Entrenos','Workouts')} (${ent.length})</div><div class="card" style="padding:0 12px;max-height:30vh;overflow:auto">${ent.map(s=>fila('s:'+s.id,s.routineName||tx('Entreno','Workout'),`${fmtDate(s.end)} · ${dur((s.end||0)-(s.start||0))}`)).join('')}</div>`:''}
+  ${ent.length?`<div class="sec">${tx('Entrenos','Workouts')} (${ent.length})</div><div class="card" style="padding:0 12px;max-height:30vh;overflow:auto">${ent.map(s=>fila('s:'+s.id,s.routineName||tx('Entreno','Workout',{pt:'Treino'}),`${fmtDate(s.end)} · ${dur((s.end||0)-(s.start||0))}`)).join('')}</div>`:''}
   ${ay.length?`<div class="sec">${tx('Ayunos','Fasts')} (${ay.length})</div><div class="card" style="padding:0 12px;max-height:30vh;overflow:auto">${ay.map(x=>fila('f:'+x.start,fmtDate(x.start)+' · '+hhmm(x.start),dur(x.end-x.start))).join('')}</div>`:''}
   ${ent.length||ay.length?`<button class="btn danger big" style="margin-top:12px" data-a="lpBorrar" ${n?'':'disabled'}>${I('trash',18)} ${tx(`Borrar ${n}`,`Delete ${n}`,{pt:`Apagar ${n}`})}</button>`:''}
   <button class="btn ghost wide" style="margin-top:6px" data-a="closeModal">${tx('Cerrar','Close')}</button></div>`; }
@@ -15935,7 +15936,7 @@ function shareCardCanvas(s,fmt){
   g.font='170px system-ui,"Noto Color Emoji",sans-serif'; g.fillText('🐼',870,200+Y0); // 1.4: el panda en la tarjeta
   g.fillStyle='#fff'; g.font='800 46px system-ui,Roboto,sans-serif'; g.fillText('PandarIA Fit',80,120+Y0);
   g.font='600 34px system-ui,Roboto,sans-serif'; g.globalAlpha=.85; g.fillText(trS(fmtDateL(s.start||s.end)),80,175+Y0); g.globalAlpha=1;
-  g.font='900 84px system-ui,Roboto,sans-serif'; const tl=wrapText(g,trS(s.routineName),80,300+Y0,920,92); const top=300+Y0+tl*92;
+  g.font='900 84px system-ui,Roboto,sans-serif'; const tl=wrapText(g,String(trS(s.routineName||s.name||tx('Entreno','Workout',{pt:'Treino'}))||''),80,300+Y0,920,92);   // 23 dic (pruebas nocturnas): un entreno sin nombre de rutina rompía la tarjeta const top=300+Y0+tl*92;
   const sets=s.items.reduce((n,i)=>n+i.sets.filter(x=>x.t!=='c').length,0);
   const st=[[fmtDur(s.end-s.start),tx('Duración','Duration',{pt:'Duração'})],[s.vol?`${fmtNum(Math.round(toUnit(s.vol)))} ${S.settings.unit}`:`${sets}`, s.vol?tx('Volumen','Volume',{pt:'Volume'}):tx('Series','Sets',{pt:'Séries'})],[`${(s.prs||[]).length}`,(s.prs||[]).length===1?tx('Récord','Record',{pt:'Recorde'}):tx('Récords','Records',{pt:'Recordes'})]];
   st.forEach(([v,l],i)=>{ const x=80+i*320; g.fillStyle='rgba(255,255,255,.16)'; roundRect(g,x,top,290,180,28); g.fill(); g.fillStyle='#fff'; g.font='800 52px system-ui,Roboto,sans-serif'; g.fillText(v,x+30,top+90); g.font='600 30px system-ui,Roboto,sans-serif'; g.globalAlpha=.85; g.fillText(l,x+30,top+142); g.globalAlpha=1; });
@@ -15954,7 +15955,7 @@ function shareCardCanvas(s,fmt){
   g.globalAlpha=.85; g.font='600 30px system-ui,Roboto,sans-serif'; { const sw=streakWeeks(); g.fillText(s.intensity!=null?tx(`Intensidad ${s.intensity}/10 · racha de ${plural(sw,'semana','semanas')}`,`Intensity ${s.intensity}/10 · ${sw}-week streak`,{pt:`Intensidade ${s.intensity}/10 · sequência de ${sw} ${sw===1?'semana':'semanas'}`}):tx(`Racha de ${plural(sw,'semana','semanas')}`,`${sw}-week streak`,{pt:`Sequência de ${sw} ${sw===1?'semana':'semanas'}`}),80,H-80); }
   return c;
 }
-function wrapText(g,t,x,y,mw,lh){ const w=t.split(' '); let line=''; let n=0; for (const word of w){ const test=line?line+' '+word:word; if (g.measureText(test).width>mw && line){ g.fillText(line,x,y+n*lh); line=word; n++; if(n>=2) return 2; } else line=test; } g.fillText(line,x,y+n*lh); return n+1; }
+function wrapText(g,t,x,y,mw,lh){ const w=String(t==null?'':t).split(' '); let line=''; let n=0; for (const word of w){ const test=line?line+' '+word:word; if (g.measureText(test).width>mw && line){ g.fillText(line,x,y+n*lh); line=word; n++; if(n>=2) return 2; } else line=test; } g.fillText(line,x,y+n*lh); return n+1; }
 function roundRect(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
 // 1.13 · una sola forma de compartir tarjetas (entreno, semana/mes/año): vista previa, Post / Historia y un botón que abre el
 // menú del sistema encima de la tarjeta (en la app, con el plugin; en el navegador, con navigator.share o descarga)
