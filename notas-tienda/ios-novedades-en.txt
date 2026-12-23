@@ -5,4 +5,5 @@ PandarIA Season 1 is on, with loads of new things:
 • Refreshed fasting and a library with more science.
 • Pick your app icon.
 • News one by one and an app guide.
+• Yearly Premium, also as a family plan, and 7 free days to try it.
 • Minor bug fixes.

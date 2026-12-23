@@ -473,7 +473,7 @@ if (fs.existsSync(COPIA07)) {
   comprobar('CSP: solo se conecta con Google y GitHub; sin objetos ni marcos', /connect-src 'self' https:\/\/www\.googleapis\.com https:\/\/api\.github\.com;/.test(csp) && /object-src 'none'/.test(csp) && /frame-src 'none'/.test(csp) && /img-src 'self' data: blob:;/.test(csp), csp);
   comprobar('avisos: se muestran como texto, nunca como HTML', /t\.textContent=String\(msg\?\?''\)/.test(html) && !/t\.innerHTML=msg/.test(html));
   comprobar('Premium: la suscripción vale 7 días sin comprobar y los códigos no se alargan atrasando el reloj', /const SUB_DAYS = 7;/.test(prem) && /window\.isPremium = \(\) => licOk\(\) \|\| subOk\(\);/.test(prem) && /hoyGuard\(\) > l\.exp/.test(prem));
-  comprobar('Premium: el texto de la prueba gratis dice que es para la primera suscripción', /3 días gratis si es tu primera suscripción/.test(prem));
+  comprobar('Premium: el texto de la prueba gratis dice que es para la primera suscripción', /\$\{dT\} días gratis si es tu primera suscripción/.test(prem) && !/3 días gratis/.test(prem));
   // En la app
   const a = abrir();
   await espera(900);
@@ -737,6 +737,24 @@ if (fs.existsSync(COPIA07)) {
   const prem = fs.readFileSync(path.join(DIR, '..', 'www', 'premium.js'), 'utf8');
   comprobar('iPhone: native.js salta en iOS el servicio del entreno, el botón atrás y los canales de Android', /const PN = IOS \? null/.test(nat) && /if \(!IOS\) App\.addListener\('backButton'/.test(nat) && /if \(!IOS\)\{ if \(!notifTextos\.hecho\) for \(const old/.test(nat));   // 1.13: los canales se rehacen al cambiar de idioma
   comprobar('iPhone: las compras del App Store usan un producto por plan', /IOS_IDS = \{mensual: 'com\.pandaria\.fit\.premium\.mensual'/.test(prem));
+  { // 2.0 (23 dic): plan anual en las dos tiendas, familiar anual en iPhone y prueba de 7 días. En Android solo las ofertas de prueba
+    // conocidas cuentan como prueba: una oferta nueva (0,99 el primer mes, la de regreso) nunca se elige sola por salir primera.
+    comprobar('2.0: plan anual (Android y iPhone) y familiar anual (iPhone) con sus IDs', /PLANS = \['mensual', 'trimestral', 'anual'\]/.test(prem) && /anual: 'com\.pandaria\.fit\.premium\.anual'/.test(prem) && /famAnual: 'com\.pandaria\.fit\.premium\.familiar\.anual'/.test(prem) && /const FAM = \['famMensual', 'famTrimestral', 'famAnual'\]/.test(prem));
+    const cod = (prem.match(/  const PRUEBAS = [\s\S]*?\n  function planDe\(pl, os\)\{[\s\S]*?\n  \}\n/) || [''])[0];
+    const hacer = ios => new Function('IOS', cod + '; return planDe;')(ios);
+    const And = hacer(false), Ios = hacer(true);
+    const base = {identifier: 'mensual', price: 2.99, priceString: '2,99 US$', offerToken: 'tb'};
+    const r = {
+      soloBase: And('mensual', [base]),
+      prueba: And('mensual', [{...base, offerId: 'oferta-099', offerToken: 't099'}, base, {...base, offerId: 'prueba-3-dias', offerToken: 'tp'}]),
+      soloOferta099: And('mensual', [{...base, offerId: 'oferta-099', offerToken: 't099'}, base]),
+      iosSemana: Ios('mensual', [{...base, introductoryPrice: {price: 0, numberOfPeriods: 1, subscriptionPeriod: {numberOfUnits: 1, unit: 1, unitString: 'week'}}, introEligibility: 2}]),
+      iosDias: Ios('mensual', [{...base, introductoryPrice: {price: 0, numberOfPeriods: 1, subscriptionPeriod: {numberOfUnits: 7, unit: 0}}, introEligibility: 0}]),
+      iosNoPuede: Ios('mensual', [{...base, introductoryPrice: {price: 0, numberOfPeriods: 1, subscriptionPeriod: {numberOfUnits: 1, unit: 1, unitString: 'week'}}, introEligibility: 1}]),
+      iosPagada: Ios('mensual', [{...base, introductoryPrice: {price: 0.99, numberOfPeriods: 1, subscriptionPeriod: {numberOfUnits: 1, unit: 2, unitString: 'month'}}, introEligibility: 2}])};
+    const ok = !r.soloBase.trial && r.soloBase.offerToken === 'tb' && r.prueba.trial && r.prueba.dias === 7 && r.prueba.offerToken === 'tp' && !r.soloOferta099.trial && r.soloOferta099.offerToken === 'tb'
+      && r.iosSemana.trial && r.iosSemana.dias === 7 && r.iosDias.dias === 7 && !r.iosNoPuede.trial && !r.iosPagada.trial;
+    comprobar('2.0: prueba de 7 días con sus días reales; en Android una oferta desconocida (0,99) nunca se usa sola; en iPhone sin prueba si Apple dice que ya la usó', ok, JSON.stringify(r)); }
   { // 1.13.2: periodo de gracia de facturación en iPhone (la función real de premium.js)
     const IOS_IDS = {mensual: 'com.pandaria.fit.premium.mensual', trimestral: 'com.pandaria.fit.premium.trimestral'};
     const m = prem.match(/const iosActiva = (x => [^\n]+);\n/); const f = m ? eval(m[1]) : () => null;

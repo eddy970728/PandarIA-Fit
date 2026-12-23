@@ -10,18 +10,20 @@
   const P = n => native ? ((C.Plugins && C.Plugins[n]) || (C.registerPlugin ? C.registerPlugin(n) : null)) : null;
   const FS = P('Filesystem'), Device = P('Device'), Share = P('Share'), NP = P('NativePurchases');
   /* ---------- Suscripción de Google Play (1.0) ----------
-     Producto «premium» con dos planes base: «mensual» y «trimestral» (con prueba de 3 días configurada en Play Console).
+     Producto «premium» con planes base «mensual», «trimestral» y (2.0) «anual», con prueba gratis configurada en Play Console.
      Sin servidor: se mira en el teléfono si la suscripción está activa y se recuerda por si no hay internet. */
-  const SUB_ID = 'premium', PLANS = ['mensual', 'trimestral'], LSS = 'pf-suscripcion';
+  const SUB_ID = 'premium', PLANS = ['mensual', 'trimestral', 'anual'], LSS = 'pf-suscripcion';
   // 1.4 · iPhone/iPad: el App Store usa un producto por plan (mismo grupo de suscripción). El código está listo, pero
   // mientras la app no esté publicada en el App Store no hay productos que cargar y se muestra un aviso.
   const IOS = native && C.getPlatform && C.getPlatform() === 'ios';
   const IOS_IDS = {mensual: 'com.pandaria.fit.premium.mensual', trimestral: 'com.pandaria.fit.premium.trimestral',
+    // 2.0 · plan anual (Eddy, 23 dic): 19,99 USD/año en iPhone y Android, y familiar anual 34,99 USD/año solo en iPhone
+    anual: 'com.pandaria.fit.premium.anual', famAnual: 'com.pandaria.fit.premium.familiar.anual',
     // 2.0 · Batería 5 (entrega 4): plan familiar solo en iPhone (Eddy, 22 dic): 4,99 USD/mes y 11,99 USD/trimestre, hasta 6 personas con
     // Compartir en familia de Apple. Apple lo gestiona todo; la app lo reconoce como Premium (también a quien lo recibe de su familia).
     // Los botones solo salen cuando estos productos existen en App Store Connect.
     famMensual: 'com.pandaria.fit.premium.familiar.mensual', famTrimestral: 'com.pandaria.fit.premium.familiar.trimestral'};
-  const FAM = ['famMensual', 'famTrimestral'];
+  const FAM = ['famMensual', 'famTrimestral', 'famAnual'];
   // 1.13.2: periodo de gracia de facturación (activado en App Store Connect). Si Apple no puede cobrar la renovación,
   // la suscripción sigue en «inGracePeriod» unos días con la fecha de fin ya pasada, y Premium debe seguir abierto.
   // En Android no hace falta: durante la gracia Google Play mantiene la compra como pagada.
@@ -48,7 +50,7 @@
     try{
       const r = await npCall(() => NP.getPurchases({productType:'subs'}));
       const p = (r.purchases || []).find(x => IOS ? iosActiva(x) : (x.productIdentifier === SUB_ID && String(x.purchaseState) === '1'));
-      // 1.13: ¿ya tuvo una suscripción o una prueba alguna vez? (en iPhone llegan también las caducadas) → sin «3 días gratis»
+      // 1.13: ¿ya tuvo una suscripción o una prueba alguna vez? (en iPhone llegan también las caducadas) → sin los días gratis
       if (p || (r.purchases || []).some(x => IOS ? Object.values(IOS_IDS).includes(x.productIdentifier) : x.productIdentifier === SUB_ID)) huboSubMarcar();
       const was = subOk();
       SUB = {active: !!p, at: Date.now()}; saveSub();
@@ -57,9 +59,19 @@
   }
   // 1.9.1: en Android, Google Play solo devuelve las ofertas (la prueba de 3 días) a quien puede usarlas, y el plugin no marca
   // la prueba en esas ofertas. Si un plan trae una oferta además del plan base, esa oferta es la prueba: se muestra y se compra.
+  // 2.0 · prueba de 7 días (Eddy, 22 dic; tiendas cambiadas el 23 dic). En Android la oferta de los planes viejos se sigue
+  // llamando «prueba-3-dias» (Google no deja cambiar el ID de una oferta) pero dura 7 días; la del anual es «prueba-7-dias».
+  // Solo estas ofertas cuentan como prueba: cualquier otra oferta que se cree en Play Console (p. ej. 0,99 el primer mes
+  // o la de regreso) no se usa sola por aparecer en la lista; se elige por su nombre cuando la app lo decida.
+  const PRUEBAS = {'prueba-3-dias': 7, 'prueba-7-dias': 7}, UNI = {day: 1, week: 7, month: 30, year: 365};
+  // días de una oferta de Apple (periodo × número de periodos); 0 si no se puede saber
+  const diasDe = d => { try{ const sp = d && d.subscriptionPeriod; if (!sp) return 0; const u = UNI[sp.unitString] || [1, 7, 30, 365][sp.unit] || 0; return (sp.numberOfUnits || 0) * u * Math.max(1, d.numberOfPeriods || 1); }catch(e){ return 0; } };
   function planDe(pl, os){
-    const base = os.find(x => !x.offerId) || os[0], oferta = IOS ? null : os.find(x => x.offerId);
-    return {plan: pl, price: base.price, priceString: base.priceString, offerToken: (oferta || base).offerToken, trial: !!oferta || !!base.introductoryPrice};
+    const base = os.find(x => !x.offerId) || os[0], oferta = IOS ? null : os.find(x => x.offerId && PRUEBAS[x.offerId]);
+    // iPhone: la oferta de introducción gratis, si Apple dice que esta cuenta puede usarla (1 = ya no puede)
+    const ip = IOS && base.introductoryPrice && !(base.introductoryPrice.price > 0) && base.introEligibility !== 1 ? base.introductoryPrice : null;
+    const dias = oferta ? PRUEBAS[oferta.offerId] : ip ? (diasDe(ip) || 7) : 0;
+    return {plan: pl, price: base.price, priceString: base.priceString, offerToken: (oferta || base).offerToken, trial: dias > 0, dias};
   }
   let prodT = 0;
   async function loadProducts(intento){
@@ -226,17 +238,26 @@
       else if (!Object.keys(PRODS).length && IOS) b += `<p class="sm mut" style="margin:0;line-height:1.5">${tx('La suscripción no está disponible ahora. Revisa tu conexión y vuelve a intentarlo.','The subscription is not available right now. Check your connection and try again.')}</p>`;
       else if (!Object.keys(PRODS).length) b += `<p class="sm mut" style="margin:0;line-height:1.5">${tx('La suscripción no está disponible ahora. Revisa tu conexión y vuelve a intentarlo.','The subscription is not available right now. Check your connection and try again.')}</p>`;
       else {
-        const m = PRODS.mensual, q = PRODS.trimestral;
-        const ahorro = m && q && m.price > 0 ? Math.round((1 - q.price / (m.price * 3)) * 100) : 0;
-        if (q) b += `<button class="btn pri wide" style="height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center" data-a="pfBuy" data-v="trimestral"${BUSY ? ' disabled' : ''}>${tx('Trimestral','Quarterly')} · ${q.trial ? tx('3 días gratis, luego ','3 free days, then ') : ''}${esc(q.priceString)} ${tx('cada 3 meses','every 3 months')}${ahorro > 0 ? ` · ${tx('ahorras','save')} ${ahorro} %` : ''}</button>`;
-        if (m) b += `<button class="btn wide" style="margin-top:8px;height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center" data-a="pfBuy" data-v="mensual"${BUSY ? ' disabled' : ''}>${tx('Mensual','Monthly')} · ${m.trial ? tx('3 días gratis, luego ','3 free days, then ') : ''}${esc(m.priceString)} ${tx('al mes','a month')}</button>`;
-        // Los dos planes tienen 3 días gratis. Google Play solo ofrece la prueba a quien nunca tuvo una suscripción ni una prueba de esta app (así se configuró en Play Console).
-        const fm = PRODS.famMensual, fq = PRODS.famTrimestral;
-        if (IOS && (fm || fq)) b += `<div class="xs mut b" style="letter-spacing:1px;margin:14px 0 6px;text-align:center">${tx('PLAN FAMILIAR · HASTA 6 PERSONAS','FAMILY PLAN · UP TO 6 PEOPLE',{pt:'PLANO FAMÍLIA · ATÉ 6 PESSOAS'})}</div>`
-          + (fq ? `<button class="btn wide" style="height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center" data-a="pfBuy" data-v="famTrimestral"${BUSY ? ' disabled' : ''}>${tx('Familiar trimestral','Family quarterly',{pt:'Família trimestral'})} · ${esc(fq.priceString)}</button>` : '')
-          + (fm ? `<button class="btn wide" style="margin-top:8px;height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center" data-a="pfBuy" data-v="famMensual"${BUSY ? ' disabled' : ''}>${tx('Familiar mensual','Family monthly',{pt:'Família mensal'})} · ${esc(fm.priceString)} ${tx('al mes','a month',{pt:'por mês'})}</button>` : '')
-          + `<div class="xs mut" style="text-align:center;margin-top:8px;line-height:1.45">${tx('Con Compartir en familia de Apple: tu familia tiene Premium en sus propios iPhone, cada uno con sus datos.','With Apple Family Sharing: your family gets Premium on their own iPhones, each with their own data.',{pt:'Com o Compartilhamento Familiar da Apple: sua família tem Premium nos próprios iPhones, cada um com seus dados.'})}</div>`;
-        if ((m && m.trial) || (q && q.trial)) b += `<div class="sm" style="text-align:center;margin-top:10px;color:var(--okt);line-height:1.45"><b>${tx('3 días gratis si es tu primera suscripción.','3 free days if this is your first subscription.')}</b> ${tx('Si cancelas antes de que terminen, no se te cobra.','Cancel before they end and you are not charged.')}</div>`;
+        // 2.0: plan anual (el que más ahorra va primero y destacado) y la prueba con sus días reales (7)
+        const m = PRODS.mensual, q = PRODS.trimestral, a = PRODS.anual;
+        const ahorroDe = (x, n) => m && x && m.price > 0 ? Math.round((1 - x.price / (m.price * n)) * 100) : 0;
+        const ahorra = n => n > 0 ? ` · ${tx('ahorras','save',{pt:'economize'})} ${n} %` : '';
+        const gratis = x => x && x.trial ? tx(`${x.dias} días gratis, luego `, `${x.dias} free days, then `, {pt: `${x.dias} dias grátis, depois `}) : '';
+        const BS = 'height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center', DIS = BUSY ? ' disabled' : '';
+        let primero = true; const boton = (v, x, txt) => { const h = `<button class="btn${primero ? ' pri' : ''} wide" style="${primero ? '' : 'margin-top:8px;'}${BS}" data-a="pfBuy" data-v="${v}"${DIS}>${txt}</button>`; primero = false; return h; };
+        if (a) b += boton('anual', a, `${tx('Anual','Yearly',{pt:'Anual'})} · ${gratis(a)}${esc(a.priceString)} ${tx('al año','a year',{pt:'por ano'})}${ahorra(ahorroDe(a, 12))}`);
+        if (q) b += boton('trimestral', q, `${tx('Trimestral','Quarterly',{pt:'Trimestral'})} · ${gratis(q)}${esc(q.priceString)} ${tx('cada 3 meses','every 3 months',{pt:'a cada 3 meses'})}${ahorra(ahorroDe(q, 3))}`);
+        if (m) b += boton('mensual', m, `${tx('Mensual','Monthly',{pt:'Mensal'})} · ${gratis(m)}${esc(m.priceString)} ${tx('al mes','a month',{pt:'por mês'})}`);
+        // Google Play y Apple solo dan la prueba a quien nunca tuvo una suscripción de esta app (así está en las dos tiendas).
+        const fm = PRODS.famMensual, fq = PRODS.famTrimestral, fa = PRODS.famAnual;
+        if (IOS && (fm || fq || fa)){ primero = false; b += `<div class="xs mut b" style="letter-spacing:1px;margin:14px 0 6px;text-align:center">${tx('PLAN FAMILIAR · HASTA 6 PERSONAS','FAMILY PLAN · UP TO 6 PEOPLE',{pt:'PLANO FAMÍLIA · ATÉ 6 PESSOAS'})}</div>`;
+          let pf = true; const bf = (v, txt) => { const h = `<button class="btn wide" style="${pf ? '' : 'margin-top:8px;'}${BS}" data-a="pfBuy" data-v="${v}"${DIS}>${txt}</button>`; pf = false; return h; };
+          if (fa) b += bf('famAnual', `${tx('Familiar anual','Family yearly',{pt:'Família anual'})} · ${gratis(fa)}${esc(fa.priceString)} ${tx('al año','a year',{pt:'por ano'})}`);
+          if (fq) b += bf('famTrimestral', `${tx('Familiar trimestral','Family quarterly',{pt:'Família trimestral'})} · ${gratis(fq)}${esc(fq.priceString)} ${tx('cada 3 meses','every 3 months',{pt:'a cada 3 meses'})}`);
+          if (fm) b += bf('famMensual', `${tx('Familiar mensual','Family monthly',{pt:'Família mensal'})} · ${gratis(fm)}${esc(fm.priceString)} ${tx('al mes','a month',{pt:'por mês'})}`);
+          b += `<div class="xs mut" style="text-align:center;margin-top:8px;line-height:1.45">${tx('Con Compartir en familia de Apple: tu familia tiene Premium en sus propios iPhone, cada uno con sus datos.','With Apple Family Sharing: your family gets Premium on their own iPhones, each with their own data.',{pt:'Com o Compartilhamento Familiar da Apple: sua família tem Premium nos próprios iPhones, cada um com seus dados.'})}</div>`; }
+        const dT = Math.max(0, ...[a, q, m, fa, fq, fm].filter(x => x && x.trial).map(x => x.dias || 0));
+        if (dT) b += `<div class="sm" style="text-align:center;margin-top:10px;color:var(--okt);line-height:1.45"><b>${tx(`${dT} días gratis si es tu primera suscripción.`, `${dT} free days if this is your first subscription.`, {pt: `${dT} dias grátis se for sua primeira assinatura.`})}</b> ${tx('Si cancelas antes de que terminen, no se te cobra.','Cancel before they end and you are not charged.',{pt:'Se cancelar antes que terminem, não é cobrado.'})}</div>`;
         b += `<div class="xs mut" style="text-align:center;margin-top:10px;line-height:1.45">${tx('Se renueva sola hasta que la canceles en Google Play. Puedes cancelar cuando quieras y sigues con Premium hasta el final del período pagado.','It renews automatically until you cancel it in Google Play. You can cancel any time and keep Premium until the end of the paid period.',{pt:'Renova sozinha até você cancelar no Google Play. Você pode cancelar quando quiser e continua com Premium até o fim do período pago.'})}</div>${window.pfLegal ? pfLegal() : ''}`;
       }
       if (NP) b += `<button class="btn ghost wide sm" style="margin-top:8px" data-a="pfRestore">${tx('Restaurar compras','Restore purchases')}</button>`;
