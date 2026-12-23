@@ -14872,14 +14872,15 @@ const CQ=[
     exp:[T('Las causas más habituales son dormir poco, comer poco (sobre todo proteína), acumular cansancio de varias semanas y el estrés. Un solo mal día no significa nada; dos semanas seguidas, sí.','The most common causes are sleeping little, eating little (especially protein), building up fatigue over several weeks and stress. A single bad day means nothing; two weeks in a row does.','As causas mais comuns são dormir pouco, comer pouco (sobretudo proteína), acumular cansaço de várias semanas e o estresse. Um único dia ruim não significa nada; duas semanas seguidas, sim.')],ej:[],hacer:[T('Si dura más de 2 semanas, haz una semana de descarga.','If it lasts more than 2 weeks, do a deload week.','Se durar mais de 2 semanas, faça uma semana de deload.')]};
 }},
 {id:'comerProteina',s:'nut',t:'yo',q:['¿Qué como ahora para llegar a mi proteína?','What should I eat now to reach my protein?'],alias:'que como proteina falta llegar comer ahora o que comer proteina',kb:'nut.proteina',f:()=>{
-  const c=calcNutrition(), t=dayTotals(dayKey()), falta=Math.max(0,Math.round(c.prot-t.p));
-  if (!c.prot) return cqPerfil();
+  const c=calcNutrition(); if (!c||!c.prot) return cqPerfil();
+  const t=dayTotals(dayKey()), falta=Math.max(0,Math.round(c.prot-t.p));
   return {corta:falta<=5?T('Ya llegaste a tu proteína de hoy.','You already reached today\'s protein.','Você já chegou à sua proteína de hoje.'):T(`Te faltan ${falta} g de proteína.`,`You are ${falta} g of protein short.`,`Faltam ${falta} g de proteína.`),
     caso:[T(`Llevas ${Math.round(t.p)} de ${c.prot} g.`,`You have ${Math.round(t.p)} of ${c.prot} g.`,`Você tem ${Math.round(t.p)} de ${c.prot} g.`)].concat(falta>5?[T(`Por ejemplo: ${Math.round(falta/0.23)} g de pechuga de pollo, ${Math.round(falta/6)} huevos o ${Math.round(falta/0.11)} g de yogur griego.`,`For example: ${Math.round(falta/0.23)} g of chicken breast, ${Math.round(falta/6)} eggs or ${Math.round(falta/0.11)} g of Greek yogurt.`,`Por exemplo: ${Math.round(falta/0.23)} g de peito de frango, ${Math.round(falta/6)} ovos ou ${Math.round(falta/0.11)} g de iogurte grego.`)]:[]),
     exp:[T('Lo que más cuenta es la proteína total del día. Una comida grande en proteína no se desperdicia.','What matters most is total daily protein. A large protein meal is not wasted.','O que mais conta é a proteína total do dia. Uma refeição grande em proteína não se desperdiça.')],ej:[],hacer:[],acciones:[['tab','nutricion',T('Abrir Nutrición','Open Nutrition','Abrir Nutrição')]]};
 }},
 {id:'semanaComida',s:'nut',t:'yo',q:['¿Cómo va mi semana de comida?','How is my eating week going?'],alias:'semana comida dieta calorias media semana alimentacao',kb:'nut.adaptativo',f:()=>{
-  const c=calcNutrition(), ds=[]; for (let i=0;i<7;i++){ const k=diaMenos(i); if (diaDiario(k)) ds.push(dayTotals(k)); }
+  const c=calcNutrition(); if (!c) return cqPerfil();
+  const ds=[]; for (let i=0;i<7;i++){ const k=diaMenos(i); if (diaDiario(k)) ds.push(dayTotals(k)); }
   if (ds.length<3) return {corta:T('Anota al menos 3 días para ver tu semana.','Log at least 3 days to see your week.','Anote pelo menos 3 dias para ver sua semana.'),caso:[],exp:[],ej:[],hacer:[]};
   const m=k=>Math.round(ds.reduce((a,d)=>a+d[k],0)/ds.length);
   return {corta:T(`Media: ${m('k')} kcal y ${m('p')} g de proteína al día.`,`Average: ${m('k')} kcal and ${m('p')} g of protein a day.`,`Média: ${m('k')} kcal e ${m('p')} g de proteína por dia.`),
@@ -14887,7 +14888,8 @@ const CQ=[
     exp:[T('La media de la semana dice más que un día suelto: un día por encima y otro por debajo se compensan.','The weekly average says more than a single day: one day over and another under balance out.','A média da semana diz mais que um dia isolado: um dia acima e outro abaixo se compensam.')],ej:[],hacer:[]};
 }},
 {id:'comoPoco',s:'nut',t:'yo',q:['¿Como poco para lo que entreno?','Am I eating too little for my training?'],alias:'como poco deficit energia baja entreno pouco comer',kb:'nut.deficit_musculo',f:()=>{
-  const c=calcNutrition(), ds=[]; for (let i=1;i<=7;i++){ const k=diaMenos(i); if (diaDiario(k)) ds.push(dayTotals(k).k); }
+  const c=calcNutrition(); if (!c) return cqPerfil();
+  const ds=[]; for (let i=1;i<=7;i++){ const k=diaMenos(i); if (diaDiario(k)) ds.push(dayTotals(k).k); }
   if (ds.length<3) return {corta:T('Anota al menos 3 días para saberlo.','Log at least 3 days to tell.','Anote pelo menos 3 dias para saber.'),caso:[],exp:[],ej:[],hacer:[]};
   const m=Math.round(ds.reduce((a,b)=>a+b,0)/ds.length), def=c.tdee-m;
   return {corta:def>500?T(`Sí: comes unas ${def} kcal menos de lo que gastas.`,`Yes: you eat about ${def} kcal less than you burn.`,`Sim: você come umas ${def} kcal a menos do que gasta.`):T('No: tu energía está bien para entrenar.','No: your energy intake is fine for training.','Não: sua energia está boa para treinar.'),

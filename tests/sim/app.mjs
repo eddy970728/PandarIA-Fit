@@ -137,7 +137,7 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null, launc
       if (typeof w.URL.revokeObjectURL !== 'function') w.URL.revokeObjectURL = () => {};
       w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
       w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {}; w.Element.prototype.scrollTo = function () {};
-      w.addEventListener('error', e => errores.push('error: ' + (e.message || e.error)));
+      w.addEventListener('error', e => errores.push('error: ' + (e.message || e.error) + (process.env.DBGSTACK && e.error && e.error.stack ? ' @@ ' + String(e.error.stack).split('\n').slice(0, 4).join(' / ') : '')));
       w.addEventListener('unhandledrejection', e => errores.push('promesa: ' + String(e.reason && (e.reason.stack || e.reason)).slice(0, 300)));
       for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
       if (NATIVO) {
