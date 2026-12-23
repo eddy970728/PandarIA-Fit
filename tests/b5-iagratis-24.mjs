@@ -172,5 +172,28 @@ for (const L of ['en', 'pt']) {
   a.cerrar();
 }
 
+// 11 · 23 dic (pruebas nocturnas): «Borrar todos los datos» y restaurar copias no cambian quién «ya tenía la app»
+{ const { lsDe } = await import('./b5-comun.mjs');
+  const confirmar = async a => { await espera(30); const b = a.w.document.querySelector('#modals .scrim:last-child [data-a="cbm"]'); if (b) b.click(); await espera(300); };
+  // a) un gratis nuevo de la 2.0 (sin agua ni calorías de la IA) borra todo en otra apertura y vuelve a empezar
+  const a1 = await abrir({ B: null, sinArchivos: true }); prem(a1, false); base(a1); await espera(50);
+  const nuevo = a1.ev('JSON.stringify(S.settings.ia20)'); const ls = lsDe(a1); a1.cerrar();
+  const a2 = await abrir({ B: null, sinArchivos: true, ls }); prem(a2, false); await espera(50);
+  a2.ev('A.wipeData()'); await confirmar(a2); cerrarModales(a2);
+  a2.ev(`S.settings.onboarded=true; S.profile=Object.assign(S.profile||{},{name:'P',age:30,height:178,weight:80,sex:'h'}); S.sessions.push({id:'n1',start:Date.now()-4e6,end:Date.now()-1e6,items:[]}); save(true);`);
+  const c2 = a2.ev('iaCongelar()'), z2 = JSON.parse(a2.ev('JSON.stringify(S.settings.ia20)'));
+  ok('Un gratis nuevo que borra todos los datos sigue siendo nuevo: ni agua ni calorías de la IA congeladas', JSON.parse(nuevo).previo === 0 && z2.previo === 0 && z2.agua == null && z2.nut == null && !c2 && a2.ev('aguaGratis()') === 2000, JSON.stringify({ nuevo, z2, c2 }));
+  // b) una copia de la 1.15 (sin ia20, con historia) restaurada en un teléfono recién instalado: ya tenía la app
+  const copia = a2.ev(`(()=>{ const d=JSON.parse(datosJSON()); delete d.settings.ia20; for (let i=0;i<5;i++) d.sessions.push({id:'v'+i,start:Date.now()-(40+i)*864e5-3e6,end:Date.now()-(40+i)*864e5,items:[]}); return JSON.stringify(d); })()`);
+  a2.cerrar();
+  const a3 = await abrir({ B: null, sinArchivos: true }); prem(a3, false); await espera(50);
+  a3.ev(`importText(${JSON.stringify(copia)})`); await confirmar(a3); cerrarModales(a3);
+  const z3 = JSON.parse(a3.ev('JSON.stringify(S.settings.ia20||null)')) || {}, c3 = a3.ev('iaCongelar()'), z3b = JSON.parse(a3.ev('JSON.stringify(S.settings.ia20||null)')) || {};
+  ok('Una copia de antes de la 2.0 restaurada en un teléfono recién instalado: ya tenía la app y congela su agua y sus calorías', z3.previo === 1 && c3 && z3b.agua > 0, JSON.stringify({ z3, c3, z3b }));
+  // c) una copia de la 2.0 restaurada: se queda con su marca tal cual
+  a3.ev(`importText(${JSON.stringify(JSON.stringify(Object.assign(JSON.parse(copia), { settings: Object.assign(JSON.parse(copia).settings, { ia20: { t: 1, previo: 0 } }) })))})`); await confirmar(a3); cerrarModales(a3);
+  ok('Una copia de la 2.0 restaurada conserva su marca (nuevo sigue nuevo)', a3.ev('S.settings.ia20.previo') === 0 && a3.ev('S.settings.ia20.t') === 1, a3.ev('JSON.stringify(S.settings.ia20)'));
+  a3.cerrar(); }
+
 console.log(mal ? `✗ ${mal} fallos` : '✓ Todo correcto');
 process.exit(mal ? 1 : 0);

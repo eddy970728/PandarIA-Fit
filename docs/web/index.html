@@ -7906,7 +7906,7 @@ A.importData=()=>sheet(tx('Importar copia de seguridad','Import backup',{pt:'Imp
 ]);
 function importText(txt){
   try{ const d=JSON.parse(txt); if(!d.routines||!d.sessions) throw 0; migrateData(d, null); sanearDatos(d);
-    confirmBox({title:'¿Importar copia?',text:`Contiene ${plural(d.routines.length,'rutina','rutinas')} y ${plural(d.sessions.length,'entreno','entrenos')}. Reemplazará los datos actuales.`,okText:'Importar',ok:()=>{ const nube=S.settings&&S.settings.cloud; S=Object.assign(DEF(),d); S.settings=Object.assign(DEF().settings,d.settings||{}); if (nube) S.settings.cloud=nube; else delete S.settings.cloud; /* 2.0 (ronda 7): la cuenta de Drive es la de este teléfono, no la de la copia */ loadExercises(S.customEx); applyTheme(); save(true); render(); toast('Datos importados'); }});
+    confirmBox({title:'¿Importar copia?',text:`Contiene ${plural(d.routines.length,'rutina','rutinas')} y ${plural(d.sessions.length,'entreno','entrenos')}. Reemplazará los datos actuales.`,okText:'Importar',ok:()=>{ const nube=S.settings&&S.settings.cloud; S=Object.assign(DEF(),d); S.settings=Object.assign(DEF().settings,d.settings||{}); if (nube) S.settings.cloud=nube; else delete S.settings.cloud; /* 2.0 (ronda 7): la cuenta de Drive es la de este teléfono, no la de la copia */ iaTrasRestaurar(); loadExercises(S.customEx); applyTheme(); save(true); render(); toast('Datos importados'); }});
   }catch(e){ toast('El texto no es una copia válida'); }
 }
 CH.importFile=el=>{
@@ -7920,6 +7920,7 @@ CH.importFile=el=>{
 A.wipeData=()=>confirmBox({title:'¿Borrar todo?',text:'Se eliminarán rutinas, historial, medidas, fotos y ajustes de este teléfono, también las copias internas y las de antes de actualizar. Esto no se puede deshacer. Te recomendamos exportar una copia antes.',danger:true,okText:'Borrar todo',ok:()=>{
   const g=S.settings, keep={}; ['lang','unit','uLong','uAgua','theme','bigText','texto','contrast'].forEach(k=>{ if (g[k]!==undefined) keep[k]=g[k]; });
   S=DEF(); Object.assign(S.settings,keep); S.settings.onboarded=false; loadExercises([]);
+  S.settings.ia20={t:Date.now(), previo:0};   // 23 dic (pruebas nocturnas): quien borra todo empieza como nuevo; antes, sin ia20, la siguiente revisión lo daba por «ya tenía la app» y le calculaba y congelaba agua y calorías con la IA en gratis
   try{ Object.keys(localStorage).filter(k=>/^pandaria-fit-antes-v/.test(k)||k.startsWith(KEY+'-rescate')).forEach(k=>localStorage.removeItem(k)); }catch(e){}
   try{ fotosAbrir().then(db=>{ if (db) fotosTx(db,'readwrite',st=>st.clear()); }); }catch(e){}
   try{ if (typeof window.PF_borrarCopias==='function') window.PF_borrarCopias(); }catch(e){}
@@ -8847,6 +8848,11 @@ const pesoRefTxt=()=>tx('Peso de referencia','Reference weight',{pt:'Peso de ref
    día de la actualización, sin recalcular; quien es Premium las tiene siempre al día (si deja de serlo, se quedan como estaban);
    quien empieza en gratis desde la 2.0 tiene 2 L de agua (que cambia a mano) y el candado en las calorías.
    S.settings.ia20 = {t, previo, agua (ml, sin lo del embarazo), aguaMano (ml, la que pone a mano), nut {kcal, prot, carbs, fat, goal}, dia} */
+// 23 dic (pruebas nocturnas): tras restaurar una copia de antes de la 2.0 (sin ia20) con historia, ya tenía la app (previo 1),
+// aunque se restaure en un teléfono recién instalado (antes contaba si esa apertura empezó con datos). Ver también «Borrar todo».
+function iaTrasRestaurar(){ try{ const s=S.settings; if (s.ia20&&typeof s.ia20==='object'&&!Array.isArray(s.ia20)) return;
+  const n=S.nutri||{}, hist=(S.sessions||[]).length||Object.keys(n.diario||{}).length||(S.measures||[]).length;
+  s.ia20={t:Date.now(), previo:hist?1:0}; }catch(e){} }
 function iaZ(){ const s=S.settings; if (!s.ia20||typeof s.ia20!=='object'||Array.isArray(s.ia20)) s.ia20={t:Date.now(), previo:(typeof ALM!=='undefined'&&ALM.lsBoot)?1:0}; return s.ia20; }
 function aguaBaseCalc(){ const w=bodyWeight(), K=kb('agua'), sx=(S.profile||{}).sex, ref=K.ref[sx==='h'?'h':sx==='m'?'m':'x']; return Math.round(Math.min(ref*K.max, Math.max(ref*K.min, K.mlkg*w))/50)*50; }
 const aguaEmbExtra=()=>embarazada()?((embEtapa()||{}).t==='lac'?kb('agua.embarazo').lactancia:kb('agua.embarazo').embarazo):0;   // seguridad: también en gratis
@@ -16566,7 +16572,7 @@ function cloudApply(env, fileId){
   const cur=S.settings.cloud, d=env.data; migrateData(d, null); try{ sanearDatos(d); }catch(e){}
   S=Object.assign(DEF(), d); S.settings=Object.assign(DEF().settings, d.settings||{});
   S.settings.cloud=Object.assign({}, cur, {at:env.at, fileId, pending:false, err:null, conflict:null});
-  S.settings.onboarded=true; S.settings.cloudIntro=true;
+  S.settings.onboarded=true; S.settings.cloudIntro=true; iaTrasRestaurar();
   loadExercises(S.customEx); applyTheme(); if (typeof applyLang==='function') applyLang(); save(true);
   if (env.prem && typeof window.pfRestoreAccountLicense==='function') window.pfRestoreAccountLicense(env.prem);
   closeAllLayers(); render();
@@ -17265,7 +17271,7 @@ A.ajGrupo=v=>openLayer('ajGrupo',{g:v});
 document.addEventListener('DOMContentLoaded',()=>{ ajInstall(); if (TAB==='ajustes' && typeof S!=='undefined' && S) render(); });
 A.premigOpen=()=>{ const L=premigList(); if(!L.length) return; const p=L[L.length-1];
   sheet('Datos de antes de actualizar',[
-    {icon:'history',label:'Volver a esos datos',desc:`Copia guardada ${p.date?fmtDate(p.date):''} al actualizar la app. Reemplaza tus datos actuales.`,fn:()=>confirmBox({title:'¿Volver a los datos anteriores?',text:'Perderás lo que hayas registrado después de actualizar. Te recomendamos exportar una copia antes.',danger:true,okText:tx('Volver a esos datos','Go back to that data',{pt:'Voltar a esses dados'}),noText:tx('Cancelar','Cancel',{pt:'Cancelar'}),ok:()=>{ try{ const d=JSON.parse(localStorage.getItem(premigKey(p.v))); migrateData(d,null); S=Object.assign(DEF(),d); S.settings=Object.assign(DEF().settings,d.settings||{}); loadExercises(S.customEx); applyTheme(); save(true); render(); toast('Datos anteriores recuperados'); }catch(e){ toast('No se pudo leer la copia'); } }})},
+    {icon:'history',label:'Volver a esos datos',desc:`Copia guardada ${p.date?fmtDate(p.date):''} al actualizar la app. Reemplaza tus datos actuales.`,fn:()=>confirmBox({title:'¿Volver a los datos anteriores?',text:'Perderás lo que hayas registrado después de actualizar. Te recomendamos exportar una copia antes.',danger:true,okText:tx('Volver a esos datos','Go back to that data',{pt:'Voltar a esses dados'}),noText:tx('Cancelar','Cancel',{pt:'Cancelar'}),ok:()=>{ try{ const d=JSON.parse(localStorage.getItem(premigKey(p.v))); migrateData(d,null); S=Object.assign(DEF(),d); S.settings=Object.assign(DEF().settings,d.settings||{}); iaTrasRestaurar(); loadExercises(S.customEx); applyTheme(); save(true); render(); toast('Datos anteriores recuperados'); }catch(e){ toast('No se pudo leer la copia'); } }})},
     {icon:'trash',label:'Borrar esta copia',desc:`Libera espacio. Se borra sola a los ${PREMIG_DAYS} días.`,fn:()=>{ try{ localStorage.removeItem(premigKey(p.v)); localStorage.removeItem(premigKey(p.v)+'-fecha'); }catch(e){} render(); toast('Copia borrada'); }}
   ]); };
 A.setLang=v=>{ S.settings.lang=v; save(); applyLang(); render.keep=true; render(); avisoBeta(v); iconoIdiomaPreguntar(); };
