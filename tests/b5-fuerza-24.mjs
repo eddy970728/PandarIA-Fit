@@ -83,6 +83,7 @@ const abre = async (a, js) => { a.ev(js); await espera(40); };
 {
   const a = await abrir({ B: null, sinArchivos: true }); prem(a, true); await espera(300); a.ev("LAYERS.length=0; renderLayers()");
   datos(a, 12, 3); a.ev('cuadAprender()');
+  { const h0 = a.ev('S.cuaderno.h'), t0 = a.ev('S.cuaderno.t'); ok('sin nada nuevo, volver a aprender no toca el cuaderno (abrir la app no lo reescribe)', a.ev('cuadAprender()') === false && a.ev('S.cuaderno.h') === h0 && a.ev('S.cuaderno.t') === t0); }
   ok('la primera vez (al actualizar con historia) lo ya sabido no se avisa', a.ev("Object.values(S.cuaderno.items).every(x=>x.avisado&&!x.nuevo)") && a.ev('aprCandidato()') === null);
   // algo nuevo: se marca como recién aprendido
   const nuevo = k => a.ev(`(()=>{ const x=S.cuaderno.items['${k}']; x.nuevo=1; delete x.avisado; x.conf='media'; cuadSellar(S.cuaderno); })()`);

@@ -6959,8 +6959,11 @@ function cuadAprender(){ try{ const c=cuadS(); if (c.pausa) return false; const 
       if (p&&p.avisado&&typeof cuadCambioReal==='function'&&cuadCambioReal(p,v)){ I[k].nuevo=1; I[k].cambio=1; delete I[k].avisado; } }
     // lo que ya no se confirma: baja de nivel y, a los 6 meses sin datos, se olvida
     for (const k of Object.keys(c.items)){ if (I[k]) continue; const p=c.items[k]; if (!p||ahora-(+p.ult||+p.desde||0)>182*DAY) continue; if (cuadSeguro()&&p.g==='alimentacion') continue; I[k]=Object.assign({},p,{conf:'baja'}); }
-    const tenia=!!c.h; c.items=I; c.t=ahora; cuadSellar(c);   // (también sin cambios: la hora va dentro de la huella; si no se sellara, al abrir parecería dañado)
-    return !(JSON.stringify(I)===antes && tenia); }catch(e){ try{ almDiag('cuaderno: '+(e&&e.message)); }catch(_){} return false; } }
+    // sin cambios no se toca nada (ni la hora, que va dentro de la huella: así abrir la app no reescribe el cuaderno); con cambios,
+    // la hora nueva y se sella. La revisión diaria usa CUAD_DIA, en memoria.
+    CUAD_DIA=dayKey(); if (JSON.stringify(I)===antes && c.h) return false;
+    c.items=I; c.t=ahora; cuadSellar(c); return true; }catch(e){ try{ almDiag('cuaderno: '+(e&&e.message)); }catch(_){} return false; } }
+let CUAD_DIA='';
 function cuadTalVez(){ try{ if (!S||!S.settings||!S.settings.onboarded) return; const c=S.cuaderno; if (c&&c.pausa) return; if (cuadAprender()) save(); }catch(e){} }
 // Al abrir: comprueba la huella; dañado → la copia sana más nueva; sin ninguna → se rehace desde el historial (sin avisar)
 async function cuadComprobar(){ const c=S.cuaderno; if (!c||typeof c!=='object') return; if (c.h && almSuma(cuadContenido(c))===c.h) return;
@@ -8016,7 +8019,7 @@ function boot(){
   render(); PF_PERF.boot=Math.round(performance.now()-PF_T0);
   setTimeout(pfCalentar,900);
   setTimeout(()=>{ try{ almArrancar(); }catch(e){} },2500);   // Batería 5: archivos (comprobar o mudarse), sin bloquear la apertura
-  setTimeout(cuadTalVez,6000); setInterval(()=>{ const c=S&&S.cuaderno; if (!c||!c.t||dayKey(c.t)!==dayKey()) cuadTalVez(); },3600000);   // Batería 5 (entrega 3): el cuaderno aprende
+  setTimeout(cuadTalVez,6000); setInterval(()=>{ if (CUAD_DIA!==dayKey()) cuadTalVez(); },3600000);   // Batería 5 (entrega 3): el cuaderno aprende
   try{ iaZ(); }catch(e){} setTimeout(()=>{ if (iaCongelar()) save(); },3000); setInterval(()=>{ if (iaCongelar()) save(); },3600000);   // Batería 5 (entrega 4): lo congelado de quien ya tenía la app
   setInterval(tick,250);
   scheduleReminder();
