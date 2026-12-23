@@ -195,7 +195,7 @@ if (corre(2)) {
 if (corre(3)) {
   const B = fondo(); const { ls, IDB } = await prepara(2, 20);
   const c = await abrir({ B, ls, idb: IDB }); await c.ev('fotosListo()'); await c.ev('almArrancar()'); await c.cola();
-  let seed = 12345; const rnd = () => { seed = (Math.imul(seed ^ seed >>> 15, 0x2c1b3c6d) + 0x9e3779b9) >>> 0; return seed / 4294967296; }; B.st.rnd = rnd;
+  let seed = +process.env.SEMILLA3 || 12345; const rnd = () => { seed = (Math.imul(seed ^ seed >>> 15, 0x2c1b3c6d) + 0x9e3779b9) >>> 0; return seed / 4294967296; }; B.st.rnd = rnd;
   const intentos3 = anotarIntentos(c), enteros = new Set();
   let comprometido = datos(c), viejos = 0, nuevos = 0, otros = 0, fallos = [], t0 = Date.now();
   for (let i = 0; i < 1000; i++) {
