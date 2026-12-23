@@ -134,9 +134,19 @@ jobs:
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
-          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist ExportOptions.plist -exportPath build/export \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "${{ secrets.ASC_KEY_ID }}" -authenticationKeyIssuerID "${{ secrets.ASC_ISSUER_ID }}" | tail -n 40
+          # 23 dic: la Mac de GitHub se quedó sin internet al subir (compilación 134) y se perdió una hora de pruebas. Si falla por la
+          # red, espera y lo repite (hasta 4 veces). Cualquier otro error se para a la primera. Si en un reintento Apple dice que esa
+          # compilación ya la tiene, es que la anterior sí llegó: vale como subida.
+          for i in 1 2 3 4; do
+            rm -rf build/export
+            if xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist ExportOptions.plist -exportPath build/export \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "${{ secrets.ASC_KEY_ID }}" -authenticationKeyIssuerID "${{ secrets.ASC_ISSUER_ID }}" > subida.txt 2>&1; then tail -n 40 subida.txt; break; fi
+            tail -n 40 subida.txt
+            if [ $i -gt 1 ] && grep -qiE "already been (used|uploaded)|redundant binary" subida.txt; then echo "Apple ya tiene esta compilación: el intento anterior sí llegó."; break; fi
+            if [ $i -lt 4 ] && grep -qiE "offline|network connection|timed out|could not connect|connection was lost|internet connection" subida.txt; then echo "Fallo de red (intento $i): espero y repito"; sleep $((i*60)); continue; fi
+            exit 70
+          done
           echo "Subida: PandarIA Fit ${{ env.VNOM }} (${{ github.run_number }}). Aparecerá en App Store Connect › TestFlight en unos 10-30 minutos."
 
       - name: Borrar la clave
