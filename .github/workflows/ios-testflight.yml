@@ -6,11 +6,17 @@ name: Subir app de iPhone a TestFlight (firmada)
 # Se lanza a mano (Actions › este flujo › Run workflow) para no subir una versión a Apple en cada cambio.
 on:
   workflow_dispatch:
+    inputs:
+      probada:
+        description: 'Vía rápida: commit completo (40 letras) cuya batería ya pasó en «Compilar APK y AAB». Si la app no es idéntica, las pruebas se pasan igual'
+        type: string
+        default: ''
   push:
     branches: [testflight]   # empujar a esta rama sube a TestFlight sin tocar main
 
 permissions:
   contents: read
+  actions: read   # solo para comprobar que la batería de ese commit terminó bien
 
 jobs:
   testflight:
@@ -64,7 +70,28 @@ jobs:
           node scripts/notas-ios.mjs --comprobar
           echo "vnom=$VNOM" >> $GITHUB_OUTPUT
 
+      # 23 dic: la batería tarda 46 min en la Mac. Si ese mismo código ya la pasó entera en la compilación de Android, no se repite.
+      # Se comprueban dos cosas; si falla cualquiera, se pasan las pruebas como siempre:
+      #  1) hay una compilación de Android de ese commit que terminó bien (si la batería falla, esa compilación falla);
+      #  2) desde ese commit no cambió nada más que pruebas, documentos y flujos de GitHub.
+      - name: ¿La batería ya pasó con este mismo código?
+        id: probada
+        env:
+          SHA: ${{ inputs.probada }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          echo "ya=no" >> $GITHUB_OUTPUT
+          if ! printf '%s' "$SHA" | grep -qE '^[0-9a-f]{40}$'; then echo "Sin commit probado: se pasan las pruebas"; exit 0; fi
+          BIEN=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO/actions/workflows/android.yml/runs?head_sha=$SHA&status=success&per_page=5" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{console.log(JSON.parse(s).workflow_runs.filter(r=>r.head_sha===process.argv[1]&&r.conclusion==='success').length)}catch(e){console.log(0)}})" "$SHA" || echo 0)
+          if [ "${BIEN:-0}" -lt 1 ] 2>/dev/null; then echo "Ese commit no tiene una compilación de Android terminada bien: se pasan las pruebas"; exit 0; fi
+          git fetch -q --depth 1 origin "$SHA" || { echo "No se pudo traer ese commit: se pasan las pruebas"; exit 0; }
+          if git diff --quiet "$SHA" HEAD -- . ':(exclude)tests' ':(exclude)docs' ':(exclude).github' ':(exclude)*.md'; then
+            echo "Mismo código que $SHA, con la batería completa bien: no se repite"; echo "ya=si" >> $GITHUB_OUTPUT
+          else echo "La app cambió desde ese commit: se pasan las pruebas"; git diff --stat "$SHA" HEAD -- . ':(exclude)tests' ':(exclude)docs' ':(exclude).github' ':(exclude)*.md' | tail -5; fi
+
       - name: Pruebas automaticas (si fallan, no se sube)
+        if: steps.probada.outputs.ya != 'si'
         run: |
           npm install --no-save jsdom@25
           node tests/pruebas.mjs
