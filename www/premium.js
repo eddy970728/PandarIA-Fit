@@ -24,6 +24,14 @@
     // Los botones solo salen cuando estos productos existen en App Store Connect.
     famMensual: 'com.pandaria.fit.premium.familiar.mensual', famTrimestral: 'com.pandaria.fit.premium.familiar.trimestral'};
   const FAM = ['famMensual', 'famTrimestral', 'famAnual'];
+  // 2.0 · promo «Primer mes a 0,99» (Eddy, 23 dic, opción A): solo para quien nunca se suscribió, una vez por cuenta y sin sumarse
+  // a los días gratis (es una cosa o la otra). Android: la oferta «primer-mes-099» del plan mensual, que Google Play solo devuelve a
+  // quien puede usarla. iPhone: un código de oferta personalizado de Apple (solo para nuevos suscriptores) que se abre ya escrito en
+  // la pantalla de canje de Apple. El código lo pone la compilación de iPhone desde el secreto IOS_PROMO_PRIMER_MES de GitHub:
+  // nunca está en el repositorio. Sin código (web, pruebas o una compilación sin el secreto), en iPhone no sale la promo.
+  const PROMO_IOS = '';
+  const PROMO_ID = 'primer-mes-099', PROMO_URL = 'https://apps.apple.com/redeem?ctx=offercodes&id=6840140159&code=', LSPV = 'pf-promo099-visto';
+  let PROMO = null;
   // 1.13.2: periodo de gracia de facturación (activado en App Store Connect). Si Apple no puede cobrar la renovación,
   // la suscripción sigue en «inGracePeriod» unos días con la fecha de fin ya pasada, y Premium debe seguir abierto.
   // En Android no hace falta: durante la gracia Google Play mantiene la compra como pagada.
@@ -73,6 +81,20 @@
     const dias = oferta ? PRUEBAS[oferta.offerId] : ip ? (diasDe(ip) || 7) : 0;
     return {plan: pl, price: base.price, priceString: base.priceString, offerToken: (oferta || base).offerToken, trial: dias > 0, dias};
   }
+  // la promo de 0,99 si esta cuenta puede usarla (si no, null): en iPhone, Apple dice si aún puede usar la oferta de bienvenida
+  // (2 = sí: nunca se suscribió); en Android, Google Play solo manda la oferta a quien puede usarla
+  function promoDe(L){
+    try{
+      if (huboSub() || !L || !L.length) return null;
+      if (IOS){ const code = String(PROMO_IOS || window.__PF_PROMO_IOS || '');
+        const bm = L.find(x => x.identifier === IOS_IDS.mensual);
+        return code && /^[A-Z0-9]{4,64}$/.test(code) && bm && bm.introEligibility === 2 ? {ios: true, code} : null; }
+      const o = L.find(x => x.identifier === 'mensual' && x.offerId === PROMO_ID);
+      // (el precio del primer mes llega con el parche del plugin de compras; sin él se dice «un precio especial»)
+      return o && o.offerToken ? {offerToken: o.offerToken, priceString: (o.introductoryPrice && o.introductoryPrice.priceString) || ''} : null;
+    }catch(e){ return null; }
+  }
+  window.pfPromo = () => PROMO;   // para las pruebas
   let prodT = 0;
   async function loadProducts(intento){
     if (!NP) return; prodT = Date.now();
@@ -81,8 +103,8 @@
       const L = r.products || [], out = {};
       PLANS.forEach(pl => { const os = L.filter(x => x.identifier === (IOS ? IOS_IDS[pl] : pl)); if (os.length) out[pl] = planDe(pl, os); });
       if (IOS) FAM.forEach(pl => { const os = L.filter(x => x.identifier === IOS_IDS[pl]); if (os.length) out[pl] = planDe(pl, os); });
-      PRODS = out;
-    }catch(e){ PRODS = {}; }
+      PRODS = out; PROMO = promoDe(L);
+    }catch(e){ PRODS = {}; PROMO = null; }
     // si falló (sin conexión un momento), se reintenta una vez
     if (!Object.keys(PRODS).length && !intento && !IOS){ setTimeout(() => loadProducts(1), 1500); }
     const t = LAYERS[LAYERS.length - 1]; if (t && (t.t === 'premium' || t.t === 'hazte' || t.t === 'onboard')) refreshTop();
@@ -245,6 +267,14 @@
         const gratis = x => x && x.trial ? tx(`${x.dias} días gratis, luego `, `${x.dias} free days, then `, {pt: `${x.dias} dias grátis, depois `}) : '';
         const BS = 'height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center', DIS = BUSY ? ' disabled' : '';
         let primero = true; const boton = (v, x, txt) => { const h = `<button class="btn${primero ? ' pri' : ''} wide" style="${primero ? '' : 'margin-top:8px;'}${BS}" data-a="pfBuy" data-v="${v}"${DIS}>${txt}</button>`; primero = false; return h; };
+        // 2.0 · promo «Primer mes a 0,99», arriba y destacada, solo si esta cuenta puede usarla
+        if (PROMO && m && !isPremium()){
+          const pr = PROMO.ios ? tx('0,99 USD (o su equivalente en tu moneda)', '0.99 USD (or the equivalent in your currency)', {pt: '0,99 USD (ou o equivalente na sua moeda)'})
+            : PROMO.priceString ? esc(PROMO.priceString) : tx('un precio especial', 'a special price', {pt: 'um preço especial'});
+          b += `<div class="xs b" style="letter-spacing:1px;margin:0 0 6px;text-align:center;color:var(--okt)">${tx('OFERTA ESPECIAL · UNA SOLA VEZ', 'SPECIAL OFFER · ONE TIME ONLY', {pt: 'OFERTA ESPECIAL · SÓ UMA VEZ'})}</div>`
+            + `<button class="btn pri wide" style="${BS}" data-a="pfPromo"${DIS}>${tx('Tu primer mes por', 'Your first month for', {pt: 'Seu primeiro mês por'})} ${pr}, ${tx('luego', 'then', {pt: 'depois'})} ${esc(m.priceString)} ${tx('al mes', 'a month', {pt: 'por mês'})}</button>`
+            + `<div class="xs mut" style="text-align:center;margin:6px 0 12px;line-height:1.45">${tx('Es esto o los días gratis: si eliges uno, el otro ya no está disponible.', 'It is this or the free days: once you choose one, the other is no longer available.', {pt: 'É isto ou os dias grátis: ao escolher um, o outro deixa de estar disponível.'})}</div>`;
+          primero = false; }
         if (a) b += boton('anual', a, `${tx('Anual','Yearly',{pt:'Anual'})} · ${gratis(a)}${esc(a.priceString)} ${tx('al año','a year',{pt:'por ano'})}${ahorra(ahorroDe(a, 12))}`);
         if (q) b += boton('trimestral', q, `${tx('Trimestral','Quarterly',{pt:'Trimestral'})} · ${gratis(q)}${esc(q.priceString)} ${tx('cada 3 meses','every 3 months',{pt:'a cada 3 meses'})}${ahorra(ahorroDe(q, 3))}`);
         if (m) b += boton('mensual', m, `${tx('Mensual','Monthly',{pt:'Mensal'})} · ${gratis(m)}${esc(m.priceString)} ${tx('al mes','a month',{pt:'por mês'})}`);
@@ -345,6 +375,38 @@
     }catch(e){ const m = String(e && (e.message || e)); if (!/cancel/i.test(m)) toast(tx('No se pudo completar la compra.','The purchase could not be completed.')); }
     BUSY = false; render.keep = true; render(); if (LAYERS.length) refreshTop();
   };
+  // 2.0 · promo «Primer mes a 0,99»: Android compra el mensual con esa oferta; iPhone abre la pantalla de canje de Apple con el
+  // código ya escrito (la persona solo confirma) y, al volver a la app, se comprueba la suscripción
+  A.pfPromo = async () => {
+    const pr = PROMO; if (!pr || BUSY || !NP) return;
+    try{ localStorage.setItem(LSPV, '1'); }catch(e){}
+    if (pr.ios){
+      const vuelta = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', vuelta); setTimeout(() => subRefresh(), 800); setTimeout(() => subRefresh(), 6000); };
+      document.addEventListener('visibilitychange', vuelta);
+      try{ const u = PROMO_URL + encodeURIComponent(pr.code); if (typeof window.__pfAbrir === 'function') window.__pfAbrir(u); else location.href = u; }catch(e){}   // (__pfAbrir: solo en las pruebas)
+      return; }
+    BUSY = true; refreshTop();
+    try{
+      await npCall(() => NP.purchaseProduct({productIdentifier: SUB_ID, planIdentifier: 'mensual', offerToken: pr.offerToken, productType: 'subs'}));
+      await subRefresh();
+      if (subOk()){ if (typeof sfx === 'function') sfx('finish'); if (typeof confetti === 'function') confetti({n:150}); toast(tx('🎉 ¡Premium activado! Gracias por apoyar el proyecto','🎉 Premium activated! Thanks for supporting the project')); }
+    }catch(e){ const msg = String(e && (e.message || e)); if (!/cancel/i.test(msg)) toast(tx('No se pudo completar la compra.','The purchase could not be completed.')); }
+    BUSY = false; render.keep = true; render(); if (LAYERS.length) refreshTop();
+  };
+  // Una sola vez: al salir de Premium sin suscribirse, si la promo está disponible, se ofrece en una ventana (después de cerrar,
+  // con trasAtras, para que no se cruce con el gesto de volver). Nunca más después, se acepte o no.
+  { const promoVista = () => { try{ return localStorage.getItem(LSPV) === '1'; }catch(e){ return true; } };
+    const cl = typeof closeLayer === 'function' ? closeLayer : null;
+    if (cl) closeLayer = function(){
+      const t = LAYERS.length ? LAYERS[LAYERS.length - 1] : null; const r = cl.apply(this, arguments);
+      try{ if (t && t.t === 'premium' && PROMO && !BUSY && !isPremium() && !promoVista()){ try{ localStorage.setItem(LSPV, '1'); }catch(e){}
+        trasAtras(() => { if (!PROMO || isPremium() || MODALS.length || typeof confirmBox !== 'function') return; const m = PRODS && PRODS.mensual; if (!m) return;
+          const pr = PROMO.ios ? tx('0,99 USD (o su equivalente en tu moneda)', '0.99 USD (or the equivalent in your currency)', {pt: '0,99 USD (ou o equivalente na sua moeda)'})
+            : PROMO.priceString || tx('un precio especial', 'a special price', {pt: 'um preço especial'});
+          confirmBox({title: tx('Antes de irte: una oferta especial', 'Before you go: a special offer', {pt: 'Antes de sair: uma oferta especial'}),
+            text: esc(tx(`Tu primer mes de Premium por ${pr}, luego ${m.priceString} al mes. Solo una vez, y puedes cancelar cuando quieras.`, `Your first month of Premium for ${pr}, then ${m.priceString} a month. One time only, and you can cancel anytime.`, {pt: `Seu primeiro mês de Premium por ${pr}, depois ${m.priceString} por mês. Só uma vez, e você pode cancelar quando quiser.`})),
+            okText: tx('Lo quiero', 'I want it', {pt: 'Eu quero'}), ok: () => A.pfPromo(), noText: tx('Ahora no', 'Not now', {pt: 'Agora não'}), no: () => {}}); }); } }catch(e){}
+      return r; }; }
   A.pfRestore = async () => {
     if (!NP) return; toast(tx('Buscando tus compras…','Looking for your purchases…'));
     try{ await npCall(() => NP.restorePurchases()); }catch(e){}

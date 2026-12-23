@@ -70,6 +70,8 @@ jobs:
           node tests/pruebas.mjs
 
       - name: Preparar el HTML para iPhone
+        env:
+          IOS_PROMO_PRIMER_MES: ${{ secrets.IOS_PROMO_PRIMER_MES }}
         run: |
           node -e "
           const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');
@@ -78,6 +80,7 @@ jobs:
           fs.writeFileSync('www/index.html',h);"
           node scripts/version-play.mjs www/index.html
           node scripts/version-ios.mjs
+          node scripts/promo-ios.mjs   # 2.0: el código de la promo de 0,99 sale del secreto IOS_PROMO_PRIMER_MES (nunca del repositorio)
           npm install --prefix /tmp/terser --no-save --no-package-lock --ignore-scripts terser@5.31.6 >/dev/null && TERSER_DIR=/tmp/terser node scripts/minificar.mjs www   # código comprimido solo en la copia para la tienda
 
       - name: Crear proyecto iOS (CocoaPods)

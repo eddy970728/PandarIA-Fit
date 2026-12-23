@@ -4,6 +4,30 @@
 // manda un offerToken que coincide con una oferta del producto, se compra exactamente esa oferta.
 // Si el texto del plugin cambia (otra versión), la compilación se detiene para no publicar una app sin el arreglo.
 import fs from 'node:fs';
+// 2.0 (23 dic) · promo «Primer mes a 0,99»: el plugin no manda el precio del primer mes de una oferta (solo el precio normal).
+// Con este parche, cada oferta trae su primera fase con descuento en «introductoryPrice» (como ya hace el plan base), para que
+// la app enseñe el precio exacto en la moneda de la persona. Si el texto del plugin cambia, la compilación se detiene.
+{
+  const fm = 'node_modules/@capgo/native-purchases/android/src/main/java/ee/forgr/nativepurchases/ProductPayloadMapper.java';
+  let m = fs.readFileSync(fm, 'utf8');
+  const MARCA2 = '/* pandaria: fase de la oferta */';
+  if (!m.includes(MARCA2)) {
+    const a2 = `        } else {
+            product.put("introductoryPrice", JSONObject.NULL);
+            product.put("discounts", new JSONArray());
+        }`;
+    const b2 = `        } else {
+            ${MARCA2}
+            ProductDetails.PricingPhase ofertaFase = findIntroductoryPricingPhase(phases);
+            product.put("introductoryPrice", ofertaFase != null ? pricingPhaseToDiscount(ofertaFase, offerDetails.getOfferId(), 1, currencyCode, currencySymbol) : JSONObject.NULL);
+            product.put("discounts", new JSONArray());
+        }`;
+    const n2 = m.split(a2).length - 1;
+    if (n2 !== 1) { console.error('ERROR: no se encontró el punto del parche de la fase de las ofertas (' + n2 + ' coincidencias)'); process.exit(1); }
+    fs.writeFileSync(fm, m.replace(a2, b2));
+    console.log('Parche de compras aplicado: cada oferta trae el precio de su primer periodo');
+  }
+}
 const f = 'node_modules/@capgo/native-purchases/android/src/main/java/ee/forgr/nativepurchases/NativePurchasesPlugin.java';
 let s = fs.readFileSync(f, 'utf8');
 const MARCA = '/* pandaria: offerToken */';
