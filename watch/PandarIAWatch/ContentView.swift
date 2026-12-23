@@ -52,7 +52,7 @@ struct AvisoPremium: ViewModifier {
                     EtiquetaPremium()
                     Text(t).font(.caption2).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                     // 1.13: si aún puede usar la prueba, se ofrece; si ya la usó (o pagó y canceló), se dice cómo se desbloquea
-                    Text(tienda.prueba ? L("Pruébalo 3 días gratis en el iPhone", "Try it free for 3 days on your iPhone", "Experimente 3 dias grátis no iPhone")
+                    Text(tienda.prueba ? L("Pruébalo 7 días gratis en el iPhone", "Try it free for 7 days on your iPhone", "Experimente 7 dias grátis no iPhone")
                                        : L("Se desbloquea con PandarIA Premium", "Unlock it with PandarIA Premium", "Desbloqueie com o PandarIA Premium"))
                         .font(.system(size: 10, weight: .semibold)).foregroundStyle(tienda.prueba ? Color.pfDorado : Color.pfGris).multilineTextAlignment(.center)
                 }

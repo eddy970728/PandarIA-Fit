@@ -49,7 +49,7 @@ final class Tienda: ObservableObject {
     // 1.13 · Mi PandarIA, zonas de pulso, resumen al terminar y aviso del candado
     @Published var mp: MPIPhone?
     @Published var ultimos: [Ultimo] = []
-    @Published var prueba = true                 // ¿ofrecer «Pruébalo 3 días gratis»?
+    @Published var prueba = true                 // ¿ofrecer «Pruébalo 7 días gratis»?
     @Published var zonas: ZonasIPhone? { didSet { salud.limites = zonas?.lim; salud.avisarZona = premium && zonas != nil } }
     @Published var celebracion: MPIPhone.Rango?  // al subir de rango
     @Published var resumenFin: ResumenFin?

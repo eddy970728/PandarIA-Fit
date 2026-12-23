@@ -23,7 +23,7 @@ struct DatosIPhone: Decodable {
     let nutricion: NutriIPhone?
     let mipandaria: MPIPhone?
     let ultimos: [Ultimo]?       // 1.13 · últimos entrenos: gratis 1 sin detalle; Premium 10 con detalle
-    let prueba: Bool?            // ¿puede usar todavía la prueba de 3 días? (para el aviso del candado)
+    let prueba: Bool?            // ¿puede usar todavía la prueba de 7 días? (para el aviso del candado)
     let zonas: ZonasIPhone?      // Premium con las zonas encendidas: dónde empieza cada zona (lpm)
     struct Uni: Decodable { let peso: String?; let agua: String? }
     let unidades: Uni?           // 1.13 · kg o lb, ml u oz (las de la app del iPhone)
