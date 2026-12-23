@@ -316,6 +316,13 @@
   const NS = () => {
     const n = S.settings.notif = Object.assign({}, NDEF, S.settings.notif || {});
     n.fastPhases = Object.assign({}, NDEF.fastPhases, n.fastPhases || {});
+    // 2.0 (ronda 41): una frecuencia de agua en 0, negativa o vacía (copia editada a mano o dañada) dejaba la programación de avisos en un bucle sin fin y la app colgada
+    { const we = typeof n.waterEvery === 'string' ? +n.waterEvery.replace(',', '.') : n.waterEvery; n.waterEvery = typeof we === 'number' && Number.isFinite(we) && we >= 10 && we <= 1440 ? we : NDEF.waterEvery; }
+    // y lo mismo con los días, las horas y los números sueltos: con un valor roto se usa el de fábrica en vez de abortar toda la programación (que ya había cancelado los avisos anteriores)
+    { const dias = n.waterDays; n.waterDays = Array.isArray(dias) ? [...new Set(dias.map(Number).filter(d => Number.isInteger(d) && d >= 0 && d <= 6))] : NDEF.waterDays;
+      ['quietFrom', 'quietTo', 'waterFrom', 'waterTo', 'fastDailyTime', 'streakTime', 'reportTime', 'pandariaTime'].forEach(k => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(n[k])); if (!m || +m[1] > 23 || +m[2] > 59) n[k] = NDEF[k]; });
+      ['streakDay', 'reportDay'].forEach(k => { const v = +n[k]; n[k] = n[k] != null && n[k] !== '' && Number.isInteger(v) && v >= 0 && v <= 6 ? v : NDEF[k]; });
+      ['trainLead', 'fastWinLead'].forEach(k => { const v = +n[k]; n[k] = n[k] != null && n[k] !== '' && Number.isFinite(v) && v >= 0 && v <= 1440 ? v : NDEF[k]; }); }
     if (n.fast === false){ n.fastHalf = n.fastGoal = n.fastWin = false; delete n.fast; } // ajuste de la versión anterior
     return n;
   };
@@ -454,7 +461,7 @@
         const drank = d <= 0 ? (typeof waterToday === 'function' ? waterToday(dayKey(base)) : (nut().water[dayKey(base)] || 0)) : 0, done = drank >= goal;
         if (done && !n.waterAfterGoal) continue;
         const st = atTime(base, n.waterFrom).getTime(), en = atTime(base, n.waterTo).getTime() + (cruza ? DAYMS : 0);
-        const step = (done ? n.waterEvery * 2 : n.waterEvery) * 60000;
+        const step = Math.max(10, (done ? n.waterEvery * 2 : n.waterEvery)) * 60000;
         for (let t = st, i = 0; t <= en && k < 40; t += step, i++){
           if (t <= now + 60000) continue;
           if (n.waterSmart && d <= 0 && last && t - last < 60 * 60000) continue;

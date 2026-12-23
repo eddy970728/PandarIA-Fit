@@ -293,3 +293,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Cola de GitHub: las tandas 51216123600, 51216127873 y 51243312689 siguen «queued»; no se lanza otra ni subida (no hay arreglos pendientes).
 - Prueba nueva `tests/historial-dias-24.mjs` (272 comprobaciones por plataforma, zona Montevideo): 21 días con comida, agua, entrenos de madrugada (0:10) y de noche (23:20), ayunos, peso y check-in mezclados; cada día de Día a día trae exactamente sus kcal, alimentos, agua, minutos, ayuno y peso, sin días repetidos, sin NaN, «…» ni español en en/pt, y «Ver días anteriores» no repite. SIN ERRORES REALES. Falso positivo de mi prueba (corregido en la prueba): el nombre de la rutina llevaba el número del día y se leía pegado a los minutos.
 - Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono (parte que falte), luego vuelta a Mi PandarIA.
+
+
+## Ronda 41 · 23 dic 2026 · Avisos programados (parte de widgets, avisos, actividad en vivo, Liquid Glass, reloj e icono)
+- Cola de GitHub: las tandas 51216123600, 51216127873 y 51243312689 siguen «queued»/en marcha; no se lanza otra. TestFlight b5-e1 compiló bien; la de 01:08 UTC falló (máquina Mac, la lleva la sesión principal).
+- Prueba nueva `tests/avisos-datos-24.mjs` (25 casos de `S.settings.notif` desordenado × es/en/pt × Android e iPhone, 432 comprobaciones por plataforma; enganchada en `pruebas.mjs`): la programación no se cuelga ni lanza errores, sin ids repetidos, todo en el futuro, sin NaN, el agua no avisa en las horas de silencio.
+- ERROR REAL (arreglado, 2.0; no es de la batería 3): `waterEvery` en 0, negativo o `null` dejaba `buildList` en un bucle sin fin (app colgada); `waterDays` nulo u horas/días rotos lanzaban un error tras cancelar los avisos pendientes (sin ninguno programado). `NS()` ahora valida frecuencia, días, horas y antelaciones. Solo con copias dañadas o editadas a mano (los chips dan 30–180 min). El código es anterior a la 2.0 (también en la 1.15), pero no se da en uso normal: sin parche.
+- Siguiente ronda: Mi PandarIA y misiones (vuelta a empezar).
