@@ -85,7 +85,10 @@ for (const L of ['es', 'en', 'pt']) for (const unidad of ['ml', 'oz']) for (cons
   const h0 = ev('waterToday()'); ev('A.wVaso(0)'); a.avanzar(200);
   ok(`${T} un vaso suma lo del recipiente`, ev('waterToday()') > h0, `${h0} → ${ev('waterToday()')}`);
   ev('A.water(-1)'); ok(`${T} deshacer vuelve al total`, ev('waterToday()') === h0, `${h0} ${ev('waterToday()')}`);
-  ev('A.wCalor()'); a.avanzar(200); chk(`${T} día de calor`, a.texto(), L); const g1 = ev('waterGoal()'); ev('A.wCalor()'); ok(`${T} calor suma y quita`, g1 > ev('waterGoal()'), `${g1} ${ev('waterGoal()')}`);
+  ev('A.wCalor()'); a.avanzar(200); chk(`${T} día de calor`, a.texto(), L); const g1 = ev('waterGoal()'); ev('A.wCalor()');
+  // 2.0 · Batería 5 (entrega 4, checklist 3, punto 10): el día de calor es de Premium; en gratis la meta no cambia y la fila va con candado
+  if (prem) ok(`${T} calor suma y quita`, g1 > ev('waterGoal()'), `${g1} ${ev('waterGoal()')}`);
+  else ok(`${T} calor: en gratis no cambia la meta (Premium)`, g1 === ev('waterGoal()') && ev("typeof aguaCalorCandado==='function'"), `${g1} ${ev('waterGoal()')}`);
   // otras secciones: el agua de hoy coincide en Nutrición › día por horas y Mi PandarIA no revienta
   ev('A.tabNav("nutricion")'); a.avanzar(300); chk(`${T} Nutrición`, a.texto(), L);
   ev('A.tabNav("mipandaria")'); a.avanzar(300); chk(`${T} Mi PandarIA`, a.texto(), L);

@@ -176,11 +176,13 @@ if (corre(2)) {
     await a.ev('fotosListo()'); await a.ev('almArrancar()'); await a.cola(); await a.ev('fotosListo()'); await espera(20);
     if (esperado) {
       const d = datos(a), c = completos(a);
-      if (!igual(d, esperado)) fallos.push(i + ': datos distintos' + (borrarLS ? ' (localStorage borrado)' : ''));
+      if (!igual(d, esperado)) fallos.push(i + ': datos distintos' + (borrarLS ? ' (localStorage borrado)' : '') + ' ' + String(JSON.stringify(dif(d, esperado))).slice(0, 300));
       else if (!igual(c, esperadoC)) fallos.push(i + ': fotos distintas' + (borrarFotos ? ' (IndexedDB vacía)' : ''));
       const disco = await leerDisco(a, B0.F); if (!disco || !igual(sinVisto(disco.D), d)) fallos.push(i + ': archivos distintos de la app');
     }
-    cambio(a, i); await a.cola(); a.ev('save(true)'); await a.cola(); await espera(30); await a.cola();
+    cambio(a, i); await a.cola();
+    // el contador del fundador (Bao el Pionero) se pone al día como mucho cada 1,5 s: aquí, al momento, para comparar con lo guardado
+    a.ev('PIO_T=0; mascRevisar()'); a.ev('save(true)'); await a.cola(); await espera(30); await a.cola();
     esperado = datos(a); esperadoC = completos(a);
     if (a.errores.length) fallos.push(i + ': ' + a.errores[0]);
     ls = lsDe(a); idb = a.idb; a.cerrar();

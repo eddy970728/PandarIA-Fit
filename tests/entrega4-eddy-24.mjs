@@ -19,6 +19,7 @@ const prem = v => { w.isPremium = () => v; };
 {
   const lista = ev(`CONDICIONES.osteoporosis.ex.filter(id=>!!EX[id])`);
   ok('Osteoporosis: la lista de ejercicios a evitar existe y todos son ejercicios reales', lista.length === ev('CONDICIONES.osteoporosis.ex.length') && lista.length >= 10, lista.join(','));
+  ok('Osteoporosis: también las elevaciones de piernas colgado (Eddy, 22 dic, 17:00)', lista.includes('elev_piernas_colgado'));
   ok('Osteoporosis: sin marcar, ninguno se bloquea', ev(`S.profile.cond=[]; CONDICIONES.osteoporosis.ex.every(id=>!profileBlocks(id))`));
   ok('Osteoporosis: marcada, todos se bloquean', ev(`S.profile.cond=['osteoporosis']; CONDICIONES.osteoporosis.ex.every(id=>profileBlocks(id))`));
   ok('Osteoporosis: marcada, sentadilla, press y remo siguen libres', ev(`['sentadilla','press_banca','remo_barra'].filter(id=>EX[id]).every(id=>!profileBlocks(id))`));
