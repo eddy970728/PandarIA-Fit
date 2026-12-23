@@ -75,7 +75,8 @@ function datos115() {
   let c = null; try { c = JSON.parse(C); } catch (e) {}
   ok('la copia «antes de la 2.0» existe y se lee entera, con la foto', c && c.sessions.length === 6 && c.routines.length === 2 && Object.keys(c.nutri.diario).length === 5 && c.measures[1].foto === D.measures[1].foto, C ? C.slice(0, 120) : 'sin archivo');
   const m = JSON.parse(a.ev(`localStorage.getItem('${KEY}-antes20')`) || 'null');
-  ok('marca para la 2.0 con fecha, versión de datos y fotos', m && m.f > 0 && m.v === 3 && m.entrenos === 6 && m.fotos === 1 && m.fotosOk === 1 && /^1\.15\.1/.test(m.app), JSON.stringify(m));
+  // 1.15.2: la marca lleva la versión que la escribió (1.15.1 o, desde el 23 dic, 1.15.2); la 2.0 no la usa para nada
+  ok('marca para la 2.0 con fecha, versión de datos y fotos', m && m.f > 0 && m.v === 3 && m.entrenos === 6 && m.fotos === 1 && m.fotosOk === 1 && /^1\.15\.[12]$/.test(m.app), JSON.stringify(m));
   a.ev(`A.tab('ajustes'); A.ajGrupo('cuenta')`); a.avanzar(500);
   ok('Ajustes › Mi cuenta enseña la copia', /Copia para la próxima gran actualización/.test(a.texto()));
 
