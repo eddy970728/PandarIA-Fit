@@ -4,6 +4,7 @@ import { JSDOM, VirtualConsole } from 'jsdom';
 import fs from 'node:fs';
 export const HTML_DE = () => fs.readFileSync(new URL('../www/index.html', import.meta.url), 'utf8');
 let HTML = HTML_DE();
+export const usarHTML = h => { HTML = h || HTML_DE(); };   // (otra versión de la app: p. ej. la beta de la entrega 1)
 export const KEY = 'pandaria-fit-v1';
 export const espera = ms => new Promise(r => setTimeout(r, ms));
 // espera a que IndexedDB confirme todas las fotos (en una máquina lenta tarda más de unos cientos de ms)
