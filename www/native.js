@@ -9,6 +9,17 @@
         FS = P('Filesystem'), Share = P('Share'), TTS = P('TextToSpeech'), Awake = P('KeepAwake');
   const safe = (fn) => { try { const r = fn(); if (r && r.catch) r.catch(()=>{}); return r; } catch(e){} };
   const BACKUP = 'pandaria-backup.json', BACKUP_PREV = 'pandaria-backup-anterior.json';
+  // 1.15.1 escribe esta copia (con fotos) antes de pasar a la 2.0; la 2.0 la usa como último recurso si encuentra los datos vacíos
+  const ANTES20 = 'pandaria-antes-2.0.json';
+  // 2.0 · Batería 5: almacén de archivos de la app instalada (los usa el guardado nuevo de index.html: «datos/…» y «fotos/…»).
+  // iPhone: carpeta Library de la app (no la ve el usuario, entra en la copia de iCloud del teléfono); Android: datos internos.
+  // Cada función contesta siempre: leer da null si el archivo no existe o no se puede leer; escribir y borrar lanzan si fallan.
+  if (FS){ const DIR = (C.getPlatform && C.getPlatform() === 'ios') ? 'LIBRARY' : 'DATA';
+    window.PFArchivos = { ok: true, tipo: DIR === 'LIBRARY' ? 'ios' : 'android',
+      leer: async n => { try{ const r = await FS.readFile({path: n, directory: DIR, encoding: 'utf8'}); return typeof r.data === 'string' ? r.data : null; }catch(e){ return null; } },
+      escribir: async (n, t) => { await FS.writeFile({path: n, directory: DIR, encoding: 'utf8', data: String(t), recursive: true}); },
+      borrar: async n => { try{ await FS.deleteFile({path: n, directory: DIR}); }catch(e){ const no = /exist|found/i.test(String(e && (e.message || e))); if (!no) throw e; } }
+    }; }
   // 1.4: la misma app corre en iPhone/iPad (Capacitor iOS). Lo exclusivo de Android (servicio del entreno, widgets,
   // canales de notificación, botón atrás) se salta; Health Connect pasa a ser Apple Salud (el mismo plugin usa HealthKit).
   const IOS = !!(C.getPlatform && C.getPlatform() === 'ios');
@@ -79,7 +90,11 @@
     let danado = false; const cur = localStorage.getItem(KEY);
     if (cur){ try{ JSON.parse(cur); return false; }catch(e){ danado = true; try{ if (!localStorage.getItem(KEY + '-rescate')){ localStorage.setItem(KEY + '-rescate', cur); localStorage.setItem(KEY + '-rescate-fecha', String(Date.now())); } }catch(_){} } }
     if (danado) window.PF_DANADO = true;
-    for (const path of [BACKUP, BACKUP_PREV]){
+    // 2.0 · Batería 5: primero los archivos del guardado nuevo (comprobados con sus sumas); si no hay o no cuadran, la copia interna
+    try{ if (typeof window.PF_almLeer === 'function'){ const r = await window.PF_almLeer();
+        if (r && r.D && Array.isArray(r.D.routines) && Array.isArray(r.D.sessions)){
+          localStorage.setItem(KEY, JSON.stringify(r.D)); sessionStorage.setItem('pf-restored', '1'); location.reload(); return true; } } }catch(e){}
+    for (const path of [BACKUP, BACKUP_PREV, ANTES20]){
       try{
         const r = await FS.readFile({path, directory:'DATA', encoding:'utf8'});
         const d = JSON.parse(r.data);
@@ -114,7 +129,7 @@
   // 1.13 (auditoría): «Borrar todos los datos» también borra las copias internas y las de antes de cada actualización
   window.PF_borrarCopias = async () => {
     lastPrevDay = new Date().toDateString();   // que la próxima copia no rote la vieja a «anterior»
-    for (const path of [BACKUP, BACKUP_PREV]) { try{ await FS.deleteFile({path, directory:'DATA'}); }catch(e){} }
+    for (const path of [BACKUP, BACKUP_PREV, ANTES20]) { try{ await FS.deleteFile({path, directory:'DATA'}); }catch(e){} }
     try{ const r = await FS.readdir({path:'', directory:'DATA'}); for (const f of (r.files || [])){ const n = typeof f === 'string' ? f : f.name; if (/^pandaria-antes-v\d+\.json$/.test(n || '')) try{ await FS.deleteFile({path:n, directory:'DATA'}); }catch(e){} } }catch(e){}
   };
   const scheduleBackup = () => { clearTimeout(bkT); bkT = setTimeout(writeBackup, 3000); };

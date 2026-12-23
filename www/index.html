@@ -441,6 +441,11 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav) + 22px + var(--safe-b));transform:translateX(-50%);z-index:80;background:var(--card2);color:var(--tx);padding:12px 18px;border-radius:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:up .2s;max-width:90vw;text-align:center;border:1px solid var(--line)}
 .in-layer .toast{bottom:auto;top:calc(74px + var(--safe-t))}
 .toast.undo{display:flex;align-items:center;gap:14px;text-align:left}
+/* 2.0 · Batería 5: aviso fijo si el guardado en archivos falla 3 veces (no se cierra solo; se quita al guardar bien) */
+.almaviso{position:fixed;left:12px;right:12px;top:calc(10px + var(--safe-t));z-index:95;background:var(--card2);color:var(--tx);border:1.5px solid var(--bad);padding:12px 14px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.45}
+.almaviso b{display:block;margin-bottom:2px}
+.almordena{position:fixed;left:50%;top:calc(10px + var(--safe-t));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:8px;background:var(--card2);color:var(--tx);padding:7px 14px 7px 8px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:none;animation:up .2s}
+.almordena img{border-radius:8px;display:block}.almaviso .link{margin-top:6px;font-weight:700}
 .toast.undo .link{color:var(--act);font-weight:800;white-space:nowrap}
 .toast.pr{background:var(--gold);color:#2a1d00}
 /* Edit routine */
@@ -6498,6 +6503,8 @@ async function fotosCargar(){
       if (n){ try{ render.keep=true; render(); if (LAYERS.length) refreshTop(); }catch(e){} }
     }
   }
+  // 2.0 · Batería 5: las que IndexedDB no tiene se buscan en los archivos de la app instalada
+  if (FOTOS_PEND.size){ try{ if (await almFotosRecuperar()){ render.keep=true; render(); if (LAYERS.length) refreshTop(); } }catch(e){} }
   fotosMarcarListas();
   fotosSync();
 }
@@ -6524,7 +6531,8 @@ async function fotosSync(){
   }catch(e){} finally{ FOTOS_SYNC=false; }
 }
 // Datos para la memoria del navegador: las fotos confirmadas van como «idb»
-function datosJSON(){ return JSON.stringify(S,function(k,v){ return k==='foto' && typeof v==='string' && (v===FOTO_CARGANDO || (fotoReal(v) && FOTOS_OK.has(fotoKey(this)))) ? 'idb' : v; }); }
+function fotoRep(k,v){ return k==='foto' && typeof v==='string' && (v===FOTO_CARGANDO || (fotoReal(v) && FOTOS_OK.has(fotoKey(this)))) ? 'idb' : v; }
+function datosJSON(){ return JSON.stringify(S,fotoRep); }
 // Datos completos para las copias: con las fotos dentro (las que no se pudieron leer quedan como «idb»)
 function datosCompletosJSON(){ return JSON.stringify(S,(k,v)=>k==='foto' && v===FOTO_CARGANDO ? 'idb' : v); }
 window.datosCompletosJSON=datosCompletosJSON; window.fotosListo=fotosListo;
@@ -6588,10 +6596,156 @@ function almTextos(D,gen){ const P=almPartir(D), T={}, ind={ver:ALM_VER, gen:gen
 function almLeerTextos(T,ind){ if (!ind||!ind.f) throw new Error('sin índice'); const P={};
   for (const f of Object.keys(ind.f)){ const t=T[f]; if (typeof t!=='string') throw new Error('falta '+f); if (almSuma(t)!==ind.f[f]) throw new Error('huella distinta en '+f); P[f]=JSON.parse(t); }
   return almUnir(P); }
+/* ---------- Batería 5 (entrega 1) · el motor del guardado en archivos ----------
+   Cómo no se pierde nada aunque se corte a mitad (luz, batería, el sistema cierra la app):
+   - cada archivo tiene dos casillas (.a y .b): lo nuevo se escribe en la casilla que NO usa el último índice bueno, se vuelve
+     a leer y se comprueba su huella; la casilla buena nunca se toca;
+   - el índice también tiene dos casillas (indice.a / indice.b), con su número de generación y su propia huella; se escribe el
+     último y al leer se usa el más nuevo que esté sano (si el último quedó a medias, el anterior sigue entero);
+   - los guardados van de uno en uno (cola), nunca dos a la vez;
+   - localStorage se sigue escribiendo como siempre: los archivos son una capa más (regla de oro de Eddy).
+   Fondo: native.js pone window.PFArchivos (archivos de la app en el teléfono); en la web, IndexedDB; en las pruebas, memoria. */
+const ALM={b:undefined, ind:null, islot:null, cola:Promise.resolve(), t:null, dv:-1, txt:{}, diag:[], fallos:0, migrado:false, listo:false, prog:false,
+  lsOk:true, lsJ:null, lsBoot:null, lsVacio:false, lsDanado:false, fl:null};
+function almDiag(x){ try{ ALM.diag.push(new Date().toISOString().slice(0,19)+' '+x); if (ALM.diag.length>30) ALM.diag.shift(); }catch(e){} }
+function almIDB(){ let dbp=null; const db=()=>dbp||(dbp=new Promise((ok,ko)=>{ const r=indexedDB.open('pandaria-fit',1); r.onupgradeneeded=()=>{ try{ r.result.createObjectStore('archivos'); }catch(e){} }; r.onsuccess=()=>ok(r.result); r.onerror=()=>ko(r.error||new Error('idb')); r.onblocked=()=>ko(new Error('idb bloqueada')); }).catch(e=>{ dbp=null; throw e; }));
+  const tx=(modo,fn)=>db().then(d=>new Promise((ok,ko)=>{ const t=d.transaction('archivos',modo), st=t.objectStore('archivos'); let out; const q=fn(st); if (q) q.onsuccess=()=>{ out=q.result; }; t.oncomplete=()=>ok(out); t.onerror=t.onabort=()=>ko(t.error||new Error('idb')); }));
+  return {tipo:'web', leer:n=>tx('readonly',st=>st.get(n)).then(v=>typeof v==='string'?v:null).catch(()=>null), escribir:(n,t)=>tx('readwrite',st=>st.put(String(t),n)).then(()=>{}), borrar:n=>tx('readwrite',st=>st.delete(n)).then(()=>{})}; }
+function almFondo(){ if (ALM.b!==undefined) return ALM.b;
+  try{ if (window.__almMem) ALM.b=window.__almMem;                                   // pruebas
+    else if (window.PFArchivos && window.PFArchivos.ok) ALM.b=window.PFArchivos;       // iPhone y Android (native.js)
+    else if (window.indexedDB && !window.__pfSinArchivos) ALM.b=almIDB();             // web
+    else ALM.b=null; }catch(e){ ALM.b=null; }
+  return ALM.b; }
+// El índice escrito lleva su huella al final: «<json>\n<huella>»
+const almIndTxt=ind=>{ const j=JSON.stringify(ind); return j+'\n'+almSuma(j); };
+function almIndLeer(t){ if (typeof t!=='string') return null; const i=t.lastIndexOf('\n'); if (i<0) return null; const j=t.slice(0,i); if (almSuma(j)!==t.slice(i+1)) return null; try{ const o=JSON.parse(j); return o&&o.f&&typeof o.f==='object'&&typeof o.gen==='number'?o:null; }catch(e){ return null; } }
+async function almEscribirSeguro(B,n,t){ await B.escribir(n,t); const v=await B.leer(n); if (v!==t) throw new Error('no se pudo comprobar '+n); }
+// Escribe los archivos que cambiaron (cada uno en la casilla que no usa el último índice bueno) y después el índice (también en
+// la otra casilla). Si algo falla, lanza el error y el último índice bueno, con todos sus archivos, sigue intacto.
+// ALM.txt guarda el texto de cada archivo DEL ÚLTIMO ÍNDICE BUENO (solo se actualiza cuando el índice nuevo quedó escrito): si
+// un guardado se corta a medias, lo escrito en la otra casilla no cuenta y el siguiente lo vuelve a escribir.
+async function almEscribir(T,extra){ const B=almFondo(); if (!B) throw new Error('sin almacén');
+  const prev=ALM.ind||{gen:0,f:{}}, nuevo=Object.assign({ver:ALM_VER, gen:(+prev.gen||0)+1, t:Date.now(), f:{}}, extra||{}), txt={};
+  for (const n of Object.keys(T).sort()){ const p=prev.f[n];
+    if (p && ALM.txt[n]===T[n]){ nuevo.f[n]=p; txt[n]=T[n]; continue; }   // mismo texto que el del último índice bueno: ni se calcula la huella
+    const s=almSuma(T[n]); if (p && p.s===s){ nuevo.f[n]=p; txt[n]=T[n]; continue; }
+    const k=p&&p.k==='a'?'b':'a'; await almEscribirSeguro(B,'datos/'+n+'.'+k,T[n]); nuevo.f[n]={k,s}; txt[n]=T[n]; }
+  const is=ALM.islot==='a'?'b':'a'; await almEscribirSeguro(B,'datos/indice.'+is,almIndTxt(nuevo));
+  ALM.ind=nuevo; ALM.islot=is; ALM.txt=txt; return nuevo; }
+// Lee el índice más nuevo que esté sano y sus archivos; si un archivo no cuadra, prueba con el índice anterior. Nunca lanza.
+async function almLeer(Bx){ const B=Bx||almFondo(); if (!B) return null;
+  const I=[]; for (const k of ['a','b']){ let t=null; try{ t=await B.leer('datos/indice.'+k); }catch(e){} const o=almIndLeer(t); if (o) I.push({o,k}); }
+  I.sort((x,y)=>y.o.gen-x.o.gen);
+  for (const {o,k} of I){ try{ const T={}, ind={f:{}};
+      for (const n of Object.keys(o.f)){ const e=o.f[n]; if (!e||(e.k!=='a'&&e.k!=='b')) throw new Error('índice raro'); T[n]=await B.leer('datos/'+n+'.'+e.k); ind.f[n]=e.s; }
+      const D=almLeerTextos(T,ind); return {D, ind:o, islot:k, T}; }catch(e){ almDiag('índice '+k+' gen '+o.gen+' no sirve: '+(e&&e.message)); } }
+  return null; }
+window.PF_almLeer=()=>almLeer().catch(()=>null);
+// Textos de los archivos desde los datos en memoria (con las fotos como «idb», igual que localStorage)
+// (almPartir no toca S: copia lo de arriba y reparte referencias; el texto de cada parte sale igual que el de JSON.parse(datosJSON()))
+function almTextosS(){ const P=almPartir(S), T={}; Object.keys(P).forEach(f=>{ T[f]=JSON.stringify(P[f],fotoRep); }); return T; }
+// Lo que va en el índice sobre localStorage: si quedó al día y, si no, la huella de lo que sí tiene (para saber al abrir si
+// lo que hay en localStorage es exactamente lo viejo, o si después se pudo escribir algo más nuevo)
+function almExtraLS(){ return ALM.lsOk!==false ? {lsOk:true} : {lsOk:false, lsSuma:almSuma(ALM.lsJ==null?'':ALM.lsJ)}; }
+// Guardado a archivos: en cola (de uno en uno). Se pide tras cada guardado normal y se hace cuando la app está quieta
+// (4 s sin cambios); al salir de la app o bloquear el teléfono, al momento. Si nada cambió desde la última vez, no escribe.
+function almPedir(ya){ if (!ALM.migrado || !almFondo()) return; clearTimeout(ALM.t);
+  const hacer=()=>{ ALM.cola=ALM.cola.then(async()=>{ if (!ALM.migrado) return; const dv=PF_DV, ex=almExtraLS();
+      if (dv===ALM.dv && ex.lsOk===(ALM.ind&&ALM.ind.lsOk!==false)) return;
+      try{ await almEscribir(almTextosS(),ex); ALM.dv=dv; ALM.fallos=0; almAvisoQuitar(); }
+      catch(e){ ALM.fallos++; almDiag('guardar: '+(e&&e.message)); if (ALM.fallos<3) ALM.t=setTimeout(()=>almPedir(true), ALM.fallos===1?5000:30000); else almAvisoFallo(); }
+      try{ await almFotos(); }catch(e){} }); return ALM.cola; };
+  if (ya) return hacer(); ALM.t=setTimeout(()=>{ if (window.requestIdleCallback) requestIdleCallback(hacer,{timeout:3000}); else hacer(); },4000); }
+// Tras el primer intento y 2 reintentos fallidos: aviso fijo (nunca se borra nada para hacer sitio; los datos siguen en memoria
+// y en localStorage). Se quita solo en cuanto un guardado sale bien.
+function almAvisoFallo(){ try{ if (document.getElementById('almAviso')) return; const d=document.createElement('div'); d.id='almAviso'; d.className='almaviso'; d.setAttribute('role','alert');
+  d.innerHTML=`<b>${tx('No pude guardar lo último en los archivos.','I could not save the latest changes to the files.',{pt:'Não consegui salvar o último nos arquivos.'})}</b> ${tx('No cierres la app y libera espacio; tus datos siguen aquí.','Do not close the app and free up some space; your data is still here.',{pt:'Não feche o app e libere espaço; seus dados continuam aqui.'})} <button class="link" data-a="exportData">${tx('Exportar una copia','Export a copy',{pt:'Exportar uma cópia'})}</button>`;
+  document.body.appendChild(d); }catch(e){} }
+function almAvisoQuitar(){ try{ const d=document.getElementById('almAviso'); if (d) d.remove(); }catch(e){} }
+/* Fotos (solo en la app instalada): además de IndexedDB, cada foto confirmada se copia a «fotos/<clave>.foto» (comprobada al
+   leerla de vuelta) y su huella queda en «fotos/lista.json». En la 2.0 IndexedDB no se vacía: los archivos son una copia más,
+   que sirve para recuperar una foto que IndexedDB ya no tenga. Las fotos que el usuario quita se borran también de aquí. */
+const almFotoN=k=>'fotos/'+String(k).replace(/[^\w-]/g,'_')+'.foto';
+const almFotosSi=()=>{ const B=almFondo(); return !!(B && B.tipo!=='web'); };
+async function almFotosLista(B){ if (ALM.fl) return ALM.fl; let o={}; try{ const t=await B.leer('fotos/lista.json'); const j=t?JSON.parse(t):null; if (j&&typeof j==='object') o=j; }catch(e){} return (ALM.fl=o); }
+async function almFotos(){ if (!almFotosSi() || !ALM.migrado || !S || !S.measures) return; const B=almFondo(), L=await almFotosLista(B); let cambio=false;
+  for (const m of S.measures){ const k=m&&fotoKey(m); if (!k || !fotoReal(m.foto) || !FOTOS_OK.has(k)) continue; const su=almSuma(m.foto); if (L[k]===su) continue;
+    try{ await almEscribirSeguro(B,almFotoN(k),m.foto); L[k]=su; cambio=true; }catch(e){ almDiag('foto: '+(e&&e.message)); break; } }
+  if (FOTOS_LISTAS && !FOTOS_PEND.size){ const usadas=new Set(S.measures.filter(m=>m&&m.foto).map(fotoKey));
+    for (const k of Object.keys(L)) if (!usadas.has(k)){ try{ await B.borrar(almFotoN(k)); delete L[k]; cambio=true; }catch(e){} } }
+  if (cambio){ try{ await almEscribirSeguro(B,'fotos/lista.json',JSON.stringify(L)); }catch(e){ ALM.fl=null; } } }
+// Fotos que IndexedDB no tiene (se perdió o se borró): se buscan en los archivos. Devuelve cuántas se recuperaron.
+async function almFotosRecuperar(){ if (!almFotosSi() || !S || !S.measures) return 0; const B=almFondo(); let n=0;
+  for (const m of S.measures){ if (!m || m.foto!==FOTO_CARGANDO) continue; const k=fotoKey(m); let d=null; try{ d=await B.leer(almFotoN(k)); }catch(e){}
+    if (fotoReal(d)){ m.foto=d; FOTOS_PEND.delete(k); n++; } }
+  if (n) almDiag(n+' fotos recuperadas de los archivos'); return n; }
+// Borra todos los archivos de datos (para «Borrar todos los datos»): las dos casillas de cada archivo de los dos índices, los
+// índices, las fotos y la copia de rescate. Espera a que termine lo que estuviera en la cola; lo siguiente empieza de cero.
+function almBorrarTodo(){ const B=almFondo(); if (!B) return Promise.resolve(); ALM.migrado=false; clearTimeout(ALM.t);
+  ALM.cola=ALM.cola.catch(()=>{}).then(async()=>{ ALM.migrado=false; const N=new Set(['datos/rescate-1.15.json','fotos/lista.json']);
+    for (const k of ['a','b']){ let o=null; try{ o=almIndLeer(await B.leer('datos/indice.'+k)); }catch(e){} if (o) Object.keys(o.f).forEach(n=>{ N.add('datos/'+n+'.a'); N.add('datos/'+n+'.b'); }); }
+    if (almFotosSi()){ ALM.fl=null; const L=await almFotosLista(B); Object.keys(L).forEach(k=>N.add(almFotoN(k))); }
+    // los índices primero: aunque algo de lo demás no se pudiera borrar, ya no se usa nunca
+    for (const n of ['datos/indice.a','datos/indice.b',...N]){ try{ await B.borrar(n); }catch(e){} }
+    ALM.ind=null; ALM.islot=null; ALM.txt={}; ALM.fl=null; ALM.dv=-1; ALM.migrado=false; ALM.listo=false; almDiag('archivos borrados'); });
+  return ALM.cola; }
+// Datos de los archivos puestos en la app: los mismos arreglos que al abrir (load)
+function almAplicar(D){ S=Object.assign(DEF(), D); try{ sanearDatos(S); }catch(e){} S.settings=Object.assign(DEF().settings, S.settings||{}); loadExercises(S.customEx); try{ animRedo(); }catch(e){} fotosPrep(); fotosCargar(); try{ regMarcar(); }catch(e){} PF_DV++; }
+function almPonerLS(){ try{ const j=datosJSON(); localStorage.setItem(KEY,j); PF_GUARDADO=j; ALM.lsJ=j; ALM.lsOk=true; }catch(e){ ALM.lsOk=false; } }
+// Al abrir, después de la primera pantalla y sin bloquear (en la cola, como los guardados):
+// - si hay archivos sanos: se usan si localStorage se quedó atrás (lleno) o llegó vacío (borrado por el sistema);
+// - si no hay (o la mudanza anterior no terminó): la mudanza, con copia de rescate, escritura, relectura y comparación.
+function almArrancar(){ const B=almFondo(); if (!B || ALM.listo) return Promise.resolve(); ALM.listo=true;
+  ALM.cola=ALM.cola.catch(()=>{}).then(()=>almArrancar0(B)); return ALM.cola; }
+async function almArrancar0(B){
+  // web: se pide almacenamiento persistente, para que el navegador no borre los datos cuando le falte espacio
+  if (B.tipo==='web'){ try{ const p=navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); if (p&&p.catch) p.catch(()=>{}); }catch(e){} }
+  try{
+    const r=await almLeer();
+    if (r && r.ind.mig!=='probando'){ ALM.ind=r.ind; ALM.islot=r.islot; ALM.txt=Object.assign({},r.T); ALM.migrado=true; ALM.dv=-1;
+      const llenos=r.D&&(((r.D.sessions||[]).length)||(r.D.settings&&r.D.settings.onboarded));
+      const atras=r.ind.lsOk===false && r.ind.lsSuma===almSuma(ALM.lsBoot==null?'':ALM.lsBoot);
+      // (vacío o dañado: la app arrancó sin datos, con la bienvenida; el texto dañado ya quedó aparte en «-rescate»)
+      const sinDatos=(ALM.lsVacio||ALM.lsDanado) && !(S.sessions||[]).length;
+      if (llenos && (sinDatos || atras)){
+        almDiag((sinDatos?(ALM.lsDanado?'localStorage dañado':'localStorage llegó vacío'):'localStorage se había quedado atrás')+': se usan los archivos (gen '+r.ind.gen+')');
+        if (sinDatos){ while (LAYERS.length) LAYERS.pop(); try{ renderLayers(); }catch(e){} }
+        almAplicar(r.D); almPonerLS(); ALM.dv=PF_DV; render(); }
+      else ALM.dv=-1;
+      try{ await almFotos(); }catch(e){}
+      return; }
+    if (!S || !S.settings || !S.settings.onboarded){ ALM.listo=false; return; }   // sin datos todavía: se muda al terminar la bienvenida
+    if (r) almDiag('la mudanza anterior no terminó: se repite');
+    ALM.ind=null; ALM.islot=null; ALM.txt={};
+    // es invisible (decisión de Eddy, 22 dic): solo si tarda más de 1 s sale el panda con «Ordenando tus datos…», sin tapar nada
+    clearTimeout(ALM.tOrd); ALM.tOrd=setTimeout(almOrdenando,1000);
+    // 1 · copia de rescate completa (con fotos), comprobada
+    try{ await fotosListo(); }catch(e){}
+    await almEscribirSeguro(B,'datos/rescate-1.15.json',datosCompletosJSON());
+    // 2 · los archivos, con lo que hay ahora mismo en memoria, marcados «probando» (y una foto exacta para comparar)
+    const dv=PF_DV, T=almTextosS(), D0=JSON.parse(datosJSON());
+    await almEscribir(T,Object.assign({mig:'probando'},almExtraLS()));
+    // 3 · se vuelven a leer desde el almacén y se comparan dato por dato con lo que había en memoria
+    ALM.txt={}; const L=await almLeer();
+    if (!L || L.ind.gen!==ALM.ind.gen || !almIgual(L.D,D0)) throw new Error('los archivos leídos no son idénticos');
+    // 4 · todo cuadra: el índice pasa a activo
+    ALM.txt=Object.assign({},L.T); await almEscribir(T,almExtraLS());
+    ALM.migrado=true; ALM.dv=dv; almDiag('mudanza correcta: '+Object.keys(L.ind.f).length+' archivos');
+    try{ await almFotos(); }catch(e){}
+    if (PF_DV!==dv) almPedir();
+  }catch(e){ almDiag('mudanza no hecha: '+(e&&e.message)); ALM.migrado=false;   // (ALM.listo se queda: se reintenta en la próxima apertura)
+    // lo escrito a medias no se usa nunca: se borran los índices (la próxima apertura lo vuelve a intentar desde cero)
+    for (const k of ['a','b']){ try{ await B.borrar('datos/indice.'+k); }catch(_){} } ALM.ind=null; ALM.islot=null; ALM.txt={}; }
+  finally{ clearTimeout(ALM.tOrd); try{ const o=document.getElementById('almOrdena'); if (o) o.remove(); }catch(e){} } }
+function almOrdenando(){ try{ if (document.getElementById('almOrdena')) return; const d=document.createElement('div'); d.id='almOrdena'; d.className='almordena'; d.setAttribute('role','status');
+  d.innerHTML=`<img src="img/iconos/basico.webp" alt="" width="26" height="26" onerror="this.remove()"><span>${tx('Ordenando tus datos…','Organizing your data…',{pt:'Organizando seus dados…'})}</span>`;
+  document.body.appendChild(d); }catch(e){} }
+window.PF_almacen=()=>({fondo:ALM.b?(ALM.b.tipo||'?'):'ninguno', migrado:ALM.migrado, gen:ALM.ind&&ALM.ind.gen, archivos:ALM.ind?Object.keys(ALM.ind.f).length:0, lsOk:ALM.lsOk, fallos:ALM.fallos, diag:ALM.diag.slice()});
 function load(){
   let migrated=false;
-  try { const raw=localStorage.getItem(KEY); if (raw){ const d=JSON.parse(raw); migrated=migrateData(d, raw); S=Object.assign(DEF(), d); } else { S=DEF(); unidadesIniciales(); idiomaInicial(); } }
-  catch(e){ S = DEF();
+  try { const raw=window.__almRaw||localStorage.getItem(KEY); window.__almRaw=null; ALM.lsBoot=raw; ALM.lsJ=raw; if (raw){ const d=JSON.parse(raw); migrated=migrateData(d, raw); S=Object.assign(DEF(), d); } else { S=DEF(); unidadesIniciales(); idiomaInicial(); } }
+  catch(e){ S = DEF(); ALM.lsDanado=true;
     // 1.13 (auditoría): datos guardados que no se pueden leer (p. ej. cortados): se guarda el texto original aparte antes de que
     // el primer guardado lo pise, y se avisa. En la app instalada, native.js intenta antes recuperar la copia interna.
     try{ const raw=localStorage.getItem(KEY); if (raw){ window.PF_DANADO=true; if (!localStorage.getItem(KEY+'-rescate')){ localStorage.setItem(KEY+'-rescate', raw); localStorage.setItem(KEY+'-rescate-fecha', String(Date.now())); } } }catch(_){}
@@ -6602,20 +6756,36 @@ function load(){
   loadExercises(S.customEx);
   try{ animRedo(); }catch(e){}
   fotosPrep(); fotosCargar();
+  try{ regMarcar(); }catch(e){}   // 1.15.1: lo que ya estaba queda sin tReg («no consta»)
   if (migrated) save(true);
 }
+// 1.15.1 (traído a la 2.0 en la Batería 5) · base para el cierre de la Temporada 1 (25 ene): cada dato nuevo guarda cuándo se
+// registró de verdad (tReg) y la app recuerda el momento más reciente que vio (tVisto), para notar si la hora del teléfono vuelve
+// atrás (lo nuevo se marca entonces con ese momento). Lo que ya estaba al abrir (o al importar una copia) no se toca: sin tReg
+// quiere decir «no consta». No cambia nada de lo que se ve; el cierre se enciende el 25 ene.
+let REG_S=null, REG_VIEJOS=new WeakSet();
+function regRecorrer(fn){ const ok=x=>x&&typeof x==='object'&&!Array.isArray(x), v=x=>{ if (ok(x)) fn(x); };
+  (S.sessions||[]).forEach(v); (S.measures||[]).forEach(v);
+  const n=S.nutri; if (ok(n)){ [n.diario,n.waterLog].forEach(o=>{ if (ok(o)) Object.keys(o).forEach(k=>{ if (Array.isArray(o[k])) o[k].forEach(v); }); }); if (ok(n.fast)&&Array.isArray(n.fast.history)) n.fast.history.forEach(v); } }
+// (2.0: tVisto se adelanta como mucho una vez por minuto, para que un guardado sin cambios siga sin reescribir nada; tReg lleva la
+// hora exacta, o tVisto si el reloj del teléfono va por detrás de lo ya visto)
+function regMarcar(){ if (!S||!S.settings) return; const st=S.settings, ahora=Date.now();
+  if (!(+st.tVisto) || ahora>(+st.tVisto)+60000) st.tVisto=Math.max(+st.tVisto||0,ahora); if (!st.regDesde) st.regDesde=ahora;
+  if (REG_S!==S){ REG_S=S; REG_VIEJOS=new WeakSet(); regRecorrer(x=>REG_VIEJOS.add(x)); return; }   // datos recién abiertos o importados
+  const t=Math.max(+st.tVisto||0,ahora); regRecorrer(x=>{ if (!('tReg' in x) && !REG_VIEJOS.has(x)){ x.tReg=t; REG_VIEJOS.add(x); } }); }
 let saveT=null, saveT0=0, PF_GUARDADO=null, PF_ANIM_HASTA=0;
 let PF_DV=0;
 // 2.0 (fluidez): las pantallas, ventanas y pestañas avisan de que se están moviendo; el guardado espera a que terminen
 // (como mucho 1 s desde el primer cambio sin guardar). Al salir de la app o bloquear el teléfono se guarda al momento.
 function pfAnimando(ms){ PF_ANIM_HASTA=Math.max(PF_ANIM_HASTA, Date.now()+(ms||450)); }
 // Si los datos quedaron exactamente como lo último que se escribió, no se vuelve a escribir (solo save() y liberarEspacio escriben KEY)
-function guardarYa(){ fotosPrep(); try{ const j=datosJSON(); if (j!==PF_GUARDADO){ localStorage.setItem(KEY, j); PF_GUARDADO=j; } }catch(e){ PF_GUARDADO=null; liberarEspacio(); } fotosSync(); }
+function guardarYa(ya){ fotosPrep(); try{ regMarcar(); }catch(e){} try{ const j=datosJSON(); if (j!==PF_GUARDADO){ localStorage.setItem(KEY, j); PF_GUARDADO=j; } ALM.lsJ=j; ALM.lsOk=true; }catch(e){ PF_GUARDADO=null; ALM.lsOk=false; liberarEspacio(); } fotosSync();
+  try{ almPedir(ya); if (!ALM.migrado && !ALM.listo && !ALM.prog && S&&S.settings&&S.settings.onboarded){ ALM.prog=true; setTimeout(()=>{ ALM.prog=false; almArrancar(); },3000); } }catch(e){} }   // Batería 5: y a los archivos (cuando la app está quieta; al salir, al momento)
 function save(now){
   PF_DV++;   // 2.0 (fluidez): cuenta los cambios de datos (lo que se calcula una vez mientras no cambien, como los retos del panda)
   clearTimeout(saveT);
   try{ MP_MEMO=null; }catch(e){}   // 22 dic (ronda 35): cualquier cambio de datos recalcula Mi PandarIA (antes la memoria no veía cambios en días pasados, la duración de un entreno ni un ayuno editado)
-  if (now){ saveT0=0; guardarYa(); }
+  if (now){ saveT0=0; guardarYa(true); }
   else {
     if (!saveT0) saveT0=Date.now();
     const plan=()=>{ const t=Date.now(), falta=PF_ANIM_HASTA-t, llevo=t-saveT0;
@@ -6628,7 +6798,10 @@ function save(now){
 // Si la memoria se llena, primero se borra la copia de antes de actualizar y luego las fotos más antiguas
 // (nunca la primera), hasta que los datos se puedan guardar. Los entrenos no se pierden.
 function liberarEspacio(){
-  const intenta=()=>{ try{ const j=datosJSON(); localStorage.setItem(KEY, j); PF_GUARDADO=j; return true; }catch(e){ return false; } };
+  const intenta=()=>{ try{ const j=datosJSON(); localStorage.setItem(KEY, j); PF_GUARDADO=j; ALM.lsJ=j; ALM.lsOk=true; return true; }catch(e){ return false; } };
+  // 2.0 · Batería 5: con el guardado en archivos funcionando, ya no se borra nada para hacer sitio (ni copias ni fotos): lo
+  // último queda en los archivos y, al abrir, la app lo toma de ahí. Se avisa una vez por sesión.
+  if (ALM.migrado){ almPedir(true); if (!liberarEspacio.avisado){ liberarEspacio.avisado=1; toast(tx('Memoria del navegador llena: tus datos se guardan en los archivos de la app.','Browser storage is full: your data is saved in the app files.',{pt:'Memória do navegador cheia: seus dados ficam salvos nos arquivos do app.'})); } return; }
   try{ Object.keys(localStorage).filter(k=>/^pandaria-fit-antes-v/.test(k)||k.startsWith(KEY+'-rescate')).forEach(k=>localStorage.removeItem(k)); }catch(e){}   // 1.13: también la copia de rescate, antes que las fotos
   if (intenta()) return toast(tx('Memoria casi llena: se borró la copia de antes de actualizar.','Memory almost full: the pre-update copy was deleted.'));
   let n=0; const ph=()=>S.measures.filter(x=>x.foto).sort((a,b)=>a.date-b.date);
@@ -7461,6 +7634,7 @@ A.wipeData=()=>confirmBox({title:'¿Borrar todo?',text:'Se eliminarán rutinas, 
   try{ Object.keys(localStorage).filter(k=>/^pandaria-fit-antes-v/.test(k)||k.startsWith(KEY+'-rescate')).forEach(k=>localStorage.removeItem(k)); }catch(e){}
   try{ fotosAbrir().then(db=>{ if (db) fotosTx(db,'readwrite',st=>st.clear()); }); }catch(e){}
   try{ if (typeof window.PF_borrarCopias==='function') window.PF_borrarCopias(); }catch(e){}
+  try{ almBorrarTodo(); }catch(e){}   // Batería 5: también los archivos de datos (y sus fotos)
   window.PF_PREMIG=null; applyTheme(); try{ applyA11y(); if (typeof applyLang==='function') applyLang(); }catch(e){}
   save(true); while (LAYERS.length) closeLayer(); render(); toast(tx('Datos borrados','Data deleted',{pt:'Dados apagados'})); setTimeout(()=>openLayer('onboard',{step:0,level:'principiante',preset:null}),300); }});
 A.openEquip=()=>openLayer('equip');
@@ -7497,6 +7671,13 @@ function usoDatosHtml(){ const u=usoDatos(), mb=v=>(Math.round(v/1024/1024*100)/
   // 1.10: solo aparece si de verdad hace falta (más del 60 % usado); con un uso normal caben muchos años de datos
   if (u.pct<60) return '';
   return `<div class="srow" style="cursor:default"><span class="si">${I('chart',20)}</span><span class="grow"><span class="b">${tx('Espacio usado','Storage used')}</span><span class="xs mut" style="display:block">${tx(`${mb(u.c)} MB de unos 5 MB · las fotos van aparte`,`${mb(u.c)} MB of about 5 MB · photos are stored separately`,{pt:`${mb(u.c)} MB de uns 5 MB · as fotos ficam à parte`})}</span></span><span class="b" style="color:${u.pct>=70?'var(--bad)':'var(--mut)'}">${String(u.pct).replace('.',EN_LANG()?'.':',')} %</span></div>`; }
+// 2.0 · Batería 5: estado del guardado en archivos, para saber que tus datos están también en los archivos de la app
+function almEstadoHtml(){ if (!almFondo()) return ''; const n=ALM.ind?Object.keys(ALM.ind.f).length:0;
+  const t=ALM.fallos>=3?tx('No pude guardar lo último en los archivos; lo intento otra vez al guardar. Tus datos siguen en la app.','I could not save the latest changes to the files; I will try again on the next save. Your data is still in the app.',{pt:'Não consegui salvar o último nos arquivos; tento de novo ao salvar. Seus dados continuam no app.'})
+    :ALM.migrado?tx(`Activo: tus datos también están en ${n} archivos de la app, comprobados.`,`On: your data is also in ${n} app files, checked.`,{pt:`Ativo: seus dados também estão em ${n} arquivos do app, conferidos.`})
+    :ALM.listo?tx('Se prepara la próxima vez que abras la app. Tus datos siguen guardados como siempre.','It will be set up the next time you open the app. Your data is still saved as always.',{pt:'Será preparado na próxima vez que você abrir o app. Seus dados continuam salvos como sempre.'})
+    :tx('Preparando…','Getting ready…',{pt:'Preparando…'});
+  return `<div class="srow" style="cursor:default"><span class="si">${I(ALM.fallos>=3?'alert':'check',20)}</span><span class="grow"><span class="b">${tx('Guardado en archivos','Saved to files',{pt:'Salvo em arquivos'})}</span><span class="xs mut" style="display:block;white-space:normal;line-height:1.4">${t}</span></span></div>`; }
 // 2.0 (fluidez): la primera vez que se da formato a números y fechas el teléfono carga sus tablas de idioma (unos 70 ms);
 // se hace en un hueco libre después de abrir, y no al tocar la primera pestaña
 function pfCalentar(){ const go=()=>{ try{ numFmt(); fmtNum(1234.5); (12.5).toLocaleString(NLOC(),{maximumFractionDigits:1});
@@ -7509,6 +7690,17 @@ function edadAvanza(){ try{ const P=S.profile, G=S.settings; if (!P||!P.age||!G)
   if (!G.edadDesde||G.edadVal!==+P.age){ G.edadDesde=now; G.edadVal=+P.age; return; }
   const y=Math.floor((now-G.edadDesde)/D); if (y>=1 && y<5){ P.age=+P.age+y; G.edadVal=P.age; G.edadDesde+=y*D; save(); } }catch(e){} }
 function boot(){
+  // Batería 5: si localStorage llega vacío (el navegador lo borró) pero hay archivos de datos sanos, se recuperan antes de mostrar
+  // nada (si no, la app arrancaría vacía, con la bienvenida). En la app instalada lo hace native.js antes de arrancar.
+  if (!boot._alm){ boot._alm=1; let vacio=false; try{ vacio=!localStorage.getItem(KEY); }catch(e){} ALM.lsVacio=vacio;
+    if (vacio && !window.PFArchivos && almFondo()){ const sigue=()=>{ try{ boot(); }catch(e){ console.error(e); } };
+      let fuera=false; const corte=setTimeout(()=>{ fuera=true; sigue(); },4000);   // si el almacén no contesta, se abre igual (almArrancar lo recupera luego)
+      almLeer().then(r=>{ clearTimeout(corte); if (fuera) return;
+        if (r&&r.D&&Array.isArray(r.D.sessions)&&r.D.settings&&r.D.settings.onboarded){ const raw=JSON.stringify(r.D); almDiag('recuperado de los archivos al abrir (gen '+r.ind.gen+')');
+          try{ localStorage.setItem(KEY,raw); }catch(e){ window.__almRaw=raw; } ALM.lsVacio=false; }
+        sigue(); }).catch(()=>{ clearTimeout(corte); if (!fuera) sigue(); });
+      return; } }
+  if (boot._hecho) return; boot._hecho=1;
   load(); edadAvanza();
   if (window.PF_DANADO) setTimeout(()=>{ if (!window.PF_DANADO) return; confirmBox({title:tx('No se pudieron leer tus datos','Your data could not be read',{pt:'Não foi possível ler seus dados'}),
     text:esc(tx('Los datos guardados en este teléfono estaban dañados y la app no pudo abrirlos. Guardamos una copia aparte, sin tocarla, para no perderlos. Si tienes una copia de seguridad (Google Drive o un archivo), recupérala en Ajustes › Tu cuenta y tus datos.','The data saved on this phone was damaged and the app could not open it. We kept a separate copy, untouched, so it is not lost. If you have a backup (Google Drive or a file), restore it in Settings › Your account and your data.',{pt:'Os dados salvos neste telefone estavam danificados e o app não conseguiu abri-los. Guardamos uma cópia separada, sem mexer, para não perdê-los. Se você tem um backup (Google Drive ou um arquivo), recupere-o em Ajustes › Sua conta e seus dados.'})),
@@ -7522,6 +7714,7 @@ function boot(){
   try{ compactarDatos(); }catch(e){}
   render(); PF_PERF.boot=Math.round(performance.now()-PF_T0);
   setTimeout(pfCalentar,900);
+  setTimeout(()=>{ try{ almArrancar(); }catch(e){} },2500);   // Batería 5: archivos (comprobar o mudarse), sin bloquear la apertura
   setInterval(tick,250);
   scheduleReminder();
   if (!S.settings.onboarded) setTimeout(()=>openLayer('onboard',{step:0,level:'principiante',preset:null}),300);
@@ -16461,7 +16654,7 @@ function viewAjustes(){
     ${nav('exportCSV','list','Exportar entrenos a Excel (CSV)')}
     ${premigList().length?nav('premigOpen','history','Datos de antes de actualizar'):''}
     ${nav('limpiarPruebas','refresh',tx('Limpiar datos de prueba','Clean up test data'))}
-    ${usoDatosHtml()}
+    ${usoDatosHtml()}${almEstadoHtml()}
     <button class="srow" data-a="wipeData"><span class="si" style="color:var(--bad)">${I('trash',20)}</span><span class="grow b" style="color:var(--bad)">Borrar todos los datos</span></button>
   </div>
   <div class="sec">Acerca de</div><div class="card sm mut" style="line-height:1.5">PandarIA basa sus recomendaciones en guías del American College of Sports Medicine (ACSM) y la National Strength and Conditioning Association (NSCA) para fuerza, la Organización Mundial de la Salud (OMS) para actividad física y la International Society of Sports Nutrition (ISSN) para nutrición. No reemplaza a un profesional de la salud.
