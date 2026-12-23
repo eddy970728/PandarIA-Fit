@@ -20,6 +20,8 @@
       escribir: async (n, t) => { await FS.writeFile({path: n, directory: DIR, encoding: 'utf8', data: String(t), recursive: true}); },
       borrar: async n => { try{ await FS.deleteFile({path: n, directory: DIR}); }catch(e){ const no = /exist|found/i.test(String(e && (e.message || e))); if (!no) throw e; } }
     }; }
+  // 2.0 · Batería 5 (entrega 2): espacio libre del teléfono (bytes), para el aviso de poco espacio
+  { const D = P('Device'); if (D && D.getInfo) window.PF_espacio = async () => { const i = await D.getInfo(); const libre = +(i.realDiskFree || i.diskFree || 0), total = +(i.realDiskTotal || i.diskTotal || 0); return libre > 0 ? {libre, total} : null; }; }
   // 1.4: la misma app corre en iPhone/iPad (Capacitor iOS). Lo exclusivo de Android (servicio del entreno, widgets,
   // canales de notificación, botón atrás) se salta; Health Connect pasa a ser Apple Salud (el mismo plugin usa HealthKit).
   const IOS = !!(C.getPlatform && C.getPlatform() === 'ios');
@@ -94,7 +96,10 @@
     try{ if (typeof window.PF_almLeer === 'function'){ const r = await window.PF_almLeer();
         if (r && r.D && Array.isArray(r.D.routines) && Array.isArray(r.D.sessions)){
           localStorage.setItem(KEY, JSON.stringify(r.D)); sessionStorage.setItem('pf-restored', '1'); location.reload(); return true; } } }catch(e){}
-    for (const path of [BACKUP, BACKUP_PREV, ANTES20]){
+    for (const path of [BACKUP, BACKUP_PREV, 'anterior', ANTES20]){
+      // (2.0 · Batería 5, entrega 2: la copia del día anterior de los archivos va después de la copia interna, que es más nueva)
+      if (path === 'anterior'){ try{ const r = typeof window.PF_almLeerAnterior === 'function' ? await window.PF_almLeerAnterior() : null;
+          if (r && r.D && Array.isArray(r.D.routines) && Array.isArray(r.D.sessions)){ localStorage.setItem(KEY, JSON.stringify(r.D)); sessionStorage.setItem('pf-restored','1'); location.reload(); return true; } }catch(e){} continue; }
       try{
         const r = await FS.readFile({path, directory:'DATA', encoding:'utf8'});
         const d = JSON.parse(r.data);

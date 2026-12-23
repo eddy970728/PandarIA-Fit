@@ -6621,39 +6621,75 @@ function almFondo(){ if (ALM.b!==undefined) return ALM.b;
 const almIndTxt=ind=>{ const j=JSON.stringify(ind); return j+'\n'+almSuma(j); };
 function almIndLeer(t){ if (typeof t!=='string') return null; const i=t.lastIndexOf('\n'); if (i<0) return null; const j=t.slice(0,i); if (almSuma(j)!==t.slice(i+1)) return null; try{ const o=JSON.parse(j); return o&&o.f&&typeof o.f==='object'&&typeof o.gen==='number'?o:null; }catch(e){ return null; } }
 async function almEscribirSeguro(B,n,t){ await B.escribir(n,t); const v=await B.leer(n); if (v!==t) throw new Error('no se pudo comprobar '+n); }
+/* ---------- Batería 5 (entrega 2) · años archivados: comprimidos ----------
+   Los entrenos y la nutrición de los años que terminaron hace más de 12 meses se guardan comprimidos (gzip, en texto base64),
+   solo si el teléfono sabe comprimir y descomprimir (iPhone con iOS 16.4 o más, Android); si no, quedan como siempre. Antes de
+   escribir, lo comprimido se descomprime y se compara con el original: si no da exactamente lo mismo, se guarda sin comprimir.
+   La huella del índice es siempre la del texto sin comprimir, así que al leer se comprueba el contenido de verdad. */
+const almZOK=()=>{ try{ return !ALM.zNo && !window.__almSinZ && typeof CompressionStream==='function' && typeof DecompressionStream==='function' && typeof Response==='function'; }catch(e){ return false; } };
+function almArchivable(n,ahora){ const m=/^(entrenos|nutricion)-(\d{4})\.json$/.exec(n); return !!m && +m[2]<=new Date(ahora||Date.now()).getFullYear()-2; }
+async function almGz(t){ const b=new Uint8Array(await new Response(new Response(t).body.pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  let bin=''; for (let i=0;i<b.length;i+=0x8000) bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(bin); }
+async function almUngz(z){ if (typeof z!=='string') throw new Error('falta el archivo'); const bin=atob(z), b=new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i);
+  return await new Response(new Response(b).body.pipeThrough(new DecompressionStream('gzip'))).text(); }
 // Escribe los archivos que cambiaron (cada uno en la casilla que no usa el último índice bueno) y después el índice (también en
 // la otra casilla). Si algo falla, lanza el error y el último índice bueno, con todos sus archivos, sigue intacto.
 // ALM.txt guarda el texto de cada archivo DEL ÚLTIMO ÍNDICE BUENO (solo se actualiza cuando el índice nuevo quedó escrito): si
 // un guardado se corta a medias, lo escrito en la otra casilla no cuenta y el siguiente lo vuelve a escribir.
 async function almEscribir(T,extra){ const B=almFondo(); if (!B) throw new Error('sin almacén');
   const prev=ALM.ind||{gen:0,f:{}}, nuevo=Object.assign({ver:ALM_VER, gen:(+prev.gen||0)+1, t:Date.now(), f:{}}, extra||{}), txt={};
-  for (const n of Object.keys(T).sort()){ const p=prev.f[n];
-    if (p && ALM.txt[n]===T[n]){ nuevo.f[n]=p; txt[n]=T[n]; continue; }   // mismo texto que el del último índice bueno: ni se calcula la huella
-    const s=almSuma(T[n]); if (p && p.s===s){ nuevo.f[n]=p; txt[n]=T[n]; continue; }
-    const k=p&&p.k==='a'?'b':'a'; await almEscribirSeguro(B,'datos/'+n+'.'+k,T[n]); nuevo.f[n]={k,s}; txt[n]=T[n]; }
+  const zOK=almZOK(), ahora=Date.now();
+  for (const n of Object.keys(T).sort()){ const p=prev.f[n], z=zOK&&almArchivable(n,ahora);
+    if (p && ALM.txt[n]===T[n] && !!p.z===z){ nuevo.f[n]=p; txt[n]=T[n]; continue; }   // mismo texto que el del último índice bueno: ni se calcula la huella
+    const s=almSuma(T[n]); if (p && p.s===s && !!p.z===z){ nuevo.f[n]=p; txt[n]=T[n]; continue; }
+    let dato=T[n], zz=false;
+    if (z){ try{ const c=await almGz(T[n]); if (await almUngz(c)===T[n]){ dato=c; zz=true; } else throw new Error('no da lo mismo'); }
+      catch(e){ ALM.zNo=true; almDiag('no se comprime '+n+': '+(e&&e.message)); } }   // (en esta sesión ya no se intenta más)
+    const k=p&&p.k==='a'?'b':'a'; await almEscribirSeguro(B,'datos/'+n+'.'+k,dato); nuevo.f[n]=zz?{k,s,z:1}:{k,s}; txt[n]=T[n]; }
   const is=ALM.islot==='a'?'b':'a'; await almEscribirSeguro(B,'datos/indice.'+is,almIndTxt(nuevo));
   ALM.ind=nuevo; ALM.islot=is; ALM.txt=txt; return nuevo; }
 // Lee el índice más nuevo que esté sano y sus archivos; si un archivo no cuadra, prueba con el índice anterior. Nunca lanza.
-async function almLeer(Bx){ const B=Bx||almFondo(); if (!B) return null;
-  const I=[]; for (const k of ['a','b']){ let t=null; try{ t=await B.leer('datos/indice.'+k); }catch(e){} const o=almIndLeer(t); if (o) I.push({o,k}); }
+// Si ninguno sirve y se permite (opc.anterior), prueba con la copia del día anterior (carpeta «anterior/»).
+async function almLeer(Bx,opc){ const B=Bx||almFondo(); if (!B) return null; opc=opc||{};
+  const I=[]; let gmax=0; for (const k of ['a','b']){ let t=null; try{ t=await B.leer('datos/indice.'+k); }catch(e){} const o=almIndLeer(t); if (o){ I.push({o,k}); gmax=Math.max(gmax,o.gen); } }
   I.sort((x,y)=>y.o.gen-x.o.gen);
+  const leerParte=async(n,e,ruta)=>{ let t=await B.leer(ruta); if (e.z) t=await almUngz(t); return t; };
   for (const {o,k} of I){ try{ const T={}, ind={f:{}};
-      for (const n of Object.keys(o.f)){ const e=o.f[n]; if (!e||(e.k!=='a'&&e.k!=='b')) throw new Error('índice raro'); T[n]=await B.leer('datos/'+n+'.'+e.k); ind.f[n]=e.s; }
+      for (const n of Object.keys(o.f)){ const e=o.f[n]; if (!e||(e.k!=='a'&&e.k!=='b')) throw new Error('índice raro'); T[n]=await leerParte(n,e,'datos/'+n+'.'+e.k); ind.f[n]=e.s; }
       const D=almLeerTextos(T,ind); return {D, ind:o, islot:k, T}; }catch(e){ almDiag('índice '+k+' gen '+o.gen+' no sirve: '+(e&&e.message)); } }
+  if (opc.anterior!==false){ try{ const o=almIndLeer(await B.leer('anterior/indice')); if (o){ const T={}, ind={f:{}};
+        for (const n of Object.keys(o.f)){ T[n]=await leerParte(n,o.f[n],'anterior/'+n); ind.f[n]=o.f[n].s; }
+        const D=almLeerTextos(T,ind); almDiag('se usa la copia del día anterior ('+o.dia+')'); return {D, ind:o, islot:null, T, anterior:true, gmax:Math.max(gmax,o.gen)}; } }
+    catch(e){ almDiag('la copia del día anterior no sirve: '+(e&&e.message)); } }
   return null; }
-window.PF_almLeer=()=>almLeer().catch(()=>null);
+// native.js: primero los archivos de hoy; la copia del día anterior, solo después de la copia interna (que es más nueva)
+window.PF_almLeer=()=>almLeer(undefined,{anterior:false}).catch(()=>null);
+window.PF_almLeerAnterior=async()=>{ try{ const r=await almLeer(undefined,{anterior:true}); return r&&r.anterior?r:null; }catch(e){ return null; } };
+// Copia del día anterior: la primera vez que se guarda en un día nuevo, antes de escribir nada, lo último guardado (que es el
+// final del día anterior) se copia tal cual a «anterior/», comprobado archivo por archivo, con su índice al final. Si algo falla,
+// se anota y se sigue: es una red más.
+async function almAnterior(){ const B=almFondo(), o=ALM.ind; if (!B||!o||!o.f) return;
+  try{ await B.borrar('anterior/indice');
+    const f={}; for (const n of Object.keys(o.f)){ const e=o.f[n], raw=await B.leer('datos/'+n+'.'+e.k); const t=e.z?await almUngz(raw):raw;
+      if (almSuma(t)!==e.s) throw new Error('lo guardado de '+n+' no cuadra'); await almEscribirSeguro(B,'anterior/'+n,raw); f[n]=e.z?{s:e.s,z:1}:{s:e.s}; }
+    await almEscribirSeguro(B,'anterior/indice',almIndTxt({ver:ALM_VER, gen:o.gen, dia:o.dia||'', t:Date.now(), f})); almDiag('copia del día anterior hecha ('+(o.dia||'?')+')'); }
+  catch(e){ almDiag('copia del día anterior no hecha: '+(e&&e.message)); } }
 // Textos de los archivos desde los datos en memoria (con las fotos como «idb», igual que localStorage)
 // (almPartir no toca S: copia lo de arriba y reparte referencias; el texto de cada parte sale igual que el de JSON.parse(datosJSON()))
-function almTextosS(){ const P=almPartir(S), T={}; Object.keys(P).forEach(f=>{ T[f]=JSON.stringify(P[f],fotoRep); }); return T; }
+function almTextosS(){ const P=almPartir(S), T={}; Object.keys(P).forEach(f=>{ T[f]=JSON.stringify(P[f],fotoRep); });
+  try{ ALM.resumen=almResumen(S); T['resumen.json']=JSON.stringify(ALM.resumen); }catch(e){ almDiag('resumen: '+(e&&e.message)); }   // (al leer se comprueba pero no se usa para los datos)
+  return T; }
 // Lo que va en el índice sobre localStorage: si quedó al día y, si no, la huella de lo que sí tiene (para saber al abrir si
 // lo que hay en localStorage es exactamente lo viejo, o si después se pudo escribir algo más nuevo)
 function almExtraLS(){ return ALM.lsOk!==false ? {lsOk:true} : {lsOk:false, lsSuma:almSuma(ALM.lsJ==null?'':ALM.lsJ)}; }
 // Guardado a archivos: en cola (de uno en uno). Se pide tras cada guardado normal y se hace cuando la app está quieta
 // (4 s sin cambios); al salir de la app o bloquear el teléfono, al momento. Si nada cambió desde la última vez, no escribe.
 function almPedir(ya){ if (!ALM.migrado || !almFondo()) return; clearTimeout(ALM.t);
-  const hacer=()=>{ ALM.cola=ALM.cola.then(async()=>{ if (!ALM.migrado) return; const dv=PF_DV, ex=almExtraLS();
+  const hacer=()=>{ ALM.cola=ALM.cola.then(async()=>{ if (!ALM.migrado) return; const dv=PF_DV, ex=almExtraLS(), hoy=dayKey();
       if (dv===ALM.dv && ex.lsOk===(ALM.ind&&ALM.ind.lsOk!==false)) return;
-      try{ await almEscribir(almTextosS(),ex); ALM.dv=dv; ALM.fallos=0; almAvisoQuitar(); }
+      if (ALM.ind && ALM.ind.dia!==hoy) await almAnterior();   // primer guardado del día: copia de lo de ayer
+      ex.dia=hoy;
+      try{ await almEscribir(almTextosS(),ex); ALM.dv=dv; ALM.fallos=0; almAvisoQuitar(); if (ALM.espDia!==hoy) almEspacio(); }
       catch(e){ ALM.fallos++; almDiag('guardar: '+(e&&e.message)); if (ALM.fallos<3) ALM.t=setTimeout(()=>almPedir(true), ALM.fallos===1?5000:30000); else almAvisoFallo(); }
       try{ await almFotos(); }catch(e){} }); return ALM.cola; };
   if (ya) return hacer(); ALM.t=setTimeout(()=>{ if (window.requestIdleCallback) requestIdleCallback(hacer,{timeout:3000}); else hacer(); },4000); }
@@ -6686,12 +6722,65 @@ function almBorrarTodo(){ const B=almFondo(); if (!B) return Promise.resolve(); 
   ALM.cola=ALM.cola.catch(()=>{}).then(async()=>{ ALM.migrado=false; const N=new Set(['datos/rescate-1.15.json','fotos/lista.json']);
     for (const k of ['a','b']){ let o=null; try{ o=almIndLeer(await B.leer('datos/indice.'+k)); }catch(e){} if (o) Object.keys(o.f).forEach(n=>{ N.add('datos/'+n+'.a'); N.add('datos/'+n+'.b'); }); }
     if (almFotosSi()){ ALM.fl=null; const L=await almFotosLista(B); Object.keys(L).forEach(k=>N.add(almFotoN(k))); }
+    try{ const o=almIndLeer(await B.leer('anterior/indice')); if (o) Object.keys(o.f).forEach(n=>N.add('anterior/'+n)); }catch(e){} N.add('anterior/indice');
+    try{ const L=JSON.parse(await B.leer('antes/lista.json')||'{}'); Object.keys(L).forEach(v=>N.add('antes/'+v+'.json')); }catch(e){} N.add('antes/lista.json');
     // los índices primero: aunque algo de lo demás no se pudiera borrar, ya no se usa nunca
     for (const n of ['datos/indice.a','datos/indice.b',...N]){ try{ await B.borrar(n); }catch(e){} }
     ALM.ind=null; ALM.islot=null; ALM.txt={}; ALM.fl=null; ALM.dv=-1; ALM.migrado=false; ALM.listo=false; almDiag('archivos borrados'); });
   return ALM.cola; }
 // Datos de los archivos puestos en la app: los mismos arreglos que al abrir (load)
 function almAplicar(D){ S=Object.assign(DEF(), D); try{ sanearDatos(S); }catch(e){} S.settings=Object.assign(DEF().settings, S.settings||{}); loadExercises(S.customEx); try{ animRedo(); }catch(e){} fotosPrep(); fotosCargar(); try{ regMarcar(); }catch(e){} PF_DV++; }
+/* Resumen por ejercicio (Batería 5, entrega 2): lo que «Tu fuerza», las gráficas y PandarIA necesitan sin recorrer todos los
+   entrenos. Se rehace entero con los datos cada vez que se guardan los archivos (así nunca queda desfasado) y va en
+   «resumen.json» con su huella, como los demás. Solo series hechas (sin calentamiento) con peso y repeticiones.
+   ej[id]: n (entrenos con ese ejercicio), ult (último), mejor {kg, reps, e1rm, t}, mes {AAAA-MM: mayor fuerza estimada},
+   vol {lunes AAAA-MM-DD: kg × reps}; sem[lunes]: e (entrenos), min, kcal; peso[lunes]: peso medio; mes[AAAA-MM]: dd (días con
+   diario), agua (media de los días con agua, ml), ay (ayunos completados). */
+function almResumen(D){ const R={v:1, ej:{}, sem:{}, peso:{}, mes:{}}, fd=t=>{ const d=new Date(t); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); },
+    fm=t=>fd(t).slice(0,7), lun=t=>fd(weekKey(t)), num=x=>{ const v=+x; return Number.isFinite(v)?v:0; };
+  for (const s of (D.sessions||[])){ if (!s||typeof s!=='object') continue; const t=num(s.end)||num(s.start); if (!(t>0)) continue; const w=lun(t);
+    const sm=R.sem[w]||(R.sem[w]={e:0,min:0,kcal:0}); sm.e++; const mins=(num(s.end)-num(s.start))/60000; if (mins>0&&mins<24*60) sm.min+=Math.round(mins);
+    let kc=null; try{ kc=gastoSesion(s); }catch(e){} if (kc>0) sm.kcal+=kc;
+    const vistos=new Set();
+    for (const it of (Array.isArray(s.items)?s.items:[])){ if (!it||!it.exId||!Array.isArray(it.sets)) continue;
+      const E=R.ej[it.exId]||(R.ej[it.exId]={n:0,ult:0,mejor:null,mes:{},vol:{}});
+      if (!vistos.has(it.exId)){ vistos.add(it.exId); E.n++; if (t>E.ult) E.ult=t; }
+      for (const x of it.sets){ if (!x||!x.done||x.t==='c') continue; const kg=num(x.kg), reps=num(x.reps); if (!(kg>0)||!(reps>0)) continue;
+        const f=Math.round(e1rm(kg,reps)*10)/10, m=fm(t);
+        if (!E.mejor || f>E.mejor.e1rm) E.mejor={kg,reps,e1rm:f,t};
+        if (!(E.mes[m]>=f)) E.mes[m]=f;
+        E.vol[w]=Math.round(((E.vol[w]||0)+kg*reps)*10)/10; } } }
+  const pw={}; for (const m of (D.measures||[])){ if (!m||!(num(m.date)>0)||!(num(m.weight)>0)) continue; const w=lun(num(m.date)); (pw[w]=pw[w]||[]).push(num(m.weight)); }
+  for (const w of Object.keys(pw)) R.peso[w]=Math.round(pw[w].reduce((a,b)=>a+b,0)/pw[w].length*10)/10;
+  const n=D.nutri&&typeof D.nutri==='object'?D.nutri:{}, okK=k=>/^\d{4}-\d{2}-\d{2}$/.test(k);
+  if (n.diario&&typeof n.diario==='object') for (const k of Object.keys(n.diario)){ if (!okK(k)||!Array.isArray(n.diario[k])||!n.diario[k].length) continue; const M=R.mes[k.slice(0,7)]||(R.mes[k.slice(0,7)]={dd:0,agua:0,ay:0}); M.dd++; }
+  if (n.water&&typeof n.water==='object'){ const ag={}; for (const k of Object.keys(n.water)){ const v=num(n.water[k]); if (!okK(k)||!(v>0)) continue; (ag[k.slice(0,7)]=ag[k.slice(0,7)]||[]).push(v); }
+    for (const m of Object.keys(ag)){ const M=R.mes[m]||(R.mes[m]={dd:0,agua:0,ay:0}); M.agua=Math.round(ag[m].reduce((a,b)=>a+b,0)/ag[m].length); } }
+  const fh=n.fast&&Array.isArray(n.fast.history)?n.fast.history:[];
+  for (const x of fh){ if (!x) continue; const a=num(x.start), b=num(x.end), g=num(x.goalH); if (!(a>0)||!(b>a)) continue; if (g>0 && (b-a)<g*3600000) continue;
+    const m=fm(a), M=R.mes[m]||(R.mes[m]={dd:0,agua:0,ay:0}); M.ay++; }
+  return R; }
+window.PF_resumen=()=>{ try{ return ALM.resumen||almResumen(S); }catch(e){ return null; } };
+/* Espacio (Batería 5, entrega 2): lo que ocupan los datos de la app y lo libre en el teléfono (native.js: PF_espacio; en la
+   web, lo que dice el navegador). Se mira al abrir y una vez al día. Con menos de 200 MB libres sale un aviso amable una vez
+   por semana; nunca se borra nada para hacer sitio. */
+async function almEspacio(){ ALM.espDia=dayKey(); const e={libre:null,total:null,datos:0,t:Date.now()};
+  try{ const n=x=>{ const i=String(x||'').lastIndexOf(':'); return i<0?0:(+String(x).slice(i+1)||0); };
+    if (ALM.ind&&ALM.ind.f) for (const k of Object.keys(ALM.ind.f)) e.datos+=n(ALM.ind.f[k].s);
+    if (ALM.fl) for (const k of Object.keys(ALM.fl)) e.datos+=n(ALM.fl[k]); }catch(err){}
+  try{ if (typeof window.PF_espacio==='function'){ const r=await window.PF_espacio(); if (r&&r.libre>0){ e.libre=+r.libre; e.total=+r.total||null; } }
+    else if (navigator.storage&&navigator.storage.estimate){ const r=await navigator.storage.estimate(); if (r&&r.quota>0){ e.libre=Math.max(0,r.quota-(r.usage||0)); e.total=r.quota; } } }catch(err){}
+  ALM.espacio=e; return e; }
+const ALM_POCO=200*1024*1024;
+const almPocoEspacio=()=>!!(ALM.migrado&&ALM.espacio&&ALM.espacio.libre!=null&&ALM.espacio.libre<ALM_POCO);
+/* Copias de antes de actualizar (Batería 5, entrega 2): un archivo por versión en «antes/» (la web también), con la fecha en
+   «antes/lista.json». Nunca se pisan ni se borran por falta de espacio; solo a los 30 días. */
+async function almAntes(){ const B=almFondo(); if (!B||!ALM.migrado) return; let L={}; try{ L=JSON.parse(await B.leer('antes/lista.json')||'{}')||{}; }catch(e){ L={}; }
+  let cambio=false; const p=window.PF_PREMIG;
+  if (p && p.raw && p.from!=null){ const v='v'+String(p.from).replace(/[^\w.-]/g,'_');
+    if (!L[v]){ try{ await almEscribirSeguro(B,'antes/'+v+'.json',String(p.raw)); L[v]=Date.now(); cambio=true; almDiag('copia de antes de actualizar: '+v); }catch(e){ almDiag('copia de antes de actualizar no hecha: '+(e&&e.message)); } } }
+  for (const v of Object.keys(L)){ if (Date.now()-(+L[v]||0)>30*864e5){ try{ await B.borrar('antes/'+v+'.json'); delete L[v]; cambio=true; }catch(e){} } }
+  if (cambio){ try{ await almEscribirSeguro(B,'antes/lista.json',JSON.stringify(L)); }catch(e){} } }
 function almPonerLS(){ try{ const j=datosJSON(); localStorage.setItem(KEY,j); PF_GUARDADO=j; ALM.lsJ=j; ALM.lsOk=true; }catch(e){ ALM.lsOk=false; } }
 // Al abrir, después de la primera pantalla y sin bloquear (en la cola, como los guardados):
 // - si hay archivos sanos: se usan si localStorage se quedó atrás (lleno) o llegó vacío (borrado por el sistema);
@@ -6703,6 +6792,12 @@ async function almArrancar0(B){
   if (B.tipo==='web'){ try{ const p=navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); if (p&&p.catch) p.catch(()=>{}); }catch(e){} }
   try{
     const r=await almLeer();
+    // la copia del día anterior solo sirve si la app no tiene datos propios (localStorage vacío o dañado); con ella los índices
+    // de hoy no valen, así que lo próximo se escribe entero (con un número de generación mayor que todos los vistos)
+    if (r && r.anterior){ ALM.ind={gen:r.gmax||r.ind.gen, f:{}}; ALM.islot=null; ALM.txt={}; ALM.migrado=true; ALM.dv=-1;
+      if ((ALM.lsVacio||ALM.lsDanado) && !(S.sessions||[]).length){ almDiag('localStorage '+(ALM.lsDanado?'dañado':'vacío')+' y los archivos de hoy no sirven: se usa la copia del día anterior');
+        while (LAYERS.length) LAYERS.pop(); try{ renderLayers(); }catch(e){} almAplicar(r.D); almPonerLS(); render(); }
+      almPedir(true); return; }
     if (r && r.ind.mig!=='probando'){ ALM.ind=r.ind; ALM.islot=r.islot; ALM.txt=Object.assign({},r.T); ALM.migrado=true; ALM.dv=-1;
       const llenos=r.D&&(((r.D.sessions||[]).length)||(r.D.settings&&r.D.settings.onboarded));
       const atras=r.ind.lsOk===false && r.ind.lsSuma===almSuma(ALM.lsBoot==null?'':ALM.lsBoot);
@@ -6714,6 +6809,7 @@ async function almArrancar0(B){
         almAplicar(r.D); almPonerLS(); ALM.dv=PF_DV; render(); }
       else ALM.dv=-1;
       try{ await almFotos(); }catch(e){}
+      try{ await almAntes(); }catch(e){} almEspacio();
       return; }
     if (!S || !S.settings || !S.settings.onboarded){ ALM.listo=false; return; }   // sin datos todavía: se muda al terminar la bienvenida
     if (r) almDiag('la mudanza anterior no terminó: se repite');
@@ -6725,14 +6821,14 @@ async function almArrancar0(B){
     await almEscribirSeguro(B,'datos/rescate-1.15.json',datosCompletosJSON());
     // 2 · los archivos, con lo que hay ahora mismo en memoria, marcados «probando» (y una foto exacta para comparar)
     const dv=PF_DV, T=almTextosS(), D0=JSON.parse(datosJSON());
-    await almEscribir(T,Object.assign({mig:'probando'},almExtraLS()));
+    await almEscribir(T,Object.assign({mig:'probando', dia:dayKey()},almExtraLS()));
     // 3 · se vuelven a leer desde el almacén y se comparan dato por dato con lo que había en memoria
     ALM.txt={}; const L=await almLeer();
     if (!L || L.ind.gen!==ALM.ind.gen || !almIgual(L.D,D0)) throw new Error('los archivos leídos no son idénticos');
     // 4 · todo cuadra: el índice pasa a activo
-    ALM.txt=Object.assign({},L.T); await almEscribir(T,almExtraLS());
+    ALM.txt=Object.assign({},L.T); await almEscribir(T,Object.assign({dia:dayKey()},almExtraLS()));
     ALM.migrado=true; ALM.dv=dv; almDiag('mudanza correcta: '+Object.keys(L.ind.f).length+' archivos');
-    try{ await almFotos(); }catch(e){}
+    try{ await almFotos(); }catch(e){} try{ await almAntes(); }catch(e){} almEspacio();
     if (PF_DV!==dv) almPedir();
   }catch(e){ almDiag('mudanza no hecha: '+(e&&e.message)); ALM.migrado=false;   // (ALM.listo se queda: se reintenta en la próxima apertura)
     // lo escrito a medias no se usa nunca: se borran los índices (la próxima apertura lo vuelve a intentar desde cero)
@@ -7515,7 +7611,9 @@ function banners(){
   let h='';
   // 1.9.3: quien ya usaba la app ve una vez su punto de partida (los nuevos lo ven en la bienvenida)
   if (S.settings.onboarded && !S.settings.partidaVista && !S.dismissed.partida) h+=`<div class="banner"><span class="ic" style="color:var(--act)">${I('spark',22)}</span><div class="grow"><div class="b">${tx('Tu punto de partida','Your starting point')}</div><div class="sm mut">${tx('PandarIA resume qué te conviene priorizar en entreno, comida y hábitos.','PandarIA sums up what to prioritise in training, food and habits.')}</div><button class="link sm" style="margin-top:8px" data-a="verPartida">${tx('Ver mi punto de partida','See my starting point')}</button></div><button class="ibtn" data-a="dismiss" data-v="partida" aria-label="${tx('Cerrar aviso','Dismiss')}">${I('x',18)}</button></div>`;
-  try{ const u=usoDatos(); if (u.pct>=70 && !S.dismissed['espacio-'+weekKey(Date.now())]) h+=`<div class="banner" style="border-color:var(--bad)"><span class="ic" style="color:var(--bad)">${I('alert',22)}</span><div class="grow"><div class="b">${tx('Tus datos ocupan mucho','Your data takes up a lot of space')}</div><div class="sm mut">${tx(`Ya usas el ${u.pct} % del espacio. Exporta una copia de seguridad por si acaso.`,`You already use ${u.pct} % of the space. Export a backup just in case.`,{pt:`Você já usa ${u.pct} % do espaço. Exporte um backup por precaução.`})}</div><button class="link sm" style="margin-top:6px" data-a="exportData">${tx('Exportar copia','Export backup')}</button></div><button class="ibtn" data-a="dismiss" data-v="espacio-${weekKey(Date.now())}" aria-label="${tx('Cerrar','Close',{pt:'Fechar'})}">${I('x',18)}</button></div>`; }catch(e){}
+  // 2.0 · Batería 5 (entrega 2): con el guardado en archivos, el límite es el espacio libre del teléfono (aviso amable, una vez por semana)
+  try{ if (almPocoEspacio() && !S.dismissed['espacio-'+weekKey(Date.now())]) h+=`<div class="banner"><span class="ic">${I('alert',22)}</span><div class="grow"><div class="b">${tx('Tu teléfono tiene poco espacio libre','Your phone is running low on space',{pt:'Seu telefone está com pouco espaço livre'})}</div><div class="sm mut">${tx('Tus datos están a salvo; si quieres, haz una copia.','Your data is safe; make a backup if you like.',{pt:'Seus dados estão seguros; se quiser, faça uma cópia.'})}</div><button class="link sm" style="margin-top:6px" data-a="exportData">${tx('Exportar copia','Export backup',{pt:'Exportar cópia'})}</button></div><button class="ibtn" data-a="dismiss" data-v="espacio-${weekKey(Date.now())}" aria-label="${tx('Cerrar','Close',{pt:'Fechar'})}">${I('x',18)}</button></div>`; }catch(e){}
+  try{ const u=usoDatos(); if (!ALM.migrado && u.pct>=70 && !S.dismissed['espacio-'+weekKey(Date.now())]) h+=`<div class="banner" style="border-color:var(--bad)"><span class="ic" style="color:var(--bad)">${I('alert',22)}</span><div class="grow"><div class="b">${tx('Tus datos ocupan mucho','Your data takes up a lot of space')}</div><div class="sm mut">${tx(`Ya usas el ${u.pct} % del espacio. Exporta una copia de seguridad por si acaso.`,`You already use ${u.pct} % of the space. Export a backup just in case.`,{pt:`Você já usa ${u.pct} % do espaço. Exporte um backup por precaução.`})}</div><button class="link sm" style="margin-top:6px" data-a="exportData">${tx('Exportar copia','Export backup')}</button></div><button class="ibtn" data-a="dismiss" data-v="espacio-${weekKey(Date.now())}" aria-label="${tx('Cerrar','Close',{pt:'Fechar'})}">${I('x',18)}</button></div>`; }catch(e){}
   if (deloadActive()) h+=`<div class="banner blue"><span class="ic">${I('refresh',22)}</span><div class="grow"><div class="b">Semana de descarga activa</div><div class="sm mut">PandarIA sugiere pesos más livianos hasta el ${fmtDate(S.deload.until)}. Tu cuerpo se recupera y vuelve más fuerte.</div></div></div>`;
   const rem=S.settings.reminders;
   const today=new Date();
@@ -7668,6 +7766,10 @@ const DATOS_MAX=5*1024*1024;
 // cuenta todo lo que la app guarda (datos, copia de antes de actualizar, suscripción…), no solo la clave principal
 function usoDatos(){ let c=0; try{ for (let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); c+=k.length+(localStorage.getItem(k)||'').length; } }catch(e){} return {c, pct:Math.round(c/DATOS_MAX*1000)/10}; }
 function usoDatosHtml(){ const u=usoDatos(), mb=v=>(Math.round(v/1024/1024*100)/100).toLocaleString(NLOC());
+  // 2.0 · Batería 5 (entrega 2): con el guardado en archivos ya no hay límite de 5 MB: lo usado en MB y lo libre en el teléfono
+  if (ALM.migrado && ALM.espacio){ const e=ALM.espacio, gb=v=>(Math.round(v/1073741824*10)/10).toLocaleString(NLOC());
+    const libre=e.libre!=null?(e.libre>=1073741824?tx(` · ${gb(e.libre)} GB libres en el teléfono`,` · ${gb(e.libre)} GB free on the phone`,{pt:` · ${gb(e.libre)} GB livres no telefone`}):tx(` · ${mb(e.libre)} MB libres en el teléfono`,` · ${mb(e.libre)} MB free on the phone`,{pt:` · ${mb(e.libre)} MB livres no telefone`})):'';
+    return `<div class="srow" style="cursor:default"><span class="si">${I('chart',20)}</span><span class="grow"><span class="b">${tx('Espacio usado','Storage used',{pt:'Espaço usado'})}</span><span class="xs mut" style="display:block;white-space:normal">${tx(`${mb(e.datos)} MB en los archivos de la app`,`${mb(e.datos)} MB in the app files`,{pt:`${mb(e.datos)} MB nos arquivos do app`})}${libre}</span></span></div>`; }
   // 1.10: solo aparece si de verdad hace falta (más del 60 % usado); con un uso normal caben muchos años de datos
   if (u.pct<60) return '';
   return `<div class="srow" style="cursor:default"><span class="si">${I('chart',20)}</span><span class="grow"><span class="b">${tx('Espacio usado','Storage used')}</span><span class="xs mut" style="display:block">${tx(`${mb(u.c)} MB de unos 5 MB · las fotos van aparte`,`${mb(u.c)} MB of about 5 MB · photos are stored separately`,{pt:`${mb(u.c)} MB de uns 5 MB · as fotos ficam à parte`})}</span></span><span class="b" style="color:${u.pct>=70?'var(--bad)':'var(--mut)'}">${String(u.pct).replace('.',EN_LANG()?'.':',')} %</span></div>`; }
