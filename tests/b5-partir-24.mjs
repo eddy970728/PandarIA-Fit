@@ -27,9 +27,9 @@ w.eval(`window.__azar=(seed)=>{ let s=seed>>>0||1; const r=()=>{ s=Math.imul(s^s
     D.nutri=n; }
   if (r()<.6) D.mp={pts:Math.floor(r()*900),vis:{a:1},log:[1,2,3]};
   return D; };`);
-let bien = 0, total = 400, malos = [];
-for (let k = 1; k <= total; k++){ const r = w.eval(`(()=>{ try{ return __vuelta(__azar(${k})); }catch(e){ return {error:e.message}; } })()`); if (r.igual) bien++; else malos.push(k + ':' + (r.error || 'distinto')); }
-ok(`400 perfiles al azar (datos raros, años sin fecha, campos futuros): unir(partir) da los mismos datos`, bien === total, malos.slice(0, 5).join(' | '));
+let bien = 0, total = +process.env.AZAR_N || 400, malos = []; const desde = +process.env.AZAR_DESDE || 1;   // (AZAR_DESDE y AZAR_N: otros perfiles)
+for (let k = desde; k < desde + total; k++){ const r = w.eval(`(()=>{ try{ return __vuelta(__azar(${k})); }catch(e){ return {error:e.message}; } })()`); if (r.igual) bien++; else malos.push(k + ':' + (r.error || 'distinto')); }
+ok(`${total} perfiles al azar (datos raros, años sin fecha, campos futuros): unir(partir) da los mismos datos`, bien === total, malos.slice(0, 5).join(' | '));
 // 2 · copias viejas de prueba
 const copias = [path.join(DIR, 'copia-0.7.json'), ...(fs.existsSync(path.join(DIR, 'copias')) ? fs.readdirSync(path.join(DIR, 'copias')).filter(f => f.endsWith('.json')).map(f => path.join(DIR, 'copias', f)) : [])].filter(f => fs.existsSync(f));
 let cb = 0; const cm = [];
