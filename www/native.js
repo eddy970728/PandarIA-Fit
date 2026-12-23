@@ -87,6 +87,15 @@
 
   /* ---------- 1. Datos a prueba de borrados ---------- */
   // Si el WebView perdió sus datos pero existe la copia nativa, la recupera y recarga.
+  // 23 dic (auditoría de combos): al recargar, el WebView avisa «pagehide» y la app, abierta vacía con la bienvenida, guardaba su
+  // estado vacío encima de lo recuperado (tras la recarga abría vacía y ya no recuperaba nada). Con PF_RECARGANDO la app no
+  // guarda nada (ni localStorage ni archivos) hasta que la recarga termina; se marca ANTES de escribir lo recuperado.
+  function recuperado(txt){
+    window.PF_RECARGANDO = true;
+    try{ localStorage.setItem(KEY, txt); }catch(e){ window.PF_RECARGANDO = false; throw e; }   // si no cabe, se prueba la copia siguiente y la app guarda como siempre
+    try{ sessionStorage.setItem('pf-restored', '1'); }catch(e){}
+    location.reload(); return true;
+  }
   async function restoreIfNeeded(){
     // 1.13 (auditoría): también si los datos están dañados (no se pueden leer), no solo si faltan; el texto dañado queda en «-rescate»
     let danado = false; const cur = localStorage.getItem(KEY);
@@ -95,20 +104,15 @@
     // 2.0 · Batería 5: primero los archivos del guardado nuevo (comprobados con sus sumas); si no hay o no cuadran, la copia interna
     try{ if (typeof window.PF_almLeer === 'function'){ const r = await window.PF_almLeer();
         if (r && r.D && Array.isArray(r.D.routines) && Array.isArray(r.D.sessions)){
-          localStorage.setItem(KEY, JSON.stringify(r.D)); sessionStorage.setItem('pf-restored', '1'); location.reload(); return true; } } }catch(e){}
+          return recuperado(JSON.stringify(r.D)); } } }catch(e){}
     for (const path of [BACKUP, BACKUP_PREV, 'anterior', ANTES20]){
       // (2.0 · Batería 5, entrega 2: la copia del día anterior de los archivos va después de la copia interna, que es más nueva)
       if (path === 'anterior'){ try{ const r = typeof window.PF_almLeerAnterior === 'function' ? await window.PF_almLeerAnterior() : null;
-          if (r && r.D && Array.isArray(r.D.routines) && Array.isArray(r.D.sessions)){ localStorage.setItem(KEY, JSON.stringify(r.D)); sessionStorage.setItem('pf-restored','1'); location.reload(); return true; } }catch(e){} continue; }
+          if (r && r.D && Array.isArray(r.D.routines) && Array.isArray(r.D.sessions)) return recuperado(JSON.stringify(r.D)); }catch(e){} continue; }
       try{
         const r = await FS.readFile({path, directory:'DATA', encoding:'utf8'});
         const d = JSON.parse(r.data);
-        if (d && Array.isArray(d.routines) && Array.isArray(d.sessions)){
-          localStorage.setItem(KEY, r.data);
-          sessionStorage.setItem('pf-restored','1');
-          location.reload();
-          return true;
-        }
+        if (d && Array.isArray(d.routines) && Array.isArray(d.sessions)) return recuperado(r.data);
       }catch(e){}
     }
     return false;

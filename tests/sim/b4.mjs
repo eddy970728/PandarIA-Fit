@@ -103,7 +103,8 @@ export async function usarB4({ a, p, st, r, f, erroresDe, limpiar, raro, reg, di
         const tipos = ['cocina', 'nutricion', 'conservacion', 'higiene', 'compra', 'salud', 'infancia', 'all'];
         a.tocar('csTipo', tipos[Math.floor(r() * tipos.length)]); a.tocar('csMas');
         const nCards = a.ev(`document.querySelectorAll('#cslista .card').length`), txt = a.ev(`($('#layers .layer:last-child')||{}).textContent||''`);
-        if (!nCards && !/No hay consejos|No tips|Não há dicas/.test(txt)) malo('datos', 'Consejos sin tarjetas ni aviso');
+        // (23 dic: salió 1 vez en 300 personas y no se repite con la misma semilla; para la próxima se anota qué había encima)
+        if (!nCards && !/No hay consejos|No tips|Não há dicas/.test(txt)) malo('datos', 'Consejos sin tarjetas ni aviso · ' + a.ev(`JSON.stringify({capas:LAYERS.map(l=>l.t), modales:MODALS.length, cs:!!CS, err:CS_ERR})`) + ' · ' + txt.replace(/\s+/g, ' ').slice(0, 80));
         raro('B4 consejos'); }
       else malo('errores', 'los consejos de los libros no cargaron');
       erroresDe('B4 consejos'); limpiar(); }

@@ -725,7 +725,14 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
           // (en «cuenta» van listas: el informe guarda cuántas hay)
           if (cmp === '') (f.cuenta.archivosBien = f.cuenta.archivosBien || []).push(dia); else if (/^sin mudar/.test(cmp)) { (f.cuenta.archivosSinMudar = f.cuenta.archivosSinMudar || []).push(dia); if (dia > 30) f.datos.add(`archivos (día ${dia}): ${cmp}`.slice(0, 260)); } else if (cmp !== 'sin') f.datos.add(`archivos (día ${dia}): ${cmp}`.slice(0, 260));
           if (cmp === '' && !actualiza && rArch() < 0.25) { delete storage['pandaria-fit-v1']; lsBorrado = true; (f.cuenta.lsBorrado = f.cuenta.lsBorrado || []).push(dia); }
-        } catch (e) { f.errores.add(`archivos (día ${dia}): ${String(e && (e.stack || e)).slice(0, 260)}`); } }
+        } catch (e) { f.errores.add(`archivos (día ${dia}): ${String(e && (e.stack || e)).slice(0, 260)}`); }
+          // 23 dic: mientras se comparaban los archivos pudo entrar algo (en Q057, un entreno de Health Connect) que ya quedó guardado
+          // en localStorage y en los archivos; lo que hay al cerrar es esto, así que la foto de antes de cerrar se toma ahora
+          Object.assign(antes, JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, rut:S.routines.length, dia:Object.values(nd().diario).filter(x=>x&&x.length).length})`)));
+          kAntes.splice(0, kAntes.length, ...JSON.parse(a.ev(`JSON.stringify(Object.entries(nd().diario).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length))`)));
+          for (const key of Object.keys(storage)) delete storage[key];
+          for (let k = 0; k < a.w.localStorage.length; k++) { const key = a.w.localStorage.key(k); storage[key] = a.w.localStorage.getItem(key); }
+          if (lsBorrado) delete storage['pandaria-fit-v1']; }
         const tt = a.w.__T; if (process.env.DBGK) console.log('LS tiene', process.env.DBGK, JSON.parse(storage['pandaria-fit-v1']||'{}').nutri?.diario?.[process.env.DBGK]?.length, 'mem', a.ev(`(nd().diario['${process.env.DBGK}']||[]).length`), 'pend', a.pendientes()); sumaGlass(); sumaHc(); await a.cerrar();
         // 12 dic: la app se abre a veces desde un enlace (widget, actividad en vivo, atajo) y el sistema la RECARGA por dentro más tarde
         // con el mismo enlace de arranque. Al recargar no puede empezar ningún entreno ni salir «¿Cómo llegas hoy?».
@@ -734,8 +741,13 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         a = await abrir(storage, tt + 6 * H, actualiza ? null : lu); f.reaperturas++;
         // en la app instalada, native.js recupera de los archivos y recarga la app (jsdom no recarga: se abre otra vez con lo que escribió)
         if (lsBorrado && a.w.Capacitor && a.w.Capacitor.isNativePlatform && a.w.Capacitor.isNativePlatform()) {
-          for (let k = 0; k < 5; k++) await new Promise(res => setImmediate(res));
-          const rec = a.w.sessionStorage.getItem('pf-restored') && (a.w.__escrKEY || []).find(x => { try { const d = JSON.parse(x); return d && Array.isArray(d.sessions) && d.sessions.length === antes.ses; } catch (e) { return false; } });
+          // 23 dic: la recarga entera, como en el teléfono: se espera a que native.js pida recargar, el WebView avisa «pagehide» (la
+          // app guarda) y se abre otra vez con lo que QUEDÓ en localStorage (antes se tomaba lo primero que se escribió, y así no se
+          // veía que la app vacía guardaba encima de lo recuperado: lo arregla PF_RECARGANDO, con su prueba b5-recarga-24)
+          for (let k = 0; k < 60 && !a.w.sessionStorage.getItem('pf-restored'); k++) { for (let j = 0; j < 4; j++) await new Promise(res => setImmediate(res)); a.avanzar(50); }
+          const pidio = a.w.sessionStorage.getItem('pf-restored') === '1';
+          if (pidio) { a.w.dispatchEvent(new a.w.Event('pagehide')); a.avanzar(300); for (let j = 0; j < 20; j++) await new Promise(res => setImmediate(res)); }
+          const rec = pidio && a.w.localStorage.getItem('pandaria-fit-v1');
           a.errores.splice(0, a.errores.length, ...a.errores.filter(e => !/Not implemented: navigation/.test(e)));
           if (!rec) f.datos.add(`localStorage borrado (día ${dia}): native.js no recuperó de los archivos`);
           else { const st3 = Object.assign({}, storage, { 'pandaria-fit-v1': rec }); const t3 = a.w.__T; sumaGlass(); sumaHc(); await a.cerrar(); a = await abrir(st3, t3 + 1000, actualiza ? null : lu); } }

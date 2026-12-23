@@ -6696,7 +6696,7 @@ function almTextosS(){ const P=almPartir(S), T={}; Object.keys(P).forEach(f=>{ T
 function almExtraLS(){ return ALM.lsOk!==false ? {lsOk:true} : {lsOk:false, lsSuma:almSuma(ALM.lsJ==null?'':ALM.lsJ)}; }
 // Guardado a archivos: en cola (de uno en uno). Se pide tras cada guardado normal y se hace cuando la app está quieta
 // (4 s sin cambios); al salir de la app o bloquear el teléfono, al momento. Si nada cambió desde la última vez, no escribe.
-function almPedir(ya){ if (!ALM.migrado || !almFondo()) return; clearTimeout(ALM.t);
+function almPedir(ya){ if (!ALM.migrado || !almFondo() || window.PF_RECARGANDO) return; clearTimeout(ALM.t);
   const hacer=()=>{ ALM.cola=ALM.cola.then(async()=>{ if (!ALM.migrado) return; const dv=PF_DV, ex=almExtraLS(), hoy=dayKey();
       if (dv===ALM.dv && ex.lsOk===(ALM.ind&&ALM.ind.lsOk!==false)) return;
       if (ALM.ind && ALM.ind.dia!==hoy) await almAnterior();   // primer guardado del día: copia de lo de ayer
@@ -6796,7 +6796,7 @@ async function almAntes(){ const B=almFondo(); if (!B||!ALM.migrado) return; let
     if (!L[v]){ try{ await almEscribirSeguro(B,'antes/'+v+'.json',String(p.raw)); L[v]=Date.now(); cambio=true; almDiag('copia de antes de actualizar: '+v); }catch(e){ almDiag('copia de antes de actualizar no hecha: '+(e&&e.message)); } } }
   for (const v of Object.keys(L)){ if (Date.now()-(+L[v]||0)>30*864e5){ try{ await B.borrar('antes/'+v+'.json'); delete L[v]; cambio=true; }catch(e){} } }
   if (cambio){ try{ await almEscribirSeguro(B,'antes/lista.json',JSON.stringify(L)); }catch(e){} } }
-function almPonerLS(){ try{ const j=datosJSON(); localStorage.setItem(KEY,j); PF_GUARDADO=j; ALM.lsJ=j; ALM.lsOk=true; }catch(e){ ALM.lsOk=false; } }
+function almPonerLS(){ if (window.PF_RECARGANDO) return; try{ const j=datosJSON(); localStorage.setItem(KEY,j); PF_GUARDADO=j; ALM.lsJ=j; ALM.lsOk=true; }catch(e){ ALM.lsOk=false; } }
 // Al abrir, después de la primera pantalla y sin bloquear (en la cola, como los guardados):
 // - si hay archivos sanos: se usan si localStorage se quedó atrás (lleno) o llegó vacío (borrado por el sistema);
 // - si no hay (o la mudanza anterior no terminó): la mudanza, con copia de rescate, escritura, relectura y comparación.
@@ -7064,7 +7064,7 @@ let PF_DV=0;
 // (como mucho 1 s desde el primer cambio sin guardar). Al salir de la app o bloquear el teléfono se guarda al momento.
 function pfAnimando(ms){ PF_ANIM_HASTA=Math.max(PF_ANIM_HASTA, Date.now()+(ms||450)); }
 // Si los datos quedaron exactamente como lo último que se escribió, no se vuelve a escribir (solo save() y liberarEspacio escriben KEY)
-function guardarYa(ya){ fotosPrep(); try{ regMarcar(); }catch(e){} try{ const j=datosJSON(); if (j!==PF_GUARDADO){ localStorage.setItem(KEY, j); PF_GUARDADO=j; } ALM.lsJ=j; ALM.lsOk=true; }catch(e){ PF_GUARDADO=null; ALM.lsOk=false; liberarEspacio(); } fotosSync();
+function guardarYa(ya){ if (window.PF_RECARGANDO) return; fotosPrep(); try{ regMarcar(); }catch(e){} try{ const j=datosJSON(); if (j!==PF_GUARDADO){ localStorage.setItem(KEY, j); PF_GUARDADO=j; } ALM.lsJ=j; ALM.lsOk=true; }catch(e){ PF_GUARDADO=null; ALM.lsOk=false; liberarEspacio(); } fotosSync();
   try{ almPedir(ya); if (!ALM.migrado && !ALM.listo && !ALM.prog && S&&S.settings&&S.settings.onboarded){ ALM.prog=true; setTimeout(()=>{ ALM.prog=false; almArrancar(); },3000); } }catch(e){} }   // Batería 5: y a los archivos (cuando la app está quieta; al salir, al momento)
 function save(now){
   PF_DV++;   // 2.0 (fluidez): cuenta los cambios de datos (lo que se calcula una vez mientras no cambien, como los retos del panda)
@@ -7083,7 +7083,7 @@ function save(now){
 // Si la memoria se llena, primero se borra la copia de antes de actualizar y luego las fotos más antiguas
 // (nunca la primera), hasta que los datos se puedan guardar. Los entrenos no se pierden.
 function liberarEspacio(){
-  const intenta=()=>{ try{ const j=datosJSON(); localStorage.setItem(KEY, j); PF_GUARDADO=j; ALM.lsJ=j; ALM.lsOk=true; return true; }catch(e){ return false; } };
+  const intenta=()=>{ if (window.PF_RECARGANDO) return true; try{ const j=datosJSON(); localStorage.setItem(KEY, j); PF_GUARDADO=j; ALM.lsJ=j; ALM.lsOk=true; return true; }catch(e){ return false; } };
   // 2.0 · Batería 5: con el guardado en archivos funcionando, ya no se borra nada para hacer sitio (ni copias ni fotos): lo
   // último queda en los archivos y, al abrir, la app lo toma de ahí. Se avisa una vez por sesión.
   if (ALM.migrado){ almPedir(true); if (!liberarEspacio.avisado){ liberarEspacio.avisado=1; toast(tx('Memoria del navegador llena: tus datos se guardan en los archivos de la app.','Browser storage is full: your data is saved in the app files.',{pt:'Memória do navegador cheia: seus dados ficam salvos nos arquivos do app.'})); } return; }
