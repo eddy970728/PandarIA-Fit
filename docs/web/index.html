@@ -6701,6 +6701,8 @@ function almPonerLS(){ try{ const j=datosJSON(); localStorage.setItem(KEY,j); PF
 function almArrancar(){ const B=almFondo(); if (!B || ALM.listo) return Promise.resolve(); ALM.listo=true;
   ALM.cola=ALM.cola.catch(()=>{}).then(()=>almArrancar0(B)); return ALM.cola; }
 async function almArrancar0(B){
+  // web: se pide almacenamiento persistente, para que el navegador no borre los datos cuando le falte espacio
+  if (B.tipo==='web'){ try{ const p=navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); if (p&&p.catch) p.catch(()=>{}); }catch(e){} }
   try{
     const r=await almLeer();
     if (r && r.ind.mig!=='probando'){ ALM.ind=r.ind; ALM.islot=r.islot; ALM.txt=Object.assign({},r.T); ALM.migrado=true; ALM.dv=-1;
@@ -7671,6 +7673,13 @@ function usoDatosHtml(){ const u=usoDatos(), mb=v=>(Math.round(v/1024/1024*100)/
   // 1.10: solo aparece si de verdad hace falta (más del 60 % usado); con un uso normal caben muchos años de datos
   if (u.pct<60) return '';
   return `<div class="srow" style="cursor:default"><span class="si">${I('chart',20)}</span><span class="grow"><span class="b">${tx('Espacio usado','Storage used')}</span><span class="xs mut" style="display:block">${tx(`${mb(u.c)} MB de unos 5 MB · las fotos van aparte`,`${mb(u.c)} MB of about 5 MB · photos are stored separately`,{pt:`${mb(u.c)} MB de uns 5 MB · as fotos ficam à parte`})}</span></span><span class="b" style="color:${u.pct>=70?'var(--bad)':'var(--mut)'}">${String(u.pct).replace('.',EN_LANG()?'.':',')} %</span></div>`; }
+// 2.0 · Batería 5: estado del guardado en archivos, para saber que tus datos están también en los archivos de la app
+function almEstadoHtml(){ if (!almFondo()) return ''; const n=ALM.ind?Object.keys(ALM.ind.f).length:0;
+  const t=ALM.fallos>=3?tx('No pude guardar lo último en los archivos; lo intento otra vez al guardar. Tus datos siguen en la app.','I could not save the latest changes to the files; I will try again on the next save. Your data is still in the app.',{pt:'Não consegui salvar o último nos arquivos; tento de novo ao salvar. Seus dados continuam no app.'})
+    :ALM.migrado?tx(`Activo: tus datos también están en ${n} archivos de la app, comprobados.`,`On: your data is also in ${n} app files, checked.`,{pt:`Ativo: seus dados também estão em ${n} arquivos do app, conferidos.`})
+    :ALM.listo?tx('Se prepara la próxima vez que abras la app. Tus datos siguen guardados como siempre.','It will be set up the next time you open the app. Your data is still saved as always.',{pt:'Será preparado na próxima vez que você abrir o app. Seus dados continuam salvos como sempre.'})
+    :tx('Preparando…','Getting ready…',{pt:'Preparando…'});
+  return `<div class="srow" style="cursor:default"><span class="si">${I(ALM.fallos>=3?'alert':'check',20)}</span><span class="grow"><span class="b">${tx('Guardado en archivos','Saved to files',{pt:'Salvo em arquivos'})}</span><span class="xs mut" style="display:block;white-space:normal;line-height:1.4">${t}</span></span></div>`; }
 // 2.0 (fluidez): la primera vez que se da formato a números y fechas el teléfono carga sus tablas de idioma (unos 70 ms);
 // se hace en un hueco libre después de abrir, y no al tocar la primera pestaña
 function pfCalentar(){ const go=()=>{ try{ numFmt(); fmtNum(1234.5); (12.5).toLocaleString(NLOC(),{maximumFractionDigits:1});
@@ -16600,7 +16609,7 @@ function viewAjustes(){
     ${nav('exportCSV','list','Exportar entrenos a Excel (CSV)')}
     ${premigList().length?nav('premigOpen','history','Datos de antes de actualizar'):''}
     ${nav('limpiarPruebas','refresh',tx('Limpiar datos de prueba','Clean up test data'))}
-    ${usoDatosHtml()}
+    ${usoDatosHtml()}${almEstadoHtml()}
     <button class="srow" data-a="wipeData"><span class="si" style="color:var(--bad)">${I('trash',20)}</span><span class="grow b" style="color:var(--bad)">Borrar todos los datos</span></button>
   </div>
   <div class="sec">Acerca de</div><div class="card sm mut" style="line-height:1.5">PandarIA basa sus recomendaciones en guías del American College of Sports Medicine (ACSM) y la National Strength and Conditioning Association (NSCA) para fuerza, la Organización Mundial de la Salud (OMS) para actividad física y la International Society of Sports Nutrition (ISSN) para nutrición. No reemplaza a un profesional de la salud.
