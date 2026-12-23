@@ -2023,6 +2023,7 @@ const exUnit=x=>{ const k=exUnitKey(x), o=k&&(S.settings.exUnit||{})[k]; return 
 const enLb=ex=>ex?exUnit(ex)==='lb':S.settings.unit==='lb';
 const discoMin=ex=>enLb(ex)?(S.settings.minPlateLb||2.5)/2.20462:(S.settings.minPlate||1.25);
 function incFor(ex){
+  { const ap=incAprendido(ex); if (ap) return ap; }   // 2.0 · B5 (entrega 4): con Premium, los saltos reales de su gimnasio
   if (ex.lastre) return discoMin(ex)*2; // discos en el cinturón o una mancuerna
   const e = ex.eq;
   if (e.includes('bar')||e.includes('smi')||e.includes('hex')||e.includes('ez')) return discoMin(ex)*2;
@@ -2099,6 +2100,8 @@ function prescribe(ex, goal, level){
   }
   if (ex.mode==='r' && ex.pat==='cardio'){ range=[10,15]; }
   if (ex.mode==='r' && level===1 && ex.kind==='c') range=[Math.max(6,range[0]-2),range[1]];
+  // 2.0 · B5 (entrega 4): en gratis, valores fijos (3 series de 10 y 90 s); los topes de seguridad de abajo, para todos
+  if (!iaOK('series') && ex.mode!=='t'){ sets=3; range=[10,10]; rest=90; }
   const pr=S.profile||{};
   const KM=kb('seguridad.mayores'), KJ=kb('seguridad.menores');
   if (pr.age>=KM.edad && ex.mode!=='t') rest+=KM.s;
@@ -2131,8 +2134,9 @@ function bodyWeight(){ const m=[...S.measures].reverse().find(x=>x.peso); return
 function estimateKg(exId, reps){
   const ex=getEx(exId); if (ex.mode!=='p') return null;
   const own = exHistory(exId,1)[0];
-  if (ex.lastre) return own ? own.sets.reduce((a,x)=>Math.max(a,+x.kg||0),0) : lastreKg(ex, reps);
+  if (ex.lastre) return own ? own.sets.reduce((a,x)=>Math.max(a,+x.kg||0),0) : (iaOK('pesoInicial')?lastreKg(ex, reps):pesoMinimo(ex));
   if (own){ const b=own.sets.reduce((a,x)=>(+x.kg||0)>a?+x.kg:a,0); if (b) return b; }
+  if (!iaOK('pesoInicial')) return pesoMinimo(ex);   // 2.0 · B5 (entrega 4): en gratis no se calcula (peso de referencia)
   // ejercicio relacionado con historial
   // 1.15: antes se recorría el historial entero por cada uno de los ~400 ejercicios; ahora se mira una sola vez qué ejercicios
   // tienen entrenos y solo se buscan esos. Y la fuerza de cada uno sale de su perfil (fuerzaPerfil), no de un único día.
@@ -2167,7 +2171,7 @@ function lastreCambia(it, to, vivo){
     if (x.t==='c') return;
     if (!e.lastre){ x.kg=null; if (vivo){ x.sk=null; x.tk=null; if (!x.done) x.why=''; } return; }
     // con lastre se vuelve al principio del rango de repeticiones
-    if (vivo){ if (x.done) x.kg=x.kg??0; else { x.sk=kg0; x.tk=kg0; x.sr=r0; x.tr=r0; x.why='Primer lastre calculado con tus repeticiones sin él'; } }
+    if (vivo){ if (x.done) x.kg=x.kg??0; else { x.sk=kg0; x.tk=kg0; x.sr=r0; x.tr=r0; x.why=iaOK('pesoInicial')?'Primer lastre calculado con tus repeticiones sin él':pesoRefTxt(); } }
     else { x.kg=x.kg??kg0; x.reps=r0; }
   });
   return it;
@@ -2211,16 +2215,19 @@ function dolorGuardar(exId, v, after, seg){ const D=S.settings.dolor=S.settings.
   const sube=prev!=null&&prev>kb('dolor.semaforo').verde&&v>prev&&v<=kb('dolor.semaforo').amarillo;
   const T=[[tx('Verde: puedes seguir','Green: you can carry on',{pt:'Verde: pode continuar'}), (quitada?tx('Ya no te molesta: PandarIA vuelve a tu carga normal y quita la marca. ','It no longer bothers you: PandarIA goes back to your normal load and removes the mark. ',{pt:'Já não incomoda: o PandarIA volta à sua carga normal e tira a marcação. '}):'')+tx('Un dolor de 0 a 2 es seguro para seguir entrenando. Vigila que no suba durante la sesión.','Pain from 0 to 2 is safe to keep training. Watch that it does not go up during the session.',{pt:'Uma dor de 0 a 2 é segura para continuar treinando. Observe se não aumenta durante a sessão.'})],
     [tx('Amarillo: con cuidado','Yellow: carefully',{pt:'Amarelo: com cuidado'}), (dolorRojo(exId)?tx('Mejoró, pero la carga sigue un 25 % más baja hasta que te duela 2 o menos. ','It improved, but the load stays 25 % lower until it hurts 2 or less. ',{pt:'Melhorou, mas a carga continua 25 % mais baixa até doer 2 ou menos. '}):'')+tx('De 3 a 5 es aceptable si mañana por la mañana vuelves a tu nivel de siempre. Si no vuelve o sube, márcalo otra vez y PandarIA bajará la carga.','From 3 to 5 is acceptable if tomorrow morning you are back to your usual level. If it does not settle or goes up, mark it again and PandarIA will lower the load.',{pt:'De 3 a 5 é aceitável se amanhã de manhã você voltar ao seu nível de sempre. Se não voltar ou aumentar, marque de novo e o PandarIA vai baixar a carga.'})],
-    [tx('Rojo: para este ejercicio','Red: stop this exercise',{pt:'Vermelho: pare este exercício'}), (sube?tx('El dolor está subiendo. ','The pain is going up. ',{pt:'A dor está aumentando. '}):'')+tx('Hoy no sigas con él. Elige: la próxima vez bajar la carga un 25 %, o cambiarlo ya en tus rutinas por otro que trabaje lo mismo sin cargar esa zona.','Do not carry on with it today. Choose: lower the load by 25 % next time, or swap it now in your routines for one that works the same without loading that area.',{pt:'Hoje não continue com ele. Escolha: na próxima vez baixar a carga em 25 %, ou trocá-lo já nas suas rotinas por outro que trabalhe o mesmo sem carregar essa região.'})+(dolorSemanasRojo(exId)?' '+tx('Llevas 2 semanas con dolor alto: te recomendamos ver a un fisioterapeuta o a un médico.','You have had high pain for 2 weeks: we recommend seeing a physiotherapist or a doctor.',{pt:'Você está há 2 semanas com dor alta: recomendamos procurar um fisioterapeuta ou um médico.'}):'')]][n];
+    [tx('Rojo: para este ejercicio','Red: stop this exercise',{pt:'Vermelho: pare este exercício'}), (sube?tx('El dolor está subiendo. ','The pain is going up. ',{pt:'A dor está aumentando. '}):'')+(iaOK('cambiarEj')?tx('Hoy no sigas con él. Elige: la próxima vez bajar la carga un 25 %, o cambiarlo ya en tus rutinas por otro que trabaje lo mismo sin cargar esa zona.','Do not carry on with it today. Choose: lower the load by 25 % next time, or swap it now in your routines for one that works the same without loading that area.',{pt:'Hoje não continue com ele. Escolha: na próxima vez baixar a carga em 25 %, ou trocá-lo já nas suas rotinas por outro que trabalhe o mesmo sem carregar essa região.'}):tx('Hoy no sigas con él: la próxima vez la carga baja un 25 %. Con Premium, PandarIA elige otro ejercicio que trabaje lo mismo sin cargar esa zona y lo cambia en tus rutinas.','Do not carry on with it today: next time the load goes down by 25 %. With Premium, PandarIA picks another exercise that works the same without loading that area and swaps it in your routines.',{pt:'Hoje não continue com ele: na próxima vez a carga baixa 25 %. Com o Premium, o PandarIA escolhe outro exercício que trabalhe o mesmo sem carregar essa região e troca nas suas rotinas.'}))+(dolorSemanasRojo(exId)?' '+tx('Llevas 2 semanas con dolor alto: te recomendamos ver a un fisioterapeuta o a un médico.','You have had high pain for 2 weeks: we recommend seeing a physiotherapist or a doctor.',{pt:'Você está há 2 semanas com dor alta: recomendamos procurar um fisioterapeuta ou um médico.'}):'')]][n];
   // auditoría 3 (decisión de Eddy): con rojo se ofrecen las dos opciones, bajar un 25 % o cambiar el ejercicio
-  const alt=n===2?dolorAlternativa(exId):null;
+  const alt=n===2&&iaOK('cambiarEj')?dolorAlternativa(exId):null;   // 2.0 · B5 (entrega 4): elegir y cambiar el ejercicio, Premium
   confirmBox({title:T[0], text:esc(T[1])+kbLink('dolor.semaforo',tx('Fuente','Source',{pt:'Fonte'})), okText:n===2?tx('Bajar la carga un 25 %','Lower the load by 25 %',{pt:'Baixar a carga em 25 %'}):tx('Entendido','Got it',{pt:'Entendi'}), ok:fin, noText:n<2?tx('Marcarlo igualmente','Mark it anyway',{pt:'Marcar mesmo assim'}):alt?tx('Cambiar por otro ejercicio','Swap for another exercise',{pt:'Trocar por outro exercício'}):tx('Cerrar','Close',{pt:'Fechar'}), no:n<2?marcar:alt?()=>{ dolorCambiar(exId,alt); fin(); }:fin}); }
 // otro ejercicio que trabaja lo mismo y que el perfil no desaconseja
 function dolorAlternativa(exId){ try { const usados=(S.routines||[]).filter(r=>!r.archived).flatMap(r=>r.items.map(x=>x.exId)); return alternatives(exId,usados).find(a=>!(S.settings.avoid||{})[a] && !(typeof profileBlocks==='function'&&profileBlocks(a)))||null; } catch(e){ return null; } }
 function dolorCambiar(exId,to){ const ex=getEx(to); if (!ex) return; let n=0;
   (S.routines||[]).filter(r=>!r.archived).forEach(r=>r.items.forEach(it=>{ if (it.exId!==exId) return; const rng=it.range||[8,12]; it.exId=to; it.range=ex.mode==='t'?null:rng; const kg=ex.mode==='p'?estimateKg(to,rng[0]):null; it.sets=it.sets.map(x=>({t:x.t,kg,reps:ex.mode==='t'?null:rng[0],time:ex.mode==='t'?(x.time||30):null})); if (r.sugg) r.sugg=r.sugg.filter(x=>!(x.kind==='cambiar'&&x.uid===it.uid)); n++; }));
   save(); toast(n?tx(`Cambiado por ${ex.n} en tus rutinas`,`Swapped for ${trS(ex.n)} in your routines`,{pt:`Trocado por ${trS(ex.n)} nas suas rotinas`}):tx('No está en tus rutinas activas','It is not in your active routines',{pt:'Não está nas suas rotinas ativas'})); }
-function suggestSet(routine, item, idx){
+// 2.0 · B5 (entrega 4): con Premium, PandarIA usa lo que aprendió de ti en el peso de cada serie (cansancio) y en las repeticiones
+// previstas (sinceridad); los saltos de peso van en incFor. En gratis o con el aprendizaje en pausa, todo igual que en la 1.15.
+function suggestSet(routine, item, idx){ const r=suggestSet0(routine,item,idx); try{ return cuadAjustarSerie(r,routine,item,idx); }catch(e){ return r; } }
+function suggestSet0(routine, item, idx){
   const ex=getEx(item.exId), set=item.sets[idx]||{};
   const hist0=exHistory(item.exId,8);
   const work=item.sets.filter(x=>x.t!=='c');
@@ -2261,7 +2268,7 @@ function suggestSet(routine, item, idx){
     res.reps=set.cp?(+set.sr||KC.reps[Math.min(k,2)]):KC.reps[Math.min(k,2)]; res.why='Serie de calentamiento';
     return res;
   }
-  if (!hist.length){ if (ex.mode==='p' && !res.kg) res.kg=estimateKg(item.exId, range[0]); res.why= res.kg?'Peso inicial estimado por PandarIA':''; return res; }
+  if (!hist.length){ if (ex.mode==='p' && !res.kg) res.kg=estimateKg(item.exId, range[0]); res.why= res.kg?(iaOK('pesoInicial')?'Peso inicial estimado por PandarIA':pesoRefTxt()):''; return res; }
   const last=hist[0];
   const ref=last.sets[Math.min(wIdx<0?0:wIdx,last.sets.length-1)];
   if (!routine || !routine.pandaria){
@@ -2269,7 +2276,7 @@ function suggestSet(routine, item, idx){
     if (ex.mode==='p' && +ref.kg>0 && dolorRojo(item.exId)) return {kg:roundTo(+ref.kg*kb('dolor.semaforo').baja,incFor(ex)), reps:ref.reps, time:ref.time, why:tx('Te dolía: −25 % de carga','It hurt: −25 % load',{pt:'Doía: −25 % de carga'})};
     // 1.8.2: sin PandarIA el peso no cambia solo, pero si la última vez hiciste todas las repeticiones en todas las series, te lo decimos
     if (ex.mode==='p' && +ref.kg>0){ const mains=last.sets.filter(x=>!x.m&&x.t!=='c'), obj=work.map(x=>+x.reps||0);
-      if (mains.length && mains.length>=work.length && mains.every((x,i)=>(+x.reps||0)>=(obj[i]||obj[0]||0))) return {kg:ref.kg, reps:ref.reps, time:ref.time, why:'Hiciste todas las repeticiones: prueba a subir el peso'}; }
+      if (mains.length && mains.length>=work.length && mains.every((x,i)=>(+x.reps||0)>=(obj[i]||obj[0]||0))) return {kg:ref.kg, reps:ref.reps, time:ref.time, why:premOK()?'Hiciste todas las repeticiones: prueba a subir el peso':tx('🔒 PandarIA sabe cuánto subirte · Premium','🔒 PandarIA knows how much to add · Premium',{pt:'🔒 O PandarIA sabe quanto aumentar · Premium'})}; }
     return {kg:ref.kg, reps:ref.reps, time:ref.time, why:'Lo de la última vez'}; }
   // 1.8: la pausa se cuenta desde la última vez que hiciste el ejercicio, también si fue en descarga o en un día suave
   // (antes se contaba desde la última sesión «normal» y, tras una descarga, PandarIA creía que volvías de una pausa y bajaba otra vez)
@@ -6942,10 +6949,15 @@ function cuadCalcular(c){ const out={}, ahora=Date.now(), K=kb('fuerza.e1rm'), d
   return out; }
 // Aprende (si no está en pausa) y guarda solo si algo cambió. Devuelve true si cambió.
 function cuadAprender(){ try{ const c=cuadS(); if (c.pausa) return false; const nuevo=cuadCalcular(c), ahora=Date.now(), antes=JSON.stringify(c.items), I={};
-    for (const k of Object.keys(nuevo)){ const v=nuevo[k], p=c.items[k]; I[k]=Object.assign({},v,{desde:p&&p.desde||ahora}); if (!p) I[k].nuevo=1; else if (p.nuevo&&!p.avisado) I[k].nuevo=1; if (p&&p.avisado) I[k].avisado=p.avisado; }
+    // (la primera vez, al actualizar con años de historia, lo que ya sabe no se avisa: solo lo que aprenda después)
+    const primera=!c.t;
+    for (const k of Object.keys(nuevo)){ const v=nuevo[k], p=c.items[k]; I[k]=Object.assign({},v,{desde:p&&p.desde||ahora}); if (!p){ if (primera) I[k].avisado=ahora; else I[k].nuevo=1; } else if (p.nuevo&&!p.avisado) I[k].nuevo=1; if (p&&p.avisado) I[k].avisado=p.avisado;
+      if (p&&p.cambio&&!p.avisado) I[k].cambio=1;
+      if (p&&p.avisado&&typeof cuadCambioReal==='function'&&cuadCambioReal(p,v)){ I[k].nuevo=1; I[k].cambio=1; delete I[k].avisado; } }
     // lo que ya no se confirma: baja de nivel y, a los 6 meses sin datos, se olvida
     for (const k of Object.keys(c.items)){ if (I[k]) continue; const p=c.items[k]; if (!p||ahora-(+p.ult||+p.desde||0)>182*DAY) continue; if (cuadSeguro()&&p.g==='alimentacion') continue; I[k]=Object.assign({},p,{conf:'baja'}); }
-    c.items=I; c.t=ahora; if (JSON.stringify(I)===antes && c.h) return false; cuadSellar(c); return true; }catch(e){ try{ almDiag('cuaderno: '+(e&&e.message)); }catch(_){} return false; } }
+    const tenia=!!c.h; c.items=I; c.t=ahora; cuadSellar(c);   // (también sin cambios: la hora va dentro de la huella; si no se sellara, al abrir parecería dañado)
+    return !(JSON.stringify(I)===antes && tenia); }catch(e){ try{ almDiag('cuaderno: '+(e&&e.message)); }catch(_){} return false; } }
 function cuadTalVez(){ try{ if (!S||!S.settings||!S.settings.onboarded) return; const c=S.cuaderno; if (c&&c.pausa) return; if (cuadAprender()) save(); }catch(e){} }
 // Al abrir: comprueba la huella; dañado → la copia sana más nueva; sin ninguna → se rehace desde el historial (sin avisar)
 async function cuadComprobar(){ const c=S.cuaderno; if (!c||typeof c!=='object') return; if (c.h && almSuma(cuadContenido(c))===c.h) return;
@@ -6985,6 +6997,28 @@ const CUAD_UNI=x=>({fuerza:['sesiones','sessions','sessões'],proporcion:['sesio
 // Lo que se ve: sin Alimentación con TCA, menores o IMC bajo, ni nada si está en pausa (para las sugerencias)
 function cuadLista(){ const c=S.cuaderno; if (!c||!c.items) return []; const seg=cuadSeguro(); return Object.values(c.items).filter(x=>x&&x.tipo&&!(seg&&x.g==='alimentacion')); }
 window.PF_cuaderno=()=>{ const c=S.cuaderno; return c&&!c.pausa&&premOK()?cuadLista():[]; };   // lo que pueden usar las sugerencias (solo Premium y sin pausa)
+// 2.0 · B5 (entrega 4) · lo aprendido que usan las sugerencias de Premium: solo confianza media o alta, nunca en pausa ni en gratis.
+// (se calcula una vez por versión del cuaderno; su huella cambia cada vez que cambia)
+const CUADU={h:null,u:null};
+function cuadUso(){ const c=S&&S.cuaderno; if (!c||!c.items||c.pausa||!premOK()) return null; if (CUADU.h===c.h&&CUADU.u) return CUADU.u;
+  const u={saltos:{},cansancio:{},sinceridad:0};
+  for (const x of Object.values(c.items)){ if (!x||(x.conf!=='media'&&x.conf!=='alta')) continue;
+    if (x.tipo==='saltos'&&x.cl&&+x.salto>0) u.saltos[x.cl]=+x.salto; else if (x.tipo==='cansancio'&&x.ex) u.cansancio[x.ex]=+x.caida||0; else if (x.tipo==='sinceridad') u.sinceridad=+x.dif||0; }
+  CUADU.h=c.h; CUADU.u=u; return u; }
+// saltos reales de su gimnasio (aprendidos de 4 subidas iguales): solo en kg, sin lastre y dentro de lo razonable para ese equipo
+const SALTO_MAX={barra:5,mancuernas:5,maquina:10,kettlebell:8};
+function incAprendido(ex){ try{ if (!ex||ex.lastre||!ex.eq||enLb(ex)) return 0; const u=cuadUso(); if (!u) return 0; const cl=cuadCls(ex), v=cl&&u.saltos[cl];
+  return v>=0.5&&v<=(SALTO_MAX[cl]||5)?v:0; }catch(e){ return 0; } }
+// cansancio: si pierde 2 o más repeticiones de la primera a la última serie, la última va un salto por debajo de la primera
+// (siempre respecto a la primera, para que no vaya bajando de sesión en sesión). Sinceridad: las repeticiones previstas se
+// acercan a las que suele hacer, sin salir del rango. Nunca con dolor, con lastre, en calentamientos ni en métodos especiales.
+function cuadAjustarSerie(r,routine,item,idx){ const u=cuadUso(); if (!u||!r||!routine||!routine.pandaria||!item) return r; const ex=getEx(item.exId); if (!ex||ex.mode!=='p'||ex.lastre) return r;
+  const set=item.sets[idx]||{}; if (set.t==='c'||set.m||dolorRojo(item.exId)) return r; const work=item.sets.filter(x=>x.t!=='c'&&!x.m), w=work.indexOf(set); if (w<0) return r;
+  let o=r; const caida=u.cansancio[item.exId];
+  if (caida>=2 && work.length>=3 && w===work.length-1 && +r.kg>0){ const f=suggestSet0(routine,item,item.sets.indexOf(work[0])), inc=incFor(ex), kg=+f.kg>0?roundTo(+f.kg-inc,inc):0;
+    if (kg>0 && kg<+r.kg && (+r.kg-kg)/(+r.kg)<=0.12) o=Object.assign({},o,{kg, why:tx(`Aprendí que en la última serie pierdes unas ${fmtNum(Math.round(caida))} repeticiones: un salto menos para que llegues`,`I learned that you lose about ${fmtNum(Math.round(caida))} reps in the last set: one step less so you get there`,{pt:`Aprendi que na última série você perde umas ${fmtNum(Math.round(caida))} repetições: um salto a menos para você chegar`})}); }
+  const dif=u.sinceridad, rg=item.range; if (Math.abs(dif)>=1 && +o.reps>0 && Array.isArray(rg) && rg.length===2){ const rp=Math.max(+rg[0],Math.min(+rg[1],+o.reps+Math.round(dif))); if (rp!==+o.reps) o=Object.assign({},o,{reps:rp}); }
+  return o; }
 
 function load(){
   let migrated=false;
@@ -7980,6 +8014,7 @@ function boot(){
   setTimeout(pfCalentar,900);
   setTimeout(()=>{ try{ almArrancar(); }catch(e){} },2500);   // Batería 5: archivos (comprobar o mudarse), sin bloquear la apertura
   setTimeout(cuadTalVez,6000); setInterval(()=>{ const c=S&&S.cuaderno; if (!c||!c.t||dayKey(c.t)!==dayKey()) cuadTalVez(); },3600000);   // Batería 5 (entrega 3): el cuaderno aprende
+  try{ iaZ(); }catch(e){} setTimeout(()=>{ if (iaCongelar()) save(); },3000); setInterval(()=>{ if (iaCongelar()) save(); },3600000);   // Batería 5 (entrega 4): lo congelado de quien ya tenía la app
   setInterval(tick,250);
   scheduleReminder();
   if (!S.settings.onboarded) setTimeout(()=>openLayer('onboard',{step:0,level:'principiante',preset:null}),300);
@@ -8210,6 +8245,9 @@ SCREENS.editor = p => {
   if (pIA(r)) b+=`<div class="field"><label>Objetivo de la rutina</label><div class="chips">${Object.entries(GOALS).map(([k,g])=>`<button class="chip ${r.goal===k?'on':''}" data-a="edGoal" data-v="${k}">${g.n}</button>`).join('')}</div></div>`;
   b+=metChips;
   b+=`<div class="sec">${tx('Ejercicios','Exercises')} (${r.items.length})</div>`;
+  // 2.0 · B5 (entrega 4): en gratis, el peso de un ejercicio nuevo es de referencia (solo aquí, al crear o editar; nunca entrenando)
+  if (r.items.some(it=>getEx(it.exId).mode==='p')){ if (!iaOK('pesoInicial')) b+=`<div class="banner" style="margin-bottom:10px"><span class="ic">${I('info',18)}</span><div class="grow xs" style="line-height:1.45">${tx('Es solo un peso de referencia. Con Premium, PandarIA te ajusta los pesos y te sugiere cómo empezar y mejorar.','It is only a reference weight. With Premium, PandarIA adjusts your weights and suggests how to start and improve.',{pt:'É só um peso de referência. Com o Premium, o PandarIA ajusta seus pesos e sugere como começar e melhorar.'})}</div></div>`;
+    else if (iaVentaja('pesoInicial')) b+=`<div style="margin:-4px 0 10px">${iaVentajaHtml(tx('Peso de partida, series y descanso calculados por PandarIA. Con Premium, PandarIA te ajusta el peso en cada serie.','Starting weight, sets and rest worked out by PandarIA. With Premium, PandarIA adjusts your weight in every set.',{pt:'Peso inicial, séries e descanso calculados pelo PandarIA. Com o Premium, o PandarIA ajusta seu peso em cada série.'}))}</div>`; }
   r.items.forEach((it,idx)=>{
     const ex=getEx(it.exId), sup=supJunto(r.items,idx);
     const supNext = sup && r.items[idx+1] && r.items[idx+1].superset===it.superset;
@@ -8458,6 +8496,7 @@ SCREENS.exercise = p => {
     const pts=h.slice().reverse().map(e=>({x:e.date,y: ex.mode==='p'?Math.max(...e.sets.map(s=>+s.kg||0)): ex.mode==='t'?Math.max(...e.sets.map(s=>+s.time||0)):Math.max(...e.sets.map(s=>+s.reps||0))}));
     if (pts.length>1) b+=`<div class="card">${lineChart(pts.map(p=>({x:p.x,y:ex.mode==='p'?toUnit(p.y, ex):p.y})),{unit:ex.mode==='p'?exUnit(ex):ex.mode==='t'?'s':'reps'})}</div>`;
     if (ex.mode==='p') b+=e1Card(ex.id);
+    if (ex.mode==='p'||ex.mode==='r') b+=`<button class="btn wide" style="margin-bottom:12px" data-a="fzEj" data-v="${esc(ex.id)}">💪 ${tx('Tu fuerza','Your strength',{pt:'Sua força'})}</button>`;   // 2.0 · B5 (entrega 4)
     b+=`<div class="card" style="padding:4px 14px">${h.slice(0,5).map((e,i)=>`<div class="kv"><span class="mut">${fmtDate(e.date)}</span><span>${e.sets.map(s=>ex.mode==='p'?`${fmtNum(toUnit(s.kg, ex))}×${s.reps}`:ex.mode==='t'?fmtTime(s.time):s.reps).join(' · ')}</span></div>`).join('')}</div>`;
   }
   const alts=alternatives(ex.id).slice(0,4);
@@ -8604,6 +8643,132 @@ A.cuadBorrarTodo=()=>confirmBox({title:tx('¿Borrar todo lo aprendido?','Delete 
   ok:()=>{ const c=cuadS(); c.items={}; c.todo=Date.now(); c.borrado={}; c.consejos=[]; c.cbase=Object.assign({},(S.gustos&&S.gustos.quita)||{}); cuadSellar(c); save(); refreshTop(); toast(tx('Cuaderno borrado','Notebook deleted',{pt:'Caderno apagado'})); }});
 A.cuadPausa=()=>{ const c=cuadS(); c.pausa=!c.pausa; cuadSellar(c); save(); if (!c.pausa) cuadTalVez(); refreshTop(); };
 A.cuadAvisos=()=>{ const c=cuadS(); c.avisos=c.avisos===false; cuadSellar(c); save(); refreshTop(); };
+/* 2.0 · Batería 5 (entrega 4) · «Tu fuerza»: los 5 movimientos básicos, cada uno con tu ejercicio principal.
+   Gratis (Eddy, 22 dic): los 5 patrones con su mejor marca real de los últimos 3 meses (son sus datos, no un cálculo de
+   PandarIA: la fuerza estimada ya era Premium en la ficha) y la gráfica borrosa con su curva de verdad («Ejemplo» si no hay datos).
+   Premium: fuerza estimada (regla fuerza.e1rm), cambio en 3 meses, gráfica por meses con toda la historia, mejor marca,
+   saltos, proporciones, récord previsto (solo confianza alta y al alza; nunca en menores ni con dolor o lesión en ese
+   ejercicio) y fuerza relativa al peso (al tocar un ejercicio; nunca en menores, TCA ni IMC bajo).
+   Calistenia: con lastre cuenta tu peso (la parte que mueves) más el lastre; sin lastre, el máximo de repeticiones.
+   Se calcula una vez mientras no cambien los datos (PF_DV). */
+const FZ_PAT=[['empuje_h',['empuje_h']],['empuje_v',['empuje_v']],['sentadilla',['sentadilla']],['bisagra',['bisagra']],['tiron',['tiron_h','tiron_v']]];
+const fzPatN=k=>({empuje_h:tx('Empuje horizontal','Horizontal push',{pt:'Empurrar horizontal'}),empuje_v:tx('Empuje vertical','Vertical push',{pt:'Empurrar vertical'}),sentadilla:tx('Sentadilla','Squat',{pt:'Agachamento'}),bisagra:tx('Bisagra de cadera','Hip hinge',{pt:'Dobradiça de quadril'}),tiron:tx('Tirón','Pull',{pt:'Puxada'})})[k]||k;
+const FZ={dv:-1, ej:null};
+const fzMed=a=>{ const s=a.slice().sort((x,y)=>x-y), m=s.length>>1; return s.length%2?s[m]:(s[m-1]+s[m])/2; };
+const fzMesK=t=>{ const d=new Date(t); return d.getFullYear()*12+d.getMonth(); };
+// por ejercicio: un valor por sesión (fuerza estimada, o repeticiones sin lastre), el mejor de cada mes y la mejor serie real
+function fzTodos(){ if (FZ.dv===PF_DV && FZ.ej) return FZ.ej; const R={}, bw=bodyWeight();
+  for (const s of (S.sessions||[])){ if (!s||!Array.isArray(s.items)) continue; const t=+s.end||+s.start; if (!(t>0)) continue;
+    const aj=s.ajuste&&+s.ajuste.f<1;   // (como el cuaderno: los días aligerados y con dolor no cuentan)
+    for (const it of s.items){ if (!it||!it.exId||!Array.isArray(it.sets)||aj||it.dolorAj) continue; const ex=getEx(it.exId); if (!ex||ex.missing||(ex.mode!=='p'&&ex.mode!=='r')) continue;
+      const w=it.sets.filter(x=>x&&x.done&&x.t!=='c'); if (!w.length) continue;
+      const pc=ex.lastre?bw*((LASTRE_COMO[ex.base]||[0,1])[1]):0; let v=0, mej=null;
+      if (ex.mode==='p'){ const M=kb('fuerza.e1rm').mejorReps, P=w.filter(x=>(+x.kg||0)+pc>0&&(+x.reps||0)>0&&+x.reps<=M);
+        for (const x of P){ const f=e1rm((+x.kg||0)+pc,+x.reps); if (f>v){ v=f; mej={kg:+x.kg||0,reps:+x.reps,f}; } } }
+      else for (const x of w){ const r=+x.reps||0; if (r>v){ v=r; mej={reps:r,f:r}; } }
+      if (!(v>0)) continue; v=Math.round(v*10)/10;
+      const E=R[it.exId]||(R[it.exId]={id:it.exId,mode:ex.mode,lastre:!!ex.lastre,pat:ex.pat,v:[],mes:{},mejor:null});
+      E.v.push({t,v,m:mej}); const mk=fzMesK(t); if (!(E.mes[mk]>=v)) E.mes[mk]=v; if (!E.mejor||v>E.mejor.v) E.mejor={t,v,m:mej}; } }
+  Object.values(R).forEach(E=>E.v.sort((a,b)=>a.t-b.t)); FZ.dv=PF_DV; FZ.ej=R; return R; }
+// lo de hoy de un ejercicio: fuerza (mediana de las 3 últimas en 6 meses, como el cuaderno), cambio en 3 meses y confianza
+function fzHoy(id){ const E=fzTodos()[id]; if (!E) return null; const ahora=Date.now(), v=E.v.filter(x=>ahora-x.t<182*DAY);
+  const r={E, n:v.length, ult:v.length?v[v.length-1].t:0, f:null, c3:null, conf:null};
+  if (v.length>=CUAD_MIN.fuerza){ r.f=Math.round(fzMed(v.slice(-3).map(x=>x.v))*10)/10; const viejo=v.filter(x=>ahora-x.t>=75*DAY);
+    if (viejo.length>=2) r.c3=Math.round((r.f/fzMed(viejo.slice(-3).map(x=>x.v))-1)*100); r.conf=cuadConf(v.length,CUAD_MIN.fuerza,r.ult); }
+  const c=S.cuaderno&&S.cuaderno.items&&S.cuaderno.items['fuerza:'+id]; if (c&&c.conf) r.conf=c.conf;
+  const tres=E.v.filter(x=>ahora-x.t<91*DAY); r.mejor3=tres.length?tres.reduce((a,x)=>x.v>a.v?x:a):null; return r; }
+// el ejercicio principal de cada patrón: el que más hiciste en 6 meses (si no, en toda tu historia)
+function fzPatrones(){ const T=fzTodos(), ahora=Date.now();
+  return FZ_PAT.map(([k,pats])=>{ const L=Object.values(T).filter(E=>pats.includes(E.pat)); if (!L.length) return {k,id:null};
+    const sc=E=>[E.v.filter(x=>ahora-x.t<182*DAY).length, E.v.length, E.v[E.v.length-1].t];
+    L.sort((a,b)=>{ const A=sc(a), B=sc(b); return B[0]-A[0]||B[1]-A[1]||B[2]-A[2]; }); return {k,id:L[0].id}; }); }
+const fzVal=(E,v)=>E.mode==='r'?`${fmtNum(Math.round(v))} reps`:fmtKg(Math.round(v*10)/10, E.id);
+// la serie real: «80 kg × 5», con lastre «+10 kg × 5», sin lastre «12 reps»
+const fzSerie=(E,m)=>!m?'—':E.mode==='r'?`${fmtNum(m.reps)} reps`:`${E.lastre?'+':''}${fmtKg(m.kg, E.id)} × ${fmtNum(m.reps)}`;
+// récord previsto: confianza alta, al alza (pendiente de los meses de los últimos 6 y +% en 3 meses), nunca en menores ni con dolor o lesión
+function fzPrevisto(id,H){ try{ if (!H||H.f==null||H.conf!=='alta'||!(H.c3>0)||H.E.mode!=='p'||H.E.lastre) return null;
+    const age=+(S.profile||{}).age||0; if (age>0&&age<18) return null; if (dolorRojo(id)||profileBlocks(id)||((S.settings.avoid||{})[id]==='molesta')) return null;
+    const ahoraM=fzMesK(Date.now()), P=Object.entries(H.E.mes).map(([k,v])=>[+k,v]).filter(([k])=>ahoraM-k<=6).sort((a,b)=>a[0]-b[0]); if (P.length<3) return null;
+    const mx=P.reduce((a,p)=>a+p[0],0)/P.length, my=P.reduce((a,p)=>a+p[1],0)/P.length, num=P.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0), den=P.reduce((a,p)=>a+(p[0]-mx)**2,0);
+    const pend=den?num/den:0; if (!(pend>0)) return null;   // kg por mes
+    const lb=exUnit(id)==='lb', paso=lb?10:5, u=toUnit(H.f,id); let meta=(Math.floor(u/paso+1e-9)+1)*paso; if (meta-u<paso*0.4) meta+=paso;
+    const metaKg=lb?meta/2.20462:meta, meses=(metaKg-H.f)/pend; if (!(meses>0)||meses>9) return null;
+    const d=new Date(Date.now()+meses*30.44*DAY), q=d.getDate()<=10?0:d.getDate()<=20?1:2, mes=d.toLocaleDateString(NLOC(),d.getFullYear()!==new Date().getFullYear()?{month:'long',year:'numeric'}:{month:'long'});
+    const cuando=[tx(`hacia principios de ${mes}`,`around early ${mes}`,{pt:`por volta do início de ${mes}`}),tx(`hacia mediados de ${mes}`,`around mid-${mes}`,{pt:`por volta de meados de ${mes}`}),tx(`hacia finales de ${mes}`,`around late ${mes}`,{pt:`por volta do fim de ${mes}`})][q];
+    return tx(`A este ritmo, tu fuerza estimada en ${esc(trS(getEx(id).n))} llegará a ${fmtNum(meta)} ${lb?'lb':'kg'} ${cuando}.`,`At this pace, your estimated strength in ${esc(trS(getEx(id).n))} will reach ${fmtNum(meta)} ${lb?'lb':'kg'} ${cuando}.`,{pt:`Neste ritmo, sua força estimada em ${esc(trS(getEx(id).n))} vai chegar a ${fmtNum(meta)} ${lb?'lb':'kg'} ${cuando}.`}); }catch(e){ return null; } }
+// gráfica por meses (x = el día 1 de cada mes)
+const fzPuntos=E=>Object.entries(E.mes).map(([k,v])=>({x:new Date(Math.floor(+k/12),(+k)%12,1).getTime(),y:E.mode==='r'?v:Math.round(toUnit(v,E.id)*10)/10})).sort((a,b)=>a.x-b.x);
+function fzBorrosa(E){ let pts=E?fzPuntos(E):[], ej=false; if (pts.length<2){ ej=true; const t0=Date.now()-5*30*DAY; pts=[60,62,61,65,67,70].map((y,i)=>({x:t0+i*30*DAY,y})); }
+  return `<div style="position:relative;margin-top:10px"><div aria-hidden="true" style="filter:blur(6px);pointer-events:none;user-select:none">${lineChart(pts,{unit:E&&E.mode==='r'?'reps':exUnit(E?E.id:null)})}</div>`
+    +`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px"><span style="font-size:22px">🔒</span>${ej?`<span class="xs mut">${tx('Ejemplo','Example',{pt:'Exemplo'})}</span>`:''}</div></div>`; }
+const fzPremBtn=()=>`<button class="btn primary wide" style="margin-top:12px" data-a="openPremium">${tx('Ver Premium','See Premium',{pt:'Ver Premium'})}</button>`;
+SCREENS.fuerza=()=>{ const prem=premOK(), P=fzPatrones();
+  let h=lhdr(tx('Tu fuerza','Your strength',{pt:'Sua força'}))+`<div class="lbody"><p class="mut sm" style="margin-top:0;line-height:1.45">${prem?tx('Tus 5 movimientos básicos con tu ejercicio principal de cada uno: tu fuerza estimada de hoy y cuánto cambió en 3 meses.','Your 5 basic movements with your main exercise for each: your estimated strength today and how much it changed in 3 months.',{pt:'Seus 5 movimentos básicos com seu exercício principal de cada um: sua força estimada de hoje e quanto mudou em 3 meses.'}):tx('Tus 5 movimientos básicos con tu ejercicio principal de cada uno y tu mejor serie de los últimos 3 meses.','Your 5 basic movements with your main exercise for each and your best set of the last 3 months.',{pt:'Seus 5 movimentos básicos com seu exercício principal de cada um e sua melhor série dos últimos 3 meses.'})}${kbLink('fuerza.e1rm',tx('Cómo se calcula','How it is worked out',{pt:'Como se calcula'}))}</p>`;
+  for (const {k,id} of P){ const H=id?fzHoy(id):null, nm=id?esc(trS(getEx(id).n)):'';
+    h+=`<button class="card row tap" style="width:100%;text-align:left;gap:12px;align-items:center" ${id?`data-a="fzEj" data-v="${esc(id)}"`:'disabled'}><div class="grow"><div class="xs mut">${fzPatN(k)}</div>`;
+    if (!id) h+=`<div class="sm" style="margin-top:3px;line-height:1.4">${tx('Entrena un ejercicio de este tipo 3 veces y aquí verás tu fuerza.','Train an exercise of this type 3 times and you will see your strength here.',{pt:'Treine um exercício deste tipo 3 vezes e aqui você verá sua força.'})}</div></div></button>`;
+    else { h+=`<div class="b">${nm}</div>`;
+      if (H.E.mode==='r'||!prem){ const m=H.mejor3||H.E.mejor; h+=`<div class="sm" style="margin-top:3px">${fzSerie(H.E,m.m)}<span class="xs mut"> · ${H.mejor3?tx('mejor serie en 3 meses','best set in 3 months',{pt:'melhor série em 3 meses'}):fmtDate(m.t)}</span></div>`; }
+      else if (H.f==null) h+=`<div class="sm" style="margin-top:3px;line-height:1.4">${tx('Entrena este ejercicio 3 veces y aquí verás tu fuerza.','Train this exercise 3 times and you will see your strength here.',{pt:'Treine este exercício 3 vezes e aqui você verá sua força.'})}</div>`;
+      else h+=`<div class="sm" style="margin-top:3px"><b>${fzVal(H.E,H.f)}</b>${H.c3!=null?` <span class="${H.c3>=0?'':'mut'}">${H.c3>0?'+':H.c3<0?'−':''}${fmtNum(Math.abs(H.c3))} %</span> <span class="xs mut">${tx('en 3 meses','in 3 months',{pt:'em 3 meses'})}</span>`:''}</div>`;
+      h+=`</div>${I('right',18)}</button>`; } }
+  if (!prem) h+=`<div class="card" style="text-align:center"><div class="b">${tx('Tu fuerza completa · Premium','Your full strength · Premium',{pt:'Sua força completa · Premium'})} 🔒</div><div class="sm mut" style="margin-top:4px;line-height:1.45">${tx('Tu fuerza estimada y cuánto crece, la gráfica con toda tu historia, tus récords previstos y tus proporciones.','Your estimated strength and how it grows, the chart with your whole history, your predicted records and your ratios.',{pt:'Sua força estimada e quanto cresce, o gráfico com toda a sua história, seus recordes previstos e suas proporções.'})}</div>${fzBorrosa(P[0]&&P[0].id?fzTodos()[P[0].id]:null)}${fzPremBtn()}</div>`;
+  return h+`</div>`; };
+SCREENS.fuerzaEj=p=>{ const id=p&&p.id, ex=getEx(id), prem=premOK(), H=fzHoy(id), nm=esc(trS(ex.n));
+  let h=lhdr(nm)+`<div class="lbody">`;
+  if (!H){ return h+`<div class="card sm mut" style="line-height:1.5">${tx('Entrena este ejercicio 3 veces y aquí verás tu fuerza.','Train this exercise 3 times and you will see your strength here.',{pt:'Treine este exercício 3 vezes e aqui você verá sua força.'})}</div></div>`; }
+  const E=H.E, mej=E.mejor;
+  if (!prem){
+    const m=H.mejor3||mej; h+=`<div class="stats"><div class="stat"><div class="v">${fzSerie(E,m.m)}</div><div class="l">${H.mejor3?tx('Mejor serie en 3 meses','Best set in 3 months',{pt:'Melhor série em 3 meses'}):tx('Tu mejor serie','Your best set',{pt:'Sua melhor série'})}</div></div><div class="stat"><div class="v">${fmtNum(E.v.length)}</div><div class="l">${tx('Sesiones','Sessions',{pt:'Sessões'})}</div></div></div>`;
+    h+=`<div class="card" style="text-align:center"><div class="b">${tx('Cómo crece tu fuerza · Premium','How your strength grows · Premium',{pt:'Como sua força cresce · Premium'})} 🔒</div>${fzBorrosa(E)}<div class="sm mut" style="margin-top:6px;line-height:1.45">${tx('Con Premium ves tu fuerza estimada mes a mes, tu récord previsto, tus saltos de peso y tus proporciones.','With Premium you see your estimated strength month by month, your predicted record, your weight jumps and your ratios.',{pt:'Com o Premium você vê sua força estimada mês a mês, seu recorde previsto, seus saltos de peso e suas proporções.'})}</div>${fzPremBtn()}</div>`;
+    return h+`</div>`; }
+  if (E.mode==='r') h+=`<div class="stats"><div class="stat"><div class="v">${fzSerie(E,(H.mejor3||mej).m)}</div><div class="l">${tx('Máximo en 3 meses','Max in 3 months',{pt:'Máximo em 3 meses'})}</div></div><div class="stat"><div class="v">${fzSerie(E,mej.m)}</div><div class="l">${tx('Tu mejor marca','Your best mark',{pt:'Sua melhor marca'})}</div></div></div><p class="xs mut" style="line-height:1.45">${tx('Sin lastre se cuenta tu máximo de repeticiones. Con «Con lastre» se cuenta tu peso más el lastre.','Without extra load your max reps are counted. With “Weighted” your body weight plus the load is counted.',{pt:'Sem lastro conta seu máximo de repetições. Com «Com lastro» conta seu peso mais o lastro.'})}</p>`;
+  else h+=`<div class="stats"><div class="stat"><div class="v">${H.f!=null?fzVal(E,H.f):'—'}</div><div class="l">${tx('Fuerza estimada hoy','Estimated strength today',{pt:'Força estimada hoje'})}</div></div><div class="stat"><div class="v">${H.c3!=null?(H.c3>0?'+':H.c3<0?'−':'')+fmtNum(Math.abs(H.c3))+' %':'—'}</div><div class="l">${tx('En 3 meses','In 3 months',{pt:'Em 3 meses'})}</div></div></div>`
+    +`<div class="card row" style="gap:10px"><span style="font-size:20px">🏅</span><div class="grow sm">${tx('Tu mejor marca real','Your best real mark',{pt:'Sua melhor marca real'})}: <b>${fzSerie(E,mej.m)}</b> <span class="xs mut">· ${fmtDate(mej.t)}</span></div></div>`;
+  if (H.f==null&&E.mode==='p') h+=`<div class="card sm mut" style="line-height:1.5">${tx('Entrena este ejercicio 3 veces en 6 meses y aquí verás tu fuerza de hoy.','Train this exercise 3 times in 6 months and you will see your strength today here.',{pt:'Treine este exercício 3 vezes em 6 meses e aqui você verá sua força de hoje.'})}</div>`;
+  const pts=fzPuntos(E); if (pts.length>1) h+=`<div class="sec">${E.mode==='r'?tx('Tus repeticiones, mes a mes','Your reps, month by month',{pt:'Suas repetições, mês a mês'}):tx('Tu fuerza, mes a mes','Your strength, month by month',{pt:'Sua força, mês a mês'})}</div><div class="card">${lineChart(pts,{unit:E.mode==='r'?'reps':exUnit(id)})}</div>`;
+  const pr=fzPrevisto(id,H); if (pr) h+=`<div class="card row" style="gap:10px;align-items:flex-start"><span style="font-size:20px">🎯</span><div class="grow sm" style="line-height:1.45">${pr}<div class="xs mut" style="margin-top:3px">${tx('Es una previsión con tu ritmo de los últimos meses, no una meta.','It is a forecast based on your pace in recent months, not a goal.',{pt:'É uma previsão com seu ritmo dos últimos meses, não uma meta.'})}</div></div></div>`;
+  const L=[]; try{ const bw=bodyWeight(); if (E.mode==='p'&&H.f>0&&bw>0&&!cuadSeguro()) L.push(tx(`${fmtNum(Math.round(H.f/bw*100)/100)} veces tu peso en ${nm}.`,`${fmtNum(Math.round(H.f/bw*100)/100)} times your body weight in ${nm}.`,{pt:`${fmtNum(Math.round(H.f/bw*100)/100)} vezes o seu peso em ${nm}.`})); }catch(e){}
+  try{ const it=S.cuaderno&&S.cuaderno.items||{}, cl=cuadCls(ex), sa=cl&&it['saltos:'+cl]; if (sa) L.push(cuadTexto(sa).d);
+    Object.values(it).filter(x=>x&&x.tipo==='proporcion'&&(x.a===id||x.b===id)).slice(0,3).forEach(x=>L.push(cuadTexto(x).d)); }catch(e){}
+  if (L.length) h+=`<div class="card">`+L.map((l,i)=>`<div class="row" style="gap:10px;align-items:flex-start;padding:6px 0;${i?'border-top:1px solid var(--line)':''}"><span style="color:var(--act)">${I('spark',16)}</span><span class="sm" style="line-height:1.45">${l}</span></div>`).join('')+`</div>`;
+  h+=`<p class="xs mut" style="line-height:1.45">${tx('La fuerza estimada es tu máximo a una repetición calculado con tus series de hasta 10 repeticiones; los días con dolor o aligerados no cuentan.','Estimated strength is your one-rep max worked out from your sets of up to 10 reps; days with pain or lightened days do not count.',{pt:'A força estimada é seu máximo de uma repetição calculado com suas séries de até 10 repetições; os dias com dor ou aliviados não contam.'})}${kbLink('fuerza.e1rm',tx('Cómo se calcula','How it is worked out',{pt:'Como se calcula'}))}</p>`;
+  return h+`</div>`; };
+A.fzAbrir=()=>openLayer('fuerza');
+A.fzEj=id=>{ if (!id||!getEx(id)||getEx(id).missing) return; openLayer('fuerzaEj',{id,key:'fz:'+id}); };
+// tarjeta de arriba de Historial (sin cálculos: solo abre la pantalla)
+const fzTarjeta=()=>`<button class="card row tap" style="width:100%;text-align:left;gap:12px;margin-bottom:12px" data-a="fzAbrir"><span style="font-size:22px">💪</span><div class="grow"><div class="b">${tx('Tu fuerza','Your strength',{pt:'Sua força'})}</div><div class="xs mut">${tx('Tus 5 movimientos básicos y cómo crecen','Your 5 basic movements and how they grow',{pt:'Seus 5 movimentos básicos e como crescem'})}</div></div>${I('right',18)}</button>`;
+/* 2.0 · Batería 5 (entrega 4) · avisos «Aprendí…»: cuando el cuaderno guarda algo nuevo con confianza media o alta, o algo
+   cambia de verdad (tus saltos pasan de 2,5 a 2 kg). Premium: como mucho 1 al día y 3 por semana, al final del resumen de un
+   entreno o, si no fue tras un entreno, en Mi PandarIA. Gratis: 1 por semana, solo en el resumen, con el tema a la vista y el
+   detalle con candado. Nunca durante un entreno ni como notificación. Con embarazo, lactancia, TCA, menores o IMC bajo, nada
+   de comida, peso corporal ni ayuno. Al tocarlo se abre Qué aprendió PandarIA; se apagan con su interruptor (también en gratis).
+   Lo que se avisó queda anotado (S.settings.aprAv) para que el mismo resumen enseñe siempre el mismo aviso. */
+function aprCandidato(){ const c=S.cuaderno; if (!c||!c.items||c.pausa||c.avisos===false) return null; let sens=false; try{ sens=cuadSeguro()||embarazada(); }catch(e){}
+  return Object.values(c.items).filter(x=>x&&x.tipo&&x.nuevo&&!x.avisado&&(x.conf==='media'||x.conf==='alta')&&!(sens&&x.g==='alimentacion'))
+    .sort((a,b)=>(b.cambio?1:0)-(a.cambio?1:0)||(b.ult||0)-(a.ult||0))[0]||null; }
+const aprLg=()=>(S.settings.aprAv=Array.isArray(S.settings.aprAv)?S.settings.aprAv:[]);
+function aprHtml(e){ const c=S.cuaderno, x=c&&c.items&&c.items[e.k]; if (!x||!x.tipo||c.avisos===false) return ''; let sens=false; try{ sens=cuadSeguro()||embarazada(); }catch(_){}
+  if (sens&&x.g==='alimentacion') return ''; const T=cuadTexto(x); if (!T.t) return ''; const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+  const ini=e.c?tx('Cambió algo que sabía de ti','Something I knew about you changed',{pt:'Mudou algo que eu sabia de você'}):tx('Aprendí algo nuevo','I learned something new',{pt:'Aprendi algo novo'});
+  if (e.p&&premOK()) return `<button class="card row tap" style="width:100%;text-align:left;gap:10px;align-items:flex-start;margin-top:12px" data-a="cuadAbrir"><span style="font-size:20px">🐼</span><div class="grow"><div class="b sm">${ini}: ${lc(T.t)}</div><div class="sm" style="margin-top:3px;line-height:1.45">${T.d}</div></div>${I('right',18)}</button>`;
+  return `<div class="card" style="margin-top:12px"><button class="row tap" style="width:100%;text-align:left;gap:10px;align-items:flex-start;background:none;border:0;padding:0;color:inherit" data-a="cuadAbrir"><span style="font-size:20px">🐼</span><div class="grow b sm">${ini}: ${lc(T.t)} 🔒</div></button><div class="xs mut" style="margin-top:6px;line-height:1.45">${tx('Con Premium ves qué aprendí y lo uso en tus pesos y consejos.','With Premium you see what I learned and I use it in your weights and tips.',{pt:'Com o Premium você vê o que aprendi e eu uso isso nos seus pesos e conselhos.'})}</div><button class="btn primary wide" style="margin-top:10px" data-a="openPremium">${tx('Ver Premium','See Premium',{pt:'Ver Premium'})}</button></div>`; }
+// donde: 'resumen' (con el id de la sesión) o 'mi' (Mi PandarIA, solo Premium)
+function aprAviso(donde, sid){ try{ if (!S||!S.cuaderno) return ''; const Lg=aprLg(), hoy=dayKey();
+    const ya=donde==='resumen'?(sid&&Lg.find(y=>y.sid===sid)):Lg.find(y=>y.dia===hoy&&y.d==='mi'); if (ya) return aprHtml(ya);
+    const prem=premOK(); if (donde!=='resumen'&&!prem) return '';
+    // solo en el resumen del entreno recién terminado (no al abrir uno viejo desde el historial)
+    if (donde==='resumen'){ const s=(S.sessions||[]).find(y=>y.id===sid); if (!s||Date.now()-(+s.end||0)>3*36e5) return ''; }
+    const x=aprCandidato(); if (!x) return ''; const ahora=Date.now(), sem=Lg.filter(y=>ahora-y.t<7*DAY);
+    if (prem){ if (Lg.some(y=>y.dia===hoy)||sem.length>=3) return ''; } else if (sem.length>=1) return '';
+    const e={t:ahora, dia:hoy, d:donde, k:x.k, sid:sid||null, p:prem?1:0, c:x.cambio?1:0}; Lg.push(e); while (Lg.length>30) Lg.shift();
+    x.avisado=ahora; delete x.nuevo; delete x.cambio; cuadSellar(S.cuaderno); setTimeout(()=>{ try{ save(); }catch(_){} },0);
+    return aprHtml(e); }catch(e){ return ''; } }
+// lo que cambia de verdad en algo ya aprendido (para volver a avisar)
+function cuadCambioReal(p,v){ if (!p||!v||p.tipo!==v.tipo) return false; const d=(a,b)=>Math.abs((+a||0)-(+b||0));
+  switch(v.tipo){ case 'saltos': return d(p.salto,v.salto)>=0.25; case 'cansancio': return d(p.caida,v.caida)>=1; case 'sinceridad': return d(p.dif,v.dif)>=1;
+    case 'franja': return p.b!==v.b; case 'volumen': return p.banda!==v.banda; case 'proporcion': return d(p.r,v.r)>=8; case 'sueno': return d(p.dif,v.dif)>=5;
+    case 'comidas': return p.m!==v.m; default: return false; } }
 SCREENS.equip = () => {
   const eq=S.settings.equip;
   return lhdr('Mis equipos')+`<div class="lbody"><p class="mut sm" style="margin-top:0">Elige el equipo que tienes o quieres usar. El peso corporal y la esterilla siempre están incluidos.</p>
@@ -8637,6 +8802,49 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden && S && S
 // Todo lo de PandarIA (sugerencias, ajustes, estimaciones y algoritmos) es Premium. Sin Premium la rutina guarda su
 // interruptor de PandarIA, pero no hace nada hasta que llega Premium (entonces se activa sola).
 function premOK(){ return typeof isPremium!=='function' || isPremium(); }
+/* 2.0 · Batería 5 (entrega 4) · nada de la IA de PandarIA va en gratis (Eddy, 22 dic; checklist 3). Lo que se había escapado
+   pasa a Premium en silencio, también para quien ya tenía la app: sus datos no se tocan y lo que PandarIA ya le dejó puesto
+   (pesos, series y descansos de sus rutinas, su meta de agua y su meta de calorías) se queda congelado. Si pasa a Premium,
+   todo vuelve a calcularse. El fundador gratis (Bao el Pionero) conserva para siempre F1 a F6 con la etiqueta «Ventaja de
+   fundador»; no tiene lo de F7. Premium, Fundador PRO y códigos de regalo no notan nada. Los avisos de seguridad, para todos. */
+const IA_FUND={pesoInicial:1, series:1, agua:1, cafeina:1, ayuno:1, cuerpo:1};   // F1 a F6
+function iaFundador(){ try{ const m=S&&S.masc; return !!(m&&m.pio&&m.pio.ok); }catch(e){ return false; } }
+function iaOK(k){ if (premOK()) return true; return !!IA_FUND[k] && iaFundador(); }
+const iaVentaja=k=>!premOK()&&!!IA_FUND[k]&&iaFundador();
+const iaVentajaHtml=linea=>`<div class="xs" style="margin-top:6px;line-height:1.45"><span style="color:var(--goldt);font-weight:800">🏆 ${tx('Ventaja de fundador','Founder perk',{pt:'Vantagem de fundador'})}</span>${linea?` <span class="mut">· ${linea}</span>`:''}</div>`;
+// candado de siempre con su botón a Premium (para lo que se va de gratis)
+const iaCandado=(t,d)=>`<div class="card" style="text-align:center"><div class="b sm">${t} 🔒</div>${d?`<div class="xs mut" style="margin-top:4px;line-height:1.45">${d}</div>`:''}<button class="btn primary sm" style="margin-top:10px" data-a="openPremium">${tx('Ver Premium','See Premium',{pt:'Ver Premium'})}</button></div>`;
+// peso de referencia en gratis (F1 aparte): un mínimo fijo según el equipo, igual para todos y sin cálculo
+function pesoMinimo(ex){ const lb=enLb(ex), e=(ex&&ex.eq)||[], P=(kg,l)=>lb?l/2.20462:kg;
+  if (ex.lastre) return P(2.5,5);
+  if (e.includes('bar')||e.includes('hex')) return P(20,45);   // barra olímpica vacía
+  if (e.includes('ez')) return P(10,25);
+  if (e.includes('man')) return P(2,5);
+  if (e.includes('kb')) return P(4,10);
+  if (e.includes('maq')||e.includes('smi')) return P(5,10);    // primera placa
+  if (e.includes('pol')||e.includes('lmn')) return P(2.5,5);
+  return P(2.5,5); }
+const pesoRefTxt=()=>tx('Peso de referencia','Reference weight',{pt:'Peso de referência'});
+/* Lo congelado (checklist 3): quien ya tenía la app conserva su meta de agua y su meta de calorías y macros tal como estaban el
+   día de la actualización, sin recalcular; quien es Premium las tiene siempre al día (si deja de serlo, se quedan como estaban);
+   quien empieza en gratis desde la 2.0 tiene 2 L de agua (que cambia a mano) y el candado en las calorías.
+   S.settings.ia20 = {t, previo, agua (ml, sin lo del embarazo), aguaMano (ml, la que pone a mano), nut {kcal, prot, carbs, fat, goal}, dia} */
+function iaZ(){ const s=S.settings; if (!s.ia20||typeof s.ia20!=='object'||Array.isArray(s.ia20)) s.ia20={t:Date.now(), previo:(typeof ALM!=='undefined'&&ALM.lsBoot)?1:0}; return s.ia20; }
+function aguaBaseCalc(){ const w=bodyWeight(), K=kb('agua'), sx=(S.profile||{}).sex, ref=K.ref[sx==='h'?'h':sx==='m'?'m':'x']; return Math.round(Math.min(ref*K.max, Math.max(ref*K.min, K.mlkg*w))/50)*50; }
+const aguaEmbExtra=()=>embarazada()?((embEtapa()||{}).t==='lac'?kb('agua.embarazo').lactancia:kb('agua.embarazo').embarazo):0;   // seguridad: también en gratis
+function aguaGratis(){ const z=(S.settings&&S.settings.ia20)||{}; const b=+z.aguaMano>0?+z.aguaMano:+z.agua>0?+z.agua:2000; return Math.round((b+aguaEmbExtra())/50)*50; }
+// Al abrir (y cada hora): con Premium se guarda lo de hoy; en gratis, quien ya tenía la app lo congela una sola vez
+function iaCongelar(){ try{ if (!S||!S.settings||!S.settings.onboarded) return false; const z=iaZ(), prem=premOK(); let cambio=false;
+    if (!prem && !z.previo) return false;
+    if (prem || z.agua==null){ const a=aguaBaseCalc(); if (a>0 && z.agua!==a){ z.agua=a; cambio=true; } }
+    if (prem || z.nut==null){ let c=null; try{ c=habitos()?null:calcNutrition(); }catch(e){}
+      const v=c?{kcal:c.kcal, prot:c.prot, carbs:c.carbs, fat:c.fat, goal:c.goal}:false;
+      if (JSON.stringify(v)!==JSON.stringify(z.nut)){ z.nut=v; z.dia=dayKey(); cambio=true; } }
+    if (prem && !z.previo){ z.previo=1; cambio=true; }
+    return cambio; }catch(e){ return false; } }
+A.aguaMano=()=>{ const z=iaZ(), act=aguaGratis()-aguaEmbExtra();
+  promptBox({title:tx('Tu meta de agua','Your water goal',{pt:'Sua meta de água'}), text:uA()==='oz'?tx('En onzas al día.','In ounces per day.',{pt:'Em onças por dia.'}):tx('En litros al día (por ejemplo 2,5).','In litres per day (for example 2.5).',{pt:'Em litros por dia (por exemplo 2,5).'}), type:'number', value:uA()==='oz'?String(Math.round(act/OZ)):String(Math.round(act/100)/10),
+    ok:v=>{ const n=+String(v).trim().replace(',','.'); if (!(n>0)) return; const ml=uA()==='oz'?n*OZ:n*1000; if (ml<500||ml>6000){ toast(tx('Elige entre 0,5 y 6 L.','Pick between 0.5 and 6 L.',{pt:'Escolha entre 0,5 e 6 L.'})); return; } z.aguaMano=Math.round(ml/50)*50; save(); render(); } }); };
 function pIA(r){ return !!(r && r.pandaria) && premOK(); }
 const PREM_SET=['restSmart','checkin','period','report','rirAuto'];
 function restSmart(r){ return pIA(r) && S.settings.restSmart!==false; }
@@ -9106,6 +9314,8 @@ function finishWorkout(mode,endAt){
   S.active=null; closeRestOv(); save(true); releaseAwake();
   const ach=checkAch();
   replaceLayer('summary',{sid:session.id, created, ach, mode});
+  // 2.0 · B5 (entrega 4): el cuaderno aprende de este entreno y, si hay algo nuevo, el aviso «Aprendí…» sale en este resumen
+  setTimeout(()=>{ try{ if (cuadAprender()) save(); const L=LAYERS[LAYERS.length-1]; if (L&&L.t==='summary'&&L.p&&L.p.sid===session.id&&!MODALS.length&&!aprLg().some(y=>y.sid===session.id)&&aprCandidato()) renderLayers(); }catch(e){} },700);
   speak('¡Entreno completado! Buen trabajo.');
 }
 // 1.9.5.2: si dices que te sobraban 2 o más y en la serie siguiente, con el mismo peso, haces 4 menos, ibas más cerca del fallo
@@ -9131,6 +9341,7 @@ SCREENS.summary = p => {
   { const kc=gastoSesion(s); if (kc) lines.push(`${tx(`Gastaste unas ${kc.toLocaleString(NLOC())} kcal en este entreno (estimación con el Compendio de Actividades 2024).`,`You burned about ${kc} kcal in this workout (estimate from the 2024 Compendium of Physical Activities).`,{pt:`Você gastou umas ${kc.toLocaleString(NLOC())} kcal neste treino (estimativa com o Compêndio de Atividades 2024).`})}${kbLink('gasto.sesion',tx('Por qué','Why'))}`); }
   if (!lines.length) lines.push(tx('Sigue así. Cada entreno registrado ayuda a PandarIA a afinar tus sugerencias.','Keep it up. Every logged workout helps PandarIA fine-tune your suggestions.',{pt:'Continue assim. Cada treino registrado ajuda o PandarIA a afinar suas sugestões.'}));
   if (premOK()) b+=`<div class="sec">PandarIA</div><div class="card">`+lines.map(l=>`<div class="row" style="align-items:flex-start;padding:5px 0"><span style="color:var(--act)">${I('spark',16)}</span><span class="sm" style="line-height:1.45">${l}</span></div>`).join('')+'</div>';
+  b+=aprAviso('resumen', p.sid);   // 2.0 · B5 (entrega 4): «Aprendí…» al final del resumen
   // 1.9 · el cardio libre no sustituye la rutina del plan: si hoy toca y sigue pendiente, la ofrecemos
   if (!esCardioLibre(s) && s.routineId!=='__int' && S.cardioLuego && S.cardioLuego.day===dayKey()) b+=`<div class="card row" style="gap:10px;margin-top:12px"><span style="color:var(--act)">${I('heart',22)}</span><div class="grow sm"><b>${tx('Ahora tu cardio','Now your cardio',{pt:'Agora seu cardio'})}</b><br><span class="mut">${esc(cardioActN(S.cardioLuego.cfg.act))} · ${S.cardioLuego.cfg.min} min</span></div><button class="btn pri" style="flex:0 0 auto;padding:0 16px" data-a="cardioAhora2">${tx('Empezar','Start')}</button></div>`;
   if (esCardioLibre(s)){ const pend=rutinaHoyPendiente(); if (pend) b+=`<div class="card row" style="gap:10px;margin-top:12px"><span style="color:var(--act)">${I('dumbbell',22)}</span><div class="grow sm"><b>${tx('¿Empiezas ahora tu rutina de hoy?','Start today\'s routine now?')}</b><br><span class="mut">${esc(pend.name)} ${tx('sigue pendiente. El cardio de antes sirve de calentamiento.','is still pending. The cardio works as a warm-up.')}</span></div><button class="btn pri" style="flex:0 0 auto;padding:0 16px" data-a="cardioRutina" data-v="${pend.id}">${tx('Empezar','Start')}</button></div>`; }
@@ -9618,7 +9829,7 @@ function viewHistorial(){
   let h=`<div class="hdr"><h1>Mi historial</h1></div><div class="seg" style="margin-bottom:${sub.length>1?8:14}px">${Object.entries(HGRUPOS).map(([k,g])=>`<button class="${G===k?'on':''}" data-a="hgrp" data-v="g:${k}">${g.n()}</button>`).join('')}</div>`;
   if (sub.length>1) h+=`<div class="chips" style="margin-bottom:14px;flex-wrap:wrap">${sub.map(([k,n])=>`<button class="chip ${HSEG===k?'on':''}" data-a="hseg" data-v="${k}">${n()}</button>`).join('')}</div>`;
   h+='<!--hist-tabs-->';
-  if (HSEG==='resumen') h+=histResumen();
+  if (HSEG==='resumen') h+=fzTarjeta()+histResumen();   // 2.0 · B5 (entrega 4): «Tu fuerza» arriba de Historial
   else if (HSEG==='records') h+=histRecords();
   else if (HSEG==='progreso') h+=histProgreso();
   else if (HSEG==='cuerpo') h+=histCuerpo();
@@ -9813,16 +10024,18 @@ function recomposicion(){ const K=kb('cuerpo.recomposicion'), from=Date.now()-K.
   const dp=Math.abs(+pw[pw.length-1].peso-+pw[0].peso)/+pw[0].peso*100, dc=+cw[0].cintura-+cw[cw.length-1].cintura;
   const prs=S.sessions.filter(s=>s.end>=from).reduce((a,s)=>a+(s.prs||[]).length,0);
   return dp<K.pesoPct && dc>=K.cintura && prs>=K.prs ? {dc:Math.round(largoN(dc)*10)/10, prs} : null; }
-function cuerpoIndicesHtml(){ const ca=cinturaAltura(), bm=bmi(), rc=recomposicion(), K=kb('cuerpo.cintura_altura'); let L=[];
+// 2.0 · B5 (entrega 4): sus medidas y los números, para todos; el nivel de riesgo, la nota y la recomposición, Premium (fundador: F6)
+function cuerpoIndicesHtml(){ const ia=iaOK('cuerpo'), ca=cinturaAltura(), bm=bmi(), rc=ia?recomposicion():null, K=kb('cuerpo.cintura_altura'); let L=[];
   if (ca){ const col=['var(--ok)','var(--gold)','var(--bad)'][ca.nivel], t=[tx('sano','healthy',{pt:'saudável'}),tx('riesgo aumentado','increased risk',{pt:'risco aumentado'}),tx('riesgo alto','high risk',{pt:'risco alto'})][ca.nivel];
-    L.push(`<div class="kv"><span class="mut">${tx('Cintura / altura','Waist / height',{pt:'Cintura / altura'})}</span><span><b>${fmtNum(ca.r)}</b> <span class="xs" style="color:${col}">${t}</span></span></div>`); }
+    L.push(`<div class="kv"><span class="mut">${tx('Cintura / altura','Waist / height',{pt:'Cintura / altura'})}</span><span><b>${fmtNum(ca.r)}</b>${ia?` <span class="xs" style="color:${col}">${t}</span>`:''}</span></div>`); }
   if (bm && !embarazada()) L.push(`<div class="kv"><span class="mut">${tx('Índice de masa corporal','Body mass index',{pt:'Índice de massa corporal'})}</span><span><b>${fmtNum(Math.round(bm*10)/10)}</b></span></div>`);
   if (!L.length) return '';
   let nota='';
   if (ca && bm && bm>=K.imc && ca.nivel===0) { const al=bm>=27; nota=tx(`Tu IMC sale ${al?'alto':'algo alto'}, pero tu cintura está en rango sano. El IMC no distingue músculo de grasa: si entrenas fuerza, tu cintura dice más.`,`Your BMI comes out ${al?'high':'a little high'}, but your waist is in the healthy range. BMI does not tell muscle from fat: if you strength train, your waist says more.`,{pt:`Seu IMC sai ${al?'alto':'um pouco alto'}, mas sua cintura está na faixa saudável. O IMC não distingue músculo de gordura: se você treina força, sua cintura diz mais.`}); }
   else if (ca && ca.nivel>0) nota=tx('Por encima de 0,5 la grasa de la cintura se asocia con más riesgo para la salud. Bajar unos centímetros ya ayuda.','Above 0.5, waist fat is associated with more health risk. Losing a few centimetres already helps.',{pt:'Acima de 0,5, a gordura da cintura se associa a mais risco para a saúde. Perder alguns centímetros já ajuda.'});
   else if (!ca) nota=tx('Registra tu cintura para ver la relación cintura / altura: dice más que el IMC.','Log your waist to see your waist-to-height ratio: it says more than BMI.',{pt:'Registre sua cintura para ver a relação cintura / altura: ela diz mais que o IMC.'});
-  let h=`<div class="sec">${tx('Tu cuerpo en números','Your body in numbers',{pt:'Seu corpo em números'})}</div><div class="card" style="padding:4px 14px">${L.join('')}${nota?`<div class="xs mut" style="padding:8px 0 10px;line-height:1.45">${esc(nota)}${kbLink('cuerpo.cintura_altura',tx('Fuente','Source',{pt:'Fonte'}))}</div>`:''}</div>`;
+  if (!ia && ca) nota='';
+  let h=`<div class="sec">${tx('Tu cuerpo en números','Your body in numbers',{pt:'Seu corpo em números'})}</div><div class="card" style="padding:4px 14px">${L.join('')}${nota?`<div class="xs mut" style="padding:8px 0 10px;line-height:1.45">${esc(nota)}${kbLink('cuerpo.cintura_altura',tx('Fuente','Source',{pt:'Fonte'}))}</div>`:''}${!ia&&ca?`<button class="xs mut" style="display:block;padding:8px 0 10px;background:none;border:0;text-align:left;color:var(--mut);line-height:1.45" data-a="openPremium">🔒 ${tx('Qué dicen tus números y tu recomposición · Premium','What your numbers mean and your recomposition · Premium',{pt:'O que seus números dizem e sua recomposição · Premium'})}</button>`:''}${iaVentaja('cuerpo')?`<div style="padding-bottom:8px">${iaVentajaHtml(tx('Lo que dicen tus medidas, tu recomposición y tu ciclo. Con Premium, PandarIA analiza tu progreso a fondo.','What your measurements mean, your recomposition and your cycle. With Premium, PandarIA analyses your progress in depth.',{pt:'O que suas medidas dizem, sua recomposição e seu ciclo. Com o Premium, o PandarIA analisa seu progresso a fundo.'}))}</div>`:''}</div>`;
   if (rc) h+=`<div class="card" style="border-color:var(--ok)"><div class="b sm" style="color:var(--okt)">💪 ${tx('Recomposición','Recomposition',{pt:'Recomposição'})}</div><div class="sm" style="margin-top:4px;line-height:1.45">${tx(`Tu peso casi no cambia, tu cintura bajó ${fmtNum(rc.dc)} ${uL()} y sumaste ${rc.prs} ${rc.prs===1?"récord":"récords"} en 5 semanas: probablemente estás perdiendo grasa y ganando músculo a la vez. Que la báscula no te desanime.`,`Your weight barely changes, your waist went down ${fmtNum(rc.dc)} ${uL()} and you set ${rc.prs} ${rc.prs===1?"record":"records"} in 5 weeks: you are probably losing fat and gaining muscle at the same time. Do not let the scale discourage you.`,{pt:`Seu peso quase não muda, sua cintura baixou ${fmtNum(rc.dc)} ${uL()} e você somou ${rc.prs} ${rc.prs===1?"recorde":"recordes"} em 5 semanas: provavelmente está perdendo gordura e ganhando músculo ao mesmo tempo. Não deixe a balança desanimar você.`})}${kbLink('cuerpo.recomposicion',tx('Cómo lo sé','How I know',{pt:'Como eu sei'}))}</div></div>`;
   return h; }
 // 1.9.5.2 · Ciclo menstrual (opcional): solo para ver cómo rindes en cada fase; no es una herramienta de control del ciclo
@@ -9838,7 +10051,8 @@ function cicloHtml(){ const p=S.profile||{}; if (p.sex==='h') return ''; const C
   if (!C.on) return `<div class="card row" style="gap:10px"><span style="font-size:20px">🌸</span><div class="grow"><div class="b sm">${tx('Ciclo y rendimiento (opcional)','Cycle and performance (optional)',{pt:'Ciclo e desempenho (opcional)'})}</div><div class="xs mut" style="line-height:1.4">${tx('Apunta el inicio de tu regla y, tras 3 ciclos, PandarIA te muestra cómo rindes en cada fase.','Log the start of your period and, after 3 cycles, PandarIA shows how you perform in each phase.',{pt:'Anote o início da menstruação e, depois de 3 ciclos, o PandarIA mostra como você rende em cada fase.'})}${kbLink('ciclo.rendimiento',tx('Por qué','Why',{pt:'Por quê'}))}</div></div><button class="btn sm" data-a="cicloOn">${tx('Activar','Turn on',{pt:'Ativar'})}</button></div>`;
   const ini=(C.inicios||[]).slice().sort((a,b)=>a-b), ult=ini[ini.length-1], fa=cicloFases(), K=kb('ciclo.rendimiento');
   let t=ult?tx(`Último inicio: ${fmtDate(ult)} · ${ini.length} anotados.`,`Last start: ${fmtDate(ult)} · ${ini.length} logged.`,{pt:`Último início: ${fmtDate(ult)} · ${ini.length} anotados.`}):tx('Todavía no anotaste ninguno.','You have not logged any yet.',{pt:'Você ainda não anotou nenhum.'});
-  if (fa) t+=' '+tx(`En los primeros ${CICLO_TEMPRANA} días del ciclo rindes un ${Math.abs(fa.dif)} % ${fa.dif<0?'menos':'más'} que el resto del ciclo (${fa.n} entrenos).${Math.abs(fa.dif)<3?' Es una diferencia muy pequeña.':''}`,`In the first ${CICLO_TEMPRANA} days of your cycle you perform ${Math.abs(fa.dif)} % ${fa.dif<0?'worse':'better'} than in the rest of it (${fa.n} workouts).${Math.abs(fa.dif)<3?' That is a very small difference.':''}`,{pt:`Nos primeiros ${CICLO_TEMPRANA} dias do ciclo você rende ${Math.abs(fa.dif)} % ${fa.dif<0?'menos':'mais'} que no resto do ciclo (${fa.n} treinos).${Math.abs(fa.dif)<3?' É uma diferença muito pequena.':''}`});
+  if (!iaOK('cuerpo')){ if (ini.length) t+=' 🔒 '+tx('Cómo rindes en cada fase · Premium','How you perform in each phase · Premium',{pt:'Como você rende em cada fase · Premium'}); }   // 2.0 · B5 (entrega 4): el análisis, Premium (fundador: F6); anotar, para todas
+  else if (fa) t+=' '+tx(`En los primeros ${CICLO_TEMPRANA} días del ciclo rindes un ${Math.abs(fa.dif)} % ${fa.dif<0?'menos':'más'} que el resto del ciclo (${fa.n} entrenos).${Math.abs(fa.dif)<3?' Es una diferencia muy pequeña.':''}`,`In the first ${CICLO_TEMPRANA} days of your cycle you perform ${Math.abs(fa.dif)} % ${fa.dif<0?'worse':'better'} than in the rest of it (${fa.n} workouts).${Math.abs(fa.dif)<3?' That is a very small difference.':''}`,{pt:`Nos primeiros ${CICLO_TEMPRANA} dias do ciclo você rende ${Math.abs(fa.dif)} % ${fa.dif<0?'menos':'mais'} que no resto do ciclo (${fa.n} treinos).${Math.abs(fa.dif)<3?' É uma diferença muito pequena.':''}`});
   else if (ini.length) t+=' '+tx(`Tras ${K.ciclos} ciclos completos verás tu análisis.`,`After ${K.ciclos} full cycles you will see your analysis.`,{pt:`Depois de ${K.ciclos} ciclos completos você verá sua análise.`});
   const sinRegla=ult&&Date.now()-ult>K.sinRegla*DAY&&!embarazada();
   return `<div class="card"><div class="row" style="gap:10px"><span style="font-size:20px">🌸</span><div class="grow b sm">${tx('Ciclo y rendimiento','Cycle and performance',{pt:'Ciclo e desempenho'})}</div><button class="btn sm pri" data-a="cicloHoy">${tx('Hoy empezó','Started today',{pt:'Começou hoje'})}</button></div>
@@ -10084,6 +10298,8 @@ A.pfSave=()=>{ const d=pfData(); readProfileForm(d,'pf'); const er=perfilErr(d);
 function lesionBloqueados(){ const out=[]; S.routines.filter(r=>!r.archived).forEach(r=>r.items.forEach(it=>{ if (!it.warm&&!it.cool&&profileBlocks(it.exId)) out.push({r,it}); })); return out; }
 function lesionRevisar(){ const L=lesionBloqueados(); if (!L.length) return;
   const nombres=[...new Set(L.map(x=>getEx(x.it.exId).n))];
+  // 2.0 · B5 (entrega 4): en gratis, el aviso con la lista (seguridad); elegir y cambiar los ejercicios, Premium
+  if (!iaOK('cambiarEj')){ confirmBox({title:tx('Ejercicios que no te convienen','Exercises that do not suit you',{pt:'Exercícios que não convêm a você'}),text:esc(tx(`Tus rutinas tienen ${plural(nombres.length,'ejercicio','ejercicios')} que no te convienen con lo que marcaste en tu perfil (lesión o embarazo): ${nombres.slice(0,4).join(', ')}${nombres.length>4?'…':''}. Cámbialos a mano en tus rutinas. Con Premium, PandarIA elige las alternativas y las cambia por ti.`,`Your routines have ${nombres.length} ${nombres.length===1?'exercise':'exercises'} that do not suit what you marked in your profile (injury or pregnancy): ${nombres.slice(0,4).map(enN).join(', ')}${nombres.length>4?'…':''}. Swap them by hand in your routines. With Premium, PandarIA picks the alternatives and swaps them for you.`,{pt:`Suas rotinas têm ${nombres.length} ${nombres.length===1?'exercício':'exercícios'} que não convêm a você com o que marcou no seu perfil (lesão ou gravidez): ${nombres.slice(0,4).map(n=>trS(n)).join(', ')}${nombres.length>4?'…':''}. Troque-os à mão nas suas rotinas. Com o Premium, o PandarIA escolhe as alternativas e troca por você.`})),okText:tx('Entendido','Got it',{pt:'Entendi'}),ok:()=>{},noText:tx('Ver Premium','See Premium',{pt:'Ver Premium'}),no:()=>trasAtras(()=>{ if (typeof A.openPremium==='function') A.openPremium(); })}); return; }
   confirmBox({title:tx('Ejercicios que conviene cambiar','Exercises worth swapping'),text:esc(tx(`Tus rutinas tienen ${plural(nombres.length,'ejercicio','ejercicios')} que no te convienen con lo que marcaste en tu perfil (lesión o embarazo): ${nombres.slice(0,4).join(', ')}${nombres.length>4?'…':''}. ¿Los cambio por alternativas?`,`Your routines have ${nombres.length} ${nombres.length===1?'exercise':'exercises'} that do not suit what you marked in your profile (injury or pregnancy): ${nombres.slice(0,4).map(enN).join(', ')}${nombres.length>4?'…':''}. Swap them for alternatives?`,{pt:`Suas rotinas têm ${plural(nombres.length,'exercício','exercícios')} que não combinam com o que você marcou no perfil (lesão ou gravidez): ${nombres.slice(0,4).map(n=>trS(n)).join(', ')}${nombres.length>4?'…':''}. Troco por alternativas?`})),
     okText:tx('Cambiarlos','Swap them'),noText:tx('Ahora no','Not now'),ok:()=>{ let n=0; const prev=L.map(({r,it})=>({r,it,exId:it.exId,range:it.range,sets:JSON.parse(JSON.stringify(it.sets))}));
       L.forEach(({r,it})=>{ const used=r.items.map(x=>x.exId), alt=alternatives(it.exId,used)[0]; if (!alt) return; applySuggestion(r,{kind:'cambiar',uid:it.uid,data:{to:alt}}); n++; });
@@ -10501,7 +10717,7 @@ function histInformes(){
   try{ const n=cuadLista().length; if (n) h+=`<div class="sec">${tx('Lo que PandarIA aprendió de ti','What PandarIA learned about you',{pt:'O que o PandarIA aprendeu sobre você'})}</div><button class="card tap" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left" data-a="cuadAbrir"><span class="si">${I('book',22)}</span><span class="grow"><div class="b">${tx(`PandarIA ya aprendió ${plural(n,'cosa','cosas')} de ti`,`PandarIA has already learned ${n===1?'1 thing':n+' things'} about you`,{pt:`O PandarIA já aprendeu ${n===1?'1 coisa':n+' coisas'} sobre você`})}</div><div class="xs mut" style="margin-top:2px">${tx('Míralo, bórralo o ponlo en pausa','See it, delete it or pause it',{pt:'Veja, apague ou pause'})}${premOK()?'':' · 🔒 '+tx('el detalle, con Premium','the detail, with Premium',{pt:'o detalhe, com Premium'})}</div></span>${I('right',18)}</button>`; }catch(e){}
   for (let i=0;i<8;i++){
     const wk=weekShift(k0,-i); const r=weekReport(wk); if (!r.n && i>0) continue; any=true;
-    const bal=i<2?balanceReport(28).msgs:[];
+    const prem=premOK(), bal=i<2&&prem?balanceReport(28).msgs:[];   // 2.0 · B5 (entrega 4): el análisis, Premium; los números, para todos
     const end=new Date(wk+6*DAY);
     h+=`<div class="card"><div class="row"><div class="grow"><div class="b">${i===0?'Esta semana':i===1?'Semana pasada':`Semana del ${fmtDate(wk)}`}</div><div class="xs mut">${fmtDate(wk)} al ${fmtDate(end.getTime())}</div></div>${r.prs?`<span class="tag" style="background:rgba(255,200,61,.15);color:var(--goldt)">★ ${r.prs}</span>`:''}</div>
     <div class="stats" style="margin:12px 0 8px"><div class="stat"><div class="v">${r.n}</div><div class="l">Entrenos</div></div><div class="stat"><div class="v">${r.mins}</div><div class="l">Minutos</div></div><div class="stat"><div class="v">${fmtNum(Math.round(toUnit(r.vol)))}</div><div class="l">Volumen${r.pvol?` <span style="color:${r.vol>=r.pvol?'var(--okt)':'var(--bad)'}">${r.vol>=r.pvol?'▲':'▼'}${Math.abs(Math.round((r.vol-r.pvol)/r.pvol*100))}%</span>`:''}</div></div></div>
@@ -10509,8 +10725,8 @@ function histInformes(){
     ${r.top.length?`<div class="xs mut">Más trabajados: ${r.top.map(([m,n])=>`${MUSCLES[m]} (${fmtNum(n)})`).join(', ')}</div>`:''}
     ${(n=>`<div class="xs mut" style="margin-top:6px;line-height:1.5">💧 ${tx(`Agua: meta cumplida ${n.agua} de ${n.dias} días`,`Water: goal met ${n.agua} of ${n.dias} days`,{pt:`Água: meta cumprida em ${n.agua} de ${n.dias} dias`})} · ⏱️ ${tx(`Ayunos completados: ${n.ay}`,`Fasts completed: ${n.ay}`,{pt:`Jejuns concluídos: ${n.ay}`})}${n.c?` · 🥩 ${n.conD?tx(`Proteína: ${n.prot} de ${n.conD} días con diario en tu meta`,`Protein: ${n.prot} of ${n.conD} days with a food diary on target`,{pt:`Proteína: ${n.prot} de ${n.conD} dias com diário na sua meta`}):tx('Proteína: sin días con diario','Protein: no days with a food diary')}`:''}</div>${n.c&&n.conD>=3&&n.prot*2<n.conD?`<div class="sm" style="margin-top:8px;line-height:1.4;color:var(--goldt)">🥩 ${tx('Más de la mitad de tus días con diario te faltó proteína: suma una fuente de proteína en cada comida.','On more than half of your days with a food diary you were short on protein: add a protein source to every meal.')}${kbLink('conexion.proteina',tx('Por qué','Why'))}</div>`:''}`)(semanaNutri(wk))}
     ${bal.map(m=>`<div class="sm" style="margin-top:8px;line-height:1.4;color:var(--bluet)">⚖️ ${esc(m)}</div>`).join('')}
-    ${informeAvisos(r,i)}
-    <div class="sm" style="margin-top:10px;line-height:1.45"><span style="color:var(--act)">${I('spark',13).replace('<svg','<svg style="display:inline;vertical-align:-2px"')}</span> ${esc(r.main)}</div></div>`;
+    ${prem?informeAvisos(r,i):''}
+    ${prem?`<div class="sm" style="margin-top:10px;line-height:1.45"><span style="color:var(--act)">${I('spark',13).replace('<svg','<svg style="display:inline;vertical-align:-2px"')}</span> ${esc(r.main)}</div>`:i===0?`<button class="xs mut" style="margin-top:10px;background:none;border:0;padding:0;text-align:left;color:var(--mut)" data-a="openPremium">🔒 ${tx('El análisis de PandarIA de tu semana · Premium','PandarIA’s analysis of your week · Premium',{pt:'A análise do PandarIA da sua semana · Premium'})}</button>`:''}</div>`;
   }
   return any?h:`<div class="empty"><div class="big">📊</div>Cada semana tendrás aquí un informe con tus entrenos, volumen, récords y la sugerencia principal de PandarIA.</div>`;
 }
@@ -10742,7 +10958,8 @@ function calcNutrition(){
   const semana=goal==='bajar'?Math.round((tdeeUse-kcal)*7/KD.kcalKg*100)/100:null;
   return {bmr:Math.round(bmr),tdee:Math.round(tdee),kcal,prot,fat,carbs,goal,notes,pk,w,...(wr!==w?{wr}:{}),ritmo,adapt,semana,limite,...(mayorSinObesidad()&&goal==='bajar'?{mayores:true}:{})};
 }
-function waterGoal(){ const w=bodyWeight(), K=kb('agua'), sx=(S.profile||{}).sex, ref=K.ref[sx==='h'?'h':sx==='m'?'m':'x'];
+function waterGoal(){ if (!iaOK('agua')) return aguaGratis();   // 2.0 · B5 (entrega 4): en gratis, su meta (congelada, a mano o 2 L), sin extras
+  const w=bodyWeight(), K=kb('agua'), sx=(S.profile||{}).sex, ref=K.ref[sx==='h'?'h':sx==='m'?'m':'x'];
   const base=Math.min(ref*K.max, Math.max(ref*K.min, K.mlkg*w))+(embarazada()?((embEtapa()||{}).t==='lac'?kb('agua.embarazo').lactancia:kb('agua.embarazo').embarazo):0);   // auditoría 1.13: EFSA
   const tt=trainedToday(); let extra=0;
   if (tt.length){ const mins=tt.reduce((a,x)=>a+Math.max(0,((x.end||0)-(x.start||0))/60000),0); extra=K.entreno+Math.min(K.extraMax,Math.floor(Math.max(0,mins-K.largo)/30)*K.extra30); }
@@ -10853,19 +11070,31 @@ function viewNutricion(){
   h+=`<div class="card aguahero"><button class="mascst" data-a="mascToque" aria-label="${esc(mascN(mascActual()))}: ${vL} ${tx('de','of',{pt:'de'})} ${gL}"><canvas id="mascCv"></canvas></button><div class="mascnum"><b>${vL}</b><span class="xs mut">${tx('de','of',{pt:'de'})} ${gL} · ${Math.round(wv/Math.max(1,wg)*100)} % · ${esc(mascN(mascActual()))}</span></div>
     <div class="wbots">${vasos().map((v,i)=>`<button class="wbot" data-a="wVaso" data-v="${i}" aria-label="+ ${esc(vasoN(v.n))} ${aguaTxt(v.ml)}"><span class="wc">${I('drop',22)}</span><span class="xs">${esc(vasoN(v.n))}</span><span class="xs mut">${aguaTxt(v.ml)}</span></button>`).join('')}<button class="wbot" data-a="wOther"><span class="wc otra">${I('plus',22)}</span><span class="xs">${tx('Otra bebida','Other drink')}</span><span class="xs mut">&nbsp;</span></button></div>
     <div class="row" style="justify-content:center;gap:18px;margin-top:4px"><button class="link sm" data-a="water" data-v="-250" aria-label="${tx('Deshacer el último','Undo the last one')}">${I('refresh',14)} ${tx('Deshacer','Undo')}</button><button class="link sm" data-a="wVasos">${I('edit',14)} ${tx('Tus recipientes','Your containers')}</button></div>
-    ${cafLine(dd.caf)}${aguaSaludHtml()}</div>
-  <div class="card filas">${aguaCalorHtml()}
-    ${fold('aguaMeta',tx('Cómo se calcula tu meta','How your goal is worked out'),'',`${dd.n?`<div class="xs" style="color:var(--bluet);line-height:1.4;margin-bottom:6px">${tx(`Incluye ${aguaLTxt(dd.ml)} de ${plural(dd.n,'bebida','bebidas')} de tu diario.`,`Includes ${aguaLTxt(dd.ml)} from ${dd.n} drink${dd.n===1?'':'s'} in your diary.`,{pt:`Inclui ${aguaLTxt(dd.ml)} de ${plural(dd.n,'bebida','bebidas')} do seu diário.`})}${kbLink('agua.bebidas',tx('Cómo se cuenta','How it counts'))}</div>`:''}<div class="xs mut" style="line-height:1.4">${tx('Meta según tu peso y la referencia de la EFSA','Goal based on your weight and the EFSA reference')}${extraTxt}${waterExtraHoy()?tx(`, + ${waterExtraHoy()} ml por el calor`,`, + ${waterExtraHoy()} ml for the heat`,{pt:`, + ${waterExtraHoy()} ml pelo calor`}):''}. <button class="link xs" data-a="kbOpen" data-v="agua">${tx('Ver fuente','See source')}</button></div>`,{flat:true,st:'border-top:1px solid var(--line);margin-top:4px'})}
+    ${cafLine(dd.caf)}${dd.caf&&iaVentaja('cafeina')?iaVentajaHtml(tx('Contador de cafeína. Con Premium, PandarIA analiza el resto de tu día.','Caffeine counter. With Premium, PandarIA analyses the rest of your day.',{pt:'Contador de cafeína. Com o Premium, o PandarIA analisa o resto do seu dia.'})):''}${aguaSaludHtml()}</div>
+  <div class="card filas">${iaOK('agua')?aguaCalorHtml():aguaCalorCandado()}
+    ${!iaOK('agua')?aguaMetaGratis(dd):fold('aguaMeta',tx('Cómo se calcula tu meta','How your goal is worked out'),'',`${dd.n?`<div class="xs" style="color:var(--bluet);line-height:1.4;margin-bottom:6px">${tx(`Incluye ${aguaLTxt(dd.ml)} de ${plural(dd.n,'bebida','bebidas')} de tu diario.`,`Includes ${aguaLTxt(dd.ml)} from ${dd.n} drink${dd.n===1?'':'s'} in your diary.`,{pt:`Inclui ${aguaLTxt(dd.ml)} de ${plural(dd.n,'bebida','bebidas')} do seu diário.`})}${kbLink('agua.bebidas',tx('Cómo se cuenta','How it counts'))}</div>`:''}<div class="xs mut" style="line-height:1.4">${tx('Meta según tu peso y la referencia de la EFSA','Goal based on your weight and the EFSA reference')}${extraTxt}${waterExtraHoy()?tx(`, + ${waterExtraHoy()} ml por el calor`,`, + ${waterExtraHoy()} ml for the heat`,{pt:`, + ${waterExtraHoy()} ml pelo calor`}):''}. <button class="link xs" data-a="kbOpen" data-v="agua">${tx('Ver fuente','See source')}</button></div>`,{flat:true,st:'border-top:1px solid var(--line);margin-top:4px'})}${iaVentaja('agua')?`<div style="padding:0 2px 8px">${iaVentajaHtml(tx('Meta de agua personalizada. Con Premium, PandarIA también calcula tus calorías y macros.','Personalised water goal. With Premium, PandarIA also works out your calories and macros.',{pt:'Meta de água personalizada. Com o Premium, o PandarIA também calcula suas calorias e macros.'}))}</div>`:''}
     <button class="srow" style="width:100%;border-top:1px solid var(--line)" data-a="aguaStats"><span class="si" style="color:var(--bluet)">${I('chart',18)}</span><span class="grow b sm" style="text-align:left">${tx('Estadísticas del agua','Water stats')}</span><span class="mut">${I('right',16)}</span></button></div>`;
     h+=aguaHoyHtml();
   }
   h+=`<p class="xs mut" style="text-align:center;margin:20px 8px;line-height:1.5">Esta sección da orientación general y no reemplaza a un nutricionista o médico. Si tienes una condición de salud, consulta antes de cambiar tu alimentación.</p>`;
   return h;
 }
+// 2.0 · Batería 5 (entrega 4): en gratis, quien ya tenía la app ve su meta tal como estaba el día de la actualización (sin
+// recalcular); quien empieza en gratis, el candado. Los avisos de seguridad (comer muy poco, menores, embarazo), para todos.
+function objetivoGratis(c){ const z=(S.settings&&S.settings.ia20)||{}, f=z.nut; let h='';
+  if (f&&f.kcal>0){ const dia=z.dia?new Date(z.dia+'T12:00').getTime():null;
+    h+=`<div class="card"><div class="xs mut b" style="letter-spacing:1px">${tx('TU META','YOUR GOAL',{pt:'SUA META'})}</div><div style="font-size:34px;font-weight:900;line-height:1.1">${Math.round(f.kcal).toLocaleString(NLOC())} <span class="sm mut" style="font-weight:600">kcal</span></div>
+      <div class="sm" style="margin-top:6px;line-height:1.5">${tx('Proteína','Protein',{pt:'Proteína'})} ${fmtNum(Math.round(f.prot))} g · ${tx('Carbohidratos','Carbs',{pt:'Carboidratos'})} ${fmtNum(Math.round(f.carbs))} g · ${tx('Grasas','Fat',{pt:'Gorduras'})} ${fmtNum(Math.round(f.fat))} g</div>
+      <div class="xs mut" style="margin-top:8px;line-height:1.45">${dia?tx(`Tu meta tal como estaba el ${fmtDate(dia)}.`,`Your goal as it was on ${fmtDate(dia)}.`,{pt:`Sua meta como estava em ${fmtDate(dia)}.`})+' ':''}${tx('Con Premium, PandarIA la recalcula al cambiar tu peso, tu objetivo o tu actividad, y la ajusta con tu diario.','With Premium, PandarIA recalculates it when your weight, goal or activity changes, and adjusts it with your diary.',{pt:'Com o Premium, o PandarIA recalcula quando seu peso, objetivo ou atividade mudam, e ajusta com seu diário.'})} 🔒</div>
+      <button class="btn primary sm" style="margin-top:10px" data-a="openPremium">${tx('Ver Premium','See Premium',{pt:'Ver Premium'})}</button></div>`; }
+  else h+=iaCandado(tx('Tus calorías y macros','Your calories and macros',{pt:'Suas calorias e macros'}),tx('Con Premium, PandarIA calcula tu meta diaria de calorías y macros con tu perfil y tus entrenos, y la ajusta con tu diario.','With Premium, PandarIA works out your daily calorie and macro goal from your profile and workouts, and adjusts it with your diary.',{pt:'Com o Premium, o PandarIA calcula sua meta diária de calorias e macros com seu perfil e seus treinos, e ajusta com seu diário.'}));
+  if (c&&Array.isArray(c.notes)&&c.notes.length) h+=`<div class="card">${c.notes.map(t=>`<div class="sm" style="margin-top:4px;color:var(--bluet);line-height:1.4">${esc(t)}</div>`).join('')}</div>`;
+  return h; }
 // 2.0 · página «Objetivo nutricional» (antes «Tu objetivo diario» dentro de Nutrición). Mismo contenido y mismas acciones.
 function objetivoHtml(){
   const n=nut(), c=calcNutrition(); let h='';
   if (habitos()){ h+=`<div class="sec">Objetivo</div><div class="card sm mut" style="line-height:1.45">Estás en modo hábitos: PandarIA no muestra calorías ni números. Puedes cambiarlo en las preferencias del diario.</div>`; }
+  else if (!iaOK('nutricion')) h+=objetivoGratis(c);   // 2.0 · B5 (entrega 4): calorías y macros, Premium (lo de antes, congelado)
   else {
   // calorías
   h+=`<div class="seg" style="margin-bottom:12px">${Object.entries(NGOALS).map(([k,v])=>`<button class="${n.goal===k?'on':''}" data-a="nGoal" data-v="${k}">${v}</button>`).join('')}</div>`;
@@ -10922,6 +11151,8 @@ function cafLimit(){ const K=kb('sup.cafeina'), p=S.profile||{}, sl=nutSalud();
   if (sl.embarazo) return {mg:K.embarazo, why:tx('en embarazo y lactancia','in pregnancy and breastfeeding')};
   return {mg:K.maxDia, why:tx('en adultos sanos','for healthy adults')}; }
 function cafLine(mg){ if (!mg) return ''; const L=cafLimit(), over=mg>L.mg, late=new Date().getHours()>=17 && mg>=kb('sup.cafeina_bebidas').sueno;
+  // 2.0 · B5 (entrega 4): el contador del día, Premium (fundador: ventaja F4); el aviso al pasarse del límite, para todos
+  if (!iaOK('cafeina')) return over?`<div class="xs" style="margin-top:6px;line-height:1.4;color:var(--bad)">☕ ${tx(`Te pasaste del límite de cafeína de hoy (${L.mg} mg, EFSA): mejor sin más café, té ni refrescos con cafeína hoy.`,`You are over today’s caffeine limit (${L.mg} mg, EFSA): better no more coffee, tea or caffeinated soft drinks today.`,{pt:`Você passou do limite de cafeína de hoje (${L.mg} mg, EFSA): melhor sem mais café, chá ou refrigerantes com cafeína hoje.`})}</div>`:'';
   return `<div class="xs" style="margin-top:6px;line-height:1.4;color:${over?'var(--bad)':'var(--mut)'}">☕ ${tx(`Cafeína de hoy: unos ${mg} mg de ${L.mg} mg (límite de la EFSA ${L.why}).`,`Caffeine today: about ${mg} mg of ${L.mg} mg (EFSA limit ${L.why}).`,{pt:`Cafeína de hoje: cerca de ${mg} mg de ${L.mg} mg (limite da EFSA ${trS(L.why)}).`})}${over?tx(' Te pasaste: mejor sin más café, té ni refrescos con cafeína hoy.',' Over the limit: better no more coffee, tea or caffeinated soft drinks today.'):late?tx(' Si tomas más por la tarde, puede costarte dormir.',' More in the evening may make it hard to sleep.'):''}${kbLink('sup.cafeina_bebidas',tx('Fuente','Source'))}</div>`; }
 
 
@@ -12176,7 +12407,7 @@ function mascRevisar(){
   const M=mascS(); let cambio=false;
   if (!M.pio.ok){ const tot=pioTotal();                     // 2.0 (20 dic): cuenta todo lo real de la ventana, también lo de antes de actualizar
     if (tot!==M.pio.n){ M.pio.n=tot; cambio=true; }
-    if (M.pio.n>=70){ M.pio.ok=Date.now(); cambio=true; setTimeout(()=>toast(tx('🏆 ¡Eres fundador! Bao el Pionero ya está en tus mascotas','🏆 You are a founder! Bao the Pioneer is now in your mascots',{pt:'🏆 Você é fundador! Bao, o Pioneiro já está nos seus mascotes'})),600); } }
+    if (M.pio.n>=70){ M.pio.ok=Date.now(); cambio=true; setTimeout(()=>toast(premOK()?tx('🏆 ¡Eres fundador! Bao el Pionero ya está en tus mascotas','🏆 You are a founder! Bao the Pioneer is now in your mascots',{pt:'🏆 Você é fundador! Bao, o Pioneiro já está nos seus mascotes'}):tx('🏆 ¡Eres fundador! Bao el Pionero ya está en tus mascotas y desbloqueaste ventajas de fundador','🏆 You are a founder! Bao the Pioneer is now in your mascots and you unlocked founder perks',{pt:'🏆 Você é fundador! Bao, o Pioneiro já está nos seus mascotes e você desbloqueou vantagens de fundador'})),600); } }
   Object.entries(MASC_RETOS).forEach(([id,r])=>{ if (M.got[id]) return; let v=0; try{ v=mascRetoVal(id); }catch(e){ return; }
     if (v>=r.m){ M.got[id]=Date.now(); cambio=true; const m=MASC.find(x=>x.id===id); setTimeout(()=>toast(tx(`🏆 Nueva mascota: ${mascN(m)}`,`🏆 New mascot: ${mascN(m)}`,{pt:`🏆 Novo mascote: ${mascN(m)}`})),900); } });
   if (cambio) save();
@@ -13137,13 +13368,13 @@ function viewDespensa(){
   if (!RD){ rdPedir(); return rdPreparando(); }
   if (!rdS().pais && !rdS().otro) return rdPaisCard('despensa');
   const P=rdPerfil(), pr=premOK(), D=dsS(), hoy=dayKey();
-  // gratis: 1 entrada al día y 1 receta (nombre e ingredientes), fija hasta mañana
-  if (!pr && D.gratis.dia===hoy) return dsGratisLectura(P);
+  // 2.0 · B5 (entrega 4): emparejar recetas con la despensa es un algoritmo de PandarIA: Premium. En gratis, su despensa guardada
+  // (la sigue cambiando) y cuántas recetas podría hacer, con candado. (La receta gratis de la Batería 4 ya no va en gratis.)
   let h=`<div class="row" style="gap:8px;margin-bottom:10px"><div class="search grow">${I('search',20)}<input class="inp" id="dsQ" placeholder="${tx('Añade lo que tienes: arroz, palta…','Add what you have: rice, avocado…',{pt:'Adicione o que você tem: arroz, abacate…'})}" value="${esc(DSV.q)}" data-in="dsQ" autocomplete="off"></div>
     <button class="ibtn" style="flex:0 0 auto;background:var(--card2)" data-a="dsAjustes" aria-label="${tx('Ajustes de Mi despensa','My pantry settings',{pt:'Ajustes da Minha despensa'})}">${I('settings',20)}</button></div>
     <div id="dsres">${dsBuscarHtml()}</div>`;
-  if (!pr) h+=`<div class="banner"><span class="ic">${I('info',18)}</span><div class="grow sm" style="line-height:1.45">${tx('Gratis: marca lo que tienes y mira tu receta de hoy (1 al día, con nombre e ingredientes).','Free: mark what you have and see your recipe of the day (1 a day, with name and ingredients).',{pt:'Grátis: marque o que você tem e veja sua receita de hoje (1 por dia, com nome e ingredientes).'})}</div></div>
-    <button class="btn pri wide" style="margin-bottom:12px" data-a="dsGratisVer">${tx('Ver mi receta de hoy','See my recipe of the day',{pt:'Ver minha receita de hoje'})}</button>`;
+  if (!pr){ let n=0; try{ const c=dsCalculo(P); n=c?dsUnicas(c,['solo','sustituto']):0; }catch(e){}
+    h+=iaCandado(n?tx(`Con lo que tienes podrías hacer ${plural(n,'receta','recetas')}`,`With what you have you could make ${n} ${n===1?'recipe':'recipes'}`,{pt:`Com o que você tem daria para fazer ${plural(n,'receita','receitas')}`}):tx('Las recetas con lo que tienes','Recipes with what you have',{pt:'As receitas com o que você tem'}),tx('Con Premium, PandarIA busca las recetas que cuadran con tu despensa, tus gustos y tu objetivo.','With Premium, PandarIA finds the recipes that match your pantry, your tastes and your goal.',{pt:'Com o Premium, o PandarIA encontra as receitas que combinam com sua despensa, seus gostos e seu objetivo.'})); }
   else h+=dsRecetasHtml(P);
   h+=dsSugerenciasHtml(P);
   h+=dsListasHtml();
@@ -13598,6 +13829,11 @@ function fastAdvice(){
   else if (rp&&rp.poco) msgs.push(tx('Estos días comes menos de lo que tu cuerpo gasta en reposo: ahora no es buen momento para ayunar.','These days you eat less than your body burns at rest: now is not a good time to fast.'));
   if (f.active && (Date.now()-f.active.start)/3600000>=kb('ayuno.olvido').avisoH) msgs.push(tx('Llevas más de 72 horas. Un ayuno tan largo no es seguro sin supervisión: rómpelo con una comida suave y, si te encuentras mal, consulta a un profesional.','You have gone over 72 hours. A fast this long is not safe without supervision: break it with a light meal and, if you feel unwell, see a professional.'));
   const KF=kb('ayuno.prudencia');
+  // 2.0 · B5 (entrega 4): los avisos de seguridad (peso bajo, comer muy poco, más de 72 h y más de 24 h), para todos; los consejos
+  // para progresar, Premium (fundador: ventaja F5)
+  if (f.active && (Date.now()-f.active.start)/3600000>KF.maxUtilH && !msgs.length) msgs.push('Llevas más de 24 horas. Más allá de tu plan no hay beneficios extra; considera romper el ayuno.');
+  if (!iaOK('ayuno')){ if (msgs.length) return `<div class="card">${msgs.slice(0,1).map(m=>`<div class="row sm" style="align-items:flex-start;padding:2px 0;line-height:1.45"><span style="color:var(--act)">${I('spark',15)}</span><span>${esc(m)}</span></div>`).join('')}</div>`;
+    return `<button class="card row tap" style="width:100%;text-align:left;gap:10px" data-a="openPremium"><span style="color:var(--act)">${I('spark',15)}</span><span class="sm grow" style="line-height:1.45">${tx('Consejos de PandarIA para avanzar en tu ayuno · Premium','PandarIA’s tips to progress with your fasting · Premium',{pt:'Conselhos do PandarIA para avançar no seu jejum · Premium'})} 🔒</span></button>`; }
   if (f.history.length<KF.inicioN && plan.h>=KF.inicioMaxH) msgs.push('Para empezar te sugiero 12:12 o 14:10 y subir de a poco cuando te sientas cómodo.');
   if (plan.h>=23 && f.history.filter(x=>x.ok&&(x.end-x.start)/3600000>=16).length<3) msgs.push(tx('Antes de un 23:1, completa al menos 3 ayunos de 16 h o más. Comer una sola vez al día hace difícil llegar a tu proteína.','Before 23:1, complete at least 3 fasts of 16 h or more. Eating once a day makes it hard to reach your protein.'));
   if (p.fitness==='sedentario' && plan.h>=KF.sedentarioMaxH) msgs.push('Con poca actividad física, un plan de 20:4 es muy exigente. Prueba con 16:8.');
@@ -13608,7 +13844,7 @@ function fastAdvice(){
   if (n.goal==='ganar' && plan.h>=16) msgs.push('Para ganar músculo con ventanas cortas, asegúrate de llegar a tus calorías y proteína en la ventana de comida.');
   if (!msgs.length) msgs.push('Durante el ayuno puedes tomar agua, café o té sin azúcar.');
   // 1.8: un solo consejo, el más importante del momento (están ordenados de más a menos importante)
-  return `<div class="card">${msgs.slice(0,1).map(m=>`<div class="row sm" style="align-items:flex-start;padding:2px 0;line-height:1.45"><span style="color:var(--act)">${I('spark',15)}</span><span>${esc(m)}</span></div>`).join('')}</div>`;
+  return `<div class="card">${msgs.slice(0,1).map(m=>`<div class="row sm" style="align-items:flex-start;padding:2px 0;line-height:1.45"><span style="color:var(--act)">${I('spark',15)}</span><span>${esc(m)}</span></div>`).join('')}${iaVentaja('ayuno')?iaVentajaHtml(tx('Consejos para progresar en el ayuno. Con Premium, PandarIA analiza también tus comidas.','Tips to progress with fasting. With Premium, PandarIA also analyses your meals.',{pt:'Conselhos para progredir no jejum. Com o Premium, o PandarIA também analisa suas refeições.'})):''}</div>`;
 }
 function fastHistory(){
   const H=nut().fast.history, hs=H.map((x,i)=>[x,i]).slice(-5).reverse(); const R=fastRachas();
@@ -13854,10 +14090,16 @@ function aguaSaludHtml(){ const sl=saludPerfil(), L=[];
   if (sl.corazon||sl.rinon) L.push(tx('Marcaste una enfermedad del corazón o del riñón: si tu médico te indicó limitar los líquidos, sigue su indicación y no esta meta. Puedes apagar los avisos de agua en Ajustes › Avisos.','You ticked heart or kidney disease: if your doctor told you to limit fluids, follow that advice and not this goal. You can turn off water reminders in Settings › Reminders.',{pt:'Você marcou doença do coração ou renal: se seu médico indicou limitar os líquidos, siga a orientação dele e não esta meta. Você pode desligar os avisos de água em Ajustes › Avisos.'}));
   if (embarazada()) L.push((embEtapa()||{}).t==='lac'?tx('Dando el pecho se suman 700 ml a tu meta (EFSA).','While breastfeeding, 700 ml are added to your goal (EFSA).',{pt:'Amamentando somamos 700 ml à sua meta (EFSA).'}):tx('Con embarazo se suman 300 ml a tu meta (EFSA). Dando el pecho se necesita algo más: unos 700 ml extra al día.','With pregnancy, 300 ml are added to your goal (EFSA). Breastfeeding needs a bit more: about 700 ml extra a day.',{pt:'Na gravidez somamos 300 ml à sua meta (EFSA). Amamentando é preciso um pouco mais: cerca de 700 ml extras por dia.'}));
   return L.map(t=>`<div class="banner" style="margin-top:10px;${(sl.corazon||sl.rinon)&&t===L[0]?'border-color:var(--bad)':''}"><span class="ic" style="color:${(sl.corazon||sl.rinon)&&t===L[0]?'var(--bad)':'var(--bluet)'}">${I('alert',18)}</span><div class="grow xs" style="line-height:1.45">${t}</div></div>`).join(''); }
-function waterGoalBase(){ const w=bodyWeight(), K=kb('agua'), sx=(S.profile||{}).sex, ref=K.ref[sx==='h'?'h':sx==='m'?'m':'x']; return Math.round((Math.min(ref*K.max, Math.max(ref*K.min, K.mlkg*w))+(embarazada()?((embEtapa()||{}).t==='lac'?kb('agua.embarazo').lactancia:kb('agua.embarazo').embarazo):0))/50)*50; }
+function waterGoalBase(){ if (!iaOK('agua')) return aguaGratis(); const w=bodyWeight(), K=kb('agua'), sx=(S.profile||{}).sex, ref=K.ref[sx==='h'?'h':sx==='m'?'m':'x']; return Math.round((Math.min(ref*K.max, Math.max(ref*K.min, K.mlkg*w))+(embarazada()?((embEtapa()||{}).t==='lac'?kb('agua.embarazo').lactancia:kb('agua.embarazo').embarazo):0))/50)*50; }
 // 1.13.2 (auditoría): las metas desde que empezó Mi PandarIA no se recortan (sus puntos de agua de días viejos cambiaban a los 120 días)
 function wGuardaMeta(){ const n=nut(); n.waterGoalDia=n.waterGoalDia||{}; n.waterGoalDia[dayKey()]=waterGoal(); const ks=Object.keys(n.waterGoalDia).sort(); if (ks.length>120) ks.slice(0,ks.length-120).filter(k=>k<MP_INI_K).forEach(k=>delete n.waterGoalDia[k]); }
 // 1.8.1: «Día de calor» va dentro de la tarjeta del agua; el registro de hoy es un bloque desplegable
+// 2.0 · B5 (entrega 4): en gratis, el día de calor y el cálculo de la meta van con candado; la meta se cambia a mano
+function aguaCalorCandado(){ return `<button class="srow" style="width:100%;margin-top:10px;border-top:1px solid var(--line);padding-top:4px" data-a="openPremium"><span class="grow" style="text-align:left"><div class="b sm">${tx('Día de calor o de mucho sudor','Hot day or heavy sweating')} 🔒</div><div class="xs mut">${tx('Con Premium, PandarIA sube tu meta los días de calor y cuando entrenas.','With Premium, PandarIA raises your goal on hot days and when you train.',{pt:'Com o Premium, o PandarIA aumenta sua meta nos dias de calor e quando você treina.'})}</div></span></button>`; }
+function aguaMetaGratis(dd){ const z=(S.settings&&S.settings.ia20)||{}, emb=aguaEmbExtra(), mano=+z.aguaMano>0;
+  return `<div style="border-top:1px solid var(--line);margin-top:4px;padding:10px 2px">${dd&&dd.n?`<div class="xs" style="color:var(--bluet);line-height:1.4;margin-bottom:6px">${tx(`Incluye ${aguaLTxt(dd.ml)} de ${plural(dd.n,'bebida','bebidas')} de tu diario.`,`Includes ${aguaLTxt(dd.ml)} from ${dd.n} drink${dd.n===1?'':'s'} in your diary.`,{pt:`Inclui ${aguaLTxt(dd.ml)} de ${plural(dd.n,'bebida','bebidas')} do seu diário.`})}</div>`:''}
+    <div class="row" style="gap:10px;align-items:center"><div class="grow xs mut" style="line-height:1.45">${mano?tx('La meta que pusiste tú.','The goal you set.',{pt:'A meta que você definiu.'}):+z.agua>0?tx('Tu meta de siempre.','Your usual goal.',{pt:'Sua meta de sempre.'}):tx('Una meta fija de 2 L.','A fixed 2 L goal.',{pt:'Uma meta fixa de 2 L.'})}${emb?' '+tx(`Con ${(embEtapa()||{}).t==='lac'?'la lactancia':'el embarazo'} se suman ${aguaTxt(emb)} (EFSA).`,`${(embEtapa()||{}).t==='lac'?'While breastfeeding':'During pregnancy'} ${aguaTxt(emb)} are added (EFSA).`,{pt:`${(embEtapa()||{}).t==='lac'?'Na amamentação':'Na gravidez'} somamos ${aguaTxt(emb)} (EFSA).`}):''} ${tx('Con Premium, PandarIA la calcula con tu peso y tus entrenos.','With Premium, PandarIA works it out from your weight and your workouts.',{pt:'Com o Premium, o PandarIA calcula com seu peso e seus treinos.'})} 🔒</div>
+    <button class="btn sm" data-a="aguaMano">${I('edit',14)} ${tx('Cambiar','Change',{pt:'Mudar'})}</button></div></div>`; }
 function aguaCalorHtml(){ const ex=waterExtraHoy();
   return `<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:4px"><div class="srow" style="width:100%"><span class="grow" style="text-align:left"><div class="b sm">${tx('Día de calor o de mucho sudor','Hot day or heavy sweating')}</div><div class="xs mut">${ex?tx(`Meta de hoy +${aguaTxt(ex)}`,`Today's goal +${aguaTxt(ex)}`,{pt:`Meta de hoje +${aguaTxt(ex)}`}):tx(`Suma ${aguaTxt(kb('agua.calor').ml)} a la meta de hoy`,`Adds ${aguaTxt(kb('agua.calor').ml)} to today's goal`,{pt:`Some ${aguaTxt(kb('agua.calor').ml)} à meta de hoje`})}</div><div class="xs" style="margin-top:2px">${kbLink('agua.calor',uA()==='oz'?tx('Por qué esta cantidad','Why this amount'):tx('Por qué medio litro','Why half a litre'))}</div></span><button class="toggle ${ex?'on':''}" data-a="wCalor" role="switch" aria-checked="${ex?'true':'false'}" aria-label="${tx('Día de calor o de mucho sudor','Hot day or heavy sweating')}"></button></div></div>`; }
 function aguaHoyHtml(){ const n=nut(), k=dayKey(), L=wLog(k), sum=L.reduce((a,x)=>a+x.ml,0), resto=Math.max(0,((n.water||{})[k]||0)-sum);
@@ -14479,6 +14721,13 @@ const CQ=[
   caso:[(S.settings.cloud&&S.settings.cloud.email)?tx(`Copia en Drive activa con ${S.settings.cloud.email}.`,`Drive backup active with ${S.settings.cloud.email}.`,{pt:`Backup no Drive ativo com ${S.settings.cloud.email}.`}):tx('Sin copia en Drive.','No Drive backup.')],
   exp:[tx('PandarIA Fit no tiene servidores: no vemos tus datos, no los vendemos y no hay anuncios. Esta consulta también funciona en tu teléfono, sin internet.','PandarIA Fit has no servers: we do not see your data, we do not sell it and there are no ads. This consultation also runs on your phone, offline.')],
   ej:[],hacer:[],acciones:[['ajGrupo','cuenta',tx('Mi cuenta','My account')]]})},
+/* 2.0 · Batería 5 (entrega 4): qué aprende PandarIA de ti (el cuaderno), dónde se ve y cómo se borra o se pausa */
+{id:'aprende',s:'app',q:['¿Qué sabe PandarIA de mí?','What does PandarIA know about me?','O que o PandarIA sabe sobre mim?'],alias:'aprende aprendio cuaderno sabe memoria privacidad borrar pausar learned notebook know aprendeu caderno',kb:null,f:()=>{ let n=0; try{ n=cuadLista().length; }catch(e){} const c=S.cuaderno||{}; return {
+  corta:tx('Solo lo que aprende de tus propios registros para afinar tus pesos y consejos. Está en tu teléfono y en tus copias, y lo ves, lo borras o lo pausas cuando quieras.','Only what it learns from your own logs to fine-tune your weights and tips. It is on your phone and in your backups, and you can see it, delete it or pause it whenever you want.',{pt:'Só o que aprende com seus próprios registros para afinar seus pesos e conselhos. Fica no seu telefone e nas suas cópias, e você vê, apaga ou pausa quando quiser.'}),
+  caso:[c.pausa?tx('El aprendizaje está en pausa.','Learning is paused.',{pt:'O aprendizado está em pausa.'}):n?tx(`PandarIA ya aprendió ${plural(n,'cosa','cosas')} de ti.`,`PandarIA has learned ${n===1?'1 thing':n+' things'} about you.`,{pt:`O PandarIA já aprendeu ${n===1?'1 coisa':n+' coisas'} sobre você.`}):tx('Todavía no aprendió nada de ti.','It has not learned anything about you yet.',{pt:'Ainda não aprendeu nada sobre você.'})],
+  exp:[tx('Aprende tu fuerza en cada ejercicio, los saltos de peso de tu gimnasio, cuánto te cansas entre series, si haces más o menos repeticiones de las previstas, el volumen con el que más progresas, la hora en que rindes mejor, cómo te afecta dormir poco, tus pausas, los ejercicios que sueles cambiar y las comidas o ayunos que sueles saltarte. Cada cosa lleva su fecha, en qué se basa y cuánta confianza tiene.','It learns your strength in each exercise, the weight jumps at your gym, how much you tire between sets, whether you do more or fewer reps than planned, the volume with which you progress most, the time when you perform best, how little sleep affects you, your breaks, the exercises you usually swap and the meals or fasts you usually skip. Each item carries its date, what it is based on and how confident it is.',{pt:'Aprende sua força em cada exercício, os saltos de peso da sua academia, quanto você cansa entre séries, se faz mais ou menos repetições do que o previsto, o volume com que mais progride, o horário em que rende melhor, como dormir pouco afeta você, suas pausas, os exercícios que costuma trocar e as refeições ou jejuns que costuma pular. Cada coisa leva a data, em que se baseia e quanta confiança tem.'}),
+    tx('Con un trastorno de la conducta alimentaria, en menores o con un peso bajo, no guarda nada de comida, peso ni ayuno. Nada sale de tu teléfono ni se usa para publicidad. Con Premium lo usa en tus sugerencias; sin Premium aprende igual y lo ves con candado.','With an eating disorder, under 18 or with a low weight, it stores nothing about food, weight or fasting. Nothing leaves your phone or is used for advertising. With Premium it uses it in your suggestions; without Premium it still learns and you see it locked.',{pt:'Com um transtorno alimentar, em menores ou com peso baixo, não guarda nada de comida, peso ou jejum. Nada sai do seu telefone nem é usado para publicidade. Com o Premium ele usa isso nas suas sugestões; sem o Premium aprende igual e você vê com cadeado.'})],
+  ej:[],hacer:[tx('Para verlo, borrar una cosa, borrarlo todo o pausarlo: Ajustes › Mi cuenta › Qué aprendió PandarIA. Es gratis.','To see it, delete one item, delete everything or pause it: Settings › My account › What PandarIA learned. It is free.',{pt:'Para ver, apagar uma coisa, apagar tudo ou pausar: Ajustes › Minha conta › O que o PandarIA aprendeu. É grátis.'})],acciones:[['cuadAbrir','',tx('Qué aprendió PandarIA','What PandarIA learned',{pt:'O que o PandarIA aprendeu'})]]}; }},
 /* ===== 1.9.5.3 · Preguntas sobre ti (Premium): responden con tus datos ===== */
 {id:'valoraRutinas',s:'rut',t:'yo',q:['¿Qué valoración le das a mis rutinas?','How would you rate my routines?'],alias:'valoracion nota puntua rutinas calificacion evalua opina rating avaliacao nota rotinas',kb:'volumen.hipertrofia',f:()=>{
   const L=S.routines.filter(r=>!r.archived&&r.items&&r.items.length); if (!L.length) return {corta:T('Todavía no tienes rutinas para valorar.','You do not have any routines to rate yet.','Você ainda não tem rotinas para avaliar.'),caso:[],exp:[],ej:[],hacer:[T('Crea una rutina o deja que PandarIA te diseñe una.','Create a routine or let PandarIA design one for you.','Crie uma rotina ou deixe o PandarIA montar uma para você.')],acciones:[['newRoutine','',T('Crear rutina','Create routine','Criar rotina')]]};
@@ -14785,7 +15034,7 @@ const CQ=[
   exp:[T("Tampoco cuenta como agua. Si te cuesta reducirlo, habla con tu médico.", "It does not count as water either. If you find it hard to cut down, talk to your doctor.", "Também não conta como água. Se for difícil reduzir, fale com seu médico.")],ej:[],hacer:[],acciones:[]})},
 ];
 // 1.9.5.3: las preguntas generales (la regla y su fuente) se responden completas también en la versión gratis; las de «tu caso» son Premium
-const CQ_GEN=new Set(['series','dias','descansoSeries','sueno','calentar','dolorAgujeta','creatina','polvo','cafeina','romper','cafeAgua','progresion','recuCalc','premium','datos','ritmo','colores','lineaBase','recomp','ayunoMusculo']);
+const CQ_GEN=new Set(['aprende','series','dias','descansoSeries','sueno','calentar','dolorAgujeta','creatina','polvo','cafeina','romper','cafeAgua','progresion','recuCalc','premium','datos','ritmo','colores','lineaBase','recomp','ayunoMusculo']);
 CQ.forEach(q=>{ if (!q.t) q.t=CQ_GEN.has(q.id)?'gen':'yo'; });
 /* auditoría 1.13 · Pregunta a PandarIA respeta los mismos límites que Nutrición y el Ayuno.
    Con menores, embarazo o lactancia, trastorno de la conducta alimentaria o IMC bajo, no da ritmos de bajada, déficits ni planes de ayuno;
@@ -14816,7 +15065,8 @@ const cqTag=q=>q.t==='yo'&&!premOK()?` <span class="tag" style="background:var(-
 const cap1es=s=>String(s).charAt(0).toUpperCase()+String(s).slice(1)+'.';
 function cqPerfil(){ return {corta:tx('Completa tu perfil (peso, altura, edad) para que PandarIA pueda calcularlo.','Complete your profile (weight, height, age) so PandarIA can work it out.'),caso:[],exp:[],ej:[],hacer:[],acciones:[['openProfile','',tx('Completar perfil','Complete profile')]]}; }
 const cqNorm=s=>anorm(String(s||''));
-function cqTexto(q,p){ let t=tx(q.q[0],q.q[1]); if (q.p){ const o=(CQ_PARAMS[q.p].ops().find(x=>x[0]===(p&&p[q.p]))||[])[1]; const gen={ej:['un ejercicio','an exercise'],hora:['cierta hora','a given time'],zona:['una zona','an area'],momento:['a cierta hora','at a certain time']}[q.p]; const raw=p&&p[q.p]; if (q.p==='hora' && !o && !(p&&p.hora)) t=t.replace(/ (a las|at) \{hora\}/,''); t=t.replace('{'+q.p+'}',o?esc(q.p==='ej'?o:o.toLowerCase()):raw&&q.p==='hora'?esc(raw):tx(gen[0],gen[1])); } return t; }
+const cqQ=q=>tx(q.q[0],q.q[1],q.q[2]?{pt:q.q[2]}:undefined);   // 2.0 · B5 (entrega 4): la pregunta puede traer su portugués
+function cqTexto(q,p){ let t=cqQ(q); if (q.p){ const o=(CQ_PARAMS[q.p].ops().find(x=>x[0]===(p&&p[q.p]))||[])[1]; const gen={ej:['un ejercicio','an exercise'],hora:['cierta hora','a given time'],zona:['una zona','an area'],momento:['a cierta hora','at a certain time']}[q.p]; const raw=p&&p[q.p]; if (q.p==='hora' && !o && !(p&&p.hora)) t=t.replace(/ (a las|at) \{hora\}/,''); t=t.replace('{'+q.p+'}',o?esc(q.p==='ej'?o:o.toLowerCase()):raw&&q.p==='hora'?esc(raw):tx(gen[0],gen[1])); } return t; }
 const CQ_VACIAS=new Set('puedo puede debo debe deberia como cual cuales cuando cuanto cuanta cuantos cuantas donde para por porque que quiero necesito tengo hago hacer tomar usar esta este esto estoy muy mas menos bien algo the and can should how what when does with from have need want your mis tus con sin una uno unos unas los las del pero'.split(' '));
 const CQ_SIN={gym:'gimnasio',adelgazar:'bajar peso grasa',barriga:'cintura grasa',panza:'cintura grasa',dieta:'comida calorias',kilos:'peso',musculos:'musculo',cansado:'cansancio rendimiento',cansada:'cansancio rendimiento',triste:'animo',deprimido:'animo',agotado:'cansancio',lesion:'dolor molestia',duele:'dolor molestia',caminar:'pasos',andar:'pasos',hidratacion:'agua',beber:'agua',creatine:'creatina',sleep:'sueno',protein:'proteina',fasting:'ayuno',jejum:'ayuno',treino:'entreno',academia:'gimnasio'};
 // distancia de edición ≤ 1 (una letra de más, de menos o cambiada)
@@ -14827,10 +15077,10 @@ const cqFrase=qs=>cqNorm(qs).replace(/[^a-z0-9ñ ]/g,' ').replace(/\s+/g,' ').tr
 const cqCorta=qs=>{ const f=cqFrase(qs); return !!f && f.replace(/ /g,'').length<3; };
 const cqSigue=()=>tx('Sigue escribiendo para buscar…','Keep typing to search…',{pt:'Continue digitando para buscar…'});
 function cqBuscar(sec,qs){ const L=CQ.filter(q=>!sec||q.s===sec), fr=cqFrase(qs); let w=fr.split(' ').filter(x=>x.length>2&&!CQ_VACIAS.has(x)); w=w.concat(...w.map(x=>CQ_SIN[x]?CQ_SIN[x].split(' '):[]));
-  const plano=q=>' '+cqFrase(tx(q.q[0],q.q[1])+' '+q.alias)+' ';
+  const plano=q=>' '+cqFrase(cqQ(q)+' '+q.alias)+' ';
   if (!w.length){ if (fr.replace(/ /g,'').length<3) return sec?L:[];
-    return L.map(q=>{ const t=' '+cqFrase(tx(q.q[0],q.q[1])), i=t.indexOf(' '+fr); return [i<0&&!plano(q).includes(' '+fr)?-1:(i===0?2:1),q]; }).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]); }
-  return L.map(q=>{ const h=cqNorm(tx(q.q[0],q.q[1])+' '+q.alias), hw=h.replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/); let n=w.filter(x=>h.includes(x)||h.includes(x.slice(0,-1))||hw.some(y=>cqCasi(x,y))).length; if (n && fr.length>3 && plano(q).includes(' '+fr)) n+=2; return [n,q]; }).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]); }
+    return L.map(q=>{ const t=' '+cqFrase(cqQ(q)), i=t.indexOf(' '+fr); return [i<0&&!plano(q).includes(' '+fr)?-1:(i===0?2:1),q]; }).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]); }
+  return L.map(q=>{ const h=cqNorm(cqQ(q)+' '+q.alias), hw=h.replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/); let n=w.filter(x=>h.includes(x)||h.includes(x.slice(0,-1))||hw.some(y=>cqCasi(x,y))).length; if (n && fr.length>3 && plano(q).includes(' '+fr)) n+=2; return [n,q]; }).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]); }
 const CQ_BADGE=()=>`<span class="tag" style="background:var(--blues);color:var(--bluet)">${tx('Función en desarrollo (experimental)','Feature in development (experimental)')}</span>`;
 A.consulta=()=>openLayer('consulta',{q:''});
 SCREENS.consulta=p=>{ const L=p.q?cqBuscar(null,p.q):null;
@@ -22266,6 +22516,7 @@ function viewMP(){
   else if (C.usaComida) mis.push({ok:D.P.comida>0,ic:'leaf',t:tx('Comida','Food',{pt:'Comida'}),d:tx(`${Math.min(2,D.comidas)} de 2 comidas`,`${Math.min(2,D.comidas)} of 2 meals`,{pt:`${Math.min(2,D.comidas)} de 2 refeições`}),pts:10,a:'data-a="tab" data-v="nutricion"'});
   else mis.push({ok:D.ck,ic:'heart',t:'Check-in',d:D.ck?tx('Hecho','Done',{pt:'Feito'}):tx('¿Cómo llegas hoy?','How are you today?',{pt:'Como você está hoje?'}),pts:5,a:'data-a="checkinHoy"'});
   mis.push({ok:D.acts.length>0||!!mpS().vis[k],ic:'spark',t:tx('Extra','Extra',{pt:'Extra'}),d:tx('Una actividad o el contenido del día','An activity or the content of the day',{pt:'Uma atividade ou o conteúdo do dia'}),pts:15,a:''});
+  h+=aprAviso('mi');   // 2.0 · B5 (entrega 4): «Aprendí…» si no fue tras un entreno (solo Premium)
   h+=`<div class="sec">${tx('Misiones de hoy','Today\'s missions',{pt:'Missões de hoje'})}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">`+mis.slice(0,4).map(m=>`<button class="card" ${m.a} style="text-align:left;margin:0;padding:12px;display:flex;flex-direction:column;gap:6px;border-color:${m.ok?'#3ecf8e':'var(--line)'}"><span class="row" style="justify-content:space-between"><span class="si" style="color:${m.ok?'var(--verdet)':'var(--act)'}">${I(m.ic,20)}</span>${m.ok?`<span style="color:var(--verdet)">${I('check',20)}</span>`:`<span class="xs b" style="color:var(--act)">+${m.pts}</span>`}</span><span class="b">${m.t}</span><span class="xs mut" style="line-height:1.35">${m.d}</span></button>`).join('')+`</div>`;
   // actividades
   if (ex.length){

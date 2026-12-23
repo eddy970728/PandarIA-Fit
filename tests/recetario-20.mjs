@@ -110,13 +110,13 @@ ev(`rdS().tab.dia='2026-12-20'; rdTabHoy();`); ok(ev('NSUB') === 'hoy', 'al día
 
 // ---------- 3. Mi despensa ----------
 ev(`A.nsub('despensa'); render();`); avanzar(300);
-ok(/Ver mi receta de hoy/.test(ev('$("#view").textContent')), 'despensa gratis: falta «Ver mi receta de hoy»');
-ev(`['11282','11215','11529','11352','01077','01001','20044','05062','11124','01026'].forEach(i=>dsS().tengo[i]={t:1}); save();`);
-tocar('dsGratisVer'); avanzar(400);
-const dg = ev('dsS().gratis.receta');
-ok(dg && /Mañana puedes cambiar tu despensa/.test(ev('$("#view").textContent')), 'despensa gratis: no queda en modo lectura con su receta');
-ev(`dsS().tengo['16015']={t:1};`); ok(ev(`dsPuedeEditar()`) === false, 'despensa gratis: se puede cambiar después de ver la receta');
-ok(ev(`rdRecetaGratisDespensa(dsS().gratis,dayKey(),dsTengoSet(),rdPerfil(),'cena').receta`) === dg, 'despensa gratis: la receta cambia en el mismo día');
+// 2.0 · Batería 5 (entrega 4, checklist 3, punto 16): emparejar recetas con la despensa es de Premium; en gratis, cuántas podría
+// hacer con candado (ya no hay receta gratis de la despensa) y su despensa la sigue cambiando
+ok(!/Ver mi receta de hoy/.test(ev('$("#view").textContent')), 'despensa gratis: no debería estar «Ver mi receta de hoy»');
+ev(`['11282','11215','11529','11352','01077','01001','20044','05062','11124','01026'].forEach(i=>dsS().tengo[i]={t:1}); save(); DS_CALC.k=null; render();`); avanzar(400);
+ok(/podrías hacer \d+ recetas? 🔒/.test(ev('$("#view").textContent')) && /data-a="openPremium"/.test(ev('$("#view").innerHTML')), 'despensa gratis: falta «podrías hacer N recetas» con candado');
+ok(!/data-a="rdAbrir"/.test(ev('$("#view").innerHTML')), 'despensa gratis: no debería enseñar recetas');
+ev(`dsS().tengo['16015']={t:1};`); ok(ev(`dsPuedeEditar()`) === true, 'despensa gratis: su despensa la sigue cambiando');
 // Premium: los tres niveles y el resumen de Hoy coinciden (criterio 5)
 ev(`window.isPremium=()=>true; dsS().gratis={}; DS_CALC.k=null; render();`); avanzar(400);
 const niv = JSON.parse(ev(`(()=>{ const c=dsCalculo(); return JSON.stringify({u:dsUnicas(c,['solo','sustituto']), s:RD_COMIDAS.reduce((a,m)=>a+c.res[m].solo.length,0), t:RD_COMIDAS.reduce((a,m)=>a+c.res[m].sustituto.length,0), f:RD_COMIDAS.reduce((a,m)=>a+c.res[m].faltan.length,0), ms:c.ms}); })()`));

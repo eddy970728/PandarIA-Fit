@@ -16,7 +16,12 @@
   // 1.4 · iPhone/iPad: el App Store usa un producto por plan (mismo grupo de suscripción). El código está listo, pero
   // mientras la app no esté publicada en el App Store no hay productos que cargar y se muestra un aviso.
   const IOS = native && C.getPlatform && C.getPlatform() === 'ios';
-  const IOS_IDS = {mensual: 'com.pandaria.fit.premium.mensual', trimestral: 'com.pandaria.fit.premium.trimestral'};
+  const IOS_IDS = {mensual: 'com.pandaria.fit.premium.mensual', trimestral: 'com.pandaria.fit.premium.trimestral',
+    // 2.0 · Batería 5 (entrega 4): plan familiar solo en iPhone (Eddy, 22 dic): 4,99 USD/mes y 11,99 USD/trimestre, hasta 6 personas con
+    // Compartir en familia de Apple. Apple lo gestiona todo; la app lo reconoce como Premium (también a quien lo recibe de su familia).
+    // Los botones solo salen cuando estos productos existen en App Store Connect.
+    famMensual: 'com.pandaria.fit.premium.familiar.mensual', famTrimestral: 'com.pandaria.fit.premium.familiar.trimestral'};
+  const FAM = ['famMensual', 'famTrimestral'];
   // 1.13.2: periodo de gracia de facturación (activado en App Store Connect). Si Apple no puede cobrar la renovación,
   // la suscripción sigue en «inGracePeriod» unos días con la fecha de fin ya pasada, y Premium debe seguir abierto.
   // En Android no hace falta: durante la gracia Google Play mantiene la compra como pagada.
@@ -63,6 +68,7 @@
       const r = await npCall(() => NP.getProducts({productIdentifiers: IOS ? Object.values(IOS_IDS) : [SUB_ID], productType:'subs'}));
       const L = r.products || [], out = {};
       PLANS.forEach(pl => { const os = L.filter(x => x.identifier === (IOS ? IOS_IDS[pl] : pl)); if (os.length) out[pl] = planDe(pl, os); });
+      if (IOS) FAM.forEach(pl => { const os = L.filter(x => x.identifier === IOS_IDS[pl]); if (os.length) out[pl] = planDe(pl, os); });
       PRODS = out;
     }catch(e){ PRODS = {}; }
     // si falló (sin conexión un momento), se reintenta una vez
@@ -225,6 +231,11 @@
         if (q) b += `<button class="btn pri wide" style="height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center" data-a="pfBuy" data-v="trimestral"${BUSY ? ' disabled' : ''}>${tx('Trimestral','Quarterly')} · ${q.trial ? tx('3 días gratis, luego ','3 free days, then ') : ''}${esc(q.priceString)} ${tx('cada 3 meses','every 3 months')}${ahorro > 0 ? ` · ${tx('ahorras','save')} ${ahorro} %` : ''}</button>`;
         if (m) b += `<button class="btn wide" style="margin-top:8px;height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center" data-a="pfBuy" data-v="mensual"${BUSY ? ' disabled' : ''}>${tx('Mensual','Monthly')} · ${m.trial ? tx('3 días gratis, luego ','3 free days, then ') : ''}${esc(m.priceString)} ${tx('al mes','a month')}</button>`;
         // Los dos planes tienen 3 días gratis. Google Play solo ofrece la prueba a quien nunca tuvo una suscripción ni una prueba de esta app (así se configuró en Play Console).
+        const fm = PRODS.famMensual, fq = PRODS.famTrimestral;
+        if (IOS && (fm || fq)) b += `<div class="xs mut b" style="letter-spacing:1px;margin:14px 0 6px;text-align:center">${tx('PLAN FAMILIAR · HASTA 6 PERSONAS','FAMILY PLAN · UP TO 6 PEOPLE',{pt:'PLANO FAMÍLIA · ATÉ 6 PESSOAS'})}</div>`
+          + (fq ? `<button class="btn wide" style="height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center" data-a="pfBuy" data-v="famTrimestral"${BUSY ? ' disabled' : ''}>${tx('Familiar trimestral','Family quarterly',{pt:'Família trimestral'})} · ${esc(fq.priceString)}</button>` : '')
+          + (fm ? `<button class="btn wide" style="margin-top:8px;height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center" data-a="pfBuy" data-v="famMensual"${BUSY ? ' disabled' : ''}>${tx('Familiar mensual','Family monthly',{pt:'Família mensal'})} · ${esc(fm.priceString)} ${tx('al mes','a month',{pt:'por mês'})}</button>` : '')
+          + `<div class="xs mut" style="text-align:center;margin-top:8px;line-height:1.45">${tx('Con Compartir en familia de Apple: tu familia tiene Premium en sus propios iPhone, cada uno con sus datos.','With Apple Family Sharing: your family gets Premium on their own iPhones, each with their own data.',{pt:'Com o Compartilhamento Familiar da Apple: sua família tem Premium nos próprios iPhones, cada um com seus dados.'})}</div>`;
         if ((m && m.trial) || (q && q.trial)) b += `<div class="sm" style="text-align:center;margin-top:10px;color:var(--okt);line-height:1.45"><b>${tx('3 días gratis si es tu primera suscripción.','3 free days if this is your first subscription.')}</b> ${tx('Si cancelas antes de que terminen, no se te cobra.','Cancel before they end and you are not charged.')}</div>`;
         b += `<div class="xs mut" style="text-align:center;margin-top:10px;line-height:1.45">${tx('Se renueva sola hasta que la canceles en Google Play. Puedes cancelar cuando quieras y sigues con Premium hasta el final del período pagado.','It renews automatically until you cancel it in Google Play. You can cancel any time and keep Premium until the end of the paid period.',{pt:'Renova sozinha até você cancelar no Google Play. Você pode cancelar quando quiser e continua com Premium até o fim do período pago.'})}</div>${window.pfLegal ? pfLegal() : ''}`;
       }
@@ -238,7 +249,11 @@
       <p class="mut sm" style="margin:6px 12px 0;line-height:1.5">${on ? (licOk() ? `Premium activo · ${fmtExp(PREM.exp)}. ¡Gracias por apoyar el proyecto!` : tx('Premium activo con tu suscripción de Google Play. ¡Gracias por apoyar el proyecto!','Premium active with your Google Play subscription. Thanks for supporting the project!',{pt:'Premium ativo com sua assinatura do Google Play. Obrigado por apoiar o projeto!'})) : 'Sin anuncios, nunca. Entrenar, la biblioteca de ejercicios, el agua y el ayuno son gratis para siempre.'}</p></div>`;
     if (!on && subStale()) b += `<div class="banner" style="margin-top:14px"><span class="ic">${I('info',20)}</span><div class="grow sm">${tx('Tu suscripción no se ha podido comprobar en los últimos 7 días. Conéctate a internet y pulsa «Restaurar compras».','Your subscription could not be checked in the last 7 days. Connect to the internet and tap «Restore purchases».')}</div></div>`;
     if (p.reason && !on && REASONS[p.reason]) b += `<div class="banner" style="margin-top:14px"><span class="ic">${I('info',20)}</span><div class="grow sm">${esc(REASONS[p.reason] || '')}</div></div>`;
-    b += `<div class="sec">Qué incluye</div><div class="card" style="padding:4px 14px">${BENEFITS.map(([ic, t, d], i) => `<div class="row" style="align-items:flex-start;gap:12px;padding:10px 0;${i ? 'border-top:1px solid var(--line)' : ''}"><span style="color:var(--act)">${I(ic,20)}</span><div class="grow"><div class="b">${t}</div><div class="xs mut" style="line-height:1.4;margin-top:2px">${d}</div></div>${on ? `<span style="color:var(--okt)">${I('check',18)}</span>` : ''}</div>`).join('')}</div>`;
+    // 2.0 · Batería 5 (entrega 4): una línea personal con lo que PandarIA ya aprendió de ti y las ventajas nuevas
+    try{ const n = typeof cuadLista === 'function' ? cuadLista().length : 0; if (!on && n) b += `<div class="banner blue" style="margin-top:14px"><span class="ic">${I('book',20)}</span><div class="grow sm"><b>${tx(`PandarIA ya aprendió ${n === 1 ? '1 cosa' : n + ' cosas'} de ti.`, `PandarIA has already learned ${n === 1 ? '1 thing' : n + ' things'} about you.`, {pt: `O PandarIA já aprendeu ${n === 1 ? '1 coisa' : n + ' coisas'} sobre você.`})}</b> ${tx('Con Premium las usa en tus pesos y consejos, al instante.', 'With Premium it uses them in your weights and tips, right away.', {pt: 'Com o Premium ele usa isso nos seus pesos e conselhos, na hora.'})}</div></div>`; }catch(e){}
+    const B5 = [['book', tx('PandarIA que aprende de ti', 'PandarIA that learns from you', {pt: 'PandarIA que aprende com você'}), tx('Aprende tus saltos de peso, tu cansancio entre series y cómo rindes, y lo usa en tus pesos y consejos.', 'It learns your weight jumps, your fatigue between sets and how you perform, and uses it in your weights and tips.', {pt: 'Aprende seus saltos de peso, seu cansaço entre séries e como você rende, e usa isso nos seus pesos e conselhos.'})],
+      ['dumbbell', tx('«Tu fuerza» completa', 'Your full strength', {pt: '«Sua força» completa'}), tx('Tu fuerza estimada mes a mes, tus récords previstos y tus proporciones entre ejercicios.', 'Your estimated strength month by month, your predicted records and your ratios between exercises.', {pt: 'Sua força estimada mês a mês, seus recordes previstos e suas proporções entre exercícios.'})]];
+    b += `<div class="sec">Qué incluye</div><div class="card" style="padding:4px 14px">${[...B5, ...BENEFITS].map(([ic, t, d], i) => `<div class="row" style="align-items:flex-start;gap:12px;padding:10px 0;${i ? 'border-top:1px solid var(--line)' : ''}"><span style="color:var(--act)">${I(ic,20)}</span><div class="grow"><div class="b">${t}</div><div class="xs mut" style="line-height:1.4;margin-top:2px">${d}</div></div>${on ? `<span style="color:var(--okt)">${I('check',18)}</span>` : ''}</div>`).join('')}</div>`;
     if (!on){
       b += compraBloque();
     } else if (!licOk() && subOk()){
