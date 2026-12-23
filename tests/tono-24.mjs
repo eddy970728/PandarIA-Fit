@@ -36,7 +36,7 @@ ev(semilla); a.avanzar(2000);
 const txt = () => { for (const r of ['#view', '#layers', '#modals']) { const el = a.w.document.querySelector(r); if (!el) continue; const it = a.w.document.createTreeWalker(el, 4); let x; while ((x = it.nextNode())) { if (/SCRIPT|STYLE/.test(x.parentNode.nodeName)) continue; const t = x.nodeValue.replace(/\s+/g, ' ').trim(); if (t.length > 1) yield_(t); } } a.w.document.querySelectorAll('.toast').forEach(t => yield_(t.textContent)); };
 let DONDE = ''; const yield_ = t => rev(DONDE, t);
 const limpia = () => { try { ev('MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers();'); } catch (e) { } };
-const pasa = (d, c) => { limpia(); DONDE = d; try { ev(c); a.avanzar(200); txt(); } catch (e) { } };
+const pasa = (d, c) => { limpia(); DONDE = d; try { ev(c); a.avanzar(200); txt(); } catch (e) { if (!/pantalla /.test(d) || /is not defined/.test(e.message)) ok(d, false, e.message); } };   // una pantalla sin su dato puede fallar; un nombre que ya no existe, nunca
 const P = { exercise: { id: 'sentadilla' }, session: { id: 's0', sid: 's0' }, summary: { id: 's0', sid: 's0', ach: ['first', 's50', 'early'] }, fuerzaEj: { id: 'sentadilla' }, periodo: { t: 'mes' } };
 // el historial de cambios y el contenido del día citan versiones viejas y títulos de obras: van aparte
 const FUERA = new Set(['changelog', 'mpCont', 'animRev', 'hcDiag']);
