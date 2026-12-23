@@ -22594,7 +22594,7 @@ A.mpCont=k=>{ k=k||dayKey(); if (!mpCont(k)) return; if (k===dayKey()&&!mpS().vi
 A.mpPregunta=q=>openLayer('consulta',{q});
 function mpResumenHtml(k,mensaje){ const C=mpCalc(), x=C.dias[k]; if (!x) return `<div class="card sm mut">${tx('Sin datos ese día.','No data that day.',{pt:'Sem dados nesse dia.'})}</div>`;
   const ss=S.sessions.filter(s=>dayKey(s.start||s.end)===k), min=Math.round(ss.reduce((a,s)=>a+((s.end||0)-(s.start||0)),0)/60000), prs=ss.reduce((a,s)=>a+((s.prs||[]).length),0);
-  const D=(nut().diario||{})[k]||[], kc=Math.round(D.reduce((a,f)=>a+(f.kcal||0),0)), pr=Math.round(D.reduce((a,f)=>a+(f.p||f.prot||0),0));
+  const D=(nut().diario||{})[k]||[], kc=Math.round(D.reduce((a,f)=>a+(+f.k||+f.kcal||0),0)), pr=Math.round(D.reduce((a,f)=>a+(+f.p||+f.prot||0),0));   // 23 dic (ronda 42): las comidas guardan las kcal en «k» (no «kcal»); el resumen de Mi PandarIA siempre decía 0 kcal
   const filas=[]; if (ss.length) filas.push(['#ff7a1a',tx('Entreno','Workout',{pt:'Treino'}),`${min} min${prs?' · '+tx(`${prs} récord${prs>1?'s':''}`,`${prs} PR${prs>1?'s':''}`,{pt:`${prs} recorde${prs>1?'s':''}`}):''}`]);
   if (x.agua) filas.push(['#4da3ff',tx('Agua','Water',{pt:'Água'}),`${fmtNum(Math.round(x.agua/100)/10)} L`]);
   if (x.ayuno) filas.push(['#a77bff',tx('Ayuno','Fast',{pt:'Jejum'}),tx('Completado','Completed',{pt:'Concluído'})]);
