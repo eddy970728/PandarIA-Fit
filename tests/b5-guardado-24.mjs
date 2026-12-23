@@ -65,6 +65,8 @@ async function abrir({ B, ls = {}, idb = new Map(), lsLleno = null, sinArchivos 
     w.addEventListener('unhandledrejection', e => errores.push('promesa: ' + String(e.reason && (e.reason.stack || e.reason)).slice(0, 300)));
   } });
   const w = dom.window; await espera(60);
+  // hasta que la app terminó de abrir (con el equipo cargado, abrir y recuperar de los archivos puede tardar más)
+  for (let i = 0; i < 300 && !w.eval('!!(typeof boot==="function"&&boot._hecho&&typeof S!=="undefined"&&S)'); i++) await espera(50);
   const ev = c => w.eval(c);
   const cola = async () => { for (let i = 0; i < 4; i++) { await ev('ALM.cola'); await espera(1); } };
   return { w, ev, cola, errores, B, idb, cerrar: () => { try { w.close(); } catch (e) {} } };
