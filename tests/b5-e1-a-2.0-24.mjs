@@ -26,7 +26,7 @@ const sinHora = d => { d = JSON.parse(JSON.stringify(d)); if (d.settings) { dele
 
 // La entrega 1: un usuario de la 1.15 con 3 años y 40 fotos actualiza, la mudanza sale bien y usa la app 30 cambios
 usarHTML(E1);
-const { ls, IDB } = await prepara(3, 40);
+const { ls, IDB } = await prepara(+process.env.ANIOS || 3, +process.env.FOTOS || 40);   // (ANIOS y FOTOS: otro usuario)
 const B = fondo();
 const a = await abrir({ B, ls, idb: IDB });
 const m1 = await migrado(a); await a.ev('fotosListo()');
