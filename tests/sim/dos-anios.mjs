@@ -278,7 +278,10 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
   const hcGuardados = { wk: 0, wkGratis: 0, cal: 0, reloj: 0 }, sumaHc = () => { const w = a && a.w; if (!w || !w.__HCWK) return; hcGuardados.wk += w.__HCWK.length; hcGuardados.wkGratis += w.__HCWK.filter(x => x.__prem === false).length; hcGuardados.cal += w.__HCS.filter(x => x.dataType === 'calories').length; hcGuardados.reloj += (w.__PFW || {}).contexto || 0; w.__HCWK.length = 0; w.__HCS.length = 0; if (w.__PFW) w.__PFW.contexto = 0; };
   let a = null;
   let htmlVieja = p.vIni ? versionVieja(p.vIni) : null; if (p.vIni && !htmlVieja) f.cuenta.sinVersionVieja = p.vIni;
-  const abrir = async (storage, t, launchUrl = null) => { const x = await abrirApp({ html: htmlVieja, t0: t, storage, launchUrl, seed: 7000 + p.i + SEM * 100003, antes: w => { if (p.us) w.PF_REGION = 'US'; if (reg) w.PF_REGION = reg; if (WKS.length) w.__WKS = WKS; } });
+  // 2.0 · Batería 5: los archivos de la app de esta persona (sobreviven a cerrar y abrir, como en el teléfono). PF_ARCHIVOS=0 los quita.
+  const ARCH = process.env.PF_ARCHIVOS === '0' ? null : new Map(), rArch = rng(7777 + p.i + SEM * 31);
+  const abrir = async (storage, t, launchUrl = null) => { const x = await abrirApp({ html: htmlVieja, t0: t, storage, launchUrl, archivos: ARCH, seed: 7000 + p.i + SEM * 100003, antes: w => { if (p.us) w.PF_REGION = 'US'; if (reg) w.PF_REGION = reg; if (WKS.length) w.__WKS = WKS;
+      w.__escrKEY = []; const set = w.Storage.prototype.setItem; w.Storage.prototype.setItem = function (k, v) { if (k === 'pandaria-fit-v1' && w.__escrKEY.length < 3) w.__escrKEY.push(String(v)); return set.call(this, k, v); }; } });
     // entrenos que el usuario simulado intentó borrar (toque al azar en «Eliminar entreno»): si faltan al final, no cuentan como pérdida
     x.w.__borrado = id => borrados.add(id); x.ev(`(()=>{ const o=A.delSession; A.delSession=id=>{ window.__borrado(id); return o(id); }; const l=A.lpBorrar; A.lpBorrar=()=>{ (LP_SEL?[...LP_SEL]:[]).filter(k=>k.indexOf('s:')===0).forEach(k=>window.__borrado(k.slice(2))); return l(); }; })()`); return x; }; // 1.12: «Limpiar datos de prueba» también es un borrado del usuario
   a = await abrir({}, T0);
@@ -711,12 +714,29 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
         const antes = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, med:S.measures.length, rut:S.routines.length, dia:Object.values(nd().diario).filter(x=>x&&x.length).length})`)); const kAntes = JSON.parse(a.ev(`JSON.stringify(Object.entries(nd().diario).filter(([k,x])=>x&&x.length).map(([k,x])=>k+':'+x.length))`));
         const actAntes = !!a.ev(`!!S.active`);   // 16 dic: si ya había un entreno en marcha al cerrar, al abrir se retoma (no es «empezó solo»)
         a.ev(`save(true)`); const storage = {}; for (let k = 0; k < a.w.localStorage.length; k++) { const key = a.w.localStorage.key(k); storage[key] = a.w.localStorage.getItem(key); }
+        // 2.0 · Batería 5: los archivos tienen que tener exactamente lo guardado; y de vez en cuando el sistema borra localStorage
+        // (una de cada 4 reaperturas): la app tiene que recuperar todo de los archivos (lo comprueba «al reabrir cambió» de abajo)
+        let lsBorrado = false;
+        if (ARCH && !htmlVieja) { try {
+          for (let k = 0; k < 3; k++) { await a.ev('ALM.cola'); await new Promise(res => setImmediate(res)); }
+          const cmp = await a.ev(`(async()=>{ if (typeof almLeer!=='function') return 'sin'; if (!ALM.migrado) return 'sin mudar: '+PF_almacen().diag.slice(-2).join(' / '); await almPedir(true); const r=await almLeer(); if (!r) return 'no se pueden leer: '+PF_almacen().diag.slice(-2).join(' / '); const A=JSON.parse(localStorage.getItem(KEY)), B=r.D; if (A&&A.settings) delete A.settings.tVisto; if (B&&B.settings) delete B.settings.tVisto; return almIgual(A,B)?'':'distintos de lo guardado en localStorage'; })()`);
+          // (en «cuenta» van listas: el informe guarda cuántas hay)
+          if (cmp === '') (f.cuenta.archivosBien = f.cuenta.archivosBien || []).push(dia); else if (/^sin mudar/.test(cmp)) { (f.cuenta.archivosSinMudar = f.cuenta.archivosSinMudar || []).push(dia); if (dia > 30) f.datos.add(`archivos (día ${dia}): ${cmp}`.slice(0, 260)); } else if (cmp !== 'sin') f.datos.add(`archivos (día ${dia}): ${cmp}`.slice(0, 260));
+          if (cmp === '' && !actualiza && rArch() < 0.25) { delete storage['pandaria-fit-v1']; lsBorrado = true; (f.cuenta.lsBorrado = f.cuenta.lsBorrado || []).push(dia); }
+        } catch (e) { f.errores.add(`archivos (día ${dia}): ${String(e && (e.stack || e)).slice(0, 260)}`); } }
         const tt = a.w.__T; if (process.env.DBGK) console.log('LS tiene', process.env.DBGK, JSON.parse(storage['pandaria-fit-v1']||'{}').nutri?.diario?.[process.env.DBGK]?.length, 'mem', a.ev(`(nd().diario['${process.env.DBGK}']||[]).length`), 'pend', a.pendientes()); sumaGlass(); sumaHc(); await a.cerrar();
         // 12 dic: la app se abre a veces desde un enlace (widget, actividad en vivo, atajo) y el sistema la RECARGA por dentro más tarde
         // con el mismo enlace de arranque. Al recargar no puede empezar ningún entreno ni salir «¿Cómo llegas hoy?».
         const lu = !actualiza && r() < 0.6 ? elegir(['pandariafit://entreno/vivo', 'pandariafit://entreno', 'pandariafit://agua', 'pandariafit://rutinas']) : null;
         if (actualiza) { htmlVieja = null; f.cuenta.actualizo = `${p.vIni} → 1.15 (día ${dia})`; }
         a = await abrir(storage, tt + 6 * H, actualiza ? null : lu); f.reaperturas++;
+        // en la app instalada, native.js recupera de los archivos y recarga la app (jsdom no recarga: se abre otra vez con lo que escribió)
+        if (lsBorrado && a.w.Capacitor && a.w.Capacitor.isNativePlatform && a.w.Capacitor.isNativePlatform()) {
+          for (let k = 0; k < 5; k++) await new Promise(res => setImmediate(res));
+          const rec = a.w.sessionStorage.getItem('pf-restored') && (a.w.__escrKEY || []).find(x => { try { const d = JSON.parse(x); return d && Array.isArray(d.sessions) && d.sessions.length === antes.ses; } catch (e) { return false; } });
+          a.errores.splice(0, a.errores.length, ...a.errores.filter(e => !/Not implemented: navigation/.test(e)));
+          if (!rec) f.datos.add(`localStorage borrado (día ${dia}): native.js no recuperó de los archivos`);
+          else { const st3 = Object.assign({}, storage, { 'pandaria-fit-v1': rec }); const t3 = a.w.__T; sumaGlass(); sumaHc(); await a.cerrar(); a = await abrir(st3, t3 + 1000, actualiza ? null : lu); } }
         const RAR = /Cómo llegas hoy|How are you (feeling )?today|Como você chega hoje/i, vista = () => JSON.parse(a.ev(`JSON.stringify({act:!!S.active, md:(document.getElementById('modals')||{}).textContent||''})`));
         a.avanzar(4000); const V1 = vista();
         if (!lu || lu === 'pandariafit://entreno/vivo' || !/entreno/.test(lu)) { if (V1.act && !actAntes) f.errores.add(`al abrir la app ${lu ? 'con ' + lu : 'sin enlace'} empezó un entreno solo (día ${dia})`); if (RAR.test(V1.md)) f.errores.add(`al abrir la app ${lu ? 'con ' + lu : 'sin enlace'} salió «¿Cómo llegas hoy?» (día ${dia})`); }

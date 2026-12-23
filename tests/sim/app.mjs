@@ -68,7 +68,10 @@ export function versionVieja(ref) {
 
 export function rng(seed) { let s = seed >>> 0 || 1; return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-export async function abrirApp({ t0, storage = {}, seed = 1, antes = null, launchUrl = null, html = null } = {}) {
+// 2.0 · Batería 5: los archivos de la app (guardado en archivos) en memoria, como los del teléfono. Un mismo mapa se pasa a cada
+// apertura de la misma persona (abrirApp({ archivos })) para que sobrevivan a cerrar y abrir, como en el teléfono.
+export function memFondo(F) { return { tipo: 'mem', leer: async n => (F.has(n) ? F.get(n) : null), escribir: async (n, t) => { F.set(n, String(t)); }, borrar: async n => { F.delete(n); } }; }
+export async function abrirApp({ t0, storage = {}, seed = 1, antes = null, launchUrl = null, html = null, archivos = null } = {}) {
   const errores = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', e => errores.push('jsdom: ' + String(e.message || e).slice(0, 300)));
@@ -81,6 +84,7 @@ export async function abrirApp({ t0, storage = {}, seed = 1, antes = null, launc
       { const MO = w.MutationObserver; w.__MOS = [];
         w.MutationObserver = class extends MO { constructor(cb){ super(cb); this.__cb = cb; w.__MOS.push(this); } }; }
       w.fetch = fetchDatos;
+      if (archivos) w.__almMem = memFondo(archivos);
       w.PF_REGION = 'ES'; // 1.9.2: unidades métricas en las pruebas, aunque el navegador simulado sea de EE. UU.
       w.open = () => null;
       if (IOS) { w.PF_IOS = true; w.Capacitor = { getPlatform: () => 'ios', isNativePlatform: () => false, Plugins: {} }; }
