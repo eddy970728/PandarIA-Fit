@@ -6562,6 +6562,7 @@ function almPartir(D){
   if (Array.isArray(D.sessions)){ meta.ses=D.sessions.length; D.sessions.forEach((s,i)=>{ const y=almAnio(s&&(s.end||s.start)), f='entrenos-'+y+'.json'; (P[f]=P[f]||{i:[],d:[]}); P[f].i.push(i); P[f].d.push(s); }); delete nuc.sessions; }
   if (Array.isArray(D.measures)){ P['cuerpo.json']={d:D.measures}; delete nuc.measures; }
   if (D.mp!==undefined){ P['mipandaria.json']={mp:D.mp}; delete nuc.mp; }
+  if (D.cuaderno!==undefined){ P['cuaderno.json']={c:D.cuaderno}; delete nuc.cuaderno; }   // Batería 5 (entrega 3): el cuaderno de PandarIA
   // nutrición: los días (diario, agua y su registro) y los ayunos por año; el resto de la nutrición, en su base
   if (D.nutri && typeof D.nutri==='object' && !Array.isArray(D.nutri)){
     const n=Object.assign({},D.nutri), base={};
@@ -6579,6 +6580,7 @@ function almUnir(P){
     if (n!==N.meta.ses) throw new Error('faltan entrenos'); D.sessions=ses; }
   if (P['cuerpo.json']) D.measures=P['cuerpo.json'].d;
   if (P['mipandaria.json']) D.mp=P['mipandaria.json'].mp;
+  if (P['cuaderno.json']) D.cuaderno=P['cuaderno.json'].c;
   const B=P['nutricion-base.json'];
   if (B){ const n=Object.assign({},B.n);
     for (const c of ['diario','water','waterLog']) if (B.base[c]) n[c]={};
@@ -6689,7 +6691,9 @@ function almPedir(ya){ if (!ALM.migrado || !almFondo()) return; clearTimeout(ALM
       if (dv===ALM.dv && ex.lsOk===(ALM.ind&&ALM.ind.lsOk!==false)) return;
       if (ALM.ind && ALM.ind.dia!==hoy) await almAnterior();   // primer guardado del día: copia de lo de ayer
       ex.dia=hoy;
-      try{ await almEscribir(almTextosS(),ex); ALM.dv=dv; ALM.fallos=0; almAvisoQuitar(); if (ALM.espDia!==hoy) almEspacio(); }
+      try{ await almEscribir(almTextosS(),ex); ALM.dv=dv; ALM.fallos=0; almAvisoQuitar(); if (ALM.espDia!==hoy) almEspacio();
+        try{ await cuadCopias(); }catch(e){}   // las 3 copias del cuaderno, si cambió
+        const ns=(S.sessions||[]).length; if (ALM.cuadN!==ns){ ALM.cuadN=ns; setTimeout(cuadTalVez,1500); } }
       catch(e){ ALM.fallos++; almDiag('guardar: '+(e&&e.message)); if (ALM.fallos<3) ALM.t=setTimeout(()=>almPedir(true), ALM.fallos===1?5000:30000); else almAvisoFallo(); }
       try{ await almFotos(); }catch(e){} }); return ALM.cola; };
   if (ya) return hacer(); ALM.t=setTimeout(()=>{ if (window.requestIdleCallback) requestIdleCallback(hacer,{timeout:3000}); else hacer(); },4000); }
@@ -6724,6 +6728,7 @@ function almBorrarTodo(){ const B=almFondo(); if (!B) return Promise.resolve(); 
     if (almFotosSi()){ ALM.fl=null; const L=await almFotosLista(B); Object.keys(L).forEach(k=>N.add(almFotoN(k))); }
     try{ const o=almIndLeer(await B.leer('anterior/indice')); if (o) Object.keys(o.f).forEach(n=>N.add('anterior/'+n)); }catch(e){} N.add('anterior/indice');
     try{ const L=JSON.parse(await B.leer('antes/lista.json')||'{}'); Object.keys(L).forEach(v=>N.add('antes/'+v+'.json')); }catch(e){} N.add('antes/lista.json');
+    [1,2,3].forEach(i=>N.add('cuaderno/copia-'+i)); ALM.cuadTxt=null;
     // los índices primero: aunque algo de lo demás no se pudiera borrar, ya no se usa nunca
     for (const n of ['datos/indice.a','datos/indice.b',...N]){ try{ await B.borrar(n); }catch(e){} }
     ALM.ind=null; ALM.islot=null; ALM.txt={}; ALM.fl=null; ALM.dv=-1; ALM.migrado=false; ALM.listo=false; almDiag('archivos borrados'); });
@@ -6810,6 +6815,7 @@ async function almArrancar0(B){
       else ALM.dv=-1;
       try{ await almFotos(); }catch(e){}
       try{ await almAntes(); }catch(e){} almEspacio();
+      try{ await cuadComprobar(); }catch(e){} try{ await cuadCopias(); }catch(e){}
       return; }
     if (!S || !S.settings || !S.settings.onboarded){ ALM.listo=false; return; }   // sin datos todavía: se muda al terminar la bienvenida
     if (r) almDiag('la mudanza anterior no terminó: se repite');
@@ -6828,7 +6834,7 @@ async function almArrancar0(B){
     // 4 · todo cuadra: el índice pasa a activo
     ALM.txt=Object.assign({},L.T); await almEscribir(T,Object.assign({dia:dayKey()},almExtraLS()));
     ALM.migrado=true; ALM.dv=dv; almDiag('mudanza correcta: '+Object.keys(L.ind.f).length+' archivos');
-    try{ await almFotos(); }catch(e){} try{ await almAntes(); }catch(e){} almEspacio();
+    try{ await almFotos(); }catch(e){} try{ await almAntes(); }catch(e){} almEspacio(); try{ await cuadComprobar(); }catch(e){} try{ await cuadCopias(); }catch(e){}
     if (PF_DV!==dv) almPedir();
   }catch(e){ almDiag('mudanza no hecha: '+(e&&e.message)); ALM.migrado=false;   // (ALM.listo se queda: se reintenta en la próxima apertura)
     // lo escrito a medias no se usa nunca: se borran los índices (la próxima apertura lo vuelve a intentar desde cero)
@@ -6838,6 +6844,148 @@ function almOrdenando(){ try{ if (document.getElementById('almOrdena')) return; 
   d.innerHTML=`<img src="img/iconos/basico.webp" alt="" width="26" height="26" onerror="this.remove()"><span>${tx('Ordenando tus datos…','Organizing your data…',{pt:'Organizando seus dados…'})}</span>`;
   document.body.appendChild(d); }catch(e){} }
 window.PF_almacen=()=>({fondo:ALM.b?(ALM.b.tipo||'?'):'ninguno', migrado:ALM.migrado, gen:ALM.ind&&ALM.ind.gen, archivos:ALM.ind?Object.keys(ALM.ind.f).length:0, lsOk:ALM.lsOk, fallos:ALM.fallos, diag:ALM.diag.slice()});
+/* ---------- Batería 5 (entrega 3) · El cuaderno de PandarIA ----------
+   Lo que PandarIA aprende de cada persona, con la fecha, en qué se basa y cuánta confianza tiene (baja, media o alta). Todo
+   sale del historial, así que si se pierde se rehace entero; los entrenos y los datos nunca dependen de él.
+   - Aprende para todos, también en gratis (en silencio); solo Premium lo usa en sus sugerencias y ve el detalle.
+   - Nada se muestra por debajo de su mínimo de datos (CUAD_MIN). Lo que no se confirma en 6 meses baja de nivel y, si sigue
+     sin datos, se olvida.
+   - Con TCA, menores de 18 o IMC bajo no guarda nada de peso corporal, calorías ni ayuno (el grupo Alimentación).
+   - Borrar una cosa: vuelve a aprenderla solo con lo de después (decisión de Eddy, 22 dic). Pausar: no aprende ni se usa.
+   - Va en S.cuaderno (así entra en localStorage, en los archivos, en la copia interna, en la de Drive y al exportar), con su
+     huella (h), y además en 3 copias en archivos (cuaderno/copia-1..3), que se escriben de una en una. Al abrir: si la huella
+     no cuadra, se usa la copia sana más nueva; si no hay ninguna, se rehace desde el historial, sin avisar. */
+const CUAD_MIN={fuerza:3, proporcion:2, saltos:4, cansancio:5, sinceridad:8, volumen:8, franja:12, sueno:10, pausas:2, comidas:28, ayuno:4, cambios:3, consejos:1};
+const CUAD_GRUPO={fuerza:'fuerza', proporcion:'fuerza', saltos:'fuerza', cansancio:'entreno', sinceridad:'entreno', volumen:'entreno', franja:'habitos', sueno:'habitos', pausas:'habitos', cambios:'habitos', consejos:'habitos', comidas:'alimentacion', ayuno:'alimentacion'};
+function cuadSeguro(){ let tca=false; try{ tca=!!saludPerfil().tca; }catch(e){} const age=+(S.profile||{}).age||0; let b=null; try{ b=bmi(); }catch(e){}
+  return tca || (age>0&&age<18) || (b>0&&b<18.5); }
+function cuadS(){ const c=S.cuaderno=(S.cuaderno&&typeof S.cuaderno==='object'&&!Array.isArray(S.cuaderno))?S.cuaderno:{v:1};
+  if (!c.items||typeof c.items!=='object'||Array.isArray(c.items)) c.items={}; if (!c.borrado||typeof c.borrado!=='object'||Array.isArray(c.borrado)) c.borrado={};
+  if (!Array.isArray(c.consejos)) c.consejos=[]; if (c.avisos===undefined) c.avisos=true; return c; }
+const cuadContenido=c=>JSON.stringify({v:c.v, items:c.items, borrado:c.borrado, todo:c.todo||0, cbase:c.cbase||null, consejos:c.consejos, pausa:!!c.pausa, avisos:c.avisos!==false, t:c.t||0});
+function cuadSellar(c){ c.h=almSuma(cuadContenido(c)); return c; }
+function cuadConf(n,min,ult){ let k=n>=3*min?2:n>=2*min?1:0; if (ult && Date.now()-ult>182*DAY) k=Math.max(0,k-1); return ['baja','media','alta'][k]; }
+const cuadMed=a=>{ const b=[...a].sort((x,y)=>x-y), m=b.length>>1; return b.length%2?b[m]:(b[m-1]+b[m])/2; };
+const cuadCls=ex=>{ const e=(ex&&ex.eq)||[]; return e.includes('bar')?'barra':e.includes('man')?'mancuernas':(e.includes('maq')||e.includes('pol')||e.includes('smi'))?'maquina':e.includes('kb')?'kettlebell':null; };
+// Lo aprendido ahora, desde el historial (cada cosa solo con datos posteriores a cuando se borró)
+function cuadCalcular(c){ const out={}, ahora=Date.now(), K=kb('fuerza.e1rm'), desde=k=>Math.max(+c.todo||0, +c.borrado[k]||0);
+  const SS=(S.sessions||[]).filter(s=>s&&typeof s==='object'&&Array.isArray(s.items)&&((+s.end||+s.start)>0)).map(s=>({s,t:+s.end||+s.start})).sort((a,b)=>a.t-b.t);
+  const trab=it=>(it&&Array.isArray(it.sets)?it.sets:[]).filter(x=>x&&x.done&&x.t!=='c');
+  const pon=(k,tipo,o,n,ult)=>{ if (n<CUAD_MIN[tipo]) return; out[k]=Object.assign({k,tipo,g:CUAD_GRUPO[tipo],n,ult:ult||0,conf:cuadConf(n,CUAD_MIN[tipo],ult)},o); };
+  // por ejercicio: fuerza (series fiables: hechas, sin calentamiento, ≤10 repeticiones, sin días con dolor o ajuste), cansancio y saltos
+  const porEj={};
+  for (const {s,t} of SS){ const aj=s.ajuste&&+s.ajuste.f<1;
+    for (const it of s.items){ if (!it||!it.exId) continue; const w=trab(it); if (!w.length) continue; const E=porEj[it.exId]||(porEj[it.exId]={f:[],kgTop:[],caida:[]});
+      const fi=w.filter(x=>+x.kg>0&&+x.reps>0&&+x.reps<=K.mejorReps); if (fi.length&&!aj&&!it.dolorAj) E.f.push({t,f:Math.max(...fi.map(x=>e1rm(+x.kg,+x.reps)))});
+      const kgs=w.map(x=>+x.kg).filter(x=>x>0); if (kgs.length) E.kgTop.push({t,kg:Math.max(...kgs)});
+      const cs=w.filter(x=>+x.kg>0&&+x.reps>0); if (cs.length>=3 && +cs[0].kg===+cs[cs.length-1].kg) E.caida.push({t,d:+cs[0].reps-+cs[cs.length-1].reps}); } }
+  const ids=Object.keys(porEj);
+  // 1 · fuerza de cada ejercicio (3 sesiones fiables en 6 meses) y cuánto cambió en 3 meses
+  const fuerzaAhora={};
+  ids.map(id=>{ const k='fuerza:'+id, v=porEj[id].f.filter(x=>x.t>desde(k)&&ahora-x.t<182*DAY); return {id,k,v}; }).filter(x=>x.v.length>=CUAD_MIN.fuerza)
+    .sort((a,b)=>b.v.length-a.v.length).slice(0,12).forEach(({id,k,v})=>{ const f=Math.round(cuadMed(v.slice(-3).map(x=>x.f))*10)/10, viejo=v.filter(x=>ahora-x.t>=75*DAY);
+      const c3=viejo.length>=2?Math.round((f/cuadMed(viejo.slice(-3).map(x=>x.f))-1)*100):null; fuerzaAhora[id]=f;
+      pon(k,'fuerza',{ex:id,f,c3},v.length,v[v.length-1].t); });
+  // 2 · proporciones entre ejercicios parecidos (mismo patrón y músculo, distinto equipo; 2 sesiones de cada uno en 8 semanas)
+  // (cada pareja solo con los entrenos de los dos ejercicios posteriores a cuando se borró)
+  const rec={}; ids.forEach(id=>{ const ex=getEx(id), cl=cuadCls(ex); if (cl&&!ex.missing&&porEj[id].f.some(x=>ahora-x.t<56*DAY)) rec[id]={pat:ex.pat,m:(ex.prim||[])[0],cl}; });
+  const orden=['barra','maquina','mancuernas','kettlebell'], R=Object.keys(rec); let np=0;
+  for (let i=0;i<R.length&&np<6;i++) for (let j=0;j<R.length&&np<6;j++){ const a=R[i], b=R[j], A=rec[a], B=rec[b]; if (a===b||A.pat!==B.pat||A.m!==B.m||A.cl===B.cl||orden.indexOf(A.cl)>orden.indexOf(B.cl)) continue;
+    const k='proporcion:'+a+'|'+b, va=porEj[a].f.filter(x=>x.t>desde(k)&&ahora-x.t<56*DAY), vb=porEj[b].f.filter(x=>x.t>desde(k)&&ahora-x.t<56*DAY);
+    if (va.length<CUAD_MIN.proporcion||vb.length<CUAD_MIN.proporcion) continue;
+    pon(k,'proporcion',{a,b,r:Math.round(cuadMed(vb.slice(-3).map(x=>x.f))/cuadMed(va.slice(-3).map(x=>x.f))*100)},Math.min(va.length,vb.length),Math.max(va[va.length-1].t,vb[vb.length-1].t)); np++; }
+  // 3 · saltos reales de peso por tipo de equipo (4 subidas iguales)
+  const sal={}; ids.forEach(id=>{ const cl=cuadCls(getEx(id)); if (!cl) return; const k='saltos:'+cl, v=porEj[id].kgTop.filter(x=>x.t>desde(k));
+    for (let i=1;i<v.length;i++){ const d=Math.round((v[i].kg-v[i-1].kg)*4)/4; if (d>0&&d<=20){ const S2=sal[cl]||(sal[cl]={}); const q=S2[d]||(S2[d]={n:0,ult:0}); q.n++; q.ult=Math.max(q.ult,v[i].t); } } });
+  Object.keys(sal).forEach(cl=>{ const L=Object.entries(sal[cl]).sort((a,b)=>b[1].n-a[1].n||(+a[0])-(+b[0])); if (!L.length) return; const [d,q]=L[0]; pon('saltos:'+cl,'saltos',{cl,salto:+d},q.n,q.ult); });
+  // 4 · cansancio entre series (5 sesiones del ejercicio con 3 o más series al mismo peso)
+  ids.map(id=>{ const k='cansancio:'+id, v=porEj[id].caida.filter(x=>x.t>desde(k)&&ahora-x.t<182*DAY); return {id,k,v}; }).filter(x=>x.v.length>=CUAD_MIN.cansancio)
+    .sort((a,b)=>b.v.length-a.v.length).slice(0,8).forEach(({id,k,v})=>pon(k,'cansancio',{ex:id,caida:Math.round(v.reduce((a,x)=>a+x.d,0)/v.length*10)/10},v.length,v[v.length-1].t));
+  // 5 · sinceridad con las repeticiones (8 series con objetivo)
+  { const k='sinceridad', v=[]; let ult=0; for (const {s,t} of SS){ if (t<=desde(k)||ahora-t>=182*DAY) continue; for (const it of s.items) for (const x of trab(it)) if (+x.sr>0&&+x.reps>0){ v.push(+x.reps-+x.sr); ult=t; } }
+    if (v.length) pon(k,'sinceridad',{dif:Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10},v.length,ult); }
+  // 6 · series semanales por músculo con las que más progresa (8 semanas con al menos 2 volúmenes distintos)
+  { const sem={}, mejor={}; for (const {s,t} of SS){ if (ahora-t>=16*7*DAY) continue; const w=weekKey(t);
+      for (const it of s.items){ if (!it||!it.exId) continue; const ex=getEx(it.exId), m=(ex.prim||[])[0], wk=trab(it); if (!m||!wk.length) continue; if (t<=desde('volumen:'+m)) continue;
+        const S1=sem[m]||(sem[m]={}); S1[w]=(S1[w]||0)+wk.length; const f=wk.filter(x=>+x.kg>0&&+x.reps>0).map(x=>e1rm(+x.kg,+x.reps)); if (f.length){ const B=(mejor[it.exId]||(mejor[it.exId]={m,w:{}})); B.w[w]=Math.max(B.w[w]||0,...f); } } }
+    const banda=n=>n<10?'<10':n<=15?'10-15':'>15';
+    Object.keys(sem).forEach(m=>{ const ws=Object.keys(sem[m]).map(Number).sort((a,b)=>a-b); if (ws.length<CUAD_MIN.volumen) return; const g={};
+      ws.forEach(w=>{ const exs=Object.values(mejor).filter(B=>B.m===m&&B.w[w]>0); const ganas=exs.map(B=>{ const sig=Object.keys(B.w).map(Number).filter(x=>x>w&&x<=w+4*7*DAY).map(x=>B.w[x]); return sig.length?Math.max(...sig)/B.w[w]-1:null; }).filter(x=>x!=null);
+        if (!ganas.length) return; const b=banda(sem[m][w]); (g[b]=g[b]||[]).push(ganas.reduce((a,x)=>a+x,0)/ganas.length); });
+      const L=Object.entries(g).filter(([,v])=>v.length>=2).map(([b,v])=>({b,m:v.reduce((a,x)=>a+x,0)/v.length,n:v.length})).sort((a,b)=>b.m-a.m);
+      if (L.length>=2 && L[0].m>0) pon('volumen:'+m,'volumen',{m,banda:L[0].b,gana:Math.round(L[0].m*1000)/10},ws.length,ws[ws.length-1]); }); }
+  // 7 · cuándo rinde mejor (12 entrenos repartidos en las 3 franjas del día)
+  { const k='franja', P={}; let n=0, ult=0; for (const {s,t} of SS){ if (t<=desde(k)||ahora-t>=182*DAY) continue; let p=null; try{ p=perfDe(s); }catch(e){} if (p==null) continue;
+      const h=new Date(+s.start||t).getHours(), b=h<12?'manana':h<18?'tarde':'noche'; (P[b]=P[b]||[]).push(p); n++; ult=t; }
+    const L=Object.entries(P).filter(([,v])=>v.length>=2).map(([b,v])=>({b,m:v.reduce((a,x)=>a+x,0)/v.length})).sort((a,b)=>b.m-a.m);
+    if (L.length>=3){ const dif=Math.round((L[0].m/L[L.length-1].m-1)*100); if (dif>=3) pon(k,'franja',{b:L[0].b,dif},n,ult); } }
+  // 8 · cuánto le afecta dormir poco (10 entrenos con datos de sueño)
+  { const k='sueno', KS=kb('sueno.rendimiento'), Lg=S.diaLog||{}, corto=[], bien=[]; let ult=0;
+    for (const {s,t} of SS){ if (t<=desde(k)) continue; let p=null; try{ p=perfDe(s); }catch(e){} const d=Lg[dayKey(+s.start||t)]; if (p==null||!d||!(+d.su>0)) continue; if (+d.su<KS.corto) corto.push(p); else if (+d.su>=KS.bien) bien.push(p); ult=t; }
+    if (corto.length>=3&&bien.length>=3){ const m=a=>a.reduce((x,y)=>x+y,0)/a.length; pon(k,'sueno',{dif:Math.round((m(corto)/m(bien)-1)*100),h:KS.corto/60},corto.length+bien.length,ult); } }
+  // 9 · cuándo deja de entrenar y cómo vuelve (2 pausas de 10 días o más)
+  { const k='pausas', P=[]; let ult=0; for (let i=1;i<SS.length;i++){ const a=SS[i-1], b=SS[i]; if (b.t<=desde(k)) continue; const d=(b.t-a.t)/DAY; if (d>=10){ const mins=((+b.s.end||0)-(+b.s.start||0))/60000; P.push({d,mins:mins>0&&mins<600?mins:null}); ult=b.t; } }
+    if (P.length){ const mm=P.map(x=>x.mins).filter(x=>x!=null); pon(k,'pausas',{dias:Math.round(P.reduce((a,x)=>a+x.d,0)/P.length),vuelta:mm.length?Math.round(mm.reduce((a,x)=>a+x,0)/mm.length):null},P.length,ult); } }
+  // 10 · ejercicios que siempre cambia (3 cambios del mismo)
+  // (los cambios no tienen fecha: al borrar se guarda cuántos había y solo cuentan los de después)
+  { const q=(S.gustos&&S.gustos.quita)||{}, base=c.cbase&&typeof c.cbase==='object'?c.cbase:{}; Object.keys(q).forEach(id=>{ const k='cambios:'+id, n=(+q[id]||0)-(+base[id]||0); if (n>=CUAD_MIN.cambios) pon(k,'cambios',{ex:id},n,0); }); }
+  // 11 · consejos de PandarIA que siguió y si le funcionaron (4 semanas después)
+  for (const x of c.consejos){ if (!x||!(+x.t>0)||ahora-x.t<28*DAY) continue; const k='consejos:'+x.k; if (x.t<=desde(k)) continue; const p=(a,b)=>SS.filter(y=>y.t>=a&&y.t<b).map(y=>{ try{ return perfDe(y.s); }catch(e){ return null; } }).filter(v=>v!=null);
+    const A=p(x.t-28*DAY,x.t), B=p(x.t,x.t+28*DAY); if (A.length>=3&&B.length>=3){ const m=a=>a.reduce((u,v)=>u+v,0)/a.length; pon(k,'consejos',{tit:String(x.tit||'').slice(0,120),dif:Math.round((m(B)/m(A)-1)*100)},1,x.t+28*DAY); } }
+  // 12 · comidas que suele saltarse y ayunos que corta antes (no con TCA, menores ni IMC bajo)
+  if (!cuadSeguro()){ const n=S.nutri&&typeof S.nutri==='object'?S.nutri:{}, Dd=n.diario&&typeof n.diario==='object'?n.diario:{};
+    { const k='comidas', dias=Object.keys(Dd).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Array.isArray(Dd[d])&&Dd[d].length&&Date.parse(d+'T12:00:00')>desde(k)&&ahora-Date.parse(d+'T12:00:00')<56*DAY);
+      if (dias.length>=CUAD_MIN.comidas){ const fr=['desayuno','almuerzo','merienda','cena'].map(m=>({m,p:dias.filter(d=>Dd[d].some(x=>x&&x.m===m)).length/dias.length})).filter(x=>x.p>=0.1&&x.p<=0.6).sort((a,b)=>a.p-b.p);
+        if (fr.length) pon(k,'comidas',{m:fr[0].m,pct:Math.round((1-fr[0].p)*100)},dias.length,Date.parse(dias.sort().slice(-1)[0]+'T12:00:00')); } }
+    { const k='ayuno', h=(n.fast&&Array.isArray(n.fast.history)?n.fast.history:[]).filter(x=>x&&+x.start>desde(k)&&+x.end>+x.start&&+x.goalH>0&&ahora-+x.start<56*DAY);
+      if (h.length>=CUAD_MIN.ayuno){ const corta=h.filter(x=>(+x.end-+x.start)<+x.goalH*3600000*0.9).length/h.length; if (corta>=0.3) pon(k,'ayuno',{pct:Math.round(corta*100)},h.length,Math.max(...h.map(x=>+x.end))); } } }
+  return out; }
+// Aprende (si no está en pausa) y guarda solo si algo cambió. Devuelve true si cambió.
+function cuadAprender(){ try{ const c=cuadS(); if (c.pausa) return false; const nuevo=cuadCalcular(c), ahora=Date.now(), antes=JSON.stringify(c.items), I={};
+    for (const k of Object.keys(nuevo)){ const v=nuevo[k], p=c.items[k]; I[k]=Object.assign({},v,{desde:p&&p.desde||ahora}); if (!p) I[k].nuevo=1; else if (p.nuevo&&!p.avisado) I[k].nuevo=1; if (p&&p.avisado) I[k].avisado=p.avisado; }
+    // lo que ya no se confirma: baja de nivel y, a los 6 meses sin datos, se olvida
+    for (const k of Object.keys(c.items)){ if (I[k]) continue; const p=c.items[k]; if (!p||ahora-(+p.ult||+p.desde||0)>182*DAY) continue; if (cuadSeguro()&&p.g==='alimentacion') continue; I[k]=Object.assign({},p,{conf:'baja'}); }
+    c.items=I; c.t=ahora; if (JSON.stringify(I)===antes && c.h) return false; cuadSellar(c); return true; }catch(e){ try{ almDiag('cuaderno: '+(e&&e.message)); }catch(_){} return false; } }
+function cuadTalVez(){ try{ if (!S||!S.settings||!S.settings.onboarded) return; const c=S.cuaderno; if (c&&c.pausa) return; if (cuadAprender()) save(); }catch(e){} }
+// Al abrir: comprueba la huella; dañado → la copia sana más nueva; sin ninguna → se rehace desde el historial (sin avisar)
+async function cuadComprobar(){ const c=S.cuaderno; if (!c||typeof c!=='object') return; if (c.h && almSuma(cuadContenido(c))===c.h) return;
+  const B=almFondo(); let mejor=null;
+  if (B) for (const i of [1,2,3]){ try{ const t=await B.leer('cuaderno/copia-'+i); if (typeof t!=='string') continue; const j=t.lastIndexOf('\n'), js=t.slice(0,j); if (j<0||almSuma(js)!==t.slice(j+1)) continue;
+      const o=JSON.parse(js); if (o&&o.c&&o.c.h&&almSuma(cuadContenido(o.c))===o.c.h&&(!mejor||o.gen>mejor.gen)) mejor=o; }catch(e){} }
+  if (mejor){ S.cuaderno=mejor.c; almDiag('cuaderno dañado: se usa la copia '+mejor.gen); }
+  else { S.cuaderno={v:1}; cuadAprender(); almDiag('cuaderno dañado y sin copias sanas: se rehace desde el historial'); }
+  cuadSellar(cuadS()); ALM.cuadTxt=null; save(); }
+// Las 3 copias, de una en una (cada una comprobada); solo cuando el cuaderno cambió
+async function cuadCopias(){ const B=almFondo(), c=S&&S.cuaderno; if (!B||!c||!c.h) return; const base=cuadContenido(c); if (ALM.cuadTxt===base) return;
+  const gen=(ALM.cuadGen||0)+1, j=JSON.stringify({gen, t:Date.now(), c}), txt=j+'\n'+almSuma(j);
+  for (const i of [1,2,3]){ try{ await almEscribirSeguro(B,'cuaderno/copia-'+i,txt); }catch(e){ almDiag('copia '+i+' del cuaderno: '+(e&&e.message)); return; } }
+  ALM.cuadTxt=base; ALM.cuadGen=gen; }
+// Textos (en el idioma de la app) de una cosa aprendida: título (gratis) y detalle (Premium)
+function cuadTexto(x){ const ex=id=>esc(trS(getEx(id).n)), cl={barra:tx('barra','barbell',{pt:'barra'}),mancuernas:tx('mancuernas','dumbbells',{pt:'halteres'}),maquina:tx('máquinas','machines',{pt:'máquinas'}),kettlebell:tx('kettlebell','kettlebell',{pt:'kettlebell'})};
+  const fr={manana:tx('la mañana','the morning',{pt:'a manhã'}),tarde:tx('la tarde','the afternoon',{pt:'a tarde'}),noche:tx('la noche','the evening',{pt:'a noite'})};
+  const ml={desayuno:tx('el desayuno','breakfast',{pt:'o café da manhã'}),almuerzo:tx('el almuerzo','lunch',{pt:'o almoço'}),merienda:tx('la merienda','the afternoon snack',{pt:'o lanche da tarde'}),cena:tx('la cena','dinner',{pt:'o jantar'})};
+  const sg=v=>(v>0?'+':v<0?'−':'')+fmtNum(Math.abs(v)), mus=m=>esc(trS((MUSCLES[m]||m)));
+  switch(x.tipo){
+    case 'fuerza': return {t:tx(`Tu fuerza en ${ex(x.ex)}`,`Your strength in ${ex(x.ex)}`,{pt:`Sua força em ${ex(x.ex)}`}), d:tx(`${ex(x.ex)}: ${pesoTxt(x.f)} de fuerza estimada${x.c3!=null?` (${sg(x.c3)} % en 3 meses)`:''}.`,`${ex(x.ex)}: ${pesoTxt(x.f)} estimated strength${x.c3!=null?` (${sg(x.c3)} % in 3 months)`:''}.`,{pt:`${ex(x.ex)}: ${pesoTxt(x.f)} de força estimada${x.c3!=null?` (${sg(x.c3)} % em 3 meses)`:''}.`})};
+    case 'proporcion': return {t:tx(`${ex(x.b)} frente a ${ex(x.a)}`,`${ex(x.b)} versus ${ex(x.a)}`,{pt:`${ex(x.b)} frente a ${ex(x.a)}`}), d:tx(`Tu ${ex(x.b)} es el ${x.r} % de tu ${ex(x.a)}.`,`Your ${ex(x.b)} is ${x.r} % of your ${ex(x.a)}.`,{pt:`Seu ${ex(x.b)} é ${x.r} % do seu ${ex(x.a)}.`})};
+    case 'saltos': return {t:tx(`Tus saltos de peso en ${cl[x.cl]}`,`Your weight jumps on ${cl[x.cl]}`,{pt:`Seus saltos de peso em ${cl[x.cl]}`}), d:tx(`Tus saltos en ${cl[x.cl]} son de ${pesoTxt(x.salto)}: redondeo tus pesos a eso.`,`Your jumps on ${cl[x.cl]} are ${pesoTxt(x.salto)}: I round your weights to that.`,{pt:`Seus saltos em ${cl[x.cl]} são de ${pesoTxt(x.salto)}: arredondo seus pesos para isso.`})};
+    case 'cansancio': return {t:tx(`Tu cansancio en ${ex(x.ex)}`,`Your fatigue in ${ex(x.ex)}`,{pt:`Seu cansaço em ${ex(x.ex)}`}), d:x.caida>=0.5?tx(`En ${ex(x.ex)} pierdes unas ${fmtNum(x.caida)} repeticiones de la primera a la última serie.`,`In ${ex(x.ex)} you lose about ${fmtNum(x.caida)} reps from the first to the last set.`,{pt:`Em ${ex(x.ex)} você perde umas ${fmtNum(x.caida)} repetições da primeira à última série.`}):tx(`En ${ex(x.ex)} mantienes las repeticiones de serie a serie.`,`In ${ex(x.ex)} you keep your reps from set to set.`,{pt:`Em ${ex(x.ex)} você mantém as repetições de série a série.`})};
+    case 'sinceridad': return {t:tx('Tus repeticiones frente a las previstas','Your reps versus the planned ones',{pt:'Suas repetições frente às previstas'}), d:x.dif>=0.5?tx(`Sueles hacer ${fmtNum(x.dif)} repeticiones más de las previstas.`,`You usually do ${fmtNum(x.dif)} more reps than planned.`,{pt:`Você costuma fazer ${fmtNum(x.dif)} repetições a mais do que o previsto.`}):x.dif<=-0.5?tx(`Sueles hacer ${fmtNum(-x.dif)} repeticiones menos de las previstas.`,`You usually do ${fmtNum(-x.dif)} fewer reps than planned.`,{pt:`Você costuma fazer ${fmtNum(-x.dif)} repetições a menos do que o previsto.`}):tx('Sueles hacer justo las repeticiones previstas.','You usually do exactly the planned reps.',{pt:'Você costuma fazer exatamente as repetições previstas.'})};
+    case 'volumen': { const b={'<10':tx('menos de 10','fewer than 10',{pt:'menos de 10'}),'10-15':tx('10 a 15','10 to 15',{pt:'10 a 15'}),'>15':tx('más de 15','more than 15',{pt:'mais de 15'})}[x.banda];
+      return {t:tx(`Tu volumen de ${mus(x.m)}`,`Your ${mus(x.m)} volume`,{pt:`Seu volume de ${mus(x.m)}`}), d:tx(`Con ${b} series semanales de ${mus(x.m)} es cuando más progresas (${sg(x.gana)} % en 4 semanas).`,`With ${b} weekly sets of ${mus(x.m)} is when you progress most (${sg(x.gana)} % in 4 weeks).`,{pt:`Com ${b} séries semanais de ${mus(x.m)} é quando você mais progride (${sg(x.gana)} % em 4 semanas).`})}; }
+    case 'franja': return {t:tx('Tu mejor momento del día','Your best time of day',{pt:'Seu melhor momento do dia'}), d:tx(`Rindes mejor por ${fr[x.b]}: un ${x.dif} % más que en tu peor franja.`,`You perform best in ${fr[x.b]}: ${x.dif} % more than in your worst time slot.`,{pt:`Você rende melhor ${x.b==='manana'?'pela manhã':x.b==='tarde'?'à tarde':'à noite'}: ${x.dif} % a mais do que no seu pior horário.`})};
+    case 'sueno': return {t:tx('Cómo te afecta dormir poco','How little sleep affects you',{pt:'Como dormir pouco afeta você'}), d:x.dif<0?tx(`Tras dormir menos de ${fmtNum(x.h)} h rindes un ${-x.dif} % menos.`,`After sleeping less than ${fmtNum(x.h)} h you perform ${-x.dif} % worse.`,{pt:`Depois de dormir menos de ${fmtNum(x.h)} h você rende ${-x.dif} % menos.`}):tx(`Dormir menos de ${fmtNum(x.h)} h casi no cambia cómo rindes.`,`Sleeping less than ${fmtNum(x.h)} h hardly changes how you perform.`,{pt:`Dormir menos de ${fmtNum(x.h)} h quase não muda como você rende.`})};
+    case 'pausas': return {t:tx('Tus pausas','Your breaks',{pt:'Suas pausas'}), d:tx(`Has parado ${x.n} veces más de 10 días (unos ${x.dias} días de media)${x.vuelta?`; al volver, tus entrenos duran unos ${x.vuelta} min`:''}.`,`You have stopped ${x.n} times for more than 10 days (about ${x.dias} days on average)${x.vuelta?`; when you come back, your workouts last about ${x.vuelta} min`:''}.`,{pt:`Você parou ${x.n} vezes por mais de 10 dias (uns ${x.dias} dias em média)${x.vuelta?`; ao voltar, seus treinos duram uns ${x.vuelta} min`:''}.`})};
+    case 'cambios': return {t:tx(`Cambias ${ex(x.ex)}`,`You swap ${ex(x.ex)}`,{pt:`Você troca ${ex(x.ex)}`}), d:tx(`Cambiaste ${ex(x.ex)} ${x.n} veces: te propondré otro de antemano.`,`You swapped ${ex(x.ex)} ${x.n} times: I will suggest another one beforehand.`,{pt:`Você trocou ${ex(x.ex)} ${x.n} vezes: vou propor outro antes.`})};
+    case 'consejos': return {t:tx('Un consejo que seguiste','A tip you followed',{pt:'Um conselho que você seguiu'}), d:tx(`Seguiste «${esc(x.tit)}»: en 4 semanas tu rendimiento ${x.dif>=2?`subió un ${x.dif} %`:x.dif<=-2?`bajó un ${-x.dif} %`:'se mantuvo'}.`,`You followed “${esc(x.tit)}”: in 4 weeks your performance ${x.dif>=2?`went up ${x.dif} %`:x.dif<=-2?`went down ${-x.dif} %`:'stayed the same'}.`,{pt:`Você seguiu «${esc(x.tit)}»: em 4 semanas seu rendimento ${x.dif>=2?`subiu ${x.dif} %`:x.dif<=-2?`caiu ${-x.dif} %`:'se manteve'}.`})};
+    case 'comidas': return {t:tx('Una comida que te saltas','A meal you skip',{pt:'Uma refeição que você pula'}), d:tx(`Sueles saltarte ${ml[x.m]}: falta el ${x.pct} % de los días que anotas.`,`You often skip ${ml[x.m]}: it is missing on ${x.pct} % of the days you log.`,{pt:`Você costuma pular ${ml[x.m]}: falta em ${x.pct} % dos dias que você anota.`})};
+    case 'ayuno': return {t:tx('Tus ayunos','Your fasts',{pt:'Seus jejuns'}), d:tx(`Cortas antes de tiempo el ${x.pct} % de tus ayunos.`,`You end ${x.pct} % of your fasts early.`,{pt:`Você encerra antes do tempo ${x.pct} % dos seus jejuns.`})};
+  } return {t:'',d:''}; }
+const CUAD_UNI=x=>({fuerza:['sesiones','sessions','sessões'],proporcion:['sesiones de cada uno','sessions of each','sessões de cada um'],saltos:['subidas de peso','weight increases','aumentos de peso'],cansancio:['sesiones','sessions','sessões'],sinceridad:['series','sets','séries'],volumen:['semanas','weeks','semanas'],franja:['entrenos','workouts','treinos'],sueno:['entrenos con datos de sueño','workouts with sleep data','treinos com dados de sono'],pausas:['pausas','breaks','pausas'],cambios:['cambios','swaps','trocas'],consejos:['consejo','tip','conselho'],comidas:['días con diario','days with a food log','dias com diário'],ayuno:['ayunos','fasts','jejuns']})[x.tipo]||['','',''];
+// Lo que se ve: sin Alimentación con TCA, menores o IMC bajo, ni nada si está en pausa (para las sugerencias)
+function cuadLista(){ const c=S.cuaderno; if (!c||!c.items) return []; const seg=cuadSeguro(); return Object.values(c.items).filter(x=>x&&x.tipo&&!(seg&&x.g==='alimentacion')); }
+window.PF_cuaderno=()=>{ const c=S.cuaderno; return c&&!c.pausa&&premOK()?cuadLista():[]; };   // lo que pueden usar las sugerencias (solo Premium y sin pausa)
+
 function load(){
   let migrated=false;
   try { const raw=window.__almRaw||localStorage.getItem(KEY); window.__almRaw=null; ALM.lsBoot=raw; ALM.lsJ=raw; if (raw){ const d=JSON.parse(raw); migrated=migrateData(d, raw); S=Object.assign(DEF(), d); } else { S=DEF(); unidadesIniciales(); idiomaInicial(); } }
@@ -7767,6 +7915,7 @@ const DATOS_MAX=5*1024*1024;
 function usoDatos(){ let c=0; try{ for (let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); c+=k.length+(localStorage.getItem(k)||'').length; } }catch(e){} return {c, pct:Math.round(c/DATOS_MAX*1000)/10}; }
 function usoDatosHtml(){ const u=usoDatos(), mb=v=>(Math.round(v/1024/1024*100)/100).toLocaleString(NLOC());
   // 2.0 · Batería 5 (entrega 2): con el guardado en archivos ya no hay límite de 5 MB: lo usado en MB y lo libre en el teléfono
+  if (ALM.migrado) return '';   // (con el guardado en archivos, lo usado y lo libre van en «Guardado en archivos»)
   if (ALM.migrado && ALM.espacio){ const e=ALM.espacio, gb=v=>(Math.round(v/1073741824*10)/10).toLocaleString(NLOC());
     const libre=e.libre!=null?(e.libre>=1073741824?tx(` · ${gb(e.libre)} GB libres en el teléfono`,` · ${gb(e.libre)} GB free on the phone`,{pt:` · ${gb(e.libre)} GB livres no telefone`}):tx(` · ${mb(e.libre)} MB libres en el teléfono`,` · ${mb(e.libre)} MB free on the phone`,{pt:` · ${mb(e.libre)} MB livres no telefone`})):'';
     return `<div class="srow" style="cursor:default"><span class="si">${I('chart',20)}</span><span class="grow"><span class="b">${tx('Espacio usado','Storage used',{pt:'Espaço usado'})}</span><span class="xs mut" style="display:block;white-space:normal">${tx(`${mb(e.datos)} MB en los archivos de la app`,`${mb(e.datos)} MB in the app files`,{pt:`${mb(e.datos)} MB nos arquivos do app`})}${libre}</span></span></div>`; }
@@ -7779,7 +7928,20 @@ function almEstadoHtml(){ if (!almFondo()) return ''; const n=ALM.ind?Object.key
     :ALM.migrado?tx(`Activo: tus datos también están en ${n} archivos de la app, comprobados.`,`On: your data is also in ${n} app files, checked.`,{pt:`Ativo: seus dados também estão em ${n} arquivos do app, conferidos.`})
     :ALM.listo?tx('Se prepara la próxima vez que abras la app. Tus datos siguen guardados como siempre.','It will be set up the next time you open the app. Your data is still saved as always.',{pt:'Será preparado na próxima vez que você abrir o app. Seus dados continuam salvos como sempre.'})
     :tx('Preparando…','Getting ready…',{pt:'Preparando…'});
-  return `<div class="srow" style="cursor:default"><span class="si">${I(ALM.fallos>=3?'alert':'check',20)}</span><span class="grow"><span class="b">${tx('Guardado en archivos','Saved to files',{pt:'Salvo em arquivos'})}</span><span class="xs mut" style="display:block;white-space:normal;line-height:1.4">${t}</span></span></div>`; }
+  const mb=v=>(Math.round(v/1024/1024*100)/100).toLocaleString(NLOC()), usado=ALM.migrado&&ALM.espacio?tx(` · ${mb(ALM.espacio.datos)} MB en los archivos de la app`,` · ${mb(ALM.espacio.datos)} MB in the app files`,{pt:` · ${mb(ALM.espacio.datos)} MB nos arquivos do app`}):'';
+  return `<button class="srow" data-a="almInfo"><span class="si">${I(ALM.fallos>=3?'alert':'check',20)}</span><span class="grow"><span class="b">${tx('Guardado en archivos','Saved to files',{pt:'Salvo em arquivos'})}</span><span class="xs mut" style="display:block;white-space:normal;line-height:1.4">${t}${usado}</span></span>${I('right',18)}</button>`; }
+// Detalle del guardado (Ajustes › Mi cuenta › Guardado en archivos): estado, espacio, último guardado y copias
+A.almInfo=()=>{ const e=ALM.espacio, mb=v=>(Math.round(v/1024/1024*100)/100).toLocaleString(NLOC()), gb=v=>(Math.round(v/1073741824*10)/10).toLocaleString(NLOC());
+  const fila=(t,v)=>v?`<div class="row" style="padding:8px 0;border-top:1px solid var(--line);gap:10px"><span class="grow sm mut">${t}</span><span class="sm b" style="text-align:right">${v}</span></div>`:'';
+  const hora=ALM.ind&&ALM.ind.t?new Date(ALM.ind.t).toLocaleString(LOC(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+  const diag=LANG()==='es'&&ALM.diag.length?`<div class="xs mut" style="margin-top:12px;line-height:1.5;word-break:break-word">${ALM.diag.slice(-6).map(x=>esc(x)).join('<br>')}</div>`:'';
+  openModal(`<div class="modal"><h3>${tx('Guardado en archivos','Saved to files',{pt:'Salvo em arquivos'})}</h3><p class="sm mut" style="line-height:1.5;margin:0 0 8px">${tx('Además del almacenamiento de siempre, tus datos se guardan en archivos de la app, comprobados uno a uno. Si algo se daña, la app los recupera sola.','Besides the usual storage, your data is saved in app files, each one checked. If something gets damaged, the app recovers it by itself.',{pt:'Além do armazenamento de sempre, seus dados ficam em arquivos do app, conferidos um a um. Se algo se danificar, o app recupera sozinho.'})}</p>
+    ${fila(tx('Estado','Status',{pt:'Estado'}),ALM.migrado?(ALM.fallos>=3?tx('Con problemas: se reintenta','Having trouble: retrying',{pt:'Com problemas: tentando de novo'}):tx('Activo','On',{pt:'Ativo'})):tx('Preparando','Getting ready',{pt:'Preparando'}))}
+    ${fila(tx('Archivos','Files',{pt:'Arquivos'}),ALM.ind?String(Object.keys(ALM.ind.f).length):'')}
+    ${fila(tx('Último guardado','Last save',{pt:'Último salvamento'}),hora)}
+    ${fila(tx('Espacio usado','Storage used',{pt:'Espaço usado'}),e?mb(e.datos)+' MB':'')}
+    ${fila(tx('Libre en el teléfono','Free on the phone',{pt:'Livre no telefone'}),e&&e.libre!=null?(e.libre>=1073741824?gb(e.libre)+' GB':mb(e.libre)+' MB'):'')}
+    ${diag}<button class="btn wide" style="margin-top:14px" data-a="closeModal">${tx('Cerrar','Close',{pt:'Fechar'})}</button></div>`); };
 // 2.0 (fluidez): la primera vez que se da formato a números y fechas el teléfono carga sus tablas de idioma (unos 70 ms);
 // se hace en un hueco libre después de abrir, y no al tocar la primera pestaña
 function pfCalentar(){ const go=()=>{ try{ numFmt(); fmtNum(1234.5); (12.5).toLocaleString(NLOC(),{maximumFractionDigits:1});
@@ -7817,6 +7979,7 @@ function boot(){
   render(); PF_PERF.boot=Math.round(performance.now()-PF_T0);
   setTimeout(pfCalentar,900);
   setTimeout(()=>{ try{ almArrancar(); }catch(e){} },2500);   // Batería 5: archivos (comprobar o mudarse), sin bloquear la apertura
+  setTimeout(cuadTalVez,6000); setInterval(()=>{ const c=S&&S.cuaderno; if (!c||!c.t||dayKey(c.t)!==dayKey()) cuadTalVez(); },3600000);   // Batería 5 (entrega 3): el cuaderno aprende
   setInterval(tick,250);
   scheduleReminder();
   if (!S.settings.onboarded) setTimeout(()=>openLayer('onboard',{step:0,level:'principiante',preset:null}),300);
@@ -8413,6 +8576,34 @@ A.obLevel=v=>{ pkP().level=v; refreshTop(); };
 A.obGo=()=>{ const p=pkP(); if(p.preset!=null) S.settings.equip=PRESETS[p.preset][2].slice(); S.settings.level=p.level; S.settings.onboarded=true; save(); closeLayer(); toast('¡Listo! Crea tu primera rutina'); };
 
 /* ---------- Ajustes: equipos, archivadas, evitados ---------- */
+// Batería 5 (entrega 3) · Ajustes › Qué aprendió PandarIA (el cuaderno está junto al guardado en archivos)
+SCREENS.cuaderno=()=>{ const c=cuadS(), L=cuadLista(), prem=premOK(), lg=LANG()==='en'?1:LANG()==='pt'?2:0;
+  const G=[['fuerza',tx('Fuerza','Strength',{pt:'Força'})],['entreno',tx('Entreno','Training',{pt:'Treino'})],['habitos',tx('Hábitos','Habits',{pt:'Hábitos'})],['alimentacion',tx('Alimentación','Nutrition',{pt:'Alimentação'})]];
+  const conf={baja:tx('confianza baja','low confidence',{pt:'confiança baixa'}),media:tx('confianza media','medium confidence',{pt:'confiança média'}),alta:tx('confianza alta','high confidence',{pt:'confiança alta'})};
+  let h=lhdr(tx('Qué aprendió PandarIA','What PandarIA learned',{pt:'O que o PandarIA aprendeu'}))+`<div class="lbody"><p class="mut sm" style="margin-top:0;line-height:1.45">${tx('Todo esto está solo en tu teléfono y en tus copias.','All of this is only on your phone and in your backups.',{pt:'Tudo isto fica só no seu telefone e nas suas cópias.'})}</p>`;
+  if (c.pausa) h+=`<div class="banner blue"><span class="ic">${I('info',20)}</span><div class="grow sm">${tx('El aprendizaje está en pausa: PandarIA usa las reglas generales, como con alguien nuevo, y no guarda nada nuevo.','Learning is paused: PandarIA uses the general rules, as with someone new, and saves nothing new.',{pt:'O aprendizado está em pausa: o PandarIA usa as regras gerais, como com alguém novo, e não guarda nada novo.'})}</div></div>`;
+  if (!L.length) h+=`<div class="card sm mut" style="line-height:1.5">${tx('Todavía no aprendió nada: entrena unas semanas y aquí verás lo que PandarIA aprende de ti.','It has not learned anything yet: train for a few weeks and you will see here what PandarIA learns about you.',{pt:'Ainda não aprendeu nada: treine algumas semanas e aqui você verá o que o PandarIA aprende sobre você.'})}</div>`;
+  else { h+=`<div class="b" style="margin:4px 0 10px">${tx(`PandarIA ya aprendió ${plural(L.length,'cosa','cosas')} de ti`,`PandarIA has already learned ${L.length===1?'1 thing':L.length+' things'} about you`,{pt:`O PandarIA já aprendeu ${L.length===1?'1 coisa':L.length+' coisas'} sobre você`})}</div>`;
+    for (const [g,gn] of G){ const X=L.filter(x=>x.g===g).sort((a,b)=>(b.ult||0)-(a.ult||0)); if (!X.length) continue; h+=`<div class="sec">${gn}</div><div class="card" style="padding:2px 14px">`;
+      X.forEach((x,i)=>{ const T=cuadTexto(x), u=CUAD_UNI(x)[lg];
+        h+=`<div class="row" style="gap:10px;padding:11px 0;align-items:flex-start;${i?'border-top:1px solid var(--line)':''}"><div class="grow"><div class="b sm">${T.t}${prem?'':' <span>🔒</span>'}</div>`
+          +(prem?`<div class="sm" style="margin-top:3px;line-height:1.45">${T.d}</div><div class="xs mut" style="margin-top:3px">${conf[x.conf]||''} · ${tx(`desde el ${fmtDate(x.desde)}`,`since ${fmtDate(x.desde)}`,{pt:`desde ${fmtDate(x.desde)}`})} · ${fmtNum(x.n)} ${u}</div>`:'')
+          +`</div><button class="ibtn" data-a="cuadBorrar" data-v="${esc(x.k)}" aria-label="${tx('Borrar','Delete',{pt:'Apagar'})}">${I('trash',18)}</button></div>`; });
+      h+=`</div>`; }
+    if (!prem) h+=`<div class="card" style="text-align:center"><div class="sm" style="line-height:1.45">${tx('Con Premium ves el detalle, la confianza y en qué se basa cada cosa, y PandarIA la usa en sus sugerencias.','With Premium you see the detail, the confidence and what each thing is based on, and PandarIA uses it in its suggestions.',{pt:'Com o Premium você vê o detalhe, a confiança e em que se baseia cada coisa, e o PandarIA usa isso nas sugestões.'})}</div><button class="btn pri wide" style="margin-top:10px" data-a="openPremium">${tx('Ver Premium','See Premium',{pt:'Ver Premium'})}</button></div>`; }
+  const tg=(a,on,lbl,desc)=>`<button class="srow" data-a="${a}"><span class="grow"><div class="b">${lbl}</div><div class="xs mut">${desc}</div></span><span class="toggle ${on?'on':''}"></span></button>`;
+  h+=`<div class="sec">${tx('Ajustes','Settings',{pt:'Ajustes'})}</div><div class="card" style="padding:0 12px">${tg('cuadPausa',!c.pausa,tx('Aprender de mis datos','Learn from my data',{pt:'Aprender com meus dados'}),tx('Si lo apagas, PandarIA no aprende nada nuevo ni usa lo aprendido.','If you turn it off, PandarIA learns nothing new and does not use what it learned.',{pt:'Se desligar, o PandarIA não aprende nada novo nem usa o que aprendeu.'}))}
+    ${tg('cuadAvisos',c.avisos!==false,tx('Avisos «Aprendí…»','“I learned…” notices',{pt:'Avisos «Aprendi…»'}),tx('Como mucho uno al día, al final del resumen de un entreno.','At most one a day, at the end of a workout summary.',{pt:'No máximo um por dia, no fim do resumo de um treino.'}))}
+    ${L.length?`<button class="srow" data-a="cuadBorrarTodo"><span class="si" style="color:var(--bad)">${I('trash',20)}</span><span class="grow b" style="color:var(--bad)">${tx('Borrar todo lo aprendido','Delete everything learned',{pt:'Apagar tudo o que aprendeu'})}</span></button>`:''}</div>`;
+  return h+`</div>`; };
+A.cuadAbrir=()=>{ cuadTalVez(); openLayer('cuaderno'); };
+A.cuadBorrar=k=>{ const c=cuadS(); if (!c.items[k]) return; const T=cuadTexto(c.items[k]);
+  confirmBox({title:tx('¿Borrar esto?','Delete this?',{pt:'Apagar isto?'}),text:T.t+'<br><br>'+tx('PandarIA solo volverá a aprenderlo con lo que registres desde ahora. Tus entrenos y datos no se tocan.','PandarIA will only learn it again from what you log from now on. Your workouts and data are not touched.',{pt:'O PandarIA só voltará a aprender isso com o que você registrar a partir de agora. Seus treinos e dados não mudam.'}),okText:tx('Borrar','Delete',{pt:'Apagar'}),danger:true,
+    ok:()=>{ const c2=cuadS(); delete c2.items[k]; c2.borrado[k]=Date.now(); if (/^cambios:/.test(k)){ const id=k.slice(8); c2.cbase=Object.assign({},c2.cbase,{[id]:+((S.gustos&&S.gustos.quita)||{})[id]||0}); } cuadSellar(c2); save(); refreshTop(); toast(tx('Borrado','Deleted',{pt:'Apagado'})); }}); };
+A.cuadBorrarTodo=()=>confirmBox({title:tx('¿Borrar todo lo aprendido?','Delete everything learned?',{pt:'Apagar tudo o que aprendeu?'}),text:tx('PandarIA empezará a aprender de cero, solo con lo que registres desde ahora. Tus entrenos y datos no se tocan.','PandarIA will start learning from scratch, only from what you log from now on. Your workouts and data are not touched.',{pt:'O PandarIA começará a aprender do zero, só com o que você registrar a partir de agora. Seus treinos e dados não mudam.'}),okText:tx('Borrar todo','Delete all',{pt:'Apagar tudo'}),danger:true,
+  ok:()=>{ const c=cuadS(); c.items={}; c.todo=Date.now(); c.borrado={}; c.consejos=[]; c.cbase=Object.assign({},(S.gustos&&S.gustos.quita)||{}); cuadSellar(c); save(); refreshTop(); toast(tx('Cuaderno borrado','Notebook deleted',{pt:'Caderno apagado'})); }});
+A.cuadPausa=()=>{ const c=cuadS(); c.pausa=!c.pausa; cuadSellar(c); save(); if (!c.pausa) cuadTalVez(); refreshTop(); };
+A.cuadAvisos=()=>{ const c=cuadS(); c.avisos=c.avisos===false; cuadSellar(c); save(); refreshTop(); };
 SCREENS.equip = () => {
   const eq=S.settings.equip;
   return lhdr('Mis equipos')+`<div class="lbody"><p class="mut sm" style="margin-top:0">Elige el equipo que tienes o quieres usar. El peso corporal y la esterilla siempre están incluidos.</p>
@@ -10306,7 +10497,8 @@ function informeAvisos(r,i){ const L=[], KV=kb('volumen.hipertrofia');
 function histInformes(){
   let h=`<div class="row" style="gap:8px;margin-bottom:12px"><button class="btn grow" data-a="periodo" data-v="mes">📅 ${tx('Tu mes','Your month')}</button><button class="btn grow" data-a="periodo" data-v="ano">🏆 ${tx('Tu año','Your year')}</button></div>`, any=false; const k0=weekKey(Date.now());
   // 1.8: lo que PandarIA aprendió de ti (agua y rendimiento, tus mejores días, ayuno y entreno, comida y progreso, tu meta)
-  if (premOK()){ const L=v3Novedades().filter(x=>x.a==='kbOpen'); if (L.length) h+=`<div class="sec">${tx('Lo que PandarIA aprendió de ti','What PandarIA learned about you')}</div><div class="card" style="padding:4px 14px">${L.map((x,i)=>`<div style="padding:10px 0;${i?'border-top:1px solid var(--line)':''}"><div class="b sm">${esc(x.t)}</div><div class="xs mut" style="margin-top:3px;line-height:1.45">${esc(x.d)}${kbLink(x.v,tx('Por qué','Why'))}</div></div>`).join('')}</div>`; }
+  // 2.0 · Batería 5 (entrega 3): sustituye a la tarjeta de la 1.8: lo aprendido se ve (y se borra o se pausa) en el cuaderno
+  try{ const n=cuadLista().length; if (n) h+=`<div class="sec">${tx('Lo que PandarIA aprendió de ti','What PandarIA learned about you',{pt:'O que o PandarIA aprendeu sobre você'})}</div><button class="card tap" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left" data-a="cuadAbrir"><span class="si">${I('book',22)}</span><span class="grow"><div class="b">${tx(`PandarIA ya aprendió ${plural(n,'cosa','cosas')} de ti`,`PandarIA has already learned ${n===1?'1 thing':n+' things'} about you`,{pt:`O PandarIA já aprendeu ${n===1?'1 coisa':n+' coisas'} sobre você`})}</div><div class="xs mut" style="margin-top:2px">${tx('Míralo, bórralo o ponlo en pausa','See it, delete it or pause it',{pt:'Veja, apague ou pause'})}${premOK()?'':' · 🔒 '+tx('el detalle, con Premium','the detail, with Premium',{pt:'o detalhe, com Premium'})}</div></span>${I('right',18)}</button>`; }catch(e){}
   for (let i=0;i<8;i++){
     const wk=weekShift(k0,-i); const r=weekReport(wk); if (!r.n && i>0) continue; any=true;
     const bal=i<2?balanceReport(28).msgs:[];
@@ -14945,7 +15137,8 @@ function v3Novedades(){ if (!premOK()) return []; const L=[], wk=weekKey(Date.no
   const ids=[...new Set(S.sessions.slice(-6).flatMap(s=>s.items.map(it=>it.exId)))]; for (const id of ids){ const o=estancadoCon(id); if (o){ L.push({k:`est-${id}-${wk}`,t:tx(`Por qué ${o.ex.n} no sube`,`Why ${o.ex.n} is not going up`,{pt:`Por que ${trS(o.ex.n)} não sobe`}),d:comidaProgresoTxt(o),a:'kbOpen',v:'comida.progreso'}); break; } }
   const pp=pesoPrediccion(); if (pp) L.push({k:`pred-${pp.desde}-${pp.hasta}`,t:tx(`Tu meta de ${pesoTxt(pp.goal)}`,`Your ${pesoTxt(pp.goal)} goal`,{pt:`Sua meta de ${pesoTxt(pp.goal)}`}),d:pp.mismo?tx(`A este ritmo llegas en ${pp.desde}.`,`At this pace you get there in ${pp.desde}.`,{pt:`Nesse ritmo você chega em ${trS(pp.desde)}.`}):tx(`A este ritmo llegas entre ${pp.desde} y ${pp.hasta}.`,`At this pace you get there between ${pp.desde} and ${pp.hasta}.`,{pt:`Nesse ritmo você chega entre ${trS(pp.desde)} e ${trS(pp.hasta)}.`}),a:'kbOpen',v:'prediccion.margen'});
   return L; }
-A.pandaAplicar=k=>{ const x=v3Propuestas().find(p=>p.k===k); const P=PANDA(); P.no[k]=Date.now(); P.visto[k]=Date.now(); if (!x){ save(); bubSync(); guiaRender(); return; }
+A.pandaAplicar=k=>{ const x=v3Propuestas().find(p=>p.k===k);
+  try{ if (x){ const c=cuadS(); if (!c.pausa){ c.consejos.push({k:String(k).slice(0,60), t:Date.now(), tit:String(x.t||'').replace(/<[^>]+>/g,'').slice(0,120)}); c.consejos=c.consejos.slice(-30); cuadSellar(c); } } }catch(e){}   // Batería 5: el cuaderno mira si le funcionó const P=PANDA(); P.no[k]=Date.now(); P.visto[k]=Date.now(); if (!x){ save(); bubSync(); guiaRender(); return; }
   try{ x.fn(); }catch(e){} S.applied=(S.applied||0)+1; save(); closeModal(); render.keep=true; render(); bubSync(); toast(x.ok); };
 
 /* ---------- 1.7 · El panda como centro de sugerencias (Parte B) ----------
@@ -16751,6 +16944,7 @@ function viewAjustes(){
     <div class="row" style="margin-top:12px"><span class="grow sm">Hora del aviso</span><input type="time" class="inp" style="width:130px;height:42px" value="${st.reminders.time}" data-ch="remTime"></div>
   </div>
   <div class="sec">Tus datos</div><div class="card" style="padding:0 12px">
+    ${nav('cuadAbrir','book',tx('Qué aprendió PandarIA','What PandarIA learned',{pt:'O que o PandarIA aprendeu'}),(()=>{ try{ const n=cuadLista().length; return n?String(n):''; }catch(e){ return ''; } })())}
     ${nav('exportData','download','Exportar copia de seguridad')}
     ${nav('importData','upload','Importar copia de seguridad')}
     ${nav('exportCSV','list','Exportar entrenos a Excel (CSV)')}
@@ -16770,7 +16964,7 @@ function viewAjustes(){
    la principal queda corta (perfil, Premium y 8 grupos) y cada grupo abre su propia pantalla con sus ajustes de siempre. */
 const AJ_GRUPOS=[
   {id:'cuenta',ic:'user',t:'Mi cuenta',en:'My account',d:'Google, copia en Drive, suscripción, exportar e importar',den:'Google, Drive backup, subscription, export and import',
-   parts:[{html:()=>typeof A.openPremium==='function'&&typeof isPremium==='function'&&isPremium()?`<div class="card" style="padding:0 12px;margin-bottom:12px"><button class="srow" style="width:100%" data-a="openPremium"><span class="si">${I('trophy',20)}</span><span class="grow"><span class="b">${tx('Tu suscripción Premium','Your Premium subscription')}</span><br><span class="xs mut">${tx('Estado, gestionar y restaurar compras','Status, manage and restore purchases')}</span></span>${I('right',18)}</button></div>`:''},{sec:'Copia en Google Drive',whole:true},{sec:'Tus datos',keys:['exportData','importData','exportCSV','premigOpen','limpiarPruebas'],rest:['Tus datos']},{keys:['wipeData']}]},
+   parts:[{html:()=>typeof A.openPremium==='function'&&typeof isPremium==='function'&&isPremium()?`<div class="card" style="padding:0 12px;margin-bottom:12px"><button class="srow" style="width:100%" data-a="openPremium"><span class="si">${I('trophy',20)}</span><span class="grow"><span class="b">${tx('Tu suscripción Premium','Your Premium subscription')}</span><br><span class="xs mut">${tx('Estado, gestionar y restaurar compras','Status, manage and restore purchases')}</span></span>${I('right',18)}</button></div>`:''},{sec:'Copia en Google Drive',whole:true},{sec:'Tus datos',keys:['cuadAbrir','almInfo','exportData','importData','exportCSV','premigOpen','limpiarPruebas'],rest:['Tus datos']},{keys:['wipeData']}]},
   {id:'entreno',ic:'dumbbell',t:'Entrenamiento',en:'Training',d:'Equipos, nivel, plan semanal y descansos',den:'Equipment, level, weekly plan and rests',
    parts:[{keys:['openEquip','setLevel','openPlan','setUnit','setPlate','setRestDef','openAvoid','impactoSuave','openArchived'],rest:['Entrenamiento']}]},
   {id:'pandaria',ic:'spark',t:'PandarIA Premium',en:'PandarIA Premium',d:'Tu IA coach: descansos, esfuerzo, check-in e informes',den:'Your AI coach: rests, effort, check-in and reports',

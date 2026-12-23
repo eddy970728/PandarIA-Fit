@@ -184,8 +184,10 @@ if (corre(7)) {
   a.w.__libre = 5e9; await a.ev('almEspacio()'); a.ev(`delete S.dismissed['espacio-'+weekKey(Date.now())]`);
   ok('con espacio de sobra, no sale', !/poco espacio libre/.test(avisos()));
   ok('nunca sale el aviso viejo de los 5 MB con el guardado en archivos', !/Tus datos ocupan mucho/.test(avisos()));
-  const h = a.ev('usoDatosHtml()');
-  ok('Ajustes › Tus datos: espacio usado en MB y lo libre en el teléfono, sin «de unos 5 MB»', /MB en los archivos de la app/.test(h) && /GB libres en el teléfono/.test(h) && !/5 MB/.test(h), h.slice(0, 300));
+  const h = a.ev('almEstadoHtml()'); a.ev('A.almInfo()'); const m = a.w.document.querySelector('#modals .scrim:last-child').textContent; a.ev('closeModal()');
+  ok('Ajustes › Mi cuenta › Guardado en archivos: lo usado en MB y, al tocarlo, lo libre en el teléfono; sin «de unos 5 MB»', /MB en los archivos de la app/.test(h) && /Libre en el teléfono/.test(m) && /GB/.test(m) && !/5 MB/.test(h + m) && a.ev('usoDatosHtml()') === '', h.slice(0, 300) + ' | ' + m.slice(0, 200));
+  const g = a.ev(`SCREENS.ajGrupo({g:'cuenta'})`);
+  ok('y las dos filas nuevas están en Ajustes › Mi cuenta (Guardado en archivos y Qué aprendió PandarIA)', g.includes('data-a="almInfo"') && g.includes('data-a="cuadAbrir"'));
   a.cerrar();
 }
 
