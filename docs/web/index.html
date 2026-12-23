@@ -17483,8 +17483,8 @@ function applyAnim(){ document.documentElement.dataset.fx=ANIM_ON()?'on':'off'; 
   checkAch=function(){ const out=ca0(); if (out.length) setTimeout(()=>sfx('ach'),900); return out; };
   // agua
   const w0=A.water;
-  A.water=(v,nom)=>{ const n=nut(), k=dayKey(), before=n.water[k]||0; w0(v,nom); if (+v>0){ sfx('water'); anim(document.querySelector('.wring'),'fx-splash');
-      if (before<waterGoal() && (n.water[k]||0)>=waterGoal()){ setTimeout(()=>sfx('success'),180); } } else sfx('soft'); };
+  A.water=(v,nom)=>{ const n=nut(), k=dayKey(), before=waterToday(k); w0(v,nom); if (+v>0){ sfx('water'); anim(document.querySelector('.wring'),'fx-splash');
+      if (before<waterGoal() && waterToday(k)>=waterGoal()){ setTimeout(()=>sfx('success'),180); } } else sfx('soft'); };
   // ayuno
   const fs0=A.fastStart;
   if (fs0) A.fastStart=function(){ const had=!!nut().fast.active; const r=fs0.apply(this,arguments); if(!had&&nut().fast.active){ sfx('start'); anim(document.querySelector('.fring'),'fx-ring'); } return r; };
