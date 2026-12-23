@@ -241,12 +241,12 @@ ev(`A.mascElegir('botella')`); a.avanzar(200); ok('Mascotas: una por reto bloque
 { // 2.0 (20 dic) · el legendario y los retos cuentan lo de antes de actualizar, pero nunca lo importado
   const bak = ev(`JSON.stringify(S)`);
   ev(`(()=>{ const n=nut(); n.waterLog=n.waterLog||{}; const t0=new Date(2026,11,10,9).getTime(); for (let i=0;i<70;i++){ const t=t0+i*5*3600e3; const k=dayKey(t); (n.waterLog[k]=n.waterLog[k]||[]).push({ml:250,t}); } })()`);
-  ok('Pionero: cuenta lo registrado en vivo entre el 1 dic y el 1 feb, también de antes de actualizar', ev(`pioTotal()`) >= 70);
-  ok('Pionero y retos: lo importado no cuenta', ev(`(()=>{ const c=JSON.parse(JSON.stringify(S)); marcarImportado(c); const o=S; S=c; const r=pioTotal()===0 && sesVivas(0).length===0; S=o; return r; })()`));
+  ok('Fundador: cuenta lo registrado en vivo entre el 1 dic y el 1 feb, también de antes de actualizar', ev(`pioTotal()`) >= 70);
+  ok('Fundador y retos: lo importado no cuenta', ev(`(()=>{ const c=JSON.parse(JSON.stringify(S)); marcarImportado(c); const o=S; S=c; const r=pioTotal()===0 && sesVivas(0).length===0; S=o; return r; })()`));
   ok('Retos: cuentan todo el historial, no solo desde que se instaló la 2.0', ev(`(()=>{ const t=Date.now()-90*864e5; S.sessions.push({id:'retro',start:t,end:t+40*60000,ex:[]}); mascS().desde=Date.now(); return sesVivas(0).length>0 && mascRetoVal('pingo')===sesVivas(0).length; })()`));
   ev(`S=JSON.parse(${JSON.stringify(bak)}); S.masc.pio={n:70,ok:Date.now()}; PIO_T=0; mascRevisar()`); }
 a.avanzar(1200); ev(`A.mascotas()`); a.avanzar(200);
-ok('Mascotas: con 70 registros aparece Bao el Pionero', /bao-el-pionero/.test(ev(`document.getElementById('modals').innerHTML`))); ev('closeModal()'); a.avanzar(150);
+ok('Mascotas: con 70 registros aparece Bao el Fundador', /bao-el-pionero/.test(ev(`document.getElementById('modals').innerHTML`))); ev('closeModal()'); a.avanzar(150);
 { // 2.0 · icono de la app (batería 3): se elige, nunca cambia solo
   ev(`Object.defineProperty(document,'hidden',{value:false,configurable:true}); window.__ic=[]; window.PF_icono=n=>{ __ic.push(n); return Promise.resolve({ok:true}); }; window.PF_IOS=true; window.__prem=window.isPremium; window.isPremium=()=>true; mascS().pio.ok=1; S.settings.iconoApp='fundadorpro_es'; delete S.settings.iconoV3; iconoRevisar();`);
   await new Promise(r => setImmediate(r)); const L = ev('LANG()');

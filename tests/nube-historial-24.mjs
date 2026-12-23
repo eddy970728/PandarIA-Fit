@@ -7,42 +7,8 @@
 // - una subida o una bajada que falla o llega dañada no cambia nada en el teléfono y se vuelve a intentar
 // - «Borrar mi copia» borra también los años; sin años archivados no sale nada en la pantalla; es/en/pt
 // Uso: node tests/nube-historial-24.mjs
-import { abrirApp } from './sim/app.mjs';
-const T0 = Date.UTC(2026, 11, 23, 18, 0, 0);
+import { drive, abrir, copia, enteros, tick } from './drive-falso.mjs';
 const res = []; let mal = 0; const ok = (n, c, x) => { res.push(`${c ? 'OK ' : 'MAL'} ${n}${c ? '' : ' · ' + String(x ?? '').slice(0, 300)}`); if (!c) mal++; };
-// (comprimir y descomprimir va en hilos de verdad: se espera tiempo real, no solo vueltas del bucle)
-const tick = async (n = 30) => { for (let i = 0; i < n; i += 5) await new Promise(r => setTimeout(r, 4)); };
-// Google Drive de mentira: archivos {id,name,appProperties,modifiedTime,bytes}
-function drive() {
-  const D = { F: new Map(), n: 0, log: [], falla: null, danar: null, t: 0 };
-  const resp = (status, body) => ({ ok: status < 400, status, json: async () => JSON.parse(Buffer.from(body).toString('utf8')), arrayBuffer: async () => { const b = Buffer.from(body); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); } });
-  D.fetch = async (url, opt = {}) => {
-    const m = (opt.method || 'GET').toUpperCase(), u = new URL(url); D.log.push(m + ' ' + (u.searchParams.get('q') || u.pathname.split('/').pop() + (u.searchParams.get('alt') ? '?media' : '')));
-    if (D.falla && D.falla(m, u)) return resp(500, '{}');
-    if (u.pathname.startsWith('/upload/')) {
-      const raw = Buffer.from(await opt.body.arrayBuffer()), B = /boundary=(.+)$/.exec(opt.headers['Content-Type'])[1], sep = Buffer.from('--' + B), ini = raw.indexOf('\r\n\r\n') + 4, fin1 = raw.indexOf(sep, ini) - 2;
-      const meta = JSON.parse(raw.subarray(ini, fin1).toString('utf8')), i2 = raw.indexOf('\r\n\r\n', fin1 + 2) + 4, fin2 = raw.lastIndexOf(sep) - 2; let bytes = Buffer.from(raw.subarray(i2, fin2));
-      if (D.danar && D.danar(meta)) bytes = Buffer.from('{"roto":1}');
-      const id = m === 'PATCH' ? u.pathname.split('/').pop() : 'f' + (++D.n), f = D.F.get(id) || { id, name: meta.name, parents: meta.parents, appProperties: {} };
-      f.appProperties = Object.assign({}, f.appProperties, meta.appProperties); f.bytes = bytes; f.modifiedTime = new Date(T0 + (++D.t) * 1000).toISOString(); D.F.set(id, f); return resp(200, JSON.stringify({ id })); }
-    const id = u.pathname.split('/files/')[1];
-    if (id) { const f = D.F.get(id); if (!f) return resp(404, '{}'); if (m === 'DELETE') { D.F.delete(id); return resp(204, ''); } return resp(200, f.bytes); }
-    const q = u.searchParams.get('q'), ig = /name='([^']+)'/.exec(q), co = /name contains '([^']+)'/.exec(q);
-    const L = [...D.F.values()].filter(f => ig ? f.name === ig[1] : f.name.startsWith(co[1])).sort((a, b) => a.modifiedTime < b.modifiedTime ? 1 : -1);
-    return resp(200, JSON.stringify({ files: L.map(({ id, name, appProperties, modifiedTime }) => ({ id, name, appProperties, modifiedTime })) })); };
-  D.nombres = () => [...D.F.values()].map(f => f.name).sort();
-  return D;
-}
-async function abrir(D, { prem = true, storage = {}, datos = true, lang = 'es' } = {}) {
-  const a = await abrirApp({ t0: T0, storage, antes: w => { w.Blob = Blob; w.Response = Response; w.CompressionStream = CompressionStream; w.DecompressionStream = DecompressionStream; w.TextDecoder = TextDecoder; w.Uint8Array = Uint8Array; } });
-  a.w.fetch = D.fetch; a.w.PFCloud = { ok: true, token: async () => 'T', signOut: async () => ({}) }; a.w.__prem = prem;
-  a.ev(`window.isPremium=()=>window.__prem; S.settings.lang='${lang}'; try{ applyLang(); }catch(e){}`);
-  if (datos) a.ev(`(()=>{ S.settings.onboarded=true; S.profile=Object.assign(S.profile||{},{name:'Eddy',age:30,height:178,weight:80,sex:'h'}); const n=nut(), N=nd(), f=(y,m,d,h)=>new Date(y,m,d,h||10).getTime();
-    S.sessions=[]; N.diario={}; n.water={}; n.waterLog={}; n.fast.history=[];
-    for (const y of [2022,2023,2024,2025,2026]) for (let i=0;i<6;i++){ const t=f(y,i,10); S.sessions.push({id:'s'+y+i,routineId:'x',routineName:'Día '+i,start:t,end:t+36e5,items:[{exId:'sentadilla',sets:[{t:'n',kg:40+i,reps:10,done:true}]}],prs:[],vol:100}); const k=dayKey(t); N.diario[k]=[{id:'c'+y+i,fid:'x',n:'Arroz ñ «'+i+'»',m:'almuerzo',gr:100,k:130,p:3,c:28,g:0,t}]; n.water[k]=500; n.waterLog[k]=[{t,ml:500}]; n.fast.history.push({start:t-16*36e5,end:t,goalH:16,ok:true}); } save(true); })()`);
-  a.ev(`S.settings.cloud=S.settings.cloud||{sub:'1',email:'a@b.c',name:'Eddy',at:0,fileId:null}; save(true)`); a.avanzar(300); await tick(5); return a;
-}
-const copia = async a => { a.w.__r = null; a.ev(`cloudBackup({}).then(async r=>{ window.__r={r, h:await HIST_P}; })`); for (let i = 0; i < 400 && !a.w.__r; i++) await tick(20); return a.w.__r || {}; };
 const lsDe = x => { const o = {}; for (let i = 0; i < x.w.localStorage.length; i++) { const k = x.w.localStorage.key(i); o[k] = x.w.localStorage.getItem(k); } return o; };
 const HIST = y => `pandaria-fit-historial-${y}.json`;
 const foto = a => a.ev(`JSON.stringify({s:S.sessions,d:S.nutri.diario,w:S.nutri.water,l:S.nutri.waterLog,f:S.nutri.fast.history})`);
@@ -79,9 +45,26 @@ const D = drive(); let ls1;
 { const b = await abrir(D); b.ev(`S.sessions=S.sessions.filter(s=>s.id!=='s20241'); S.sessions.push({id:'solo-aqui',start:new Date(2024,7,1).getTime(),end:new Date(2024,7,1,1).getTime(),items:[],prs:[]}); S.settings.cloud.at=Date.now()+9e9; save(true)`);
   const f24 = [...D.F.values()].find(f => f.name === HIST(2024)), s0 = f24.appProperties.s; await copia(b);
   ok('lo que subió otro teléfono y aquí falta no se pisa', f24.appProperties.s === s0 && b.ev(`!!(S.settings.cloud.hist['2024']||{}).dif`), f24.appProperties.s + ' ' + s0);
+  b.ev(`S.settings.cloud.at=Date.now()+9e9; S.sessions[0].note='x'; save(true)`); await copia(b); b.ev(`S.settings.cloud.at=Date.now()+9e9; S.sessions[0].note='y'; save(true)`); await copia(b);
+  ok('… ni con la segunda ni con la tercera copia', f24.appProperties.s === s0 && !!b.ev(`S.settings.cloud.hist['2024'].dif`), f24.appProperties.entrenos);
   b.ev(`nhTraer('2024',{id:'${f24.id}',s:'${s0}'})`); await tick(80);
   ok('… al recuperarlo se une: vuelve lo que faltaba y lo de aquí sigue', b.ev(`S.sessions.some(s=>s.id==='s20241')&&S.sessions.some(s=>s.id==='solo-aqui')`));
   await copia(b); ok('… y entonces sí se sube, con las dos partes', f24.appProperties.s !== s0 && +f24.appProperties.entrenos === 7, f24.appProperties.entrenos); await b.cerrar(); }
+
+// 3b · (23 dic, revisando el código) un mismo día a medias en cada teléfono, e importar una copia vieja: el año de Drive nunca pierde
+{ const M = drive(), a = await abrir(M); await copia(a); const f22 = () => [...M.F.values()].find(f => f.name === HIST(2022)), s0 = f22().appProperties.s;
+  // otro teléfono: el mismo día, con una comida distinta y sin la que ya está en Drive
+  const b = await abrir(M); b.ev(`(()=>{ const N=nd(), k=Object.keys(N.diario).filter(k=>/^2022/.test(k)).sort()[2]; window.__k=k; N.diario[k]=[{id:'otra',fid:'x',n:'Pera',m:'cena',gr:50,k:30,p:0,c:7,g:0,t:Date.UTC(2022,2,10)}]; S.settings.cloud.at=Date.now()+9e9; save(true); })()`);
+  await copia(b); ok('un día a medias en otro teléfono no pisa el de Drive', f22().appProperties.s === s0 && !!b.ev(`S.settings.cloud.hist['2022'].dif`));
+  b.ev(`nhTraer('2022',{id:'${f22().id}',s:'${s0}'})`); await tick(80);
+  ok('… al recuperar se juntan las comidas de ese día, sin repetir', b.ev(`nd().diario[__k].map(x=>x.id).sort().join()`) === ['c20222', 'otra'].sort().join(), b.ev(`JSON.stringify(nd().diario[__k].map(x=>x.id))`));
+  b.ev(`nhTraer('2022',{id:'${f22().id}',s:'${s0}'})`); await tick(80); ok('… y recuperarlo dos veces no duplica', b.ev(`nd().diario[__k].length`) === 2); await b.cerrar();
+  // el mismo teléfono importa una copia vieja con menos entrenos de 2023
+  const f23 = () => [...M.F.values()].find(f => f.name === HIST(2023)), s23 = f23().appProperties.s;
+  a.ev(`(()=>{ const d=JSON.parse(datosParaExportar()); d.sessions=d.sessions.filter(s=>s.id!=='s20231'); const nube=S.settings.cloud; S=Object.assign(DEF(),d); S.settings=Object.assign(DEF().settings,d.settings||{}); S.settings.cloud=nube; iaTrasRestaurar(); save(true); })()`);
+  ok('tras importar, los años siguen a la vista para recuperar', /2022, 2023, 2024/.test(a.ev('cloudCardHtml()')));
+  await copia(a); ok('importar una copia vieja no deja el año de Drive con menos', f23().appProperties.s === s23 && !!a.ev(`S.settings.cloud.hist['2023'].dif`), f23().appProperties.entrenos);
+  a.ev(`nhTraer('2023',{id:'${f23().id}',s:'${s23}'})`); await tick(80); ok('… y se puede recuperar el entreno que faltaba', a.ev(`S.sessions.some(s=>s.id==='s20231')`)); await a.cerrar(); }
 
 // 4 · fallos: no se da por bueno nada que no se haya comprobado, y el teléfono no cambia
 { const E = drive(); E.falla = (m, u) => u.pathname.startsWith('/upload/') && E.F.size >= 1; const a = await abrir(E), antes = foto(a), r = await copia(a);
@@ -89,9 +72,15 @@ const D = drive(); let ls1;
   E.falla = null; const r2 = await copia(a); ok('… y con la próxima copia se sube', r2.h && r2.h.subidos === 3 && E.F.size === 4); await a.cerrar(); }
 { const E = drive(); let una = true; E.danar = meta => { if (/historial/.test(meta.name || '') && una) { una = false; return true; } return false; }; const a = await abrir(E), r = await copia(a);
   ok('si lo subido llega dañado, no se da por bueno', r.r === true && r.h === null && !a.ev('S.settings.cloud.hist')); const r2 = await copia(a);
+  ok('… y la próxima vez se arregla: el contenido de cada año, no solo su etiqueta', enteros(E, a));
   ok('… y la próxima vez se arregla', r2.h && r2.h.subidos >= 1 && a.ev(`['2022','2023','2024'].every(y=>S.settings.cloud.hist[y]&&!S.settings.cloud.hist[y].dif)`), JSON.stringify(r2)); await a.cerrar(); }
 { const f = [...D.F.values()].find(x => x.name === HIST(2023)); const b0 = f.bytes; f.bytes = Buffer.from('basura'); const a = await abrir(D), antes = foto(a); a.ev(`nhTraer('2023',{id:'${f.id}',s:'${f.appProperties.s}'})`); await tick(60);
   ok('recuperar un año dañado avisa y no cambia nada', foto(a) === antes && /dañada/.test(a.ev(`(document.querySelector('.toast')||{}).textContent||''`)), a.ev(`(document.querySelector('.toast')||{}).textContent||''`)); f.bytes = b0; await a.cerrar(); }
+
+// una subida cortada deja un archivo comprimido a medias: ni bloquea las siguientes copias ni se da por bueno
+{ const E = drive(), a = await abrir(E); await copia(a); const f = [...E.F.values()].find(x => x.name === HIST(2023)); f.bytes = f.bytes.subarray(0, Math.floor(f.bytes.length / 2));
+  const b = await abrir(E); b.ev(`S.settings.cloud.at=Date.now()+9e9; save(true)`); const r = await copia(b);
+  ok('un archivo cortado a la mitad se arregla con la copia de otro teléfono', r.h && r.h.subidos === 1 && enteros(E, b), JSON.stringify(r)); await a.cerrar(); await b.cerrar(); }
 
 // 5 · «Borrar mi copia» borra también los años
 { const a = await abrir(D, { storage: ls1, datos: false }); a.ev('A.cloudDelete()'); a.avanzar(200); a.ev(`document.querySelector('#modals .scrim:last-child [data-a="cbm"]').click()`); a.avanzar(200); await tick(120);

@@ -1,0 +1,105 @@
+name: Pruebas del guardado y de lo nuevo (2.0)
+
+# 23 dic (Eddy): del 23 al 25 dic él usa la 2.0 y Claude la prueba desde GitHub. Esto completa la auditoría de personas simuladas con lo
+# más delicado: el guardado en 4 zonas horarias, actualizar desde cada versión publicada, el historial en la nube con dos teléfonos y
+# toques al azar. No compila ni sube nada; solo datos inventados y sin secretos.
+# Se lanza cambiando tests/lanzar/b5.json en la rama v2.0 (la semilla decide los casos al azar). Como mucho 8 máquinas a la vez, para
+# dejar sitio a las compilaciones.
+on:
+  push:
+    branches: [v2.0]
+    paths: ['tests/lanzar/b5.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-b5
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      s: ${{ steps.p.outputs.s }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - id: p
+        run: |
+          S=$(node -e "const s=+JSON.parse(require('fs').readFileSync('tests/lanzar/b5.json','utf8')).semilla; if(!Number.isInteger(s)||s<1||s>99999) throw new Error('semilla'); console.log(s)")
+          echo "s=$S" >> $GITHUB_OUTPUT; echo "Semilla $S"
+
+  prueba:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - { n: guardado-montevideo, tz: America/Montevideo, t: 'b5-guardado-24 b5-recarga-24 b5-nativo-24' }
+          - { n: guardado-tokio, tz: Asia/Tokyo, t: 'b5-guardado-24 b5-recarga-24 b5-nativo-24' }
+          - { n: guardado-mas14, tz: Pacific/Kiritimati, t: 'b5-guardado-24 b5-recarga-24 b5-nativo-24' }
+          - { n: guardado-menos11, tz: Pacific/Pago_Pago, t: 'b5-guardado-24 b5-recarga-24 b5-nativo-24' }
+          - { n: partir-10400, tz: America/Montevideo, t: 'b5-partir-24 b5-raros-24' }
+          - { n: entregas, tz: America/Montevideo, t: 'b5-entrega2-24 b5-cuaderno-24 b5-fuerza-24 b5-iagratis-24 b5-gratis115-24 b5-e1-a-2.0-24' }
+          - { n: desde-1.15.2, tz: America/Montevideo, t: 'b5-115-a-2.0-24', v: v1.15.2, a: '4', f: '60' }
+          - { n: desde-1.15.1, tz: America/Montevideo, t: 'b5-115-a-2.0-24', v: v1.15.1, a: '3', f: '40' }
+          - { n: desde-1.15, tz: America/Montevideo, t: 'b5-115-a-2.0-24', v: v1.15, a: '3', f: '40' }
+          - { n: toques-es, tz: America/Montevideo, t: 'toques-b5-24', i: es }
+          - { n: toques-en, tz: America/New_York, t: 'toques-b5-24', i: en }
+          - { n: toques-pt, tz: America/Sao_Paulo, t: 'toques-b5-24', i: pt }
+          - { n: nube-1, tz: America/Montevideo, t: 'nube-historial-24 nube-historial-azar-24', k: 1 }
+          - { n: nube-2, tz: Asia/Tokyo, t: 'nube-historial-azar-24', k: 2 }
+          - { n: nube-3, tz: America/Los_Angeles, t: 'nube-historial-azar-24 fundador-borra-24 fundador-etiqueta-24 promo-099-24', k: 3 }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with:
+          node-version: 22
+      - name: Preparar
+        run: |
+          npm install --no-save jsdom@25 >/dev/null 2>&1
+          git fetch -q --depth 1 origin '+refs/heads/v1.15:refs/remotes/origin/v1.15' '+refs/heads/v1.15.1:refs/remotes/origin/v1.15.1' '+refs/heads/v1.15.2:refs/remotes/origin/v1.15.2' '+refs/heads/beta-b5e1:refs/remotes/origin/beta-b5e1' || echo "alguna rama no está: esa prueba se omite sola"
+      - name: ${{ matrix.n }}
+        env:
+          S: ${{ needs.plan.outputs.s }}
+          K: ${{ matrix.k }}
+          N: ${{ matrix.n }}
+          PRUEBAS: ${{ matrix.t }}
+          TZ: ${{ matrix.tz }}
+          VERSIONES: ${{ matrix.v }}
+          ANIOS: ${{ matrix.a }}
+          FOTOS: ${{ matrix.f }}
+          IDIOMA: ${{ matrix.i }}
+        run: |
+          for v in VERSIONES ANIOS FOTOS IDIOMA; do [ -n "${!v}" ] || unset $v; done
+          export SEMILLA3=$((S*31+7)) SEMILLA4=$((S*17+3)) AZAR_DESDE=$((S*20000)) AZAR_N=10400
+          mkdir -p out; mal=0; : > "out/$N.txt"
+          for p in $PRUEBAS; do
+            case $p in
+              nube-historial-azar-24) export PASOS=160 SEMILLAS=$(seq -s, $((S*100+(K-1)*25)) $((S*100+(K-1)*25+24)));;
+              toques-b5-24) export TOQUES=1500 SEMILLAS=$S,$((S+1000)),$((S+2000));;
+              *) unset PASOS SEMILLAS TOQUES;; esac
+            i=$(date +%s); set +e; timeout 3000 node tests/$p.mjs > /tmp/s.txt 2>&1; c=$?; set -e; m=$(( $(date +%s) - i ))
+            cat /tmp/s.txt
+            { [ $c -eq 0 ] && echo "✓ $p · ${m} s · $(grep -c '^OK' /tmp/s.txt) bien" || { echo "✗ $p · salida $c · ${m} s"; grep -vE '^OK' /tmp/s.txt | tail -25 | cut -c1-900; }; } >> "out/$N.txt"
+            [ $c -eq 0 ] || mal=1
+          done
+          cat "out/$N.txt" >> $GITHUB_STEP_SUMMARY; exit $mal
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4 (fijada: nadie puede cambiarla por detrás)
+        if: always()
+        with: { name: 'b5-${{ matrix.n }}', path: out, retention-days: 14 }
+
+  informe:
+    needs: [plan, prueba]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { pattern: 'b5-*', path: todo, merge-multiple: true }
+      - name: Informe
+        run: |
+          { echo "@@INFORME-INICIO semilla ${{ needs.plan.outputs.s }} · $(ls todo | wc -l) de 15 grupos · con fallos: $(grep -l '^✗' todo/*.txt | wc -l)"
+            for f in todo/*.txt; do echo "## $(basename $f .txt)"; cat "$f"; done; echo "@@INFORME-FIN"; } | tee -a $GITHUB_STEP_SUMMARY
