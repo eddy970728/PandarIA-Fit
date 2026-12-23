@@ -77,8 +77,10 @@ export async function usarB4({ a, p, st, r, f, erroresDe, limpiar, raro, reg, di
         else if (v !== 'otra') malo('datos', `«Añadir al diario» de ${id}: ${v === 'ninguna' ? 'no abre su ventana' : 'la ventana no tiene botón'}`);
         else c.diarioTapado = (c.diarioTapado || 0) + 1;
       }
-      if (premium && r() < 0.25) { const v = r() < 0.7 ? 1 : -1; a.tocar('rdGusto', String(v)); c.gustos++;
-        if (v === -1 && !a.ev(`rdGustos()['${id}']===-1`)) malo('datos', `«No me gustó» no se guardó en ${id}`); }
+      // (23 dic: tocar otra vez lo mismo lo quita, como en la app: si ya no le gustaba, «No me gustó» lo deja en nada)
+      if (premium && r() < 0.25) { const v = r() < 0.7 ? 1 : -1, antes = a.ev(`rdGustos()['${id}']||0`); a.tocar('rdGusto', String(v)); c.gustos++;
+        const quiere = antes === v ? 0 : v;
+        if (v === -1 && a.ev(`rdGustos()['${id}']||0`) !== quiere) malo('datos', `«No me gustó» no se guardó en ${id}`); }
       erroresDe('B4 ficha'); limpiar();
     }
     // 5 · Mi despensa: marca lo que tiene y mira qué puede cocinar
