@@ -95,7 +95,7 @@ const ls = lsDe(a); await a.cerrar();
 {
   const b = await abrir(F, ls); await tick(10); await b.ev('almArrancar()'); await tick(30); await b.ev('ALM.cola'); await tick(30);
   F.M.set('DATA:pandaria-antes-2.0.json', '{}');
-  b.ev('A.wipeData()'); b.avanzar(300); const btn = b.w.document.querySelector('#modals .scrim:last-child [data-a="cbm"]'); if (btn) btn.click(); b.avanzar(400); await tick(40); await b.ev('ALM.cola'); await tick(40);
+  b.ev('A.wipeData()'); b.avanzar(300); { const fu = b.w.document.querySelector('#fundM [data-a="cbm"]'); if (fu) { fu.click(); b.avanzar(400); await tick(10); } } const btn = b.w.document.querySelector('#modals .scrim:last-child [data-a="cbm"]'); if (btn) btn.click(); b.avanzar(400); await tick(40); await b.ev('ALM.cola'); await tick(40);
   const dbg = b.ev('JSON.stringify({ses:S.sessions.length, on:S.settings.onboarded, diag:ALM.diag.slice(-3), mig:ALM.migrado, modals:MODALS.length})');
   const quedan = [...F.M.keys()].filter(k => /:(datos|fotos)\//.test(k) || /pandaria-antes/.test(k));
   let bk = null; try { bk = JSON.parse(F.M.get('DATA:pandaria-backup.json') || 'null'); } catch (e) {}

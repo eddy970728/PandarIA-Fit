@@ -318,7 +318,7 @@ if (corre(7)) {
   const r2 = await abrir({ B: fondo(B.F), ls: danado, idb: IDB }); await r2.ev('almArrancar()'); await r2.cola();
   ok('localStorage dañado (cortado): se recupera de los archivos y el texto dañado queda en «-rescate»', igual(datos(r2), esperado) && (r2.w.localStorage.getItem(KEY + '-rescate') || '').length === 5000);
   // Borrar todos los datos
-  r2.ev('A.wipeData()'); await espera(20); const btn = r2.w.document.querySelector('#modals .scrim:last-child [data-a="cbm"]');
+  r2.ev('A.wipeData()'); await espera(20); const fu = r2.w.document.querySelector('#fundM [data-a="cbm"]'); if (fu) { fu.click(); await espera(800); } /* (quien es fundador ve antes su ventana, 23 dic: se acepta para llegar a la pregunta de siempre) */ const btn = r2.w.document.querySelector('#modals .scrim:last-child [data-a="cbm"]');
   ok('«Borrar todos los datos» pide confirmación', !!btn); if (btn) btn.click(); await espera(300); await r2.cola(); await espera(50); await r2.cola();
   const quedan = [...B.F.keys()].filter(k => /^(datos|fotos)\//.test(k));
   ok('«Borrar todos los datos» borra también todos los archivos (datos, fotos y rescate)', quedan.length === 0, quedan.slice(0, 5).join(', '));

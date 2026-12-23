@@ -140,7 +140,7 @@ const tipos = a => items(a).map(x => x.tipo).sort();
   ok('la copia que se exporta lleva el cuaderno', a.ev(`!!JSON.parse(datosParaExportar()).cuaderno`));
   await a.ev('almArrancar()'); await a.cola(); await a.ev('almPedir(true)'); await a.cola();
   ok('antes de borrar están las copias', B.F.has('cuaderno/copia-1'));
-  a.ev('A.wipeData()'); await espera(30); a.w.document.querySelector('#modals .scrim:last-child [data-a="cbm"]').click(); await espera(300); await a.cola(); await espera(50); await a.cola();
+  a.ev('A.wipeData()'); await espera(30); { const fu = a.w.document.querySelector('#fundM [data-a="cbm"]'); if (fu) { fu.click(); await espera(800); } } a.w.document.querySelector('#modals .scrim:last-child [data-a="cbm"]').click(); await espera(300); await a.cola(); await espera(50); await a.cola();
   ok('«Borrar todos los datos» borra el cuaderno y sus copias', !a.ev('S.cuaderno') && ![1, 2, 3].some(i => B.F.has('cuaderno/copia-' + i)), [...B.F.keys()].join());
   a.cerrar();
 }

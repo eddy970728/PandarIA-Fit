@@ -174,7 +174,7 @@ for (const L of ['en', 'pt']) {
 
 // 11 · 23 dic (pruebas nocturnas): «Borrar todos los datos» y restaurar copias no cambian quién «ya tenía la app»
 { const { lsDe } = await import('./b5-comun.mjs');
-  const confirmar = async a => { await espera(30); const b = a.w.document.querySelector('#modals .scrim:last-child [data-a="cbm"]'); if (b) b.click(); await espera(300); };
+  const confirmar = async a => { await espera(30); const fu = a.w.document.querySelector('#fundM [data-a="cbm"]'); if (fu) { fu.click(); await espera(800); } const b = a.w.document.querySelector('#modals .scrim:last-child [data-a="cbm"]'); if (b) b.click(); await espera(300); };
   // a) un gratis nuevo de la 2.0 (sin agua ni calorías de la IA) borra todo en otra apertura y vuelve a empezar
   const a1 = await abrir({ B: null, sinArchivos: true }); prem(a1, false); base(a1); await espera(50);
   const nuevo = a1.ev('JSON.stringify(S.settings.ia20)'); const ls = lsDe(a1); a1.cerrar();

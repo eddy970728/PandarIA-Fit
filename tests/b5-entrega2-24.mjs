@@ -197,7 +197,7 @@ if (corre(8)) {
   a.ev(`ALM.ind.dia='2000-01-01'`); cambio(a, 0); await a.cola(); await a.ev('almPedir(true)'); await a.cola();
   a.ev(`window.PF_PREMIG={from:12, raw:'{}'}`); await a.ev('almAntes()');
   ok('antes de borrar hay copia de ayer y de antes de actualizar', B.F.has('anterior/indice') && B.F.has('antes/v12.json'));
-  a.ev('A.wipeData()'); await espera(30); const btn = a.w.document.querySelector('#modals .scrim:last-child [data-a="cbm"]'); if (btn) btn.click(); await espera(300); await a.cola(); await espera(50); await a.cola();
+  a.ev('A.wipeData()'); await espera(30); const fu = a.w.document.querySelector('#fundM [data-a="cbm"]'); if (fu) { fu.click(); await espera(800); } const btn = a.w.document.querySelector('#modals .scrim:last-child [data-a="cbm"]'); if (btn) btn.click(); await espera(300); await a.cola(); await espera(50); await a.cola();
   const quedan = [...B.F.keys()];
   ok('«Borrar todos los datos» borra también «anterior/» y «antes/»', !!btn && quedan.length === 0, quedan.slice(0, 6).join(', '));
   a.cerrar();
