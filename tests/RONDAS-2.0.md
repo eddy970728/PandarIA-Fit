@@ -307,3 +307,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL (arreglado, 2.0; no es de la batería 3): el «Resumen» de Mi PandarIA (hoy y detalle de cada día) leía `f.kcal`, pero las comidas guardan las kcal en `k`: siempre decía «Comida 0 kcal · N g de proteína». Ahora `+f.k||+f.kcal`. Sin el arreglo la prueba da 18 fallos. También está en la 1.15 publicada (aviso a Eddy).
 - Falsos positivos de mi prueba (corregidos en la prueba): `\b` no separa una letra de un número pegados («hoy50 / 150», «27105 puntos»).
 - Siguiente ronda: Rutinas, editor y entreno en curso.
+
+## Ronda 43 · 23 dic 2026 · Rutinas, editor y entreno en curso (entreno terminado → resumen, lista y detalle)
+- Cola de GitHub: las tandas 51243312689 y 51296745292 siguen «queued» (más de 8 h); no se lanza otra. Android 2.0 compiló a las 09:11 UTC (antes del arreglo de la ronda 42); TestFlight de esa hora no arrancó (runner de GitHub).
+- Prueba nueva `tests/entrenos-detalle-24.mjs` (22 comprobaciones por plataforma): un entreno real (empezar, marcar series con calentamiento, al fallo y drop set, terminar) en es/en/pt; resumen, lista de Entrenos y detalle deben contar y numerar igual las series.
+- ERRORES REALES (arreglados, 2.0; no son de la batería 3), reproducidos a mano antes de corregir: (1) en el detalle de un entreno la primera serie de trabajo tras el calentamiento salía como «Serie 2» (el entreno en curso y el resumen no cuentan el calentamiento); (2) la lista de Entrenos decía «4 × Press» contando el calentamiento mientras el resumen decía 3 series; con volumen 0 el detalle también contaba el calentamiento como serie; (3) «· descanso 1:15» salía en español en inglés (en el detalle). Sin el arreglo la prueba da 24 fallos entre las 3 plataformas. Solo texto/recuentos; no toca datos guardados. Está igual en la 1.15 (cosmético, sin parche).
+- Siguiente ronda: Nutrición › Hoy y diario.
