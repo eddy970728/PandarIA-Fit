@@ -372,7 +372,7 @@
       if (IOS) await npCall(() => NP.purchaseProduct({productIdentifier: IOS_IDS[plan], productType: 'subs'}));
       else await npCall(() => NP.purchaseProduct({productIdentifier: SUB_ID, planIdentifier: plan, offerToken: o.offerToken, productType: 'subs'}));
       await subRefresh();
-      if (subOk()){ if (typeof sfx === 'function') sfx('finish'); if (typeof confetti === 'function') confetti({n:150}); toast(tx('🎉 ¡Premium activado! Gracias por apoyar el proyecto','🎉 Premium activated! Thanks for supporting the project')); }
+      if (subOk()){ if (typeof sfx === 'function') sfx('finish'); toast(tx('Premium activado. Gracias por apoyar el proyecto','Premium activated. Thanks for supporting the project')); }
     }catch(e){ const m = String(e && (e.message || e)); if (!/cancel/i.test(m)) toast(tx('No se pudo completar la compra.','The purchase could not be completed.')); }
     BUSY = false; render.keep = true; render(); if (LAYERS.length) refreshTop();
   };
@@ -390,7 +390,7 @@
     try{
       await npCall(() => NP.purchaseProduct({productIdentifier: SUB_ID, planIdentifier: 'mensual', offerToken: pr.offerToken, productType: 'subs'}));
       await subRefresh();
-      if (subOk()){ if (typeof sfx === 'function') sfx('finish'); if (typeof confetti === 'function') confetti({n:150}); toast(tx('🎉 ¡Premium activado! Gracias por apoyar el proyecto','🎉 Premium activated! Thanks for supporting the project')); }
+      if (subOk()){ if (typeof sfx === 'function') sfx('finish'); toast(tx('Premium activado. Gracias por apoyar el proyecto','Premium activated. Thanks for supporting the project')); }
     }catch(e){ const msg = String(e && (e.message || e)); if (!/cancel/i.test(msg)) toast(tx('No se pudo completar la compra.','The purchase could not be completed.')); }
     BUSY = false; render.keep = true; render(); if (LAYERS.length) refreshTop();
   };
@@ -435,8 +435,8 @@
     if (!v){ toast('Pega primero el código de desbloqueo'); return; }
     const r = await activate(v);
     if (r === true){
-      if (typeof sfx === 'function') sfx('finish'); if (typeof confetti === 'function') confetti({n:150});
-      refreshTop(); render.keep = true; render(); toast(`🎉 ¡Premium activado! (${fmtExp(PREM.exp)})`);
+      if (typeof sfx === 'function') sfx('finish');
+      refreshTop(); render.keep = true; render(); toast(`Premium activado (${fmtExp(PREM.exp)})`);
       if (typeof scheduleNotifs === 'function') scheduleNotifs();
       if (PREM.kind === 'acct' && typeof cloudBackup === 'function') setTimeout(() => cloudBackup({}), 800);
     } else toast(r === 'expired' ? 'Ese código ya caducó. Pide uno nuevo.' : ACC ? 'Código no válido para este teléfono ni para tu cuenta. Revisa que esté completo.' : 'Código no válido para este teléfono. Revisa que esté completo.');

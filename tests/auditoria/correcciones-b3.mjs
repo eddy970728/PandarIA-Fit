@@ -40,7 +40,7 @@ const conTx = [
   ['#27 descansos del editor', /This exercise has no warm-up sets/, /You need at least 3 working sets/],
   ['#29 avisos cortos', /E\.g\.: the last set was hard/, /Paste the backup text here/],
   ['#53 recetas', /'Edit recipe'/, /'Deleted food'/],
-  ['#73 aviso de la web', /Time to train today! Your routine is waiting\./, /🔔 Time to train today!/]];
+  ['#73 aviso de la web', /Time to train today! Your routine is waiting\./, /Time to train today!/]];
 conTx.forEach(([n, a, b]) => ok(n + ' traducidos', a.test(html) && b.test(html)));
 // #16 músculos traducidos en la pregunta de series
 { const w = await app({lang: 'en'}); const t = w.eval(`(()=>{ const mus=['pecho','dorsales']; return \`Below 10: \${mus.map(m=>trS(MUSCLES[m]).toLowerCase()).join(', ')}.\`; })()`);

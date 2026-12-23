@@ -555,7 +555,7 @@
       ['⭐', T('Puntos de Mi PandarIA', 'Mi PandarIA points', 'Pontos do Mi PandarIA'), T('Tus puntos de hoy', 'Your points today', 'Seus pontos de hoje')],
       ['🔥', T('Racha', 'Streak', 'Sequência'), T('Días seguidos cumpliendo', 'Days in a row', 'Dias seguidos')],
       ['🐼', T('Resumen de PandarIA', 'PandarIA summary', 'Resumo do PandarIA'), T('Entreno, agua y puntos juntos (solo en el hueco grande)', 'Workout, water and points together (large slot only)', 'Treino, água e pontos juntos (só no espaço grande)')]];
-    const filas = L.map(([e, n, d], i) => `<div class="row" style="gap:10px;padding:8px 0;${i ? 'border-top:1px solid var(--line)' : ''}"><span style="font-size:20px;width:26px;text-align:center">${e}</span><span class="grow"><div class="b">${n}</div><div class="xs mut">${d}</div></span></div>`).join('');
+    const filas = L.map(([e, n, d], i) => `<div class="row" style="gap:10px;padding:8px 0;${i ? 'border-top:1px solid var(--line)' : ''}"><span style="color:var(--act);width:26px;display:inline-flex;justify-content:center">${EI(e,20)}</span><span class="grow"><div class="b">${n}</div><div class="xs mut">${d}</div></span></div>`).join('');
     const paso = (n, t) => `<div class="row" style="gap:10px;align-items:flex-start;padding:5px 0"><span class="tag" style="min-width:22px;text-align:center">${n}</span><span class="sm" style="line-height:1.45">${t}</span></div>`;
     return lhdr(T('Complicaciones', 'Complications', 'Complicações')) + `<div class="lbody">
       <div class="sec">${T('Cómo ponerlas', 'How to add them', 'Como colocar')}</div><div class="card">

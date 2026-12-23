@@ -145,7 +145,7 @@ struct Bienvenida: View {
                     .animation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true), value: latido)
                 (Text("PandarIA ").foregroundColor(.white) + Text("Fit").foregroundColor(.pfNaranja))
                     .font(.system(.headline, design: .rounded).weight(.bold))
-                Text(L("¡Hola! 👋", "Hi! 👋", "Olá! 👋")).font(.title3.weight(.semibold))
+                Text(L("Hola", "Hi", "Olá")).font(.title3.weight(.semibold))
                 Label(L("Abre PandarIA en tu iPhone", "Open PandarIA on your iPhone", "Abra o PandarIA no iPhone"), systemImage: "iphone.gen3")
                     .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 Text(version).font(.system(size: 10, design: .monospaced)).foregroundStyle(.tertiary).padding(.top, 4)

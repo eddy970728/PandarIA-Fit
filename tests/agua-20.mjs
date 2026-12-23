@@ -87,7 +87,7 @@ ev('A.mascElegir("bao-zen")'); ok('elegir una de reto sin ganarla no la pone', e
 ev('A.mascElegir("bao-el-pionero")'); ok('elegir el legendario sin ganarlo no hace nada', ev('S.masc.sel') === 'bao-turbo');
 ev('A.mascElegir("no-existe")'); ok('una mascota inexistente no rompe nada', ev('S.masc.sel') === 'bao-turbo');
 limpiar(); ev('A.mascotas()'); a.avanzar(200); t = a.texto();
-ok('la ventana de mascotas sale sin NaN y sin el legendario bloqueado', !RAROS.test(t) && !/Legendario/.test(t), (RAROS.exec(t) || [''])[0]); limpiar();
+ok('la ventana de mascotas sale sin NaN y sin el legendario bloqueado', !RAROS.test(t) && !/Fundadores/.test(t), (RAROS.exec(t) || [''])[0]); limpiar();
 
 // ---------- 5. Retos ----------
 base(true); a.avanzar(300); vaciar();

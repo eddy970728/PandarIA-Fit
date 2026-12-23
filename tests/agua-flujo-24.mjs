@@ -26,7 +26,7 @@ const ev = c => a.ev(c);
 const J = c => JSON.parse(ev(`JSON.stringify(${c})`));
 const limpiar = () => ev('while(MODALS.length) MODALS.pop(); renderModals(); LAYERS.length=0; renderLayers(); render();');
 // palabras solo españolas (no portuguesas) de Agua y Mascotas
-const ES = /\b(Mascotas|Elige quién|Cerrar|Exclusivo de Premium|bloqueada|Gratis|Legendario|Por reto|Meta de agua|Deshacer|Bebiste|Hoy bebiste|Agua de hoy|Otra bebida|días con la meta)\b/;
+const ES = /\b(Mascotas|Elige quién|Cerrar|Exclusivo de Premium|bloqueada|Gratis|Fundadores · con|Por reto|Meta de agua|Deshacer|Bebiste|Hoy bebiste|Agua de hoy|Otra bebida|días con la meta)\b/;
 const base = (L, prem) => ev(`window.confetti=()=>{}; S=DEF(); S.settings.onboarded=true; S.settings.cloudAsked=true; S.settings.checkin=false; S.settings.lang='${L}'; S.profile={name:'Ana',age:34,height:165,weight:62,sex:'m',fitness:'activo',injuries:[]}; window.isPremium=()=>${prem}; S.masc=null; nut().water={}; nut().waterLog={}; nd().diario={}; save(true); applyLang&&applyLang(); render()`);
 const aviso = () => ev(`[...document.querySelectorAll('.toast')].map(e=>e.textContent).join(' | ')`);
 const revisa = (T, paso, soloEs) => { const t = a.texto() + ' ' + aviso();
@@ -49,9 +49,9 @@ for (const [L, prem] of [['es', false], ['en', false], ['pt', false], ['es', tru
   // 2. meta cumplida: un aviso, no dos
   const meta = +ev('waterGoal()'); ok(`${T} meta entre 1200 y 5000 ml (${meta})`, meta >= 1200 && meta <= 5000);
   ev(`document.querySelectorAll('.toast').forEach(e=>e.remove())`); ev(`A.water(${meta - 100})`); a.avanzar(200);
-  ev('A.water(200)'); a.avanzar(200); const av1 = aviso(); ok(`${T} al llegar a la meta sale el aviso`, /💧/.test(av1), av1);
+  ev('A.water(200)'); a.avanzar(200); const av1 = aviso(); ok(`${T} al llegar a la meta sale el aviso`, /Meta de agua cumplida|Water goal reached|Meta de água cumprida/.test(av1), av1);
   ev(`document.querySelectorAll('.toast').forEach(e=>e.remove())`); ev('A.water(250)'); a.avanzar(200);
-  ok(`${T} pasada la meta no repite el aviso`, !/💧/.test(aviso()), aviso()); revisa(T, 'meta cumplida');
+  ok(`${T} pasada la meta no repite el aviso`, !/Meta de agua cumplida|Water goal reached|Meta de água cumprida/.test(aviso()), aviso()); revisa(T, 'meta cumplida');
   cuadra(T, 'tras la meta');
   // 3. mascotas: abrir, no apilar
   limpiar(); ev('A.mascotas()'); ev('A.mascotas()'); a.avanzar(300);

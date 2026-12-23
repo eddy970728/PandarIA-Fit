@@ -371,9 +371,9 @@
   const aguaOz = () => typeof uA === 'function' && uA() === 'oz';
   const litros = ml => aguaOz() ? Math.round(ml/29.5735).toLocaleString(window.NLOC ? NLOC() : 'es') : (ml/1000).toLocaleString(window.NLOC ? NLOC() : 'es', {maximumFractionDigits: 2});
   const uW = () => aguaOz() ? ' oz' : ' L';
-  const WATER_MSG_ES = ['¡Hora de hidratarse! 💧', 'Tu cuerpo te pide un vaso de agua', 'Un sorbo más cerca de tu meta', 'Pausa de agua: tus músculos lo agradecen', '¿Un vasito? El panda también tiene sed 🐼', 'Hidratarte mejora tu energía y tu rendimiento'];
-  const WATER_MSG_PT = ['Hora de se hidratar! 💧', 'Seu corpo está pedindo um copo de água', 'Um gole mais perto da sua meta', 'Pausa para a água: seus músculos agradecem', 'Um copinho? O panda também está com sede 🐼', 'Se hidratar melhora sua energia e seu desempenho'];
-  const WATER_MSG_EN = ['Time to hydrate! 💧', 'Your body is asking for a glass of water', 'One sip closer to your goal', 'Water break: your muscles will thank you', 'A quick glass? The panda is thirsty too 🐼', 'Staying hydrated boosts your energy and performance'];
+  const WATER_MSG_ES = ['Hora de hidratarte', 'Tu cuerpo te pide un vaso de agua', 'Un sorbo más cerca de tu meta', 'Pausa de agua: tus músculos lo agradecen', 'Un vaso ahora te acerca a tu meta de hoy', 'Hidratarte mejora tu energía y tu rendimiento'];
+  const WATER_MSG_PT = ['Hora de se hidratar', 'Seu corpo está pedindo um copo de água', 'Um gole mais perto da sua meta', 'Pausa para a água: seus músculos agradecem', 'Um copo agora deixa você mais perto da meta de hoje', 'Se hidratar melhora sua energia e seu desempenho'];
+  const WATER_MSG_EN = ['Time to hydrate', 'Your body is asking for a glass of water', 'One sip closer to your goal', 'Water break: your muscles will thank you', 'A glass now brings you closer to today\'s goal', 'Staying hydrated boosts your energy and performance'];
 
   // 1.13 · Canales de Android y botones de las notificaciones en el idioma de la app; se repite al cambiar de idioma
   async function notifTextos(){
@@ -411,7 +411,7 @@
     askExact: IOS ? null : async () => { try{ await LN.changeExactNotificationSetting(); }catch(e){} await refreshPerm(); rescheduleAll(); } };
   function askNotifModal(){
     NS().asked = true; save();
-    openModal(`<div class="modal"><h3>${tx('🔔 Activa las notificaciones','🔔 Turn on notifications',{pt:'🔔 Ative as notificações'})}</h3><p class="mut" style="line-height:1.5;margin:0 0 18px">${tx('PandarIA te avisará cuando termine el descanso, cuándo toca entrenar, cuándo beber agua y las fases de tu ayuno. Eliges cada aviso en Ajustes › Notificaciones.','PandarIA will let you know when your rest ends, when it is time to train, when to drink water and the phases of your fast. You choose each alert in Settings › Notifications.',{pt:'O PandarIA vai avisar quando o descanso terminar, quando for hora de treinar, de beber água e as fases do seu jejum. Você escolhe cada aviso em Configurações › Notificações.'})}</p>
+    openModal(`<div class="modal"><h3>${tx('Activa las notificaciones','Turn on notifications',{pt:'Ative as notificações'})}</h3><p class="mut" style="line-height:1.5;margin:0 0 18px">${tx('PandarIA te avisará cuando termine el descanso, cuándo toca entrenar, cuándo beber agua y las fases de tu ayuno. Eliges cada aviso en Ajustes › Notificaciones.','PandarIA will let you know when your rest ends, when it is time to train, when to drink water and the phases of your fast. You choose each alert in Settings › Notifications.',{pt:'O PandarIA vai avisar quando o descanso terminar, quando for hora de treinar, de beber água e as fases do seu jejum. Você escolhe cada aviso em Configurações › Notificações.'})}</p>
       <div class="col" style="gap:8px"><button class="btn pri wide" data-a="cbm" data-v="${cb(enableNotifs)}">Activar</button><button class="btn wide" data-a="closeModal">Ahora no</button></div></div>`, {center:true});
   }
   async function enableNotifs(){
@@ -470,8 +470,8 @@
           if (t <= now + 60000) continue;
           if (n.waterSmart && d <= 0 && last && t - last < 60 * 60000) continue;
           let title, body;
-          if (done){ title = tx('¿Un extra? 💧', 'One more? 💧'); body = tx(`Ya cumpliste tu meta de hoy (${litros(drank)}${uW()}). Un vaso más si tienes sed.`, `You already reached today's goal (${litros(drank)}${uW()}). Have another glass if you're thirsty.`,{pt:`Você já cumpriu sua meta de hoje (${litros(drank)}${uW()}). Mais um copo se tiver sede.`}); }
-          else if (i === 0 && !(d <= 0 && drank > 0)){ title = LANG() === 'pt' ? `${userName() ? 'Bom dia, ' + userName().replace(/, $/, '') + '!' : 'Bom dia!'} 💧` : EN_LANG() ? `${userName() ? 'Good morning, ' + userName().replace(/, $/, '') + '!' : 'Good morning!'} 💧` : `${userName() ? cap(userName()) + '¡buenos días!' : '¡Buenos días!'} 💧`; body = tx('Empieza el día con un vaso de agua.', 'Start the day with a glass of water.'); }
+          if (done){ title = tx('Meta de agua cumplida','Water goal reached',{pt:'Meta de água cumprida'}); body = tx(`Ya cumpliste tu meta de hoy (${litros(drank)}${uW()}). Un vaso más si tienes sed.`, `You already reached today's goal (${litros(drank)}${uW()}). Have another glass if you're thirsty.`,{pt:`Você já cumpriu sua meta de hoje (${litros(drank)}${uW()}). Mais um copo se tiver sede.`}); }
+          else if (i === 0 && !(d <= 0 && drank > 0)){ title = LANG() === 'pt' ? `${userName() ? 'Bom dia, ' + userName().replace(/, $/, '') : 'Bom dia'}` : EN_LANG() ? `${userName() ? 'Good morning, ' + userName().replace(/, $/, '') : 'Good morning'}` : `${userName() ? cap(userName()) + 'buenos días' : 'Buenos días'}`; body = tx('Empieza el día con un vaso de agua.', 'Start the day with a glass of water.'); }
           else {
             { const WM = ({en:WATER_MSG_EN, pt:WATER_MSG_PT})[LANG()] || WATER_MSG_ES; title = WM[(i + d) % WM.length]; }
             const expected = goal * Math.min(1, (t - st) / Math.max(1, en - st));
@@ -489,10 +489,10 @@
         FAST_PHASES.forEach((p, i) => {
           if (!p.h || !n.fastPhases[p.h] || (g && p.h === g)) return;
           const reached = g && p.h > g;
-          push(mk(ID.fastPhase + i, `${p.h} h · ${p.n}${reached ? ' 🔥' : ''}`, (reached ? tx('Ya pasaste tu meta: sigue si te sientes bien. ', 'You passed your goal: keep going if you feel well. ') : '') + p.t, new Date(s0 + p.h * 3600000), 'ayuno', {go:'fast'}, reached || p.h >= 24 ? 'AYUNO_FIN' : null), 'skip');
+          push(mk(ID.fastPhase + i, `${p.h} h · ${p.n}`, (reached ? tx('Ya pasaste tu meta: sigue si te sientes bien. ', 'You passed your goal: keep going if you feel well. ') : '') + p.t, new Date(s0 + p.h * 3600000), 'ayuno', {go:'fast'}, reached || p.h >= 24 ? 'AYUNO_FIN' : null), 'skip');
         });
-        if (g && n.fastHalf && g / 2 !== 4 && g / 2 !== 8 && g / 2 !== 12) push(mk(ID.fastHalf, tx('Vas por la mitad del ayuno 💪', 'Halfway through your fast 💪'), tx(`Llevas ${g/2} h. Agua, café o té sin azúcar te ayudan.`, `${g/2} h done. Water, coffee or unsweetened tea help.`,{pt:`Você está há ${g/2} h. Água, café ou chá sem açúcar ajudam.`}), new Date(s0 + g * 1800000), 'ayuno', {go:'fast'}), 'skip');
-        if (g && n.fastGoal) push(mk(ID.fastGoal, tx(`¡${g} h de ayuno cumplidas! 🎉`, `${g} h fast complete! 🎉`,{pt:`${g} h de jejum cumpridas! 🎉`}), tx('Rompe el ayuno con proteína y verduras, o sigue si quieres un esfuerzo extra.', 'Break your fast with protein and vegetables, or keep going if you want an extra push.'), new Date(s0 + g * 3600000), 'ayuno', {go:'fast'}, 'AYUNO_FIN'), 'move');
+        if (g && n.fastHalf && g / 2 !== 4 && g / 2 !== 8 && g / 2 !== 12) push(mk(ID.fastHalf, tx('Vas por la mitad del ayuno','Halfway through your fast',{pt:'Você está na metade do jejum'}), tx(`Llevas ${g/2} h. Agua, café o té sin azúcar te ayudan.`, `${g/2} h done. Water, coffee or unsweetened tea help.`,{pt:`Você está há ${g/2} h. Água, café ou chá sem açúcar ajudam.`}), new Date(s0 + g * 1800000), 'ayuno', {go:'fast'}), 'skip');
+        if (g && n.fastGoal) push(mk(ID.fastGoal, tx(`${g} h de ayuno cumplidas`, `${g} h fast complete`,{pt:`${g} h de jejum cumpridas`}), tx('Rompe el ayuno con proteína y verduras.', 'Break your fast with protein and vegetables.',{pt:'Quebre o jejum com proteína e verduras.'}), new Date(s0 + g * 3600000), 'ayuno', {go:'fast'}, 'AYUNO_FIN'), 'move');
       } else {
         const plan = FAST_PLANS[f.plan], last = f.history[f.history.length - 1];
         if (plan && plan.h && last && n.fastWin && !(typeof ayunoVetado === 'function' && ayunoVetado())){
@@ -510,8 +510,8 @@
       const wk = weekKey(now), days = new Set(S.sessions.filter(s => weekKey(s.start||s.end) === wk).map(s => new Date(s.start||s.end).toDateString())).size;
       const target = S.plan && S.plan.days.length ? S.plan.days.length : 1, st = streakWeeks(), falt = target - days;
       if (falt > 0 && weekKey(t.getTime()) === wk)
-        push(mk(ID.streak, days === 0 && st > 0 ? tx(`🔥 Tu racha de ${plural(st,'semana','semanas')} está en riesgo`, `🔥 Your ${plural(st,'week','weeks')} streak is at risk`,{pt:`🔥 Sua sequência de ${plural(st,'semana','semanas')} está em risco`}) : tx('Se acaba la semana', 'The week is ending'),
-          days === 0 ? tx('Entrena hoy para mantener la racha. Unos minutos ya cuentan.', 'Train today to keep your streak. A few minutes still count.') : tx(`Te ${falt === 1 ? 'falta 1 entreno' : 'faltan ' + falt + ' entrenos'} para tu objetivo semanal.`, `${plural(falt,'workout','workouts')} to go for your weekly goal.`,{pt:`${falt === 1 ? 'Falta 1 treino' : 'Faltam ' + falt + ' treinos'} para seu objetivo semanal.`}), t, 'recordatorios', {go:'train'}), 'move');
+        push(mk(ID.streak, days === 0 && st > 0 ? tx('Esta semana aún no has entrenado', 'You have not trained yet this week',{pt:'Você ainda não treinou nesta semana'}) : tx('Se acaba la semana', 'The week is ending'),
+          days === 0 ? tx('Entrena hoy para cumplir tu semana. Unos minutos ya cuentan.', 'Train today to keep your week on track. A few minutes still count.',{pt:'Treine hoje para cumprir sua semana. Alguns minutos já contam.'}) : tx(`Te ${falt === 1 ? 'falta 1 entreno' : 'faltan ' + falt + ' entrenos'} para tu objetivo semanal.`, `${plural(falt,'workout','workouts')} to go for your weekly goal.`,{pt:`${falt === 1 ? 'Falta 1 treino' : 'Faltam ' + falt + ' treinos'} para seu objetivo semanal.`}), t, 'recordatorios', {go:'train'}), 'move');
     }
     // Informe semanal (Premium)
     if (n.report && premium() && S.settings.report !== false){
@@ -519,7 +519,7 @@
       const r = weekReport(weekKey(now));
       const body = LANG() === 'pt' ? (r.n ? `Semana: ${plural(r.n,'treino','treinos')}${r.pvol ? `, ${r.vol >= r.pvol ? '+' : ''}${Math.round((r.vol - r.pvol) / r.pvol * 100)} % de volume` : ''}${r.prs ? `, ${plural(r.prs,'recorde','recordes')}` : ''}. Toque para ver.` : 'Semana nova, recomeço. Toque para ver seu relatório.') : EN_LANG() ? (r.n ? `Week: ${plural(r.n,'workout','workouts')}${r.pvol ? `, ${r.vol >= r.pvol ? '+' : ''}${Math.round((r.vol - r.pvol) / r.pvol * 100)}% volume` : ''}${r.prs ? `, ${plural(r.prs,'record','records')}` : ''}. Tap to see it.` : 'New week, fresh start. Tap to see your report.')
         : r.n ? `Semana: ${plural(r.n,'entreno','entrenos')}${r.pvol ? `, ${r.vol >= r.pvol ? '+' : ''}${Math.round((r.vol - r.pvol) / r.pvol * 100)} % de volumen` : ''}${r.prs ? `, ${plural(r.prs,'récord','récords')}` : ''}. Toca para verlo.` : 'Nueva semana, nuevo comienzo. Toca para ver tu informe.';
-      push(mk(ID.report, tx('Tu informe semanal está listo 📊', 'Your weekly report is ready 📊'), body, t, 'pandaria', {go:'report'}), 'move');
+      push(mk(ID.report, tx('Tu informe semanal está listo','Your weekly report is ready',{pt:'Seu relatório semanal está pronto'}), body, t, 'pandaria', {go:'report'}), 'move');
     }
     // Sugerencias de PandarIA (Premium)
     if (n.pandaria && premium()){
@@ -533,7 +533,7 @@
     // Copia de seguridad mensual: día 1 a las 10:00
     if (n.backup){
       const t = new Date(); t.setMonth(t.getMonth() + 1, 1); t.setHours(10, 0, 0, 0);
-      push(mk(ID.backup, tx('Guarda tu copia de seguridad 💾', 'Save your backup 💾'), tx('Un toque y tus rutinas y tu historial quedan a salvo en Drive.', 'One tap and your routines and history are safe in Drive.'), t, 'pandaria', {go:'backup'}), 'move');
+      push(mk(ID.backup, tx('Guarda tu copia de seguridad','Save your backup',{pt:'Salve seu backup'}), tx('Un toque y tus rutinas y tu historial quedan a salvo en Drive.', 'One tap and your routines and history are safe in Drive.'), t, 'pandaria', {go:'backup'}), 'move');
     }
     return list;
   }
@@ -577,7 +577,7 @@
     }
     if (a.timer && a.timer.end > now + 1500){
       const it = wkItem(a.timer.uid);
-      list.push(mk(ID.timer, tx('✅ Tiempo cumplido', '✅ Time is up'), it ? tx(`${getEx(it.exId).n}: serie completada`, `${trN(getEx(it.exId).n)}: set complete`,{pt:`${trS(getEx(it.exId).n)}: série concluída`}) : tx('Serie completada', 'Set complete'), new Date(a.timer.end), 'entreno', {go:'workout'}));
+      list.push(mk(ID.timer, tx('Tiempo cumplido','Time is up',{pt:'Tempo cumprido'}), it ? tx(`${getEx(it.exId).n}: serie completada`, `${trN(getEx(it.exId).n)}: set complete`,{pt:`${trS(getEx(it.exId).n)}: série concluída`}) : tx('Serie completada', 'Set complete'), new Date(a.timer.end), 'entreno', {go:'workout'}));
     }
     if (list.length) safe(() => LN.schedule({notifications: list}));
   }
@@ -591,7 +591,7 @@
   function onNotifAction(ev){
     const x = (ev && ev.notification && ev.notification.extra) || {}, act = ev && ev.actionId;
     setTimeout(() => { try{
-      if (act === 'w250' || act === 'w500'){ A.water(act === 'w250' ? 250 : 500); toast('💧 Agua añadida'); return; }
+      if (act === 'w250' || act === 'w500'){ A.water(act === 'w250' ? 250 : 500); toast('Agua añadida'); return; }
       if (act === 'faststart'){ const f = nut().fast; A.tab('ayuno'); // 13 dic: igual que el enlace del widget (sin cuestionario hecho o con el ayuno desaconsejado, no empieza)
         if (!f.screened) A.fastScreen(); else if (f.blocked) toast('El ayuno no es recomendable para ti sin supervisión'); else if (!f.active) A.fastStart(); return; }
       if (act === 'fastend'){ A.tab('ayuno'); if (nut().fast.active) setTimeout(() => A.fastEnd(), 350); return; } // 1.5: abre la app y pregunta
@@ -642,7 +642,7 @@
           <div class="row" style="padding:4px 4px 10px;gap:10px"><span class="grow sm">${tx('Hora','Time',{pt:'Horário'})}</span><input type="time" class="inp" style="width:148px;height:42px" value="${rem.time}" data-ch="nfRemTime"></div>
           <div class="xs mut" style="padding:0 4px">${tx('Avisar','Alert',{pt:'Avisar'})}</div>${nChips('trainLead',[0,15,30], v => +v ? tx(`${v} min antes`,`${v} min before`,{pt:`${v} min antes`}) : tx('En punto','On time',{pt:'Na hora'}))}` : '') +
         nTg('rest',tx('Fin del descanso','End of rest',{pt:'Fim do descanso'}),tx('Si sales de la app durante un descanso o una serie por tiempo','If you leave the app during a rest or a timed set',{pt:'Se você sair do app durante um descanso ou uma série por tempo'})) +
-        nTg('streak',tx('Racha en riesgo','Streak at risk',{pt:'Sequência em risco'}),tx('Si te falta entrenar al acabar la semana','If you still need to train as the week ends',{pt:'Se faltar treinar no fim da semana'})) + (n.streak ? `<div class="xs mut" style="padding:8px 4px 0">${tx('Día del aviso','Alert day',{pt:'Dia do aviso'})}</div>${nDays('streakDay')}${nTime('streakTime',tx('Hora','Time',{pt:'Horário'}))}` : ''));
+        nTg('streak',tx('Semana sin entrenar','Week without training',{pt:'Semana sem treinar'}),tx('Si te falta entrenar al acabar la semana','If you still need to train as the week ends',{pt:'Se faltar treinar no fim da semana'})) + (n.streak ? `<div class="xs mut" style="padding:8px 4px 0">${tx('Día del aviso','Alert day',{pt:'Dia do aviso'})}</div>${nDays('streakDay')}${nTime('streakTime',tx('Hora','Time',{pt:'Horário'}))}` : ''));
       b += card('drop',tx('Agua','Water',{pt:'Água'}),'water', nTg('water',tx('Recordatorios de agua','Water reminders',{pt:'Lembretes de água'}),tx('Repartidos en tu horario','Spread across your schedule',{pt:'Distribuídos no seu horário'})) + (n.water ? `<div class="xs mut" style="padding:8px 4px 0">${tx('Frecuencia','Frequency',{pt:'Frequência'})}</div>${nChips('waterEvery',[30,45,60,90,120,180], v => tx('Cada ','Every ',{pt:'A cada '}) + fmtEvery(+v))}
           ${nTime('waterFrom',tx('Desde','From',{pt:'Das'}))}${nTime('waterTo',tx('Hasta','To',{pt:'Até'}))}<div class="xs mut" style="padding:8px 4px 0">${tx('Días','Days',{pt:'Dias'})}</div>${nDays('waterDays', true)}
           ${nTg('waterSmart',tx('Agua inteligente','Smart water',{pt:'Água inteligente'}),tx('No avisa si bebiste en la última hora y te dice si vas atrasado','No alert if you drank in the last hour, and it tells you if you are behind',{pt:'Não avisa se você bebeu na última hora e diz se está atrasado'}))}${nTg('waterAfterGoal',tx('Seguir tras la meta','Keep going after the goal',{pt:'Continuar depois da meta'}),tx('Avisos más espaciados por si quieres beber de más','More spaced-out alerts in case you want to drink extra',{pt:'Avisos mais espaçados caso queira beber a mais'}))}` : ''));
@@ -681,22 +681,22 @@
     openLayer('nfNext', {list: pend.map(x => ({at: new Date(x.schedule && x.schedule.at || 0).getTime(), title: x.title, body: x.body}))});
   };
   const TESTS_ES = {
-    train: ['¡Hoy toca entrenar! 💪', 'Así se verá tu recordatorio de entreno.', 'recordatorios', 'EMPEZAR'],
-    water: ['¡Hora de hidratarse! 💧', 'Así se verá el aviso de agua. Prueba el botón +250 ml.', 'agua', 'AGUA'],
+    train: ['Hoy toca entrenar', 'Así se verá tu recordatorio de entreno.', 'recordatorios', 'EMPEZAR'],
+    water: ['Hora de hidratarte', 'Así se verá el aviso de agua. Prueba el botón +250 ml.', 'agua', 'AGUA'],
     fast:  ['12 h · Estado de ayuno', 'Así se verán las fases de tu ayuno.', 'ayuno', null],
-    all:   ['PandarIA Fit 🐼', '¡Las notificaciones funcionan! Bloquea el teléfono y espera…', 'entreno', null]
+    all:   ['PandarIA Fit', 'Las notificaciones funcionan. Bloquea el teléfono y espera…', 'entreno', null]
   };
   const TESTS_PT = {
-    train: ['Hoje é dia de treino! 💪', 'É assim que vai aparecer seu lembrete de treino.', 'recordatorios', 'EMPEZAR'],
-    water: ['Hora de se hidratar! 💧', 'É assim que vai aparecer o aviso de água. Teste o botão +250 ml.', 'agua', 'AGUA'],
+    train: ['Hoje é dia de treino', 'É assim que vai aparecer seu lembrete de treino.', 'recordatorios', 'EMPEZAR'],
+    water: ['Hora de se hidratar', 'É assim que vai aparecer o aviso de água. Teste o botão +250 ml.', 'agua', 'AGUA'],
     fast:  ['12 h · Estado de jejum', 'É assim que vão aparecer as fases do seu jejum.', 'ayuno', null],
-    all:   ['PandarIA Fit 🐼', 'As notificações estão funcionando! Bloqueie o celular e espere…', 'entreno', null]
+    all:   ['PandarIA Fit', 'As notificações estão funcionando. Bloqueie o celular e espere…', 'entreno', null]
   };
   const TESTS_EN = {
-    train: ['Time to train! 💪', 'This is how your workout reminder will look.', 'recordatorios', 'EMPEZAR'],
-    water: ['Time to hydrate! 💧', 'This is how the water reminder will look. Try the +250 ml button.', 'agua', 'AGUA'],
+    train: ['Time to train', 'This is how your workout reminder will look.', 'recordatorios', 'EMPEZAR'],
+    water: ['Time to hydrate', 'This is how the water reminder will look. Try the +250 ml button.', 'agua', 'AGUA'],
     fast:  ['12 h · Fasted state', 'This is how your fasting phases will look.', 'ayuno', null],
-    all:   ['PandarIA Fit 🐼', 'Notifications are working! Lock your phone and wait…', 'entreno', null]
+    all:   ['PandarIA Fit', 'Notifications are working. Lock your phone and wait…', 'entreno', null]
   };
   // 1.9.7: aviso inmediato (p. ej., «Ya puedes entrar en Mi PandarIA»); solo si el usuario ya dio permiso de avisos
   window.pfAvisoAhora = (title, body, go) => { if (!notifOk) return false; safe(() => LN.schedule({notifications: [mk(9100, title, body, new Date(Date.now() + 3000), 'recordatorios', {go: go || 'mp'})]})); return true; };
@@ -765,7 +765,7 @@
         intervals: tx('Intervalos', 'Intervals', {pt: 'Intervalos'}), rest: tx('Descanso', 'Rest', {pt: 'Descanso'}), next: tx('Siguiente', 'Next', {pt: 'Próximo'}),
         back: tx('Toca para volver al entreno', 'Tap to go back to your workout', {pt: 'Toque para voltar ao treino'}), done: tx('✓ Hecha', '✓ Done', {pt: '✓ Feita'}),
         restOver: tx('⏱️ Descanso terminado', '⏱️ Rest over', {pt: '⏱️ Descanso terminado'}),
-        ivDone: tx('¡Intervalos completados! 🎉', 'Intervals complete! 🎉', {pt: 'Intervalos concluídos! 🎉'}),
+        ivDone: tx('Intervalos completados', 'Intervals complete', {pt: 'Intervalos concluídos'}),
         ivDoneText: tx('Abre la app para guardarlos en tu historial', 'Open the app to save them to your history', {pt: 'Abra o app para salvá-los no seu histórico'}),
         ivSay: tx('¡Terminaste! Gran trabajo', 'You’re done! Great work', {pt: 'Terminou! Ótimo trabalho'})}};
     if (intRunning()){
@@ -783,7 +783,7 @@
           base.vivo = {seg: sup ? 0 : restFor(np.it, np.i), titulo: tr ? tx('Descanso · ', 'Rest · ', {pt: 'Descanso · '}) + cap(serieNom(tr.it, tr.i)) : tx('Descanso', 'Rest', {pt: 'Descanso'}), sig: tr ? serieTxt(tr.it, tr.i) : '', boton: !!tr && getEx(tr.it.exId).mode !== 't'}; } } } }
     if (a.timer){
       const it = wkItem(a.timer.uid), n = it ? trN(getEx(it.exId).n) : tx('Serie', 'Set');
-      base.rest = {kind:'set', end: a.timer.end, total: a.timer.total, title: tx(`Serie por tiempo · ${n}`, `Timed set · ${n}`,{pt:`Série por tempo · ${trS(n)}`}), text: trS(a.name), doneTitle: tx('✅ Tiempo cumplido', '✅ Time is up'), doneText: n, say: tx('Tiempo', 'Time')};
+      base.rest = {kind:'set', end: a.timer.end, total: a.timer.total, title: tx(`Serie por tiempo · ${n}`, `Timed set · ${n}`,{pt:`Série por tempo · ${trS(n)}`}), text: trS(a.name), doneTitle: tx('Tiempo cumplido','Time is up',{pt:'Tempo cumprido'}), doneText: n, say: tx('Tiempo', 'Time')};
     } else if (a.rest){
       const en = LANG() !== 'es'; const np = wkSiguiente(); let next = tx('la siguiente serie', 'the next set'), say = tx('Descanso terminado', 'Rest over');
       if (np){ const ex = getEx(np.it.exId), wn = np.it.sets.slice(0, np.i + 1).filter(x => x.t !== 'c').length, xn = en ? trN(ex.n) : ex.n;
@@ -879,7 +879,7 @@
     const anyR = S.routines.find(x => !x.archived);
     // 1.14 · Hoy toca y Racha son widgets gratis (antes, Premium)
     const toca = (dw, hecho) => {
-      if (hecho) return {label:tx('HOY','TODAY'), title:tx('¡Hecho por hoy! 💪','Done for today! 💪'), sub: r ? tx('Próxima: ','Next: ',{pt:'Próxima: '}) + trS(r.name) : tx('Descansa y recupera','Rest and recover'), rid:''};
+      if (hecho) return {label:tx('HOY','TODAY'), title:tx('Hecho por hoy','Done for today',{pt:'Feito por hoje'}), sub: r ? tx('Próxima: ','Next: ',{pt:'Próxima: '}) + trS(r.name) : tx('Descansa y recupera','Rest and recover'), rid:''};
       if (r && (!S.plan || S.plan.days.includes(dw))) return {label:tx('HOY TOCA','UP TODAY'), title: trS(r.name), sub: `~${routineMinutes(r)} min · ${plural(r.items.filter(i => !i.warm && !i.cool).length,tx('ejercicio','exercise'),tx('ejercicios','exercises'))}`, rid: r.id};
       if (r) return {label:tx('HOY','TODAY'), title:tx('Día de descanso','Rest day'), sub:tx('Próxima: ','Next: ',{pt:'Próxima: '}) + trS(r.name), rid:''};
       if (anyR) return {label:tx('TUS RUTINAS','YOUR ROUTINES'), title: trS(anyR.name), sub:tx('Toca para empezar','Tap to start'), rid: anyR.id};
@@ -920,7 +920,7 @@
     const L = {dec: (1.5).toLocaleString(window.NLOC ? NLOC() : 'es').charAt(1) === '.' ? '.' : ',', lockSub: tx('Toca para ver PandarIA Fit Premium', 'Tap to see PandarIA Fit Premium'), tTitle: tx('Hoy toca', 'Up today'), tStart: tx('Empezar', 'Start'),
       fActive: tx('AYUNANDO', 'FASTING'), fIdle: tx('AYUNO', 'FAST'), fNone: tx('Sin ayuno en curso', 'No fast running'), fPlan: tx('Plan {x}', '{x} plan'), fGoal: tx('meta {x} h', 'goal {x} h'),
       fStart: tx('Empezar', 'Start'), fEnd: tx('Terminar', 'End'), fFrom: tx('Desde {x}', 'From {x}'),
-      wDone: tx('¡Meta cumplida! 💧', 'Goal reached! 💧'), wLeft: tx('Faltan {x}' + uW(), '{x}' + uW() + ' to go', {pt: 'Faltam {x}' + uW()}), wDiv: aguaOz() ? '29.5735' : '1000', wU: aguaOz() ? 'oz' : 'L',
+      wDone: tx('Meta cumplida','Goal reached',{pt:'Meta cumprida'}), wLeft: tx('Faltan {x}' + uW(), '{x}' + uW() + ' to go', {pt: 'Faltam {x}' + uW()}), wDiv: aguaOz() ? '29.5735' : '1000', wU: aguaOz() ? 'oz' : 'L',
       sWeek: tx('semana', 'week'), sWeeks: tx('semanas', 'weeks'), sThis: tx('Esta semana {x} de {y}', 'This week {x} of {y}'), sLock: tx('Racha · Premium', 'Streak · Premium'),
       cTitle: tx('¿Cómo llegas hoy?', 'How are you today?'), cSub: tx('Un toque en cada fila', 'One tap per row'), cDone: tx('Listo: PandarIA lo tendrá en cuenta hoy', 'Done: PandarIA will use it today'),
       cl0: tx('Sueño', 'Sleep'), cl1: tx('Energía', 'Energy'), cl2: tx('Agujetas', 'Soreness'),
@@ -1029,7 +1029,7 @@
         else if (a.type === 'chk'){ const day = a.day || dayKey(); if (!S.checkinDia || S.checkinDia.day !== day) S.checkinDia = {day, sleep: null, energy: null, sore: null};
           if (['sleep', 'energy', 'sore'].includes(a.k)) S.checkinDia[a.k] = +a.v; }
       }catch(e){} });
-      if (ml > 0) msgs.unshift(tx(`💧 +${ml} ml desde el widget`, `💧 +${ml} ml from the widget`,{pt:`💧 +${ml} ml pelo widget`}));
+      if (ml > 0) msgs.unshift(tx(`+${ml} ml desde el widget`, `+${ml} ml from the widget`,{pt:`+${ml} ml pelo widget`}));
       if (acts.length){ save(); render.keep = true; render(); if (msgs.length) toast(msgs.join(' · ')); }
   }
   window.pfWidgetData = widgetData; window.pfWidgetApply = widgetApply;
@@ -1068,8 +1068,8 @@
         const r = (rid && findR(rid)) || (nx && nx.r) || S.routines.find(x => !x.archived);
         A.tab('rutinas'); if (r) A.startWorkout(r.id); else toast('Crea una rutina para empezar');
       } else if (path.startsWith('agua')){
-        A.irAgua(); if (path === 'agua/250'){ A.water(250); toast('💧 +' + aguaTxt(250)); }
-        else if (path === 'agua/vaso'){ const v = (typeof vasos === 'function' && vasos()[0]) || {ml: 250}; A.water(+v.ml || 250); toast('💧 +' + aguaTxt(+v.ml || 250)); }   // 1.14: atajo de voz y acceso directo, con tu vaso de siempre
+        A.irAgua(); if (path === 'agua/250'){ A.water(250); toast('+' + aguaTxt(250)); }
+        else if (path === 'agua/vaso'){ const v = (typeof vasos === 'function' && vasos()[0]) || {ml: 250}; A.water(+v.ml || 250); toast('+' + aguaTxt(+v.ml || 250)); }   // 1.14: atajo de voz y acceso directo, con tu vaso de siempre
       } else if (path.startsWith('ayuno')){
         A.tab('ayuno'); const f = nut().fast;
         if (path === 'ayuno/empezar'){ if (!f.screened) A.fastScreen(); else if (f.blocked) toast('El ayuno no es recomendable para ti sin supervisión'); else if (!f.active) A.fastStart(); }
@@ -1087,7 +1087,7 @@
   A.shareRoutine = id => {
     const r = findR(id); if (!r) return;
     const {code, skipped} = encodeRoutine(r), link = `${PAGES}r.html#${code}`;
-    const text = tx(`Prueba mi rutina «${r.name}» en PandarIA Fit 💪\n${link}\n\nSi no se abre, copia este código en Nueva rutina › Importar con código: ${code}`,`Try my routine "${trS(r.name)}" on PandarIA Fit 💪\n${link}\n\nIf it does not open, paste this code in New routine › Import with code: ${code}`,{pt:`Teste minha rotina «${trS(r.name)}» no PandarIA Fit 💪\n${link}\n\nSe não abrir, cole este código em Nova rotina › Importar com código: ${code}`});
+    const text = tx(`Prueba mi rutina «${r.name}» en PandarIA Fit\n${link}\n\nSi no se abre, copia este código en Nueva rutina › Importar con código: ${code}`,`Try my routine "${trS(r.name)}" on PandarIA Fit\n${link}\n\nIf it does not open, paste this code in New routine › Import with code: ${code}`,{pt:`Teste minha rotina «${trS(r.name)}» no PandarIA Fit\n${link}\n\nSe não abrir, cole este código em Nova rotina › Importar com código: ${code}`});
     openModal(`<div class="modal"><h3>${tx('Compartir rutina','Share routine',{pt:'Compartilhar rotina'})}</h3><p class="sm mut" style="line-height:1.45">${tx('Comparte el enlace: abre la app e importa la rutina. También vale el código, en <b>Nueva rutina › Importar con código</b>.','Share the link: it opens the app and imports the routine. The code also works, in <b>New routine › Import with code</b>.',{pt:'Compartilhe o link: ele abre o app e importa a rotina. O código também funciona, em <b>Nova rotina › Importar com código</b>.'})}</p>
       <div class="codebox" style="font-size:17px">${code}</div>${skipped ? `<p class="xs" style="color:var(--goldt)">${plural(skipped,'ejercicio propio no se incluye','ejercicios propios no se incluyen')}.</p>` : ''}
       <div class="row" style="gap:8px;margin-top:14px"><button class="btn grow" data-a="cbm" data-v="${cb(() => { try{ navigator.clipboard.writeText(text).then(() => toast('Copiado'), () => fallbackCopy(text)); }catch(e){ fallbackCopy(text); } })}">${I('copy',18)} Copiar</button>
@@ -1508,7 +1508,7 @@
     const s = HCS(), prem = isPrem();
     const tg = (k, l, d, premOnly) => { const lock = premOnly && !prem; return `<button class="srow" data-a="${lock ? 'pfPay' : 'hcTog'}" data-v="${k}"><span class="grow"><div class="b">${l}${lock ? ' 🔒' : ''}</div>${d ? `<div class="xs mut">${d}</div>` : ''}</span><span class="toggle ${s[k] && !lock ? 'on' : ''}"></span></button>`; };
     let b = `<p class="sm mut" style="margin-top:0;line-height:1.5">${tx('Conecta PandarIA Fit con Health Connect para leer tus pasos, tu peso, tu pulso (también en reposo), tu sueño, la variabilidad de tu pulso y tus entrenos de Samsung Health u otras apps, y guardar allí tus entrenos, tu peso, tus comidas y tu agua.','Connect PandarIA Fit with Health Connect to read your steps, weight, heart rate (also at rest), sleep, heart rate variability and workouts from Samsung Health or other apps, and to save your workouts, weight, meals and water there.',{pt:'Conecte o PandarIA Fit ao Health Connect para ler seus passos, seu peso, seu pulso (também em repouso), seu sono, a variabilidade do seu pulso e seus treinos do Samsung Health ou de outros apps, e salvar lá seus treinos, seu peso, suas refeições e sua água.'})}</p>`;
-    if (!s.on) b += `<div class="card" style="text-align:center"><div style="font-size:38px">❤️</div><div class="b" style="margin:6px 0 4px">Health Connect no está conectado</div><div class="xs mut" style="margin-bottom:14px">Tú eliges qué datos compartir. Puedes desconectarlo cuando quieras.</div><button class="btn pri wide" data-a="hcConnect">Conectar Health Connect</button></div>`;
+    if (!s.on) b += `<div class="card" style="text-align:center"><div style="color:var(--act)">${I('heart',34)}</div><div class="b" style="margin:6px 0 4px">Health Connect no está conectado</div><div class="xs mut" style="margin-bottom:14px">Tú eliges qué datos compartir. Puedes desconectarlo cuando quieras.</div><button class="btn pri wide" data-a="hcConnect">Conectar Health Connect</button></div>`;
     else {
       const fmtN = n => n == null ? '—' : n.toLocaleString(window.NLOC ? NLOC() : 'es');
       b += `<div class="stats"><div class="stat"><div class="v">${fmtN(HD.steps)}</div><div class="l">Pasos hoy</div></div><div class="stat"><div class="v">${fmtN(HD.steps7)}</div><div class="l">Media 7 días</div></div></div>
@@ -1593,7 +1593,7 @@
         : fila(false, tx('La app no habla con los widgets', 'The app can’t talk to the widgets', {pt: 'O app não fala com os widgets'}), err);
       let bc = ''; try{ const L = (window.pfCapLog && pfCapLog()) || [], ly = document.getElementById('layers');
         bc = `<div class="xs mut" style="margin-top:8px;line-height:1.4;word-break:break-word"><b>${tx('Pantallas', 'Screens', {pt: 'Telas'})}:</b> ${esc(LAYERS.map(l => l.t).join(' › ') || '—')} (${ly ? ly.children.length : 0}) · h${history.length}<br>` +
-          L.slice(-8).map(x => `${new Date(x.at).toTimeString().slice(0, 8)} ${esc(x.t)} n${x.n}${x.h ? ' 💤' : ''} ${esc(x.de)}`).join('<br>') + '</div>'; }catch(e){}
+          L.slice(-8).map(x => `${new Date(x.at).toTimeString().slice(0, 8)} ${esc(x.t)} n${x.n}${x.h ? ' (2.º plano)' : ''} ${esc(x.de)}`).join('<br>') + '</div>'; }catch(e){}
       const bw = w && w.soportado ? fila(!!w.emparejado && !!w.instalada, 'Apple Watch', (w.emparejado ? tx('emparejado', 'paired', {pt: 'pareado'}) : tx('sin emparejar', 'not paired', {pt: 'não pareado'})) + ' · ' + (w.instalada ? tx('app instalada', 'app installed', {pt: 'app instalado'}) : tx('sin la app', 'app not installed', {pt: 'sem o app'})) + ' · ' + (w.alcanzable ? tx('al alcance', 'reachable', {pt: 'ao alcance'}) : tx('fuera de alcance', 'not reachable', {pt: 'fora de alcance'}))) : '';
       openModal(`<div class="modal"><h3>${tx('Widgets y actividades en vivo', 'Widgets and Live Activities', {pt: 'Widgets e Atividades ao Vivo'})}</h3><p class="xs mut" style="line-height:1.45">${tx('Si algo sale con ❌, haz una captura y envíala con «Contacta al creador».', 'If anything shows ❌, take a screenshot and send it with “Contact the creator”.', {pt: 'Se algo aparecer com ❌, faça uma captura e envie em “Fale com o criador”.'})}</p>${b}${bw}${bc}<button class="btn pri wide" style="margin-top:12px" data-a="closeModal">OK</button></div>`, {center: true});
     };
