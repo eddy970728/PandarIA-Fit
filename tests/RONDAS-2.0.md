@@ -339,3 +339,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - SIN ERRORES REALES. Datos desordenados de agua (texto, negativos, 1e12, null, NaN, claves basura, mascota inexistente, `pio` nulo) pasados por `sanearDatos`: Agua, Mi PandarIA, Historial, Nutrición y Rutinas y la ventana de mascotas sin excepciones ni NaN en es/en/pt gratis y Premium. Falso positivo de mi prueba (corregido): la cuadrícula de mascotas tiene 3 `.mascgrid` (uno por grupo).
 - Siguiente ronda: Ayuno.
 - Lanzada la tanda bloque 39, semilla 56, 730 días (23 dic, tras la ronda 46).
+
+## Ronda 47 · 23 dic 2026 · Ayuno (lo que recibe el reloj)
+- Cola de GitHub: la tanda 51417263296 (bloque 39) sigue en cola; no se lanza otra. Android 2.0 compiló a las 19:06 UTC (hace menos de 6 h); TestFlight volvió a fallar con «The job was not acquired by Runner» (runner de GitHub, no es de la app). No se sube nada en esta ejecución.
+- Ayuno ya tenía 5 pruebas (flujo, datos, año de ayunos…); se probó lo que faltaba: el resumen que el iPhone manda al reloj y a la complicación.
+- Prueba nueva `tests/ayuno-reloj-24.mjs` (63 comprobaciones, es/en/pt; enganchada en `pruebas.mjs`): ayuno libre (meta null y 0) y con plan (16:8, 14:10, 18:6): `resumen.ayunoHoras`, `ayuno.metaH` e inicio coinciden.
+- ERROR REAL (arreglado, 2.0; no es de la batería 3), reproducido a mano antes de corregir: con un ayuno libre (sin meta) `watch.js` mandaba `ayunoHoras = goalH || 16` y el reloj podía mostrar «/ 16 h» y una barra con meta inventada, mientras el apartado Ayuno y el widget decían «sin meta». Ahora manda 0. Sin el arreglo la prueba da 6 fallos. Está igual en la 1.15 (cosmético; sin parche).
+- Siguiente ronda: Historial (con datos de ayuno, agua y entrenos mezclados) y después Ajustes, copia y nube.

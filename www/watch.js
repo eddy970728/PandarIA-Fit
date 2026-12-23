@@ -51,7 +51,7 @@
     // auditoría 1.13: en modo hábitos (sin calorías ni números) el reloj no recibe calorías en el resumen
     try{ if (!(typeof habitos === 'function' && habitos())){ o.kcalHoy = Math.round(dayTotals(dayKey()).k); const c = calcNutrition(); if (prem() && c && c.kcal) o.kcalQuedan = Math.round(c.kcal - o.kcalHoy); } }catch(e){}
     try{ o.agua = Math.round(waterToday() / 250); o.aguaObjetivo = Math.max(1, Math.round(waterGoal() / 250)); }catch(e){}
-    try{ const f = nut().fast; if (f && f.active && f.active.start){ o.ayunoInicio = f.active.start / 1000; o.ayunoHoras = f.active.goalH || 16; } }catch(e){}
+    try{ const f = nut().fast; if (f && f.active && f.active.start){ o.ayunoInicio = f.active.start / 1000; o.ayunoHoras = +f.active.goalH || 0; } }catch(e){}
     try{ const m = mpCalc(), d = m.dias[dayKey()]; o.puntos = d ? Math.round(d.total || 0) : 0; o.racha = m.racha || 0; }catch(e){}
     return o;
   }
