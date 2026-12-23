@@ -6,6 +6,10 @@ export const HTML_DE = () => fs.readFileSync(new URL('../www/index.html', import
 let HTML = HTML_DE();
 export const KEY = 'pandaria-fit-v1';
 export const espera = ms => new Promise(r => setTimeout(r, ms));
+// espera a que IndexedDB confirme todas las fotos (en una máquina lenta tarda más de unos cientos de ms)
+export async function fotosConfirmadas(a, n, max = 60000) { const t0 = Date.now(); let k = 0;
+  while (Date.now() - t0 < max) { k = a.ev('S.measures.filter(m=>m.foto&&FOTOS_OK.has(fotoKey(m))).length'); if (k >= n) return k; await espera(100); }
+  return k; }
 // ---------- almacén en memoria (como los archivos del teléfono) que puede fallar, llenarse o «morir» ----------
 export function fondo(F = new Map()) {
   const st = { escr: 0, lect: 0, muerta: false, cortarEn: 0, fallar: null, leerMal: null, lleno: false };
@@ -88,7 +92,7 @@ export function anotarIntentos(a) { a.ev(`window.__intentos=[]; { const _t=almTe
   return set => { const L = a.ev('window.__intentos.splice(0)'); for (const j of L) set.add(JSON.stringify(orden(sinVisto(JSON.parse(j))))); return set; }; }
 // la app «de antes» (sin archivos) con N años de uso y sus fotos ya guardadas en IndexedDB: devuelve su localStorage y su IndexedDB
 export async function prepara(anios, fotos, antesDeCerrar) { const IDB = new Map(); const a = await abrir({ B: null, sinArchivos: true, idb: IDB });
-  generar(a, anios, fotos); await espera(200); await a.ev('fotosListo()'); await espera(100); a.ev('save(true)'); if (antesDeCerrar) antesDeCerrar(a);
+  generar(a, anios, fotos); await espera(200); await a.ev('fotosListo()'); await fotosConfirmadas(a, fotos); a.ev('save(true)'); if (antesDeCerrar) antesDeCerrar(a);
   const ls = lsDe(a); a.cerrar(); return { ls, IDB }; }
 // cambios al azar como los de un usuario (añadir, editar, borrar; fotos nuevas y quitadas)
 export function cambio(a, i) {
