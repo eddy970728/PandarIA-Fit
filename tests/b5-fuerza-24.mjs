@@ -152,6 +152,22 @@ const abre = async (a, js) => { a.ev(js); await espera(40); };
   a.cerrar();
 }
 
+// =============== 4b · la prueba gratis cuando ya aprendió 5 cosas ===============
+{
+  const a = await abrir({ B: null, sinArchivos: true }); prem(a, false); await espera(300);
+  datos(a, 12, 3); a.ev('cuadAprender()');
+  const n = a.ev('cuadLista().length');
+  a.ev("window.pfPlanes=()=>({mensual:{plan:'mensual',trial:true},trimestral:{plan:'trimestral',trial:true}}); localStorage.removeItem(PRUEBA_K)");
+  ok(`con ${n} cosas aprendidas y la prueba en la tienda: la tarjeta en Mi PandarIA`, n >= 5 && /Probar gratis/.test(a.ev('pruebaOfertaHtml()')) && /PandarIA ya aprendió \d+ cosas de ti/.test(a.ev('pruebaOfertaHtml()')));
+  a.ev('A.pruebaNo()'); ok('al cerrarla no vuelve (una vez por teléfono)', a.ev('pruebaOfertaHtml()') === '');
+  a.ev("localStorage.setItem(PRUEBA_K,JSON.stringify({t:Date.now()-8*864e5}))"); ok('a los 7 días deja de salir', a.ev('pruebaOfertaHtml()') === '');
+  a.ev("localStorage.removeItem(PRUEBA_K); window.pfPlanes=()=>({mensual:{plan:'mensual',trial:false}})"); ok('si la tienda no le da la prueba, no sale', a.ev('pruebaOfertaHtml()') === '');
+  a.ev("window.pfPlanes=()=>({mensual:{plan:'mensual',trial:true}})"); prem(a, true); ok('con Premium, no sale', a.ev('pruebaOfertaHtml()') === '');
+  prem(a, false); a.ev("S.cuaderno.items={}; cuadSellar(S.cuaderno)"); ok('con menos de 5 cosas, no sale', a.ev('pruebaOfertaHtml()') === '');
+  ok('sin errores', !a.errores.length, a.errores.join(' | '));
+  a.cerrar();
+}
+
 // =============== 5 · inglés y portugués ===============
 for (const L of ['en', 'pt']) {
   const a = await abrir({ B: null, sinArchivos: true }); prem(a, true); await espera(300); a.ev(`S.settings.lang='${L}'; LAYERS.length=0; renderLayers()`);
