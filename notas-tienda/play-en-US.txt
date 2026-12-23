@@ -1,4 +1,3 @@
-• Your data, better protected: the app keeps a full backup so everything moves safely to the next big update.
-• Undo no longer removes what you saved afterwards.
-• Fixes for workouts, routines, fasting, water and widgets, plus better translations.
-Season 0 of Mi PandarIA ends on 31 January: play it, earn the Pioneer badge and log everything until then, as it counts for what’s coming. Version 2.0 is coming soon, with a few surprises.
+• Your data, better protected: if your phone clears the app’s data, PandarIA restores it from its backup when it opens, without losing anything.
+• The Premium free trial now lasts 7 days.
+Season 0 of Mi PandarIA ends on 31 January: log everything until then, as it counts for what’s coming. Version 2.0 is coming soon, with a few surprises.

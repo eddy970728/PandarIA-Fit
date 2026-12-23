@@ -1,4 +1,3 @@
-• Tus datos, más protegidos: la app guarda una copia completa para que todo pase intacto a la próxima gran actualización.
-• «Deshacer» ya no borra lo que guardaste después.
-• Arreglos en entrenos, rutinas, ayuno, agua, widgets y Apple Watch, y mejores traducciones.
-La Temporada 0 de Mi PandarIA termina el 31 de enero: júgala, llévate la insignia de Pionero y registra todo hasta entonces, que cuenta para lo que viene. Muy pronto llega la 2.0, con algunas sorpresas.
+• Tus datos, más protegidos: si el teléfono borra los datos de la app, PandarIA los recupera de su copia al abrirse, sin perder nada.
+• La prueba gratis de Premium dura ahora 7 días.
+La Temporada 0 de Mi PandarIA termina el 31 de enero: registra todo hasta entonces, que cuenta para lo que viene. Muy pronto llega la 2.0, con algunas sorpresas.

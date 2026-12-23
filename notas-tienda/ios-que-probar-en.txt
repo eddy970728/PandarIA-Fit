@@ -1,8 +1,5 @@
-What to test in 1.15.1
-1. Install 1.15.1 over 1.15 from the App Store (not over the 2.0 beta). Check that your workouts, routines, diary, water, fasts, measurements and photos are all still there.
-2. Delete a workout and a measurement, add something new and tap Undo: the new item must still be there.
-3. Check that the widgets change day without opening the app.
-4. On the watch, finish a workout, choose the effort with the Digital Crown and save or discard it from the watch.
-5. Run some intervals with the iPhone minimised: the watch must keep moving through the phases.
-6. In Settings › My account you should see “Backup for the next big update” saved today.
+What to test in 1.15.2
+1. Install 1.15.2 over 1.15.1 from the App Store. Check that your workouts, routines, diary, water, fasts, measurements and photos are all still there.
+2. With an account without Premium, the Premium screen says “7 free days”.
+3. On the watch, without Premium, the notice says “Try it free for 7 days on your iPhone”.
 If something fails, take a screenshot and send it with “Contact the creator”.

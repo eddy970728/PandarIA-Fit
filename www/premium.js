@@ -43,7 +43,7 @@
     try{
       const r = await npCall(() => NP.getPurchases({productType:'subs'}));
       const p = (r.purchases || []).find(x => IOS ? iosActiva(x) : (x.productIdentifier === SUB_ID && String(x.purchaseState) === '1'));
-      // 1.13: ¿ya tuvo una suscripción o una prueba alguna vez? (en iPhone llegan también las caducadas) → sin «3 días gratis»
+      // 1.13: ¿ya tuvo una suscripción o una prueba alguna vez? (en iPhone llegan también las caducadas) → sin los días gratis
       if (p || (r.purchases || []).some(x => IOS ? Object.values(IOS_IDS).includes(x.productIdentifier) : x.productIdentifier === SUB_ID)) huboSubMarcar();
       const was = subOk();
       SUB = {active: !!p, at: Date.now()}; saveSub();
@@ -220,10 +220,10 @@
       else {
         const m = PRODS.mensual, q = PRODS.trimestral;
         const ahorro = m && q && m.price > 0 ? Math.round((1 - q.price / (m.price * 3)) * 100) : 0;
-        if (q) b += `<button class="btn pri wide" style="height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center" data-a="pfBuy" data-v="trimestral"${BUSY ? ' disabled' : ''}>${tx('Trimestral','Quarterly')} · ${q.trial ? tx('3 días gratis, luego ','3 free days, then ') : ''}${esc(q.priceString)} ${tx('cada 3 meses','every 3 months')}${ahorro > 0 ? ` · ${tx('ahorras','save')} ${ahorro} %` : ''}</button>`;
-        if (m) b += `<button class="btn wide" style="margin-top:8px;height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center" data-a="pfBuy" data-v="mensual"${BUSY ? ' disabled' : ''}>${tx('Mensual','Monthly')} · ${m.trial ? tx('3 días gratis, luego ','3 free days, then ') : ''}${esc(m.priceString)} ${tx('al mes','a month')}</button>`;
-        // Los dos planes tienen 3 días gratis. Google Play solo ofrece la prueba a quien nunca tuvo una suscripción ni una prueba de esta app (así se configuró en Play Console).
-        if ((m && m.trial) || (q && q.trial)) b += `<div class="sm" style="text-align:center;margin-top:10px;color:var(--okt);line-height:1.45"><b>${tx('3 días gratis si es tu primera suscripción.','3 free days if this is your first subscription.')}</b> ${tx('Si cancelas antes de que terminen, no se te cobra.','Cancel before they end and you are not charged.')}</div>`;
+        if (q) b += `<button class="btn pri wide" style="height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center" data-a="pfBuy" data-v="trimestral"${BUSY ? ' disabled' : ''}>${tx('Trimestral','Quarterly')} · ${q.trial ? tx('7 días gratis, luego ','7 free days, then ') : ''}${esc(q.priceString)} ${tx('cada 3 meses','every 3 months')}${ahorro > 0 ? ` · ${tx('ahorras','save')} ${ahorro} %` : ''}</button>`;
+        if (m) b += `<button class="btn wide" style="margin-top:8px;height:auto;min-height:48px;padding:10px 14px;line-height:1.3;text-align:center" data-a="pfBuy" data-v="mensual"${BUSY ? ' disabled' : ''}>${tx('Mensual','Monthly')} · ${m.trial ? tx('7 días gratis, luego ','7 free days, then ') : ''}${esc(m.priceString)} ${tx('al mes','a month')}</button>`;
+        // Los dos planes tienen 7 días gratis (1.15.2; antes 3). Google Play solo ofrece la prueba a quien nunca tuvo una suscripción ni una prueba de esta app (así se configuró en Play Console).
+        if ((m && m.trial) || (q && q.trial)) b += `<div class="sm" style="text-align:center;margin-top:10px;color:var(--okt);line-height:1.45"><b>${tx('7 días gratis si es tu primera suscripción.','7 free days if this is your first subscription.')}</b> ${tx('Si cancelas antes de que terminen, no se te cobra.','Cancel before they end and you are not charged.')}</div>`;
         b += `<div class="xs mut" style="text-align:center;margin-top:10px;line-height:1.45">${tx('Se renueva sola hasta que la canceles en Google Play. Puedes cancelar cuando quieras y sigues con Premium hasta el final del período pagado.','It renews automatically until you cancel it in Google Play. You can cancel any time and keep Premium until the end of the paid period.',{pt:'Renova sozinha até você cancelar no Google Play. Você pode cancelar quando quiser e continua com Premium até o fim do período pago.'})}</div>${window.pfLegal ? pfLegal() : ''}`;
       }
       if (NP) b += `<button class="btn ghost wide sm" style="margin-top:8px" data-a="pfRestore">${tx('Restaurar compras','Restore purchases')}</button>`;

@@ -74,6 +74,15 @@
 
   /* ---------- 1. Datos a prueba de borrados ---------- */
   // Si el WebView perdió sus datos pero existe la copia nativa, la recupera y recarga.
+  // 1.15.2 (auditoría del 23 dic): al recargar, el WebView avisa «pagehide» y la app, abierta vacía con la bienvenida, guardaba su
+  // estado vacío encima de lo recuperado (tras la recarga abría vacía y, al día siguiente, la copia interna también se perdía). Con
+  // PF_RECARGANDO la app no guarda nada hasta que la recarga termina; se marca ANTES de escribir lo recuperado.
+  function recuperado(txt){
+    window.PF_RECARGANDO = true;
+    try{ localStorage.setItem(KEY, txt); }catch(e){ window.PF_RECARGANDO = false; throw e; }   // si no cabe, se prueba la copia siguiente y la app guarda como siempre
+    try{ sessionStorage.setItem('pf-restored', '1'); }catch(e){}
+    location.reload(); return true;
+  }
   async function restoreIfNeeded(){
     // 1.13 (auditoría): también si los datos están dañados (no se pueden leer), no solo si faltan; el texto dañado queda en «-rescate»
     let danado = false; const cur = localStorage.getItem(KEY);
@@ -83,12 +92,7 @@
       try{
         const r = await FS.readFile({path, directory:'DATA', encoding:'utf8'});
         const d = JSON.parse(r.data);
-        if (d && Array.isArray(d.routines) && Array.isArray(d.sessions)){
-          localStorage.setItem(KEY, r.data);
-          sessionStorage.setItem('pf-restored','1');
-          location.reload();
-          return true;
-        }
+        if (d && Array.isArray(d.routines) && Array.isArray(d.sessions)) return recuperado(r.data);
       }catch(e){}
     }
     return false;

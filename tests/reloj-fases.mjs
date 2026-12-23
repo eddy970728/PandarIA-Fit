@@ -119,7 +119,10 @@ for (const [plat, lang] of [['android', 'es'], ['android', 'en'], ['android', 'p
   // 1.14: la primera tarjeta es la 1.14 (widgets y actividades en vivo); la 1.13.2 pasa a segunda y todo lo demás baja uno
   // 1.15: la primera tarjeta es la 1.15 (pesos, reloj y ayuno); el reloj solo sale en iPhone. Todo lo demás baja uno
   // 1.15.1: la primera tarjeta es la 1.15.1 (datos listos para la 2.0, deshacer, widgets; el reloj solo en iPhone) y la 1.15 pasa a segunda
-  const cardsA = [...w.document.querySelectorAll('#layers .layer:last-child .card')], k151 = cardsA[0] ? cardsA[0].textContent : '';
+  // 1.15.2: la primera tarjeta es la 1.15.2 (datos más protegidos y 7 días gratis, en los dos sistemas) y la 1.15.1 pasa a segunda
+  const cardsZ = [...w.document.querySelectorAll('#layers .layer:last-child .card')], k152 = cardsZ[0] ? cardsZ[0].textContent : '';
+  t(/v1\.15\.2/.test(k152) && {es: /Tus datos, más protegidos/, en: /Your data, better protected/, pt: /Seus dados, mais protegidos/}[lang].test(k152) && {es: /7 días/, en: /7 days/, pt: /7 dias/}[lang].test(k152), `${plat} ${lang}: la 1.15.2 va primero y traducida`);
+  const cardsA = cardsZ.slice(1), k151 = cardsA[0] ? cardsA[0].textContent : '';
   t(/v1\.15\.1/.test(k151) && {es: /Tus datos, listos para lo que viene/, en: /Your data, ready for what’s coming/, pt: /Seus dados, prontos para o que vem aí/}[lang].test(k151) && {es: /Temporada 0/, en: /Season 0/, pt: /Temporada 0/}[lang].test(k151) && (plat === 'ios' ? /reloj|watch|relógio/i.test(k151) : !/reloj|watch|relógio/i.test(k151)), `${plat} ${lang}: la 1.15.1 va primero, traducida («${k151.slice(0, 100)}»)`);
   const cardsT = cardsA.slice(1), k15 = cardsT[0] ? cardsT[0].textContent : '';
   t(/v1\.15/.test(k15) && {es: /Más fiable y más rápido/, en: /More reliable and faster/, pt: /Mais confiável e mais rápido/}[lang].test(k15) && (plat === 'ios' ? /reloj|watch|relógio/i.test(k15) : !/reloj|watch|relógio/i.test(k15)), `${plat} ${lang}: la 1.15 va primero, traducida, y el reloj solo sale en iPhone («${k15.slice(0, 100)}»)`);

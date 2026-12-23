@@ -109,7 +109,7 @@ const limpiar = w => w.eval(`MODALS.length=0; renderModals();`);
 
 // 6) Versión e historial de cambios
 { const {w} = await app();
-  ok('Versión 1.15.1 (la 1.13.2 queda en el historial)', w.eval('verTxt()') === '1.15.1');
+  ok('Versión 1.15.2 (la 1.13.2 queda en el historial)', w.eval('verTxt()') === '1.15.2');
   const c = JSON.parse(w.eval(`JSON.stringify(CHANGELOG.find(x => x.v === '1.13.2'))`));
   ok('Historial: la 1.13.2 sigue ahí y no nombra plataformas (sale en iPhone y en Android)', c.v === '1.13.2' && c.items.length === 5 && !w.eval(`OTRA_PLAT`).test(c.t + c.items.join(' ')), JSON.stringify(c).slice(0, 200)); }
 

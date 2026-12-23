@@ -1,8 +1,5 @@
-O que testar na 1.15.1
-1. Instale a 1.15.1 por cima da 1.15 da App Store (não por cima do beta da 2.0). Confira se seus treinos, rotinas, diário, água, jejuns, medidas e fotos continuam lá.
-2. Apague um treino e uma medida, adicione algo novo e toque em «Desfazer»: o novo tem que continuar lá.
-3. Veja se os widgets mudam de dia sem abrir o app.
-4. No relógio, termine um treino, escolha o esforço com a coroa e salve ou descarte pelo relógio.
-5. Faça uns intervalos com o iPhone minimizado: o relógio tem que continuar passando de fase.
-6. Em Ajustes › Minha conta deve aparecer «Cópia para a próxima grande atualização» salva hoje.
+O que testar na 1.15.2
+1. Instale a 1.15.2 por cima da 1.15.1 da App Store. Confira se seus treinos, rotinas, diário, água, jejuns, medidas e fotos continuam lá.
+2. Com uma conta sem Premium, a tela Premium diz «7 dias grátis».
+3. No relógio, sem Premium, o aviso diz «Experimente 7 dias grátis no iPhone».
 Se algo falhar, faça uma captura e envie com «Fale com o criador».
