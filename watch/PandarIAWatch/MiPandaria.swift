@@ -118,11 +118,11 @@ struct MiPandariaView: View {
                 }
                 .frame(width: 70, height: 70)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L("RANGO \(r.r + 1) DE 7", "RANK \(r.r + 1) OF 7", "NÍVEL \(r.r + 1) DE 7")).font(.system(size: 9, weight: .bold)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
                     HStack(spacing: 4) {
-                        Text(r.txt).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
-                        Escudo(color: c, nivel: nil, ancho: 16)
+                        Escudo(color: c, nivel: nil, ancho: 13)
+                        Text(L("RANGO \(r.r + 1) DE 7", "RANK \(r.r + 1) OF 7", "NÍVEL \(r.r + 1) DE 7")).font(.system(size: 9, weight: .bold)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
                     }
+                    Text(r.txt).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.55)
                     GeometryReader { g in
                         ZStack(alignment: .leading) {
                             Capsule().fill(Color.pfTarjeta2)

@@ -22,6 +22,7 @@ import WidgetKit
         }
         for lang in ["es", "en", "pt"] {
             var d = PFWidgetDatos.ejemplo; d.lang = lang
+            d.mp?.nombre = "Explorador"; d.mp?.rango = "Explorador III"; d.mp?.nivel = "III"; d.mp?.sig = "Explorador IV"; d.mp?.color = "#b7834f"   // el nombre más largo
             var lleno = d; lleno.water?.ml = 2400
             var vaso = d; vaso.masc?.id = "bao-fuerza"; vaso.water?.ml = 700
             var sin = d; sin.receta = nil

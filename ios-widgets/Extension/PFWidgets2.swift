@@ -55,11 +55,13 @@ struct VistaMiPandaria: View {
         }
     }
     /// 2.0 · «RANGO 3 DE 7» y el rango con su escudo al lado (el anillo lleva los puntos de hoy)
-    func rangoTxt(_ tam: CGFloat) -> some View {
+    /// «doble»: en huecos estrechos el nombre y el nivel van en dos líneas (Explorador / III) para que nunca se corten
+    func rangoTxt(_ tam: CGFloat, doble: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             if let r = m.r { Text(d.t("RANGO \(Int(r)) DE 7", "RANK \(Int(r)) OF 7", "NÍVEL \(Int(r)) DE 7")).font(.system(size: 9.5, weight: .bold)).tracking(0.6).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7) }
+            if doble { Text(m.nombre ?? m.rango ?? "").font(.system(size: tam, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.5) }
             HStack(spacing: 5) {
-                Text(m.rango ?? "").font(.system(size: tam, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.6)
+                Text(doble ? (m.nombre == nil ? "" : m.nivel ?? "") : m.rango ?? "").font(.system(size: tam, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.6)
                 PFEscudo(texto: "", color: col, ancho: tam * 0.95)
             }
         }
@@ -67,7 +69,7 @@ struct VistaMiPandaria: View {
     var pequenoGratis: some View {
         VStack(alignment: .leading, spacing: 4) {
             PFEtiqueta(texto: "Mi PandarIA", icono: "shield.fill", color: pfNaranjaT)
-            HStack(spacing: 8) { PFAnilloPuntos(m: m, d: d, tam: 62); rangoTxt(15) }.padding(.top, 5)
+            HStack(spacing: 8) { PFAnilloPuntos(m: m, d: d, tam: 62); rangoTxt(15, doble: true) }.padding(.top, 5)
             Spacer(minLength: 0)
             barraNivel
         }
@@ -104,7 +106,7 @@ struct VistaMiPandaria: View {
     var pequenoPro: some View {
         VStack(alignment: .leading, spacing: 4) {
             PFEtiqueta(texto: d.t("Mi liga", "My league", "Minha liga"), icono: "shield.fill", color: pfDorado)
-            HStack(spacing: 8) { PFAnilloPuntos(m: m, d: d, tam: 58); rangoTxt(14) }.padding(.top, 4)
+            HStack(spacing: 8) { PFAnilloPuntos(m: m, d: d, tam: 58); rangoTxt(14, doble: true) }.padding(.top, 4)
             Spacer(minLength: 0)
             if let p = m.liga?.pct, p >= 100 {
                 Text(d.t("Más del doble de tu media", "More than double your average", "Mais do dobro da média")).font(.system(size: 11.5, weight: .bold)).foregroundStyle(pfVerde).lineLimit(1).minimumScaleFactor(0.7)
@@ -123,7 +125,7 @@ struct VistaMiPandaria: View {
                 HStack(spacing: 10) {
                     PFAnilloPuntos(m: m, d: d, tam: 66)
                     VStack(alignment: .leading, spacing: 2) {
-                        rangoTxt(15)
+                        rangoTxt(14, doble: true)
                         if let l = ligaTxt { Text(l).font(.system(size: 10.5)).foregroundStyle(pfVerde).lineLimit(2).minimumScaleFactor(0.7) }
                     }
                 }
