@@ -716,7 +716,8 @@
     const a = document.activeElement; return !!(a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)); }
   function sugQuitar(){ const e = SUG.el; if (!e) return; SUG.el = null; e.classList.add('fuera'); setTimeout(() => e.remove(), 300); }
   function sugToca(){ // ¿falta la de esta franja?
-    if (window.PF_WEB || SUG.alta || isPremium() || sugMenor()) return ''; const f = sugFranja(); if (!f) return '';
+    if (window.PF_WEB || SUG.alta || isPremium() || sugMenor()) return ''; const vu = ((S.settings || {}).valora || {}).ult; if (vu && Date.now() - vu >= 0 && Date.now() - vu < 600000) return '';   // no justo después de pedir la valoración
+    const f = sugFranja(); if (!f) return '';
     const g = sugLee(SUGK), hoy = dayKey(); if (g.d === hoy && ((g.f || []).includes(f) || (g.f || []).length >= 2)) return '';
     const dt = Date.now() - (g.t || 0); return g.t && dt >= 0 && dt < 4 * 3600000 ? '' : f; }
   function sugMostrar(f){

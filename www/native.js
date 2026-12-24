@@ -1658,22 +1658,43 @@
     if (window.PF_PREMIG){ const p = window.PF_PREMIG, path = 'pandaria-antes-v' + p.from + '.json';
       FS.stat({path, directory:'DATA'}).catch(() => FS.writeFile({path, directory:'DATA', encoding:'utf8', data:p.raw})).catch(()=>{}); }
   }
-  /* 1.13 · Pedir la valoración en la tienda en un buen momento (iPhone y Android, ventana oficial de Apple y de Google).
-     Solo tras un récord nuevo o una racha redonda, con al menos 8 entrenos y 14 días de uso, nunca si el entreno dolió o fue
-     muy duro, como mucho una vez cada 120 días y 3 al año. No se ofrece nada a cambio (normas de Apple y Google). */
+  /* 1.13 · Pedir la valoración en la tienda en un buen momento (iPhone y Android, ventana oficial de Apple y de Google, con estrellas y comentario).
+     2.0 (Eddy, 24 dic, 15:00) · Más buenos momentos: tras un récord o una racha redonda, el entreno número 5, la primera semana completa
+     de agua o de comidas y un ayuno normal terminado (12 a 18 h, desde el tercero). Con 7 días de uso o más, 60 días entre una y otra y
+     como mucho 3 al año (tope de Apple). Nunca si el entreno dolió o fue muy duro, si el ayuno sentó mal o con peso bajo, ni encima de
+     nada. No se pregunta antes «¿te gusta?» ni se ofrece nada a cambio (normas de Apple y Google). */
+  const valV = () => S.settings.valora = S.settings.valora || {};
+  const valLibre = (ahora = Date.now()) => { const v = valV();
+    return !(v.ult && ahora - v.ult < 60 * 864e5) && (v.veces || []).filter(t => ahora - t < 365 * 864e5).length < 3; };
+  // desde cuándo usa la app: su primer entreno, comida, agua o ayuno
+  const valDesde = (ahora = Date.now()) => { let m = S.sessions.reduce((a, x) => Math.min(a, x.start || ahora), ahora); const n = S.nutri || {};
+    for (const o of [n.diario, n.water]) for (const k in (o || {})){ const t = Date.parse(k + 'T12:00:00'); if (t > 0 && t < m && (o[k].length || o[k] > 0)) m = t; }
+    const f = ((n.fast || {}).history || [])[0]; return f && f.start > 0 ? Math.min(m, f.start) : m; };
   window.PF_valoracionToca = (ses, ahora = Date.now()) => {
-    if (!ses || !S || !S.sessions) return false;
-    const v = S.settings.valora = S.settings.valora || {};
-    const n = S.sessions.length, primera = S.sessions.reduce((m, x) => Math.min(m, x.start || ahora), ahora);
-    if (n < 8 || ahora - primera < 14 * 864e5) return false;
-    if (v.ult && ahora - v.ult < 120 * 864e5) return false;
-    if ((v.veces || []).filter(t => ahora - t < 365 * 864e5).length >= 3) return false;
+    if (!ses || !S || !S.sessions || !valLibre(ahora)) return false;
+    const v = valV(), n = S.sessions.length; if (n < 5 || ahora - valDesde(ahora) < 7 * 864e5) return false;
     if ((ses.intensity || 0) >= 9 || ses.pain || ses.dolor || (ses.checkin && ses.checkin.dolor)) return false;
-    const record = (ses.prs || []).length > 0;
     let racha = 0; try{ racha = mpCalc().racha || 0; }catch(e){}
-    const redonda = [7, 14, 30, 60, 100].includes(racha) && v.racha !== racha;
-    return record || redonda ? (redonda ? 'racha' : 'record') : false;
+    if ([7, 14, 30, 60, 100].includes(racha) && v.racha !== racha) return 'racha';
+    if (n >= 8 && (ses.prs || []).length > 0) return 'record';
+    return n === 5 && !v.quinto ? 'quinto' : false;
   };
+  let valMal = 0; { const _fu = A.fastUnwell; if (_fu) A.fastUnwell = function(){ valMal = Date.now(); return _fu.apply(this, arguments); }; }   // tocó «Me siento mal»: ese día no se pide
+  // los momentos que no son un entreno: se miran con la app tranquila
+  window.PF_valoracionHabito = (ahora = Date.now()) => { try{
+    if (!S || !S.settings || !S.settings.onboarded || !S.nutri || !valLibre(ahora) || ahora - valDesde(ahora) < 6 * 864e5) return false; const v = valV();
+    const dias = Array.from({length: 7}, (_, i) => { const d = new Date(ahora); d.setDate(d.getDate() - i); return dayKey(d.getTime()); });
+    if (!v.agua && dias.every(k => waterToday(k) >= waterGoal())) return 'agua';
+    if (!v.comida && dias.every(k => ((S.nutri.diario || {})[k] || []).length >= 2)) return 'comida';
+    const H = (S.nutri.fast || {}).history || [], x = H[H.length - 1];
+    if (!v.ayuno && x && x.ok && x.goalH >= 12 && x.goalH <= 18 && ahora - x.end < 20 * 6e4 && ahora - x.end > 6e4 && H.filter(y => y.ok && y.goalH).length >= 3
+      && !(x.s && (x.s.a === 1 || x.s.e === 1)) && !(ahora - valMal < 864e5) && !(typeof riesgoPeso === 'function' && riesgoPeso())) return 'ayuno';
+    return false; }catch(e){ return false; } };
+  const valPide = por => { const R = P('InAppReview'); if (!R || !R.requestReview) return false; const v = valV();
+    if (por === 'racha'){ try{ v.racha = mpCalc().racha; }catch(e){} } else if (por !== 'record') v[por] = 1;
+    v.ult = Date.now(); v.veces = (v.veces || []).concat(v.ult).slice(-5); save(); R.requestReview().catch(() => {}); return true; };
+  const valQuieta = () => !document.hidden && !MODALS.length && !LAYERS.length && !S.active && !(typeof INT !== 'undefined' && INT) && !(typeof GUI !== 'undefined' && GUI)
+    && !(window.pfSug && pfSug.visible()) && !document.querySelector('.pfpop,.toast.undo') && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
   {
     const _fwV = finishWorkout;
     finishWorkout = function(){
@@ -1681,18 +1702,20 @@
       try{
         const ses = S.sessions.length > n0 ? S.sessions[S.sessions.length - 1] : null, por = PF_valoracionToca(ses);
         if (por){
-          const v = S.settings.valora; if (por === 'racha'){ try{ v.racha = mpCalc().racha; }catch(e){} }
-          // después del resumen y la celebración, cuando no haya ninguna ventana abierta
-          let intentos = 0; const pedir = () => { if (MODALS.length || LAYERS.some(l => l.t === 'workout')){ if (++intentos < 40) setTimeout(pedir, 1500); return; }
-            const R = P('InAppReview'); if (!R || !R.requestReview) return;
-            v.ult = Date.now(); v.veces = (v.veces || []).concat(v.ult).slice(-5); save();
-            R.requestReview().catch(() => {}); };
+          // después del resumen, cuando no haya ninguna ventana abierta
+          let intentos = 0; const pedir = () => { if (!valLibre()) return; if (MODALS.length || LAYERS.some(l => l.t === 'workout') || (window.pfSug && pfSug.visible())){ if (++intentos < 40) setTimeout(pedir, 1500); return; } valPide(por); };
           setTimeout(pedir, 2500);
         }
       }catch(e){}
       return r;
     };
+    let toque = Date.now(); document.addEventListener('pointerdown', () => { toque = Date.now(); }, {capture: true, passive: true});
+    setInterval(() => { try{ if (typeof S === 'undefined' || !S || !valQuieta() || Date.now() - toque < 4000) return; const por = PF_valoracionHabito(); if (por) valPide(por); }catch(e){} }, 20000);
   }
+  // Ajustes › Acerca de › «Valorar PandarIA Fit»: abre la ficha de la tienda (la ventana oficial podría no salir desde un botón)
+  A.valorarApp = () => { const u = IOS ? 'https://apps.apple.com/app/id6840140159?action=write-review' : 'https://play.google.com/store/apps/details?id=com.pandaria.fit';
+    try{ valV().ult = Date.now(); save(); }catch(e){}   // quien ya fue a la tienda no recibe la ventana en 60 días
+    try{ if (typeof window.__pfAbrir === 'function') window.__pfAbrir(u); else if (IOS) location.href = u; else window.open(u, '_blank'); }catch(e){} };
 
   // 1.13 · Al cambiar el idioma de la app: canales y botones de las notificaciones, avisos programados, notificación del entreno
   // y widgets pasan al idioma nuevo (antes se quedaban en el idioma con el que se abrió la app hasta reiniciarla)
