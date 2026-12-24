@@ -401,3 +401,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Prueba nueva `tests/ayuno-azar-24.mjs` (2481 comprobaciones por plataforma; enganchada en `pruebas.mjs`): 120 operaciones mezcladas por idioma (empezar, empezar en el pasado, terminar, reanudar, añadir uno olvidado por la ventana, pasar horas, cambiar de plan, Premium sí/no). Tras cada una: historial ordenado y sin cruces, cada ayuno ≥ 1 h, «cumplido» coherente con su meta, ningún fin en el futuro, el activo no cruza el historial ni convive con «Reanudar», rachas y estadísticas (30 d) iguales a un cálculo aparte, sin NaN ni errores de consola. SIN HALLAZGOS.
 - Falso positivo de mi prueba (corregido en la prueba): mis primeras operaciones metían ayunos saltándose la ventana (`fastHistAdd` directo y un inicio sin `ayunoInicioLibre`), cosa que la app no permite por la interfaz.
 - Siguiente ronda: Historial.
+
+## Ronda 56 · 24 dic 2026 · Historial al azar
+- Cola de GitHub: la tanda de auditoria.yml 51562621125 (bloque 48) sigue en curso y hay un Android de v2.0 de la sesión principal; no se lanza otra tanda ni se toca nada. Regla nueva de Eddy (08:45): nada de cambios en la app; los errores van a «Correcciones».
+- Prueba nueva `tests/historial-azar-24.mjs` (783 comprobaciones por plataforma; enganchada en `pruebas.mjs`): 80 operaciones mezcladas (añadir entreno, borrar y deshacer, medida nueva y borrada) por idioma; tras cada una, sin ids repetidos y en orden, y cada 4 pasos Resumen (entrenos, semanas seguidas, este mes) y Récords (mejor peso y repeticiones por ejercicio) iguales a un cálculo aparte, sin NaN ni errores. SIN HALLAZGOS.
+- Falso positivo de mi prueba (corregido en la prueba): el texto de la fecha («Dec 17») se pegaba a «81.5 kg»; ahora leo la celda de cada récord.
+- Siguiente ronda: Ajustes, copia de seguridad, importar y exportar, nube, música e idiomas.
