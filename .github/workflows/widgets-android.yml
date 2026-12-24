@@ -1,0 +1,49 @@
+name: Ver los widgets de Android
+
+# 2.0 (24 dic) · Compila la APK de prueba con una pantalla que solo existe ahí (tests/visual/android) y pinta los widgets con su código de verdad
+# en un emulador. Las imágenes quedan en el registro (@@IMG). No firma ni sube nada. Se lanza cambiando tests/lanzar/widgets-android.json en v2.0.
+on:
+  push:
+    branches: [v2.0]
+    paths: ['tests/lanzar/widgets-android.json']
+permissions:
+  contents: read
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { distribution: temurin, java-version: 21 }
+      - name: Compilar la APK de prueba
+        run: |
+          set -e
+          npm install && node tests/visual/android/datos.mjs /tmp/wd
+          node scripts/parche-compras.mjs && node scripts/parche-health.mjs
+          npx cap add android && npx @capacitor/assets generate --android --iconBackgroundColor '#12151a' --iconBackgroundColorDark '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a'
+          npx cap sync android && node scripts/android-extra.mjs
+          D=android/app/src/debug; mkdir -p $D/java/com/pandaria/fit $D/assets
+          cp tests/visual/android/PruebaWidgets.java $D/java/com/pandaria/fit/; cp /tmp/wd/*.json $D/assets/
+          echo '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application><activity android:name="com.pandaria.fit.PruebaWidgets" android:exported="true" /></application></manifest>' > $D/AndroidManifest.xml
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulador
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2 (fijada: nadie puede cambiarla por detrás)
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tests/visual/android/sacar.sh
+      - name: Imágenes
+        run: |
+          grep -q "FIN mal=0" registro.txt || { cat registro.txt; exit 1; }
+          for f in fotos/*.png; do base64 -w 30000 "$f" | awk -v n=$(basename "$f") '{print "@@IMG " n " " NR " " $0}'; done
