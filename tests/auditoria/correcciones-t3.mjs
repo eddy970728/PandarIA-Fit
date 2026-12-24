@@ -51,16 +51,17 @@ const calc = a => JSON.parse(a.ev(`JSON.stringify(calcNutrition())`));
   ok(!/Estás bajando un/.test(a.ev(`document.getElementById('view').textContent`)), 'con solo 2 semanas de datos todavía no avisa (regla: 3 semanas)'); }
 
 // 7) dolor en rojo: −25 % también en rutinas sin PandarIA, y el aviso ofrece bajar la carga o cambiar el ejercicio
-{ const a = await nueva({ prem: false });
+// 2.0 · B5 (entrega 4, aprobado por Eddy): elegir y cambiar el ejercicio es de Premium; en gratis el aviso y el −25 % siguen igual
+for (const prem of [true, false]) { const a = await nueva({ prem });
   const r = JSON.parse(a.ev(`(()=>{ S.routines=[newRoutine({name:'D',items:[buildItem('press_banca','musculo',2)]})]; const R=S.routines[0], IT=R.items[0];
     S.sessions=[{id:'s1',start:Date.now()-3*DAY-3600e3,end:Date.now()-3*DAY,intensity:7,routineId:R.id,items:[{exId:'press_banca',sets:[{t:'n',kg:60,reps:8,done:true},{t:'n',kg:60,reps:8,done:true}]}]}];
     S.settings.dolor={press_banca:[{d:Date.now()-DAY,v:7,n:2}]}; const s1=suggestSet(R,IT,IT.sets.findIndex(x=>x.t!=='c'));
     S.settings.dolor={}; dolorGuardar('press_banca',8); const m=MODALS[MODALS.length-1]||{}; return JSON.stringify({kg:s1.kg, why:s1.why, html:m.html||''}); })()`));
-  ok(r.kg === 45 && /Te dolía/.test(r.why), `rutina sin PandarIA: con dolor rojo baja de 60 a 45 kg (${r.kg})`);
-  ok(/Bajar la carga un 25 %/.test(r.html) && /Cambiar por otro ejercicio/.test(r.html), 'dolor rojo: el aviso ofrece las dos opciones');
+  ok(r.kg === 45 && /Te dolía/.test(r.why), `${prem ? 'Premium' : 'gratis'} · rutina sin PandarIA: con dolor rojo baja de 60 a 45 kg (${r.kg})`);
+  ok(/Bajar la carga un 25 %/.test(r.html) && /Cambiar por otro ejercicio/.test(r.html) === prem && /Hoy no (sigas con él|continúes)/.test(r.html), `${prem ? 'Premium: el aviso ofrece las dos opciones' : 'gratis: el aviso baja la carga y no promete un cambio que no hace'}`);
   a.ev(`(document.querySelector('#modals .scrim:last-child .btn:not(.pri)')||{click(){}}).click()`); a.avanzar(400);
   const ids = JSON.parse(a.ev(`JSON.stringify(S.routines[0].items.map(x=>x.exId))`));
-  ok(!ids.includes('press_banca') && ids.length === 1, `«Cambiar por otro ejercicio» lo cambia en la rutina (${ids})`); }
+  ok(ids.length === 1 && ids.includes('press_banca') === !prem, prem ? `Premium: «Cambiar por otro ejercicio» lo cambia en la rutina (${ids})` : `gratis: «Cerrar» deja la rutina como estaba (${ids})`); }
 
 // 8) menú de descanso abierto cuando el entreno ya terminó: sin error
 { const a = await nueva(); a.ev(`S.routines=[newRoutine({name:'R',items:[buildItem('press_banca','musculo',2)]})]; save(true);`);
