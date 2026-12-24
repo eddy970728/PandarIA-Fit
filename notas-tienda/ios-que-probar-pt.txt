@@ -2,4 +2,5 @@ O que testar na 1.15.3
 1. Instale a 1.15.3 por cima da 1.15.2 da App Store. Confira se seus treinos, rotinas, diário, água, jejuns, medidas e fotos continuam lá.
 2. No Perfil, coloque a idade de 16 anos e abra o Mi PandarIA: «Seu jejum» não aparece mais entre as missões nem o desafio de jejuns.
 3. Coloque sua idade de volta: a missão e o desafio voltam a aparecer, e seus pontos não mudam.
+4. Em uma rotina do PandarIA com o método Bilbo ou a pirâmide, um exercício que você não faz há mais de um mês sugere menos peso que da última vez, nunca mais.
 Se algo falhar, faça uma captura e envie com «Fale com o criador».
