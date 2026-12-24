@@ -1,6 +1,6 @@
 // 2.0 (Eddy, 24 dic) · Las órdenes del Apple Watch llegan al iPhone y se confirman: repetidas no se duplican, las guardadas con la app
 // cerrada se aplican al abrir, lo que no se puede hacer vuelve con su motivo, y el ayuno que necesita una pregunta se hace en el iPhone.
-process.env.RELOJ = '1';
+process.env.RELOJ = '1'; process.env.PLAT = 'ios'; process.env.NATIVO = '1';   // el reloj solo existe en iPhone
 const { abrirApp } = await import('./sim/app.mjs');
 let mal = 0, n = 0; const ok = (t, c, x) => { n++; if (!c) { mal++; console.log('MAL ' + t + ' · ' + String(x === undefined ? '' : x).slice(0, 300)); } };
 const tick = async (k = 30) => { for (let i = 0; i < k; i++) await new Promise(r => setImmediate(r)); };

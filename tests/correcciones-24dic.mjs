@@ -1,5 +1,7 @@
 // 2.0 · Correcciones del 24 dic (Eddy): cambiar de plan con un ayuno en marcha, frase de importar en 3 idiomas, buscador en Cuba y España,
 // y en iPhone volver atrás sin pasar por el historial del navegador.
+import { spawnSync } from 'node:child_process';
+if (!process.env.HIJO) { let m = 0; for (const PLAT of ['android', 'ios']) { const r = spawnSync(process.execPath, [new URL(import.meta.url).pathname], { env: { ...process.env, PLAT, NATIVO: '1', HIJO: '1' }, encoding: 'utf8', timeout: 240000 }); console.log(PLAT + '\n' + (r.stdout || '') + (r.status ? (r.stderr || '').slice(-600) : '')); if (r.status) m++; } console.log(m ? '✗ con fallos' : '✓ Todo correcto · correcciones del 24 dic (Android e iPhone)'); process.exit(m ? 1 : 0); }
 const { abrirApp, IOS } = await import('./sim/app.mjs');
 let mal = 0, n = 0; const ok = (t, c, x) => { n++; if (!c) { mal++; console.log('MAL ' + t + ' · ' + String(x === undefined ? '' : x).slice(0, 300)); } };
 const tick = async (k = 30) => { for (let i = 0; i < k; i++) await new Promise(r => setImmediate(r)); };
@@ -18,4 +20,4 @@ ok('«frijoles negros» enseña ese nombre', /^[^|]*frijoles negros/i.test(b('fr
 { const h0 = a.ev('history.length'); a.ev(`openLayer('partida',{}); openModal('<div class="sheet"><h3>x</h3></div>')`); await tick(); const h1 = a.ev('history.length'); ok(IOS ? 'iPhone: abrir no toca el historial' : 'Android: el historial sigue', IOS ? h1 === h0 : h1 > h0, h0 + ' ' + h1);
   a.ev('goBack()'); await tick(); ok('atrás cierra solo la ventana', a.ev('MODALS.length===0&&LAYERS.length===1')); a.ev(`goBack(); openLayer('ajGrupo',{g:'acerca'})`); a.avanzar(800); await tick(60); if (IOS) ok('iPhone: abrir otra pantalla justo al volver no la cierra', a.ev('LAYERS.length') === 1, a.ev('LAYERS.length'));
   a.ev('window.__r=0; goBack(); trasAtras(()=>{window.__r++})'); a.avanzar(600); await tick(60); ok('lo que espera al «atrás» se hace una vez', a.ev('__r') === 1, a.ev('__r')); }
-console.log(mal ? `✗ ${mal} fallos` : `✓ Todo correcto · correcciones del 24 dic · ${n} comprobaciones`); process.exit(mal ? 1 : 0);
+console.log(mal ? `✗ ${mal} fallos` : `bien · ${n} comprobaciones`); process.exit(mal ? 1 : 0);
