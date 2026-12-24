@@ -78,8 +78,8 @@ for (const PREM of [false, true]) for (const L of ['es', 'en', 'pt']) {
   // —— pantalla ——
   limpiar(); ev(`A.tabNav('mipandaria')`); a.avanzar(500); limpiar(); ev(`A.tabNav('mipandaria')`); a.avanzar(500);
   const t = a.texto(), hoy = C.dias[HOY];
-  ok(`${et} pantalla: puntos de hoy ${hoy.total} / 150`, new RegExp(`(?<!\\d)${hoy.total} / 150`).test(t), (/\d+ \/ 150/.exec(t) || [''])[0]);
-  ok(`${et} pantalla: racha ${C.racha}`, C.racha ? new RegExp(`${C.racha} (día de racha|días de racha|day streak|dia seguido|dias seguidos)`).test(t) : true, '');
+  ok(`${et} pantalla: puntos de hoy ${hoy.total} de 150, en el anillo`, new RegExp(`(?<!\\d)${hoy.total}(de|of) 150 (hoy|today|hoje)`).test(t.replace(/\s+(?=(de|of) 150)/g, '')), (/\d+\s*(de|of) 150/.exec(t) || [''])[0]);
+  ok(`${et} pantalla: racha ${C.racha}`, C.racha ? new RegExp(`(Racha|Streak|Sequência): ${C.racha} (día|días|day|days|dia|dias)(?![a-zí])`).test(t) : true, '');
   ok(`${et} pantalla: mejor racha ${C.mejor}`, new RegExp(`(?<!\\d)${C.mejor} (días|days|dias)`).test(t), '');
   ok(`${et} sin NaN/undefined`, !RAROS.test(t), (RAROS.exec(t) || [])[0]);
   ok(`${et} sin «…»`, !/…|\.\.\./.test(t), (/.{15}(…|\.\.\.).{8}/.exec(t) || [])[0]);

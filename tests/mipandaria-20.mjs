@@ -151,7 +151,7 @@ c = C();
 ok('con pausa los días sin cumplir no rompen la racha', c.racha >= 3 && c.dias[dia(-2)].pausa === true, `${c.racha}`);
 
 // ---------- 6. Pantalla en es/en/pt ----------
-const SOLO_ES = /\b(entrenos?|Racha|Retos?|Temporada|Puntos|Semana)\b/;
+const SOLO_ES = /\b(entrenos?|Racha|Retos?|Puntos|Semana)\b/;   // («Temporada» se escribe igual en portugués)
 for (const lang of ['es', 'en', 'pt']) {
   base(); ev(`S.settings.lang='${lang}'; mpS().unl=dayKey(); mpS().bienvenida=0; mpS().maxTot=0;`);
   for (let i = 1; i <= 10; i++) { ses(dia(-i), 9); if (i % 2) ev(`nut().water['${dia(-i)}']=wGoalDia('${dia(-i)}')`); }
@@ -168,6 +168,23 @@ for (const lang of ['es', 'en', 'pt']) {
   // los retos
   const Rt = J('mpCalc().retos');
   ok(`${lang}: retos con texto en cada idioma`, Rt.every(r => r.t && r.t.length >= 1), JSON.stringify(Rt.map(r => r.t)));
+}
+ev(`S.settings.lang='es'`);
+// ---------- 6b. Diseño nuevo (Eddy, 23 dic): se ve distinto y funciona igual ----------
+for (const lang of ['es', 'en', 'pt']) {
+  base(); ev(`S.settings.lang='${lang}'; mpS().unl=dayKey(); mpS().bienvenida=0; mpS().nivelVisto=99;`);
+  for (let i = 1; i <= 12; i++) { ses(dia(-i), 9); ev(`nut().water['${dia(-i)}']=wGoalDia('${dia(-i)}')`); }
+  ev('MP_MEMO=null; A.tabNav("mipandaria")'); a.avanzar(300);
+  const v = J(`(()=>{ const q=s=>document.querySelector('#view '+s), C=mpCalc(), k=dayKey(), D=C.dias[k], R=mpRango(C.total), w=C.semanas[C.semanas.length-1];
+    return {tot:D.total, anillo:(q('.mpanillo text')||{}).textContent, ab:(q('.mpanillo')||{dataset:{}}).dataset.a, rango:R.txt, ver:(q('.mprango')||{}).textContent, liga:(q('.mpliga')||{dataset:{}}).dataset.a, pts:fmtNum(w.pts), med:w.media==null?null:fmtNum(w.media), filas:[...document.querySelectorAll('#view .mpfila>span:last-child')].map(x=>x.textContent),
+      mis:document.querySelectorAll('#view .mpm').length, ok:document.querySelectorAll('#view .mpm.ok').length, cab:document.querySelectorAll('#view .mpmis').length, op:[...document.querySelectorAll('#view [data-a="contacto"]')].length, orden:[...document.querySelectorAll('#view .mpcab,#view .mpliga,#view .mpmis,#view .banner')].map(e=>e.className.replace('card ','').split(' ')[0]), beta:!!mpTempAct().beta}; })()`);
+  ok(`${lang}: el anillo lleva los puntos de hoy y abre el día`, v.anillo === String(v.tot) && v.ab === 'mpDia', JSON.stringify(v));
+  ok(`${lang}: el rango es el de siempre`, v.ver === v.rango, v.ver);
+  ok(`${lang}: la Liga compara tu semana con tu media y abre su pantalla`, v.liga === 'mpLiga' && v.filas[0] === v.pts && (v.med == null ? v.filas.length === 1 : v.filas[1] === v.med), JSON.stringify(v.filas));
+  ok(`${lang}: 4 misiones en una lista`, v.cab === 1 && v.mis === 4, v.mis);
+  ok(`${lang}: «Opinar» sigue al alcance mientras sea beta, al final`, !v.beta || (v.op === 1 && v.orden[v.orden.length - 1] === 'banner'), v.orden.join());
+  ev(`document.querySelector('#view .mpanillo').click()`); a.avanzar(300); ok(`${lang}: tocar el anillo abre el resumen del día`, +ev('MODALS.length+LAYERS.length') === 1); ev('while(MODALS.length) MODALS.pop(); renderModals(); LAYERS.length=0; renderLayers()');
+  ev(`document.querySelector('#view .mpliga').click()`); a.avanzar(300); ok(`${lang}: tocar la Liga la abre`, +ev('MODALS.length+LAYERS.length') === 1); ev('while(MODALS.length) MODALS.pop(); renderModals(); LAYERS.length=0; renderLayers()');
 }
 ev(`S.settings.lang='es'`);
 // ---------- 7. Temporada terminada y menor de edad ----------

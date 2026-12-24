@@ -61,7 +61,7 @@ enum Seccion: String, CaseIterable, Identifiable, Codable {
         case .nutricion: return "fork.knife"
         case .agua: return "drop.fill"
         case .ayuno: return "clock.fill"
-        case .mipandaria: return "trophy.fill"
+        case .mipandaria: return "chart.xyaxis.line"
         }
     }
 }

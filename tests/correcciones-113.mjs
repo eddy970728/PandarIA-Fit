@@ -61,7 +61,7 @@ const res = []; let mal = 0; const ok = (n, c, x) => { res.push(`${c ? 'OK ' : '
   const lun = w.eval('window.__lun'), sp = C.find(x => x.k === lun), act = C[C.length - 1];
   ok('Liga: la semana a medias del inicio (1 día) no se usa como media', sp && sp.media == null, JSON.stringify(C.slice(-3)));
   ok('Liga: la semana siguiente sí cuenta como media de la actual', act && sp && (act.k === lun ? true : act.media === sp.pts), JSON.stringify(C.slice(-2)));
-  ok('Liga: por encima del doble dice «más del doble de tu media», no «5500 %»', /liga>=100\?tx\(`Liga: vas por <b style="color:var\(--verdet\)">más del doble<\/b> de tu media`/.test(html));
+  ok('Liga: por encima del doble dice «más del doble de tu media», no «5500 %»', /liga>=100\?tx\('Vas por más del doble de tu media'/.test(html));
   ok('Sin errores (Liga)', !errs.length, errs.join(' | ')); }
 
 // 4) Ideas de proteína: nunca el café negro (ni bebidas sin proteína), aunque sea lo que más tomas
