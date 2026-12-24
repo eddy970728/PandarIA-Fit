@@ -1,5 +1,5 @@
 What to test in 2.0 (beta) · last build before release
-1. Music: open Settings › Music. Yoga music is already in the app; gym and HIIT music downloads. On Wi-Fi it downloads by itself if you use it; on mobile data the app asks once and, if you say no, it does not insist. Try downloading one, deleting one and training offline.
+1. Music: open Settings › Music. Yoga music is already in the app; gym and HIIT music downloads. The app asks you only once, and in Settings › Music you choose whether it downloads by itself on Wi-Fi or on mobile data too. Try downloading one, deleting one and training offline.
 2. Your data: open the app after updating and check that everything is there (routines, history, meals, water, fasts, measurements and photos). Settings › your name › Google Drive backup: make a backup.
 3. PandarIA learns (Premium): Settings › your name › What PandarIA learned shows what it knows about you; you can pause or delete it.
 4. Nutrition: Today, Recipes and Pantry; the four rings; one of your own foods can be deleted.

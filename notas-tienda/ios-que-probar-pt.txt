@@ -1,5 +1,5 @@
 O que testar na 2.0 (beta) · última versão antes de publicar
-1. Música: abra Ajustes › Música. A de yoga já está no app; a de academia e HIIT é baixada. No wi-fi ela baixa sozinha se você usa; com dados móveis o app pergunta uma vez e, se você disser que não, não insiste. Teste baixar uma, apagar uma e treinar sem internet.
+1. Música: abra Ajustes › Música. A de yoga já está no app; a de academia e HIIT é baixada. O app pergunta uma única vez, e em Ajustes › Música você escolhe se ela baixa sozinha no wi-fi ou também com dados. Teste baixar uma, apagar uma e treinar sem internet.
 2. Seus dados: abra o app depois de atualizar e confira se tudo continua (rotinas, histórico, refeições, água, jejuns, medidas e fotos). Ajustes › seu nome › Cópia no Google Drive: faça uma cópia.
 3. O PandarIA aprende (Premium): Ajustes › seu nome › O que o PandarIA aprendeu mostra o que ele sabe de você; você pode pausar ou apagar.
 4. Nutrição: Hoje, Receitas e Despensa; os quatro anéis; um alimento seu pode ser apagado.
