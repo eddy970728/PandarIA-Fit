@@ -269,7 +269,7 @@ ok('Mascotas: con 70 registros aparece Bao el Fundador', /bao-el-pionero/.test(e
   ev(`A.mascVerPrem()`); a.avanzar(400); ok('«Ver Premium» cierra todo y abre Hazte Premium', !/mascPremM/.test(ev(`document.getElementById('modals').innerHTML`)) && ev('TAB') === 'ajustes');
   ev(`closeAllLayers(); for(let g=0;MODALS.length&&g<9;g++) closeModal(); window.isPremium=window.__prem`); a.avanzar(200);
   ok('Mascota: el giroscopio está apagado', ev('MASC_GIRO') === false);
-  ev(`A.t1Abrir()`); a.avanzar(300); { const v1 = vista() + ev(`document.getElementById('layers')?document.getElementById('layers').innerHTML:''`); ok('Temporada 1: se abre a pantalla completa y se marca como vista', /Temporada 1/.test(v1) && ev('S.settings.t1Visto') === 1); }
+  ev(`A.t1Abrir()`); a.avanzar(300); { const v1 = vista() + ev(`document.getElementById('layers')?document.getElementById('layers').innerHTML:''`); ok('Novedades de la 2.0: se abren a pantalla completa, sin nombrar la Temporada 1, y se marcan como vistas', /Lo nuevo de PandarIA/.test(v1) && !/Temporada 1(?!\d)/.test(v1) && ev('S.settings.t1Visto') === 1); }
   ev(`closeAllLayers()`); a.avanzar(500);
   ok('Batería 4 (Eddy 21 dic): «Apple Watch de …» con espacio duro de iOS también se acorta', ev(`histNomCorto('Caminar · Apple\\u00a0Watch de Eddy Orlando')`) === 'Caminar · Apple Watch', ev(`histNomCorto('Caminar · Apple\\u00a0Watch de Eddy Orlando')`));
   { const r = J(`(()=>{ const c={fmt:'tabata',ex:[]}; const ph=[{type:'prep',dur:5},{type:'work',dur:20,ex:null,round:1,rounds:2},{type:'rest',dur:10,round:1,rounds:2},{type:'work',dur:20,ex:null,round:2,rounds:2},{type:'rest',dur:10,round:2,rounds:2}];

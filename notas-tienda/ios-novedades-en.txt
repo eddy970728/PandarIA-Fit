@@ -1,9 +1,10 @@
-PandarIA Season 1. What's new:
-• New bar with Water and Fasting; History and Settings in More.
-• Nutrition › Today: four rings, daily quality and your real energy burned.
-• Water with mascots that fill with what you drink and challenges to earn them.
-• Refreshed fasting and a library with more science.
+PandarIA 2.0. What's new:
+• 2,185 recipes and My pantry.
+• Nutrition › Today: four rings, daily quality and real energy burned.
+• Water with mascots that fill with what you drink.
+• PandarIA learns from you and adjusts your weights (Premium).
+• Your data, also saved to files.
+• New bar, smoother app and refreshed fasting.
 • Pick your app icon.
-• News one by one and an app guide.
 • Yearly Premium, also as a family plan, and 7 free days to try it.
 • Minor bug fixes.

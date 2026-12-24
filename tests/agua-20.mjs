@@ -79,6 +79,10 @@ ok('cada reto tiene su mascota y cada mascota por reto su reto', ev(`MASC.filter
 ok('cada mascota tiene su imagen en el proyecto', ev('MASC.length') === 22);
 base(false); a.avanzar(300);
 ok('sin Premium la mascota actual es gratis', ev('mascActual().t') === 'g');
+ok('quien nunca eligió ve el vaso', ev('S.masc.sel') === 'vaso' && ev('mascActual().id') === 'vaso');
+ev('delete S.masc'); ok('sin datos de mascotas también sale el vaso', ev('mascActual().id') === 'vaso');
+ev('S.masc.sel="bao-sediento"; mascS(); mascRevisar()'); ok('a quien ya tenía a Bao sediento no se le cambia', ev('mascActual().id') === 'bao-sediento');
+ok('el vaso es la primera de la lista y siguen las 22', ev('MASC[0].id') === 'vaso' && ev('new Set(MASC.map(m=>m.id)).size') === 22);
 ev('S.masc.sel="bao-turbo"'); ok('sin Premium una mascota Premium elegida vuelve a la gratis', ev('mascActual().t') === 'g');
 ok('el legendario no se ve sin ganarlo', !ev(`mascVisible(MASC.find(m=>m.t==='f'))`));
 base(true); a.avanzar(300);

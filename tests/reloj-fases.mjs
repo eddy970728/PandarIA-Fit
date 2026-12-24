@@ -120,7 +120,7 @@ for (const [plat, lang] of [['android', 'es'], ['android', 'en'], ['android', 'p
   // 1.15: la primera tarjeta es la 1.15 (pesos, reloj y ayuno); el reloj solo sale en iPhone. Todo lo demás baja uno
   // 2.0: la primera tarjeta es la 2.0 (barra nueva y Nutrición renovada); la 1.15 pasa a segunda
   const cards20 = [...w.document.querySelectorAll('#layers .layer:last-child .card')], k20 = cards20[0] ? cards20[0].textContent : '';
-  t(/v2\.0/.test(k20) && {es: /Temporada 1 de PandarIA/, en: /PandarIA Season 1/, pt: /Temporada 1 da PandarIA/}[lang].test(k20), `${plat} ${lang}: la 2.0 va primero, traducida («${k20.slice(0, 100)}»)`);
+  t(/v2\.0/.test(k20) && {es: /Recetas, despensa y una nueva Nutrición/, en: /Recipes, pantry and a new Nutrition/, pt: /Receitas, despensa e uma nova Nutrição/}[lang].test(k20), `${plat} ${lang}: la 2.0 va primero, traducida («${k20.slice(0, 100)}»)`);
   const cardsT = cards20.slice(1), k15 = cardsT[0] ? cardsT[0].textContent : '';
   t(/v1\.15/.test(k15) && {es: /Más fiable y más rápido/, en: /More reliable and faster/, pt: /Mais confiável e mais rápido/}[lang].test(k15) && (plat === 'ios' ? /reloj|watch|relógio/i.test(k15) : !/reloj|watch|relógio/i.test(k15)), `${plat} ${lang}: la 1.15 va primero, traducida, y el reloj solo sale en iPhone («${k15.slice(0, 100)}»)`);
   const cards0 = cardsT.slice(1), k0 = cards0[0] ? cards0[0].textContent : '';

@@ -1,9 +1,10 @@
-Temporada 1 da PandarIA. Novidades:
-• Nova barra com Água e Jejum; Histórico e Ajustes em Mais.
-• Nutrição › Hoje: quatro anéis, qualidade do dia e seu gasto real.
-• Água com mascotes que se enchem com o que você bebe e desafios para ganhá-los.
-• Jejum renovado e biblioteca com mais ciência.
+PandarIA 2.0. Novidades:
+• 2.185 receitas e Minha despensa.
+• Nutrição › Hoje: quatro anéis, qualidade do dia e gasto real.
+• Água com mascotes que se enchem com o que você bebe.
+• O PandarIA aprende com você e ajusta seus pesos (Premium).
+• Seus dados, também salvos em arquivos.
+• Barra nova, app mais fluido e jejum renovado.
 • Escolha o ícone do app.
-• Novidades uma a uma e guia pelo app.
 • Premium anual, também no plano família, e 7 dias grátis para experimentar.
 • Correções de erros menores.

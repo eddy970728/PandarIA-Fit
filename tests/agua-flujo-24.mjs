@@ -63,7 +63,7 @@ for (const [L, prem] of [['es', false], ['en', false], ['pt', false], ['es', tru
   // 4. mascota Premium: gratis → una ventanita; Premium → se elige
   ev(`A.mascElegir('bao-turbo')`); ev(`A.mascElegir('bao-turbo')`); a.avanzar(300);
   if (!prem) { ok(`${T} Premium sin Premium: una sola ventanita (${ev(`document.querySelectorAll('#mascPremM').length`)})`, +ev(`document.querySelectorAll('#mascPremM').length`) === 1); revisa(T, 'ventanita Premium');
-    ok(`${T} la mascota no cambia`, ev('mascActual().id') === 'bao-sediento', ev('mascActual().id')); }
+    ok(`${T} la mascota no cambia`, ev('mascActual().id') === 'vaso', ev('mascActual().id')); }
   else { ok(`${T} con Premium se elige Bao turbo`, ev('mascActual().id') === 'bao-turbo', ev('mascActual().id')); ok(`${T} elegir cierra la ventana`, +ev('MODALS.length') === 0, ev('MODALS.length')); }
   limpiar(); ev('A.mascotas()'); a.avanzar(200);
   // 5. mascota por reto sin ganar: ventana con progreso; no cambia
