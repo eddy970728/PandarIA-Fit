@@ -64,7 +64,7 @@
      «rechazos» con el motivo, y el reloj lo enseña. */
   const rechazos = () => (S.watchRech = (Array.isArray(S.watchRech) ? S.watchRech : []).filter(x => x && Date.now() - x.t < 864e5).slice(-8));
   const rechazar = (id, txt) => { if (!id){ avisoReloj(txt); return; } if (yaHecho(id)) return; marcar(id); rechazos().push({id, txt, t: Date.now()}); };
-  const DURAS = ['agua', 'aguaDeshacer', 'comida', 'comidaDeshacer', 'diaCalor', 'ayunoEmpezar', 'ayunoTerminar', 'ayunoPlan', 'mpExtraHecho'];
+  const DURAS = ['agua', 'aguaDeshacer', 'comida', 'comidaDeshacer', 'diaCalor', 'ayunoEmpezar', 'ayunoTerminar', 'ayunoPlan', 'mpExtraHecho', 'comidaVoz'];
   const claveOrden = o => o && DURAS.includes(o.c) && o.id ? String(o.id) : o && o.c === 'sesionReloj' && o.s && o.s.id ? 's:' + o.s.id : null;
   function aguaReloj(){
     const n = nut(), k = dayKey(), V = (typeof vasos === 'function' ? vasos() : [{n: 'Vaso', ml: 250}]);
@@ -307,6 +307,7 @@
       confirmadas: hechos().slice(-60), rechazos: rechazos().map(x => ({id: x.id, txt: x.txt})),
       hoy: hoy ? hoy.id : null, rutinas: rs.slice(0, 40).map(rutinaReloj), resumen: resumen(),
       agua: (() => { try{ return aguaReloj(); }catch(e){ return null; } })(), ayuno: (() => { try{ return ayunoReloj(); }catch(e){ return null; } })(),
+      voz: (() => { try{ const v = vozDatos(); Object.values(v.comidas).forEach(c => { delete c.it; }); return v; }catch(e){ return null; } })(),   // 2.0 · lo que contesta Siri en el reloj
       nutricion: (() => { try{ return nutricionReloj(); }catch(e){ return null; } })(),
       mipandaria: (() => { try{ return mpReloj(); }catch(e){ return null; } })(),
       ultimos: (() => { try{ return ultimosReloj(); }catch(e){ return []; } })(),
@@ -412,7 +413,7 @@
     let o; try{ o = JSON.parse(m); }catch(e){ return; } if (!o || typeof o !== 'object') return;
     const k = claveOrden(o); let bien = true;
     // con Premium aún sin comprobar (la app acaba de abrirse), lo que es Premium espera en la cola en vez de perderse
-    if (k && !prem() && ['comida', 'comidaDeshacer', 'diaCalor', 'ayunoTerminar', 'ayunoPlan', 'mpExtraHecho'].concat(Math.round(+o.ml || 0) !== vasoReloj() ? ['agua'] : []).includes(o.c) && o.t && Date.now() - o.t * 1000 < 36e5) return;
+    if (k && !prem() && ['comidaVoz', 'comida', 'comidaDeshacer', 'diaCalor', 'ayunoTerminar', 'ayunoPlan', 'mpExtraHecho'].concat(Math.round(+o.ml || 0) !== vasoReloj() ? ['agua'] : []).includes(o.c) && o.t && Date.now() - o.t * 1000 < 36e5) return;
     if (!k || k.startsWith('s:') || !yaHecho(o.id)){ try{ orden0(o); }catch(e){ bien = false; try{ console.error('reloj', o.c, e); }catch(_){} } }
     if (k && bien){ if (!k.startsWith('s:')) marcar(o.id);   // aunque no se pudiera hacer (gratis, repetida…): no se vuelve a pedir
       try{ save(true); }catch(e){} safe(() => W.confirmar && W.confirmar({ids: [k]})); ultC = ''; }
@@ -485,6 +486,7 @@
       case 'aguaDeshacer': aguaDeshacerReloj(o); break;
       case 'diaCalor': if (prem() && !!o.on !== !!((nut().waterExtra || {})[dayKey()])) A.wCalor(); break;
       case 'comida': comidaDesdeReloj(o); break;
+      case 'comidaVoz': if (prem() && !yaHecho(o.id)){ if (!vozComida(String(o.m || ''), null, o.t ? o.t * 1000 : 0, o.id)) rechazar(o.id, T('Esa comida ya no está guardada en el iPhone', 'That meal is no longer saved on your iPhone', 'Essa refeição não está mais salva no iPhone')); else marcar(o.id); } break;
       case 'comidaDeshacer': comidaDeshacerReloj(o); break;
       case 'ayunoEmpezar': ayunoEmpezarReloj(o); break;
       case 'ayunoTerminar': ayunoTerminarReloj(o); break;

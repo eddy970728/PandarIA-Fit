@@ -26,6 +26,7 @@ final class Tienda: ObservableObject {
     // que es quien guarda; cuando el iPhone confirma (su id aparece en «hechos») el cambio local se retira.
     @Published var agua: AguaIPhone?
     @Published var ayuno: AyunoIPhone?
+    var voz: VozIPhone?
     @Published var nutri: NutriIPhone?
     struct Op: Codable, Equatable {
         var id: String
@@ -349,6 +350,8 @@ final class Tienda: ObservableObject {
         conexion.enviarSegura(["c": "ayunoEmpezar", "id": id], t: t)
         WKInterfaceDevice.current().play(.start)
     }
+    /// 2.0 · «añade mi desayuno» por voz (Premium en el reloj, como el resto de las comidas)
+    func anotarComidaVoz(_ m: String) { conexion.enviarSegura(["c": "comidaVoz", "m": m, "id": nuevoId("wv")]) }
     func terminarAyuno() {
         guard premium, ayunoInicio != nil else { return }
         let id = nuevoId("ft")
@@ -705,6 +708,7 @@ final class Tienda: ObservableObject {
         let r = x.resumen
         agua = x.agua
         ayuno = x.ayuno
+        voz = x.voz
         nutri = x.nutricion
         mp = x.mipandaria
         ultimos = x.ultimos ?? []

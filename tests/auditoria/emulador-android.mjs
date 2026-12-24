@@ -56,9 +56,12 @@ if (page) {
   // (se cierran de verdad, con su historial: vaciar LAYERS a mano dejaba entradas viejas y el «atrás» caía en una de ellas)
   await page.evaluate(() => { while (MODALS.length) closeModal(); closeAllLayers(); }); await page.waitForTimeout(700);
   await page.evaluate(() => { A.openProfile(); }); await page.waitForTimeout(800);
+  const nomCapas = () => page.evaluate(() => LAYERS.map(l => l.t).concat(MODALS.map((m, i) => 'ventana ' + ((document.querySelectorAll('#modals .modal h3')[i] || {}).textContent || ''))).join(' › ')).catch(() => '?'), antesN = await nomCapas();
   const capas = await page.evaluate(() => LAYERS.length + MODALS.length); await sh('input keyevent 4'); await page.waitForTimeout(1000);
   const capas2 = await page.evaluate(() => LAYERS.length + MODALS.length).catch(() => -1), foco = await sh('dumpsys window | grep -E "mCurrentFocus|mFocusedApp"'), delante = /com\.pandaria\.fit/.test(foco);
-  dato(`atrás: capas ${capas} → ${capas2}`); if (capas > 0 && capas2 >= capas) mal('el botón atrás no cerró la pantalla abierta'); if (!delante) mal('el botón atrás sacó de la app con una pantalla abierta (foco: ' + foco.replace(/\s+/g, ' ').slice(0, 140) + ')'); await foto('15-tras-atras');
+  const despuesN = await nomCapas(); dato(`atrás: capas ${capas} → ${capas2} (${antesN} → ${despuesN})`);
+  // si se abrió otra ventana justo después (subir de rango, un aviso), la pantalla sí se cerró
+  if (capas > 0 && capas2 >= capas && despuesN.includes(antesN)) mal('el botón atrás no cerró la pantalla abierta'); if (!delante) mal('el botón atrás sacó de la app con una pantalla abierta (foco: ' + foco.replace(/\s+/g, ' ').slice(0, 140) + ')'); await foto('15-tras-atras');
   // pantalla girada
   await sh('settings put system accelerometer_rotation 0'); await sh('settings put system user_rotation 1'); await page.waitForTimeout(2000); await foto('20-horizontal');
   const ancho = await page.evaluate(() => [innerWidth, innerHeight, document.documentElement.scrollWidth]).catch(() => null); dato('horizontal: ' + JSON.stringify(ancho));

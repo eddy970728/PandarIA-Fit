@@ -6,5 +6,6 @@ O que testar na 2.0 (beta) · última versão antes de publicar
 5. Treino: faça um completo com descanso, recorde e resumo. Com Bilbo ou pirâmide, depois de muito tempo sem um exercício, o peso sugerido diminui.
 6. Água e Jejum: some, corrija e termine um jejum.
 7. Apple Watch: treino, água, jejum e complicações; o que você faz no relógio deve aparecer no iPhone e vice-versa.
-8. Widgets e Tela Bloqueada: Água com seu mascote, Receita do dia (novo), Mi PandarIA com anel, jejum, sequência e treino ao vivo.
+8. Siri (iPhone e relógio): «E aí Siri, adicionar meu café da manhã no PandarIA», «quanta água bebi no PandarIA», «como vai minha semana no PandarIA». A lista está em Ajustes › Siri.
+9. Widgets e Tela Bloqueada: Água com seu mascote, Receita do dia (novo), Mi PandarIA com anel, jejum, sequência e treino ao vivo.
 Se algo falhar, tire uma captura e envie com «Enviar sua opinião».

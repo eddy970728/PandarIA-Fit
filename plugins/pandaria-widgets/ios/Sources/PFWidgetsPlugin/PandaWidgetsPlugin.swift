@@ -43,7 +43,7 @@ public class PandaWidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
         // 2.0 · ¿está puesto el widget «Receta del día»? (la app solo carga las recetas si hace falta)
         WidgetCenter.shared.getCurrentConfigurations { r in
             let hay = ((try? r.get()) ?? []).contains { $0.kind == "pandaria.receta" }
-            call.resolve(["receta": hay])
+            call.resolve(["receta": hay, "voz": PFLlavero.leer("vozcomer") != nil])   // «voz»: alguna vez se le preguntó a Siri qué comer
         }
     }
 

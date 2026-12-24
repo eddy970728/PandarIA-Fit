@@ -982,6 +982,7 @@
     // 2.0 · la mascota de Agua que se llena y la receta del día
     o.masc = sf(() => mascNativa());
     o.receta = sf(() => rdWidget());
+    if (IOS) o.voz = sf(() => vozDatos());   // 2.0 · lo que contesta Siri
     // Mi PandarIA: rango y puntos (gratis); liga, retos y actividades (Premium)
     o.mp = sf(() => {
       if (typeof mpCalc !== 'function') return null;
@@ -1031,7 +1032,8 @@
   // 2.0 · solo si el widget «Receta del día» está puesto y faltan días: se cargan las recetas con calma y se manda otra vez (nunca con un entreno en marcha)
   let recPed = 0;
   function recetaParaWidget(r, d){
-    if (!r || !r.receta || !d.receta || !d.receta.falta || recPed || S.active || (typeof INT !== 'undefined' && INT) || typeof rdCargar !== 'function') return;
+    const falta = r && ((r.receta && d.receta && d.receta.falta) || (r.voz && d.voz && d.voz.faltaRec));
+    if (!falta || recPed || S.active || (typeof INT !== 'undefined' && INT) || typeof rdCargar !== 'function') return;
     recPed = 1; setTimeout(() => { rdCargar().then(x => { if (x) pushWidgets(true); setTimeout(() => { recPed = 0; }, 60000); }).catch(() => { recPed = 0; }); }, 3000);
   }
   window.pfRecetaParaWidget = recetaParaWidget;
@@ -1062,6 +1064,7 @@
            goalH: (FAST_PLANS[f.plan] || {}).h || null}; msgs.push(tx('Ayuno empezado desde el widget', 'Fast started from the widget')); } }
         else if (a.type === 'fastEnd'){ const f = nut().fast, x = f.active; if (x){ const end = Math.max(x.start + 60000, a.at || Date.now()), el = (end - x.start) / 3600000;
           if (typeof window.fastHistAdd === 'function') window.fastHistAdd({start: x.start, end, goalH: x.goalH, ok: !x.goalH || el >= x.goalH}); else if (el >= 1){ f.history.push({start: x.start, end, goalH: x.goalH, ok: !x.goalH || el >= x.goalH}); f.history = f.history.slice(-1100); } f.active = null; /* 1.15: antes recortaba el historial a 400 y guardaba ayunos de 1 minuto */ msgs.push(tx('Ayuno terminado desde el widget', 'Fast ended from the widget')); } }
+        else if (a.type === 'comida'){ vozComida(String(a.m || ''), a.it, a.at); }   // 2.0 · «añade mi desayuno», por voz
         else if (a.type === 'chk'){ const day = a.day || dayKey(); if (!S.checkinDia || S.checkinDia.day !== day) S.checkinDia = {day, sleep: null, energy: null, sore: null};
           if (['sleep', 'energy', 'sore'].includes(a.k)) S.checkinDia[a.k] = +a.v; }
       }catch(e){} });
@@ -1635,6 +1638,26 @@
       const bw = w && w.soportado ? fila(!!w.emparejado && !!w.instalada, 'Apple Watch', (w.emparejado ? tx('emparejado', 'paired', {pt: 'pareado'}) : tx('sin emparejar', 'not paired', {pt: 'não pareado'})) + ' · ' + (w.instalada ? tx('app instalada', 'app installed', {pt: 'app instalado'}) : tx('sin la app', 'app not installed', {pt: 'sem o app'})) + ' · ' + (w.alcanzable ? tx('al alcance', 'reachable', {pt: 'ao alcance'}) : tx('fuera de alcance', 'not reachable', {pt: 'fora de alcance'}))) : '';
       openModal(`<div class="modal"><h3>${tx('Widgets y actividades en vivo', 'Widgets and Live Activities', {pt: 'Widgets e Atividades ao Vivo'})}</h3><p class="xs mut" style="line-height:1.45">${tx('Si algo sale con ❌, haz una captura y envíala con «Contacta al creador».', 'If anything shows ❌, take a screenshot and send it with “Contact the creator”.', {pt: 'Se algo aparecer com ❌, faça uma captura e envie em “Fale com o criador”.'})}</p>${b}${bw}${bc}<button class="btn pri wide" style="margin-top:12px" data-a="closeModal">OK</button></div>`, {center: true});
     };
+  }
+
+  // ---------- 2.0 · Ajustes › Siri (iPhone; el grupo está en AJ_GRUPOS): qué se le puede decir a Siri y si contesta con el iPhone bloqueado ----------
+  if (IOS){
+    const FR = () => [
+      [tx('Añade mi desayuno en PandarIA', 'Add my breakfast in PandarIA', {pt: 'Adicionar meu café da manhã no PandarIA'}), tx('También almuerzo, merienda o cena. Es la comida que guardaste con ese nombre o la que más repites', 'Also lunch, snack or dinner. It is the meal you saved with that name or the one you repeat most', {pt: 'Também almoço, lanche ou jantar. É a refeição que você salvou com esse nome ou a que mais repete'})],
+      [tx('Añadir agua en PandarIA', 'Add water in PandarIA', {pt: 'Adicionar água no PandarIA'}), tx('Tu vaso de siempre', 'Your usual glass', {pt: 'Seu copo de sempre'})],
+      [tx('Cuánta agua llevo en PandarIA', 'How much water have I had in PandarIA', {pt: 'Quanta água bebi no PandarIA'}), ''],
+      [tx('Empezar ayuno en PandarIA', 'Start fast in PandarIA', {pt: 'Começar jejum no PandarIA'}), ''],
+      [tx('Terminar ayuno en PandarIA', 'End fast in PandarIA', {pt: 'Terminar jejum no PandarIA'}), ''],
+      [tx('Cuánto llevo de ayuno en PandarIA', 'How long have I fasted in PandarIA', {pt: 'Quanto tempo de jejum no PandarIA'}), ''],
+      [tx('Empezar entreno en PandarIA', 'Start workout in PandarIA', {pt: 'Começar treino no PandarIA'}), ''],
+      [tx('Qué me toca hoy en PandarIA', 'What is my workout today in PandarIA', {pt: 'Qual é meu treino de hoje no PandarIA'}), ''],
+      [tx('Qué me recomiendas comer en PandarIA', 'What should I eat in PandarIA', {pt: 'O que devo comer no PandarIA'}), 'Premium'],
+      [tx('Cómo va mi semana en PandarIA', 'How is my week in PandarIA', {pt: 'Como vai minha semana no PandarIA'}), tx('También «mi déficit» (Premium), «mi agua» y «mi ayuno»', 'Also “my deficit” (Premium), “my water” and “my fast”', {pt: 'Também “meu déficit” (Premium), “minha água” e “meu jejum”'})]];
+    window.pfVozAjustes = () => { const on = S.settings.vozBloq !== false;
+      return `<p class="sm mut" style="line-height:1.45;margin:0 0 12px">${tx('Di «Oye Siri» y una de estas frases, en el iPhone o en el Apple Watch.', 'Say “Hey Siri” and one of these phrases, on your iPhone or Apple Watch.', {pt: 'Diga “E aí, Siri” e uma destas frases, no iPhone ou no Apple Watch.'})}</p>
+        <div class="card">${FR().map(([f, d], i) => `<div style="padding:9px 0${i ? ';border-top:1px solid var(--line)' : ''}"><div class="sm b">${f}</div>${d ? `<div class="xs mut" style="line-height:1.4;margin-top:2px">${d}</div>` : ''}</div>`).join('')}</div>
+        <div class="card" style="margin-top:12px"><button class="row" style="width:100%;gap:12px;padding:0;text-align:left" data-a="vozBloqTog" role="switch" aria-checked="${on}"><span class="grow"><span class="sm b">${tx('Contestar con el iPhone bloqueado', 'Answer while the iPhone is locked', {pt: 'Responder com o iPhone bloqueado'})}</span><span class="xs mut" style="display:block;line-height:1.4;margin-top:2px">${tx('Si lo apagas, tus datos solo se dicen con el iPhone desbloqueado.', 'If you turn it off, your data is only spoken with the iPhone unlocked.', {pt: 'Se desativar, seus dados só são ditos com o iPhone desbloqueado.'})}</span></span><span class="toggle ${on ? 'on' : ''}"></span></button></div>`; };
+    A.vozBloqTog = () => { S.settings.vozBloq = S.settings.vozBloq === false; save(true); render(); };
   }
 
   // Arranque de las fases 3 a 7

@@ -62,12 +62,19 @@ struct WMasc: Codable { var id: String?; var n: String?; var oro: Bool?; var lvl
 struct WRecetaDia: Codable { var day: String?; var id: String?; var n: String?; var sub: String?; var kcal: String? }
 struct WReceta: Codable { var dias: [WRecetaDia]? }
 
+// 2.0 · lo que contesta Siri, ya escrito por la app en su idioma (vozDatos en www/index.html)
+struct WVozComida: Codable { var n: String?; var t: String? }
+struct WVoz: Codable {
+    var day: String?; var lun: String?; var prem: Bool?; var bloq: Bool?; var riesgo: Bool?
+    var comidas: [String: WVozComida]?; var semana: String?; var deficit: String?; var comer: [String: String]?; var resta: String?
+}
+
 struct PFWidgetDatos: Codable {
     var prem: Bool?; var lang: String?; var ts: Double?
     var today: WToday?; var fast: WFast?; var water: WWater?; var streak: WStreak?; var kcal: WKcal?
     var semDias: [Bool]?
     var rutina: WRutina?; var bebidas: [WVaso]?; var calor: Double?; var aguaUlt: WAguaUlt?; var mp: WMP?; var hist: WHist?
-    var masc: WMasc?; var receta: WReceta?
+    var masc: WMasc?; var receta: WReceta?; var voz: WVoz?
     var L: [String: String]?
 
     var premium: Bool { prem ?? false }
@@ -182,6 +189,20 @@ enum PFDatos {
             o["water"] = w
             o["aguaUlt"] = ["t": Date().timeIntervalSince1970 * 1000, "n": nombre]
         }
+    }
+    /// 2.0 · «termina mi ayuno», por voz: devuelve cuánto duró (segundos)
+    static func terminarAyuno() -> Double? {
+        guard let i = leer()?.ayunoInicio else { return nil }
+        anotar(["type": "fastEnd"])
+        retocar { o in var f = o["fast"] as? [String: Any] ?? [:]; f["active"] = false; f["start"] = 0; o["fast"] = f }
+        return Date().timeIntervalSince(i)
+    }
+    /// 2.0 · «añade mi desayuno», por voz: la app la apunta al abrirse, con la hora en que se pidió
+    static func anotarComida(_ m: String) -> Bool {
+        guard let d = PFLlavero.leer("datos"), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any],
+              let c = ((o["voz"] as? [String: Any])?["comidas"] as? [String: Any])?[m] as? [String: Any], let it = c["it"] as? [Any], !it.isEmpty else { return false }
+        anotar(["type": "comida", "m": m, "it": it])
+        return true
     }
     static func empezarAyuno() {
         anotar(["type": "fastStart"])

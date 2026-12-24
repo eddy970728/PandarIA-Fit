@@ -28,6 +28,7 @@ struct DatosIPhone: Decodable {
     struct Uni: Decodable { let peso: String?; let agua: String? }
     struct Rechazo: Decodable { let id: String; let txt: String }
     let confirmadas: [String]?   // 2.0 · órdenes del reloj que el iPhone ya atendió
+    let voz: VozIPhone?          // 2.0 · lo que contesta Siri, ya escrito por el iPhone
     let rechazos: [Rechazo]?     // … y las que no pudo hacer, con el motivo
     let unidades: Uni?           // 1.13 · kg o lb, ml u oz (las de la app del iPhone)
 }
@@ -96,6 +97,11 @@ struct ResIPhone: Codable, Equatable {
 }
 
 // 1.13 · Agua del día (ml, meta, vaso configurado). «hechos» = ids de lo que el iPhone ya apuntó desde el reloj.
+// 2.0 · respuestas de Siri (vozDatos en www/index.html)
+struct VozIPhone: Codable, Equatable {
+    struct Comida: Codable, Equatable { let n: String?; let t: String? }
+    var day: String?; var lun: String?; var comidas: [String: Comida]?; var semana: String?; var deficit: String?; var comer: [String: String]?; var resta: String?
+}
 struct AguaIPhone: Codable, Equatable {
     // 2.0 · la mascota elegida en el iPhone: imagen, capas de color y alturas del agua
     struct Capa: Codable, Equatable { let ml: Double; let c: String }

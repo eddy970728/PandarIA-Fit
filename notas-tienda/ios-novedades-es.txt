@@ -7,4 +7,5 @@ PandarIA 2.0. Novedades:
 • Barra nueva, app más fluida y ligera: la música se descarga aparte.
 • Ayuno renovado e iconos de la app a elegir.
 • Premium anual, también en plan familiar, y 7 días gratis para probarlo.
+• Siri en iPhone y Apple Watch: tu comida, tu agua, tu ayuno y cómo vas.
 • Correcciones de errores menores.

@@ -59,7 +59,7 @@ ok('#31 degradado al final de las filas deslizables', /\.chips\.scroll\{-webkit-
   ok('#40 #58 en inglés («Sube, gira y empuja», «1 torta»)', r[0] === 'Up, rotate and press' && r[1] === '1 flatbread' && /small/.test(r[2]), JSON.stringify(r)); }
 // #35 plurales
 { const w = await app({lang: 'es'}); const r = w.eval(`(()=>{ const prs=1, n=1, T=(a)=>a; return \`\${n} \${n===1?"entreno":"entrenos"} y \${prs} \${prs===1?"récord":"récords"}\`; })()`);
-  ok('#35 singular con 1 (racha y récords)', /\$\{C\.racha===1\?tx\('día de racha'/.test(html) && /\$\{prs===1\?"récord":"récords"\}/.test(html), r); }
+  ok('#35 singular con 1 (racha y récords)', /C\.racha===1\?tx\('día','day'/.test(html) && /\$\{prs===1\?"récord":"récords"\}/.test(html), r); }
 // #47 altura en pies y pulgadas
 { const w = await app({lang: 'en'}); w.eval(`S.settings.uLong='in';`); const e = w.eval(`fueraDeRango('height',30)`);
   ok('#47 rango de altura en pies y pulgadas', /ft/.test(e) && /in/.test(e), e); }

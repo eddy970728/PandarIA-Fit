@@ -92,12 +92,216 @@ struct RelojEntrenoIntent: AppIntent {
     }
 }
 
+// ---------- 2.0 (Eddy, 24 dic) · Las 10 acciones de los asistentes, en el reloj ----------
+private func clave(_ d: Date) -> String { let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"; return f.string(from: d) }
+private func duracionR(_ s: Double) -> String {
+    let m = max(0, Int(s / 60)), h = m / 60, r = m % 60
+    let hs = h == 1 ? L("1 hora", "1 hour", "1 hora") : "\(h) " + L("horas", "hours", "horas"), ms = r == 1 ? L("1 minuto", "1 minute", "1 minuto") : "\(r) " + L("minutos", "minutes", "minutos")
+    return h == 0 ? ms : (r == 0 ? hs : hs + L(" y ", " and ", " e ") + ms)
+}
+@MainActor private func vozPremium() -> String { L("Esto es de PandarIA Premium. Puedes verlo en el iPhone.", "This is part of PandarIA Premium. You can see it on your iPhone.", "Isso faz parte do PandarIA Premium. Você pode ver no iPhone.") }
+@MainActor private func vozAgua(_ t: Tienda) -> String {
+    guard let a = t.agua else { return L("Abre PandarIA en el iPhone una vez.", "Open PandarIA on your iPhone once.", "Abra o PandarIA no iPhone uma vez.") }
+    let falta = a.meta - t.aguaML
+    return L("Hoy llevas \(textoML(t.aguaML)) de \(textoML(a.meta)).", "Today you have had \(textoML(t.aguaML)) of \(textoML(a.meta)).", "Hoje você bebeu \(textoML(t.aguaML)) de \(textoML(a.meta)).") + (falta > 20 ? L(" Te faltan \(textoML(falta)).", " \(textoML(falta)) to go.", " Faltam \(textoML(falta)).") : L(" Meta cumplida.", " Goal reached.", " Meta cumprida."))
+}
+@MainActor private func vozAyuno(_ t: Tienda) -> String {
+    guard let i = t.ayunoInicio else { return L("No tienes un ayuno en marcha.", "You do not have a fast running.", "Você não tem um jejum em andamento.") }
+    let base = L("Llevas \(duracionR(Date().timeIntervalSince(i))) de ayuno.", "You have fasted for \(duracionR(Date().timeIntervalSince(i))).", "Você está em jejum há \(duracionR(Date().timeIntervalSince(i)))."), h = t.ayunoMetaH
+    guard h > 0 else { return base }
+    let fin = i.addingTimeInterval(h * 3600), hora = fin.formatted(date: .omitted, time: .shortened)
+    return base + (fin > Date() ? L(" Terminas a las \(hora).", " You finish at \(hora).", " Termina às \(hora).") : L(" Ya cumpliste tu meta.", " You have reached your goal.", " Você já atingiu sua meta."))
+}
+@MainActor private func vozSemana(_ t: Tienda) -> String {
+    var cal = Calendar(identifier: .gregorian); cal.firstWeekday = 2; cal.minimumDaysInFirstWeek = 4
+    if let s = t.voz?.semana, let i = cal.dateInterval(of: .weekOfYear, for: Date()), t.voz?.lun == clave(i.start) { return s }
+    return L("Esta semana todavía no has entrenado.", "You have not trained yet this week.", "Esta semana você ainda não treinou.")
+}
+@MainActor private func vozDeficit(_ t: Tienda) -> String {
+    guard t.premium else { return vozPremium() }
+    if let s = t.voz?.deficit, t.voz?.day == clave(Date()) { return s }
+    return L("Hoy todavía no has apuntado comida.", "You have not logged any food today.", "Hoje você ainda não anotou comida.")
+}
+
+@available(watchOS 10.0, *)
+enum RelojComidaVoz: String, AppEnum {
+    case desayuno, almuerzo, merienda, cena
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Comida"
+    static var caseDisplayRepresentations: [RelojComidaVoz: DisplayRepresentation] = [.desayuno: "mi desayuno", .almuerzo: "mi almuerzo", .merienda: "mi merienda", .cena: "mi cena"]
+}
+@available(watchOS 10.0, *)
+enum RelojDatoVoz: String, AppEnum {
+    case semana, deficit, agua, ayuno
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Dato"
+    static var caseDisplayRepresentations: [RelojDatoVoz: DisplayRepresentation] = [.semana: "mi semana", .deficit: "mi déficit", .agua: "mi agua", .ayuno: "mi ayuno"]
+}
+@available(watchOS 10.0, *)
+struct RelojVozComida: AppIntent {
+    static var title: LocalizedStringResource = "Añadir mi comida de siempre"
+    static var description = IntentDescription("Premium: apunta tu desayuno, almuerzo, merienda o cena de siempre.")
+    @Parameter(title: "Comida") var comida: RelojComidaVoz
+    static var parameterSummary: some ParameterSummary { Summary("Añadir \(\.$comida)") }
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let m = comida.rawValue
+        let txt: String = await MainActor.run {
+            let t = Tienda.compartida
+            guard t.premium else { return vozPremium() }
+            guard let c = t.voz?.comidas?[m] else { return L("Todavía no sé cuál es. Guárdala con ese nombre en el iPhone, en Nutrición.", "I do not know which one it is yet. Save it with that name on your iPhone, in Nutrition.", "Ainda não sei qual é. Salve com esse nome no iPhone, em Nutrição.") }
+            t.anotarComidaVoz(m); return c.t ?? c.n ?? ""
+        }
+        await darTiempo()
+        return .result(dialog: IntentDialog(stringLiteral: txt))
+    }
+}
+@available(watchOS 10.0, *)
+struct RelojVozAgua: AppIntent {
+    static var title: LocalizedStringResource = "Cuánta agua llevo"
+    static var description = IntentDescription("Dice el agua de hoy y lo que falta para tu meta.")
+    func perform() async throws -> some IntentResult & ProvidesDialog { .result(dialog: IntentDialog(stringLiteral: await MainActor.run { vozAgua(Tienda.compartida) })) }
+}
+@available(watchOS 10.0, *)
+struct RelojVozAyuno: AppIntent {
+    static var title: LocalizedStringResource = "Cuánto llevo de ayuno"
+    static var description = IntentDescription("Dice cuánto llevas ayunando y a qué hora terminas.")
+    func perform() async throws -> some IntentResult & ProvidesDialog { .result(dialog: IntentDialog(stringLiteral: await MainActor.run { vozAyuno(Tienda.compartida) })) }
+}
+@available(watchOS 10.0, *)
+struct RelojVozAyunoFin: AppIntent {
+    static var title: LocalizedStringResource = "Terminar ayuno"
+    static var description = IntentDescription("Premium: termina el ayuno en marcha y lo guarda.")
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let txt: String = await MainActor.run {
+            let t = Tienda.compartida
+            guard let i = t.ayunoInicio else { return vozAyuno(t) }
+            guard t.premium else { return L("Terminar el ayuno desde el reloj es Premium. Hazlo en el iPhone.", "Ending the fast on the watch is Premium. Do it on your iPhone.", "Terminar o jejum no relógio é Premium. Faça no iPhone.") }
+            t.terminarAyuno(); let s = duracionR(Date().timeIntervalSince(i))
+            return L("Ayuno terminado: \(s).", "Fast ended: \(s).", "Jejum terminado: \(s).")
+        }
+        await darTiempo()
+        return .result(dialog: IntentDialog(stringLiteral: txt))
+    }
+}
+@available(watchOS 10.0, *)
+struct RelojVozToca: AppIntent {
+    static var title: LocalizedStringResource = "Qué me toca hoy"
+    static var description = IntentDescription("Dice la rutina de hoy.")
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let txt: String = await MainActor.run {
+            guard let r = Tienda.compartida.hoy else { return L("Hoy no tienes una rutina pendiente.", "You have no routine left for today.", "Você não tem uma rotina pendente hoje.") }
+            return L("Hoy toca \(r.nombre): \(r.ejercicios.count) ejercicios, unos \(r.minutos) minutos.", "Today is \(r.nombre): \(r.ejercicios.count) exercises, about \(r.minutos) minutes.", "Hoje é \(r.nombre): \(r.ejercicios.count) exercícios, uns \(r.minutos) minutos.")
+        }
+        return .result(dialog: IntentDialog(stringLiteral: txt))
+    }
+}
+@available(watchOS 10.0, *)
+struct RelojVozComer: AppIntent {
+    static var title: LocalizedStringResource = "Qué me recomiendas comer"
+    static var description = IntentDescription("Premium: una receta apta para ti para tu próxima comida.")
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let h = Calendar.current.component(.hour, from: Date()), m = h < 11 ? "desayuno" : (h < 15 ? "almuerzo" : (h < 19 ? "merienda" : "cena"))
+        let txt: String = await MainActor.run {
+            let t = Tienda.compartida
+            guard t.premium else { return vozPremium() }
+            if t.voz?.day == clave(Date()), let r = t.voz?.comer?[m] { return r + (t.voz?.resta ?? "") }
+            return L("Abre las recetas en el iPhone y vuelve a preguntarme.", "Open the recipes on your iPhone and ask me again.", "Abra as receitas no iPhone e pergunte de novo.")
+        }
+        return .result(dialog: IntentDialog(stringLiteral: txt))
+    }
+}
+@available(watchOS 10.0, *)
+struct RelojVozConsulta: AppIntent {
+    static var title: LocalizedStringResource = "Cómo voy"
+    static var description = IntentDescription("Dice cómo va tu semana, tu agua, tu ayuno o, con Premium, tu déficit de calorías.")
+    @Parameter(title: "Dato", default: .semana) var dato: RelojDatoVoz
+    static var parameterSummary: some ParameterSummary { Summary("Cómo va \(\.$dato)") }
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let q = dato
+        let txt: String = await MainActor.run {
+            let t = Tienda.compartida
+            switch q { case .semana: return vozSemana(t); case .deficit: return vozDeficit(t); case .agua: return vozAgua(t); case .ayuno: return vozAyuno(t) }
+        }
+        return .result(dialog: IntentDialog(stringLiteral: txt))
+    }
+}
+
 @available(watchOS 10.0, *)
 struct RelojAtajos: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
-        AppShortcut(intent: RelojAguaIntent(), phrases: ["Añadir agua en \(.applicationName)", "Add water in \(.applicationName)", "Adicionar água no \(.applicationName)"])
-        AppShortcut(intent: RelojAyunoIntent(), phrases: ["Empezar ayuno en \(.applicationName)", "Start fast in \(.applicationName)", "Começar jejum no \(.applicationName)"])
-        AppShortcut(intent: RelojEntrenoIntent(), phrases: ["Empezar entreno en \(.applicationName)", "Start workout in \(.applicationName)", "Começar treino no \(.applicationName)"])
+        // @frases (scripts/frases-siri.mjs)
+        AppShortcut(intent: RelojVozComida(), phrases: [
+            "Añade \(\.$comida) en \(.applicationName)",
+            "Añadir \(\.$comida) en \(.applicationName)",
+            "Apunta \(\.$comida) en \(.applicationName)",
+            "Registra \(\.$comida) en \(.applicationName)",
+            "Suma \(\.$comida) en \(.applicationName)",
+            "Añade mi comida en \(.applicationName)"
+        ], shortTitle: "Añadir comida", systemImageName: "fork.knife")
+        AppShortcut(intent: RelojAguaIntent(), phrases: [
+            "Añadir agua en \(.applicationName)",
+            "Añade agua en \(.applicationName)",
+            "Sumar un vaso de agua en \(.applicationName)",
+            "Apunta un vaso de agua en \(.applicationName)",
+            "Bebí agua en \(.applicationName)",
+            "Registra agua en \(.applicationName)"
+        ], shortTitle: "Añadir agua", systemImageName: "drop.fill")
+        AppShortcut(intent: RelojVozAgua(), phrases: [
+            "Cuánta agua llevo en \(.applicationName)",
+            "Cuánta agua llevo hoy en \(.applicationName)",
+            "Cuánta agua he bebido en \(.applicationName)",
+            "Cuánta agua me falta en \(.applicationName)",
+            "Dime mi agua de hoy en \(.applicationName)"
+        ], shortTitle: "Cuánta agua llevo", systemImageName: "drop")
+        AppShortcut(intent: RelojAyunoIntent(), phrases: [
+            "Empezar ayuno en \(.applicationName)",
+            "Empieza mi ayuno en \(.applicationName)",
+            "Iniciar ayuno en \(.applicationName)",
+            "Empezar a ayunar con \(.applicationName)",
+            "Inicia mi ayuno en \(.applicationName)"
+        ], shortTitle: "Empezar ayuno", systemImageName: "moon.fill")
+        AppShortcut(intent: RelojVozAyunoFin(), phrases: [
+            "Terminar ayuno en \(.applicationName)",
+            "Termina mi ayuno en \(.applicationName)",
+            "Acabar ayuno en \(.applicationName)",
+            "Dejar de ayunar con \(.applicationName)",
+            "Finalizar ayuno en \(.applicationName)"
+        ], shortTitle: "Terminar ayuno", systemImageName: "stop.fill")
+        AppShortcut(intent: RelojVozAyuno(), phrases: [
+            "Cuánto llevo de ayuno en \(.applicationName)",
+            "Cuánto llevo ayunando en \(.applicationName)",
+            "Cuánto me falta de ayuno en \(.applicationName)",
+            "Cuándo termina mi ayuno en \(.applicationName)",
+            "Cuántas horas llevo de ayuno en \(.applicationName)"
+        ], shortTitle: "Cuánto llevo de ayuno", systemImageName: "timer")
+        AppShortcut(intent: RelojEntrenoIntent(), phrases: [
+            "Empezar entreno en \(.applicationName)",
+            "Empieza mi entreno en \(.applicationName)",
+            "Empezar a entrenar con \(.applicationName)",
+            "Vamos a entrenar con \(.applicationName)",
+            "Iniciar entreno en \(.applicationName)"
+        ], shortTitle: "Empezar entreno", systemImageName: "dumbbell.fill")
+        AppShortcut(intent: RelojVozToca(), phrases: [
+            "Qué me toca hoy en \(.applicationName)",
+            "Qué entreno me toca en \(.applicationName)",
+            "Qué toca entrenar hoy en \(.applicationName)",
+            "Cuál es mi rutina de hoy en \(.applicationName)",
+            "Dime mi entreno de hoy en \(.applicationName)"
+        ], shortTitle: "Qué me toca hoy", systemImageName: "calendar")
+        AppShortcut(intent: RelojVozComer(), phrases: [
+            "Qué me recomiendas comer en \(.applicationName)",
+            "Qué tengo recomendado de comer en \(.applicationName)",
+            "Qué como hoy con \(.applicationName)",
+            "Qué puedo comer en \(.applicationName)",
+            "Recomiéndame una comida en \(.applicationName)",
+            "Qué ceno hoy con \(.applicationName)"
+        ], shortTitle: "Qué comer", systemImageName: "leaf.fill")
+        AppShortcut(intent: RelojVozConsulta(), phrases: [
+            "Cómo va \(\.$dato) en \(.applicationName)",
+            "Muéstrame cómo va \(\.$dato) en \(.applicationName)",
+            "Dime cómo va \(\.$dato) en \(.applicationName)",
+            "Cómo llevo \(\.$dato) en \(.applicationName)",
+            "Cómo voy en \(.applicationName)"
+        ], shortTitle: "Cómo voy", systemImageName: "chart.bar.fill")
+        // @fin
     }
 }
 

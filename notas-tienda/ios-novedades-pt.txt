@@ -7,4 +7,5 @@ PandarIA 2.0. Novidades:
 • Barra nova, app mais fluido e leve: a música é baixada à parte.
 • Jejum renovado e ícones do app para escolher.
 • Premium anual, também no plano família, e 7 dias grátis para experimentar.
+• Siri no iPhone e no Apple Watch: sua refeição, sua água, seu jejum e como você está indo.
 • Correções de erros menores.
