@@ -10,5 +10,20 @@
 	<string>PandarIA Fit lee tu pulso y tus calorías durante el entreno para mostrártelos en vivo. Los datos se quedan en tus dispositivos.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>PandarIA Fit guarda tus entrenos en Salud y Fitness, con el pulso y las calorías, para que cuenten en tus anillos.</string>
+	<key>INAlternativeAppNames</key>
+	<array>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>PandarIA</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Pandaria</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Pandaria Fit</string>
+		</dict>
+	</array>
 </dict>
 </plist>

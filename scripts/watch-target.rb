@@ -3,6 +3,7 @@
 # Copia watch/PandarIAWatch a ios/App/PandarIAWatch, crea el destino de watchOS 10 y lo mete dentro de la app de iPhone.
 require 'xcodeproj'
 require 'fileutils'
+require_relative 'textos-idiomas'
 
 raiz = File.expand_path('..', __dir__)
 dest = File.join(raiz, 'ios/App/PandarIAWatch')
@@ -39,6 +40,8 @@ unless idiomas.empty?
   proj.root_object.known_regions = (proj.root_object.known_regions | idiomas | ['Base'])
   puts "Permisos del reloj traducidos: #{idiomas.join(', ')}"
 end
+
+textos_por_idioma(proj, reloj, grupo, dest, %w[AppShortcuts Localizable])   # 2.0 · Siri en el reloj
 
 reloj.build_configurations.each do |c|
   s = c.build_settings

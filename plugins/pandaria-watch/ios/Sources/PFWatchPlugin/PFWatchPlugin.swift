@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import Capacitor
 import WatchConnectivity
 import HealthKit
@@ -18,7 +19,9 @@ public class PFWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
         CAPPluginMethod(name: "contexto", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "enVivo", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "abrirReloj", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "guardarEntreno", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "guardarEntreno", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "pendientes", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "confirmar", returnType: CAPPluginReturnPromise)
     ]
     private var ctx: [String: Any] = [:]
     private let salud = HKHealthStore()
@@ -138,9 +141,39 @@ public class PFWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
     public func sessionReachabilityDidChange(_ session: WCSession) { notifyListeners("estado", data: info()) }
     public func sessionWatchStateDidChange(_ session: WCSession) { notifyListeners("estado", data: info()) }
 
+    // 2.0 (Eddy, 24 dic) · cola propia: con el iPhone bloqueado o la app cerrada, la orden llegaba aquí pero la parte web dormía o
+    // la había cerrado iOS, y se perdía. Ahora se guarda antes de avisar y solo se borra cuando la app confirma que la aplicó.
+    private static let claveCola = "pfReloj.cola"
+    private static let candado = NSLock()
+    private static let duras: Set<String> = ["agua", "aguaDeshacer", "comida", "comidaDeshacer", "diaCalor", "ayunoEmpezar", "ayunoTerminar", "ayunoPlan", "mpExtraHecho"]
+    private static func clave(_ txt: String) -> String? {
+        guard let d = txt.data(using: .utf8), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], let c = o["c"] as? String else { return nil }
+        if c == "sesionReloj" { return ((o["s"] as? [String: Any])?["id"] as? String).map { "s:" + $0 } }
+        return duras.contains(c) ? o["id"] as? String : nil
+    }
+    private static func cola(_ cambio: ((inout [[String: String]]) -> Void)? = nil) -> [[String: String]] {
+        candado.lock(); defer { candado.unlock() }
+        var L = (UserDefaults.standard.array(forKey: claveCola) as? [[String: String]]) ?? []
+        if let cambio { cambio(&L); UserDefaults.standard.set(Array(L.suffix(300)), forKey: claveCola) }
+        return L
+    }
+    @objc func pendientes(_ call: CAPPluginCall) { call.resolve(["ordenes": Self.cola().compactMap { $0["m"] }]) }
+    @objc func confirmar(_ call: CAPPluginCall) {
+        let ids = Set((call.getArray("ids") ?? []).compactMap { $0 as? String })
+        _ = Self.cola { $0.removeAll { ids.contains($0["k"] ?? "") } }
+        call.resolve()
+    }
+
     private func recibir(_ m: [String: Any]) {
         guard let txt = m["m"] as? String else { return }
-        DispatchQueue.main.async { self.notifyListeners("mensaje", data: ["m": txt], retainUntilConsumed: true) }
+        if let k = Self.clave(txt) { _ = Self.cola { L in if !L.contains(where: { $0["k"] == k }) { L.append(["k": k, "m": txt]) } } }
+        DispatchQueue.main.async {
+            // unos segundos de margen para que la app la aplique y conteste al reloj aunque esté en segundo plano
+            var tarea = UIBackgroundTaskIdentifier.invalid
+            tarea = UIApplication.shared.beginBackgroundTask(withName: "reloj") { UIApplication.shared.endBackgroundTask(tarea); tarea = .invalid }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 12) { if tarea != .invalid { UIApplication.shared.endBackgroundTask(tarea); tarea = .invalid } }
+            self.notifyListeners("mensaje", data: ["m": txt], retainUntilConsumed: true)
+        }
     }
     public func session(_ session: WCSession, didReceiveMessage message: [String: Any]) { recibir(message) }
     public func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {

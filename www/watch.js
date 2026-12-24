@@ -58,7 +58,14 @@
   /* ---------- 1.13 · Agua, ayuno y nutrición en el reloj (fases 3 y 4) ---------- */
   const hechos = () => (S.watchHechos = Array.isArray(S.watchHechos) ? S.watchHechos : []);
   const yaHecho = id => !!id && hechos().includes(id);
-  const marcar = id => { if (!id) return; const H = hechos(); H.push(id); if (H.length > 300) H.splice(0, H.length - 300); };
+  const marcar = id => { if (!id) return; const H = hechos(); if (H.includes(id)) return; H.push(id); if (H.length > 300) H.splice(0, H.length - 300); };
+  /* 2.0 (Eddy, 24 dic) · Cada orden del reloj llega y se confirma: el reloj la repite hasta ver su id en «confirmadas» y el iPhone la
+     guarda en una cola propia (complemento PFWatch) hasta que se aplica, aunque la app esté cerrada. Si no se puede hacer, va en
+     «rechazos» con el motivo, y el reloj lo enseña. */
+  const rechazos = () => (S.watchRech = (Array.isArray(S.watchRech) ? S.watchRech : []).filter(x => x && Date.now() - x.t < 864e5).slice(-8));
+  const rechazar = (id, txt) => { if (!id){ avisoReloj(txt); return; } if (yaHecho(id)) return; marcar(id); rechazos().push({id, txt, t: Date.now()}); };
+  const DURAS = ['agua', 'aguaDeshacer', 'comida', 'comidaDeshacer', 'diaCalor', 'ayunoEmpezar', 'ayunoTerminar', 'ayunoPlan', 'mpExtraHecho'];
+  const claveOrden = o => o && DURAS.includes(o.c) && o.id ? String(o.id) : o && o.c === 'sesionReloj' && o.s && o.s.id ? 's:' + o.s.id : null;
   function aguaReloj(){
     const n = nut(), k = dayKey(), V = (typeof vasos === 'function' ? vasos() : [{n: 'Vaso', ml: 250}]);
     let ml = 0, meta = 2000; try{ ml = Math.round(waterToday(k)); meta = Math.round(waterGoal()); }catch(e){}
@@ -106,11 +113,12 @@
     }
     return o;
   }
+  const vasoReloj = () => { try{ return Math.round(+vasos()[0].ml) || 250; }catch(e){ return 250; } };
   // Agua desde el reloj: con su hora real (si llega tarde, cuenta a la hora en que se apuntó) y su id para no repetirla
   function aguaDesdeReloj(o){
-    if (yaHecho(o.id)) return; const ml = Math.max(1, Math.min(3000, Math.round(+o.ml || 0))); if (!ml) return;
+    if (yaHecho(o.id)) return; const ml = Math.min(3000, Math.round(+o.ml || 0)); if (!(ml > 0)) return;
     const t = o.t ? Math.min(Date.now(), o.t * 1000) : Date.now();
-    if (ml !== Math.round(+(typeof vasos === 'function' ? vasos()[0].ml : 250) || 250) && !prem()) return;   // gratis: solo el vaso configurado
+    if (ml !== vasoReloj() && !prem()) return;   // gratis: solo el vaso configurado
     wAdd(ml, t, o.nom ? String(o.nom).slice(0, 18) : null);
     const L = (nut().waterLog || {})[dayKey(t)] || []; const x = L.slice().reverse().find(e => e.t === t && e.ml === ml && !e.w); if (x) x.w = o.id;
     marcar(o.id); save();
@@ -118,6 +126,7 @@
   function aguaDeshacerReloj(o){
     const n = nut(); for (const k of Object.keys(n.waterLog || {})){ const L = n.waterLog[k]; const i = L.findIndex(e => e.w && e.w === o.ref);
       if (i >= 0){ const x = L.splice(i, 1)[0]; n.water[k] = Math.max(0, (n.water[k] || 0) - x.ml); save(); render.keep = true; render(); return; } }
+    marcar(o.ref);   // 2.0: si «Deshacer» llega antes que su vaso, ese vaso ya no se suma
   }
   function comidaDesdeReloj(o){
     if (!prem() || yaHecho(o.id)) return; const f = alimGet(o.fid); if (!f) return;
@@ -131,23 +140,36 @@
   function comidaDeshacerReloj(o){
     const n = nd(); for (const k of Object.keys(n.diario || {})){ const L = n.diario[k]; const i = L.findIndex(e => e.w && e.w === o.ref);
       if (i >= 0){ L.splice(i, 1); if (!L.length) delete n.diario[k]; save(); render.keep = true; render(); return; } }
+    marcar(o.ref);
   }
   const avisoReloj = txt => { safe(() => W.enVivo({json: JSON.stringify({aviso: txt})})); ultA = ''; };
+  // El ayuno que se empezó en el reloj y necesita una pregunta antes (peso bajo, comer poco): se hace en el iPhone en cuanto se vea,
+  // y si dice que sí empieza a la hora en que se tocó en el reloj. Pasada 1 hora ya no se pregunta.
+  function ayunoPendiente(){
+    const p = S.watchAyuno; if (!p || document.hidden) return;
+    if (Date.now() - p.t > 36e5 || nut().fast.active){ delete S.watchAyuno; save(); return; }
+    if (MODALS.length || S.active || (typeof INT !== 'undefined' && INT)) return;
+    delete S.watchAyuno; save();
+    fastRiesgoAntes(() => { const f = nut().fast; if (f.active) return; delete f.deshacer; f.active = {start: ayunoInicioLibre(p.t), goalH: (FAST_PLANS[f.plan] || {}).h || null}; save(); render.keep = true; render(); });
+  }
   function ayunoEmpezarReloj(o){
     if (yaHecho(o.id)) return; const f = nut().fast;
-    if (!f.screened || f.blocked){ avisoReloj(T('Configura el ayuno en el iPhone para poder empezarlo desde el reloj', 'Set up fasting on your iPhone to start it from your watch', 'Configure o jejum no iPhone para começar pelo relógio')); return; }
+    if (!f.screened || f.blocked){ rechazar(o.id, T('Configura el ayuno en el iPhone para poder empezarlo desde el reloj', 'Set up fasting on your iPhone to start it from your watch', 'Configure o jejum no iPhone para começar pelo relógio')); return; }
     if (f.active){ marcar(o.id); return; }
     // auditoría 2: menor de 18, embarazo, TCA o IMC bajo → no se empieza desde el reloj
     let veto = null; try{ veto = typeof ayunoVetado === 'function' ? ayunoVetado() : null; }catch(e){}
-    if (veto){ avisoReloj(veto === 'menor' ? T('El ayuno no se recomienda en menores de 18 años', 'Fasting is not recommended for under-18s', 'O jejum não é recomendado para menores de 18 anos') : veto === 'emb' ? T('En el embarazo o la lactancia no se recomienda ayunar', 'Fasting is not recommended during pregnancy or breastfeeding', 'Na gravidez ou na amamentação não se recomenda jejuar') : T('Por tu perfil, el ayuno no es recomendable sin supervisión', 'Given your profile, fasting is not advisable without supervision', 'Pelo seu perfil, o jejum não é recomendável sem supervisão')); marcar(o.id); return; }
+    if (veto){ rechazar(o.id, veto === 'menor' ? T('El ayuno no se recomienda en menores de 18 años', 'Fasting is not recommended for under-18s', 'O jejum não é recomendado para menores de 18 anos') : veto === 'emb' ? T('En el embarazo o la lactancia no se recomienda ayunar', 'Fasting is not recommended during pregnancy or breastfeeding', 'Na gravidez ou na amamentação não se recomenda jejuar') : T('Por tu perfil, el ayuno no es recomendable sin supervisión', 'Given your profile, fasting is not advisable without supervision', 'Pelo seu perfil, o jejum não é recomendável sem supervisão')); return; }
     // si PandarIA tiene que avisar antes (embarazo o poco peso / comer poco), se responde en el iPhone
     let riesgo = false; try{ riesgo = (typeof embarazada === 'function' && embarazada()) || (typeof riesgoPeso === 'function' && !!riesgoPeso()); }catch(e){}
-    if (riesgo){ avisoReloj(T('PandarIA quiere comentarte algo antes de ayunar: ábrelo en el iPhone', 'PandarIA wants to tell you something before fasting: open it on your iPhone', 'O PandarIA quer te dizer algo antes do jejum: abra no iPhone')); return; }
-    const t = o.t ? Math.min(Date.now(), o.t * 1000) : Date.now();
+    if (riesgo){ rechazar(o.id, T('PandarIA quiere comentarte algo antes de ayunar: ábrelo en el iPhone', 'PandarIA wants to tell you something before fasting: open it on your iPhone', 'O PandarIA quer te dizer algo antes do jejum: abra no iPhone')); S.watchAyuno = {t: o.t ? Math.min(Date.now(), o.t * 1000) : Date.now()}; ayunoPendiente(); return; }
+    const t = (typeof ayunoInicioLibre === 'function' ? ayunoInicioLibre : x => x)(o.t ? Math.min(Date.now(), o.t * 1000) : Date.now());
+    // si «Terminar» llegó antes que este «Empezar» (se cruzaron por el camino), el ayuno entra ya terminado
+    if (S.watchFin > t){ const end = S.watchFin, el = (end - t) / 36e5, h = (FAST_PLANS[f.plan] || {}).h || null; delete S.watchFin; fastHistAdd({start: t, end, goalH: h, ok: !h || el >= h}); marcar(o.id); save(); render.keep = true; render(); return; }
+    delete S.watchFin;
     delete f.deshacer; f.active = {start: t, goalH: (FAST_PLANS[f.plan] || {}).h || null}; marcar(o.id); save(); render.keep = true; render();
   }
   function ayunoTerminarReloj(o){
-    if (!prem() || yaHecho(o.id)) return; const f = nut().fast, a = f.active; if (!a){ marcar(o.id); return; }
+    if (!prem() || yaHecho(o.id)) return; const f = nut().fast, a = f.active; if (!a){ if (o.t) S.watchFin = o.t * 1000; marcar(o.id); return; }
     const end = o.t ? Math.max(a.start, Math.min(Date.now(), o.t * 1000)) : Date.now(), el = (end - a.start) / 3600000;
     if (el >= (typeof FAST_MIN_H === 'number' ? FAST_MIN_H : 1)){ if (typeof window.fastHistAdd === 'function') window.fastHistAdd({start: a.start, end, goalH: a.goalH, ok: !a.goalH || el >= a.goalH}); else { f.history.push({start: a.start, end, goalH: a.goalH, ok: !a.goalH || el >= a.goalH}); f.history = f.history.slice(-1100); } }
     f.active = null; f.deshacer = {a: {start: a.start, goalH: a.goalH}, end, guardado: el >= 1}; marcar(o.id); save(); render.keep = true; render();
@@ -283,6 +305,7 @@
     return {v: 1, idioma: (typeof LANG === 'function' ? LANG() : 'es'), premium: prem(),
       unidades: {peso: typeof uP === 'function' ? uP() : 'kg', agua: typeof uA === 'function' ? uA() : 'ml'}, numerosGrandes: !!w.grandes, aviso10: !!w.aviso10, pulso: !!w.pulso,
       secciones: prem() ? seccVisibles() : SECC.slice(),
+      confirmadas: hechos().slice(-60), rechazos: rechazos().map(x => ({id: x.id, txt: x.txt})),
       hoy: hoy ? hoy.id : null, rutinas: rs.slice(0, 40).map(rutinaReloj), resumen: resumen(),
       agua: (() => { try{ return aguaReloj(); }catch(e){ return null; } })(), ayuno: (() => { try{ return ayunoReloj(); }catch(e){ return null; } })(),
       nutricion: (() => { try{ return nutricionReloj(); }catch(e){ return null; } })(),
@@ -387,7 +410,18 @@
 
   /* ---------- Órdenes del reloj ---------- */
   function orden(m){
-    let o; try{ o = JSON.parse(m); }catch(e){ return; }
+    let o; try{ o = JSON.parse(m); }catch(e){ return; } if (!o || typeof o !== 'object') return;
+    const k = claveOrden(o); let bien = true;
+    // con Premium aún sin comprobar (la app acaba de abrirse), lo que es Premium espera en la cola en vez de perderse
+    if (k && !prem() && ['comida', 'comidaDeshacer', 'diaCalor', 'ayunoTerminar', 'ayunoPlan', 'mpExtraHecho'].concat(Math.round(+o.ml || 0) !== vasoReloj() ? ['agua'] : []).includes(o.c) && o.t && Date.now() - o.t * 1000 < 36e5) return;
+    if (!k || k.startsWith('s:') || !yaHecho(o.id)){ try{ orden0(o); }catch(e){ bien = false; try{ console.error('reloj', o.c, e); }catch(_){} } }
+    if (k && bien){ if (!k.startsWith('s:')) marcar(o.id);   // aunque no se pudiera hacer (gratis, repetida…): no se vuelve a pedir
+      try{ save(true); }catch(e){} safe(() => W.confirmar && W.confirmar({ids: [k]})); ultC = ''; }
+    pedir();
+  }
+  // Las que guardó el iPhone con la app cerrada o dormida: se aplican al abrir y al volver, en orden y una sola vez
+  function pendientesNativas(){ safe(() => { const p = W.pendientes && W.pendientes(); return p && p.then ? p.then(r => { ((r && r.ordenes) || []).forEach(orden); ayunoPendiente(); }) : null; }); }
+  function orden0(o){
     // 1.13 · las órdenes que llegan tarde (se quedaron en cola con la app del iPhone cerrada) no se ejecutan: antes, un
     // «empezar» viejo podía arrancar un entreno solo, horas después. Las sesiones hechas en el reloj sí llegan siempre.
     // Solo se descartan las que no tienen sentido tarde (empezar, +30 s, saltar descanso); las series marcadas en el reloj
@@ -460,7 +494,6 @@
       // el reloj empezó su sesión de entreno: el pulso y las calorías los guarda él en Salud (el iPhone no escribe calorías estimadas)
       case 'sesion': window.__pfRelojSesion = !!o.on; if (a) a.relojAW = true; break;
     }
-    pedir();
   }
 
   // Sesión del reloj → historial (una sola vez por id; ya está en Salud, así que aquí no se escribe nada en Salud)
@@ -595,7 +628,8 @@
     { const cl = closeLayer; if (typeof cl === 'function') closeLayer = function(){ const r = cl.apply(this, arguments); pedir(); return r; }; }
     { const ol = openLayer; if (typeof ol === 'function') openLayer = function(){ const r = ol.apply(this, arguments); pedir(); return r; }; }
     setInterval(pedir, 30000);   // el resumen del día (agua, ayuno, puntos) aunque no cambie nada más
-    document.addEventListener('visibilitychange', () => { ultC = ''; pedir(); });
+    document.addEventListener('visibilitychange', () => { ultC = ''; pedir(); if (!document.hidden) pendientesNativas(); });
+    pendientesNativas(); [15000, 60000].forEach(ms => setTimeout(pendientesNativas, ms)); setInterval(() => { if (S.watchAyuno) ayunoPendiente(); }, 5000);
   }
   const listo = () => typeof S !== 'undefined' && S && S.settings && typeof SCREENS === 'object';
   const go = () => listo() ? iniciar() : setTimeout(go, 100);

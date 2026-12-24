@@ -26,6 +26,9 @@ struct DatosIPhone: Decodable {
     let prueba: Bool?            // ¿puede usar todavía la prueba de 7 días? (para el aviso del candado)
     let zonas: ZonasIPhone?      // Premium con las zonas encendidas: dónde empieza cada zona (lpm)
     struct Uni: Decodable { let peso: String?; let agua: String? }
+    struct Rechazo: Decodable { let id: String; let txt: String }
+    let confirmadas: [String]?   // 2.0 · órdenes del reloj que el iPhone ya atendió
+    let rechazos: [Rechazo]?     // … y las que no pudo hacer, con el motivo
     let unidades: Uni?           // 1.13 · kg o lb, ml u oz (las de la app del iPhone)
 }
 

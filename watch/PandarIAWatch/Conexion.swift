@@ -31,6 +31,48 @@ final class Conexion: NSObject, WCSessionDelegate {
         }
     }
 
+    // 2.0 (Eddy, 24 dic) · Órdenes que no se pueden perder (agua, comidas, ayuno, actividades): se guardan en el reloj y se repiten
+    // hasta que el iPhone las confirma con su id. Repetirlas no duplica nada: el iPhone reconoce el id.
+    private struct Salida: Codable { var id: String; var m: String; var t: Date; var intento: Date?; var entregada: Bool }
+    private static let claveSalida = "colaOrdenes"
+    private var salidas: [Salida] = (UserDefaults.standard.data(forKey: Conexion.claveSalida).flatMap { try? JSONDecoder().decode([Salida].self, from: $0) }) ?? [] {
+        didSet { UserDefaults.standard.set(try? JSONEncoder().encode(salidas), forKey: Self.claveSalida) }
+    }
+    /// ¿Sigue esperando la confirmación del iPhone?
+    func espera(_ id: String?) -> Bool { guard let id else { return false }; return salidas.contains { $0.id == id } }
+    func enviarSegura(_ o0: [String: Any], t: Date = Date()) {
+        var o = o0; o["t"] = t.timeIntervalSince1970
+        guard let id = o["id"] as? String, let d = try? JSONSerialization.data(withJSONObject: o), let txt = String(data: d, encoding: .utf8) else { return }
+        salidas = Array((salidas + [Salida(id: id, m: txt, t: t, intento: nil, entregada: false)]).suffix(200))
+        repetir()
+    }
+    /// Manda lo que falta, en orden. Lo ya entregado se repite solo si pasa un minuto sin confirmarse.
+    func repetir() {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated, !salidas.isEmpty else { return }
+        let ahora = Date(), s = WCSession.default
+        var L = salidas.filter { ahora.timeIntervalSince($0.t) < 7 * 86400 }
+        for i in L.indices {
+            if let u = L[i].intento, ahora.timeIntervalSince(u) < (L[i].entregada ? 60 : 8) { continue }
+            L[i].intento = ahora
+            let id = L[i].id, txt = L[i].m
+            if s.isReachable {
+                s.sendMessage(["m": txt], replyHandler: { [weak self] _ in DispatchQueue.main.async { self?.entregada(id) } },
+                              errorHandler: { [weak self] _ in DispatchQueue.main.async { self?.porCola(id, txt) } })
+            } else { porColaYa(txt); L[i].entregada = true }
+        }
+        salidas = L
+    }
+    private func entregada(_ id: String) { if let i = salidas.firstIndex(where: { $0.id == id }) { salidas[i].entregada = true } }
+    private func porCola(_ id: String, _ txt: String) { guard espera(id) else { return }; porColaYa(txt); entregada(id) }
+    // la cola del sistema ya entrega sola cuando puede: no se mete dos veces lo mismo
+    private func porColaYa(_ txt: String) {
+        guard !WCSession.default.outstandingUserInfoTransfers.contains(where: { $0.userInfo["m"] as? String == txt }) else { return }
+        WCSession.default.transferUserInfo(["m": txt])
+    }
+    /// iPhone con una versión anterior, que no confirma: basta con que la recibiera
+    func soltarEntregadas() { if salidas.contains(where: { $0.entregada }) { salidas.removeAll { $0.entregada } } }
+    func confirmadas(_ ids: [String]) { let x = Set(ids); if salidas.contains(where: { x.contains($0.id) }) { salidas.removeAll { x.contains($0.id) } } }
+
     // Entrega garantizada (aunque el iPhone esté lejos o la app cerrada): llega cuando se pueda, en orden
     @discardableResult func enviarSiempre(_ o: [String: Any]) -> Bool {
         guard WCSession.isSupported(), WCSession.default.activationState == .activated,

@@ -30,7 +30,7 @@ final class Delegado: NSObject, WKApplicationDelegate {
         }
     }
     private func programarRefresco() {
-        WKApplication.shared().scheduleBackgroundRefresh(withPreferredDate: Date().addingTimeInterval(30 * 60), userInfo: nil) { _ in }
+        WKApplication.shared().scheduleBackgroundRefresh(withPreferredDate: Date().addingTimeInterval(PendientesReloj.leer().isEmpty ? 30 * 60 : 15 * 60), userInfo: nil) { _ in }
     }
 }
 
@@ -44,6 +44,6 @@ struct PandarIAWatchApp: App {
             ContentView().environmentObject(tienda)
         }
         // 1.14 · lo tocado en el Smart Stack con la app cerrada se manda al iPhone al volver
-        .onChange(of: fase) { _, f in if f == .active { aplicarPendientesReloj(tienda) } }
+        .onChange(of: fase) { _, f in if f == .active { aplicarPendientesReloj(tienda); tienda.conexion.repetir() } }
     }
 }

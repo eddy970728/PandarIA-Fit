@@ -38,10 +38,11 @@ final class Tienda: ObservableObject {
         var deshecha = false
         var vista = false             // el iPhone ya la confirmó alguna vez
     }
-    struct AyunoLocal: Codable, Equatable { var empezar: Bool; var t: Date; var metaH: Double }
+    struct AyunoLocal: Codable, Equatable { var empezar: Bool; var t: Date; var metaH: Double; var id: String? }
     @Published var opsAgua: [Op] = [] { didSet { guardarOps() } }
     @Published var opsComida: [Op] = [] { didSet { guardarOps() } }
     @Published var ayunoLocal: AyunoLocal? { didSet { guardarOps() } }
+    private var planId: String?, calorId: String?
     @Published var planLocal: String? { didSet { guardarOps() } }
     @Published var calorLocal: Bool? { didSet { guardarOps() } }
     @Published var ultimaComida: Op?       // para «Deshacer» unos segundos después de apuntar
@@ -57,6 +58,7 @@ final class Tienda: ObservableObject {
     @Published var fasesVivo: FasesIPhone?       // 1.13: intervalos o clase guiada que se hacen en el iPhone
     private var ivNombre = "", ivInicio = Date()
     private var vigilar: AnyCancellable?
+    private var repetidor: Timer?
     private var ultimaComp: DatosComplicacion?
     private var ultimaRecarga = Date.distantPast
     var forzarComplicacion = false
@@ -89,9 +91,11 @@ final class Tienda: ObservableObject {
         conexion.alRecibirDatos = { [weak self] d in self?.aplicarDatos(d) }
         conexion.alRecibirVivo = { [weak self] d in self?.aplicarVivo(d) }
         salud.alEmpezar = { [weak self] in self?.conexion.enviar(["c": "sesion", "on": true]) }
-        conexion.alActivar = { [weak self] in self?.mandarPendientes() }
+        conexion.alActivar = { [weak self] in self?.mandarPendientes(); self?.conexion.repetir() }
         conexion.alComplicacion = { [weak self] in self?.forzarComplicacion = true }
-        conexion.alCambiar = { [weak self] ok in self?.iphoneCerca = ok; if ok { self?.mandarPendientes() } }
+        conexion.alCambiar = { [weak self] ok in self?.iphoneCerca = ok; if ok { self?.mandarPendientes(); self?.conexion.repetir() } }
+        // lo que el iPhone aún no confirmó se repite mientras la app está abierta
+        repetidor = Timer.scheduledTimer(withTimeInterval: 10, repeats: true) { [weak self] _ in self?.conexion.repetir() }
         // complicaciones: tras cualquier cambio (2 s de calma) se guarda el resumen para la esfera
         vigilar = objectWillChange.debounce(for: .seconds(2), scheduler: RunLoop.main).sink { [weak self] _ in self?.actualizarComplicaciones() }
         // hasta que el iPhone mande el idioma de la app, el del reloj (antes, español siempre)
@@ -298,26 +302,27 @@ final class Tienda: ObservableObject {
     // lo último que se apuntó desde el reloj hoy (para «Deshacer»)
     var ultimoAgua: Op? { opsAgua.last { !$0.deshecha && Calendar.current.isDateInToday($0.t) } }
 
-    func tomarAgua(_ ml: Double, nombre: String? = nil) {
+    func tomarAgua(_ ml: Double, nombre: String? = nil, t: Date = Date()) {
         guard ml > 0 else { return }
         let id = nuevoId("wa")
-        opsAgua.append(Op(id: id, ml: ml, nombre: nombre ?? "", t: Date()))
+        opsAgua.append(Op(id: id, ml: ml, nombre: nombre ?? "", t: t))
         var o: [String: Any] = ["c": "agua", "ml": ml, "id": id]
         if let nombre { o["nom"] = nombre }
-        conexion.enviar(o)
+        conexion.enviarSegura(o, t: t)
         WKInterfaceDevice.current().play(.success)
         if let a = agua, aguaML >= a.meta, aguaML - ml < a.meta { WKInterfaceDevice.current().play(.notification) }
     }
     func deshacerAgua() {
         guard let u = ultimoAgua, let i = opsAgua.firstIndex(of: u) else { return }
         opsAgua[i].deshecha = true
-        conexion.enviar(["c": "aguaDeshacer", "ref": u.id, "id": nuevoId("wd")])
+        conexion.enviarSegura(["c": "aguaDeshacer", "ref": u.id, "id": nuevoId("wd")])
         WKInterfaceDevice.current().play(.click)
     }
     func diaCalor(_ on: Bool) {
         guard premium else { return }
         calorLocal = on; calorLocalT = Date()
-        conexion.enviar(["c": "diaCalor", "on": on])
+        let id = nuevoId("wq"); calorId = id
+        conexion.enviarSegura(["c": "diaCalor", "on": on, "id": id])
         WKInterfaceDevice.current().play(.click)
     }
 
@@ -336,22 +341,25 @@ final class Tienda: ObservableObject {
         let k = planLocal ?? a.plan
         return a.planes.first { $0.k == k } ?? AyunoIPhone.Plan(k: a.plan, n: a.planN, h: a.metaH)
     }
-    func empezarAyuno() {
+    func empezarAyuno(t: Date = Date()) {
         guard let a = ayuno, a.puede, ayunoInicio == nil else { return }
-        ayunoLocal = AyunoLocal(empezar: true, t: Date(), metaH: planAyuno?.h ?? a.metaH)
-        conexion.enviar(["c": "ayunoEmpezar", "id": nuevoId("fe")])
+        let id = nuevoId("fe")
+        ayunoLocal = AyunoLocal(empezar: true, t: t, metaH: planAyuno?.h ?? a.metaH, id: id)
+        conexion.enviarSegura(["c": "ayunoEmpezar", "id": id], t: t)
         WKInterfaceDevice.current().play(.start)
     }
     func terminarAyuno() {
         guard premium, ayunoInicio != nil else { return }
-        ayunoLocal = AyunoLocal(empezar: false, t: Date(), metaH: 0)
-        conexion.enviar(["c": "ayunoTerminar", "id": nuevoId("ft")])
+        let id = nuevoId("ft")
+        ayunoLocal = AyunoLocal(empezar: false, t: Date(), metaH: 0, id: id)
+        conexion.enviarSegura(["c": "ayunoTerminar", "id": id])
         WKInterfaceDevice.current().play(.stop)
     }
     func cambiarPlan(_ k: String) {
         guard premium, ayunoInicio == nil else { return }
         planLocal = k; planLocalT = Date()
-        conexion.enviar(["c": "ayunoPlan", "plan": k])
+        let id = nuevoId("fp"); planId = id
+        conexion.enviarSegura(["c": "ayunoPlan", "plan": k, "id": id])
         WKInterfaceDevice.current().play(.click)
     }
 
@@ -386,20 +394,20 @@ final class Tienda: ObservableObject {
         let op = Op(id: id, ml: aguaML, kcal: f.k * x, p: f.p * x, c: f.c * x, g: f.g * x, m: m, nombre: f.n, t: Date())
         opsComida.append(op)
         ultimaComida = op
-        conexion.enviar(["c": "comida", "fid": f.id, "gr": (gr * 10).rounded() / 10, "por": por, "q": q, "m": m, "id": id])
+        conexion.enviarSegura(["c": "comida", "fid": f.id, "gr": (gr * 10).rounded() / 10, "por": por, "q": q, "m": m, "id": id])
         WKInterfaceDevice.current().play(.success)
     }
     func deshacerComida(_ id: String) {
         guard let i = opsComida.firstIndex(where: { $0.id == id }), !opsComida[i].deshecha else { return }
         opsComida[i].deshecha = true
         if ultimaComida?.id == id { ultimaComida = nil }
-        conexion.enviar(["c": "comidaDeshacer", "ref": id, "id": nuevoId("wx")])
+        conexion.enviarSegura(["c": "comidaDeshacer", "ref": id, "id": nuevoId("wx")])
         WKInterfaceDevice.current().play(.click)
     }
 
     // Al llegar datos nuevos del iPhone: se retiran los cambios locales ya confirmados (o rechazados)
     private func conciliar(vivo: Bool) {
-        let ahora = Date(), cerca = conexion.alcanzable
+        let ahora = Date()
         func limpiar(_ L0: [Op], _ hechos: [String]) -> [Op] {
             L0.compactMap { o0 in
                 var o = o0
@@ -408,7 +416,9 @@ final class Tienda: ObservableObject {
                 if !Calendar.current.isDateInToday(o.t) { return nil }
                 if !o.deshecha && hecho { return nil }                                       // ya está en lo que manda el iPhone
                 if o.deshecha && !hecho && (o.vista || ahora.timeIntervalSince(o.t) > 60) { return nil }
-                if vivo && cerca && !hecho && !o.deshecha && ahora.timeIntervalSince(o.t) > 90 { return nil }   // el iPhone no la aceptó
+                // 2.0: solo se retira si el iPhone ya la contestó (confirmada y no está entre las hechas = no la aceptó). Antes, a los
+                // 90 s se olvidaba aunque el iPhone no la hubiera recibido.
+                if vivo && !hecho && !o.deshecha && !conexion.espera(o.id) && ahora.timeIntervalSince(o.t) > 5 { return nil }
                 return o
             }
         }
@@ -416,10 +426,10 @@ final class Tienda: ObservableObject {
         if let n0 = nutri { let n = limpiar(opsComida, n0.hechos); if n != opsComida { opsComida = n } }
         if let l = ayunoLocal, let a = ayuno {
             let acuerdo = l.empezar ? a.inicio != nil : a.inicio == nil
-            if acuerdo || (vivo && cerca && ahora.timeIntervalSince(l.t) > 60) || !a.puede { ayunoLocal = nil }
+            if !conexion.espera(l.id), acuerdo || (vivo && ahora.timeIntervalSince(l.t) > 5) || !a.puede { ayunoLocal = nil }
         }
-        if let p = planLocal, let a = ayuno, a.plan == p || (vivo && cerca && ahora.timeIntervalSince(planLocalT) > 20) { planLocal = nil }
-        if let c = calorLocal, let a = agua, a.calor == c || (vivo && cerca && ahora.timeIntervalSince(calorLocalT) > 20) { calorLocal = nil }
+        if let p = planLocal, let a = ayuno, !conexion.espera(planId), a.plan == p || (vivo && ahora.timeIntervalSince(planLocalT) > 5) { planLocal = nil }
+        if let c = calorLocal, let a = agua, !conexion.espera(calorId), a.calor == c || (vivo && ahora.timeIntervalSince(calorLocalT) > 5) { calorLocal = nil }
     }
 
     private var cargando = false
@@ -540,6 +550,8 @@ final class Tienda: ObservableObject {
     }
     // 2.0 · refresco de fondo (cada ~30 min y al llegar datos del iPhone): relee el contexto y pone las complicaciones al día
     func refrescoFondo() {
+        if #available(watchOS 10.0, *) { MainActor.assumeIsolated { aplicarPendientesReloj(self) } }
+        conexion.repetir()
         conexion.releer()
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in self?.forzarComplicacion = true; self?.actualizarComplicaciones() }
     }
@@ -586,7 +598,7 @@ final class Tienda: ObservableObject {
                 self.resumenFin = ResumenFin(nombre: nombre, segundos: Int(Date().timeIntervalSince(s.inicio)), trabajo: Int(s.trabajo), kcal: self.salud.kcal,
                                              pulsoMedio: self.salud.pulsoMedio, zonas: self.zonas != nil ? self.salud.segZona : nil, espera: id)
                 let ejs: [[String: Any]] = s.porEjercicio.map { ["ex": $0.key, "s": Int($0.value.rounded())] }
-                self.conexion.enviar(["c": "mpExtraHecho", "k": a.k, "id": id, "inicio": s.inicio.timeIntervalSince1970,
+                self.conexion.enviarSegura(["c": "mpExtraHecho", "k": a.k, "id": id, "inicio": s.inicio.timeIntervalSince1970,
                                       "fin": Date().timeIntervalSince1970, "work": Int(s.trabajo.rounded()), "ejercicios": ejs, "datos": self.datosSalud()])
                 if var m = self.mp, let i = m.actividades?.firstIndex(where: { $0.k == a.k }) { m.actividades?[i].hecha = true; self.mp = m }
             }
@@ -698,7 +710,13 @@ final class Tienda: ObservableObject {
         prueba = x.prueba ?? true
         zonas = x.premium ? x.zonas : nil
         if guardar, let r = x.mipandaria?.rango { comprobarRango(r) }
+        // 2.0 · lo confirmado sale de la cola; lo que el iPhone no pudo hacer, con su motivo
+        if let c = x.confirmadas {
+            if guardar, let r = x.rechazos?.first(where: { conexion.espera($0.id) }) { ayunoLocal = nil; aviso = r.txt; WKInterfaceDevice.current().play(.failure) }
+            conexion.confirmadas(c)
+        } else if guardar { conexion.soltarEntregadas() }
         conciliar(vivo: guardar)
+        if guardar { conexion.repetir() }
         resumen = Resumen(kcalQuedan: r.kcalQuedan, kcalHoy: r.kcalHoy, agua: r.agua, aguaObjetivo: r.aguaObjetivo,
                           ayunoInicio: r.ayunoInicio.map { Date(timeIntervalSince1970: $0) }, ayunoHoras: r.ayunoHoras,
                           puntos: r.puntos, puntosObjetivo: r.puntosObjetivo, racha: r.racha)

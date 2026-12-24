@@ -5,6 +5,7 @@
 # - ios-widgets/Extension: la extensión de widgets (com.pandaria.fit.widgets, iOS 16.2) dentro de App.app/PlugIns
 require 'xcodeproj'
 require 'fileutils'
+require_relative 'textos-idiomas'
 
 raiz = File.expand_path('..', __dir__)
 src = File.join(raiz, 'ios-widgets')
@@ -22,6 +23,14 @@ comp_refs = []
   app.add_file_references([ref])
   comp_refs << ref if f.include?('/Compartido/')
 end
+
+# 1b) 2.0 · frases de Siri y nombres de los atajos en es, en y pt-BR
+Dir.glob(File.join(src, 'App', '*.lproj', '*.strings')).each do |f|
+  d = File.join(raiz, 'ios/App/App', File.basename(File.dirname(f)))
+  FileUtils.mkdir_p(d)
+  FileUtils.cp(f, d)
+end
+textos_por_idioma(proj, app, gapp, File.join(raiz, 'ios/App/App'), %w[AppShortcuts Localizable])
 
 # 2) Extensión
 dest = File.join(raiz, 'ios/App/PandarIAWidgetsiPhone')

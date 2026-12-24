@@ -270,7 +270,7 @@ for (const premium of [false, true]){
   ok(`${pre}: terminar el ayuno desde el reloj ${premium ? 'lo guarda en el historial' : 'no se puede (solo en el iPhone)'}`, premium ? w.eval(`!nut().fast.active && nut().fast.history.length>0`) : w.eval(`!!nut().fast.active`));
   w.eval(`nut().fast.active=null; nut().fast.screened=false; save();`);
   const nAv = R.vivo.length; await ord({c: 'ayunoEmpezar', id: 'f3', t: Date.now() / 1000});
-  ok(`${pre}: sin el cuestionario del ayuno hecho, el reloj avisa de configurarlo en el iPhone y no empieza`, !w.eval('!!nut().fast.active') && R.vivo.slice(nAv).some(x => x && x.aviso));
+  ok(`${pre}: sin el cuestionario del ayuno hecho, el reloj avisa de configurarlo en el iPhone y no empieza`, !w.eval('!!nut().fast.active') && w.eval('PF_watchDebug().contexto').rechazos.some(x => x.id === 'f3' && x.txt));
   // comidas
   const fid = w.eval(`Object.values(ALIM).find(f=>/^Banana|^Plátano/.test(f.n)).id`), n0 = w.eval(`dayItems(dayKey()).length`);
   await ord({c: 'comida', fid, gr: 120, por: '1 unidad', q: 1, m: 'merienda', id: 'c1', t: Date.now() / 1000});

@@ -1,0 +1,10 @@
+/* Frases de Siri (Oye Siri, …) · 2.0 */
+"Añadir agua en ${applicationName}" = "Adicionar água no ${applicationName}";
+"Add water in ${applicationName}" = "Adicione água no ${applicationName}";
+"Adicionar água no ${applicationName}" = "Registrar um copo de água no ${applicationName}";
+"Empezar entreno en ${applicationName}" = "Começar treino no ${applicationName}";
+"Start workout in ${applicationName}" = "Comece meu treino no ${applicationName}";
+"Começar treino no ${applicationName}" = "Começar a treinar com o ${applicationName}";
+"Empezar ayuno en ${applicationName}" = "Começar jejum no ${applicationName}";
+"Start fast in ${applicationName}" = "Comece meu jejum no ${applicationName}";
+"Começar jejum no ${applicationName}" = "Iniciar jejum no ${applicationName}";

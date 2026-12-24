@@ -7,6 +7,8 @@ import Security
 // Este archivo va en la app del reloj y en su extensión de complicaciones (scripts/watch-target.rb; en la extensión con PF_EXT).
 // En la app, el atajo actúa al momento. En la extensión (botón del widget), el toque se guarda en el llavero, la complicación
 // cambia al instante y la app del reloj lo manda al iPhone en cuanto se abre o vuelve a primer plano.
+// 2.0 (Eddy, 24 dic) · Los botones son AudioPlaybackIntent: así watchOS los ejecuta en la app del reloj, en segundo plano y sin abrirla, y lo
+// tocado sale hacia el iPhone en el momento. Si el sistema los ejecuta en la extensión, sigue el camino del llavero.
 
 enum PendientesReloj {
     static let servicio = "pandaria.pendientes"
@@ -36,7 +38,7 @@ enum PendientesReloj {
 private func ttR(_ es: String, _ en: String, _ pt: String) -> String { let i = DatosComplicacion.idiomaSistema; return i == "en" ? en : (i == "pt" ? pt : es) }
 
 @available(watchOS 10.0, *)
-struct RelojAguaIntent: AppIntent {
+struct RelojAguaIntent: AudioPlaybackIntent {
     static var title: LocalizedStringResource = "Añadir agua"
     static var description = IntentDescription("Suma tu vaso de siempre al agua de hoy.")
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -49,14 +51,15 @@ struct RelojAguaIntent: AppIntent {
         WidgetCenter.shared.reloadAllTimelines()
         return .result(dialog: IntentDialog(stringLiteral: "+\(Int(ml)) ml"))
         #else
-        let ml: Double = await MainActor.run { let t = Tienda.compartida; let v = t.agua?.vaso.ml ?? 250; t.tomarAgua(v, nombre: t.agua?.vaso.n); return v }
+        let ml: Double = await MainActor.run { let t = Tienda.compartida; aplicarPendientesReloj(t); let v = t.agua?.vaso.ml ?? 250; t.tomarAgua(v, nombre: t.agua?.vaso.n); return v }
+        await darTiempo()
         return .result(dialog: IntentDialog(stringLiteral: ttR("Sumados \(Int(ml)) ml de agua", "Added \(Int(ml)) ml of water", "Somados \(Int(ml)) ml de água")))
         #endif
     }
 }
 
 @available(watchOS 10.0, *)
-struct RelojAyunoIntent: AppIntent {
+struct RelojAyunoIntent: AudioPlaybackIntent {
     static var title: LocalizedStringResource = "Empezar ayuno"
     static var description = IntentDescription("Empieza tu ayuno con tu plan.")
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -70,7 +73,8 @@ struct RelojAyunoIntent: AppIntent {
         }
         return .result(dialog: IntentDialog(stringLiteral: ttR("Ayuno empezado", "Fast started", "Jejum iniciado")))
         #else
-        let ok: Bool = await MainActor.run { let t = Tienda.compartida; let antes = t.ayunoInicio == nil; t.empezarAyuno(); return antes && t.ayunoInicio != nil }
+        let ok: Bool = await MainActor.run { let t = Tienda.compartida; aplicarPendientesReloj(t); let antes = t.ayunoInicio == nil; t.empezarAyuno(); return antes && t.ayunoInicio != nil }
+        await darTiempo()
         return .result(dialog: IntentDialog(stringLiteral: ok ? ttR("Ayuno empezado", "Fast started", "Jejum iniciado") : ttR("Abre el ayuno en el iPhone para configurarlo", "Open fasting on your iPhone to set it up", "Abra o jejum no iPhone para configurá-lo")))
         #endif
     }
@@ -97,12 +101,23 @@ struct RelojAtajos: AppShortcutsProvider {
     }
 }
 
-/// Al abrir la app del reloj: manda al iPhone lo que se tocó en el Smart Stack con la app cerrada
+/// Con la app recién despertada en segundo plano: espera a que la conexión se active (2 s como mucho), manda lo que falte y
+/// pone la complicación al día antes de que watchOS la vuelva a dormir
+@MainActor func darTiempo() async {
+    let t = Tienda.compartida
+    for _ in 0..<10 where !t.conexion.activa { try? await Task.sleep(nanoseconds: 200_000_000) }
+    t.conexion.repetir()
+    t.forzarComplicacion = true; t.actualizarComplicaciones()
+    try? await Task.sleep(nanoseconds: 600_000_000)
+}
+
+/// Al abrir la app del reloj: manda al iPhone lo que se tocó en el Smart Stack con la app cerrada, con la hora en que se tocó
 @MainActor func aplicarPendientesReloj(_ t: Tienda) {
     for p in PendientesReloj.vaciar() {
+        let cuando = (p["t"] as? Double).map { min(Date(), Date(timeIntervalSince1970: $0)) } ?? Date()
         switch p["tipo"] as? String {
-        case "agua": t.tomarAgua((p["ml"] as? Double) ?? (t.agua?.vaso.ml ?? 250), nombre: t.agua?.vaso.n)
-        case "ayuno": t.empezarAyuno()
+        case "agua": t.tomarAgua((p["ml"] as? Double) ?? (t.agua?.vaso.ml ?? 250), nombre: t.agua?.vaso.n, t: cuando)
+        case "ayuno": t.empezarAyuno(t: cuando)
         default: break
         }
     }
