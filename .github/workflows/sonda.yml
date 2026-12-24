@@ -1,0 +1,10 @@
+name: Sonda de Macs
+on: { push: { branches: [sonda-mac] } }
+permissions: { contents: read }
+jobs:
+  mac:
+    strategy: { fail-fast: false, matrix: { m: [macos-27, macos-26, macos-latest, macos-15, xcode-27] } }
+    runs-on: ${{ matrix.m }}
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; ls -d /Applications/Xcode*; xcodebuild -version
