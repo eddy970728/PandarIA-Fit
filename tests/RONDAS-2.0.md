@@ -360,3 +360,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL (arreglado, 2.0; no es de la batería 3), reproducido a mano antes de corregir: al importar una copia (Ajustes › Importar), al restaurar la copia de la nube en otro teléfono y al «Volver a los datos de antes de actualizar», la app no aplicaba el idioma de la página (`html lang`), el tamaño de texto ni el contraste de la copia hasta reabrir; solo se aplicaba el tema. Ahora las tres vías llaman a `applyA11y()` y `applyLang()` como ya hacía restaurar de Drive. Sin el arreglo la prueba da 5 fallos por plataforma. Está igual en la 1.15 (cosmético, sin parche).
 - Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
 - Lanzada la tanda bloque 42, semilla 57, 1095 días (23 dic, tras la ronda 49). Subida a Play/TestFlight pendiente (regla de 6 h).
+
+## Ronda 50 · 23 dic 2026 · Iconos de la app, widgets y reloj (revisión de textos y de la regla del «…»)
+- Cola de GitHub: hay una tanda de auditoria.yml en cola (51479083316), no se lanza otra. No se sube nada (regla de 6 h).
+- Tanda de guardado 51467254254 (push de 27a512c): falló solo «guardado-tokio» («120 guardados con escrituras que fallan al azar … al final queda todo»). Era el falso positivo ya arreglado en d907997; con el código actual `SOLO=4 TZ=Asia/Tokyo` pasa 3 de 3.
+- Regla «ningún texto se corta»: el único `line-clamp` es `.rcard .exs`, CSS muerto (ninguna tarjeta .rcard lleva .exs); la prueba 1.6 lo exime a propósito. Sin cambio.
+- Iconos de la app: 10 .webp, 9 .png de iPhone y 9 mipmap de Android coinciden con la lista de `android-extra.mjs`.
+- HALLAZGO REAL, NO CORREGIDO (cosmético): títulos y descripciones de los atajos (AppIntents de iPhone y reloj) solo en español, sin Localizable. Hay que tocar 3 destinos de Xcode y no se puede compilar iOS aquí.
+- Siguiente ronda: Mi PandarIA y misiones (vuelta a empezar).
