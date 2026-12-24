@@ -156,7 +156,7 @@ struct VistaAgua: View {
                     let B = Array((d.bebidas?.isEmpty == false ? d.bebidas! : [v1]).prefix(3))
                     HStack(spacing: 5) {
                         ForEach(Array(B.enumerated()), id: \.offset) { i, b in
-                            PFBotonAccion(intent: PFAguaIntent(ml: Int(b.ml ?? 250), nombre: b.n ?? ""), url: pfURL("agua"), texto: "\(Int(b.ml ?? 250))", icono: "plus", fondo: i == 0 ? pfAgua.opacity(0.2) : Color.white.opacity(0.09), tinta: i == 0 ? pfAgua : .primary, alto: 28)
+                            PFBotonAccion(intent: PFAguaIntent(ml: Int(b.ml ?? 250), nombre: b.n ?? ""), url: pfURL("agua"), texto: "+\(Int(b.ml ?? 250))", icono: "", fondo: i == 0 ? pfAgua.opacity(0.2) : Color.white.opacity(0.09), tinta: i == 0 ? pfAgua : .primary, alto: 28)
                         }
                     }
                 } else {

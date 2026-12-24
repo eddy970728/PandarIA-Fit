@@ -85,7 +85,7 @@ struct PFBotonEstilo: View {
     var alto: CGFloat = 34
     var body: some View {
         HStack(spacing: 6) {
-            Image(systemName: icono).font(.system(size: 12, weight: .bold))
+            if !icono.isEmpty { Image(systemName: icono).font(.system(size: 12, weight: .bold)) }
             // 1.14 · el icono ya es la palomita: si el texto trae «✓» delante se quita (se veía «✓ ✓ Hecha»)
             let t = texto.hasPrefix("✓") ? String(texto.dropFirst()).trimmingCharacters(in: .whitespaces) : texto
             if !t.isEmpty { Text(t).font(.system(size: 13.5, weight: .bold)).lineLimit(1).minimumScaleFactor(0.5) }
