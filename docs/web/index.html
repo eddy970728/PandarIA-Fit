@@ -13601,7 +13601,7 @@ function alRow(f){
   const sub=hab? (f.por[0]?f.por[0][0]:'') : (f.por[0]?`${f.por[0][0]} · ${fmtK(f.k*f.por[0][1]/100)}`:`100 g · ${fmtK(f.k)}`);
   return `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><button class="grow" style="text-align:left;min-width:0" data-a="alPick" data-v="${esc(f.id)}"><div class="sm b" style="line-height:1.3">${esc(alNomPais(f))}</div>
     <div class="xs mut ell">${esc(sub)}${f.propio?' · propio':f.receta?' · receta':''}</div>${cf.length?`<div class="xs" style="color:var(--bad);margin-top:2px">${esc(cf.join(' · '))}</div>`:''}</button>
-    <button class="ibtn" style="width:34px;height:34px;color:${fav?'var(--goldt)':'var(--mut)'}" data-a="alFav" data-v="${esc(f.id)}" aria-label="Favorito">${fav?'★':'☆'}</button></div>`;
+    <button class="ibtn" style="width:34px;height:34px;color:${fav?'var(--goldt)':'var(--mut)'}" data-a="alFav" data-v="${esc(f.id)}" aria-label="Favorito">${fav?'★':'☆'}</button>${f.propio?`<button class="ibtn" style="width:34px;height:34px;color:var(--mut)" data-a="alPropDel" data-v="${esc(f.id)}" aria-label="${tx('Borrar alimento','Delete food',{pt:'Apagar alimento'})}">${I('trash',16)}</button>`:''}</div>`;
 }
 // 2.0 (Batería 4): en español, el alimento se muestra con el nombre del país de las recetas («Palta» en Uruguay); si se
 // encontró por el nombre de otro país, se añade entre paréntesis: «Caraotas negras (porotos negros)»
@@ -13647,6 +13647,11 @@ A.alPick=id=>{ const f=alimGet(id); if(!f) return; const p=alP(); if (p.receta) 
 A.alMealAdd=id=>{ const c=nd().comidas.find(x=>x.id===id); if(!c) return; const p=alP(), k=p.day||dayKeyOf(), n=nd();
   const add=c.items.map(i=>{ const f=alimGet(i.f); if(!f) return null; return Object.assign(alimMac(f,i.gr),{id:uid(),fid:f.id,n:f.n,gr:i.gr,por:i.por,q:i.q,m:p.m,t:horaEn(k,p.m)}); }).filter(Boolean);
   n.diario[k]=(n.diario[k]||[]).concat(add); diarioAbre(add); save(); closeLayer(); render.keep=true; render(); toast(`${c.n}: ${plural(add.length,'alimento añadido','alimentos añadidos')}`); diarioAdded(k,add); };
+A.alPropDel=id=>{ const n0=nd(), x=n0.alim.find(c=>c.id===id); if (!x) return;   // 2.0 (ronda 53): un alimento propio se podía crear pero no borrar, y en gratis el tope es de 10
+  confirmBox({title:tx('¿Borrar este alimento?','Delete this food?',{pt:'Apagar este alimento?'}),text:tx('Tu diario no cambia.','Your diary doesn\'t change.',{pt:'Seu diário não muda.'}),danger:true,okText:tx('Borrar','Delete',{pt:'Apagar'}),ok:()=>{ const n=nd(), i=n.alim.findIndex(c=>c.id===id); if (i<0) return;
+    const cod=Object.keys(n.codigos||{}).filter(k=>n.codigos[k]===id), fv=n.fav.indexOf(id)>=0;
+    n.alim.splice(i,1); n.fav=n.fav.filter(f=>f!==id); cod.forEach(k=>{ delete n.codigos[k]; }); save(); refreshTop();
+    toastUndo(tx(`${x.n} borrado`,`${x.n} deleted`,{pt:`${x.n} apagado`}),()=>{ const m=nd(); if (!m.alim.some(c=>c.id===id)) m.alim.splice(Math.min(i,m.alim.length),0,x); cod.forEach(k=>{ m.codigos=m.codigos||{}; m.codigos[k]=id; }); if (fv&&!m.fav.includes(id)) m.fav.unshift(id); refreshTopSafe(); }); }}); };
 A.alMealDel=id=>confirmBox({title:'¿Borrar esta comida guardada?',text:'Tu diario no cambia.',danger:true,okText:tx('Borrar','Delete',{pt:'Apagar'}),ok:()=>{ const n=nd(); n.comidas=n.comidas.filter(x=>x.id!==id); save(); refreshTop(); }});
 
 /* ---------- Cantidad ---------- */
