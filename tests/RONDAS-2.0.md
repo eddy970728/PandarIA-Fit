@@ -368,3 +368,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Iconos de la app: 10 .webp, 9 .png de iPhone y 9 mipmap de Android coinciden con la lista de `android-extra.mjs`.
 - HALLAZGO REAL, NO CORREGIDO (cosmético): títulos y descripciones de los atajos (AppIntents de iPhone y reloj) solo en español, sin Localizable. Hay que tocar 3 destinos de Xcode y no se puede compilar iOS aquí.
 - Siguiente ronda: Mi PandarIA y misiones (vuelta a empezar).
+
+## Ronda 51 · 24 dic 2026 · Mi PandarIA y misiones (vuelta a empezar) + paso de la medianoche
+- Cola de GitHub: auditoria.yml (51479083316) y una tanda de guardado siguen en cola; no se lanza otra. No se sube nada a las tiendas en esta ejecución.
+- Mi PandarIA: mipandaria-20 (816), calculo-24 (624), datos-23 (864) y memo-24 (6) pasan en las 3 plataformas, sin hallazgos.
+- Prueba nueva `tests/medianoche-24.mjs` (enganchada en `pruebas.mjs`): la app abierta al pasar de las 23:58 a las 00:03.
+- ERROR REAL (corregido en v2.0; no es de la batería 3), reproducido a mano antes de corregir: con la app abierta (o en el navegador en segundo plano) al cambiar de día, Agua seguía mostrando «1,5 L · 75 %» del día anterior hasta tocar algo; Nutrición y Mi PandarIA igual. En Android/iPhone la reanudación ya repintaba, pero con la app abierta de noche no. Ahora un temporizador de 15 s y el regreso a la pestaña repintan al cambiar `dayKey()` (sin tocar con un campo de texto activo). Sin el arreglo la prueba da 2 fallos.
+- Siguiente ronda: Rutinas, editor y entreno en curso.

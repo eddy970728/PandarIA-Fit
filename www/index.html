@@ -8032,6 +8032,9 @@ function boot(){
   setTimeout(cuadTalVez,6000); setInterval(()=>{ if (CUAD_DIA!==dayKey()) cuadTalVez(); },3600000);   // Batería 5 (entrega 3): el cuaderno aprende
   try{ iaZ(); }catch(e){} setTimeout(()=>{ if (iaCongelar()) save(); },3000); setInterval(()=>{ if (iaCongelar()) save(); },3600000);   // Batería 5 (entrega 4): lo congelado de quien ya tenía la app
   setInterval(tick,250);
+  // 24 dic · si la app queda abierta al pasar la medianoche (o vuelve del fondo al día siguiente), las pantallas de «hoy» (Agua, Nutrición, Mi PandarIA) se ponen al día solas
+  window.PF_DIA_VISTO=dayKey(); const diaNuevo=()=>{ try{ const k=dayKey(); if (k===window.PF_DIA_VISTO||!S||!S.settings.onboarded) return; if (/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')) return; window.PF_DIA_VISTO=k; render.keep=true; render(); if (LAYERS.length) refreshTop(); }catch(e){} };
+  setInterval(diaNuevo,15000); document.addEventListener('visibilitychange',()=>{ if (!document.hidden) diaNuevo(); });
   scheduleReminder();
   if (!S.settings.onboarded) setTimeout(()=>openLayer('onboard',{step:0,level:'principiante',preset:null}),300);
   // 1.9.5.2: al volver a abrir la app, el entreno, el cardio o los intervalos en curso siguen abiertos
