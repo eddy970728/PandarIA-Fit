@@ -7905,7 +7905,7 @@ A.importData=()=>sheet(tx('Importar copia de seguridad','Import backup',{pt:'Imp
 ]);
 function importText(txt){
   try{ const d=JSON.parse(txt); if(!d.routines||!d.sessions) throw 0; migrateData(d, null); sanearDatos(d);
-    confirmBox({title:'¿Importar copia?',text:`Contiene ${plural(d.routines.length,'rutina','rutinas')} y ${plural(d.sessions.length,'entreno','entrenos')}. Reemplazará los datos actuales.`,okText:'Importar',ok:()=>{ const nube=S.settings&&S.settings.cloud; S=Object.assign(DEF(),d); S.settings=Object.assign(DEF().settings,d.settings||{}); if (nube) S.settings.cloud=nube; else delete S.settings.cloud; /* 2.0 (ronda 7): la cuenta de Drive es la de este teléfono, no la de la copia */ iaTrasRestaurar(); loadExercises(S.customEx); applyTheme(); save(true); render(); toast('Datos importados'); }});
+    confirmBox({title:'¿Importar copia?',text:`Contiene ${plural(d.routines.length,'rutina','rutinas')} y ${plural(d.sessions.length,'entreno','entrenos')}. Reemplazará los datos actuales.`,okText:'Importar',ok:()=>{ const nube=S.settings&&S.settings.cloud; S=Object.assign(DEF(),d); S.settings=Object.assign(DEF().settings,d.settings||{}); if (nube) S.settings.cloud=nube; else delete S.settings.cloud; /* 2.0 (ronda 7): la cuenta de Drive es la de este teléfono, no la de la copia */ iaTrasRestaurar(); loadExercises(S.customEx); applyTheme(); try{ applyA11y(); if (typeof applyLang==='function') applyLang(); }catch(e){} /* ronda 49: idioma, texto grande y contraste de la copia importada */ save(true); render(); toast('Datos importados'); }});
   }catch(e){ toast('El texto no es una copia válida'); }
 }
 CH.importFile=el=>{
@@ -16725,7 +16725,7 @@ function cloudApply(env, fileId){
   S=Object.assign(DEF(), d); S.settings=Object.assign(DEF().settings, d.settings||{});
   S.settings.cloud=Object.assign({}, cur, {at:env.at, fileId, pending:false, err:null, conflict:null});
   S.settings.onboarded=true; S.settings.cloudIntro=true; iaTrasRestaurar();
-  loadExercises(S.customEx); applyTheme(); if (typeof applyLang==='function') applyLang(); save(true);
+  loadExercises(S.customEx); applyTheme(); try{ applyA11y(); }catch(e){} if (typeof applyLang==='function') applyLang(); save(true);
   if (env.prem && typeof window.pfRestoreAccountLicense==='function') window.pfRestoreAccountLicense(env.prem);
   closeAllLayers(); render();
   toast(tx(`✓ Datos recuperados: ${resumenTxt(cloudResumen())}`,`✓ Data restored: ${resumenTxt(cloudResumen())}`,{pt:`✓ Dados recuperados: ${trS(resumenTxt(cloudResumen()))}`})); }
@@ -17426,7 +17426,7 @@ A.ajGrupo=v=>openLayer('ajGrupo',{g:v});
 document.addEventListener('DOMContentLoaded',()=>{ ajInstall(); if (TAB==='ajustes' && typeof S!=='undefined' && S) render(); });
 A.premigOpen=()=>{ const L=premigList(); if(!L.length) return; const p=L[L.length-1];
   sheet('Datos de antes de actualizar',[
-    {icon:'history',label:'Volver a esos datos',desc:`Copia guardada ${p.date?fmtDate(p.date):''} al actualizar la app. Reemplaza tus datos actuales.`,fn:()=>confirmBox({title:'¿Volver a los datos anteriores?',text:'Perderás lo que hayas registrado después de actualizar. Te recomendamos exportar una copia antes.',danger:true,okText:tx('Volver a esos datos','Go back to that data',{pt:'Voltar a esses dados'}),noText:tx('Cancelar','Cancel',{pt:'Cancelar'}),ok:()=>{ try{ const d=JSON.parse(localStorage.getItem(premigKey(p.v))); migrateData(d,null); S=Object.assign(DEF(),d); S.settings=Object.assign(DEF().settings,d.settings||{}); iaTrasRestaurar(); loadExercises(S.customEx); applyTheme(); save(true); render(); toast('Datos anteriores recuperados'); }catch(e){ toast('No se pudo leer la copia'); } }})},
+    {icon:'history',label:'Volver a esos datos',desc:`Copia guardada ${p.date?fmtDate(p.date):''} al actualizar la app. Reemplaza tus datos actuales.`,fn:()=>confirmBox({title:'¿Volver a los datos anteriores?',text:'Perderás lo que hayas registrado después de actualizar. Te recomendamos exportar una copia antes.',danger:true,okText:tx('Volver a esos datos','Go back to that data',{pt:'Voltar a esses dados'}),noText:tx('Cancelar','Cancel',{pt:'Cancelar'}),ok:()=>{ try{ const d=JSON.parse(localStorage.getItem(premigKey(p.v))); migrateData(d,null); S=Object.assign(DEF(),d); S.settings=Object.assign(DEF().settings,d.settings||{}); iaTrasRestaurar(); loadExercises(S.customEx); applyTheme(); try{ applyA11y(); if (typeof applyLang==='function') applyLang(); }catch(e){} save(true); render(); toast('Datos anteriores recuperados'); }catch(e){ toast('No se pudo leer la copia'); } }})},
     {icon:'trash',label:'Borrar esta copia',desc:`Libera espacio. Se borra sola a los ${PREMIG_DAYS} días.`,fn:()=>{ try{ localStorage.removeItem(premigKey(p.v)); localStorage.removeItem(premigKey(p.v)+'-fecha'); }catch(e){} render(); toast('Copia borrada'); }}
   ]); };
 A.setLang=v=>{ S.settings.lang=v; save(); applyLang(); render.keep=true; render(); avisoBeta(v); iconoIdiomaPreguntar(); };
