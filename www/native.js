@@ -411,7 +411,7 @@
     askExact: IOS ? null : async () => { try{ await LN.changeExactNotificationSetting(); }catch(e){} await refreshPerm(); rescheduleAll(); } };
   function askNotifModal(){
     NS().asked = true; save();
-    openModal(`<div class="modal"><h3>${tx('Activa las notificaciones','Turn on notifications',{pt:'Ative as notificações'})}</h3><p class="mut" style="line-height:1.5;margin:0 0 18px">${tx('PandarIA te avisará cuando termine el descanso, cuándo toca entrenar, cuándo beber agua y las fases de tu ayuno. Eliges cada aviso en Ajustes › Notificaciones.','PandarIA will let you know when your rest ends, when it is time to train, when to drink water and the phases of your fast. You choose each alert in Settings › Notifications.',{pt:'O PandarIA vai avisar quando o descanso terminar, quando for hora de treinar, de beber água e as fases do seu jejum. Você escolhe cada aviso em Configurações › Notificações.'})}</p>
+    openModal(`<div class="modal"><h3>${tx('Activa las notificaciones','Turn on notifications',{pt:'Ative as notificações'})}</h3><p class="mut" style="line-height:1.5;margin:0 0 18px">${tx('PandarIA te avisará cuando termine el descanso, cuándo toca entrenar, cuándo beber agua y las fases de tu ayuno. Eliges cada aviso en Ajustes › Notificaciones.','PandarIA will let you know when your rest ends, when it is time to train, when to drink water and the phases of your fast. You choose each alert in Settings › Notifications.',{pt:'O PandarIA vai avisar quando o descanso terminar, quando for hora de treinar, de beber água e as fases do seu jejum. Você escolhe cada aviso em Ajustes › Notificações.'})}</p>
       <div class="col" style="gap:8px"><button class="btn pri wide" data-a="cbm" data-v="${cb(enableNotifs)}">Activar</button><button class="btn wide" data-a="closeModal">Ahora no</button></div></div>`, {center:true});
   }
   async function enableNotifs(){
@@ -708,9 +708,9 @@
   A.nfBattery = () => openModal(`<div class="sheet"><div class="grab"></div><h3>${tx('Que los avisos lleguen siempre','Make sure alerts always arrive',{pt:'Para os avisos chegarem sempre'})}</h3>
     <p class="sm mut" style="margin:-6px 4px 14px;line-height:1.45">${tx('Samsung duerme las apps para ahorrar batería y puede retrasar los avisos. Haz esto una sola vez:','Samsung puts apps to sleep to save battery and may delay alerts. Do this just once:',{pt:'A Samsung coloca os apps para dormir para economizar bateria e pode atrasar os avisos. Faça isto uma vez só:'})}</p>
     <div class="card">${(LANG() === 'pt' ? [
-      '<b>Configurações › Aplicativos › PandarIA Fit › Bateria</b> e escolha <b>Sem restrições</b>.',
-      '<b>Configurações › Bateria › Limites de uso em segundo plano › Apps que nunca entram em suspensão</b> e adicione o PandarIA Fit.',
-      'Em <b>Configurações › Aplicativos › PandarIA Fit › Notificações</b>, confira se todas as categorias estão ativadas e com som.',
+      '<b>Ajustes › Aplicativos › PandarIA Fit › Bateria</b> e escolha <b>Sem restrições</b>.',
+      '<b>Ajustes › Bateria › Limites de uso em segundo plano › Apps que nunca entram em suspensão</b> e adicione o PandarIA Fit.',
+      'Em <b>Ajustes › Aplicativos › PandarIA Fit › Notificações</b>, confira se todas as categorias estão ativadas e com som.',
       'Na mesma tela do app, em <b>Alarmes e lembretes</b>, deixe a permissão ativada.'
     ] : EN_LANG() ? [
       '<b>Settings › Apps › PandarIA Fit › Battery</b> and choose <b>Unrestricted</b>.',

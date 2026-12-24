@@ -14,8 +14,9 @@ function htmlIos(raiz = new URL('../../', import.meta.url).pathname) {
   fs.cpSync(path.join(raiz, 'www'), path.join(d, 'www'), { recursive: true });
   execFileSync(process.execPath, [path.join(raiz, 'scripts', 'version-play.mjs'), path.join(d, 'www', 'index.html')], { stdio: 'pipe' });
   execFileSync(process.execPath, [path.join(raiz, 'scripts', 'version-ios.mjs')], { cwd: d, stdio: 'pipe' });
-  return { idx: fs.readFileSync(path.join(d, 'www', 'index.html'), 'utf8'), pre: fs.readFileSync(path.join(d, 'www', 'premium.js'), 'utf8'),
+  const R = { idx: fs.readFileSync(path.join(d, 'www', 'index.html'), 'utf8'), pre: fs.readFileSync(path.join(d, 'www', 'premium.js'), 'utf8'),
     nat: fs.readFileSync(path.join(d, 'www', 'native.js'), 'utf8'), wat: fs.readFileSync(path.join(d, 'www', 'watch.js'), 'utf8') };
+  fs.rmSync(d, { recursive: true, force: true }); return R;   // 23 dic: sin borrarla, cada prueba dejaba 50 MB en /tmp
 }
 export const IOS = process.env.PLAT === 'ios';
 const FUENTE = IOS ? htmlIos() : null;
