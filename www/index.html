@@ -15468,8 +15468,11 @@ function pandaItems(){ const P=PANDA(), hoy=new Date().toDateString(), dk=dayKey
   try{ const s=S.sessions[S.sessions.length-1]; const n=s&&Date.now()-s.end<DAY?s.items.reduce((a,it)=>a+it.sets.filter(x=>x.pr).length,0):0; if (n) out.logro.push({k:'pr-'+s.id,t:tx('Récord nuevo','New record'),d:tx(`${plural(n,'récord','récords')} en tu último entreno.`,`${n} ${n===1?'record':'records'} in your last workout.`,{pt:`${plural(n,'recorde','recordes')} no seu último treino.`})}); }catch(e){}
   return out; }
 function pandaEstado(){ if (!S.settings.onboarded) return {prop:0,nov:0,logro:0}; const P=PANDA(), I0=pandaItems(), n=L=>L.filter(x=>!P.visto[x.k]).length; return {prop:n(I0.prop),nov:n(I0.nov),logro:n(I0.logro)}; }
-function pandaVisto(){ const P=PANDA(), I0=pandaItems(); [...I0.nov,...I0.logro].forEach(x=>{ P.visto[x.k]=Date.now(); });
-  const ks=Object.keys(P.visto); if (ks.length>200) ks.sort((a,b)=>P.visto[a]-P.visto[b]).slice(0,ks.length-200).forEach(k=>delete P.visto[k]); save(); bubSync(); }
+// 24 dic (fluidez): abrir la guía sin nada nuevo que marcar ya no vuelve a escribir todos los datos; lo ya visto se renueva una vez al día (para que no se borre por antiguo)
+let PANDA_HOY='';
+function pandaVisto(){ const P=PANDA(), I0=pandaItems(), ahora=Date.now(); let n=0; [...I0.nov,...I0.logro].forEach(x=>{ const v=+P.visto[x.k]||0; if (!v || ahora-v>DAY || v>ahora){ P.visto[x.k]=ahora; n++; } });
+  const ks=Object.keys(P.visto); if (ks.length>200){ ks.sort((a,b)=>P.visto[a]-P.visto[b]).slice(0,ks.length-200).forEach(k=>delete P.visto[k]); n++; }
+  const h=P.hoy?P.hoy.day+'|'+P.hoy.k:''; if (n || h!==PANDA_HOY){ PANDA_HOY=h; save(); } bubSync(); }
 A.pandaNo=k=>{ const P=PANDA(); P.no[k]=Date.now(); P.visto[k]=Date.now(); save(); bubSync(); guiaRender(); if (!MODALS.length){ render.keep=true; render(); } };
 A.pandaIr=v=>{ const i=v.indexOf('|'), a=v.slice(0,i), x=v.slice(i+1); const P=PANDA(); closeModal(); setTimeout(()=>{ if (A[a]) A[a](x===''?undefined:x); bubSync(); },90); };
 function pandaPropHtml(x,ir){ ir=ir||((a,v)=>`data-a="${esc(a)}" data-v="${esc(v==null?'':v)}"`);
