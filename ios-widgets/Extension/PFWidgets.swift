@@ -88,7 +88,7 @@ struct VistaAgua: View {
                 VStack(spacing: 6) {
                     PFEtiqueta(texto: d.t("Agua", "Water", "Água"), icono: "drop.fill", color: pfAgua).frame(maxWidth: .infinity, alignment: .leading)
                     if PFMascota.hay(d) {
-                        PFMascota(d: d).frame(width: 108, height: 84)
+                        PFMascota(d: d).frame(width: 108).frame(maxHeight: 88)
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
                             Text(pfLitros(d.aguaHoy, d)).font(.system(size: 16, weight: .heavy))
                             Text(d.t("de ", "of ", "de ") + pfLitros(d.aguaMeta, d)).font(.system(size: 10.5)).foregroundStyle(.secondary)
@@ -120,12 +120,12 @@ struct VistaAgua: View {
                         let n = Int((d.aguaHoy / max(1, v1.ml ?? 250)).rounded(.down)), meta = max(1, Int((d.aguaMeta / max(1, v1.ml ?? 250)).rounded(.up)))
                         HStack(spacing: 4) {
                             ForEach(0..<min(10, meta), id: \.self) { i in
-                                RoundedRectangle(cornerRadius: 3).fill(i < n ? AnyShapeStyle(LinearGradient(colors: [pfAgua.opacity(0.9), pfAgua], startPoint: .top, endPoint: .bottom)) : AnyShapeStyle(Color.white.opacity(0.08))).frame(width: 14, height: 20)
+                                RoundedRectangle(cornerRadius: 3).fill(i < n ? AnyShapeStyle(LinearGradient(colors: [pfAgua.opacity(0.9), pfAgua], startPoint: .top, endPoint: .bottom)) : AnyShapeStyle(Color.white.opacity(0.08))).frame(maxWidth: 14).frame(height: 20)
                             }
                         }
                         Text("\(min(n, meta)) " + d.t("de", "of", "de") + " \(meta) " + d.t("vasos", "glasses", "copos")).font(.system(size: 12)).foregroundStyle(.secondary)
                         Spacer(minLength: 0)
-                        PFBotonAccion(intent: PFAguaIntent(ml: Int(v1.ml ?? 250), nombre: v1.n ?? ""), url: pfURL("agua"), texto: d.t("Sumar un vaso", "Add a glass", "Somar um copo") + " · \(Int(v1.ml ?? 250)) ml", icono: "plus", fondo: pfAgua.opacity(0.18), tinta: pfAgua)
+                        PFBotonAccion(intent: PFAguaIntent(ml: Int(v1.ml ?? 250), nombre: v1.n ?? ""), url: pfURL("agua"), texto: d.t("Sumar", "Add", "Somar") + " \(Int(v1.ml ?? 250)) ml", icono: "plus", fondo: pfAgua.opacity(0.18), tinta: pfAgua)
                     }
                 }
             }
@@ -135,7 +135,7 @@ struct VistaAgua: View {
                 PFEtiqueta(texto: d.t("Agua", "Water", "Água"), icono: "drop.fill", color: pfAgua).frame(maxWidth: .infinity, alignment: .leading)
                 if PFMascota.hay(d) {
                     HStack(spacing: 8) {
-                        PFMascota(d: d).frame(width: 66, height: 74)
+                        PFMascota(d: d).frame(width: 66).frame(maxHeight: 78)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(pfLitros(d.aguaHoy, d)).font(.system(size: 19, weight: .heavy))
                             Text(d.t("de ", "of ", "de ") + pfLitros(d.aguaMeta, d)).font(.system(size: 11)).foregroundStyle(.secondary)
@@ -156,7 +156,7 @@ struct VistaAgua: View {
                     let B = Array((d.bebidas?.isEmpty == false ? d.bebidas! : [v1]).prefix(3))
                     HStack(spacing: 5) {
                         ForEach(Array(B.enumerated()), id: \.offset) { i, b in
-                            PFBotonAccion(intent: PFAguaIntent(ml: Int(b.ml ?? 250), nombre: b.n ?? ""), url: pfURL("agua"), texto: b.n?.isEmpty == false ? b.n! : "\(Int(b.ml ?? 250))", icono: "plus", fondo: i == 0 ? pfAgua.opacity(0.2) : Color.white.opacity(0.09), tinta: i == 0 ? pfAgua : .primary, alto: 28)
+                            PFBotonAccion(intent: PFAguaIntent(ml: Int(b.ml ?? 250), nombre: b.n ?? ""), url: pfURL("agua"), texto: "\(Int(b.ml ?? 250))", icono: "plus", fondo: i == 0 ? pfAgua.opacity(0.2) : Color.white.opacity(0.09), tinta: i == 0 ? pfAgua : .primary, alto: 28)
                         }
                     }
                 } else {
@@ -394,8 +394,8 @@ struct VistaReceta: View {
         VStack(alignment: .leading, spacing: 3) {
             PFEtiqueta(texto: medio ? d.t("Receta del día", "Recipe of the day", "Receita do dia") : d.t("Receta", "Recipe", "Receita"), icono: "fork.knife", color: pfVerde)
             if let r {
-                Text(r.n ?? "").font(.system(size: medio ? 20 : 16, weight: .heavy)).lineLimit(medio ? 2 : 3).minimumScaleFactor(0.65).padding(.top, 3)
-                if let s = r.sub, !s.isEmpty { Text(s).font(.system(size: medio ? 12.5 : 11.5)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.75) }
+                Text(r.n ?? "").font(.system(size: medio ? 20 : 16, weight: .heavy)).lineLimit(medio ? 2 : 4).minimumScaleFactor(0.5).padding(.top, 3).layoutPriority(1)
+                if let s = r.sub, !s.isEmpty { Text(s).font(.system(size: medio ? 12.5 : 11.5)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.55) }
                 if medio, let k = r.kcal, !k.isEmpty { Text(k).font(.system(size: 12.5)).foregroundStyle(.secondary).lineLimit(1) }
             } else {
                 Text(d.t("Abre PandarIA para ver tu receta de hoy", "Open PandarIA to see today’s recipe", "Abra o PandarIA para ver sua receita de hoje")).font(.system(size: medio ? 16 : 14, weight: .bold)).lineLimit(4).minimumScaleFactor(0.75).padding(.top, 3)

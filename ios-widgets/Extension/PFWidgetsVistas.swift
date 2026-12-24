@@ -88,8 +88,9 @@ struct PFBotonEstilo: View {
             Image(systemName: icono).font(.system(size: 12, weight: .bold))
             // 1.14 · el icono ya es la palomita: si el texto trae «✓» delante se quita (se veía «✓ ✓ Hecha»)
             let t = texto.hasPrefix("✓") ? String(texto.dropFirst()).trimmingCharacters(in: .whitespaces) : texto
-            if !t.isEmpty { Text(t).font(.system(size: 13.5, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7) }
+            if !t.isEmpty { Text(t).font(.system(size: 13.5, weight: .bold)).lineLimit(1).minimumScaleFactor(0.5) }
         }
+        .padding(.horizontal, 7)
         .frame(maxWidth: .infinity).frame(height: alto)
         .background(Capsule().fill(fondo))
         .foregroundStyle(tinta)

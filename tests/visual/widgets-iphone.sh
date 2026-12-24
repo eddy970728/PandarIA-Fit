@@ -28,7 +28,7 @@ import WidgetKit
             var sin = d; sin.receta = nil
             var largo = d; largo.receta = WReceta(dias: [WRecetaDia(day: PFWidgetDatos.hoyClave(), id: "x", n: "Pechuga de pavo rellena de espinacas, champiñones y queso fresco", sub: "Estados Unidos · 1 h 25 min", kcal: "1.198 kcal por ración")])
             func e(_ x: PFWidgetDatos) -> PFEntrada { PFEntrada(date: Date(), d: x) }
-            for (t, s, m) in [("se", 141.0, 292.0), ("max", 170.0, 364.0)] {
+            for (t, s, m) in [("se", 148.0, 321.0), ("max", 170.0, 364.0)] {
                 let hm = s
                 foto("\(lang)-\(t)-a", s, s, VistaAgua(e: e(d)))
                 foto("\(lang)-\(t)-b", s, s, VistaAgua(e: e(vaso), pro: true))
@@ -43,7 +43,7 @@ import WidgetKit
                 foto("\(lang)-\(t)-k", s, s, VistaMiPandaria(e: e(d), pro: true))
                 foto("\(lang)-\(t)-l", m, hm, VistaMiPandaria(familia: .systemMedium, e: e(d)))
                 foto("\(lang)-\(t)-m", m, hm, VistaMiPandaria(familia: .systemMedium, e: e(d), pro: true))
-                foto("\(lang)-\(t)-n", m, t == "se" ? 311 : 382, VistaMiPandaria(familia: .systemLarge, e: e(d), pro: true))
+                foto("\(lang)-\(t)-n", m, t == "se" ? 324 : 382, VistaMiPandaria(familia: .systemLarge, e: e(d), pro: true))
             }
         }
         try? Data().write(to: dir.appendingPathComponent("listo"))
