@@ -395,3 +395,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Lanzada la tanda bloque 48, semilla 59, 730 días (run 51562621125). No se sube nada a las tiendas desde aquí (sin arreglos nuevos).
 - Agua y mascotas: prueba nueva `tests/agua-azar-24.mjs` (1806 comprobaciones por plataforma; 300 operaciones mezcladas: anotar, otra bebida del diario, deshacer, borrar la bebida, cambiar de mascota, Premium sí/no, es/en/pt, ml/oz): waterToday = anotada + diario, el registro nunca suma más que la anotada, las capas de la mascota suman lo mismo (±15 ml) y la mascota activa siempre es utilizable. SIN HALLAZGOS.
 - Siguiente ronda: Ayuno.
+
+## Ronda 55 · 24 dic 2026 · Ayuno al azar
+- Cola de GitHub: la tanda de auditoria.yml 51562621125 (bloque 48) sigue en cola desde las 10:09 UTC y hay una subida de Android y TestFlight lanzada por la sesión principal; no se lanza otra tanda ni se toca nada.
+- Prueba nueva `tests/ayuno-azar-24.mjs` (2481 comprobaciones por plataforma; enganchada en `pruebas.mjs`): 120 operaciones mezcladas por idioma (empezar, empezar en el pasado, terminar, reanudar, añadir uno olvidado por la ventana, pasar horas, cambiar de plan, Premium sí/no). Tras cada una: historial ordenado y sin cruces, cada ayuno ≥ 1 h, «cumplido» coherente con su meta, ningún fin en el futuro, el activo no cruza el historial ni convive con «Reanudar», rachas y estadísticas (30 d) iguales a un cálculo aparte, sin NaN ni errores de consola. SIN HALLAZGOS.
+- Falso positivo de mi prueba (corregido en la prueba): mis primeras operaciones metían ayunos saltándose la ventana (`fastHistAdd` directo y un inicio sin `ayunoInicioLibre`), cosa que la app no permite por la interfaz.
+- Siguiente ronda: Historial.
