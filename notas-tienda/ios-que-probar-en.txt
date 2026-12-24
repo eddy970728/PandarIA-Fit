@@ -1,5 +1,5 @@
-What to test in 1.15.2
-1. Install 1.15.2 over 1.15.1 from the App Store. Check that your workouts, routines, diary, water, fasts, measurements and photos are all still there.
-2. With an account without Premium, the Premium screen says “7 free days”.
-3. On the watch, without Premium, the notice says “Try it free for 7 days on your iPhone”.
+What to test in 1.15.3
+1. Install 1.15.3 over 1.15.2 from the App Store. Check that your workouts, routines, diary, water, fasts, measurements and photos are all still there.
+2. In Profile, set the age to 16 and open Mi PandarIA: “Your fast” no longer appears among the missions, nor does the fasting challenge.
+3. Set your age back: the mission and the challenge return, and your points do not change.
 If something fails, take a screenshot and send it with “Contact the creator”.

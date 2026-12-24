@@ -1,5 +1,5 @@
-Qué probar en la 1.15.2
-1. Instala la 1.15.2 encima de la 1.15.1 de la App Store. Comprueba que siguen tus entrenos, rutinas, diario, agua, ayunos, medidas y fotos.
-2. Con una cuenta sin Premium, la pantalla de Premium dice «7 días gratis».
-3. En el reloj, sin Premium, el aviso dice «Pruébalo 7 días gratis en el iPhone».
+Qué probar en la 1.15.3
+1. Instala la 1.15.3 encima de la 1.15.2 de la App Store. Comprueba que siguen tus entrenos, rutinas, diario, agua, ayunos, medidas y fotos.
+2. En Perfil, pon una edad de 16 años y abre Mi PandarIA: ya no sale «Tu ayuno» entre las misiones ni el reto de ayunos.
+3. Vuelve a poner tu edad: la misión y el reto salen otra vez, y tus puntos no cambian.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

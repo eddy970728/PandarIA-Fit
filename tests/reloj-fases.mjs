@@ -120,7 +120,10 @@ for (const [plat, lang] of [['android', 'es'], ['android', 'en'], ['android', 'p
   // 1.15: la primera tarjeta es la 1.15 (pesos, reloj y ayuno); el reloj solo sale en iPhone. Todo lo demás baja uno
   // 1.15.1: la primera tarjeta es la 1.15.1 (datos listos para la 2.0, deshacer, widgets; el reloj solo en iPhone) y la 1.15 pasa a segunda
   // 1.15.2: la primera tarjeta es la 1.15.2 (datos más protegidos y 7 días gratis, en los dos sistemas) y la 1.15.1 pasa a segunda
-  const cardsZ = [...w.document.querySelectorAll('#layers .layer:last-child .card')], k152 = cardsZ[0] ? cardsZ[0].textContent : '';
+  // 1.15.3: la primera tarjeta es la 1.15.3 (ayuno solo para quien puede) y la 1.15.2 pasa a segunda
+  const cardsY = [...w.document.querySelectorAll('#layers .layer:last-child .card')], k153 = cardsY[0] ? cardsY[0].textContent : '';
+  t(/v1\.15\.3/.test(k153) && {es: /Ayuno, solo para quien puede/, en: /Fasting, only for those who can/, pt: /Jejum, só para quem pode/}[lang].test(k153) && {es: /menores de 18 años/, en: /under 18s/, pt: /menores de 18 anos/}[lang].test(k153), `${plat} ${lang}: la 1.15.3 va primero y traducida`);
+  const cardsZ = cardsY.slice(1), k152 = cardsZ[0] ? cardsZ[0].textContent : '';
   t(/v1\.15\.2/.test(k152) && {es: /Tus datos, más protegidos/, en: /Your data, better protected/, pt: /Seus dados, mais protegidos/}[lang].test(k152) && {es: /7 días/, en: /7 days/, pt: /7 dias/}[lang].test(k152), `${plat} ${lang}: la 1.15.2 va primero y traducida`);
   const cardsA = cardsZ.slice(1), k151 = cardsA[0] ? cardsA[0].textContent : '';
   t(/v1\.15\.1/.test(k151) && {es: /Tus datos, listos para lo que viene/, en: /Your data, ready for what’s coming/, pt: /Seus dados, prontos para o que vem aí/}[lang].test(k151) && {es: /Temporada 0/, en: /Season 0/, pt: /Temporada 0/}[lang].test(k151) && (plat === 'ios' ? /reloj|watch|relógio/i.test(k151) : !/reloj|watch|relógio/i.test(k151)), `${plat} ${lang}: la 1.15.1 va primero, traducida («${k151.slice(0, 100)}»)`);
