@@ -250,6 +250,7 @@
   function onBack(){
     const ov = document.getElementById('restov');
     if (ov && !ov.classList.contains('hide')){ closeRestOv(); return; }
+    if (document.getElementById('pfSug') && window.pfSug && pfSug.visible()){ pfSug.quitar(); return; }   // 2.0: la sugerencia de Premium se quita con «atrás»
     if (MODALS.length){ goBack(); return; }
     if (LAYERS.length){
       const top = LAYERS[LAYERS.length-1];

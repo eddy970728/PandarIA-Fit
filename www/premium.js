@@ -104,6 +104,7 @@
       PLANS.forEach(pl => { const os = L.filter(x => x.identifier === (IOS ? IOS_IDS[pl] : pl)); if (os.length) out[pl] = planDe(pl, os); });
       if (IOS) FAM.forEach(pl => { const os = L.filter(x => x.identifier === IOS_IDS[pl]); if (os.length) out[pl] = planDe(pl, os); });
       PRODS = out; PROMO = promoDe(L);
+      if (Object.keys(out).length) sugGuardar();   // 2.0: la última oferta conocida, para poder enseñarla sin internet
     }catch(e){ PRODS = {}; PROMO = null; }
     // si falló (sin conexión un momento), se reintenta una vez
     if (!Object.keys(PRODS).length && !intento && !IOS){ setTimeout(() => loadProducts(1), 1500); }
@@ -554,6 +555,127 @@
 
   // Ejercicios propios: hasta 5 gratis
   const _ce = A.ceSave; A.ceSave = () => { if (locked() && S.customEx.length >= 5) return pay('customEx'); _ce(); };
+
+  /* ---------- 2.0 · Sugerencia de Premium, 3 veces al día (Eddy, 24 dic, 12:12) ----------
+     Solo a quien no tiene Premium: una por la mañana, una por la tarde y una por la noche, con la mejor oferta que esa cuenta puede
+     usar en ese momento. Es una tarjeta grande encima de la barra de abajo que NO bloquea nada: la app sigue funcionando debajo.
+     - Sale solo en una pestaña principal, sin nada abierto encima, sin entreno, intervalos ni clase en marcha, sin nadie escribiendo
+       y tras unos segundos sin tocar la pantalla. Si aparece cualquiera de esas cosas, se va sola.
+     - Se quita con la X, con «Ahora no», deslizándola hacia abajo, con el gesto de volver o tocando cualquier otra parte (ese toque hace lo suyo).
+     - Sin internet enseña la última oferta conocida (hasta 14 días); si no hay ninguna, la sugerencia sale sin precio.
+     - Nunca usa datos de salud ni de entreno de la persona, ni sale a menores de 18 años. */
+  const SUGK = 'pf-sugerencia', SUGO = 'pf-sugerencia-oferta', SUG = {el: null, toque: Date.now(), visible: Date.now(), nace: 0, busca: false, alta: false};
+  const sugLee = k => { try{ return JSON.parse(localStorage.getItem(k) || 'null') || {}; }catch(e){ return {}; } };
+  const sugPon = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } };
+  // la mejor oferta: primer mes a 0,99 → días gratis (con el plan que más ahorra) → el plan que más ahorra
+  function sugOfertaDe(P, promo){
+    if (!P || !Object.keys(P).length) return null; const m = P.mensual;
+    if (promo && m) return {k: 'promo', ios: !!promo.ios, precio: promo.priceString || '', luego: m.priceString};
+    const ah = (x, n) => m && x && m.price > 0 ? Math.round((1 - x.price / (m.price * n)) * 100) : 0;
+    const L = [['anual', 12], ['trimestral', 3], ['mensual', 1]].filter(([k]) => P[k]).map(([k, n]) => ({plan: k, precio: P[k].priceString, ahorro: Math.max(0, ah(P[k], n)), dias: P[k].trial ? P[k].dias : 0}));
+    const g = !huboSub() && L.find(x => x.dias > 0); if (g) return Object.assign({k: 'prueba'}, g);
+    return L.length ? Object.assign({k: 'plan'}, L[0], {dias: 0}) : null; }
+  function sugGuardar(){ const o = sugOfertaDe(PRODS, PROMO); if (o) sugPon(SUGO, {t: Date.now(), o}); }
+  function sugOferta(){ const v = sugOfertaDe(PRODS, PROMO); if (v) return v;
+    const g = sugLee(SUGO), d = Date.now() - (g.t || 0); if (!g.o || !(d >= -3600000 && d < 14 * 86400000)) return {k: 'sin'};
+    return huboSub() && g.o.k !== 'plan' ? {k: 'sin'} : Object.assign({guardada: true}, g.o); }
+  const sugFranja = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? 'm' : h >= 12 && h < 18 ? 't' : h >= 18 ? 'n' : ''; };
+  const sugMenor = () => { const e = +(((S || {}).profile || {}).age); return e > 0 && e < 18; };
+  const sugTextos = () => ({
+    m: [[tx('¿Qué peso toca hoy? Deja de adivinar.', 'What weight is it today? Stop guessing.', {pt: 'Qual é o peso de hoje? Pare de adivinhar.'}), tx('Premium te dice el peso y las repeticiones de cada serie, y te los sube cuando estás listo.', 'Premium tells you the weight and reps for every set, and raises them when you are ready.', {pt: 'O Premium diz o peso e as repetições de cada série e aumenta quando você está pronto.'})],
+      [tx('Entrenar sin plan es perder semanas.', 'Training without a plan wastes weeks.', {pt: 'Treinar sem plano é perder semanas.'}), tx('Premium diseña tu semana entera según tu objetivo, tus días y el material que tienes.', 'Premium designs your whole week around your goal, your days and the equipment you have.', {pt: 'O Premium monta sua semana inteira conforme seu objetivo, seus dias e o equipamento que você tem.'})],
+      [tx('Siempre el mismo peso, siempre el mismo resultado.', 'Same weight every time, same result every time.', {pt: 'Sempre o mesmo peso, sempre o mesmo resultado.'}), tx('Premium detecta cuándo te estancas y te dice qué cambiar.', 'Premium spots when you plateau and tells you what to change.', {pt: 'O Premium percebe quando você estagna e diz o que mudar.'})]],
+    t: [[tx('¿Cuánto comer para tu objetivo? Premium lo calcula.', 'How much should you eat for your goal? Premium works it out.', {pt: 'Quanto comer para o seu objetivo? O Premium calcula.'}), tx('Tus calorías y macros, y tu diario comparado con ellos cada día.', 'Your calories and macros, and your diary compared with them every day.', {pt: 'Suas calorias e macros, e seu diário comparado com eles todos os dias.'})],
+      [tx('¿Qué cocino hoy? Ya está resuelto.', 'What do I cook today? Already solved.', {pt: 'O que cozinho hoje? Já está resolvido.'}), tx('2.185 recetas completas con raciones a tu medida, y las que puedes hacer con lo que tienes en casa.', '2,185 full recipes with portions made for you, and the ones you can cook with what you have at home.', {pt: '2.185 receitas completas com porções sob medida, e as que você pode fazer com o que tem em casa.'})],
+      [tx('Apuntar lo que comes no basta.', 'Logging what you eat is not enough.', {pt: 'Anotar o que você come não basta.'}), tx('Con Premium escaneas el producto, ves la calidad de tu dieta y tienes menús de ejemplo.', 'With Premium you scan the product, see the quality of your diet and get sample menus.', {pt: 'Com o Premium você escaneia o produto, vê a qualidade da sua dieta e tem cardápios de exemplo.'})]],
+    n: [[tx('¿Estás avanzando o solo entrenando?', 'Are you progressing or just training?', {pt: 'Você está avançando ou só treinando?'}), tx('Premium te enseña tu fuerza mes a mes y tus récords previstos.', 'Premium shows your strength month by month and your predicted records.', {pt: 'O Premium mostra sua força mês a mês e seus recordes previstos.'})],
+      [tx('No entrenes a medias.', 'Do not train halfway.', {pt: 'Não treine pela metade.'}), tx('Rutinas sin límite, todo Explorar y PandarIA completo, que responde sobre ti con tus datos.', 'Unlimited routines, all of Explore and full PandarIA, which answers about you with your data.', {pt: 'Rotinas sem limite, todo o Explorar e o PandarIA completo, que responde sobre você com seus dados.'})],
+      [tx('Lo que no mides, no mejora.', 'What you do not measure does not improve.', {pt: 'O que você não mede não melhora.'}), tx('Series por músculo, desequilibrios e informe de cada semana, todo en Premium.', 'Sets per muscle, imbalances and a report every week, all in Premium.', {pt: 'Séries por músculo, desequilíbrios e relatório de cada semana, tudo no Premium.'})]] });
+  function sugHtml(o0, f){ const nb = x => String(x || '').replace(/ /g, '\u00a0'), o = Object.assign({}, o0, {precio: nb(o0.precio), luego: nb(o0.luego)});   // el precio nunca se parte en dos líneas
+    const T = sugTextos()[f] || sugTextos().m, dia = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000), [t, d] = T[dia % T.length];
+    const por = {anual: tx('al año', 'a year', {pt: 'por ano'}), trimestral: tx('cada 3 meses', 'every 3 months', {pt: 'a cada 3 meses'}), mensual: tx('al mes', 'a month', {pt: 'por mês'})}[o.plan];
+    const menos = o.ahorro > 0 ? tx(`Ahorras un ${o.ahorro} % frente a pagar mes a mes.`, `Save ${o.ahorro}% compared with paying monthly.`, {pt: `Economize ${o.ahorro} % em relação a pagar mês a mês.`}) : '';
+    let g = '', s = '', c = '';
+    if (o.k === 'promo'){ g = o.ios ? '0,99 USD' : esc(o.precio) || tx('Precio especial', 'Special price', {pt: 'Preço especial'});
+      if (o.ios && EN_LANG()) g = '0.99 USD';
+      s = `${tx('Tu primer mes completo.', 'Your first full month.', {pt: 'Seu primeiro mês completo.'})} ${o.ios ? tx('O su equivalente en tu moneda.', 'Or the equivalent in your currency.', {pt: 'Ou o equivalente na sua moeda.'}) + ' ' : ''}${tx('Luego', 'Then', {pt: 'Depois'})} ${esc(o.luego)} ${tx('al mes. Solo para tu primera suscripción.', 'a month. Only for your first subscription.', {pt: 'por mês. Só na sua primeira assinatura.'})}`;
+      c = tx('Quiero mi primer mes', 'Get my first month', {pt: 'Quero meu primeiro mês'}); }
+    else if (o.k === 'prueba'){ g = tx(`${o.dias} días gratis`, `${o.dias} days free`, {pt: `${o.dias} dias grátis`}); s = `${tx('Luego', 'Then', {pt: 'Depois'})} ${esc(o.precio)} ${por}. ${menos}`; c = tx('Empezar gratis', 'Start free', {pt: 'Começar grátis'}); }
+    else if (o.k === 'plan'){ g = `${esc(o.precio)} <span style="font-size:15px;font-weight:700">${por}</span>`; s = menos; c = tx('Quiero Premium', 'I want Premium', {pt: 'Quero o Premium'}); }
+    else { g = tx('Hazte Premium', 'Go Premium', {pt: 'Seja Premium'}); s = tx('Mira los planes y elige el tuyo.', 'See the plans and choose yours.', {pt: 'Veja os planos e escolha o seu.'}); c = tx('Ver Premium', 'See Premium', {pt: 'Ver Premium'}); }
+    const legal = o.k === 'sin' ? '' : `<div class="pfsug-l">${tx('Se renueva sola. Cancela cuando quieras en Google Play.', 'Renews automatically. Cancel anytime in Google Play.', {pt: 'Renova sozinha. Cancele quando quiser no Google Play.'})}</div>`;
+    return `<div class="pfsug-as"></div><button class="pfsug-x" data-sug="x" aria-label="${tx('Cerrar', 'Close', {pt: 'Fechar'})}">${I('x', 22)}</button>
+      <div class="pfsug-m">PANDARIA FIT PREMIUM</div><div class="pfsug-t">${t}</div><div class="pfsug-d">${d}</div>
+      <div class="pfsug-o"><div class="pfsug-g">${g}</div>${s ? `<div class="pfsug-s">${s}</div>` : ''}</div>
+      <button class="pfsug-c" data-sug="si">${c}</button>${legal}
+      <div class="pfsug-p"><button data-sug="planes">${o.k === 'sin' ? tx('Qué incluye', 'What it includes', {pt: 'O que inclui'}) : tx('Ver todos los planes', 'See all plans', {pt: 'Ver todos os planos'})}</button><button data-sug="x">${tx('Ahora no', 'Not now', {pt: 'Agora não'})}</button></div>`; }
+  { const e = document.createElement('style'); e.textContent = `#pfSug{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + var(--safe-b) + 12px);max-width:540px;margin:0 auto;z-index:46;box-sizing:border-box;padding:14px 18px 8px;border-radius:24px;color:#1a0702;background:linear-gradient(140deg,#ffb23e,#ff7a2f 55%,#ff5a3a);box-shadow:0 18px 50px rgba(0,0,0,.5);max-height:calc(100vh - var(--nav) - var(--safe-b) - var(--safe-t) - 90px);overflow-y:auto;transform:translateY(0);transition:transform .28s cubic-bezier(.2,0,0,1),opacity .2s;touch-action:pan-y;overscroll-behavior:contain}
+    #pfSug.fuera{transform:translateY(60px);opacity:0;pointer-events:none}
+    #pfSug .pfsug-as{width:40px;height:4px;border-radius:2px;background:rgba(26,7,2,.35);margin:-4px auto 10px}
+    #pfSug .pfsug-x{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:22px;background:rgba(26,7,2,.14);color:#1a0702}
+    #pfSug .pfsug-m{font-size:12px;font-weight:800;letter-spacing:1.2px;margin-right:48px}
+    #pfSug .pfsug-t{font-size:23px;font-weight:900;line-height:1.15;margin:8px 48px 0 0}
+    #pfSug .pfsug-d{font-size:15px;font-weight:600;line-height:1.4;margin-top:8px}
+    #pfSug .pfsug-o{background:#1a0702;color:#fff;border-radius:16px;padding:12px 14px;margin-top:12px}
+    #pfSug .pfsug-g{font-size:28px;font-weight:900;line-height:1.1;color:#ffb23e}
+    #pfSug .pfsug-s{font-size:14px;font-weight:600;line-height:1.4;margin-top:4px}
+    #pfSug .pfsug-c{display:block;width:100%;min-height:52px;margin-top:12px;border-radius:16px;background:#fff;color:#1a0702;font-size:18px;font-weight:900;padding:10px}
+    #pfSug .pfsug-l{font-size:12px;font-weight:600;line-height:1.35;text-align:center;margin-top:8px}
+    #pfSug .pfsug-p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:2px}
+    #pfSug .pfsug-p button{min-height:44px;color:#1a0702;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+    @media (max-height:620px){#pfSug .pfsug-d{display:none}}
+    @media (prefers-reduced-motion:reduce){#pfSug{transition:none}}`; document.head.appendChild(e); }
+  // ¿está la persona haciendo algo? Entonces no sale, y si estaba, se va
+  function sugOcupado(){
+    if (typeof S === 'undefined' || !S || !S.settings || !S.settings.onboarded || document.hidden) return true;
+    if (LAYERS.length || MODALS.length || S.active || S.intPend) return true;
+    if ((typeof INT !== 'undefined' && INT) || (typeof GUI !== 'undefined' && GUI)) return true;
+    if (document.querySelector('#modals .scrim,.pfpop,#pfMusWin:not([hidden])')) return true;
+    const a = document.activeElement; return !!(a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)); }
+  function sugQuitar(){ const e = SUG.el; if (!e) return; SUG.el = null; e.classList.add('fuera'); setTimeout(() => e.remove(), 300); }
+  function sugToca(){ // ¿falta la de esta franja?
+    if (window.PF_WEB || SUG.alta || isPremium() || sugMenor()) return ''; const f = sugFranja(); if (!f) return '';
+    const g = sugLee(SUGK), hoy = dayKey(); if (g.d === hoy && ((g.f || []).includes(f) || (g.f || []).length >= 3)) return '';
+    const dt = Date.now() - (g.t || 0); return g.t && dt >= 0 && dt < 2 * 3600000 ? '' : f; }
+  function sugMostrar(f){
+    const g = sugLee(SUGK), hoy = dayKey(), n = {d: hoy, f: [...(g.d === hoy ? g.f || [] : []), f], t: Date.now()};
+    if (!sugPon(SUGK, n)) return false;   // si no se puede apuntar que ya salió, no sale: nunca más de 3 al día
+    const o = sugOferta(), e = document.createElement('section'); e.id = 'pfSug'; e.className = 'fuera'; e.setAttribute('role', 'region'); e.setAttribute('aria-label', 'PandarIA Fit Premium');
+    e.innerHTML = sugHtml(o, f); document.querySelectorAll('#pfSug').forEach(x => x.remove()); document.body.appendChild(e); SUG.el = e; SUG.nace = Date.now();
+    requestAnimationFrame(() => requestAnimationFrame(() => e.classList.remove('fuera')));
+    e.addEventListener('click', ev => { const b = ev.target.closest('[data-sug]'); if (!b) return; ev.stopPropagation(); ev.preventDefault();
+      if (b.dataset.sug !== 'x' && Date.now() - SUG.nace < 700) return;   // un toque que ya venía de antes no compra ni abre nada
+      sugQuitar(); if (b.dataset.sug === 'si') sugAceptar(o); else if (b.dataset.sug === 'planes') A.openPremium(); });
+    let y0 = null, dy = 0; e.addEventListener('touchstart', ev => { y0 = ev.touches[0].clientY; dy = 0; }, {passive: true});
+    e.addEventListener('touchmove', ev => { if (y0 === null || e.scrollTop > 0) return; dy = Math.max(0, ev.touches[0].clientY - y0); e.style.transition = 'none'; e.style.transform = `translateY(${dy}px)`; }, {passive: true});
+    e.addEventListener('touchend', () => { y0 = null; e.style.transition = ''; e.style.transform = ''; if (dy > 60) sugQuitar(); }, {passive: true});
+    e.addEventListener('touchcancel', () => { y0 = null; e.style.transition = ''; e.style.transform = ''; }, {passive: true});
+    return true; }
+  // compra la oferta que se enseñó; si ya no está o no hay internet, abre Premium y lo dice
+  async function sugAceptar(o){
+    if (o.k === 'sin') return A.openPremium();
+    if (!PRODS || !Object.keys(PRODS).length){ toast(tx('Cargando la oferta…', 'Loading the offer…', {pt: 'Carregando a oferta…'})); await loadProducts(1); }
+    const v = sugOfertaDe(PRODS, PROMO);
+    if (v && v.k === o.k && v.precio === o.precio && v.luego === o.luego && v.dias === o.dias){ if (v.k === 'promo') return A.pfPromo(); return A.pfBuy(v.plan); }
+    A.openPremium();
+    if (!v) toast(tx('Para suscribirte necesitas internet. Tu oferta te espera aquí.', 'You need internet to subscribe. Your offer is waiting here.', {pt: 'Para assinar você precisa de internet. Sua oferta espera por você aqui.'})); }
+  async function sugMirar(){
+    if (SUG.el){ if (sugOcupado() || isPremium()) sugQuitar(); return; }
+    if (SUG.busca) return; const quieto = () => !sugOcupado() && Date.now() - SUG.toque > 3500 && Date.now() - SUG.visible > 8000;
+    if (!quieto() || !sugToca()) return;
+    SUG.busca = true; try{ // con internet, la oferta al día (como mucho 4 s de espera); sin internet, la guardada
+      if (NP && navigator.onLine !== false && (!PRODS || !Object.keys(PRODS).length || Date.now() - prodT > 6 * 3600000)) await Promise.race([loadProducts(1), new Promise(r => setTimeout(r, 4000))]);
+      const f = sugToca(); if (f && quieto()) sugMostrar(f); }catch(e){}
+    SUG.busca = false; }
+  { const toco = ev => { SUG.toque = Date.now(); if (SUG.el && ev && ev.type === 'pointerdown' && !SUG.el.contains(ev.target)) sugQuitar(); };
+    for (const t of ['pointerdown', 'touchmove', 'wheel', 'keydown', 'input']) document.addEventListener(t, toco, {capture: true, passive: true});
+    document.addEventListener('visibilitychange', () => { if (document.hidden) sugQuitar(); else SUG.visible = Date.now(); });
+    window.addEventListener('popstate', () => sugQuitar());
+    // al abrir cualquier ventana o pantalla se va en el acto, sin esperar al repaso
+    const _ol = openLayer; openLayer = function(){ sugQuitar(); return _ol.apply(this, arguments); };
+    const _om = openModal; openModal = function(){ sugQuitar(); return _om.apply(this, arguments); };
+    const alta = () => { if (typeof S === 'undefined' || !S || !S.settings) return setTimeout(alta, 500); if (!S.settings.onboarded) SUG.alta = true; setInterval(sugMirar, 2000); }; alta(); }   // recién instalada: no sale hasta la próxima vez que se abra
+  window.pfSug = {visible: () => !!SUG.el, oferta: () => sugOferta(), mirar: () => sugMirar(), toca: () => sugToca(), quitar: () => sugQuitar()};   // para las pruebas
 
   /* ---------- Arranque ---------- */
   (async () => {
