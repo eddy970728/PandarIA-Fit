@@ -88,7 +88,7 @@ for (const [rel, content] of Object.entries(FILES)) {
 
 // 2b) 2.0 · las mascotas de Agua para el widget (scripts/mascotas-nativas.mjs)
 {
-  const M = 'assets/mascotas-nativas/android', L = readdirSync(M); if (L.length < 44) throw new Error('android-extra: faltan mascotas');
+  const M = 'assets/mascotas-nativas/droid', L = readdirSync(M); if (L.length < 44) throw new Error('android-extra: faltan mascotas');
   mkdirSync(`${APP}/res/drawable-nodpi`, { recursive: true });
   for (const f of L) copyFileSync(`${M}/${f}`, `${APP}/res/drawable-nodpi/${f}`);
 }

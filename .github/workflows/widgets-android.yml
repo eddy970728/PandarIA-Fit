@@ -1,6 +1,6 @@
 name: Ver los widgets de Android
 
-# 2.0 (24 dic) · Compila la APK de prueba con una pantalla que solo existe ahí (tests/visual/android) y pinta los widgets con su código de verdad
+# 2.0 (24 dic) · Compila la APK de prueba con una pantalla que solo existe ahí (tests/visual/widgets-droid) y pinta los widgets con su código de verdad
 # en un emulador. Las imágenes quedan en el registro (@@IMG). No firma ni sube nada. Se lanza cambiando tests/lanzar/widgets-android.json en v2.0.
 on:
   push:
@@ -21,12 +21,12 @@ jobs:
       - name: Compilar la APK de prueba
         run: |
           set -e
-          npm install && node tests/visual/android/datos.mjs /tmp/wd
+          npm install && node tests/visual/widgets-droid/datos.mjs /tmp/wd
           node scripts/parche-compras.mjs && node scripts/parche-health.mjs
           npx cap add android && npx @capacitor/assets generate --android --iconBackgroundColor '#12151a' --iconBackgroundColorDark '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a'
           npx cap sync android && node scripts/android-extra.mjs
           D=android/app/src/debug; mkdir -p $D/java/com/pandaria/fit $D/assets
-          cp tests/visual/android/PruebaWidgets.java $D/java/com/pandaria/fit/; cp /tmp/wd/*.json $D/assets/
+          cp tests/visual/widgets-droid/PruebaWidgets.java $D/java/com/pandaria/fit/; cp /tmp/wd/*.json $D/assets/
           echo '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application><activity android:name="com.pandaria.fit.PruebaWidgets" android:exported="true" /></application></manifest>' > $D/AndroidManifest.xml
           cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
       - name: Activar KVM
@@ -42,7 +42,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash tests/visual/android/sacar.sh
+          script: bash tests/visual/widgets-droid/sacar.sh
       - name: Imágenes
         run: |
           grep -q "FIN mal=0" registro.txt || { cat registro.txt; exit 1; }

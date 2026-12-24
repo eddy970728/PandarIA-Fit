@@ -1,10 +1,10 @@
 // 2.0 (Eddy, 24 dic) · Mascotas de Agua para los widgets y el Apple Watch. Se ejecuta a mano si cambia una mascota (www/img/mascotas) y se guarda lo que genera:
-// - assets/mascotas-nativas/{apple,android}: por mascota, la imagen a color (<id>) y su cristal vacío (<id>-c), que va encima del agua
+// - assets/mascotas-nativas/{apple,droid}: por mascota, la imagen a color (<id>) y su cristal vacío (<id>-c), que va encima del agua
 // - MASC_LVL en www/index.html: a qué altura (por mil, desde arriba) llega el agua con 0, 5, 10… 100 % de la meta, por área, como en la app
 import sharp from 'sharp';
 import { readdirSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 const H = 300, M = 0.94, SAL = 'assets/mascotas-nativas';
-rmSync(SAL, { recursive: true, force: true }); mkdirSync(SAL + '/apple', { recursive: true }); mkdirSync(SAL + '/android', { recursive: true });
+rmSync(SAL, { recursive: true, force: true }); mkdirSync(SAL + '/apple', { recursive: true }); mkdirSync(SAL + '/droid', { recursive: true });
 const LVL = {};
 for (const f of readdirSync('www/img/mascotas').filter(x => x.endsWith('.webp')).sort()) {
   const id = f.replace('.webp', ''), meta = await sharp('www/img/mascotas/' + f).metadata();
@@ -29,7 +29,7 @@ for (const f of readdirSync('www/img/mascotas').filter(x => x.endsWith('.webp'))
   const cristal = await sharp(g, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer(), nom = id.replace(/-/g, '_');
   for (const [buf, s] of [[full, ''], [cristal, '-c']]) {
     await sharp(buf).png({ palette: true, quality: 92, effort: 9 }).toFile(`${SAL}/apple/${id}${s}.png`);
-    await sharp(buf).webp({ quality: 84, alphaQuality: 90, effort: 6 }).toFile(`${SAL}/android/pf_masc_${nom}${s ? '_c' : ''}.webp`);
+    await sharp(buf).webp({ quality: 84, alphaQuality: 90, effort: 6 }).toFile(`${SAL}/droid/pf_masc_${nom}${s ? '_c' : ''}.webp`);
   }
 }
 const p = 'www/index.html', s = readFileSync(p, 'utf8'), re = /const MASC_LVL=\{.*?\};/;

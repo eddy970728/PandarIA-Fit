@@ -14,8 +14,10 @@ let n = 0, mal = 0; const ok = (t, c, x) => { n++; if (!c) { mal++; console.log(
 const a = await abrirApp({ t0: Date.UTC(2026, 11, 24, 15), seed: 8 }), ev = c => a.ev(c), J = c => JSON.parse(ev(`JSON.stringify(${c})`));
 const base = (lang, prem) => ev(`window.confetti=()=>{}; S=DEF(); S.settings.onboarded=true; S.settings.cloudAsked=true; S.settings.checkin=false; S.settings.lang='${lang}';
   S.profile={name:'Ana',age:34,height:165,weight:62,sex:'m',fitness:'activo',injuries:[]}; window.isPremium=()=>${prem}; save(true); render();`);
+// .gitignore excluye «android/»: las imágenes tienen que estar guardadas en git o la app sale sin ellas
+{ const { execFileSync } = await import('node:child_process'); let g = 88; try { g = execFileSync('git', ['ls-files', 'assets/mascotas-nativas'], { encoding: 'utf8' }).trim().split('\n').length; } catch (e) {} ok('las 88 imágenes están en git', g === 88, g); }
 // las 22 mascotas tienen sus dos imágenes en cada plataforma y sus alturas, que suben sin parar
-const ids = J('MASC.map(m=>m.id)'), LV = J('MASC_LVL'), ap = readdirSync('assets/mascotas-nativas/apple'), an = readdirSync('assets/mascotas-nativas/android');
+const ids = J('MASC.map(m=>m.id)'), LV = J('MASC_LVL'), ap = readdirSync('assets/mascotas-nativas/apple'), an = readdirSync('assets/mascotas-nativas/droid');
 ids.forEach(id => { const u = id.replace(/-/g, '_');
   ok(`${id}: imágenes`, ap.includes(id + '.png') && ap.includes(id + '-c.png') && an.includes(`pf_masc_${u}.webp`) && an.includes(`pf_masc_${u}_c.webp`));
   ok(`${id}: 21 alturas que suben`, LV[id] && LV[id].length === 21 && LV[id].every((v, i) => v >= 0 && v <= 1000 && (!i || v < LV[id][i - 1])), LV[id]); });
