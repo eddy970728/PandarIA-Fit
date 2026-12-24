@@ -2235,6 +2235,9 @@ function dolorCambiar(exId,to){ const ex=getEx(to); if (!ex) return; let n=0;
 // 2.0 · B5 (entrega 4): con Premium, PandarIA usa lo que aprendió de ti en el peso de cada serie (cansancio) y en las repeticiones
 // previstas (sinceridad); los saltos de peso van en incFor. En gratis o con el aprendizaje en pausa, todo igual que en la 1.15.
 function suggestSet(routine, item, idx){ const r=suggestSet0(routine,item,idx); try{ return cuadAjustarSerie(r,routine,item,idx); }catch(e){ return r; } }
+// 2.0 (ronda 52): factor de «Volver tras una pausa» (regreso.pausa) según los días desde la última vez; 1 si no hay pausa
+function pausaFac(fecha){ const KP=kb('regreso.pausa'), PD=(+(S.profile||{}).age||0)>=KP.edadMayor?KP.diasMayor:KP.dias, days=fecha?(Date.now()-fecha)/DAY:0;
+  return {days, f: days>=PD[0]?(days>=PD[2]?KP.f[2]:days>=PD[1]?KP.f[1]:KP.f[0]):1}; }
 function suggestSet0(routine, item, idx){
   const ex=getEx(item.exId), set=item.sets[idx]||{};
   const hist0=exHistory(item.exId,8);
@@ -2258,11 +2261,17 @@ function suggestSet0(routine, item, idx){
     const lastB=hist0.map(h=>h.sets.find(x=>x.m==='bilbo')).find(Boolean);
     if (!lastB) return {kg:set.kg||base, reps:K.min, time:null, why:'Serie Bilbo: todas las repeticiones que puedas (mínimo 15), parando 1 a 3 antes del fallo'};
     if (!routine||!routine.pandaria) return {kg:lastB.kg, reps:K.min, time:null, why:'Lo de la última vez'};
-    if ((+lastB.reps||0)>=K.min) return {kg:roundTo((+lastB.kg||0)+K.sube,incFor(ex)), reps:K.min, time:null, why:'Pasaste de 15 repeticiones: +2,5 kg'};
+    // 2.0 (ronda 52): tras una pausa larga rige «Volver tras una pausa» y el salto nunca pasa del 10 % (o un disco), como en los demás ejercicios
+    const pz=pausaFac(hist0[0]&&hist0[0].date);
+    if (pz.f<1 && +lastB.kg>0) return {kg:Math.min(roundTo(+lastB.kg*pz.f,incFor(ex)),+lastB.kg), reps:K.min, time:null, why:`Volviste tras ${Math.round(pz.days)} días: ajustamos el peso`};
+    if ((+lastB.reps||0)>=K.min){ const lk=+lastB.kg||0, st=incFor(ex), nk=lk>0?subeA(lk,Math.min(K.sube,Math.max(st,lk*kb('carga.salto').rel)),st):roundTo(K.sube,st);
+      return {kg:nk, reps:K.min, time:null, why:nk-lk>=K.sube-1e-6?'Pasaste de 15 repeticiones: +2,5 kg':'Completaste todas las series: sube el peso'}; }
     return {kg:roundTo(base,incFor(ex)), reps:K.min, time:null, why:'No llegaste a 15: el ciclo vuelve a empezar al 50 %'};
   }
   if (set.m==='pyr'){ const last0=hist0[0], ref0=last0&&last0.sets[idx];
     if (!ref0||!ref0.kg) return {kg:set.kg||metKg(item,+set.reps||10), reps:set.reps, time:null, why:'Pirámide: más peso y menos repeticiones en cada serie'};
+    const pz=pausaFac(last0.date); // 2.0 (ronda 52): también la pirámide baja el peso tras una pausa larga
+    if (pz.f<1) return {kg:Math.min(roundTo(+ref0.kg*pz.f,incFor(ex)),+ref0.kg), reps:set.reps, time:null, why:`Volviste tras ${Math.round(pz.days)} días: ajustamos el peso`};
     if (routine&&routine.pandaria&&(+ref0.reps||0)>=(+set.reps||0)) return {kg:roundTo(+ref0.kg+incFor(ex),incFor(ex)), reps:set.reps, time:null, why:'Completaste esta serie de la pirámide: sube el peso'};
     return {kg:+ref0.kg, reps:set.reps, time:null, why:'Mismo peso: busca las repeticiones de esta serie'};
   }
