@@ -1746,7 +1746,7 @@ for (const lang of ['es', 'en']) {
   mira('analisis');
   await espera(5200);
   r.partida = paso(); const tp = txt(); r.tp = tp.slice(0, 900); mira('partida');
-  r.cartas = /4 (días: torso y pierna|days: upper and lower body)/.test(tp) && /kcal/.test(tp) && /(rodilla|knee)/i.test(tp) && /(agua|water)/i.test(tp) && /(Con Premium|With Premium)/.test(tp);
+  r.cartas = /4 (días: torso y pierna|days: upper and lower body)/.test(tp) && !/kcal/.test(tp) && /(tus calorías y tu proteína|your daily calories and protein)/.test(tp) /* 2.0: en gratis, con candado */ && /(rodilla|knee)/i.test(tp) && /(agua|water)/i.test(tp) && /(Con Premium|With Premium)/.test(tp);
   sig(); r.premium = paso(); const tq = txt(); r.premTxt = /(Seguir gratis|Continue free)/.test(tq) && /(Ver Premium|See Premium)/.test(tq) && /(Calorías que se corrigen|Calories that adjust)/.test(tq); mira('premium');
   sig(); r.listo = paso(); mira('listo');
   ev(`A.obEnd('propia')`); await espera(300);
