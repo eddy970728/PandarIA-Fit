@@ -2268,8 +2268,8 @@ function suggestSet0(routine, item, idx){
   }
   if (set.m==='pyr'){ const last0=hist0[0], ref0=last0&&last0.sets[idx];
     if (!ref0||!ref0.kg) return {kg:set.kg||metKg(item,+set.reps||10), reps:set.reps, time:null, why:'Pirámide: más peso y menos repeticiones en cada serie'};
-    const pz=pausaFac(last0.date); // 2.0 (ronda 52): también la pirámide baja el peso tras una pausa larga
-    if (pz.f<1) return {kg:Math.min(roundTo(+ref0.kg*pz.f,incFor(ex)),+ref0.kg), reps:set.reps, time:null, why:`Volviste tras ${Math.round(pz.days)} días: ajustamos el peso`};
+    const pz=pausaFac(last0.date); // 2.0 (ronda 52): también la pirámide baja el peso tras una pausa larga (en rutinas de PandarIA; sin PandarIA el peso no cambia solo)
+    if (pz.f<1 && routine && routine.pandaria) return {kg:Math.min(roundTo(+ref0.kg*pz.f,incFor(ex)),+ref0.kg), reps:set.reps, time:null, why:`Volviste tras ${Math.round(pz.days)} días: ajustamos el peso`};
     if (routine&&routine.pandaria&&(+ref0.reps||0)>=(+set.reps||0)) return {kg:roundTo(+ref0.kg+incFor(ex),incFor(ex)), reps:set.reps, time:null, why:'Completaste esta serie de la pirámide: sube el peso'};
     return {kg:+ref0.kg, reps:set.reps, time:null, why:'Mismo peso: busca las repeticiones de esta serie'};
   }

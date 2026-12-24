@@ -36,7 +36,7 @@ function caso(ex, m, kg, reps, dias, extra = {}) {
     const sets=m==='bilbo'?[mk('bilbo',kg,reps)]:[mk('pyr',kg,reps)];
     S.sessions=[{id:'s1',start:fin-3600e3,end:fin,intensity:6,items:[{exId:ex,sets}]}];
     const sets2=m==='bilbo'?[{t:'n',m:'bilbo',kg:kg,reps:15}]:[{t:'n',m:'pyr',kg:kg,reps:reps}];
-    const routine={id:'r1',name:'R',pandaria:true,items:[{uid:'u1',exId:ex,rest:60,range:[8,12],sets:sets2}]};
+    const routine={id:'r1',name:'R',pandaria:${!extra.sinPandarIA},items:[{uid:'u1',exId:ex,rest:60,range:[8,12],sets:sets2}]};
     const r=suggestSet0(routine,routine.items[0],0);
     return {kg:r.kg,reps:r.reps,why:r.why};
   })()`);
@@ -63,6 +63,11 @@ for (const d of [60, 100]) {
 }
 const p0 = caso(exId, 'pyr', 20, 10, 3);
 ok('Pirámide sin pausa y completada: sube', p0.kg > 20, JSON.stringify(p0));
+// en rutinas sin PandarIA el peso no cambia solo (regla de la 1.8.2), tampoco tras una pausa
+for (const m of ['bilbo', 'pyr']) {
+  const r = caso(exId, m, 20, m === 'pyr' ? 10 : 15, 100, { sinPandarIA: true });
+  ok(`${m} en una rutina sin PandarIA tras 100 días: el mismo peso de la última vez`, r.kg === 20, JSON.stringify(r));
+}
 ok('sin errores de la app', a.errores.filter(e => !/Not implemented|createObjectURL/.test(String(e))).length === 0, JSON.stringify(a.errores.slice(0, 3)));
 console.log(`PRUEBAS ${n} MAL ${mal}`);
 process.exit(mal ? 1 : 0);
