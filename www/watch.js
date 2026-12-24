@@ -495,7 +495,7 @@
     // Premium: «Comidas en el reloj» es un interruptor; «Zonas de pulso», «Secciones» y «Complicaciones» abren su pantalla
     const pro = (k, l, d) => `<button class="srow" data-a="${pr ? 'relojPro' : 'pfPay'}" data-v="${k}"><span class="grow"><div class="b">${l}${pr ? '' : ' 🔒'}</div><div class="xs mut">${d}</div></span>${pr ? (k === 'comidas' ? `<span class="toggle ${w.comidas !== false ? 'on' : ''}"></span>` : k === 'zonas' ? `<span class="xs mut">${wsMigrar().zonas ? T('Sí', 'On', 'Sim') : T('No', 'Off', 'Não')}</span>` + I('right', 16) : I('right', 16)) : ''}</button>`;
     return lhdr('Apple Watch') + `<div class="lbody">
-      <div class="card row" style="gap:12px;align-items:center"><span style="font-size:30px">⌚</span><div class="grow"><div class="b">${t1}</div><div class="xs mut">${t2}</div></div>${I(ic, 20)}</div>
+      <div class="card row" style="gap:12px;align-items:center"><span style="display:inline-flex;color:var(--act)">${I('reloj',30)}</span><div class="grow"><div class="b">${t1}</div><div class="xs mut">${t2}</div></div>${I(ic, 20)}</div>
       <div class="sec">${T('Con el iPhone', 'With your iPhone', 'Com o iPhone')}</div><div class="card" style="padding:4px 12px">
         ${tg('envivo', T('Entreno en vivo en el reloj', 'Live workout on your watch', 'Treino ao vivo no relógio'), T('Ejercicio, series y descanso en la muñeca', 'Exercise, sets and rest on your wrist', 'Exercício, séries e descanso no pulso'))}
         ${tg('abrir', T('Abrir el reloj al empezar', 'Open the watch when you start', 'Abrir o relógio ao começar'), T('Se abre solo al empezar un entreno aquí', 'It opens by itself when you start a workout here', 'Abre sozinho ao começar um treino aqui'))}
@@ -579,7 +579,7 @@
   // fila «Apple Watch» en Ajustes › Salud, debajo de lo de Salud
   if (SCREENS.hcMenu){ const o = SCREENS.hcMenu, MARCA = '<p class="xs mut" style="line-height:1.5;margin-top:16px">';
     SCREENS.hcMenu = p => { const h = o(p), i = h.lastIndexOf(MARCA); if (i < 0) return h;
-      const fila = `<div class="sec">Apple Watch</div><div class="card" style="padding:4px 12px"><button class="srow" data-a="reloj"><span class="grow"><div class="b">⌚ Apple Watch</div><div class="xs mut">${estadoTxt()[0]}</div></span>${I('right', 16)}</button></div>`;
+      const fila = `<div class="sec">Apple Watch</div><div class="card" style="padding:4px 12px"><button class="srow" data-a="reloj"><span class="grow"><div class="b">Apple Watch</div><div class="xs mut">${estadoTxt()[0]}</div></span>${I('right', 16)}</button></div>`;
       return h.slice(0, i) + fila + h.slice(i); }; }
 
   /* ---------- Arranque ---------- */

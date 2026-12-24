@@ -18,7 +18,7 @@ if (!process.env.TONO_HIJO) {
 const { abrirApp } = await import('./sim/app.mjs');
 const NOMBRE = process.env.TONO_NOMBRE; let n = 0, mal = 0; const vistos = new Set();
 const ok = (t, c, x) => { n++; if (!c) { mal++; console.log(`MAL [${NOMBRE}] ${t}${x ? ' · ' + String(x).slice(0, 260) : ''}`); } };
-const EMO = /[\u{1F300}-\u{1F511}\u{1F513}-\u{1FAFF}\u2B50\u2705\u274C\u26A1]/u;
+const EMO = /[\u{1F300}-\u{1F511}\u{1F513}-\u{1FAFF}\u2B50\u2705\u274C\u26A1\u231A\u231B\u23E9-\u23FA]/u;
 const JUEGO = /\b(jug(ar|ando|ador|adores|ada|ón)|videojueg\w*|trampas?|legendari[oa]s?|has perdido|épic[oa]s?|confeti|cheat\w*|legendary|you lost|epic|gam(e|er|ing)|play(er|ing)?|confetti|jog(ar|ador|adores|ando)|trapaças?|lendári[oa]s?|épic[oa]s?|confete)\b/i;
 // títulos de obras y ejercicios que llevan esas palabras como nombre propio, y el botón de reproducir
 const VALE = /Google Play|Play Store|Play Integrity|Play Console|App Store/g;
@@ -54,7 +54,7 @@ for (const lang of ['es', 'en', 'pt']) for (const prem of [true, false]) {
 limpia();
 // avisos, widgets y reloj: se miran en el código (los textos salen en momentos que aquí no llegan)
 { const { readFileSync, readdirSync } = await import('node:fs'); const R = new URL('..', import.meta.url).pathname;
-  const F = ['www/native.js', 'www/premium.js', 'scripts/android-extra.mjs', ...readdirSync(R + 'watch/PandarIAWatch').filter(x => x.endsWith('.swift')).map(x => 'watch/PandarIAWatch/' + x), ...readdirSync(R + 'ios-widgets/Extension').filter(x => x.endsWith('.swift')).map(x => 'ios-widgets/Extension/' + x)];
+  const F = ['www/native.js', 'www/premium.js', 'www/glass.js', 'scripts/android-extra.mjs', ...readdirSync(R + 'watch/PandarIAWatch').filter(x => x.endsWith('.swift')).map(x => 'watch/PandarIAWatch/' + x), ...readdirSync(R + 'ios-widgets/Extension').filter(x => x.endsWith('.swift')).map(x => 'ios-widgets/Extension/' + x)];
   for (const f of F) readFileSync(R + f, 'utf8').split('\n').forEach((l, i) => { if (/✅.*❌|sale con ❌/.test(l)) return;   // la pantalla de diagnóstico
     n++; const m = EMO.exec(l); if (m) { mal++; console.log(`MAL [${NOMBRE}] emoji en ${f}:${i + 1}: ${l.slice(Math.max(0, m.index - 60), m.index + 30)}`); } }); }
 // el código no vuelve a tener confeti

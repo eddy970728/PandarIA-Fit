@@ -4,7 +4,7 @@ PandarIA 2.0. What's new:
 • Water with mascots that fill with what you drink.
 • PandarIA learns from you and adjusts your weights (Premium).
 • Your data, also saved to files.
-• New bar, smoother app and refreshed fasting.
-• Pick your app icon.
+• New bar and a smoother, lighter app: music downloads separately.
+• Refreshed fasting and app icons to choose.
 • Yearly Premium and 7 free days to try it.
 • Minor bug fixes.

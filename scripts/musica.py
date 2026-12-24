@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Prepara la música de una temporada para la app (se ejecuta a mano, no en GitHub).
-Uso: python3 scripts/musica.py "<carpeta con Gym/ Hiit/ Yoga/>" t0
+"""Prepara la música de una temporada (se ejecuta a mano, no en GitHub).
+Uso: python3 scripts/musica.py "<carpeta con Gym/ Hiit/ Yoga/>" t1 --desde 2.1 --repo ../pandaria-music
 - AAC 96 kbps estéreo 44,1 kHz (bien en auriculares, altavoz del móvil y altavoces portátiles)
 - mismo volumen percibido (-16 LUFS, pico real -1,5 dB) en dos pasadas
 - recorta silencios al principio y al final (no los de en medio: son parte de la canción)
 - si la canción termina fuerte, desvanecido de 3 s
-- escribe www/musica/<temporada>/<grupo>/<nombre>.m4a y www/musica/<temporada>/lista.json (con el ID de Suno y la fecha de creación como prueba)
+- 2.0 (Eddy, 24 dic): la de yoga va dentro de la app (www/musica/<temporada>/yoga); la de gym y HIIT va al repositorio público
+  Pandaria-Music (<temporada>/<grupo>/<nombre>.m4a) y a su catalogo.json, con «desde»: la versión de la app a partir de la cual se ofrece.
+  Una app más vieja no la ve. Las canciones nuevas se suben a ese repositorio el mismo día que se publica su versión, no antes: es público.
+- contenido/musica/<temporada>-lista.json guarda el ID de Suno y la fecha de creación de todas, como prueba
 """
-import sys, os, re, json, subprocess, unicodedata, glob
-src, temp = sys.argv[1], sys.argv[2]
+import argparse, sys, os, re, json, subprocess, unicodedata, glob
+ap = argparse.ArgumentParser(); ap.add_argument('src'); ap.add_argument('temp'); ap.add_argument('--desde', required=True); ap.add_argument('--repo', required=True); A = ap.parse_args()
+src, temp, REPO = A.src, A.temp, os.path.abspath(A.repo)
+if not re.fullmatch(r't\d{1,3}', temp) or not re.fullmatch(r'\d+(\.\d+){0,2}', A.desde) or not os.path.isfile(os.path.join(REPO, 'catalogo.json')): sys.exit('Revisa la temporada (t1), --desde (2.1) y --repo (carpeta de Pandaria-Music)')
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-OUT = os.path.join(RAIZ, 'www', 'musica', temp)
+OUT = lambda g: os.path.join(RAIZ, 'www', 'musica', temp, g) if g == 'yoga' else os.path.join(REPO, temp, g)
 GR = {'gym': 'gym', 'hiit': 'hiit', 'yoga': 'yoga'}
 MAS18 = set()                    # títulos con letra +18 (solo mayores de 18 y solo si el usuario los activa)
 EXCLUIR = {'The Book of Chaos'}  # decisión de Eddy (29 nov 2026): no entra en la app
@@ -26,9 +31,9 @@ lista = []
 for carpeta in sorted(os.listdir(src)):
     g = GR.get(carpeta.lower())
     if not g: continue
-    os.makedirs(os.path.join(OUT, g), exist_ok=True)
+    os.makedirs(OUT(g), exist_ok=True)
     for f in sorted(glob.glob(os.path.join(src, carpeta, '*.mp3'))):
-        titulo = os.path.splitext(os.path.basename(f))[0]; nombre = slug(titulo); dst = os.path.join(OUT, g, nombre + '.m4a')
+        titulo = os.path.splitext(os.path.basename(f))[0]; nombre = slug(titulo); dst = os.path.join(OUT(g), nombre + '.m4a')
         if titulo in EXCLUIR: continue
         recorte = 'silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.1,areverse,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.3,areverse'
         # ¿termina fuerte? nivel de los últimos 3 s frente al de toda la canción
@@ -53,11 +58,20 @@ for carpeta in sorted(os.listdir(src)):
         if titulo in MAS18: e['mas18'] = True
         if fuerte: e['fade'] = True
         lista.append(e); print(f"{g:4s} {titulo:32s} {e['d']:4d}s {e['kb']:5d} KB {'fade' if fuerte else ''} {'LETRA' if e.get('letra') else ''}")
-json.dump({'temporada': temp, 'canciones': lista}, open(os.path.join(OUT, 'lista.json'), 'w'), ensure_ascii=False, indent=1)
+json.dump({'temporada': temp, 'canciones': lista}, open(os.path.join(RAIZ, 'contenido', 'musica', temp + '-lista.json'), 'w'), ensure_ascii=False, indent=1)
 print('TOTAL', sum(x['kb'] for x in lista), 'KB ·', len(lista), 'canciones')
-# catálogo dentro de la app (sin los datos de Suno, que quedan en lista.json como prueba)
+# gym y HIIT: catálogo de Pandaria-Music (las que ya estaban no cambian)
+cp = os.path.join(REPO, 'catalogo.json'); cat = json.load(open(cp, encoding='utf8')); hay = {x['id'] for x in cat['canciones']}
+for e in lista:
+    if e['g'] == 'yoga' or e['id'] in hay: continue
+    r = f"{temp}/{e['g']}/{os.path.basename(e['f'])}"
+    cat['canciones'].append({'id': e['id'], 't': e['t'], 'g': e['g'], 'temp': temp, 'd': e['d'], 'b': os.path.getsize(os.path.join(REPO, r)), 'r': r, 'desde': A.desde, **{k: True for k in ('letra', 'mas18') if e.get(k)}})
+json.dump(cat, open(cp, 'w', encoding='utf8'), ensure_ascii=False, indent=1); print('catálogo de Pandaria-Music actualizado: revisa con python3 comprobar.py y súbelo el día de la versión')
+# yoga: se añade al bloque MUSICA de la app (las canciones que ya estaban siguen)
 idx = os.path.join(RAIZ, 'www', 'index.html'); h = open(idx, encoding='utf8').read()
-cat = [{k: v for k, v in e.items() if k in ('id', 't', 'g', 'f', 'd', 'letra', 'mas18')} for e in lista]
-bloque = '/*MUS_INI · generado por scripts/musica.py: no editar a mano */\nconst MUSICA=' + json.dumps({'temporada': temp, 'canciones': cat}, ensure_ascii=False) + ';\n/*MUS_FIN*/'
-if '/*MUS_INI' not in h: print('AVISO: index.html aún no tiene el bloque MUS_INI; no se actualizó el catálogo'); sys.exit(0)
-h = re.sub(r'/\*MUS_INI.*?/\*MUS_FIN\*/', lambda m: bloque, h, flags=re.S); open(idx, 'w', encoding='utf8').write(h); print('catálogo actualizado en index.html')
+mm = re.search(r'/\*MUS_INI.*?const MUSICA=(\{.*?\});\n/\*MUS_FIN\*/', h, flags=re.S)
+if not mm: sys.exit('AVISO: index.html no tiene el bloque MUS_INI; no se actualizó la app')
+M = json.loads(mm.group(1)); ya = {x['id'] for x in M['canciones']}
+M['canciones'] += [{k: v for k, v in e.items() if k in ('id', 't', 'g', 'f', 'd', 'letra', 'mas18')} for e in lista if e['g'] == 'yoga' and e['id'] not in ya]
+bloque = '/*MUS_INI · generado por scripts/musica.py: no editar a mano */\nconst MUSICA=' + json.dumps(M, ensure_ascii=False) + ';\n/*MUS_FIN*/'
+h = h[:mm.start()] + bloque + h[mm.end():]; open(idx, 'w', encoding='utf8').write(h); print('yoga añadida en index.html')

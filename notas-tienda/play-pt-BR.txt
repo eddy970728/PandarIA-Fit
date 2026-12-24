@@ -4,7 +4,7 @@ PandarIA 2.0. Novidades:
 • Água com mascotes que se enchem com o que você bebe.
 • O PandarIA aprende com você e ajusta seus pesos (Premium).
 • Seus dados, também salvos em arquivos.
-• Barra nova, app mais fluido e jejum renovado.
-• Escolha o ícone do app.
+• Barra nova, app mais fluido e leve: a música é baixada à parte.
+• Jejum renovado e ícones do app para escolher.
 • Premium anual e 7 dias grátis para experimentar.
 • Correções de erros menores.

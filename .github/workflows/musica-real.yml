@@ -1,0 +1,102 @@
+name: Música real (Android y iPhone)
+
+# 24 dic (Eddy): la música de gym y HIIT se descarga de Pandaria-Music. Esto compila la app de prueba, la abre en un emulador de Android y en el
+# simulador de iPhone, y descarga, reproduce y borra canciones de verdad (tests/auditoria/musica-real.js). No firma ni sube nada.
+# Se lanza cambiando tests/lanzar/musica.json en la rama v2.0.
+on:
+  push:
+    branches: [v2.0]
+    paths: ['tests/lanzar/musica.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: musica-real
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { distribution: temurin, java-version: 21 }
+      - name: Compilar la APK de prueba
+        run: |
+          set -e; cp tests/auditoria/musica-real.js www/musica-real.js
+          npm install && node scripts/parche-compras.mjs && node scripts/parche-health.mjs
+          sed -i 's#</body>#<script src="native.js"></script><script src="premium.js"></script><script src="musica-real.js"></script></body>#' www/index.html
+          npx cap add android && npx @capacitor/assets generate --android --iconBackgroundColor '#12151a' --iconBackgroundColorDark '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a'
+          npx cap sync android && node scripts/android-extra.mjs
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulador
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2 (fijada: nadie puede cambiarla por detrás)
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            adb logcat -c
+            adb shell am start -W -n com.pandaria.fit/.MainActivity
+            for i in $(seq 1 60); do adb logcat -d | grep -q "MUSREAL FIN" && break; sleep 5; done; adb logcat -d | grep -o "MUSREAL .*" > resultado.txt; cat resultado.txt
+            adb logcat -d | grep -iE "FATAL EXCEPTION|Uncaught" | head -5 || true
+      - name: Resultado
+        run: |
+          grep -q 'MUSREAL FIN' resultado.txt && grep 'MUSREAL FIN' resultado.txt | grep -q '"mal":0'
+
+  iphone:
+    runs-on: xcode-27
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - name: Elegir Xcode 27
+        run: |
+          X=$(ls -d /Applications/Xcode_27*.app /Applications/Xcode.app 2>/dev/null | head -1)
+          [ -n "$X" ] || { echo "ERROR: esta máquina no tiene Xcode 27"; exit 1; }
+          sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
+      - name: Compilar para el simulador
+        # Xcode 27 en arm64: sin ARCHS la app salía solo x86_64 y el simulador no la instalaba (bloque 4)
+        run: |
+          set +e; mkdir -p out; cp tests/auditoria/musica-real.js www/musica-real.js
+          node -e "const fs=require('fs'),p=JSON.parse(fs.readFileSync('package.json'));delete p.dependencies['@capacitor-mlkit/barcode-scanning'];fs.writeFileSync('package.json',JSON.stringify(p,null,1))"
+          ( npm install \
+            && node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"premium.js\"></script><script src=\"musica-real.js\"></script></body>');fs.writeFileSync('www/index.html',h)" \
+            && node scripts/version-play.mjs www/index.html && node scripts/version-ios.mjs \
+            && { npx cap add ios --packagemanager CocoaPods || true; } \
+            && npx @capacitor/assets generate --ios --iconBackgroundColor '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a' \
+            && node scripts/ios-extra.mjs && npx cap sync ios \
+            && xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+               ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS= \
+               -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee out/sim-xcodebuild.log | tail -n 40 ) > out/sim-compilar.log 2>&1
+          grep -E -A4 "Undefined symbol|building for|ld: " out/sim-xcodebuild.log | head -n 30 >> out/sim-compilar.log; grep -E -A4 "Undefined symbol|building for|ld: " out/sim-xcodebuild.log | head -n 30
+          echo "exit $?" >> out/sim-compilar.log; tail -n 30 out/sim-compilar.log
+          echo '--- plugins nativos registrados en la app de iPhone:'; python3 -c "import json;print(json.load(open('ios/App/App/capacitor.config.json')).get('packageClassList'))" 2>&1 | tee -a out/sim-compilar.log
+      - name: Abrir en el simulador y probar
+        run: |
+          set +e; APP=build/Build/Products/Debug-iphonesimulator/App.app; [ -d "$APP" ] || { echo "no se compiló"; exit 1; }
+          D=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for rt,L in d.items() if 'iOS' in rt for x in L if x['name'].startswith('iPhone')]
+          p=[x for x in c if 'Pro' not in x['name'] and 'Plus' not in x['name']] or c
+          print(p[-1]['udid'])")
+          xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b >/dev/null; xcrun simctl install "$D" "$APP"
+          ( xcrun simctl launch --console-pty "$D" com.pandaria.fit > consola.txt 2>&1 & )
+          for i in $(seq 1 60); do grep -q "MUSREAL FIN" consola.txt && break; sleep 5; done
+          grep -o "MUSREAL .*" consola.txt | tee resultado.txt; xcrun simctl io "$D" screenshot pantalla.png >/dev/null 2>&1
+          grep -E "\[error\]|Uncaught|TypeError|ReferenceError" consola.txt | sort -u | head -8
+          grep 'MUSREAL FIN' resultado.txt | grep -q '"mal":0'

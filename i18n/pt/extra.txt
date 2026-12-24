@@ -142,7 +142,7 @@ Me molesta (dolor o incomodidad)|Me incomoda (dor ou desconforto)
 PandarIA te propondrá un cambio al terminar|O PandarIA vai propor uma troca ao terminar
 Ver ficha y técnica|Ver ficha e técnica
 Entreno descartado|Treino descartado
-⏱️ ¡Descanso terminado!|⏱️ Descanso terminado!
+¡Descanso terminado!|Descanso terminado!
 Puedes guardar lo que hiciste hasta ahora o descartarlo.|Você pode salvar o que fez até agora ou descartar.
 Guardar y terminar|Salvar e terminar
 Intervalos descartados|Intervalos descartados

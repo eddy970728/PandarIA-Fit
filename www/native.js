@@ -20,6 +20,27 @@
       escribir: async (n, t) => { await FS.writeFile({path: n, directory: DIR, encoding: 'utf8', data: String(t), recursive: true}); },
       borrar: async n => { try{ await FS.deleteFile({path: n, directory: DIR}); }catch(e){ const no = /exist|found/i.test(String(e && (e.message || e))); if (!no) throw e; } }
     }; }
+  // 2.0 · Música que se descarga (gym y HIIT) desde el repositorio Pandaria-Music. Va en una carpeta que no entra en la copia de iCloud ni en la de Android.
+  // Se baja a la carpeta temporal, se comprueba el tamaño exacto y solo entonces pasa a su sitio: nunca queda una canción a medias.
+  if (FS){ const NET = P('Network'), HTTP = P('CapacitorHttp'), MD = 'LIBRARY_NO_CLOUD', DIRM = 'musica', EXT = '.m4a'; let base = null;
+    const carpeta = () => FS.mkdir({path: DIRM, directory: MD, recursive: true}).catch(() => {});   // si ya existe, da error y se sigue
+    const quita = (path, directory) => FS.deleteFile({path, directory}).catch(() => {});
+    const tipo = s => !s || s.connected === false || s.connectionType === 'none' ? 'no' : s.connectionType === 'wifi' || s.connectionType === 'ethernet' ? 'wifi' : 'datos';
+    window.PFMusica = {
+      red: async () => { try{ return tipo(await NET.getStatus()); }catch(e){ return navigator.onLine === false ? 'no' : 'datos'; } },   // si no se sabe, se trata como datos móviles
+      alCambiarRed: f => { try{ const r = NET.addListener('networkStatusChange', s => f(tipo(s))); if (r && r.catch) r.catch(() => {}); }catch(e){} },
+      lista: async () => { await carpeta(); const u = await FS.getUri({path: DIRM, directory: MD}); base = C.convertFileSrc(u.uri).replace(/\/$/, '');
+        const r = await FS.readdir({path: DIRM, directory: MD}); return (r.files || []).map(f => ({n: String(f.name || ''), b: +f.size || 0})).filter(f => f.n.endsWith(EXT)).map(f => ({id: f.n.slice(0, -EXT.length), b: f.b})); },
+      src: id => base ? base + '/' + id + EXT : null,
+      bajar: async (id, url, bytes) => { const tmp = 'musica-' + id + EXT, fin = DIRM + '/' + id + EXT;
+        try{ await FS.downloadFile({url, path: tmp, directory: 'CACHE', connectTimeout: 20000, readTimeout: 30000});
+          const s = await FS.stat({path: tmp, directory: 'CACHE'}); if (+s.size !== bytes) throw new Error('tamano ' + s.size);
+          await carpeta(); await quita(fin, MD); await FS.rename({from: tmp, to: fin, directory: 'CACHE', toDirectory: MD});
+          const d = await FS.stat({path: fin, directory: MD}); if (+d.size !== bytes) throw new Error('tamano ' + d.size); }
+        catch(e){ await quita(tmp, 'CACHE'); throw e; } },
+      borrar: async id => { const path = DIRM + '/' + id + EXT; try{ await FS.deleteFile({path, directory: MD}); }catch(e){ try{ await FS.stat({path, directory: MD}); }catch(no){ return; } throw e; } },
+      texto: async url => { const r = await HTTP.get({url, responseType: 'text', connectTimeout: 10000, readTimeout: 10000}); if (r.status < 200 || r.status > 299) throw new Error('http ' + r.status); return typeof r.data === 'string' ? r.data : JSON.stringify(r.data); }
+    }; }
   // 2.0 · Batería 5 (entrega 2): espacio libre del teléfono (bytes), para el aviso de poco espacio
   { const D = P('Device'); if (D && D.getInfo) window.PF_espacio = async () => { const i = await D.getInfo(); const libre = +(i.realDiskFree || i.diskFree || 0), total = +(i.realDiskTotal || i.diskTotal || 0); return libre > 0 ? {libre, total} : null; }; }
   // 1.4: la misma app corre en iPhone/iPad (Capacitor iOS). Lo exclusivo de Android (servicio del entreno, widgets,
@@ -498,10 +519,10 @@
         if (plan && plan.h && last && n.fastWin && !(typeof ayunoVetado === 'function' && ayunoVetado())){
           const close = last.end + (24 - plan.h) * 3600000, lead = (+n.fastWinLead || 60) * 60000;
           push(mk(ID.fastWin, tx(`Tu ventana de comida cierra en ${fmtEvery(lead / 60000)}`, `Your eating window closes in ${fmtEvery(lead / 60000)}`,{pt:`Sua janela de alimentação fecha em ${trS(fmtEvery(lead / 60000))}`}), tx('Buen momento para tu última comida, con proteína.', 'Good time for your last meal, with protein.'), new Date(close - lead), 'ayuno', {go:'fast'}), 'move');
-          push(mk(ID.fastStart, tx('Hora de empezar tu ayuno ⏱️', 'Time to start your fast ⏱️'), tx(`Plan ${plan.n}. Toca para empezarlo.`, `${plan.n} plan. Tap to start it.`,{pt:`Plano ${plan.n}. Toque para começar.`}), new Date(close), 'ayuno', {go:'fast'}, 'AYUNO'), 'move');
+          push(mk(ID.fastStart, tx('Hora de empezar tu ayuno', 'Time to start your fast', {pt: 'Hora de começar seu jejum'}), tx(`Plan ${plan.n}. Toca para empezarlo.`, `${plan.n} plan. Tap to start it.`,{pt:`Plano ${plan.n}. Toque para começar.`}), new Date(close), 'ayuno', {go:'fast'}, 'AYUNO'), 'move');
         }
         if (n.fastDaily && f.plan !== '5:2' && !(typeof ayunoVetado === 'function' && ayunoVetado())) for (let d = 0; d < 2; d++)   // 2.0 (ronda 23): ni con el ayuno no recomendado ni con 5:2
-          push(mk(ID.fastDaily + d, tx('Hora de empezar tu ayuno ⏱️', 'Time to start your fast ⏱️'), tx(`Plan ${(plan && plan.n) || 'libre'}. Toca Empezar ayuno.`, `${(plan && plan.n) || 'Free'} plan. Tap Start fast.`,{pt:`Plano ${(plan && plan.n) || 'livre'}. Toque em Começar jejum.`}), atTime(now + d * DAYMS, n.fastDailyTime), 'ayuno', {go:'fast'}, 'AYUNO'), 'none');
+          push(mk(ID.fastDaily + d, tx('Hora de empezar tu ayuno', 'Time to start your fast', {pt: 'Hora de começar seu jejum'}), tx(`Plan ${(plan && plan.n) || 'libre'}. Toca Empezar ayuno.`, `${(plan && plan.n) || 'Free'} plan. Tap Start fast.`,{pt:`Plano ${(plan && plan.n) || 'livre'}. Toque em Começar jejum.`}), atTime(now + d * DAYMS, n.fastDailyTime), 'ayuno', {go:'fast'}, 'AYUNO'), 'none');
       }
     }
     // Racha en riesgo
@@ -573,7 +594,7 @@
       const np = wkSiguiente(); let body = tx('A por la siguiente serie', 'On to the next set');
       if (np){ const ex = getEx(np.it.exId), wn = np.it.sets.slice(0, np.i + 1).filter(x => x.t !== 'c').length;
         body = np.it.sets[np.i].t === 'c' ? tx(`Calentamiento de ${ex.n}`, `${trN(ex.n)} warm-up`,{pt:`Aquecimento de ${trS(ex.n)}`}) : tx(`¡A por la serie ${wn} de ${ex.n}!`, `On to set ${wn} of ${trN(ex.n)}!`,{pt:`Bora para a série ${wn} de ${trS(ex.n)}!`}); }
-      list.push(mk(ID.rest, tx('⏱️ Descanso terminado', '⏱️ Rest over'), body, new Date(a.rest.end), 'entreno', {go:'workout'}));
+      list.push(mk(ID.rest, tx('Descanso terminado', 'Rest over', {pt: 'Descanso terminado'}), body, new Date(a.rest.end), 'entreno', {go:'workout'}));
     }
     if (a.timer && a.timer.end > now + 1500){
       const it = wkItem(a.timer.uid);
@@ -764,7 +785,7 @@
         resume: tx('Seguir', 'Resume', {pt: 'Continuar'}), pause: tx('Pausa', 'Pause', {pt: 'Pausar'}), skip: tx('Saltar', 'Skip', {pt: 'Pular'}),
         intervals: tx('Intervalos', 'Intervals', {pt: 'Intervalos'}), rest: tx('Descanso', 'Rest', {pt: 'Descanso'}), next: tx('Siguiente', 'Next', {pt: 'Próximo'}),
         back: tx('Toca para volver al entreno', 'Tap to go back to your workout', {pt: 'Toque para voltar ao treino'}), done: tx('✓ Hecha', '✓ Done', {pt: '✓ Feita'}),
-        restOver: tx('⏱️ Descanso terminado', '⏱️ Rest over', {pt: '⏱️ Descanso terminado'}),
+        restOver: tx('Descanso terminado', 'Rest over', {pt: 'Descanso terminado'}),
         ivDone: tx('Intervalos completados', 'Intervals complete', {pt: 'Intervalos concluídos'}),
         ivDoneText: tx('Abre la app para guardarlos en tu historial', 'Open the app to save them to your history', {pt: 'Abra o app para salvá-los no seu histórico'}),
         ivSay: tx('¡Terminaste! Gran trabajo', 'You’re done! Great work', {pt: 'Terminou! Ótimo trabalho'})}};
@@ -789,7 +810,7 @@
       if (np){ const ex = getEx(np.it.exId), wn = np.it.sets.slice(0, np.i + 1).filter(x => x.t !== 'c').length, xn = en ? trN(ex.n) : ex.n;
         next = np.it.sets[np.i].t === 'c' ? tx(`calentamiento de ${xn}`, `${xn} warm-up`,{pt:`aquecimento de ${trS(xn)}`}) : tx(`serie ${wn} de ${xn}`, `set ${wn} of ${xn}`,{pt:`série ${wn} de ${trS(xn)}`}); say = tx(`Descanso terminado. Siguiente: ${xn}`, `Rest over. Next: ${xn}`,{pt:`Descanso terminado. Próximo: ${trS(xn)}`}); }
       if (PW && np) base.vivo = {sig: serieTxt(np.it, np.i), label: tx('Siguiente','Next',{pt:'Próximo'}), boton: getEx(np.it.exId).mode !== 't'};
-      base.rest = {kind:'rest', end: a.rest.end, total: a.rest.total, title: tx(`Descanso · ${cap(next)}`, `Rest · ${cap(next)}`,{pt:`Descanso · ${trS(cap(next))}`}), text: trS(a.name), doneTitle: tx('⏱️ Descanso terminado', '⏱️ Rest over'), doneText: tx(`¡A por la ${next}!`, `On to ${next}!`,{pt:`Bora: ${trS(next)}!`}), say};
+      base.rest = {kind:'rest', end: a.rest.end, total: a.rest.total, title: tx(`Descanso · ${cap(next)}`, `Rest · ${cap(next)}`,{pt:`Descanso · ${trS(cap(next))}`}), text: trS(a.name), doneTitle: tx('Descanso terminado', 'Rest over', {pt: 'Descanso terminado'}), doneText: tx(`¡A por la ${next}!`, `On to ${next}!`,{pt:`Bora: ${trS(next)}!`}), say};
     }
     return base;
   }

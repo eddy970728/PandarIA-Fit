@@ -1,11 +1,10 @@
-Qué probar en la 2.0 (prueba) · batería 3
-1. Más: abrir y cerrar muchas veces seguidas; la pantalla no parpadea (iPhone y Android).
-2. Nutrición › Comido frente a gastado: «hasta ahora» y «previsto al final del día». Con Salud o Health Connect toca «Usar mi gasto real» y da el permiso nuevo; con Apple Watch debe coincidir con Salud y Fitness. Sin permisos sale «Calculado con tus datos de la app; puede variar».
-3. Toca el anillo de calorías: ahí está la calidad del día. Los cuatro anillos tienen «¿Por qué esta cantidad?».
-4. Ajustes › Pantalla › Icono de la app: elige entre los disponibles (los demás, bloqueados). Al cambiar el idioma, Ajustes ofrece cambiar el icono. En Android sale el aviso con «Entiendo» y «Más información».
-5. Agua › Mascotas: una Premium sin Premium abre una sola ventanita (OK / Ver Premium). Al tocar tu mascota el agua se agita y vibra.
-6. Al abrir la app sale una vez «Lo nuevo de PandarIA» con las novedades una a una y la guía. También en Ajustes › Acerca de.
-7. Con 60 años o más: Ajustes › Entrenamiento › Impacto suave (60+), con sus dos condiciones.
-8. Variabilidad del pulso (con reloj): el estado del día usa el método nuevo.
-Correcciones de esta compilación: la guía de la app y «Más información» ya no se cierran solas; la pantalla de novedades espera a que no haya nada abierto; al cambiar el idioma se ofrece cambiar el icono; en Android las ventanitas ya no quedan bajo la barra de 3 botones. Nuevo en Historial › Resumen › Día a día: cada día con entrenos, comida, agua, ayunos, peso y check-in.
+Qué probar en la 2.0 (prueba) · última versión antes de publicar
+1. Música: abre Ajustes › Música. La de yoga ya está en la app; la de gym y HIIT se descarga. Con wifi se baja sola si la usas; con datos móviles la app pregunta una vez y, si dices que no, no insiste. Prueba a descargar una, borrar una y entrenar sin internet.
+2. Tus datos: abre la app después de actualizar y comprueba que todo sigue (rutinas, historial, comidas, agua, ayunos, medidas y fotos). Ajustes › Cuenta y copias: haz una copia.
+3. PandarIA aprende (Premium): Ajustes › Mi PandarIA muestra qué aprendió; puedes pausarlo o borrarlo.
+4. Nutrición: Hoy, Recetas y Despensa; los cuatro anillos; un alimento propio se puede borrar.
+5. Entreno: haz uno entero con descanso, récord y resumen. Con Bilbo o pirámide, tras mucho tiempo sin un ejercicio, el peso sugerido baja.
+6. Agua y Ayuno: suma, corrige y termina un ayuno.
+7. Apple Watch: entreno, agua, ayuno y complicaciones; lo del reloj debe verse en el iPhone y al revés.
+8. Widgets y pantalla bloqueada: agua, ayuno, racha y entreno en vivo.
 Si algo falla, haz una captura y envíala con «Enviar tu opinión».
