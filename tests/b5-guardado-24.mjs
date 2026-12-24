@@ -245,8 +245,16 @@ if (corre(4)) {
     intentos(vistos); const d = await leerDisco(c, B.F); const k = d && JSON.stringify(orden(sinVisto(d.D)));
     if (!d || !vistos.has(k)) { mezcla++; detalle.push(i + ': ' + (d ? dif(sinVisto(d.D), nv) : 'no se puede leer')); } else if (!igual(sinVisto(d.D), nv)) atras++; }
   B.st.fallar = null; c.ev('clearTimeout(ALM.t); ALM.fallos=0'); await c.ev('almPedir(true)'); await c.cola();
-  const d3 = await leerDisco(c, B.F);
-  ok(`${+process.env.N4 || 120} guardados con escrituras que fallan al azar: el disco tiene siempre un guardado entero (${atras} veces el anterior) y al final queda todo`, !mezcla && atras > 5 && d3 && igual(sinVisto(d3.D), datos(c)), mezcla + ' · ' + detalle.slice(0, 3).join(' | '));
+  // Después del último guardado la app puede poner al día sola lo que aprendió PandarIA (cuaderno, a los 1,5 s): va a localStorage al momento
+  // y a los archivos a los 4 s de calma. Aquí se espera a que lo haga ella sola, sin pedírselo: si no lo hiciera, sería un fallo.
+  // (23 dic) Primero pasan esos 1,5 s y además se cambia un dato sin prisa; y disco y datos se comparan solo si nada cambió mientras se leía:
+  // antes, el cuaderno podía ponerse al día justo entre las dos lecturas y la prueba veía una diferencia que no era un fallo.
+  const alDia = async () => { for (let k = 0; k < 250 && c.ev('PF_DV!==ALM.dv'); k++) await espera(100); await c.cola(); return c.ev('PF_DV===ALM.dv'); };
+  await espera(2000); c.ev('S.settings.pruebaSola=1; save()'); const dvSola = c.ev('PF_DV');
+  ok('lo que cambia sin pedir el guardado llega solo a los archivos', await alDia() && c.ev('ALM.dv') >= dvSola, c.ev('PF_DV+"/"+ALM.dv'));
+  let d3, al3; for (let k = 0; k < 5; k++) { await alDia(); const v = c.ev('PF_DV'); d3 = await leerDisco(c, B.F); al3 = datos(c); if (c.ev('PF_DV') === v) break; }
+  const fin3 = !d3 ? 'no se puede leer' : igual(sinVisto(d3.D), al3) ? '' : 'al final: ' + dif(sinVisto(d3.D), al3) + ' · ' + c.ev(`JSON.stringify({pf:PF_DV,alm:ALM.dv,fallos:ALM.fallos,diag:ALM.diag.slice(-3)})`);
+  ok(`${+process.env.N4 || 120} guardados con escrituras que fallan al azar: el disco tiene siempre un guardado entero (${atras} veces el anterior) y al final queda todo`, !mezcla && atras > 5 && !fin3, mezcla + ' · ' + detalle.slice(0, 3).join(' | ') + fin3);
   ok('sin errores con el disco fallando', !c.errores.length, c.errores.join(' | '));
   c.cerrar();
 }
