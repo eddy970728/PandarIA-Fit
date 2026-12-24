@@ -56,7 +56,7 @@ for (const lang of ['es', 'en', 'pt']) for (const prem of [true, false]) {
   ev(`S.nutri.habitos=true`); ok(`${t} modo hábitos sin calorías`, J('pfWidgetData().receta').dias.every(x => x.kcal === '')); ev('S.nutri.habitos=false');
   // datos guardados rotos
   for (const roto of ['null', '5', '{L:null}', '{L:{x:null},sig:1}', '[]']) { let e = ''; try { ev(`rdS().prox=${roto}`); J('pfWidgetData().receta.dias'); } catch (x) { e = x.message; } ok(`${t} prox roto ${roto}`, !e, e); }
-  if (process.env.PLAT === 'ios' && ev(`typeof pfWatchData==='function'`)) { const w = JSON.stringify(J('pfWatchData()')); ok(`${t} el reloj recibe la mascota`, /"masc":\{"id"/.test(w) && w.length < 60000, w.length); }
+  if (process.env.PLAT === 'ios') { const w = JSON.stringify(J('PF_watchDebug().contexto')); ok(`${t} el reloj recibe la mascota`, /"masc":\{"id"/.test(w) && w.length < 60000, w.length); }
   ok(`${t} sin errores`, !a.errores.length, a.errores.join(' | '));
 }
 // el widget solo pide cargar recetas si está puesto y faltan

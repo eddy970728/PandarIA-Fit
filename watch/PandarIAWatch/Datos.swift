@@ -75,6 +75,7 @@ struct MPIPhone: Codable, Equatable {
     var temporada: Temp?
     var actividades: [Actividad]?
     var hoy: [Hoy]?
+    var otros: String? = nil       // 2.0 · puntos de hoy que no salen en las misiones (check-in, bonos…)
     var retos: [Reto]?
     // 1.14 · Premium: liga y entrenos de la semana (complicaciones)
     struct Liga: Codable, Equatable { let pct: Int?; let pts: Int?; let media: Int? }

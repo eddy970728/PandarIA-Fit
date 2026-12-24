@@ -230,9 +230,9 @@ final class Tienda: ObservableObject {
         mp = MPIPhone(visible: !args.contains("-mpOculta"), abierta: !args.contains("-mpCerrada"), prog: .init(ent: 2, dias: 5), terminada: nil,
                       rango: .init(r: 1, nivel: 1, txt: L("Explorador II", "Explorer II", "Explorador II"), color: "#3ecf8e", pct: 64, falta: 214, sig: L("Explorador III", "Explorer III", "Explorador III")),
                       total: 1186, puntos: 85, max: 150, racha: 5, mejor: 9, temporada: .init(n: L("Temporada 0", "Season 0", "Temporada 0"), dias: 56), actividades: acts,
-                      hoy: premium ? [.init(k: "entreno", n: L("Entrenar", "Work out", "Treinar"), pts: 40, ok: true), .init(k: "agua", n: L("Meta de agua", "Water goal", "Meta de água"), pts: 10, ok: false),
-                                      .init(k: "comida", n: L("Apuntar 2 comidas", "Log 2 meals", "Registrar 2 refeições"), pts: 10, ok: true), .init(k: "extra", n: L("Actividad extra", "Extra activity", "Atividade extra"), pts: 15, ok: true),
-                                      .init(k: "checkin", n: L("¿Cómo llegas hoy?", "How are you today?", "Como você chega hoje?"), pts: 5, ok: true)] : nil,
+                      hoy: premium ? [.init(k: "moverte", n: L("Moverte", "Move", "Mexer-se"), pts: 50, ok: true), .init(k: "agua", n: L("Agua", "Water", "Água"), pts: 10, ok: false),
+                                      .init(k: "comida", n: L("Comida", "Food", "Comida"), pts: 10, ok: true), .init(k: "extra", n: "Extra", pts: 20, ok: true)] : nil,
+                      otros: premium ? "Check-in +5" : nil,
                       retos: premium ? [.init(id: "sem", tipo: "semana", t: L("3 entrenos", "3 workouts", "3 treinos"), v: 2, meta: 3, ok: false, bono: 20),
                                         .init(id: "mes", tipo: "mes", t: L("Días con tu meta de agua", "Days with your water goal", "Dias com sua meta de água"), v: 4, meta: 15, ok: false, bono: 30),
                                         .init(id: "tem", tipo: "temporada", t: L("20 entrenos en la temporada", "20 workouts this season", "20 treinos na temporada"), v: 7, meta: 20, ok: false, bono: 50)] : nil)

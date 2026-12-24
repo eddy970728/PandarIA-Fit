@@ -173,6 +173,9 @@ struct MiPandariaView: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
+                if let o = m.otros {
+                    Text(L("También hoy", "Also today", "Também hoje") + ": " + o).font(.system(size: 11)).foregroundStyle(Color.pfGris).frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             .tarjeta()
             if let retos = m.retos, !retos.isEmpty {

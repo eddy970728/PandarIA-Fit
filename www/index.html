@@ -22836,8 +22836,29 @@ function mpCabeceraHtml(C,D,R,T,k,w,liga){
     <div class="xs mut" style="margin-top:6px">${max?tx('Rango máximo','Top rank',{pt:'Nível máximo'}):tx(`${fmtNum(R.falta)} puntos para ${R.sigTxt}`,`${fmtNum(R.falta)} points to ${R.sigTxt}`,{pt:`${fmtNum(R.falta)} pontos para ${R.sigTxt}`})}</div></div></div>
     <div class="xs mut mppie"><span>${mpL(T.n)}${T.beta?' · beta':''}</span>${racha}${iaFundador()?`<b style="color:var(--violt)">${tx('Fundador','Founder',{pt:'Fundador'})}</b>`:''}</div></div>
   <button class="card mpliga" data-a="mpLiga"><span class="row" style="justify-content:space-between"><span class="b">${tx('Liga · esta semana','League · this week',{pt:'Liga · esta semana'})}</span><span class="mut" style="display:flex">${I('right',18)}</span></span>${fila(tx('Tú','You',{pt:'Você'}),W.pts,'var(--ac)',1)}${W.media!=null?fila(tx('Tu media','Your average',{pt:'Sua média'}),W.media,'var(--mut)'):''}<span class="xs mut" style="display:block;margin-top:10px">${txt}</span></button>`; }
-function mpMisionesHtml(M){
-  return `<div class="sec row" style="justify-content:space-between"><span>${tx('Misiones de hoy','Today\'s missions',{pt:'Missões de hoje'})}</span><span class="xs mut">${tx(`${M.filter(m=>m.ok).length} de ${M.length}`,`${M.filter(m=>m.ok).length} of ${M.length}`)}</span></div><div class="card mpmis">`+M.map(m=>`<button ${m.a} class="mpm${m.ok?' ok':''}"><span class="ic">${I(m.ic,20)}</span><span class="grow"><span class="b sm" style="display:block">${m.t}</span><span class="xs mut">${m.d}</span></span><span class="sm pt">+${m.pts}</span><span class="ck" role="img" aria-label="${m.ok?tx('Hecho','Done',{pt:'Feito'}):tx('Pendiente','To do',{pt:'Pendente'})}">${m.ok?I('check',14):''}</span></button>`).join('')+`</div>`; }
+// 2.0 (Eddy, 24 dic) · Las misiones de hoy, una sola lista para el iPhone, Android y el reloj (el reloj llevaba otra). Cada una enseña los puntos que
+// de verdad dio, y «otros» son los que vienen de lo que no está en la lista: así todo suma lo mismo que el anillo.
+function mpMisiones(C,k){
+  const D=C.dias[k]; if (!D) return {lista:[],otros:[]};
+  const P=D.P, vis=!!mpS().vis[k], r=typeof rutinaHoyPendiente==='function'?rutinaHoyPendiente():null;
+  const mis=[];
+  mis.push({k:'moverte',ok:D.moverte,ic:'dumbbell',t:tx('Moverte','Move',{pt:'Mexer-se'}),d:D.moverte?(D.plan?tx('Entreno hecho','Workout done',{pt:'Treino feito'}):tx('Hecho','Done',{pt:'Feito'})):D.plan?(r?esc(r.name):tx('Toca tu rutina','Your routine is due',{pt:'Hora da sua rotina'})):tx('Una actividad o un entreno','An activity or a workout',{pt:'Uma atividade ou um treino'}),pts:D.moverte?P.entreno+P.plan+P.descanso:D.plan?MP_PTS.entreno+MP_PTS.plan:MP_PTS.descanso,a:D.plan&&r?`data-a="startWorkout" data-v="${r.id}"`:''});
+  if (C.usaAgua||!C.usaComida) mis.push({k:'agua',ok:D.P.agua>0,ic:'drop',t:tx('Agua','Water',{pt:'Água'}),d:`${fmtNum(Math.round(D.agua/100)/10)} / ${fmtNum(Math.round(waterGoal()/100)/10)} L`,pts:10,a:'data-a="tab" data-v="agua"'});
+  if (C.usaAyuno&&!ayunoVetado()&&!riesgoPeso()) mis.push({k:'ayuno',ok:D.ayuno,ic:'timer',t:tx('Tu ayuno','Your fast',{pt:'Seu jejum'}),d:D.ayuno?tx('Completado','Completed',{pt:'Concluído'}):tx('Complétalo hoy','Complete it today',{pt:'Conclua hoje'}),pts:10,a:'data-a="tab" data-v="ayuno"'});
+  else if (C.usaComida) mis.push({k:'comida',ok:D.P.comida>0,ic:'leaf',t:tx('Comida','Food',{pt:'Comida'}),d:tx(`${Math.min(2,D.comidas)} de 2 comidas`,`${Math.min(2,D.comidas)} of 2 meals`,{pt:`${Math.min(2,D.comidas)} de 2 refeições`}),pts:10,a:'data-a="tab" data-v="nutricion"'});
+  else mis.push({k:'checkin',ok:D.ck,ic:'heart',t:'Check-in',d:D.ck?tx('Hecho','Done',{pt:'Feito'}):tx('¿Cómo llegas hoy?','How are you today?',{pt:'Como você está hoje?'}),pts:5,a:'data-a="checkinHoy"'});
+  mis.push({k:'extra',ok:D.acts.length>0||vis,ic:'spark',t:tx('Extra','Extra',{pt:'Extra'}),d:vis&&!D.acts.length?tx('Contenido visto. Una actividad suma 15 más','Content seen. An activity adds 15 more',{pt:'Conteúdo visto. Uma atividade soma mais 15'}):tx('Una actividad o el contenido del día','An activity or the content of the day',{pt:'Uma atividade ou o conteúdo do dia'}),pts:D.acts.length||vis?P.extra+P.contenido:MP_PTS.extra,a:''});
+  const lista=mis.slice(0,4), hay=x=>lista.some(m=>m.k===x), otros=[];
+  if (!hay('comida')&&P.comida) otros.push([tx('Comida','Food',{pt:'Comida'}),P.comida]);
+  if (!hay('agua')&&P.agua) otros.push([tx('Agua','Water',{pt:'Água'}),P.agua]);
+  if (!hay('ayuno')&&P.ayuno) otros.push([tx('Ayuno','Fast',{pt:'Jejum'}),P.ayuno]);
+  if (!hay('checkin')&&P.checkin) otros.push(['Check-in',P.checkin]);
+  if (!D.moverte&&P.entreno+P.plan+P.descanso) otros.push([tx('Actividad','Activity',{pt:'Atividade'}),P.entreno+P.plan+P.descanso]);
+  if (D.bono) otros.push([tx('Retos','Challenges',{pt:'Desafios'}),D.bono]);
+  return {lista,otros};
+}
+function mpMisionesHtml(M,otros){
+  return `<div class="sec row" style="justify-content:space-between"><span>${tx('Misiones de hoy','Today\'s missions',{pt:'Missões de hoje'})}</span><span class="xs mut">${tx(`${M.filter(m=>m.ok).length} de ${M.length}`,`${M.filter(m=>m.ok).length} of ${M.length}`)}</span></div><div class="card mpmis">`+M.map(m=>`<button ${m.a} class="mpm${m.ok?' ok':''}"><span class="ic">${I(m.ic,20)}</span><span class="grow"><span class="b sm" style="display:block">${m.t}</span><span class="xs mut">${m.d}</span></span><span class="sm pt">+${m.pts}</span><span class="ck" role="img" aria-label="${m.ok?tx('Hecho','Done',{pt:'Feito'}):tx('Pendiente','To do',{pt:'Pendente'})}">${m.ok?I('check',14):''}</span></button>`).join('')+(otros&&otros.length?`<div class="xs mut" style="padding:10px 0">${tx('También hoy','Also today',{pt:'Também hoje'})}: ${otros.map(([n,v])=>`${n} +${v}`).join(' · ')}</div>`:'')+`</div>`; }
 function viewMP(){
   let h=`<div class="hdr"><h1>Mi PandarIA</h1><button class="ibtn soft" data-a="mpMenu" aria-label="${tx('Opciones','Options',{pt:'Opções'})}">${I('more',22)}</button></div>`;
   if (!mpAbierta()) return h+mpBloqueada();
@@ -22850,17 +22871,11 @@ function viewMP(){
   h+=mpCabeceraHtml(C,D,R,T,k,w,liga);
   const PA=mpS().pausa; if (PA&&k<=PA.b) h+=`<div class="banner" style="margin-top:10px;border-color:#4da3ff"><span class="ic" style="color:var(--azult)">${I('heart',18)}</span><div class="grow xs">${tx(`Racha en pausa hasta el ${new Date(mpK(PA.b)).toLocaleDateString(LOC(),{day:'numeric',month:'long'})}: los días sin cumplir no la rompen. Cuídate.`,`Streak paused until ${new Date(mpK(PA.b)).toLocaleDateString(LOC(),{day:'numeric',month:'long'})}: missed days will not break it. Take care.`,{pt:`Sequência pausada até ${new Date(mpK(PA.b)).toLocaleDateString(LOC(),{day:'numeric',month:'long'})}: os dias sem cumprir não a quebram. Cuide-se.`})} <button class="link sm" data-a="mpPausaFin">${tx('Reanudar','Resume',{pt:'Retomar'})}</button></div></div>`;
   // misiones (los puntos de hoy van en el anillo de arriba)
-  const ex=mpExtrasDe(k), r=typeof rutinaHoyPendiente==='function'?rutinaHoyPendiente():null;
-  const mis=[];
-  mis.push({ok:D.moverte,ic:'dumbbell',t:tx('Moverte','Move',{pt:'Mexer-se'}),d:D.moverte?(D.plan?tx('Entreno hecho','Workout done',{pt:'Treino feito'}):tx('Hecho','Done',{pt:'Feito'})):D.plan?(r?esc(r.name):tx('Toca tu rutina','Your routine is due',{pt:'Hora da sua rotina'})):tx('Una actividad o un entreno','An activity or a workout',{pt:'Uma atividade ou um treino'}),pts:D.plan?50:30,a:D.plan&&r?`data-a="startWorkout" data-v="${r.id}"`:''});
-  if (C.usaAgua||!C.usaComida) mis.push({ok:D.P.agua>0,ic:'drop',t:tx('Agua','Water',{pt:'Água'}),d:`${fmtNum(Math.round(D.agua/100)/10)} / ${fmtNum(Math.round(waterGoal()/100)/10)} L`,pts:10,a:'data-a="tab" data-v="agua"'});
-  if (C.usaAyuno&&!ayunoVetado()&&!riesgoPeso()) mis.push({ok:D.ayuno,ic:'timer',t:tx('Tu ayuno','Your fast',{pt:'Seu jejum'}),d:D.ayuno?tx('Completado','Completed',{pt:'Concluído'}):tx('Complétalo hoy','Complete it today',{pt:'Conclua hoje'}),pts:10,a:'data-a="tab" data-v="ayuno"'});
-  else if (C.usaComida) mis.push({ok:D.P.comida>0,ic:'leaf',t:tx('Comida','Food',{pt:'Comida'}),d:tx(`${Math.min(2,D.comidas)} de 2 comidas`,`${Math.min(2,D.comidas)} of 2 meals`,{pt:`${Math.min(2,D.comidas)} de 2 refeições`}),pts:10,a:'data-a="tab" data-v="nutricion"'});
-  else mis.push({ok:D.ck,ic:'heart',t:'Check-in',d:D.ck?tx('Hecho','Done',{pt:'Feito'}):tx('¿Cómo llegas hoy?','How are you today?',{pt:'Como você está hoje?'}),pts:5,a:'data-a="checkinHoy"'});
-  mis.push({ok:D.acts.length>0||!!mpS().vis[k],ic:'spark',t:tx('Extra','Extra',{pt:'Extra'}),d:tx('Una actividad o el contenido del día','An activity or the content of the day',{pt:'Uma atividade ou o conteúdo do dia'}),pts:15,a:''});
+  const ex=mpExtrasDe(k);
+  const MIS=mpMisiones(C,k), mis=MIS.lista;
   h+=aprAviso('mi');   // 2.0 · B5 (entrega 4): «Aprendí…» si no fue tras un entreno (solo Premium)
   h+=pruebaOfertaHtml();   // 2.0 · B5 (entrega 4): la prueba gratis cuando ya aprendió 5 cosas (una vez por teléfono)
-  h+=mpMisionesHtml(mis.slice(0,4));
+  h+=mpMisionesHtml(mis,MIS.otros);
   // actividades
   if (ex.length){
     h+=`<div class="sec row" style="justify-content:space-between"><span>${tx('Actividades de hoy','Today\'s activities',{pt:'Atividades de hoje'})}</span>${premOK()?mpChip(tx('A TU MEDIDA','MADE FOR YOU',{pt:'SOB MEDIDA'}),'#f2b632'):''}</div><div class="card" style="padding:4px 14px">`+

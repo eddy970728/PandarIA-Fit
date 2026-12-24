@@ -201,12 +201,10 @@
     o.actividades = ex.map(x => { const a = {k: x.k, n: mpTx(x.n), min: x.min, hecha: (d.acts || []).includes(x.k)}; if (prem()) a.fases = mpFases(x); return a; });
     // misiones con su progreso (Premium): lo de hoy y los retos de la semana, el mes y la temporada
     if (prem()){
-      const P = d.P || {};
-      o.hoy = [['entreno', T('Entrenar', 'Work out', 'Treinar'), MP_PTS.entreno], ['agua', T('Meta de agua', 'Water goal', 'Meta de água'), MP_PTS.agua],
-        ['comida', T('Apuntar 2 comidas', 'Log 2 meals', 'Registrar 2 refeições'), MP_PTS.comida], ['extra', T('Actividad extra', 'Extra activity', 'Atividade extra'), MP_PTS.extra],
-        ['ayuno', T('Ayuno cumplido', 'Fast completed', 'Jejum cumprido'), MP_PTS.ayuno], ['checkin', T('¿Cómo llegas hoy?', 'How are you today?', 'Como você chega hoje?'), MP_PTS.checkin],
-        ['contenido', T('Contenido del día', 'Today’s content', 'Conteúdo do dia'), MP_PTS.contenido]]
-        .filter(([k]) => k !== 'ayuno' || C.usaAyuno).map(([k, n, pts]) => ({k, n, pts, ok: (P[k] || 0) > 0}));
+      // 2.0 (Eddy, 24 dic): la misma lista que el iPhone, con los mismos puntos (mpMisiones)
+      const M = mpMisiones(C, hoy), limpio = t => { const e = document.createElement('i'); e.innerHTML = t; return e.textContent; };
+      o.hoy = M.lista.map(x => ({k: x.k, n: limpio(x.t), pts: x.pts, ok: !!x.ok}));
+      if (M.otros.length) o.otros = M.otros.map(([n, v]) => `${n} +${v}`).join(' · ');
       o.retos = (C.retos || []).map(x => ({id: x.id, tipo: x.tipo, t: mpTx(x.t), v: x.v, meta: x.meta, ok: !!x.ok, bono: x.bono}));
       // 1.14 · Liga (tu semana frente a tu media) y entrenos de la semana, para las complicaciones Premium del reloj
       const w = (C.semanas || [])[(C.semanas || []).length - 1];

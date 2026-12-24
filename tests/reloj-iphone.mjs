@@ -193,7 +193,7 @@ for (const premium of [false, true]){
   const m = R.ctx[R.ctx.length - 1].mipandaria || {};
   ok(`${pre}: Mi PandarIA llega al reloj con rango, escudo, progreso, puntos de hoy y racha`, m.abierta && m.rango && m.rango.txt && /^#/.test(m.rango.color) && m.rango.pct >= 0 && typeof m.puntos === 'number' && m.max === 150 && typeof m.racha === 'number', JSON.stringify(m).slice(0, 220));
   ok(`${pre}: las actividades de hoy llegan ${premium ? 'con sus fases para hacerlas en el reloj' : 'sin fases (se ven con candado)'}`, Array.isArray(m.actividades) && m.actividades.length >= 1 && m.actividades.every(a => premium ? Array.isArray(a.fases) && a.fases.some(f => f.t === 'work' && f.ex) : a.fases === undefined), String(JSON.stringify(m.actividades)).slice(0, 200));
-  ok(`${pre}: misiones con su progreso ${premium ? 'llegan' : 'no llegan (Premium)'}`, premium ? (Array.isArray(m.retos) && m.retos.length >= 2 && Array.isArray(m.hoy) && m.hoy.some(x => x.k === 'entreno')) : (m.retos === undefined && m.hoy === undefined));
+  ok(`${pre}: misiones con su progreso ${premium ? 'llegan' : 'no llegan (Premium)'}`, premium ? (Array.isArray(m.retos) && m.retos.length >= 2 && Array.isArray(m.hoy) && m.hoy.some(x => x.k === 'moverte')) : (m.retos === undefined && m.hoy === undefined));
   if (premium){
     const a = m.actividades[0], work = a.fases.filter(f => f.t === 'work').reduce((x, f) => x + f.s, 0), n0 = w.eval('S.sessions.length'), nV = R.vivo.length;
     const ejs = a.fases.filter(f => f.t === 'work').map(f => ({ex: f.ex, s: f.s}));
