@@ -73,6 +73,7 @@
     const vN = typeof vasoN === 'function' ? vasoN : trS;
     const o = {ml, meta, vaso: {n: vN(V[0].n), ml: +V[0].ml || 250}, recipientes: V.slice(0, 6).map(v => ({n: vN(v.n), ml: +v.ml || 0})).filter(v => v.ml > 0),
       calor: !!(n.waterExtra && n.waterExtra[k]), hechos: log.filter(x => x.w).map(x => x.w).slice(-20)};
+    try{ const M = mascNativa(k); if (M) o.masc = {id: M.id, n: M.n, oro: M.oro, lvl: M.lvl, capas: M.capas}; }catch(e){}   // 2.0 · tu mascota, llenándose
     // Premium: otras bebidas (cuentan como agua igual que en el iPhone): las que más tomas y unas básicas
     if (prem() && typeof isDrink === 'function'){
       const vistas = [], ya = new Set(), dd = nd().diario || {};
@@ -193,7 +194,7 @@
     if (typeof mpTerminada === 'function' && mpTerminada()){ o.terminada = true; return o; }
     const C = mpCalc(), R = mpRango(C.total), hoy = dayKey(), d = C.dias[hoy] || {total: 0, P: {}, acts: []}, Tp = mpTemp(hoy);
     Object.assign(o, {rango: {r: R.r, nivel: R.nivel, txt: R.txt, color: R.color, pct: Math.max(0, Math.min(100, R.pct)), falta: R.falta, sig: R.sigTxt},
-      total: C.total, puntos: d.total || 0, max: MP_PTS.max, racha: C.racha || 0, mejor: C.mejor || 0,
+      total: C.total, base: d.base || 0, puntos: d.total || 0, max: MP_PTS.max, racha: C.racha || 0, mejor: C.mejor || 0,
       temporada: Tp ? {n: mpTx(Tp.n), dias: Math.max(0, mpEntre(hoy, Tp.b))} : null});
     // las actividades de hoy: gratis ve la suya (segura) con candado; Premium las 2 a su medida y las empieza en el reloj
     let ex = []; try{ ex = mpExtrasDe(hoy); }catch(e){}

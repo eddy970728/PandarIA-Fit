@@ -137,6 +137,84 @@ struct PFAnillo<Contenido: View>: View {
     }
 }
 
+/// 2.0 · Tu mascota de Agua, llenándose como en la app: el agua por capas de color, el cristal encima y, al llegar a la meta, a todo color.
+/// Las imágenes salen de scripts/mascotas-nativas.mjs (carpeta Mascotas de la extensión).
+struct PFMascota: View {
+    let d: PFWidgetDatos
+    static func imagen(_ n: String) -> UIImage? {
+        guard let u = Bundle.main.url(forResource: n, withExtension: "png", subdirectory: "Mascotas") else { return nil }
+        return UIImage(contentsOfFile: u.path)
+    }
+    static func hay(_ d: PFWidgetDatos) -> Bool { (d.masc?.lvl?.count ?? 0) > 1 && imagen(d.masc?.id ?? "") != nil }
+    /// Altura del agua (0 arriba, 1 abajo) para una parte de la meta
+    func altura(_ f: Double) -> Double {
+        let L = d.masc?.lvl ?? [1000, 0], x = max(0, min(1, f)) * Double(L.count - 1), i = Int(x)
+        return (i + 1 < L.count ? L[i] + (L[i + 1] - L[i]) * (x - Double(i)) : L[L.count - 1]) / 1000
+    }
+    struct Banda: Identifiable { let id: Int; let color: Color; let arriba: Double }
+    /// Las capas de la app más lo que se sumó desde el widget (en azul); si se quitó agua, se recortan por arriba
+    var bandas: [Banda] {
+        let meta = d.aguaMeta, tope = min(d.aguaHoy, meta), hoy = d.masc?.day == d.water?.day
+        var L = hoy ? (d.masc?.capas ?? []) : []
+        let suma = L.reduce(0.0) { $0 + ($1.ml ?? 0) }
+        if d.aguaHoy > suma + 1 { L.append(WCapa(ml: d.aguaHoy - suma, c: "#4AA8FF")) }
+        var out: [Banda] = [], ac = 0.0
+        for (i, c) in L.enumerated() where ac < tope {
+            ac = min(tope, ac + (c.ml ?? 0))
+            let col = d.masc?.oro == true ? pfColor(i % 2 == 0 ? "#FFC83D" : "#E8A91F") : pfColor(c.c)
+            out.append(Banda(id: i, color: col, arriba: altura(ac / meta)))
+        }
+        return out
+    }
+    var body: some View {
+        let id = d.masc?.id ?? "", llena = d.aguaHoy >= d.aguaMeta - 1
+        if let full = PFMascota.imagen(id) {
+            ZStack {
+                if llena {
+                    Image(uiImage: full).resizable().scaledToFit()
+                } else {
+                    if d.aguaHoy > 0 {
+                        Image(uiImage: full).resizable().scaledToFit().opacity(0)
+                            .overlay {
+                                GeometryReader { g in
+                                    ZStack(alignment: .top) {
+                                        // de arriba abajo: la última capa primero; cada una llega hasta el fondo
+                                        ForEach(bandas.reversed()) { b in
+                                            Rectangle().fill(b.color).frame(height: max(0, g.size.height * (1 - b.arriba))).offset(y: g.size.height * b.arriba)
+                                        }
+                                    }
+                                    .frame(width: g.size.width, height: g.size.height, alignment: .top)
+                                }
+                            }
+                            .mask { Image(uiImage: full).resizable().scaledToFit() }
+                            .opacity(0.9).widgetAccentable()
+                    }
+                    if let c = PFMascota.imagen(id + "-c") { Image(uiImage: c).resizable().scaledToFit() }
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text((d.masc?.n ?? "") + ", " + pfLitros(d.aguaHoy, d) + d.t(" de ", " of ", " de ") + pfLitros(d.aguaMeta, d)))
+        }
+    }
+}
+
+/// 2.0 · Los puntos de hoy en un anillo, como en la cabecera nueva de Mi PandarIA
+struct PFAnilloPuntos: View {
+    let m: WMP
+    let d: PFWidgetDatos
+    var tam: CGFloat = 64
+    var body: some View {
+        PFAnillo(progreso: (m.base ?? m.puntos ?? 0) / max(1, m.max ?? 150), color: pfNaranja, grosor: tam * 0.095) {
+            VStack(spacing: 0) {
+                Text("\(Int(m.puntos ?? 0))").font(.system(size: tam * 0.3, weight: .heavy)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                Text(d.t("de \(Int(m.max ?? 150)) hoy", "of \(Int(m.max ?? 150)) today", "de \(Int(m.max ?? 150)) hoje")).font(.system(size: max(8, tam * 0.115))).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .padding(.horizontal, tam * 0.13)
+        }
+        .frame(width: tam, height: tam)
+    }
+}
+
 struct PFBarra: View {
     let progreso: Double
     let colores: [Color]

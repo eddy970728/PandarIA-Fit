@@ -22,6 +22,15 @@ struct WAgua: Widget {
             .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
+// 2.0 · la receta del día
+struct WReceta1: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "pandaria.receta", provider: PFProveedor()) { e in VistaReceta(e: e) }
+            .configurationDisplayName(tt("Receta del día", "Recipe of the day", "Receita do dia"))
+            .description(tt("Una receta apta para ti, distinta cada día.", "A recipe that suits you, different every day.", "Uma receita adequada para você, diferente a cada dia."))
+            .supportedFamilies([.systemSmall, .systemMedium])
+    }
+}
 struct WAyuno: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "pandaria.ayuno", provider: PFProveedor()) { e in VistaAyuno(e: e) }
@@ -132,6 +141,7 @@ struct PFWidgetsBundle: WidgetBundle {
         WAyunoPro()
         WHistorial()
         WMiDia()
+        WReceta1()
         PFVivoEntreno()
         PFVivoAyuno()
         if #available(iOSApplicationExtension 18.0, *) {

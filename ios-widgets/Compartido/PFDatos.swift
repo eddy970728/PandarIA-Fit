@@ -48,6 +48,7 @@ struct WAct: Codable { var n: String?; var min: Double?; var ok: Bool?; var k: S
 struct WMP: Codable {
     var vis: Bool?; var abierta: Bool?; var ent: Double?; var dias: Double?; var terminada: Bool?
     var rango: String?; var nombre: String?; var nivel: String?; var color: String?; var pct: Double?; var falta: Double?; var sig: String?
+    var r: Double?; var base: Double?
     var total: Double?; var puntos: Double?; var max: Double?; var racha: Double?; var mejor: Double?; var temp: String?; var tempDias: Double?
     var liga: WLiga?; var semana: WSemana?; var retos: [WReto]?; var acts: [WAct]?
 }
@@ -55,11 +56,18 @@ struct WSem4: Codable { var k: Double?; var vol: Double? }
 struct WUlt: Codable { var t: Double?; var n: String?; var min: Double?; var pr: String? }
 struct WHist: Codable { var n: Double?; var min: Double?; var vol: Double?; var prs: Double?; var pct: Double?; var dias: [Double]?; var s4: [WSem4]?; var ult: [WUlt]?; var unidad: String? }
 
+// 2.0 · la mascota de Agua (se llena por capas del color de cada bebida) y la receta del día (hoy y los 6 días siguientes)
+struct WCapa: Codable { var ml: Double?; var c: String? }
+struct WMasc: Codable { var id: String?; var n: String?; var oro: Bool?; var lvl: [Double]?; var capas: [WCapa]?; var day: String? }
+struct WRecetaDia: Codable { var day: String?; var id: String?; var n: String?; var sub: String?; var kcal: String? }
+struct WReceta: Codable { var dias: [WRecetaDia]? }
+
 struct PFWidgetDatos: Codable {
     var prem: Bool?; var lang: String?; var ts: Double?
     var today: WToday?; var fast: WFast?; var water: WWater?; var streak: WStreak?; var kcal: WKcal?
     var semDias: [Bool]?
     var rutina: WRutina?; var bebidas: [WVaso]?; var calor: Double?; var aguaUlt: WAguaUlt?; var mp: WMP?; var hist: WHist?
+    var masc: WMasc?; var receta: WReceta?
     var L: [String: String]?
 
     var premium: Bool { prem ?? false }
@@ -97,7 +105,7 @@ struct PFWidgetDatos: Codable {
             d.today = WToday(label: t("HOY TOCA", "UP TODAY", "HOJE"), title: t("Abre la app", "Open the app", "Abra o app"), sub: "", rid: "", done: false, estado: "", day: c, luego: luego)
         }
         d.calor = 0; d.aguaUlt = nil
-        d.mp?.puntos = 0
+        d.mp?.puntos = 0; d.mp?.base = 0
         if let acts = d.mp?.acts { d.mp?.acts = acts.map { (x: WAct) -> WAct in var a = x; a.ok = false; return a } }
         let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
         var cal = Calendar(identifier: .gregorian); cal.firstWeekday = 2; cal.minimumDaysInFirstWeek = 4
@@ -107,6 +115,9 @@ struct PFWidgetDatos: Codable {
         return d
     }
 
+    /// La receta de una fecha (lo que se enseña siempre es la de ese día, aunque la app no se haya abierto)
+    func recetaDe(_ fecha: Date) -> WRecetaDia? { let c = PFWidgetDatos.hoyClave(fecha); return (receta?.dias ?? []).first { $0.day == c } }
+    static let lvlEjemplo: [Double] = [970,907,870,833,797,763,723,683,647,613,577,537,497,450,393,333,277,220,163,107,30]
     static var ejemplo: PFWidgetDatos {
         let i = PFDatos.idiomaSistema, ahora = Date().timeIntervalSince1970 * 1000
         func t(_ es: String, _ en: String, _ pt: String) -> String { i == "en" ? en : (i == "pt" ? pt : es) }
@@ -117,10 +128,12 @@ struct PFWidgetDatos: Codable {
         d.fast = WFast(active: true, start: ahora - (11 * 3600 + 24 * 60) * 1000, goalH: 16, plan: "16:8", canStart: true, planH: 16, phases: [WFase(h: 0, n: t("Digestión", "Digestion", "Digestão")), WFase(h: 4, n: t("Glucosa baja", "Low glucose", "Glicose baixa")), WFase(h: 10, n: t("Quema de grasa", "Fat burning", "Queima de gordura")), WFase(h: 16, n: t("Cetonas", "Ketones", "Cetonas"))], desde: 0)
         d.water = WWater(ml: 1500, goal: 2400, day: hoyClave(), v1: WVaso(n: t("Vaso", "Glass", "Copo"), ml: 250), v2: WVaso(n: t("Botella", "Bottle", "Garrafa"), ml: 500), lastMl: 250)
         d.bebidas = [WVaso(n: t("Agua", "Water", "Água"), ml: 250), WVaso(n: t("Café", "Coffee", "Café"), ml: 150), WVaso(n: "Mate", ml: 300)]
+        d.masc = WMasc(id: "bao-sediento", n: "Bao", oro: false, lvl: PFWidgetDatos.lvlEjemplo, capas: [WCapa(ml: 1000, c: "#4AA8FF"), WCapa(ml: 150, c: "#8A5A44"), WCapa(ml: 350, c: "#4AA8FF")], day: hoyClave())
+        d.receta = WReceta(dias: [WRecetaDia(day: hoyClave(), id: "x", n: t("Pollo al limón con arroz", "Lemon chicken with rice", "Frango ao limão com arroz"), sub: "35 min", kcal: "480 kcal " + t("por ración", "per serving", "por porção"))])
         d.streak = WStreak(weeks: 6, done: 4, target: 5)
         d.semDias = [true, true, true, true, false, false, false]
         d.kcal = WKcal(locked: false, day: hoyClave(), k: 860, kGoal: 2100, p: 70, pGoal: 150, c: 90, cGoal: 230, g: 30, gGoal: 70, hab: false)
-        d.mp = WMP(vis: true, abierta: true, rango: t("Plata II", "Silver II", "Prata II"), nombre: t("Plata", "Silver", "Prata"), nivel: "II", color: "#c9d1db", pct: 64, falta: 180, sig: t("Plata III", "Silver III", "Prata III"), total: 2320, puntos: 45, max: 150, racha: 12, mejor: 21, temp: t("Temporada 0", "Season 0", "Temporada 0"), tempDias: 51,
+        d.mp = WMP(vis: true, abierta: true, rango: t("Plata II", "Silver II", "Prata II"), nombre: t("Plata", "Silver", "Prata"), nivel: "II", color: "#c9d1db", pct: 64, falta: 180, sig: t("Plata III", "Silver III", "Prata III"), r: 2, base: 45, total: 2320, puntos: 45, max: 150, racha: 12, mejor: 21, temp: t("Temporada 0", "Season 0", "Temporada 0"), tempDias: 51,
                    liga: WLiga(pct: 12, pts: 520, media: 464), semana: WSemana(ent: 4, meta: 5), retos: [WReto(t: t("4 entrenos", "4 workouts", "4 treinos"), v: 3, meta: 4, ok: false), WReto(t: t("Días con tu meta de agua", "Days with your water goal", "Dias com sua meta de água"), v: 7, meta: 15, ok: false)],
                    acts: [WAct(n: t("Check-in del día", "Daily check-in", "Check-in do dia"), min: nil, ok: true, k: "checkin", pts: nil), WAct(n: t("Movilidad de cadera", "Hip mobility", "Mobilidade de quadril"), min: 10, ok: false, k: "m", pts: 15)])
         d.hist = WHist(n: 4, min: 186, vol: 12400, prs: 2, pct: 18, dias: [52, 0, 45, 48, 41, 0, 0], s4: [WSem4(k: 0, vol: 9800), WSem4(k: 0, vol: 10900), WSem4(k: 0, vol: 11600), WSem4(k: 0, vol: 12400)],

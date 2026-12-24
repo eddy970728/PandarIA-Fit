@@ -26,6 +26,14 @@ if Dir.exist?(File.join(dest, 'Anims'))
   anims.last_known_file_type = 'folder'   # carpeta tal cual: App.app/Anims/<id>.mp4
   recursos << anims
 end
+# 2.0 · las mascotas de Agua (carpeta tal cual: PandarIAWatch.app/Mascotas/<id>.png)
+mascotas = Dir.glob(File.join(raiz, 'assets/mascotas-nativas/apple/*.png'))
+abort('Faltan las mascotas (scripts/mascotas-nativas.mjs)') if mascotas.size < 44
+FileUtils.mkdir_p(File.join(dest, 'Mascotas'))
+FileUtils.cp(mascotas, File.join(dest, 'Mascotas'))
+rmasc = grupo.new_reference('Mascotas')
+rmasc.last_known_file_type = 'folder'
+recursos << rmasc
 reloj.add_resources(recursos)
 # 1.13 · Textos de los permisos de Salud en el idioma del reloj (es, en, pt-BR); antes salían siempre en español
 idiomas = Dir.glob(File.join(dest, '*.lproj')).map { |d| File.basename(d, '.lproj') }.select { |l| File.exist?(File.join(dest, "#{l}.lproj/InfoPlist.strings")) }.sort

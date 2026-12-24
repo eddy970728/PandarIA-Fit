@@ -51,20 +51,23 @@ struct VistaMiPandaria: View {
     var barraNivel: some View {
         VStack(spacing: 4) {
             HStack { Text("\(Int(m.pct ?? 0)) %"); Spacer(); Text(m.sig ?? "") }.font(.system(size: 10.5)).foregroundStyle(.secondary)
-            PFBarra(progreso: (m.pct ?? 0) / 100, colores: [pfNaranja, Color(red: 1, green: 0.7, blue: 0.42)], alto: 6)
+            PFBarra(progreso: (m.pct ?? 0) / 100, colores: [col.opacity(0.75), col], alto: 6)
+        }
+    }
+    /// 2.0 · «RANGO 3 DE 7» y el rango con su escudo al lado (el anillo lleva los puntos de hoy)
+    func rangoTxt(_ tam: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if let r = m.r { Text(d.t("RANGO \(Int(r)) DE 7", "RANK \(Int(r)) OF 7", "NÍVEL \(Int(r)) DE 7")).font(.system(size: 9.5, weight: .bold)).tracking(0.6).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7) }
+            HStack(spacing: 5) {
+                Text(m.rango ?? "").font(.system(size: tam, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.6)
+                PFEscudo(texto: "", color: col, ancho: tam * 0.95)
+            }
         }
     }
     var pequenoGratis: some View {
         VStack(alignment: .leading, spacing: 4) {
             PFEtiqueta(texto: "Mi PandarIA", icono: "shield.fill", color: pfNaranjaT)
-            HStack(spacing: 10) {
-                PFEscudo(texto: m.nivel ?? "I", color: col, ancho: 44)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(m.rango ?? "").font(.system(size: 16, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.7)
-                    Text("+\(Int(m.puntos ?? 0)) " + d.t("hoy", "today", "hoje")).font(.system(size: 12, weight: .bold)).foregroundStyle(pfNaranjaT)
-                }
-            }
-            .padding(.top, 8)
+            HStack(spacing: 8) { PFAnilloPuntos(m: m, d: d, tam: 62); rangoTxt(15) }.padding(.top, 5)
             Spacer(minLength: 0)
             barraNivel
         }
@@ -82,11 +85,11 @@ struct VistaMiPandaria: View {
         HStack(spacing: 16) {
             VStack(spacing: 6) {
                 PFEtiqueta(texto: "Mi PandarIA", icono: "shield.fill", color: pfNaranjaT).fixedSize()
-                PFEscudo(texto: m.nivel ?? "I", color: col, ancho: 70).padding(.top, 6)
+                PFAnilloPuntos(m: m, d: d, tam: 90)
             }
             .frame(width: 96, alignment: .leading)
             VStack(alignment: .leading, spacing: 6) {
-                HStack(alignment: .firstTextBaseline) { Text(m.rango ?? "").font(.system(size: 18, weight: .heavy)).lineLimit(1); Spacer(); Text("+\(Int(m.puntos ?? 0)) " + d.t("hoy", "today", "hoje")).font(.system(size: 13, weight: .bold)).foregroundStyle(pfNaranjaT) }
+                rangoTxt(18)
                 barraNivel
                 Spacer(minLength: 0)
                 HStack(spacing: 8) {
@@ -94,21 +97,14 @@ struct VistaMiPandaria: View {
                     mini(d.t("Racha", "Streak", "Sequência"), "\(Int(m.racha ?? 0)) " + d.t("días", "days", "dias"))
                 }
             }
-            .padding(.top, 18)
+            .padding(.top, 4)
         }
         .pfFondo(pfNaranja).widgetURL(pfURL("mipandaria"))
     }
     var pequenoPro: some View {
         VStack(alignment: .leading, spacing: 4) {
             PFEtiqueta(texto: d.t("Mi liga", "My league", "Minha liga"), icono: "shield.fill", color: pfDorado)
-            HStack(spacing: 10) {
-                PFEscudo(texto: m.nivel ?? "I", color: col, ancho: 40)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(m.rango ?? "").font(.system(size: 15, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.7)
-                    Text("+\(Int(m.puntos ?? 0)) " + d.t("hoy", "today", "hoje")).font(.system(size: 11)).foregroundStyle(.secondary)
-                }
-            }
-            .padding(.top, 6)
+            HStack(spacing: 8) { PFAnilloPuntos(m: m, d: d, tam: 58); rangoTxt(14) }.padding(.top, 4)
             Spacer(minLength: 0)
             if let p = m.liga?.pct, p >= 100 {
                 Text(d.t("Más del doble de tu media", "More than double your average", "Mais do dobro da média")).font(.system(size: 11.5, weight: .bold)).foregroundStyle(pfVerde).lineLimit(1).minimumScaleFactor(0.7)
@@ -124,11 +120,11 @@ struct VistaMiPandaria: View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
                 PFEtiqueta(texto: "Mi PandarIA", icono: "shield.fill", color: pfDorado)
-                HStack(spacing: 12) {
-                    PFEscudo(texto: m.nivel ?? "I", color: col, ancho: 46)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(m.rango ?? "").font(.system(size: 16, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.7)
-                        if let l = ligaTxt { Text(l).font(.system(size: 11)).foregroundStyle(pfVerde).lineLimit(2).minimumScaleFactor(0.7) }
+                HStack(spacing: 10) {
+                    PFAnilloPuntos(m: m, d: d, tam: 66)
+                    VStack(alignment: .leading, spacing: 2) {
+                        rangoTxt(15)
+                        if let l = ligaTxt { Text(l).font(.system(size: 10.5)).foregroundStyle(pfVerde).lineLimit(2).minimumScaleFactor(0.7) }
                     }
                 }
                 Spacer(minLength: 0)
@@ -160,10 +156,10 @@ struct VistaMiPandaria: View {
                 if let t = m.temp { Text(t + " · " + d.t("\(Int(m.tempDias ?? 0)) días", "\(Int(m.tempDias ?? 0)) days", "\(Int(m.tempDias ?? 0)) dias")).font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary) }
             }
             HStack(spacing: 14) {
-                PFEscudo(texto: m.nivel ?? "I", color: col, ancho: 56)
+                PFAnilloPuntos(m: m, d: d, tam: 76)
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(m.rango ?? "").font(.system(size: 19, weight: .heavy)).lineLimit(1)
+                    HStack(alignment: .bottom) {
+                        rangoTxt(18)
                         Spacer(minLength: 4)
                         if let l = ligaTxt { Text(l).font(.system(size: 11.5, weight: .heavy)).foregroundStyle(pfVerde).lineLimit(1).minimumScaleFactor(0.7) }
                     }

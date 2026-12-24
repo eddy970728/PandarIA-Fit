@@ -67,6 +67,7 @@ struct MPIPhone: Codable, Equatable {
     var terminada: Bool?
     var rango: Rango?
     var total: Int?
+    var base: Int? = nil           // 2.0 · los puntos que llenan el anillo de hoy
     var puntos: Int?
     var max: Int?
     var racha: Int?
@@ -95,6 +96,9 @@ struct ResIPhone: Codable, Equatable {
 
 // 1.13 · Agua del día (ml, meta, vaso configurado). «hechos» = ids de lo que el iPhone ya apuntó desde el reloj.
 struct AguaIPhone: Codable, Equatable {
+    // 2.0 · la mascota elegida en el iPhone: imagen, capas de color y alturas del agua
+    struct Capa: Codable, Equatable { let ml: Double; let c: String }
+    struct Masc: Codable, Equatable { let id: String; let n: String; let oro: Bool; let lvl: [Double]; let capas: [Capa] }
     struct Rec: Codable, Equatable, Hashable { let n: String; let ml: Double }
     var ml: Double
     var meta: Double
@@ -103,6 +107,7 @@ struct AguaIPhone: Codable, Equatable {
     var calor: Bool
     var hechos: [String]
     var bebidas: [Alim]?          // Premium: otras bebidas que cuentan como agua
+    var masc: Masc? = nil
 }
 
 // Ayuno: «puede» = cuestionario hecho y sin bloqueo (si no, se configura en el iPhone)

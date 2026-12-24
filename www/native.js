@@ -954,6 +954,9 @@
       kMac: tx('Sin calorías ni cifras · toca para abrir tu diario', 'No calories or figures · tap to open your diary', {pt: 'Sem calorias nem números · toque para abrir seu diário'})});
     // 1.14 · Android: notificación fija del ayuno (se apaga con «Notificaciones» apagadas) y textos nuevos de los widgets
     try{ fast.notif = !!NS().on; }catch(e){}
+    // 2.0 · Agua con mascota, anillo de Mi PandarIA y receta del día (Android)
+    Object.assign(L, {wDe: tx('de {x}', 'of {x}', {pt: 'de {x}'}), mpDe: tx('de {x} hoy', 'of {x} today', {pt: 'de {x} hoje'}), mpRk: tx('RANGO {x} DE 7', 'RANK {x} OF 7', {pt: 'NÍVEL {x} DE 7'}),
+      rTitle: tx('RECETA DEL DÍA', 'RECIPE OF THE DAY', {pt: 'RECEITA DO DIA'}), rSee: tx('Ver receta', 'See recipe', {pt: 'Ver receita'}), rNone: tx('Abre PandarIA para ver tu receta de hoy', 'Open PandarIA to see today’s recipe', {pt: 'Abra o PandarIA para ver sua receita de hoje'})});
     Object.assign(L, {mpHoy: tx('hoy', 'today', {pt: 'hoje'}), mpMedia: tx('sobre tu media', 'vs your average', {pt: 'sobre sua média'}), mpDoble: tx('más del doble de tu media', 'more than double your average', {pt: 'mais do dobro da sua média'}), mpRacha: tx('{x} días de racha', '{x}-day streak', {pt: '{x} dias de sequência'}),
       mpLiga: tx('MI PANDARIA · LIGA', 'MI PANDARIA · LEAGUE', {pt: 'MI PANDARIA · LIGA'}), mpCerrada: tx('Se abre con 3 entrenos o 7 días de uso', 'Opens after 3 workouts or 7 days of use', {pt: 'Abre com 3 treinos ou 7 dias de uso'}),
       mpFin: tx('Temporada terminada', 'Season over', {pt: 'Temporada encerrada'}), fCh: tx('Ayuno en curso (fija)', 'Fast in progress (pinned)', {pt: 'Jejum em andamento (fixa)'}),
@@ -976,6 +979,9 @@
     o.bebidas = sf(() => vasos().slice(0, 4).map(v => ({n: String(v.n || '').slice(0, 14), ml: +v.ml || 250}))) || [];
     o.calor = sf(() => +((nut().waterExtra || {})[dayKey()] || 0)) || 0;
     o.aguaUlt = sf(() => { const L = wLog(dayKey()); const x = L[L.length - 1]; return x ? {t: x.t, n: x.n || ''} : null; });
+    // 2.0 · la mascota de Agua que se llena y la receta del día
+    o.masc = sf(() => mascNativa());
+    o.receta = sf(() => rdWidget());
     // Mi PandarIA: rango y puntos (gratis); liga, retos y actividades (Premium)
     o.mp = sf(() => {
       if (typeof mpCalc !== 'function') return null;
@@ -985,7 +991,7 @@
       if (typeof mpTerminada === 'function' && mpTerminada()) return {vis: true, abierta: true, terminada: true};
       const C = mpCalc(), R = mpRango(C.total), hoy = dayKey(), d = C.dias[hoy] || {total: 0, P: {}, acts: []}, Tp = mpTemp(hoy);
       const m = {vis: true, abierta: true, rango: R.txt, nombre: R.nombre, nivel: MP_ROM[R.nivel], color: R.color, pct: Math.max(0, Math.min(100, R.pct)), falta: R.falta, sig: R.sigTxt,
-        total: C.total, puntos: d.total || 0, max: MP_PTS.max, racha: C.racha || 0, mejor: C.mejor || 0, temp: Tp ? mpL(Tp.n) : '', tempDias: Tp ? Math.max(0, mpEntre(hoy, Tp.b)) : 0};
+        total: C.total, r: R.r + 1, base: d.base || 0, puntos: d.total || 0, max: MP_PTS.max, racha: C.racha || 0, mejor: C.mejor || 0, temp: Tp ? mpL(Tp.n) : '', tempDias: Tp ? Math.max(0, mpEntre(hoy, Tp.b)) : 0};
       if (prem){
         const w = (C.semanas || [])[C.semanas.length - 1];
         if (w && w.media) m.liga = {pct: Math.round((w.pts / w.media - 1) * 100), pts: w.pts, media: w.media};
@@ -1018,9 +1024,17 @@
   function pushWidgets(now){
     if (!PWG) return;
     clearTimeout(wT);
-    const go = () => { try{ PWG.setWidgetData({json: JSON.stringify(widgetData())}).catch(() => {}); }catch(e){} };
+    const go = () => { try{ const d = widgetData();
+      PWG.setWidgetData({json: JSON.stringify(d)}).then(r => recetaParaWidget(r, d)).catch(() => {}); }catch(e){} };
     if (now) go(); else wT = setTimeout(go, 1500);
   }
+  // 2.0 · solo si el widget «Receta del día» está puesto y faltan días: se cargan las recetas con calma y se manda otra vez (nunca con un entreno en marcha)
+  let recPed = 0;
+  function recetaParaWidget(r, d){
+    if (!r || !r.receta || !d.receta || !d.receta.falta || recPed || S.active || (typeof INT !== 'undefined' && INT) || typeof rdCargar !== 'function') return;
+    recPed = 1; setTimeout(() => { rdCargar().then(x => { if (x) pushWidgets(true); setTimeout(() => { recPed = 0; }, 60000); }).catch(() => { recPed = 0; }); }, 3000);
+  }
+  window.pfRecetaParaWidget = recetaParaWidget;
   window.pushWidgets = pushWidgets;
   let wBusy = false;
   async function consumeWidget(){
@@ -1098,6 +1112,8 @@
         else if (path === 'ayuno/terminar' && f.active) A.fastEnd();
       } else if (path === 'rutinas') A.tab('rutinas');
       else if (path === 'mipandaria' && typeof A.tab === 'function') A.tab('mipandaria');   // 1.14: widgets de Mi PandarIA y Racha
+      else if (path === 'receta'){   // 2.0 · widget «Receta del día»: la de hoy, completa también en gratis
+        rdIrA('recetas'); rdCargar().then(x => { if (!x || !(rdS().pais || rdS().otro)) return; const id = rdGratisHoy(); if (id) setTimeout(() => { if (TAB === 'nutricion' && !LAYERS.length && !MODALS.length) A.rdAbrir(id); }, 350); }); }
       else if (path === 'comida'){ NSEG = 'comida'; A.tab('nutricion'); if (typeof A.dAdd === 'function') A.dAdd(); }
       else if (path === 'historial') A.tab('historial');
       else if (path === 'premium'){ const c = q.get('c'); // 1.9.5.2: el cuadro del código está en «¿No puedes pagarlo?»; antes el enlace abría Premium y no encontraba dónde pegarlo

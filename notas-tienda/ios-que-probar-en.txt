@@ -6,5 +6,5 @@ What to test in 2.0 (beta) · last build before release
 5. Workout: do a full one with rest, record and summary. With Bilbo or pyramid, after a long time without an exercise, the suggested weight goes down.
 6. Water and Fasting: add, correct and end a fast.
 7. Apple Watch: workout, water, fasting and complications; what you do on the watch must show on the iPhone and vice versa.
-8. Widgets and Lock Screen: water, fasting, streak and live workout.
+8. Widgets and Lock Screen: Water with your mascot, Recipe of the day (new), Mi PandarIA with a ring, fasting, streak and live workout.
 If something fails, take a screenshot and send it with “Send your feedback”.

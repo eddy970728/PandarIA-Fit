@@ -13,7 +13,7 @@ permissions:
 jobs:
   compilar:
     runs-on: xcode-27   # 2.0: las máquinas macos-26 ya no toman trabajos
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
@@ -49,6 +49,9 @@ jobs:
           done && echo "Frases de Siri en es, en y pt-BR (iPhone y reloj): OK"
           plutil -extract INAlternativeAppNames json -o - "$APP/Info.plist"; echo
           ls "$APP/Metadata.appintents" && plutil -p "$APP/es.lproj/AppShortcuts.strings" | head -12
+      - name: Ver los widgets pintados en un iPhone simulado
+        if: ${{ !cancelled() }}
+        run: bash tests/visual/widgets-iphone.sh
       - name: Errores completos
         if: failure()
         run: grep -B2 -A6 "error:" build.log | head -n 300 || true

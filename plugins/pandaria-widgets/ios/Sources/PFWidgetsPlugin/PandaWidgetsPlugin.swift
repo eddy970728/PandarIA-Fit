@@ -40,7 +40,11 @@ public class PandaWidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
             WidgetCenter.shared.reloadAllTimelines()
             if let d = PFDatos.leer() { PFVivoGestor.ayuno(d) }
         }
-        call.resolve()
+        // 2.0 · ¿está puesto el widget «Receta del día»? (la app solo carga las recetas si hace falta)
+        WidgetCenter.shared.getCurrentConfigurations { r in
+            let hay = ((try? r.get()) ?? []).contains { $0.kind == "pandaria.receta" }
+            call.resolve(["receta": hay])
+        }
     }
 
     /// Diagnóstico (Ajustes › Widgets): ¿se puede guardar y leer en el llavero compartido? ¿iOS deja actividades en vivo?

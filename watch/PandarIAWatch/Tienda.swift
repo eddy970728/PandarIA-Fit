@@ -202,7 +202,8 @@ final class Tienda: ObservableObject {
             Alim(id: "14355", n: L("Té", "Tea", "Chá"), pors: [.init(l: L("1 taza", "1 cup", "1 xícara"), g: 240), .init(l: "100 g", g: 100)], k: 1, p: 0, c: 0.3, g: 0),
             Alim(id: "01077", n: L("Leche entera", "Whole milk", "Leite integral"), pors: [.init(l: L("1 vaso", "1 glass", "1 copo"), g: 244), .init(l: "100 g", g: 100)], k: 61, p: 3.2, c: 4.8, g: 3.3),
             Alim(id: "09206", n: L("Jugo de naranja natural", "Fresh orange juice", "Suco de laranja natural"), pors: [.init(l: L("1 vaso", "1 glass", "1 copo"), g: 248), .init(l: "100 g", g: 100)], k: 45, p: 0.7, c: 10.4, g: 0.2)]
-        agua = AguaIPhone(ml: 1250, meta: 2500, vaso: rec[0], recipientes: rec, calor: false, hechos: [], bebidas: premium ? bebidas : nil)
+        agua = AguaIPhone(ml: 1250, meta: 2500, vaso: rec[0], recipientes: rec, calor: false, hechos: [], bebidas: premium ? bebidas : nil,
+                           masc: .init(id: "bao-sediento", n: "Bao", oro: false, lvl: [970,907,870,833,797,763,723,683,647,613,577,537,497,450,393,333,277,220,163,107,30], capas: [.init(ml: 750, c: "#4AA8FF"), .init(ml: 150, c: "#8A5A44"), .init(ml: 350, c: "#4AA8FF")]))
         let planes: [AyunoIPhone.Plan] = [.init(k: "libre", n: L("Libre", "Free", "Livre"), h: 0), .init(k: "12:12", n: "12:12", h: 12), .init(k: "14:10", n: "14:10", h: 14), .init(k: "16:8", n: "16:8", h: 16), .init(k: "18:6", n: "18:6", h: 18)]
         ayuno = AyunoIPhone(puede: !args.contains("-ayunoSinConfigurar"), plan: "16:8", planN: "16:8",
                             inicio: args.contains("-sinAyuno") || args.contains("-ayunoSinConfigurar") ? nil : Date().addingTimeInterval(-14 * 3600 - 22 * 60).timeIntervalSince1970, metaH: 16, planes: planes)

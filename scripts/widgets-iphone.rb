@@ -40,6 +40,14 @@ ext = proj.new_target(:app_extension, 'PandarIAWidgetsiPhone', :ios, '16.2')
 gext = proj.main_group.new_group('PandarIAWidgetsiPhone', 'PandarIAWidgetsiPhone')
 Dir.glob(File.join(dest, '*.swift')).sort.each { |f| ext.add_file_references([gext.new_reference(File.basename(f))]) }
 ext.add_file_references(comp_refs)
+# 2.0 · las mascotas de Agua (carpeta tal cual: PandarIAWidgetsiPhone.appex/Mascotas/<id>.png)
+mascotas = Dir.glob(File.join(raiz, 'assets/mascotas-nativas/apple/*.png'))
+abort('Faltan las mascotas (scripts/mascotas-nativas.mjs)') if mascotas.size < 44
+FileUtils.mkdir_p(File.join(dest, 'Mascotas'))
+FileUtils.cp(mascotas, File.join(dest, 'Mascotas'))
+rmasc = gext.new_reference('Mascotas')
+rmasc.last_known_file_type = 'folder'
+ext.add_resources([rmasc])
 %w[WidgetKit SwiftUI ActivityKit AppIntents].each do |fw|
   ref = proj.frameworks_group.new_file("System/Library/Frameworks/#{fw}.framework", :sdk_root)
   ext.frameworks_build_phase.add_file_reference(ref, true)

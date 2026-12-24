@@ -106,10 +106,23 @@ struct MiPandariaView: View {
     @ViewBuilder func contenido(_ m: MPIPhone) -> some View {
         if let r = m.rango {
             let c = colorDe(r.color)
-            HStack(spacing: 8) {
-                Escudo(color: c, nivel: r.nivel, ancho: 44)
+            // 2.0 · el diseño nuevo del iPhone: los puntos de hoy en un anillo, junto al rango
+            HStack(spacing: 9) {
+                ZStack {
+                    Anillo(progreso: Double(m.base ?? m.puntos ?? 0) / Double(max(1, m.max ?? 150)), color: .pfNaranja, grosor: 7)
+                    VStack(spacing: 0) {
+                        Text("\(m.puntos ?? 0)").font(.system(size: 21, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                        Text(L("de \(m.max ?? 150) hoy", "of \(m.max ?? 150) today", "de \(m.max ?? 150) hoje")).font(.system(size: 9)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                    .padding(.horizontal, 9)
+                }
+                .frame(width: 70, height: 70)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(r.txt).font(.system(size: 16, weight: .bold)).foregroundStyle(c).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(L("RANGO \(r.r + 1) DE 7", "RANK \(r.r + 1) OF 7", "NÍVEL \(r.r + 1) DE 7")).font(.system(size: 9, weight: .bold)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
+                    HStack(spacing: 4) {
+                        Text(r.txt).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
+                        Escudo(color: c, nivel: nil, ancho: 16)
+                    }
                     GeometryReader { g in
                         ZStack(alignment: .leading) {
                             Capsule().fill(Color.pfTarjeta2)
@@ -117,16 +130,16 @@ struct MiPandariaView: View {
                         }
                     }
                     .frame(height: 5)
-                    Text(L("Faltan \(numero(r.falta)) para \(r.sig)", "\(numero(r.falta)) points to \(r.sig)", "Faltam \(numero(r.falta)) para \(r.sig)"))
+                    Text(L("\(numero(r.falta)) para \(r.sig)", "\(numero(r.falta)) to \(r.sig)", "\(numero(r.falta)) para \(r.sig)"))
                         .font(.system(size: 10)).foregroundStyle(Color.pfGris).lineLimit(2).minimumScaleFactor(0.8)
                 }
             }
-            .tarjeta(borde: c.opacity(0.6))
+            .tarjeta()
             .accessibilityElement(children: .combine)
         }
-        HStack(spacing: 4) {
-            cuadro("\(m.puntos ?? 0)/\(m.max ?? 150)", L("puntos hoy", "points today", "pontos hoje"), .pfDorado)
-            cuadro("\(m.racha ?? 0)", (m.racha ?? 0) == 1 ? L("día de racha", "day streak", "dia de sequência") : L("días de racha", "day streak", "dias de sequência"), .pfNaranja)
+        if let n = m.racha, n > 0 {
+            Label("\(n) " + (n == 1 ? L("día de racha", "day streak", "dia de sequência") : L("días de racha", "day streak", "dias de sequência")), systemImage: "flame.fill")
+                .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.pfNaranja)
         }
         if let t = m.temporada {
             Text(t.n + " · " + (t.dias == 1 ? L("queda 1 día", "1 day left", "falta 1 dia") : L("quedan \(t.dias) días", "\(t.dias) days left", "faltam \(t.dias) dias")))
