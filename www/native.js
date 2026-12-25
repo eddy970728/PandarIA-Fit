@@ -1707,7 +1707,7 @@
     return !(v.ult && ahora - v.ult < 60 * 864e5) && (v.veces || []).filter(t => ahora - t < 365 * 864e5).length < 3; };
   // desde cuándo usa la app: su primer entreno, comida, agua o ayuno
   const valDesde = (ahora = Date.now()) => { let m = S.sessions.reduce((a, x) => Math.min(a, x.start || ahora), ahora); const n = S.nutri || {};
-    for (const o of [n.diario, n.water]) for (const k in (o || {})){ const t = Date.parse(k + 'T12:00:00'); if (t > 0 && t < m && (o[k].length || o[k] > 0)) m = t; }
+    for (const o of [n.diario, n.water]) for (const k in (o || {})){ const t = Date.parse(k + 'T00:00:00'); if (t > 0 && t < m && (o[k].length || o[k] > 0)) m = t; }
     const f = ((n.fast || {}).history || [])[0]; return f && f.start > 0 ? Math.min(m, f.start) : m; };
   window.PF_valoracionToca = (ses, ahora = Date.now()) => {
     if (!ses || !S || !S.sessions || !valLibre(ahora)) return false;
