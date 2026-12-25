@@ -1070,12 +1070,14 @@
            goalH: (FAST_PLANS[f.plan] || {}).h || null}; msgs.push(tx('Ayuno empezado desde el widget', 'Fast started from the widget')); } }
         else if (a.type === 'fastEnd'){ const f = nut().fast, x = f.active; if (x){ const end = Math.max(x.start + 60000, a.at || Date.now()), el = (end - x.start) / 3600000;
           if (typeof window.fastHistAdd === 'function') window.fastHistAdd({start: x.start, end, goalH: x.goalH, ok: !x.goalH || el >= x.goalH}); else if (el >= 1){ f.history.push({start: x.start, end, goalH: x.goalH, ok: !x.goalH || el >= x.goalH}); f.history = f.history.slice(-1100); } f.active = null; /* 1.15: antes recortaba el historial a 400 y guardaba ayunos de 1 minuto */ msgs.push(tx('Ayuno terminado desde el widget', 'Fast ended from the widget')); } }
+        // 25 dic (Eddy): «empieza mi ayuno» por Siri cuando PandarIA tiene que avisar antes: la pregunta sale en la app en cuanto se abre (como con el reloj)
+        else if (a.type === 'fastAsk'){ const f = nut().fast; if (!f.active && f.screened) S.watchAyuno = {t: Math.min(Date.now(), a.at || Date.now())}; }
         else if (a.type === 'comida'){ vozComida(String(a.m || ''), a.it, a.at); }   // 2.0 · «añade mi desayuno», por voz
         else if (a.type === 'chk'){ const day = a.day || dayKey(); if (!S.checkinDia || S.checkinDia.day !== day) S.checkinDia = {day, sleep: null, energy: null, sore: null};
           if (['sleep', 'energy', 'sore'].includes(a.k)) S.checkinDia[a.k] = +a.v; }
       }catch(e){} });
       if (ml > 0) msgs.unshift(tx(`+${ml} ml desde el widget`, `+${ml} ml from the widget`,{pt:`+${ml} ml pelo widget`}));
-      if (acts.length){ save(); render.keep = true; render(); if (msgs.length) toast(msgs.join(' · ')); }
+      if (acts.length){ save(); render.keep = true; render(); if (msgs.length) toast(msgs.join(' · ')); if (S.watchAyuno && window.PF_ayunoPendiente) window.PF_ayunoPendiente(); }
   }
   window.pfWidgetData = widgetData; window.pfWidgetApply = widgetApply;
 

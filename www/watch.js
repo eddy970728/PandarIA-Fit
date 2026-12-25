@@ -153,6 +153,7 @@
     delete S.watchAyuno; save();
     fastRiesgoAntes(() => { const f = nut().fast; if (f.active) return; delete f.deshacer; f.active = {start: ayunoInicioLibre(p.t), goalH: (FAST_PLANS[f.plan] || {}).h || null}; save(); render.keep = true; render(); });
   }
+  window.PF_ayunoPendiente = ayunoPendiente;
   function ayunoEmpezarReloj(o){
     if (yaHecho(o.id)) return; const f = nut().fast;
     if (!f.screened || f.blocked){ rechazar(o.id, T('Configura el ayuno en el iPhone para poder empezarlo desde el reloj', 'Set up fasting on your iPhone to start it from your watch', 'Configure o jejum no iPhone para começar pelo relógio')); return; }
@@ -629,7 +630,7 @@
     { const cl = closeLayer; if (typeof cl === 'function') closeLayer = function(){ const r = cl.apply(this, arguments); pedir(); return r; }; }
     { const ol = openLayer; if (typeof ol === 'function') openLayer = function(){ const r = ol.apply(this, arguments); pedir(); return r; }; }
     setInterval(pedir, 30000);   // el resumen del día (agua, ayuno, puntos) aunque no cambie nada más
-    document.addEventListener('visibilitychange', () => { ultC = ''; pedir(); if (!document.hidden) pendientesNativas(); });
+    document.addEventListener('visibilitychange', () => { ultC = ''; pedir(); if (!document.hidden) pendientesNativas();  if (!document.hidden && S.watchAyuno) setTimeout(ayunoPendiente, 400); });
     pendientesNativas(); [15000, 60000].forEach(ms => setTimeout(pendientesNativas, ms)); setInterval(() => { if (S.watchAyuno) ayunoPendiente(); }, 5000);
   }
   const listo = () => typeof S !== 'undefined' && S && S.settings && typeof SCREENS === 'object';

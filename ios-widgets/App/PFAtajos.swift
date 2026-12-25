@@ -85,7 +85,9 @@ struct PFAtajoAyuno: AppIntent {
         let d = datosVoz(), txt: String
         if d.ayunoActivo { txt = d.t("Ya tienes un ayuno en marcha.", "You already have a fast running.", "Você já tem um jejum em andamento.") + " " + textoAyuno(d) }
         else if d.fast?.canStart != true { txt = d.t("Abre Ayuno en PandarIA antes de empezar.", "Open Fasting in PandarIA before you start.", "Abra Jejum no PandarIA antes de começar.") }
-        else if d.voz?.riesgo == true { txt = d.t("PandarIA quiere comentarte algo antes de ayunar. Empieza el ayuno desde la app.", "PandarIA wants to tell you something before you fast. Start it from the app.", "O PandarIA quer te dizer algo antes do jejum. Comece pelo app.") }
+        else if d.voz?.riesgo == true {   // 25 dic (Eddy): Siri lo decía y al abrir la app no salía nada. Ahora queda anotado y la app lo pregunta al abrirse
+            PFDatos.anotar(["type": "fastAsk"]); await avisarApp()
+            txt = d.t("PandarIA quiere comentarte algo antes de ayunar. Abre la app y te lo cuenta.", "PandarIA wants to tell you something before you fast. Open the app and it will tell you.", "O PandarIA quer te dizer algo antes do jejum. Abra o app e ele te conta.") }
         else { PFDatos.empezarAyuno(); await avisarApp(); txt = d.t("Ayuno empezado.", "Fast started.", "Jejum iniciado.") }
         return .result(dialog: IntentDialog(stringLiteral: txt))
     }

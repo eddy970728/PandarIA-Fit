@@ -39,7 +39,7 @@ const ENK = new Set(html.split('\n').map(l => { const i = l.indexOf('|'); return
 const ENTIP = new Set(JSON.parse(w.eval(`JSON.stringify(EN_TIP.split('\\n').map(l=>l.slice(0,l.indexOf('|'))))`)));
 const PTK = new Set(JSON.parse(w.eval('JSON.stringify(ptDatos().map(x=>x[0]))')));
 for (const e of D.ex){
-  const src = JSON.parse(w.eval(`(()=>{ const ex=getEx('${e.id}'), P=exTecnica(ex); return JSON.stringify([P.n,...P.steps,...P.err].filter(Boolean)); })()`));
+  const src = JSON.parse(w.eval(`(()=>{ const ex=getEx('${e.id}'), P=exTecnica(ex); return JSON.stringify([P.n,...(typeof PASOS_EX!=='undefined'&&PASOS_EX[ex.id]?[]:P.steps),...P.err].filter(Boolean)); })()`));
   if (e.tip && !ENTIP.has(e.id)) mal('en: consejo sin traducción', e.id);
   if (e.tip && !PTK.has(e.tip)) mal('pt: consejo sin traducción', `${e.id}: «${e.tip.slice(0, 70)}»`);
   for (const x of src){
