@@ -1,0 +1,55 @@
+name: Bloque B en el emulador de Android
+
+# 2.0 (24 dic) · Lo que un emulador puede probar del encargo de Eddy: letra al 200 %, girar y plegar en mitad de un entreno, matar la app justo al
+# guardar, sin internet y 60.000 toques al azar por versión de Android. No firma ni sube nada. Se lanza cambiando tests/lanzar/emulador-b.json en v2.0.
+on:
+  push:
+    branches: [v2.0]
+    paths: ['tests/lanzar/emulador-b.json']
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34, 36]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { distribution: temurin, java-version: 21 }
+      - name: Compilar la APK de depuración
+        run: |
+          set +e; mkdir -p out
+          ( npm install && node scripts/parche-compras.mjs && node scripts/parche-health.mjs \
+            && sed -i 's#</body>#<script src="native.js"></script><script src="premium.js"></script></body>#' www/index.html \
+            && npx cap add android && npx @capacitor/assets generate --android --iconBackgroundColor '#12151a' --iconBackgroundColorDark '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a' \
+            && npx cap sync android && node scripts/android-extra.mjs \
+            && cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q ) > out/emu-compilar.log 2>&1
+          echo "exit $?" >> out/emu-compilar.log; tail -n 30 out/emu-compilar.log
+          ls -la android/app/build/outputs/apk/debug/ || true
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: npm install --no-save --ignore-scripts playwright@1.49.1
+      - name: Emulador
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2 (fijada: nadie puede cambiarla por detrás)
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            SEMILLA=${{ matrix.api }} PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 6600 node tests/auditoria/emulador-b.mjs out/b > out/b.log 2>&1; echo "exit $?" >> out/b.log; cat out/b.log
+      - name: Imágenes
+        if: always()
+        run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1; for f in out/b/letra2.0-*.png out/b/tam-*.png; do [ -f "$f" ] || continue; convert "$f" -resize 360x "$f.jpg"; base64 -w 30000 "$f.jpg" | awk -v n=$(basename "$f").jpg '{print "@@IMG " n " " NR " " $0}'; done
