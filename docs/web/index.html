@@ -2290,7 +2290,9 @@ function suggestSet0(routine, item, idx){
   }
   if (!hist.length){ if (ex.mode==='p' && !res.kg) res.kg=estimateKg(item.exId, range[0]); res.why= res.kg?(iaOK('pesoInicial')?'Peso inicial estimado por PandarIA':pesoRefTxt()):''; return res; }
   const last=hist[0];
-  const ref=last.sets[Math.min(wIdx<0?0:wIdx,last.sets.length-1)];
+  let ref=last.sets[Math.min(wIdx<0?0:wIdx,last.sets.length-1)];
+  // 2.0 (25 dic): si esa serie quedó sin peso anotado y otras del mismo día sí lo tienen, vale el de la serie más cercana (antes salía vacía, o el mínimo tras una pausa)
+  if (ex.mode==='p' && ref && !(+ref.kg>0)){ const ri=last.sets.indexOf(ref); let mej=null; last.sets.forEach((x,i)=>{ if (+x.kg>0 && x.t!=='c' && !x.m && (!mej||Math.abs(i-ri)<Math.abs(mej.i-ri))) mej={x,i}; }); if (mej) ref=Object.assign({},ref,{kg:mej.x.kg}); }
   if (!routine || !routine.pandaria){
     // auditoría 3: el −25 % con dolor rojo es seguridad, también en rutinas sin PandarIA (el aviso lo promete)
     if (ex.mode==='p' && +ref.kg>0 && dolorRojo(item.exId)) return {kg:roundTo(+ref.kg*kb('dolor.semaforo').baja,incFor(ex)), reps:ref.reps, time:ref.time, why:tx('Te dolía: −25 % de carga','It hurt: −25 % load',{pt:'Doía: −25 % de carga'})};
@@ -2347,7 +2349,7 @@ function suggestSet0(routine, item, idx){
       const nuevo=roundTo(Math.min(e1/(1+(reps+KR.rirObj)/kb('fuerza.e1rm').div), (+ref.kg||0)*(1+KR.maxSube)), incFor(ex));
       if (nuevo>kg){ kg=nuevo; res.why='Te sobraron muchas repeticiones: sube el peso'; } }
     const base0=kg; // peso que tocaría sin ajustes de pausa, cansancio ni descarga (para el tope)
-    const KP=kb('regreso.pausa'), PD=(+(S.profile||{}).age||0)>=KP.edadMayor?KP.diasMayor:KP.dias; if (days>=PD[0]){ const f=days>=PD[2]?KP.f[2]:days>=PD[1]?KP.f[1]:KP.f[0]; kg=roundTo(kg*f,incFor(ex)); if (+ref.kg>0 && kg>+ref.kg) kg=+ref.kg; /* auditoría 3: con pesos muy ligeros el redondeo no puede subir tras una pausa */ res.why=`Volviste tras ${Math.round(days)} días: ajustamos el peso`; }
+    const KP=kb('regreso.pausa'), PD=(+(S.profile||{}).age||0)>=KP.edadMayor?KP.diasMayor:KP.dias; if (days>=PD[0]){ const f=days>=PD[2]?KP.f[2]:days>=PD[1]?KP.f[1]:KP.f[0]; if (kg>0) kg=roundTo(kg*f,incFor(ex)); if (+ref.kg>0 && kg>+ref.kg) kg=+ref.kg; /* auditoría 3: con pesos muy ligeros el redondeo no puede subir tras una pausa */ res.why=`Volviste tras ${Math.round(days)} días: ajustamos el peso`; }
     const AJ=wkAjuste(routine);
     if (AJ && !deloadActive() && ph!=='descarga'){ kg=roundTo(kg*AJ.f,incFor(ex)); res.why=AJ.why; }
     // auditoría 4: con dolor rojo, −25 % sobre el peso de la última vez (sin progresar), redondeando hacia abajo: con mancuernas

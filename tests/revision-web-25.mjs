@@ -18,6 +18,9 @@ const AY = `S.sessions=[1,3,5,8,10,12,15].map(d=>({id:'s'+d,start:new Date(Date.
 base('es', AY); ok('a quien puede ayunar sí le sale la hora', !!ev('ayunoEntreno()'));
 for (const [q, x] of [['embarazo', `S.profile.salud=Object.assign(S.profile.salud||{},{emb:true}); S.profile.emb={t:'emb',sem:20}; S.profile.preg=true;`], ['menor', 'S.profile.age=16;'], ['peso muy bajo', 'S.profile.weight=45;'], ['bloqueado', 'nut().fast.blocked=true;'], ['TCA', `S.profile.salud=Object.assign(S.profile.salud||{},{tca:true});`]]) { base('es', AY + x); const v = ev('ayunoVetado()'); if (!v) { ok('la prueba sabe marcar: ' + q, q === 'embarazo' || q === 'TCA', v); continue; }
   ok(`${q}: sin consejo de ayuno`, !ev('ayunoEntreno()')); }
+// una serie sin peso anotado toma el de la más cercana, también tras una pausa; sin ningún peso, no inventa uno
+base('es'); for (const [d, esp] of [[3, 40], [40, 35], [80, 32.5]]) for (const P of [[0, 40, 40], [null, 40, 40], [40, 0, 40], [0, 0, 0]]) { const r = J(`(()=>{ const R=newRoutine({name:'L',pandaria:true,items:[buildItem('press_banca','musculo',3)]}); S.routines=[R]; const IT=R.items[0]; S.sessions=[{id:'s',start:Date.now()-${d}*DAY-36e5,end:Date.now()-${d}*DAY,intensity:6,routineId:R.id,items:[{exId:'press_banca',sets:${JSON.stringify(P)}.map(k=>({t:'n',kg:k,reps:8,done:true}))}]}]; return IT.sets.map((x,i)=>suggestSet(R,IT,i).kg||0); })()`);
+  ok(`pausa de ${d} días, pesos ${JSON.stringify(P)}`, r.every(k => k === (P.some(x => x) ? esp : 0)), JSON.stringify(r)); }
 // textos y unidades
 const QUE = { es: ['Última: ayer', 'Pendiente', '1 alimento)', 'Básicos de despensa', 'primer entreno'], en: ['Last: yesterday', 'Not done yet', '1 item)', 'Pantry staples', 'first workout'], pt: ['Última: ontem', 'Pendente', '1 alimento)', 'Básicos da despensa', 'primeiro treino'] };
 for (const l of ['es', 'en', 'pt']) { const [ult, pen, uno, bas, pri] = QUE[l]; base(l);
