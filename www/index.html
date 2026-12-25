@@ -1959,6 +1959,10 @@ function suggestSet(routine, item, idx){
   // partes de un método especial: mismo peso que la serie principal (−20 % en cada bajada)
   if (set.m==='drop'||set.m==='mini'||set.m==='cl'){
     let k=idx-1; while (k>=0 && ['drop','mini','cl'].includes(item.sets[k].m)) k--;
+    // 1.15.4 (el mismo arreglo de la 2.0): si en el editor se borró la serie principal, manda lo que levantaste la última vez (y la regla de «Volver tras una pausa»), no el peso escrito en la rutina
+    if (k<0 && ex.mode==='p'){ const h0=hist0[0], L=h0?h0.sets.filter(x=>x&&x.t!=='c'&&+x.kg>0):[], r=L.length?(L.includes(h0.sets[idx])?h0.sets[idx]:L[0]):null;
+      if (r){ const ig=r.m===set.m, f0=set.m==='drop'&&!ig?Math.pow(kb('metodo.descendentes').f,idx+1):1, pz=routine&&routine.pandaria?pausaFac(h0.date):{f:1};
+        return {kg:Math.min(roundTo(+r.kg*f0*pz.f,incFor(ex)),+r.kg), reps:set.reps, time:set.time, why:pz.f<1?`Volviste tras ${Math.round(pz.days)} días: ajustamos el peso`:'Lo de la última vez'}; } }
     const main=k>=0?suggestSet(routine,item,k):{kg:set.kg}, d=idx-k, f=set.m==='drop'?Math.pow(kb('metodo.descendentes').f,d):1;
     return {kg: main.kg?roundTo(main.kg*f,incFor(ex)):set.kg, reps:set.reps, time:set.time, why: set.m==='drop'?`Bajada ${d}: −${Math.round((1-f)*100)} % y sin descanso`:set.m==='cl'?'Segunda mitad de la serie tras la pausa':'Mini serie tras la pausa'};
   }
