@@ -14600,22 +14600,21 @@ function wGuardaMeta(){ const n=nut(); n.waterGoalDia=n.waterGoalDia||{}; n.wate
 /* ===================== 2.0 · Ronda 2 (Eddy, 22 y 25 dic): clima =====================
    Tarjeta en Nutrición › Hoy, debajo de los anillos, y en Agua la meta sube sola los días de mucho calor (Premium). Pronóstico de MET Norway (CC BY 4.0) para
    la CIUDAD que se elige de la lista de la app (GeoNames, CC BY 4.0): nunca se pide ni se envía la posición de la persona.
+   Se pide a nuestro servidor del clima (Cloudflare, código en el repositorio privado, servidor/cloudflare/clima): solo recibe la ciudad y no guarda nada.
    S.settings.clima={c:país,n:ciudad,la,lo,auto,no}. El pronóstico se guarda aparte, solo en el teléfono (localStorage), y vale sin internet. */
-const CLIMA_URL='https://api.met.no/weatherapi/locationforecast/2.0/compact', CLIMA_K='pandaria-fit-clima';
+const CLIMA_URL='https://pandaria-clima.lunadoggybrustudios.workers.dev/v1', CLIMA_K='pandaria-fit-clima';
 let CLIMA=null, CLIMA_P=null, CLIMA_ERR=0, CIUD=null, CIUD_P=null;
 function climaS(){ let c=S.settings.clima; if (!c||typeof c!=='object'||Array.isArray(c)) c=S.settings.clima={}; if (c.n!=null&&!(typeof c.n==='string'&&isFinite(c.la)&&isFinite(c.lo)&&Math.abs(c.la)<=90&&Math.abs(c.lo)<=180)){ delete c.n; delete c.la; delete c.lo; } return c; }
 const climaId=c=>c.la+','+c.lo;
 function climaLeer(){ if (CLIMA) return CLIMA; try{ const x=JSON.parse(localStorage.getItem(CLIMA_K)||'null'); if (x&&Array.isArray(x.h)&&x.h.length&&x.h.every(h=>Array.isArray(h)&&h[0]>0&&isFinite(h[1]))) CLIMA=x; }catch(e){} return CLIMA; }
-// respuesta de MET → [hora, °C, símbolo, lluvia mm, viento m/s, humedad %]
-function climaRecorta(d){ const T=d&&d.properties&&d.properties.timeseries; if (!Array.isArray(T)) return null;
-  return T.map(x=>{ const D=x.data||{}, a=((D.instant||{}).details)||{}, n=D.next_1_hours||D.next_6_hours||D.next_12_hours||{}, t=Date.parse(x.time); return [t,a.air_temperature,(n.summary||{}).symbol_code||'',((n.details||{}).precipitation_amount)||0,a.wind_speed||0,Math.round(a.relative_humidity||0)]; }).filter(h=>h[0]>0&&typeof h[1]==='number'&&isFinite(h[1])).slice(0,120); }
+// el servidor manda cada hora ya recortada: [hora, °C, símbolo, lluvia mm, viento m/s, humedad %]
+const climaRecorta=d=>d&&Array.isArray(d.h)?d.h.filter(h=>Array.isArray(h)&&h[0]>0&&typeof h[1]==='number'&&isFinite(h[1])).map(h=>[+h[0],+h[1],String(h[2]||''),+h[3]||0,+h[4]||0,Math.round(+h[5]||0)]).slice(0,120):null;
 function climaPedir(){
   const c=climaS(); if (!c.n||CLIMA_P||(typeof navigator!=='undefined'&&navigator.onLine===false)) return null; const X=climaLeer(), id=climaId(c), hoy=Date.now();
   if (X&&X.id===id&&hoy<(X.exp||0)) return null; if (CLIMA_ERR&&hoy-CLIMA_ERR<10*60e3) return null; // no se repite antes de lo que pide el servicio
   const H=capPlugin('CapacitorHttp'), url=`${CLIMA_URL}?lat=${c.la}&lon=${c.lo}`; if (!H) return null;
-  const cab={'User-Agent':`PandarIAFit/${APP_VERSION} (lunadoggybrustudios@gmail.com)`}; if (X&&X.id===id&&X.lm) cab['If-Modified-Since']=X.lm;
-  return CLIMA_P=Promise.resolve().then(()=>H.get({url,headers:cab,connectTimeout:12000,readTimeout:12000})).then(r=>{ const hd={}; Object.entries(r.headers||{}).forEach(([k,v])=>hd[k.toLowerCase()]=String(v)); const exp=Math.max(Date.now()+60*60e3,Date.parse(hd.expires||'')||0);
-      if (r.status===304&&X){ X.exp=exp; } else { if (r.status!==200) throw new Error('clima '+r.status); let d=r.data; if (typeof d==='string') d=JSON.parse(d); const h=climaRecorta(d); if (!h||!h.length) throw new Error('clima vacío'); CLIMA={id,h,t:Date.now(),exp,lm:hd['last-modified']||''}; }
+  return CLIMA_P=Promise.resolve().then(()=>H.get({url,headers:{Accept:'application/json'},connectTimeout:12000,readTimeout:12000})).then(r=>{ const hd={}; Object.entries(r.headers||{}).forEach(([k,v])=>hd[k.toLowerCase()]=String(v)); const exp=Date.now()+Math.min(12,Math.max(3,(+(/max-age=(\d+)/.exec(hd['cache-control']||'')||[])[1]||0)/3600))*36e5; // entre 3 y 12 horas
+      { if (r.status!==200) throw new Error('clima '+r.status); let d=r.data; if (typeof d==='string') d=JSON.parse(d); const h=climaRecorta(d); if (!h||!h.length) throw new Error('clima vacío'); CLIMA={id,h,t:Date.now(),exp}; }
       CLIMA_ERR=0; try{ localStorage.setItem(CLIMA_K,JSON.stringify(CLIMA)); }catch(e){} climaCalor(); if (TAB==='nutricion'&&!LAYERS.length&&!MODALS.length){ render.keep=true; render(); } else refreshTopSafe(); })
     .catch(e=>{ CLIMA_ERR=Date.now(); }).finally(()=>{ CLIMA_P=null; const c2=climaS(); if (c2.n&&climaId(c2)!==id){ CLIMA_ERR=0; climaPedir(); } }); // si cambió de ciudad mientras llegaba, se pide la nueva
 }
