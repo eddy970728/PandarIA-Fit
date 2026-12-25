@@ -480,3 +480,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Prueba nueva `tests/widgets-texto-25.mjs` (enganchada en `pruebas.mjs`): textos de pfWidgetData, pfWatchData y pfLiveData en es/en/pt con perfil normal, embarazo, menor e IMC bajo: sin «…», sin emojis y `fast.canStart` falso (sin ayuno en curso) para quien no debe ayunar. SIN HALLAZGOS. (Un primer fallo fue falso positivo mío: miraba las fases fijas del ayuno en vez de `canStart`; corregido en la prueba.)
 - Nota de entorno: el clon volvió a quedar atascado en un rebase; lo abandoné y lo alineé con origin/v2.0.
 - Siguiente ronda: vuelta a empezar, Mi PandarIA y misiones.
+
+## Ronda 67 · 25 dic 2026 · Mi PandarIA y misiones, textos sin traducir
+- Cola de GitHub: la tanda de auditoria.yml 51756806883 (lanzada a las 08:39) sigue en cola; no se lanza otra ni se revisa informe. El «Bloque B en el emulador» en curso lo lanzó la sesión principal: no se toca. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde en Android e iPhone con reloj: mipandaria-20, mipandaria-calculo-24, mipandaria-datos-23, mipandaria-memo-24, mipandaria-misiones-24, misiones-iguales-24 (el reloj solo existe en iPhone; en Android falla por `PF_watchDebug`, es lo esperado), idiomas-recorrido.
+- idiomas-auditoria en es→en y es→pt, Android e iPhone: lo marcado «en pantalla» son falsos positivos conocidos (citas científicas en inglés, la palabra «mate», la marca WhatsApp, el panel de diagnóstico). «Más opciones» sin traducir en inglés solo aparece fuera de pantalla (sitio vacío) y el texto sí tiene traducción en la app: sin efecto visible. SIN HALLAZGOS.
+- Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo y enlazado.
+- Siguiente ronda: Rutinas, editor y entreno en curso.
