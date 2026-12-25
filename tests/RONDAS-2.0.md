@@ -33,6 +33,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL 1 (arreglado): «Añadir con otra hora» (`wAdd`) borraba el detalle de agua de hace más de 60 días; el reto Botella (250 días con meta) cuenta días con ese detalle, así que su progreso bajaba (reproducido: 70 → 60 días). Ahora el detalle se queda un año (lo recorta `compactarDatos`, ya existente).
 - ERROR REAL 2 (arreglado): una copia con el agua del día escrita como texto («250») o un registro nulo en `waterLog` daba NaN o texto pegado («2500») en Agua. `sanearDatos` ahora convierte a número y quita registros vacíos.
 - Falsos positivos: 2 casos de la prueba (un registro con la hora de hace 2 días sí es «vivo» y cuenta para el legendario).
+- Cola de GitHub: no había tanda en curso y la última ya estaba revisada → lanzada la siguiente (bloque 66, semilla 65, 730 días).
 - Siguiente ronda: Ayuno.
 
 ## Ronda 5 · 20 dic 10:10 UTC · Ayuno (+ revisión de la tanda del bloque 18, semilla 49, 365 días)
@@ -170,6 +171,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL (arreglado, uso normal; también en la 1.15): entre las 00:00 y la 01:00, «Añadir con otra hora» proponía las 23:xx y decía «La hora no puede ser futura».
 - Pruebas en `agua-20` (104 × 3); `pruebas.mjs` completo correcto (tarda unos 45 min en esta máquina).
 - Sin subir aún (última subida 15:42 UTC; siguiente a partir de las 21:42). Tanda 50777224607 aún en curso.
+- Cola de GitHub: no había tanda en curso y la última ya estaba revisada → lanzada la siguiente (bloque 66, semilla 65, 730 días).
 - Siguiente ronda: Ayuno.
 
 ## Ronda 22 · 21 dic 19:50 UTC · Revisión de la tanda 50777224607 (bloque 24, semilla 51, 1095 días)
@@ -177,6 +179,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Falsos positivos (arreglada la prueba): «atrás no cerró» del emulador y «fuera» en horizontal eran la ventana Temporada 1 encima (capturas y emulador ya marcan `t1Visto`).
 - Simulador de iPhone: llevaba varias tandas sin probar nada («la app se cerró sola» = no enlazaba, por lo que parece ML Kit sin versión arm64 de simulador); ahora compila sin el escáner y deja el error del enlazador en el registro. Comprobar en la próxima tanda.
 - Sin cambios: 18 «navigation» de jsdom, rutinas eliminadas con aviso, «0 workout» (puntos por apartado), «contacto» de usuario-vacio (abre la capa sin datos), un usuario al 60 % de espacio tras 2 años.
+- Cola de GitHub: no había tanda en curso y la última ya estaba revisada → lanzada la siguiente (bloque 66, semilla 65, 730 días).
 - Siguiente ronda: Ayuno.
 
 ## Ronda 23 · 21 dic 20:15 UTC (17:15 Montevideo) · Ayuno
@@ -236,6 +239,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Pasa `agua-20` (312 comprobaciones en 3 plataformas).
 - ERROR REAL (arreglado, solo con copia dañada o editada a mano; 2.0 nada más): un `nutri.waterLog` o `nutri.water` que no son un objeto (texto, número o lista) rompía con TypeError (`forEach is not a function`) el recuento de mascotas / Bao el Pionero, Ajustes y al sumar agua (Android e iPhone). Ahora `sanearDatos` descarta ese dato si no es un objeto.
 - Test nuevo: `tests/agua-datos-23.mjs` (23 casos × gratis/Premium × es/en/pt × 6 pantallas, incluida la ventanita de mascotas; 14 fallos por plataforma sin el arreglo, 0 con él; enganchado en `pruebas.mjs`).
+- Cola de GitHub: no había tanda en curso y la última ya estaba revisada → lanzada la siguiente (bloque 66, semilla 65, 730 días).
 - Siguiente ronda: Ayuno.
 
 ## Ronda 31 · 22 dic 12:10 UTC (09:10 Montevideo) · Ayuno
@@ -281,6 +285,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 ## Ronda 38 · 23 dic 02:10 UTC (23:10 Montevideo del 22) · Agua y mascotas
 - Cola de GitHub: dos tandas de auditoría (51216123600 y 51216127873, lanzadas por otra sesión) siguen «queued»; no se lanza otra. TestFlight 123 falló en la máquina Mac (lo lleva la sesión principal con la rama diag-mac); Android 2.0.300 compiló bien.
 - Prueba nueva `tests/agua-24.mjs` (1068 comprobaciones por plataforma): Agua con 60 días de datos en es/en/pt × ml/oz × gratis/Premium × perfil normal, corazón, riñón, embarazo y lactancia: pantalla, Estadísticas (media 7 días y días de meta del calendario = cálculo aparte, rachas), ventanas de otra hora, recipientes y mascotas (bloqueadas según Premium), un vaso, deshacer, día de calor, y Nutrición y Mi PandarIA después. SIN ERRORES REALES. Falsos positivos de mi propia prueba corregidos en la prueba: «Azul: meta cumprida» (portugués) coincidía con mi expresión del español, y «botella del gimnasio…» (ejemplo del texto de recipientes) y «Preparando las recetas…» (aviso de carga) no son textos cortados.
+- Cola de GitHub: no había tanda en curso y la última ya estaba revisada → lanzada la siguiente (bloque 66, semilla 65, 730 días).
 - Siguiente ronda: Ayuno.
 
 ## Ronda 39 · 23 dic 04:30 UTC (01:30 Montevideo) · Ayuno como flujo de uso
@@ -337,6 +342,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Los 6 «jsdom: Not implemented: navigation» (pfMail, cbm, dismiss) son el mailto/enlace que jsdom no navega: ruido de la prueba, no de la app.
 - Prueba nueva `tests/agua-flujo-24.mjs` (305 comprobaciones por plataforma, es/en/pt × gratis/Premium × navegador, Android e iPhone+Glass+reloj; enganchada en `pruebas.mjs`): anotar agua, deshacer (sin bajar de 0), meta cumplida (un solo aviso), Otra bebida, mascotas (2 gratis, 10 Premium, 9 por reto, Pioneer solo con fundador), ventanitas sin apilar, elegir y conservar; agua anotada = suma del registro, sin NaN, sin «…», sin español en inglés.
 - SIN ERRORES REALES. Datos desordenados de agua (texto, negativos, 1e12, null, NaN, claves basura, mascota inexistente, `pio` nulo) pasados por `sanearDatos`: Agua, Mi PandarIA, Historial, Nutrición y Rutinas y la ventana de mascotas sin excepciones ni NaN en es/en/pt gratis y Premium. Falso positivo de mi prueba (corregido): la cuadrícula de mascotas tiene 3 `.mascgrid` (uno por grupo).
+- Cola de GitHub: no había tanda en curso y la última ya estaba revisada → lanzada la siguiente (bloque 66, semilla 65, 730 días).
 - Siguiente ronda: Ayuno.
 - Lanzada la tanda bloque 39, semilla 56, 730 días (23 dic, tras la ronda 46).
 
@@ -394,6 +400,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Informe bloque 45 (303 personas, 3 años, commit f0fd9fc): `correcciones-t3` («2 mal») y `nutricion-casos` («1 con cifras distintas») eran FALSOS POSITIVOS ya corregidos en 65171cd (posterior a ese commit); con el código actual dan 31 bien · 0 mal y 66 casos · 0 distintas. `correcciones-b3` (#35 singular con 1) es de la batería 3. «errores 10» = jsdom «Not implemented: navigation»; «datos 20» = entrenos de rutinas eliminadas con aviso. El «nuevo» (`claro`, readFile/NativePurchases) ya estaba aceptado.
 - Lanzada la tanda bloque 48, semilla 59, 730 días (run 51562621125). No se sube nada a las tiendas desde aquí (sin arreglos nuevos).
 - Agua y mascotas: prueba nueva `tests/agua-azar-24.mjs` (1806 comprobaciones por plataforma; 300 operaciones mezcladas: anotar, otra bebida del diario, deshacer, borrar la bebida, cambiar de mascota, Premium sí/no, es/en/pt, ml/oz): waterToday = anotada + diario, el registro nunca suma más que la anotada, las capas de la mascota suman lo mismo (±15 ml) y la mascota activa siempre es utilizable. SIN HALLAZGOS.
+- Cola de GitHub: no había tanda en curso y la última ya estaba revisada → lanzada la siguiente (bloque 66, semilla 65, 730 días).
 - Siguiente ronda: Ayuno.
 
 ## Ronda 55 · 24 dic 2026 · Ayuno al azar
@@ -447,6 +454,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Cola de GitHub: lanzada la tanda bloque 57, semilla 62, 730 días (run 51707042014). Android e iPhone de v2.0 de la sesión principal en curso; no se tocan.
 - Agua y mascotas en es/en/pt con kg y lb: cantidades de 1 oz, 8 oz, 12 oz, 16 oz, 0,5 ml y decimales, borrar con deshacer, y valores basura llamando directo a `A.water`: totales cuadran, sin NaN ni errores. Los recipientes solo se guardan entre 20 y 3000 ml (`A.wVasos`), así que los valores basura no se pueden alcanzar desde la pantalla. SIN HALLAZGOS.
 - Nota de entorno: el clon volvía a estar atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. Para correr pruebas hace falta `jsdom@26.1.0` (lo instalé fuera del repo y enlacé `node_modules`, ignorado).
+- Cola de GitHub: no había tanda en curso y la última ya estaba revisada → lanzada la siguiente (bloque 66, semilla 65, 730 días).
 - Siguiente ronda: Ayuno.
 
 ## Ronda 63 · 25 dic 2026 · Ayuno: quién no debe ayunar
@@ -512,4 +520,5 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Repasadas en verde (navegador, Android e iPhone con reloj): agua-20 (324), agua-24 (3204), agua-azar-24 (5418), agua-celebra-24 (21), agua-datos-23 (3312), agua-flujo-24 (915), widgets-mascota-24 (223/217).
 - Prueba nueva `tests/agua-borrar-25.mjs` (489 por plataforma, enganchada en `pruebas.mjs`): anotar, añadir con otra hora, borrar un vaso y deshacer, al azar en es/en/pt: el total del día es siempre la suma del registro, sin NaN. SIN HALLAZGOS. Falso positivo mío (corregido): `textContent` del body incluye los scripts y la palabra «undefined».
 - Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo.
+- Cola de GitHub: no había tanda en curso y la última ya estaba revisada → lanzada la siguiente (bloque 66, semilla 65, 730 días).
 - Siguiente ronda: Ayuno.
