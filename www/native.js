@@ -111,16 +111,22 @@
   // 23 dic (auditoría de combos): al recargar, el WebView avisa «pagehide» y la app, abierta vacía con la bienvenida, guardaba su
   // estado vacío encima de lo recuperado (tras la recarga abría vacía y ya no recuperaba nada). Con PF_RECARGANDO la app no
   // guarda nada (ni localStorage ni archivos) hasta que la recarga termina; se marca ANTES de escribir lo recuperado.
-  function recuperado(txt){
+  function recuperado(txt, nk, nv){
     window.PF_RECARGANDO = true;
     try{ localStorage.setItem(KEY, txt); }catch(e){ window.PF_RECARGANDO = false; throw e; }   // si no cabe, se prueba la copia siguiente y la app guarda como siempre
-    try{ sessionStorage.setItem('pf-restored', '1'); }catch(e){}
+    if (nk) try{ localStorage.setItem(nk, nv); }catch(e){}
+    else try{ sessionStorage.setItem('pf-restored', '1'); }catch(e){}   // (lo último que faltaba se pone sin avisar: no se perdió nada)
     location.reload(); return true;
   }
   async function restoreIfNeeded(){
     // 1.13 (auditoría): también si los datos están dañados (no se pueden leer), no solo si faltan; el texto dañado queda en «-rescate»
     let danado = false; const cur = localStorage.getItem(KEY);
-    if (cur){ try{ JSON.parse(cur); return false; }catch(e){ danado = true; try{ if (!localStorage.getItem(KEY + '-rescate')){ localStorage.setItem(KEY + '-rescate', cur); localStorage.setItem(KEY + '-rescate-fecha', String(Date.now())); } }catch(_){} } }
+    if (cur){ try{ JSON.parse(cur);
+        // 2.0 (25 dic): el sistema cerró la app justo al salir y localStorage perdió su última escritura, pero los archivos sí la tienen
+        if (typeof window.PF_almMasNuevo === 'function'){ const r = await Promise.race([window.PF_almMasNuevo(), new Promise(z => setTimeout(() => z(null), 2000))]);
+          let ya = null; try{ ya = sessionStorage.getItem('pf-nuevo'); }catch(e){}   // (una sola vez por versión del guardado: nunca se queda recargando)
+          if (r && r.raw && ya !== r.v){ JSON.parse(r.raw); sessionStorage.setItem('pf-nuevo', r.v); return recuperado(r.raw, r.n, r.v); } }
+        return false; }catch(e){ if (window.PF_RECARGANDO) window.PF_RECARGANDO = false; try{ JSON.parse(cur); return false; }catch(_){} danado = true; try{ if (!localStorage.getItem(KEY + '-rescate')){ localStorage.setItem(KEY + '-rescate', cur); localStorage.setItem(KEY + '-rescate-fecha', String(Date.now())); } }catch(_){} } }
     if (danado) window.PF_DANADO = true;
     // 2.0 · Batería 5: primero los archivos del guardado nuevo (comprobados con sus sumas); si no hay o no cuadran, la copia interna
     try{ if (typeof window.PF_almLeer === 'function'){ const r = await window.PF_almLeer();

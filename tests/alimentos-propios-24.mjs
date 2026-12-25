@@ -44,6 +44,8 @@ for (const L of ['es', 'en', 'pt']) for (const prem of [false, true]) {
   const t = ev(`[...document.querySelectorAll('.toast')].map(e=>e.textContent).join(' | ')`); ok(`${T} aviso con «Deshacer»`, /(Deshacer|Undo|Desfazer)/.test(t), t);
   if (L !== 'es') ok(`${T} aviso sin español`, !/borrado/.test(t), t);
   // el diario con el alimento ya borrado sigue editable (quitar)
+  // (el menú nativo simulado elige al azar: si le tocaba «Quitar», ese aviso nuevo tapaba el de deshacer el alimento; aquí siempre cancela)
+  ev(`if(window.__GLASS&&!window.__mfijo){ window.__mfijo=1; Capacitor.Plugins.PFGlass.actions=async o=>{ window.__GLASS.menus++; return {index:o.buttons.length-1}; }; }`);
   ev(`window.__me=(window.__GLASS&&window.__GLASS.menus)||0`); ev(`A.dEdit(dayItems(dayKey())[0].id)`); await tick(); a.avanzar(300); ok(`${T} editar la entrada de un alimento borrado ofrece quitarla`, /(Quitar|Remove|Remover|Tirar)/i.test(a.texto()) || ev(`((window.__GLASS&&window.__GLASS.menus)||0)>window.__me`), a.texto().slice(0, 100)); ev('while(MODALS.length) MODALS.pop(); renderModals()');
   ev(`document.querySelector('.toast button')?.click()`); a.avanzar(300);
   st = J(`({a:nd().alim.length, f:nd().fav, c:nd().codigos, d:dayItems(dayKey()).length})`);

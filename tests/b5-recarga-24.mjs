@@ -105,6 +105,20 @@ for (const [nombre, prep] of [
   ok('con localStorage sano no se pide recargar, y al salir (pagehide) se guarda lo último', !b.w.__recargas && !b.w.sessionStorage.getItem('pf-restored') && d && d.sessions.length === 46);
   await b.cerrar();
 }
+// 5 · (25 dic) el sistema cerró la app justo al salir: localStorage quedó en lo de antes y los archivos tienen lo último → native.js lo pone y recarga una vez
+for (const falla of [false, true]) {
+  const KN = KEY + '-n', G = fsFalso(new Map(copia)); const b0 = await abrir(G, ls0); await b0.ev('almArrancar()'); await tick(30);
+  const vieja = lsDe(b0);
+  b0.ev(`S.sessions.push({id:'ultimo',start:Date.now()-9e5,end:Date.now(),items:[]}); save(true);`); b0.avanzar(4000); await tick(30); await b0.ev('ALM.cola'); await tick(10); await b0.cerrar();
+  const b = await abrir(G, vieja); for (let i = 0; i < 80 && !b.w.__recargas && !b.w.sessionStorage.getItem('pf-nuevo'); i++) { await tick(4); b.avanzar(20); }
+  ok('cierre justo al salir: pide recargar con lo último', !!b.w.sessionStorage.getItem('pf-nuevo') && b.ev('window.PF_RECARGANDO===true'));
+  b.w.dispatchEvent(new b.w.Event('pagehide')); b.avanzar(300); await tick(20);
+  const ls = lsDe(b), ss = ssDe(b); await b.cerrar(); if (falla) ls[KN] = vieja[KN];   // (como si el número no se hubiera podido escribir)
+  const c = await abrir(G, ls, ss); for (let i = 0; i < 20; i++) { await tick(4); c.avanzar(50); }
+  const r = resumen(c); ok(`… tras recargar está lo último (${r.ses}) y no vuelve a recargar${falla ? ', aunque el número no se guardara' : ''}`, r.ses === 46 && /ultimo/.test(r.ids) && !c.ev('window.PF_RECARGANDO===true'), JSON.stringify(r));
+  ok('… sin avisar de una recuperación', !/Recuperamos tus datos/.test(c.texto()));
+  await c.cerrar();
+}
 console.log(res.join('\n'));
 console.log(mal ? `✗ ${mal} fallos` : '✓ Todo correcto');
 process.exit(mal ? 1 : 0);
