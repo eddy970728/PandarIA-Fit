@@ -93,7 +93,9 @@ struct VistaMiPandaria: View {
                 rangoTxt(18)
                 barraNivel
                 HStack(spacing: 8) {
-                    mini(m.temp ?? d.t("Temporada", "Season", "Temporada"), d.t("quedan \(Int(m.tempDias ?? 0)) días", "\(Int(m.tempDias ?? 0)) days left", "faltam \(Int(m.tempDias ?? 0)) dias"))
+                    // 2.0 · ronda 2: con pasos de hoy, van en el sitio de la temporada
+                    if let p = m.pasos, p.day == PFWidgetDatos.hoyClave(), let t = p.t { mini(d.t("Pasos", "Steps", "Passos"), t) }
+                    else { mini(m.temp ?? d.t("Temporada", "Season", "Temporada"), d.t("quedan \(Int(m.tempDias ?? 0)) días", "\(Int(m.tempDias ?? 0)) days left", "faltam \(Int(m.tempDias ?? 0)) dias")) }
                     mini(d.t("Racha", "Streak", "Sequência"), "\(Int(m.racha ?? 0)) " + d.t("días", "days", "dias"))
                 }
             }

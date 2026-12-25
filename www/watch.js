@@ -197,6 +197,7 @@
     Object.assign(o, {rango: {r: R.r, nivel: R.nivel, txt: R.txt, color: R.color, pct: Math.max(0, Math.min(100, R.pct)), falta: R.falta, sig: R.sigTxt},
       total: C.total, base: d.base || 0, puntos: d.total || 0, max: MP_PTS.max, racha: C.racha || 0, mejor: C.mejor || 0,
       temporada: Tp ? {n: mpTx(Tp.n), dias: Math.max(0, mpEntre(hoy, Tp.b))} : null});
+    if (typeof pasosFuera === 'function'){ const p = pasosFuera(); if (p) o.pasos = p; }   // 2.0 · ronda 2
     // las actividades de hoy: gratis ve la suya (segura) con candado; Premium las 2 a su medida y las empieza en el reloj
     let ex = []; try{ ex = mpExtrasDe(hoy); }catch(e){}
     o.actividades = ex.map(x => { const a = {k: x.k, n: mpTx(x.n), min: x.min, hecha: (d.acts || []).includes(x.k)}; if (prem()) a.fases = mpFases(x); return a; });

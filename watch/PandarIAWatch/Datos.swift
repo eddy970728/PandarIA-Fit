@@ -81,6 +81,9 @@ struct MPIPhone: Codable, Equatable {
     // 1.14 · Premium: liga y entrenos de la semana (complicaciones)
     struct Liga: Codable, Equatable { let pct: Int?; let pts: Int?; let media: Int? }
     struct Semana: Codable, Equatable { let ent: Int; let meta: Int }
+    // 2.0 · ronda 2: pasos de hoy y su objetivo (los manda el iPhone; «day» para no enseñar los de ayer)
+    struct Pasos: Codable, Equatable { let day: String; let n: Int; let meta: Int; let ok: Bool; let t: String }
+    var pasos: Pasos? = nil
     var liga: Liga?
     var semana: Semana?
 }
