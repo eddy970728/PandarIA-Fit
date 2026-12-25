@@ -1,4 +1,4 @@
-What to test in 2.0 (beta) · last build before release
+What to test in 2.0 (beta) · fixes from 25 Dec
 1. Music: open Settings › Music. Yoga music is already in the app; gym and HIIT music downloads. The app asks you only once, and in Settings › Music you choose whether it downloads by itself on Wi-Fi or on mobile data too. Try downloading one, deleting one and training offline.
 2. Your data: open the app after updating and check that everything is there (routines, history, meals, water, fasts, measurements and photos). Settings › your name › Google Drive backup: make a backup.
 3. PandarIA learns (Premium): Settings › your name › What PandarIA learned shows what it knows about you; you can pause or delete it.
@@ -8,4 +8,5 @@ What to test in 2.0 (beta) · last build before release
 7. Apple Watch: workout, water, fasting and complications; what you do on the watch must show on the iPhone and vice versa.
 8. Siri (iPhone and watch): “Hey Siri, add my breakfast in PandarIA”, “how much water have I had in PandarIA”, “how is my week in PandarIA”. The list is in Settings › Siri.
 9. Widgets and Lock Screen: Water with your mascot, Recipe of the day (new), Mi PandarIA with a ring, fasting, streak and live workout.
+10. New in this build: ask Siri to start your fast in PandarIA; if it says it wants to tell you something, open the app and the question should appear. Open the muscle-up, plank or seated forward fold pages: the steps explain that exercise.
 If something fails, take a screenshot and send it with “Send your feedback”.

@@ -1,4 +1,4 @@
-O que testar na 2.0 (beta) · última versão antes de publicar
+O que testar na 2.0 (beta) · correções de 25 dez
 1. Música: abra Ajustes › Música. A de yoga já está no app; a de academia e HIIT é baixada. O app pergunta uma única vez, e em Ajustes › Música você escolhe se ela baixa sozinha no wi-fi ou também com dados. Teste baixar uma, apagar uma e treinar sem internet.
 2. Seus dados: abra o app depois de atualizar e confira se tudo continua (rotinas, histórico, refeições, água, jejuns, medidas e fotos). Ajustes › seu nome › Cópia no Google Drive: faça uma cópia.
 3. O PandarIA aprende (Premium): Ajustes › seu nome › O que o PandarIA aprendeu mostra o que ele sabe de você; você pode pausar ou apagar.
@@ -8,4 +8,5 @@ O que testar na 2.0 (beta) · última versão antes de publicar
 7. Apple Watch: treino, água, jejum e complicações; o que você faz no relógio deve aparecer no iPhone e vice-versa.
 8. Siri (iPhone e relógio): «E aí Siri, adicionar meu café da manhã no PandarIA», «quanta água bebi no PandarIA», «como vai minha semana no PandarIA». A lista está em Ajustes › Siri.
 9. Widgets e Tela Bloqueada: Água com seu mascote, Receita do dia (novo), Mi PandarIA com anel, jejum, sequência e treino ao vivo.
+10. Novo nesta versão: peça à Siri para iniciar seu jejum no PandarIA; se ela disser que quer contar algo, abra o app e a pergunta deve aparecer. Abra as fichas de muscle-up, prancha ou pinça sentada: os passos explicam esse exercício.
 Se algo falhar, tire uma captura e envie com «Enviar sua opinião».
