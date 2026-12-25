@@ -497,3 +497,12 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Nota de entorno: el clon estaba en un rebase atascado; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo y enlazado.
 - Cola de GitHub: no hay tanda en curso y la última ya está revisada → lanzada la siguiente (bloque 63, semilla 64, 365 días). Los «Compilar APK y AAB» los lanza la sesión principal.
 - Siguiente ronda: Nutrición › Hoy, Recetas, Despensa y diario.
+
+## Ronda 69 · 25 dic 2026 · Nutrición › Hoy, Recetas, Despensa y diario
+- Cola de GitHub: la tanda de auditoria.yml 51798064984 (lanzada a las 14:14) sigue en curso; no se lanza otra ni se revisa informe. Los «Compilar APK y AAB» y «TestFlight» en curso los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (navegador, Android e iPhone con reloj): nutricion-24 (396), nutricion-azar-24 (5409), nutricion-datos-20 (417), diario-flujo-24 (438), recetario-20, despensa-paridad (13 casos), despensa-datos-23.
+- Prueba nueva `tests/nutricion-pestanas-25.mjs` (96 comprobaciones por plataforma, enganchada en `pruebas.mjs`): Hoy, Recetas y Despensa en es/en/pt, gratis y Premium, con diario desordenado (id repetido, ayer mezclado): sin NaN, sin «…», sin emojis (el candado de Premium se permite), sin español en en/pt, total de Hoy = suma de entradas. SIN HALLAZGOS.
+- Falsos positivos míos (corregidos en la prueba): el candado 🔒 de Premium es el único emoji permitido; hay que llamar a `applyLang()` tras cambiar el idioma en el navegador; la comida del diario se llama `snack` (no `snacks`).
+- Observación, no se apunta (solo con copia editada a mano): una entrada con una comida que no existe (p. ej. «brunch») sí suma en el total de Hoy (720 kcal) pero no sale en ninguna de las 5 tarjetas de comida (600 kcal). La app siempre guarda `desayuno/almuerzo/merienda/cena/snack` y no hay rastro en el historial de otro valor. Los ids repetidos sí los arregla la importación (`dup` → `dup-1b6u`).
+- Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo y enlazado (`node_modules` sin subir).
+- Siguiente ronda: Agua y mascotas.
