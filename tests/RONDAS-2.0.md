@@ -448,3 +448,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Agua y mascotas en es/en/pt con kg y lb: cantidades de 1 oz, 8 oz, 12 oz, 16 oz, 0,5 ml y decimales, borrar con deshacer, y valores basura llamando directo a `A.water`: totales cuadran, sin NaN ni errores. Los recipientes solo se guardan entre 20 y 3000 ml (`A.wVasos`), así que los valores basura no se pueden alcanzar desde la pantalla. SIN HALLAZGOS.
 - Nota de entorno: el clon volvía a estar atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. Para correr pruebas hace falta `jsdom@26.1.0` (lo instalé fuera del repo y enlacé `node_modules`, ignorado).
 - Siguiente ronda: Ayuno.
+
+## Ronda 63 · 25 dic 2026 · Ayuno: quién no debe ayunar
+- Cola de GitHub: la tanda de auditoria.yml 51707042014 (bloque 57, 730 días) sigue en cola; no se lanza otra. El «Bloque B en el emulador» (51713466334) salió en fallo: lo lanzó la sesión principal, solo se anota en el registro. No se toca la app ni se sube nada a las tiendas (regla de Eddy, 08:45).
+- Repasadas en verde: ayuno-20, ayuno-23, ayuno-24, ayuno-azar-24, ayuno-datos-20, ayuno-flujo-24, ayuno-reloj-24. La pestaña de Ayuno bloquea bien (menor, embarazo, TCA, IMC bajo; es/en/pt) y el reloj, Siri y los avisos usan `ayunoVetado()`.
+- ERROR REAL (NO corregido, va a «Correcciones»; salud): con Premium, plan de 16 h o más, 12 ayunos cumplidos y el ayuno ya aprobado en el cuestionario, si después se marca embarazo, TCA, edad < 18 o IMC bajo, el consejo de Inicio «Mejor hora para entrenar con tu ayuno» (`ayunoEntreno()` → `v3Novedades()`) sigue saliendo. Causa: `ayunoEntreno()` mira solo `f.screened && !f.blocked`, no `ayunoVetado()`. Mismo patrón (sin reproducir aún) en `v3Propuestas` «Probar el plan 14:10» y en la nota «Ayunas y entrenas fuerza» de `calcNutrition`.
+- Prueba nueva `tests/ayuno-veto-24.mjs` (5 casos): hoy FALLA a propósito en 4; NO está enganchada en `pruebas.mjs` hasta que Eddy mande corregir.
+- Siguiente ronda: Historial.
