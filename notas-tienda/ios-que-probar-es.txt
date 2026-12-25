@@ -1,4 +1,4 @@
-Qué probar en la 2.0 (prueba) · correcciones del 25 dic
+Qué probar en la 2.0 (prueba) · ronda 1 de novedades
 1. Música: abre Ajustes › Música. La de yoga ya está en la app; la de gym y HIIT se descarga. La app te lo pregunta una sola vez, y en Ajustes › Música eliges si se baja sola con wifi o también con datos. Prueba a descargar una, borrar una y entrenar sin internet.
 2. Tus datos: abre la app después de actualizar y comprueba que todo sigue (rutinas, historial, comidas, agua, ayunos, medidas y fotos). Ajustes › tu nombre › Copia en Google Drive: haz una copia.
 3. PandarIA aprende (Premium): Ajustes › tu nombre › Qué aprendió PandarIA muestra lo que sabe de ti; puedes pausarlo o borrarlo.
@@ -8,5 +8,5 @@ Qué probar en la 2.0 (prueba) · correcciones del 25 dic
 7. Apple Watch: entreno, agua, ayuno y complicaciones; lo del reloj debe verse en el iPhone y al revés.
 8. Siri (iPhone y reloj): «Oye Siri, añade mi desayuno en PandarIA», «cuánta agua llevo en PandarIA», «cómo va mi semana en PandarIA». La lista está en Ajustes › Siri.
 9. Widgets y pantalla bloqueada: Agua con tu mascota, Receta del día (nuevo), Mi PandarIA con anillo, ayuno, racha y entreno en vivo.
-10. Lo nuevo de esta versión: pide a Siri «empieza mi ayuno en PandarIA»; si te dice que quiere comentarte algo, abre la app y debe salir la pregunta. Abre las fichas de muscle-up, plancha o pinza sentada: los pasos explican ese ejercicio.
+10. Lo nuevo de esta versión (Premium): en Nutrición, «¿Qué como hoy?» (toca «Otro» y «Lo comí»), el plan de comidas de 7 días y la lista de la compra (icono del carrito). En Siri: tu proteína, tu recuperación, tus puntos, tu último entreno y apuntar un café. En la ficha de un ejercicio, el botón «Ver los músculos en la animación».
 Si algo falla, haz una captura y envíala con «Enviar tu opinión».

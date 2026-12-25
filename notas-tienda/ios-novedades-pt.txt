@@ -1,5 +1,5 @@
 PandarIA 2.0. Novidades:
-• 2.185 receitas e Minha despensa.
+• 2.185 receitas, Minha despensa e, no Premium, “O que eu como hoje?”, plano de refeições e lista de compras.
 • Nutrição › Hoje: quatro anéis, qualidade do dia e gasto real.
 • Água com mascotes que se enchem com o que você bebe.
 • O PandarIA aprende com você e ajusta seus pesos (Premium).
