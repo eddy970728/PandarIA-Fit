@@ -472,3 +472,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0.
 - Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono.
 - Cola de GitHub: lanzada la tanda bloque 60, semilla 63, 1095 días.
+
+## Ronda 66 · 25 dic 2026 · Widgets, notificaciones, reloj, Liquid Glass e icono
+- Cola de GitHub: la tanda de auditoria.yml 51756806883 (lanzada a las 08:39) sigue en cola; no se lanza otra ni se revisa informe. Los «Compilar APK y AAB» en fallo/cancelados los lanzó la sesión principal: solo se anotan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde: widgets-114, widgets-azar-24 (4806), widgets-datos-23, widgets-mascota-24 (223/217), avisos-datos-24 (432), liquid-glass, reloj-fases, reloj-idiomas, reloj-iphone, reloj-ordenes-24, nativo-20 (215), acciones-nativas (1134 combinaciones).
+- widgets-20.mjs y avisos-20.mjs fallan al arrancar (`pfWidgetData` y `Capacitor.Plugins` no existen sin NATIVO/PLAT): son pruebas viejas que no están en `pruebas.mjs`, sustituidas por nativo-20 y widgets-*. No son error de la app.
+- Prueba nueva `tests/widgets-texto-25.mjs` (enganchada en `pruebas.mjs`): textos de pfWidgetData, pfWatchData y pfLiveData en es/en/pt con perfil normal, embarazo, menor e IMC bajo: sin «…», sin emojis y `fast.canStart` falso (sin ayuno en curso) para quien no debe ayunar. SIN HALLAZGOS. (Un primer fallo fue falso positivo mío: miraba las fases fijas del ayuno en vez de `canStart`; corregido en la prueba.)
+- Nota de entorno: el clon volvió a quedar atascado en un rebase; lo abandoné y lo alineé con origin/v2.0.
+- Siguiente ronda: vuelta a empezar, Mi PandarIA y misiones.
