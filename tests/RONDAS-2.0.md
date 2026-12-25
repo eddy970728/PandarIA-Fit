@@ -441,3 +441,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Falsos positivos de mi prueba (corregidos en la prueba): los textos de «quedan / por encima» en inglés y portugués («over your 2.110 kcal goal», «Faltam … de …», «acima da sua meta de»).
 - Nota de entorno: el clon estaba atascado en un rebase viejo; lo abandoné y lo alineé con origin/v2.0.
 - Siguiente ronda: Agua y mascotas.
+
+## Ronda 62 · 24 dic 2026 · Agua y mascotas (cantidades raras y unidades) + informe de la tanda bloque 54
+- Informe bloque 54 (303 personas, 365 días, commit 04a6de9) revisado: «errores 78» = jsdom «Not implemented: navigation» (valorarApp, pfMail, abrir rutina); «datos 13» = entrenos de rutinas eliminadas con aviso; «Consejos sin tarjetas ni aviso» = falso positivo ya corregido en la prueba en la ronda 57 (el commit de la tanda es anterior). El job «iphone-simulador» salió cancelado (no es de la app). SIN ERRORES NUEVOS.
+- Cola de GitHub: lanzada la tanda bloque 57, semilla 62, 730 días (run 51707042014). Android e iPhone de v2.0 de la sesión principal en curso; no se tocan.
+- Agua y mascotas en es/en/pt con kg y lb: cantidades de 1 oz, 8 oz, 12 oz, 16 oz, 0,5 ml y decimales, borrar con deshacer, y valores basura llamando directo a `A.water`: totales cuadran, sin NaN ni errores. Los recipientes solo se guardan entre 20 y 3000 ml (`A.wVasos`), así que los valores basura no se pueden alcanzar desde la pantalla. SIN HALLAZGOS.
+- Nota de entorno: el clon volvía a estar atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. Para correr pruebas hace falta `jsdom@26.1.0` (lo instalé fuera del repo y enlacé `node_modules`, ignorado).
+- Siguiente ronda: Ayuno.
