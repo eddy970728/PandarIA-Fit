@@ -506,3 +506,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Observación, no se apunta (solo con copia editada a mano): una entrada con una comida que no existe (p. ej. «brunch») sí suma en el total de Hoy (720 kcal) pero no sale en ninguna de las 5 tarjetas de comida (600 kcal). La app siempre guarda `desayuno/almuerzo/merienda/cena/snack` y no hay rastro en el historial de otro valor. Los ids repetidos sí los arregla la importación (`dup` → `dup-1b6u`).
 - Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo y enlazado (`node_modules` sin subir).
 - Siguiente ronda: Agua y mascotas.
+
+## Ronda 70 · 25 dic 2026 · Agua y mascotas + informe de la tanda bloque 63
+- Informe de la tanda 51798064984 (bloque 63, semilla 64, 365 días) revisado: «errores 84» = jsdom «Not implemented: navigation»; «datos 16» = entrenos de rutinas eliminadas con aviso; Filesystem readFile/mkdir = simulador (aceptado). Nuevo en el emulador de Android: «el botón atrás no cerró la pantalla abierta» (capas 1 → 1, profile → profile). Es el fallo intermitente ya visto el 24 dic (2 de 6 tandas, pasó en otra); el código de `onBack` cierra la capa con `goBack()` y no hay forma de reproducirlo sin el emulador. EN ESTUDIO, no se apunta en Correcciones.
+- Repasadas en verde (navegador, Android e iPhone con reloj): agua-20 (324), agua-24 (3204), agua-azar-24 (5418), agua-celebra-24 (21), agua-datos-23 (3312), agua-flujo-24 (915), widgets-mascota-24 (223/217).
+- Prueba nueva `tests/agua-borrar-25.mjs` (489 por plataforma, enganchada en `pruebas.mjs`): anotar, añadir con otra hora, borrar un vaso y deshacer, al azar en es/en/pt: el total del día es siempre la suma del registro, sin NaN. SIN HALLAZGOS. Falso positivo mío (corregido): `textContent` del body incluye los scripts y la palabra «undefined».
+- Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo.
+- Siguiente ronda: Ayuno.
