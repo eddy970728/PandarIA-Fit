@@ -42,6 +42,11 @@ struct Escudo: View {
     }
 }
 
+func claveHoy() -> String {
+    let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
+    return f.string(from: Date())
+}
+
 func colorDe(_ hex: String) -> Color {
     let h = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
     return Color(hex: UInt32(h, radix: 16) ?? 0x9AA3AE)
@@ -144,6 +149,22 @@ struct MiPandariaView: View {
         if let t = m.temporada {
             Text(t.n + " · " + (t.dias == 1 ? L("queda 1 día", "1 day left", "falta 1 dia") : L("quedan \(t.dias) días", "\(t.dias) days left", "faltam \(t.dias) dias")))
                 .font(.system(size: 11)).foregroundStyle(Color.pfGris)
+        }
+        // 2.0 · ronda 2: los pasos de hoy
+        if let p = m.pasos, p.day == claveHoy() {
+            VStack(alignment: .leading, spacing: 4) {
+                Label(p.t, systemImage: "figure.walk").font(.system(size: 13, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.7)
+                    .foregroundStyle(p.ok ? Color.pfVerde : .white)
+                GeometryReader { g in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Color.pfTarjeta2)
+                        Capsule().fill(p.ok ? Color.pfVerde : Color.pfNaranja).frame(width: g.size.width * CGFloat(min(1, Double(p.n) / Double(max(1, p.meta)))))
+                    }
+                }
+                .frame(height: 4)
+            }
+            .tarjeta()
+            .accessibilityElement(children: .combine)
         }
         // actividades de hoy
         if let acts = m.actividades, !acts.isEmpty {

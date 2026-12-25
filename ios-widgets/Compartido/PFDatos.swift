@@ -45,7 +45,9 @@ struct WLiga: Codable { var pct: Double?; var pts: Double?; var media: Double? }
 struct WSemana: Codable { var ent: Double?; var meta: Double? }
 struct WReto: Codable { var t: String?; var v: Double?; var meta: Double?; var ok: Bool? }
 struct WAct: Codable { var n: String?; var min: Double?; var ok: Bool?; var k: String?; var pts: Double? }
+struct WPasos: Codable { var day: String?; var n: Double?; var meta: Double?; var ok: Bool?; var t: String? }   // 2.0 · ronda 2
 struct WMP: Codable {
+    var pasos: WPasos? = nil
     var vis: Bool?; var abierta: Bool?; var ent: Double?; var dias: Double?; var terminada: Bool?
     var rango: String?; var nombre: String?; var nivel: String?; var color: String?; var pct: Double?; var falta: Double?; var sig: String?
     var r: Double?; var base: Double?

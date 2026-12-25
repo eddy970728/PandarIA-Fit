@@ -999,6 +999,7 @@
       const C = mpCalc(), R = mpRango(C.total), hoy = dayKey(), d = C.dias[hoy] || {total: 0, P: {}, acts: []}, Tp = mpTemp(hoy);
       const m = {vis: true, abierta: true, rango: R.txt, nombre: R.nombre, nivel: MP_ROM[R.nivel], color: R.color, pct: Math.max(0, Math.min(100, R.pct)), falta: R.falta, sig: R.sigTxt,
         total: C.total, r: R.r + 1, base: d.base || 0, puntos: d.total || 0, max: MP_PTS.max, racha: C.racha || 0, mejor: C.mejor || 0, temp: Tp ? mpL(Tp.n) : '', tempDias: Tp ? Math.max(0, mpEntre(hoy, Tp.b)) : 0};
+      { const p = typeof pasosFuera === 'function' ? pasosFuera() : null; if (p) m.pasos = p; }   // 2.0 · ronda 2
       if (prem){
         const w = (C.semanas || [])[C.semanas.length - 1];
         if (w && w.media) m.liga = {pct: Math.round((w.pts / w.media - 1) * 100), pts: w.pts, media: w.media};
@@ -1204,6 +1205,7 @@
   const HD = {available: null, reason: '', steps: null, steps7: null, weight: null, weightAt: 0, hr: null, hrKind: '', sleep: null, hrv: null, lastSync: 0};
   window.PF_pulsoReposo = () => (HD.hrKind === 'en reposo' && +HD.hr > 25 ? Math.round(HD.hr) : null);   // 1.13: zonas de pulso del reloj (Karvonen)
   const isPrem = () => typeof isPremium === 'function' ? isPremium() : true;
+  window.PF_pasosFuente = () => HC ? {hay: true, on: !!(HCS().on && HCS().steps), nom: ORIGEN()} : null;   // 2.0 · ronda 2: pasos en Mi PandarIA
   async function hcAvail(){ try{ const r = await HC.isAvailable(); HD.available = !!r.available; HD.reason = r.reason || ''; }catch(e){ HD.available = false; } return HD.available; }
   // 1.11.1 · Aviso destacado (política de Health Connect de Google Play): antes del diálogo del sistema, cada dato que la app lee
   // o guarda, dónde se ve y para qué sirve. El permiso solo se pide si la persona pulsa Continuar.
@@ -1212,9 +1214,9 @@
     const li = (t, d) => `<li style="margin:0 0 8px"><b>${t}</b> · ${d}</li>`, sec = t => `<div class="xs b mut" style="letter-spacing:1px;margin:14px 0 6px">${t}</div>`;
     const lee = [
       [tx('Pasos','Steps',{pt:'Passos'}),
-        tx('tus pasos de hoy y tu media de 7 días (en Ajustes › Salud › Health Connect y en Mi historial), los pasos de cada entreno en su resumen y, con Premium, el ajuste de tus calorías diarias según lo que te mueves.',
-          'your steps today and your 7-day average (in Settings › Health › Health Connect and in My history), the steps of each workout in its summary and, with Premium, your daily calories adjusted to how much you move.',
-          {pt:'seus passos de hoje e sua média de 7 dias (em Ajustes › Saúde › Health Connect e no Meu histórico), os passos de cada treino no resumo e, com o Premium, o ajuste das suas calorias diárias conforme você se movimenta.'})],
+        tx('tus pasos de hoy y de los últimos 28 días (en Mi PandarIA, con tu objetivo diario; en Ajustes › Salud › Health Connect y en Mi historial), los pasos de cada entreno en su resumen y, con Premium, el ajuste de tus calorías diarias según lo que te mueves.',
+          'your steps today and over the last 28 days (in Mi PandarIA, with your daily goal; in Settings › Health › Health Connect and in My history), the steps of each workout in its summary and, with Premium, your daily calories adjusted to how much you move.',
+          {pt:'seus passos de hoje e dos últimos 28 dias (no Mi PandarIA, com sua meta diária; em Ajustes › Saúde › Health Connect e no Meu histórico), os passos de cada treino no resumo e, com o Premium, o ajuste das suas calorias diárias conforme você se movimenta.'})],
       [tx('Peso','Weight',{pt:'Peso'}),
         tx('se añade solo a Mi historial › Cuerpo, para seguir tu peso sin escribirlo y, con Premium, recalcular tus calorías y macros.',
           'added automatically to My history › Body, so you can track your weight without typing it and, with Premium, recalculate your calories and macros.',
@@ -1272,6 +1274,16 @@
     }
   }
   const iso = d => new Date(d).toISOString();
+  // 2.0 · ronda 2: a qué horas camina más (media por hora de los últimos 14 días terminados), una vez al día
+  let horasK = '';
+  async function pasosPorHora(d0){
+    const k = dayKey(); if (horasK === k) return [];
+    try{
+      const r = await HC.queryAggregated({dataType:'steps', startDate: iso(new Date(d0 - 13.5 * 86400000).setHours(0, 0, 0, 0)), endDate: iso(d0), bucket:'hour', aggregation:'sum'}), H = Array(24).fill(0), D = new Set();
+      (r.samples || []).forEach(x => { const t = Date.parse(x.startDate); if (!(+x.value > 0) || !(t < d0)) return; H[new Date(t).getHours()] += +x.value; D.add(dayKey(t)); });
+      horasK = k; return D.size ? [H.map(v => Math.round(v / D.size)), D.size] : [];
+    }catch(e){ return []; }
+  }
   async function hcSync(force){
     const s = HCS(); if (!HC || !s.on) return;
     if (!force && Date.now() - HD.lastSync < 10 * 60000) return;
@@ -1281,8 +1293,11 @@
     relojPend();
     hcWorkouts(now);
     if (s.steps) try{
-      const r = await HC.queryAggregated({dataType:'steps', startDate: iso(start7), endDate: iso(now), bucket:'day', aggregation:'sum'});
-      const arr = (r.samples || []).slice().sort((a, b) => Date.parse(a.startDate) - Date.parse(b.startDate));
+      // 2.0 · ronda 2: la primera vez se piden 28 días (para el objetivo de pasos); después, los 7 de siempre
+      const guardados = typeof pasosDias === 'function' ? pasosDias(28).length : 28, desdeP = guardados < 14 ? d0.getTime() - 27 * 86400000 : start7;
+      const r = await HC.queryAggregated({dataType:'steps', startDate: iso(new Date(desdeP).setHours(0, 0, 0, 0)), endDate: iso(now), bucket:'day', aggregation:'sum'});
+      const todo = (r.samples || []).slice().sort((a, b) => Date.parse(a.startDate) - Date.parse(b.startDate)), arr = todo.filter(x => Date.parse(x.startDate) >= start7 - 3600000);
+      if (typeof pasosPon === 'function') pasosPon(todo.map(x => ({k: dayKey(Date.parse(x.startDate) + 2 * 3600000), n: x.value})), ...(await pasosPorHora(d0.getTime())));
       const today = arr.find(x => Date.parse(x.startDate) >= d0.getTime() - 3600000 && Date.parse(x.startDate) <= d0.getTime() + 3600000);
       HD.steps = Math.round(today ? today.value : 0);
       HD.steps7 = arr.length ? Math.round(arr.reduce((a, b) => a + (b.value || 0), 0) / 7) : 0;
