@@ -471,3 +471,4 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Falso positivo de mi prueba (corregido en la prueba): la app ordena medidas y entrenos por fecha al importar; se comparan sin orden.
 - Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0.
 - Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono.
+- Cola de GitHub: lanzada la tanda bloque 60, semilla 63, 1095 días.
