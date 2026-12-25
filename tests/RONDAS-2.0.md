@@ -455,3 +455,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL (NO corregido, va a «Correcciones»; salud): con Premium, plan de 16 h o más, 12 ayunos cumplidos y el ayuno ya aprobado en el cuestionario, si después se marca embarazo, TCA, edad < 18 o IMC bajo, el consejo de Inicio «Mejor hora para entrenar con tu ayuno» (`ayunoEntreno()` → `v3Novedades()`) sigue saliendo. Causa: `ayunoEntreno()` mira solo `f.screened && !f.blocked`, no `ayunoVetado()`. Mismo patrón (sin reproducir aún) en `v3Propuestas` «Probar el plan 14:10» y en la nota «Ayunas y entrenas fuerza» de `calcNutrition`.
 - Prueba nueva `tests/ayuno-veto-24.mjs` (5 casos): hoy FALLA a propósito en 4; NO está enganchada en `pruebas.mjs` hasta que Eddy mande corregir.
 - Siguiente ronda: Historial.
+
+## Ronda 64 · 25 dic 2026 · Historial
+- Cola de GitHub: la tanda de auditoria.yml 51707042014 (bloque 57, 730 días) sigue en curso (más de 4 h); no se lanza otra ni se revisa su informe todavía. El «Compilar APK y AAB» en fallo (51726809107) lo lanzó la sesión principal: solo se anota. No se toca la app ni se sube nada a las tiendas (regla de Eddy, 08:45).
+- Repasadas en verde: historial-20 (342), historial-23, historial-24 (123), historial-azar-24 (2349), historial-datos-20 (657), historial-dias-24 (272), nube-historial-24 y nube-historial-azar-24 (dos teléfonos). SIN HALLAZGOS.
+- Nota de entorno: el clon volvió a quedar atascado en un rebase; lo abandoné y lo alineé con origin/v2.0.
+- Siguiente ronda: Ajustes, copia de seguridad, importar y exportar, nube, música e idiomas.
