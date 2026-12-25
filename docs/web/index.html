@@ -418,6 +418,7 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 .sinp{width:100%;height:36px;border-radius:10px;border:0;background:var(--card2);text-align:center;font-size:17px;font-weight:600;outline:none;padding:0 4px;-moz-appearance:textfield}
 .sinp::-webkit-outer-spin-button,.sinp::-webkit-inner-spin-button{-webkit-appearance:none}
 .sinp::placeholder{color:var(--mut);font-weight:500}
+@media (max-width:340px){.inp::placeholder,.sinp::placeholder{font-size:.8em}}
 .sinp:focus{box-shadow:0 0 0 2px var(--ac)}
 .srw.done .sinp{background:transparent}
 .sck{position:relative;width:38px;height:36px;border-radius:10px;background:var(--card2);display:grid;place-items:center;color:var(--mut2)}
@@ -8115,7 +8116,7 @@ SCREENS.routine = p => {
       ${tipoRutina(r)!=='fuerza'?`<span class="tag">${esc(rtTipoN(tipoRutina(r)))}</span>`:''}
       ${pIA(r)&&r.goal?`<span class="tag">${esc(GOALS[r.goal]?GOALS[r.goal].n:'')}</span>`:''}
       <span class="tag">~${routineMinutes(r)} min</span><span class="tag">${plural(r.completions||0,'vez','veces')}</span>
-      ${r.lastDone?`<span class="tag">Última: ${ago(r.lastDone).toLowerCase()}</span>`:''}</div></div>`;
+      ${r.lastDone?`<span class="tag">${tx('Última','Last',{pt:'Última'})}: ${trS(ago(r.lastDone)).toLowerCase()}</span>`:''}</div></div>`;
   (premOK()?(r.sugg||[]):[]).forEach(s=>{
     b+=`<div class="sugg"><div class="row" style="gap:8px;align-items:flex-start"><span style="color:var(--act)">${I('spark',20)}</span><div class="grow">
       <div class="b">${esc(s.title)}</div><div class="sm" style="margin-top:4px;line-height:1.45">${esc(s.text)}</div>
@@ -9864,7 +9865,7 @@ function lineChart(pts, o){
   const last=pts[pts.length-1];
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%">${grid}<path d="${area}" fill="var(--ac)" opacity=".12"/><path d="${d}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
     ${pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.y)}" r="${i===pts.length-1?4:2.5}" fill="var(--ac)"/>`).join('')}${lbl}
-    <text x="${x(pts.length-1)}" y="${y(last.y)-9}" text-anchor="end" style="fill:var(--tx);font-weight:700;font-size:11px">${fmtNum(last.y)} ${o.unit||''}</text></svg>`;
+    <text x="${x(pts.length-1)}" y="${y(last.y)+(pts[pts.length-2].y>last.y&&y(last.y)+16<H-pb?16:-9)}" text-anchor="end" style="fill:var(--tx);font-weight:700;font-size:11px;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">${fmtNum(last.y)} ${o.unit||''}</text></svg>`;
 }
 function barChart(vals, labels, o){
   o=o||{}; const W=320,H=150,pl=8,pr=8,pt=18,pb=22; const mx=Math.max(1,...vals);
@@ -9970,7 +9971,7 @@ function histDias(){
       const g={}; D.ses.forEach(x=>{ const n=histNomCorto(x.routineName||tx('Entreno','Workout',{pt:'Treino'})); g[n]=(g[n]||0)+1; });
       const min=Math.round(D.ses.reduce((a,x)=>a+Math.max(0,((x.end||x.start)-x.start)/60000),0));
       c+=fila('dumbbell',Object.entries(g).map(([n,k])=>esc(n)+(k>1?` ×${k}`:'')).join(', '),min>0?`${fmtNum(min)} min`:`${D.ses.length}`); }
-    if (D.com) c+=fila('apple',tx(`Comida (${D.com} alimentos)`,`Food (${D.com} items)`,{pt:`Comida (${D.com} alimentos)`}),`${fmtNum(D.kcal)} kcal`);
+    if (D.com) c+=fila('apple',tx(`Comida (${plural(D.com,'alimento','alimentos')})`,`Food (${plural(D.com,'item','items')})`,{pt:`Comida (${plural(D.com,'alimento','alimentos')})`}),`${fmtNum(D.kcal)} kcal`);
     if (D.agua>0) c+=fila('drop',tx('Agua','Water',{pt:'Água'}),aguaTxt(D.agua));
     D.ay.forEach(a=>{ const hh=Math.round((a.end-a.start)/360000)/10; c+=fila('timer',tx('Ayuno','Fast',{pt:'Jejum'})+(a.plan?` · ${esc(a.plan)}`:''),`${fmtNum(hh)} h`); });
     if (D.pes) c+=fila('weight',tx('Peso','Weight',{pt:'Peso'}),`${fmtNum(pesoN(+D.pes.peso))} ${uP()}`);
@@ -10718,7 +10719,8 @@ function weekReport(wk){
   const low=ss.length>=2?['pecho','dorsales','hombros','cuadriceps','isquios','gluteos'].filter(m=>!(ms[m]>=kb('volumen.minimo').informe)):[];
   const alto=Object.entries(ms).filter(([m,n])=>MUSCLES[m]&&!['cardio','movilidad'].includes(m)&&n>kb('volumen.hipertrofia').alto).sort((a,b)=>b[1]-a[1]);
   let main;
-  if (!ss.length) main=tx('Semana sin entrenos. Retoma con una rutina corta: lo importante es volver.','A week without workouts. Restart with a short routine: what matters is coming back.',{pt:'Semana sem treinos. Retome com uma rotina curta: o importante é voltar.'});
+  if (!S.sessions.length) main=tx('Aquí verás el resumen de cada semana en cuanto termines tu primer entreno.','Your weekly summary will show here once you finish your first workout.',{pt:'Aqui você verá o resumo de cada semana assim que terminar seu primeiro treino.'});
+  else if (!ss.length) main=tx('Semana sin entrenos. Retoma con una rutina corta: lo importante es volver.','A week without workouts. Restart with a short routine: what matters is coming back.',{pt:'Semana sem treinos. Retome com uma rotina curta: o importante é voltar.'});
   else if (low.length){ const L=low.map(m=>trS(MUSCLES[m]).toLowerCase()).join(', '); main=tx(`Dale más series a: ${L}.`,`Give more sets to: ${L}.`,{pt:`Dê mais séries a: ${L}.`}); }   // 1.13: antes «hombros» en portugués
   else if (pvol && vol<pvol*0.7) main=tx('Bajaste el volumen respecto a la semana anterior. Si fue a propósito, bien; si no, intenta mantener la constancia.','Your volume dropped compared with the previous week. If it was on purpose, fine; if not, try to stay consistent.',{pt:'Você baixou o volume em relação à semana anterior. Se foi de propósito, ótimo; se não, tente manter a constância.'});
   else if (prs) main=tx(`¡${plural(prs,'récord','récords')} esta semana! Mantén la técnica y sigue sumando.`,`${prs} ${prs===1?'record':'records'} this week! Keep your technique and keep adding up.`,{pt:`${prs} ${prs===1?'recorde':'recordes'} esta semana! Mantenha a técnica e continue somando.`});
@@ -10991,7 +10993,7 @@ function calcNutrition(){
     notes.push(tx(`Tu déficit es de unas ${d} kcal al día. Entrenando fuerza, pasar de 500 suele frenar la ganancia de músculo, aunque la fuerza sí sube.${ritmo!=='lento'?' Si tu prioridad es el músculo, elige el ritmo lento.':''}`,`Your deficit is about ${d} kcal a day. When strength training, going over 500 usually holds back muscle gain, although strength still goes up.${ritmo!=='lento'?' If muscle is your priority, pick the slow pace.':''}`,{pt:`Seu déficit é de umas ${d} kcal por dia. Treinando força, passar de 500 costuma frear o ganho de músculo, embora a força continue subindo.${ritmo!=='lento'?' Se sua prioridade é o músculo, escolha o ritmo lento.':''}`})); }
   // 1.9.5.1: ayuno + fuerza no cuesta músculo si la proteína llega a ~1,6 g/kg (Ho y col., 2024)
   { const f=n.fast||{}, KF=kb('ayuno.fuerza'), fp=(FAST_PLANS[f.plan]||{}).h||0;
-    if (entrena && f.screened && !f.blocked && fp>=KF.desdeH && w>0){ const ds=[]; for (let i=1;i<=7;i++){ const k=diaMenos(i); if (diaDiario(k) && !dia52Bajo(k)) ds.push(dayTotals(k).p); }
+    if (entrena && f.screened && !ayunoVetado() && fp>=KF.desdeH && w>0){ const ds=[]; for (let i=1;i<=7;i++){ const k=diaMenos(i); if (diaDiario(k) && !dia52Bajo(k)) ds.push(dayTotals(k).p); }
       if (ds.length>=KF.dias){ const gk=ds.reduce((a,x)=>a+x,0)/ds.length/w; if (gk<KF.gkg-0.05) notes.push(tx(`Ayunas y entrenas fuerza: así no se pierde músculo si la proteína llega a unos 1,6 g por kg. Tu media de la última semana es ${fmtNum(Math.round(gk*10)/10)} g por kg.`,`You fast and strength train: that way you do not lose muscle if protein reaches about 1.6 g per kg. Your average over the last week is ${fmtNum(Math.round(gk*10)/10)} g per kg.`,{pt:`Você jejua e treina força: assim não se perde músculo se a proteína chegar a uns 1,6 g por kg. Sua média da última semana é ${fmtNum(Math.round(gk*10)/10)} g por kg.`})); } } }
   const pk=kb('nut.proteina')[goal], wr=pesoRefNut(w,h);
   if (wr!==w) notes.push(tx(`Con tu índice de masa corporal, la proteína y la grasa se calculan con un peso de referencia de ${fmtNum(wr)} kg: con el peso total saldrían cifras demasiado altas.`,`With your body mass index, protein and fat are calculated with a reference weight of ${wr} kg: total weight would give figures that are too high.`,{pt:`Com o seu índice de massa corporal, a proteína e a gordura são calculadas com um peso de referência de ${fmtNum(wr)} kg: com o peso total os números seriam altos demais.`}));
@@ -12061,7 +12063,7 @@ function pesoTendenciaHtml(){
   if (!premOK()){ return S.measures.filter(m=>m.peso).length>=3?`<button class="link xs" style="margin:-4px 0 12px;display:block" data-a="pfGo" data-v="pandaria">🔒 ${tx('Tendencia de peso y fecha estimada de tu meta · Premium','Weight trend and estimated date for your goal · Premium')}</button>`:''; }
   const T=pesoTendencia(); if (!T) return '';
   const r=T.rate;
-  let b=`<div class="sec">${tx('Tendencia de peso','Weight trend')}</div><div class="card"><div class="stats"><div class="stat"><div class="v">${pesoTxt(T.now)}</div><div class="l">${tx('Tendencia','Trend')}</div></div><div class="stat"><div class="v">${r==null?'—':(r>0?'+':'')+fmtNum(r)+' kg'}</div><div class="l">${tx('Por semana','Per week')}</div></div></div>`;
+  let b=`<div class="sec">${tx('Tendencia de peso','Weight trend')}</div><div class="card"><div class="stats"><div class="stat"><div class="v">${pesoTxt(T.now)}</div><div class="l">${tx('Tendencia','Trend')}</div></div><div class="stat"><div class="v">${r==null?'—':(r>0?'+':'')+fmtNum(Math.round(pesoN(r)*100)/100)+' '+uP()}</div><div class="l">${tx('Por semana','Per week')}</div></div></div>`;
   if (T.tr.length>1) b+=lineChart(T.tr.map(p=>({x:p.x,y:pesoN(p.y)})),{unit:uP()});
   if (r==null) b+=`<div class="xs mut" style="margin-top:8px">${tx('Con 2 semanas de medidas verás cuánto cambias por semana.','With 2 weeks of measurements you will see how much you change per week.')}</div>`;
   if (T.goal!=null) b+=`<div class="sm" style="margin-top:8px;line-height:1.45">${T.eta?tx(`A este ritmo llegarías a ${pesoTxt(T.goal)} hacia el ${fmtDateY(T.eta)}.`,`At this pace you would reach ${pesoTxt(T.goal)} around ${fmtDateY(T.eta)}.`,{pt:`Nesse ritmo você chegaria a ${pesoTxt(T.goal)} por volta de ${fmtDateY(T.eta)}.`}):tx(`Tu meta es ${fmtNum(T.goal)} kg. Con la tendencia actual todavía no se puede estimar la fecha.`,`Your goal is ${fmtNum(T.goal)} kg. With the current trend the date cannot be estimated yet.`,{pt:`Sua meta é ${fmtNum(T.goal)} kg. Com a tendência atual ainda não dá para estimar a data.`})}</div>`;
@@ -12850,11 +12852,16 @@ function rdCargar(){
 }
 // las recetas y la despensa se piden al abrir Nutrición; el buscador de comida también las pide (para los 3.013 ingredientes)
 function rdPedir(){ if (!RD && !RD_P) setTimeout(()=>rdCargar(),0); }
+// 2.0 (revisión del 25 dic): «Keto» y «Baja en carbohidratos» se comprueban con los números de una ración (carbohidratos sin la fibra). Hasta 330 recetas
+// llevaban la etiqueta sin cumplirla, y alguien con diabetes puede fiarse de ella. mr=[kcal,proteína,carbohidratos,grasa,fibra,…]
+function rdTagsBien(r){ const m=r.mr||[], k=+m[0]||0, c=+m[2], net=Math.max(0,c-(+m[4]||0)); if (!r.tags.some(t=>t==='keto'||t==='low_carb')) return r.tags; if (!isFinite(c)) return r.tags.filter(t=>t!=='keto'&&t!=='low_carb');
+  return r.tags.filter(t=>t==='keto'?net<=10&&(net<=3||net*4<=k*0.2):t==='low_carb'?net<=5||(k>0&&net<=40&&net*4<k*0.26):true); }
 function rdArmar(I,R,Su,D,C){
   const ing=new Map(), rec=new Map(), sus={};
   I.i.forEach(a=>{ const x={id:a[0], n:a[1], cat:a[2], k:a[3], p:a[4], c:a[5], g:a[6], f:a[7], a:a[8], na:a[9], fl:a[10]||'', med:a[11]||[], bus:a[12]||'', reg:a[13]||{}, fam:a[14]||'generico', bas:a[15], con:a[16], app:a[17], fte:a[18]||'', oc:a[19]||null};
     x.busN=anorm(x.bus); ing.set(x.id,x); });
   R.r.forEach(a=>{ const r={id:a[0], n:a[1], bus:a[2], reg:a[3]||{}, cat:a[4], paises:a[5]||[], tc:a[6]||[], rac:a[7]||1, rg:a[8]||0, pt:a[9]||0, t:a[10]||[0,0,0], dif:a[11], ut:a[12]||[], ing:a[13]||[], emb:a[14]||[], sus:a[15]||[], mr:a[16]||[], mp:a[17]||[], al:a[18]||[], ver:a[19], tags:a[20]||[], vars:a[21]||[]};
+    r.tags=rdTagsBien(r);
     r.busN=anorm(r.bus); r.fl=[...new Set(r.al.map(x=>RD_FL[x]).filter(Boolean))].join('');
     let mx=null; r.ing.forEach(([ref,g])=>{ if (!mx||g>mx[1]) mx=[ref,g]; }); const x0=mx&&ing.get(mx[0]); r.fam=x0?x0.fam:'generico'; r.principal=mx?mx[0]:null;
     rec.set(r.id,r); });
@@ -12897,15 +12904,19 @@ function rdCuenta(x,g){
   const ent=Math.floor(r), num=(ent?String(ent):'')+(r%1?'½':'');
   return (Math.abs(n-r)/r>0.05?'≈ ':'')+num+' '+rdPluralMed(t,l,r<=1);
 }
+// 2.0 (revisión del 25 dic): lo que se pesa en crudo lo dice en los tres idiomas; en inglés ya decía «raw» o «dry» y en español una taza de arroz salvaje parecía cocida
+const RD_CRUDO=new Set(['cereal','legumbre','carne','ave','pescado']);
+function rdNomCrudo(x){ const n=x.n||[], en=n[1]||''; if (!RD_CRUDO.has(x.cat)||!/\b(raw|uncooked)\b|, dry\b(?! or)/i.test(en)||/\bflour\b|\b(cooked|roasted|boiled|baked)\b/i.test(en)||/cocid|hervid|asad/i.test(n[0])) return n;
+  return [/crud|sec[oa]s?\b/i.test(n[0])?n[0]:n[0]+' (en crudo)', en, /\bcru|sec[oa]s?\b/i.test(n[2]||'')?n[2]:(n[2]||n[0])+' (cru)']; }
 function rdUnirAlim(R){
   R.ing.forEach(x=>{
-    trExtraAdd(x.n[0],x.n[1],x.n[2]); x.med.forEach(m=>{ if (m[0]) trExtraAdd(m[0][0],m[0][1],m[0][2]); });
+    const nc=rdNomCrudo(x); trExtraAdd(x.n[0],x.n[1],x.n[2]); if (nc!==x.n) trExtraAdd(nc[0],nc[1],nc[2]); x.med.forEach(m=>{ if (m[0]) trExtraAdd(m[0][0],m[0][1],m[0][2]); });
     const f=ALIM[x.id];
     if (f){ // de la app: su nombre, sus valores y su id no cambian; solo se suman nombres para encontrarlo
       if (!f.rdK){ f.rdK=1; const extra=' '+x.busN; f.key+=extra; if (f.key0!=null) f.key0+=extra; f._kt=null; f.fam=x.fam; f.con=x.con; }
       return; }
     if (x.oc) return; // duplicado de otro de la app: no se ofrece
-    ALIM[x.id]={id:x.id, n:x.n[0], syn:[], cat:RD_CAT_APP[x.cat]||x.cat, k:x.k||0, p:x.p||0, c:x.c||0, g:x.g||0, f:x.f, a:x.a, na:x.na, fl:x.fl,
+    ALIM[x.id]={id:x.id, n:nc[0], syn:[], cat:RD_CAT_APP[x.cat]||x.cat, k:x.k||0, p:x.p||0, c:x.c||0, g:x.g||0, f:x.f, a:x.a, na:x.na, fl:x.fl,
       por:x.med.filter(m=>m[1]>0).map(m=>[m[0][0],m[1]]), key:anorm(x.n[0])+' '+x.busN, nuevo:true, fam:x.fam, con:x.con, fte:x.fte};
   });
   R.rec.forEach(r=>trExtraAdd(r.n[0],r.n[1],r.n[2]));
@@ -12940,7 +12951,7 @@ function rdGustoSet(id,v){ const g=rdGustos(); if (v) g[id]=v; else delete g[id]
 // idioma y variante de las recetas: los del país elegido (la app sigue en su idioma)
 function rdLang(){ const R=rdS(); return RDLI[R.idioma]!=null?R.idioma:(RDLI[LANG()]!=null?LANG():'es'); }
 function rdVar(){ return rdS().var||null; }
-function rdT(arr,l){ if (!arr) return ''; if (typeof arr==='string') return arr; const i=RDLI[l||rdLang()]||0; return arr[i]||arr[0]||''; }
+function rdT(arr,l){ if (!arr) return ''; if (typeof arr==='string') return arr; if (!Array.isArray(arr)) return arr[l||rdLang()]||arr.es||''; const i=RDLI[l||rdLang()]||0; return arr[i]||arr[0]||''; }
 const rdCap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 function rdNom(x){ if (!x) return ''; const l=rdLang(), v=rdVar(), r=v&&x.reg&&x.reg[l+'-'+v]; return r?rdCap(r):rdT(x.n,l); }
 function rdIco(fam,s){ s=s||22; const id='ing-'+(fam||'generico'); const ok=RD&&RD.ico&&document.getElementById(id);
@@ -15473,7 +15484,7 @@ function aplicaSeries(m,dir){ let cambios=0; const rs=S.plan&&planRoutines().len
   return cambios; }
 
 /* ----- ayuno y entreno, agua y rendimiento, comida y progreso ----- */
-function ayunoEntreno(){ if (!premOK()) return null; const f=nut().fast, plan=FAST_PLANS[f.plan]||{}, K=kb('ayuno.entreno'); if (!f.screened||f.blocked||!plan.h||plan.h<K.desdeH) return null;
+function ayunoEntreno(){ if (!premOK()) return null; const f=nut().fast, plan=FAST_PLANS[f.plan]||{}, K=kb('ayuno.entreno'); if (!f.screened||ayunoVetado()||!plan.h||plan.h<K.desdeH) return null;
   const hh=horaHabitual(), H=(f.history||[]).filter(x=>x.ok).slice(-K.n); if (!hh||H.length<K.min) return null;
   const fin=H.map(x=>{ const d=new Date(x.end); return d.getHours()*60+d.getMinutes(); }).sort((a,b)=>a-b)[Math.floor(H.length/2)], ven=(24-plan.h)*60;
   const [th,tm]=hh.hora.split(':').map(Number), t=th*60+tm, dentro=((t-fin+1440)%1440)<=ven;
@@ -15542,7 +15553,7 @@ function v3Propuestas(){ if (!premOK()) return []; const L=[], P=PANDA();
   if (hb&&hb.hora) L.push({k:`hora-${hb.hora.nueva}`,t:tx(`Mover tu aviso de entreno a las ${hb.hora.nueva}`,`Move your workout reminder to ${hb.hora.nueva}`,{pt:`Mudar seu aviso de treino para as ${hb.hora.nueva}`}),d:tx(`Sueles entrenar sobre las ${hb.hora.habitual} y tu aviso está a las ${hb.hora.actual}. Así te avisa media hora antes.`,`You usually train around ${hb.hora.habitual} and your reminder is at ${hb.hora.actual}. This way it reminds you half an hour before.`,{pt:`Você costuma treinar por volta das ${hb.hora.habitual} e seu aviso está às ${hb.hora.actual}. Assim ele avisa meia hora antes.`}),kb:'habitos.plan',ok:tx('Aviso movido','Reminder moved'),fn:()=>{ S.settings.reminders.time=hb.hora.nueva; S.settings.reminders.movido=Date.now(); try{ scheduleReminder(); }catch(e){} }});
   const sa=ejercicioSaltado(); if (sa) L.push({k:`salta-${sa.r.id}-${sa.it.exId}`,t:tx(`Quitar ${sa.ex.n} de «${sa.r.name}»`,`Remove ${trS(sa.ex.n)} from “${trS(sa.r.name)}”`,{pt:`Tirar ${trS(sa.ex.n)} de «${trS(sa.r.name)}»`}),d:tx(`Lo saltaste en ${sa.veces} de tus últimas ${sa.de} sesiones de esta rutina. Si prefieres otro, cámbialo desde la rutina.`,`You skipped it in ${sa.veces} of your last ${sa.de} sessions of this routine. If you prefer another one, swap it from the routine.`,{pt:`Você pulou esse exercício em ${sa.veces} das suas últimas ${sa.de} sessões desta rotina. Se preferir outro, troque na rotina.`}),kb:'habitos.plan',ok:tx('Ejercicio quitado de la rutina','Exercise removed from the routine'),fn:()=>{ sa.r.items=sa.r.items.filter(x=>x!==sa.it); }});
   // la duración de ayuno que mejor te sienta
-  const f=nut().fast, fi=fastSensInsight(); if (f.screened&&!f.blocked&&fi&&/14:10/.test(fi)&&(FAST_PLANS[f.plan]||{}).h>=16) L.push({k:'ayuno-14',t:tx('Probar el plan 14:10','Try the 14:10 plan'),d:fi,kb:'ayuno.prudencia',ok:tx('Plan de ayuno: 14:10','Fasting plan: 14:10'),fn:()=>{ f.plan='14:10'; }});
+  const f=nut().fast, fi=fastSensInsight(); if (f.screened&&!ayunoVetado()&&fi&&/14:10/.test(fi)&&(FAST_PLANS[f.plan]||{}).h>=16) L.push({k:'ayuno-14',t:tx('Probar el plan 14:10','Try the 14:10 plan'),d:fi,kb:'ayuno.prudencia',ok:tx('Plan de ayuno: 14:10','Fasting plan: 14:10'),fn:()=>{ f.plan='14:10'; }});
   // calorías cuando el peso no se mueve como esperabas (si apagaste el ajuste automático)
   const c=calcNutrition(), n=nut(); if (n.adaptOff&&c&&c.adapt&&c.adapt.ok&&Math.abs(c.adapt.obs-c.tdee)>=kb('comida.progreso').adaptDif) L.push({k:'adapt-'+Math.round(c.adapt.obs/50),t:tx('Ajustar tus calorías a tu gasto real','Adjust your calories to what you really burn'),d:tx(`En ${c.adapt.days} días comiste de media ${c.adapt.intake.toLocaleString(NLOC())} kcal y tu peso cambió ${fmtNum(c.adapt.kgWeek)} kg por semana: tu gasto real ronda ${c.adapt.obs.toLocaleString(NLOC())} kcal y no ${c.tdee.toLocaleString(NLOC())}.`,`In ${c.adapt.days} days you ate ${c.adapt.intake} kcal on average and your weight changed ${c.adapt.kgWeek} kg a week: what you really burn is about ${c.adapt.obs} kcal, not ${c.tdee}.`,{pt:`Em ${c.adapt.days} dias você comeu em média ${c.adapt.intake.toLocaleString(NLOC())} kcal e seu peso mudou ${fmtNum(c.adapt.kgWeek)} kg por semana: seu gasto real fica em torno de ${c.adapt.obs.toLocaleString(NLOC())} kcal e não ${c.tdee.toLocaleString(NLOC())}.`}),kb:'nut.adaptativo',ok:tx('Ajuste automático activado','Automatic adjustment on'),fn:()=>{ n.adaptOff=false; }});
   void P; return L; }
@@ -16728,7 +16739,7 @@ A.t1Ir=v=>{ const t=LAYERS[LAYERS.length-1]; if (!t||t.t!=='temporada1') return;
 A.t1Cerrar=()=>{ const t=LAYERS[LAYERS.length-1]; if (t&&(t.t==='temporada1'||t.t==='appguia')) closeLayer(); else closeAllLayers(); };  // Eddy 21 dic: cerrar la guía o la T1 vuelve a donde estabas (Acerca de), no a Ajustes
 // La guía de la app: una tarjeta por sección, con lo que se puede hacer y un botón para ir
 const APPGUIA=[
-  ['mipandaria','spark',['Mi PandarIA','My PandarIA','Meu PandarIA'],['Tu estado del día de 0 a 100, el check-in de cada mañana, la recuperación de cada músculo, las misiones, los rangos y los retos.','Your state of the day from 0 to 100, the morning check-in, each muscle’s recovery, missions, ranks and challenges.','Seu estado do dia de 0 a 100, o check-in de cada manhã, a recuperação de cada músculo, as missões, os ranks e os desafios.']],
+  ['mipandaria','spark',['Mi PandarIA','Mi PandarIA','Mi PandarIA'],['Tu estado del día de 0 a 100, el check-in de cada mañana, la recuperación de cada músculo, las misiones, los rangos y los retos.','Your state of the day from 0 to 100, the morning check-in, each muscle’s recovery, missions, ranks and challenges.','Seu estado do dia de 0 a 100, o check-in de cada manhã, a recuperação de cada músculo, as missões, os ranks e os desafios.']],
   ['rutinas','dumbbell',['Rutinas','Routines','Rotinas'],['Qué te toca hoy, tus rutinas y plantillas, el editor y el entreno en vivo con temporizador, récords y progreso por ejercicio.','What is on today, your routines and templates, the editor and live workouts with a timer, records and progress per exercise.','O que tem hoje, suas rotinas e modelos, o editor e o treino ao vivo com cronômetro, recordes e progresso por exercício.']],
   ['nutricion','leaf',['Nutrición','Nutrition','Nutrição'],['Los cuatro anillos (toca el de calorías para ver tu calidad del día), el diario y el escáner, Mis alimentos y lo comido frente a lo gastado.','The four rings (tap calories to see today’s quality), the diary and scanner, My foods and eaten vs. burned.','Os quatro anéis (toque nas calorias para ver a qualidade do dia), o diário e o leitor, Meus alimentos e comido x gasto.']],
   ['agua','drop',['Agua','Water','Água'],['Tu meta del día, los recipientes y otras bebidas, el día de calor y tu mascota, que se llena con el color de lo que bebes.','Your daily goal, containers and other drinks, hot days and your mascot, which fills with the color of what you drink.','Sua meta do dia, os recipientes e outras bebidas, o dia de calor e seu mascote, que se enche com a cor do que você bebe.']],
@@ -17276,7 +17287,7 @@ SCREENS.tarjeta = () => { const P=S.profile||{}, ses=S.sessions.length, desde=S.
     <div style="font-size:26px;font-weight:900;margin-top:14px;overflow-wrap:anywhere">${P.name?esc(P.name):tx('Sin nombre','No name')}</div>
     <div class="sm mut" style="margin-top:4px">${[P.age?tx(`${P.age} años`,`${P.age} years old`,{pt:`${P.age} anos`}):'',tipoCuenta()].filter(Boolean).join(' · ')}</div>
     ${esPrem()?`<div style="display:inline-flex;gap:6px;align-items:center;margin-top:12px;padding:6px 12px;border-radius:999px;background:var(--acs);color:var(--act);font-weight:800;font-size:13px">${I('trophy',16)} Premium</div>`:''}
-    <div class="stats" style="margin-top:22px;text-align:left">${dato(fmtNum(ses),tx('Entrenos','Workouts'))}${dato(fmtNum(rachaMejor?rachaMejor():0),tx('Mejor racha (sem.)','Best streak (wks)'))}${desde?dato(new Date(desde).toLocaleDateString(LOC(),{month:'short',year:'numeric'}),tx('Con PandarIA desde','With PandarIA since')):''}</div>
+    <div class="stats" style="margin-top:22px;text-align:left">${dato(fmtNum(ses),tx('Entrenos','Workouts'))}${dato(fmtNum(rachaMejor?rachaMejor():0),tx('Mejor racha (sem.)','Best streak (wks)'))}${desde?dato(new Date(desde).toLocaleDateString(LOC(),{month:'short',year:'numeric'}).replace('.','').replace(' de ',' '),tx('Con PandarIA desde','With PandarIA since')):''}</div>
     <div class="card" style="padding:0 12px;margin-top:16px;text-align:left">${ajCuentaFilas()}</div>
   </div>`; };
 A.verTarjeta=()=>openLayer('tarjeta',{});
@@ -17515,7 +17526,7 @@ function viewAjustes(){
   <div class="sec">Nutrición y ayuno</div><div class="card" style="padding:0 12px">
     ${nav('nGoalPick','target','Objetivo nutricional',NGOALS[nut().goal])}
     ${nav('dPrefs','settings','Preferencias de comida','')}
-    ${nav('fastScreen','timer','Revisar aptitud para el ayuno',nut().fast.screened?(nut().fast.blocked?'No recomendado':'Apto'):'Pendiente')}
+    ${nav('fastScreen','timer','Revisar aptitud para el ayuno',nut().fast.screened?(ayunoVetado()?tx('No recomendado','Not advised',{pt:'Não recomendado'}):tx('Apto','Suitable',{pt:'Apto'})):tx('Pendiente','Not done yet',{pt:'Pendente'}))}
   </div>
   <div class="sec">Durante el entreno</div><div class="card" style="padding:0 12px">
     ${tg('sound',st.sound,'volume','Sonido')}
@@ -22860,7 +22871,7 @@ function mpMisiones(C,k){
   const P=D.P, vis=!!mpS().vis[k], r=typeof rutinaHoyPendiente==='function'?rutinaHoyPendiente():null;
   const mis=[];
   mis.push({k:'moverte',ok:D.moverte,ic:'dumbbell',t:tx('Moverte','Move',{pt:'Mexer-se'}),d:D.moverte?(D.plan?tx('Entreno hecho','Workout done',{pt:'Treino feito'}):tx('Hecho','Done',{pt:'Feito'})):D.plan?(r?esc(r.name):tx('Toca tu rutina','Your routine is due',{pt:'Hora da sua rotina'})):tx('Una actividad o un entreno','An activity or a workout',{pt:'Uma atividade ou um treino'}),pts:D.moverte?P.entreno+P.plan+P.descanso:D.plan?MP_PTS.entreno+MP_PTS.plan:MP_PTS.descanso,a:D.plan&&r?`data-a="startWorkout" data-v="${r.id}"`:''});
-  if (C.usaAgua||!C.usaComida) mis.push({k:'agua',ok:D.P.agua>0,ic:'drop',t:tx('Agua','Water',{pt:'Água'}),d:`${fmtNum(Math.round(D.agua/100)/10)} / ${fmtNum(Math.round(waterGoal()/100)/10)} L`,pts:10,a:'data-a="tab" data-v="agua"'});
+  if (C.usaAgua||!C.usaComida) mis.push({k:'agua',ok:D.P.agua>0,ic:'drop',t:tx('Agua','Water',{pt:'Água'}),d:uA()==='oz'?`${fmtNum(aguaN(D.agua))} / ${fmtNum(aguaN(waterGoal()))} oz`:`${fmtNum(Math.round(D.agua/100)/10)} / ${fmtNum(Math.round(waterGoal()/100)/10)} L`,pts:10,a:'data-a="tab" data-v="agua"'});
   if (C.usaAyuno&&!ayunoVetado()&&!riesgoPeso()) mis.push({k:'ayuno',ok:D.ayuno,ic:'timer',t:tx('Tu ayuno','Your fast',{pt:'Seu jejum'}),d:D.ayuno?tx('Completado','Completed',{pt:'Concluído'}):tx('Complétalo hoy','Complete it today',{pt:'Conclua hoje'}),pts:10,a:'data-a="tab" data-v="ayuno"'});
   else if (C.usaComida) mis.push({k:'comida',ok:D.P.comida>0,ic:'leaf',t:tx('Comida','Food',{pt:'Comida'}),d:tx(`${Math.min(2,D.comidas)} de 2 comidas`,`${Math.min(2,D.comidas)} of 2 meals`,{pt:`${Math.min(2,D.comidas)} de 2 refeições`}),pts:10,a:'data-a="tab" data-v="nutricion"'});
   else mis.push({k:'checkin',ok:D.ck,ic:'heart',t:'Check-in',d:D.ck?tx('Hecho','Done',{pt:'Feito'}):tx('¿Cómo llegas hoy?','How are you today?',{pt:'Como você está hoje?'}),pts:5,a:'data-a="checkinHoy"'});

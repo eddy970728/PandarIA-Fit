@@ -45,11 +45,11 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -camera-back none
           script: |
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             SEMILLA=${{ matrix.api }} PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 6600 node tests/auditoria/emulador-b.mjs out/b > out/b.log 2>&1; echo "exit $?" >> out/b.log; cat out/b.log
       - name: Imágenes
         if: always()
         run: |
-          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1; for f in out/b/letra2.0-*.png out/b/tam-*.png; do [ -f "$f" ] || continue; convert "$f" -resize 360x "$f.jpg"; base64 -w 30000 "$f.jpg" | awk -v n=$(basename "$f").jpg '{print "@@IMG " n " " NR " " $0}'; done
+          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1; for f in out/b/letra2.0-*.png out/b/tam-*.png; do [ -f "$f" ] || continue; convert "$f" -resize 360x "$f.jpg" || continue; base64 -w 30000 "$f.jpg" | awk -v n=$(basename "$f").jpg '{print "@@IMG " n " " NR " " $0}'; done
