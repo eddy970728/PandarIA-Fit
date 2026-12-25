@@ -17,4 +17,4 @@ for (const m of ['mini', 'drop', 'cl']) for (const pan of [true, false]) for (co
 }
 { const r = su({ sets: M2('mini'), hist: null, dias: 0 }); ok('sin historial: el peso escrito en la rutina, como antes', r.kg === 46, r); }
 { const r = su({ sets: [{ t: 'n', kg: 40, reps: 10 }, { t: 'n', m: 'mini', kg: 46, reps: 5 }], hist: [s(20), s(20, 'mini')], dias: 3, idx: 1 }), p = su({ sets: [{ t: 'n', kg: 40, reps: 10 }, { t: 'n', m: 'mini', kg: 46, reps: 5 }], hist: [s(20), s(20, 'mini')], dias: 3, idx: 0 }); ok('con serie principal nada cambia: la mini lleva el peso de la principal', Math.abs(r.kg - p.kg) < .01, [r, p]); }
-console.log(`PRUEBAS ${n} MAL ${mal}`); process.exit(mal ? 1 : 0);
+console.log(`PRUEBAS ${n} MAL ${mal}`); console.log(mal ? `✗ ${mal}` : "✓ Todo correcto · series de método"); process.exit(mal ? 1 : 0);
