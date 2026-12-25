@@ -1,4 +1,4 @@
-• Mi PandarIA and the monthly challenges no longer suggest fasting to people it isn’t recommended for: under 18s, pregnancy or low weight.
-• With the Bilbo method and the pyramid, after a long break from an exercise PandarIA lowers the weight instead of raising it.
+• Tips in Home and Nutrition no longer mention fasting to people it isn’t recommended for: under 18s, pregnancy or low weight.
+• If a set was left without a weight, next time PandarIA suggests the one from the closest set that day.
 • Your points, your history and everything you saved stay the same.
 Season 0 of Mi PandarIA ends on 31 January: log everything until then, as it counts for what’s coming. Version 2.0 is coming soon, with a few surprises.

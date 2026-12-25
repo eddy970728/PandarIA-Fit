@@ -1,6 +1,6 @@
-Qué probar en la 1.15.3
-1. Instala la 1.15.3 encima de la 1.15.2 de la App Store. Comprueba que siguen tus entrenos, rutinas, diario, agua, ayunos, medidas y fotos.
-2. En Perfil, pon una edad de 16 años y abre Mi PandarIA: ya no sale «Tu ayuno» entre las misiones ni el reto de ayunos.
-3. Vuelve a poner tu edad: la misión y el reto salen otra vez, y tus puntos no cambian.
-4. En una rutina de PandarIA con el método Bilbo o la pirámide, un ejercicio que no haces desde hace más de un mes sugiere menos peso que la última vez, nunca más.
+Qué probar en la 1.15.4
+1. Instala la 1.15.4 encima de la que tengas. Comprueba que siguen tus entrenos, rutinas, diario, agua, ayunos, medidas y fotos.
+2. Con Premium y el ayuno 16:8 en marcha desde hace días, pon en Perfil una edad de 16 años: en Inicio y Nutrición ya no sale ningún consejo que hable de ayunar.
+3. Vuelve a poner tu edad: los consejos salen otra vez y tus puntos no cambian.
+4. Deja una serie sin peso anotado y otra con peso. La próxima vez, las dos sugieren un peso parecido.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

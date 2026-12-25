@@ -1,6 +1,6 @@
-What to test in 1.15.3
-1. Install 1.15.3 over 1.15.2 from the App Store. Check that your workouts, routines, diary, water, fasts, measurements and photos are all still there.
-2. In Profile, set the age to 16 and open Mi PandarIA: “Your fast” no longer appears among the missions, nor does the fasting challenge.
-3. Set your age back: the mission and the challenge return, and your points do not change.
-4. In a PandarIA routine with the Bilbo method or the pyramid, an exercise you have not done for over a month suggests less weight than last time, never more.
+What to test in 1.15.4
+1. Install 1.15.4 over the version you have. Check that your workouts, routines, diary, water, fasts, measurements and photos are all still there.
+2. With Premium and several days of 16:8 fasting, set the age to 16 in Profile: Home and Nutrition no longer show any tip that mentions fasting.
+3. Set your age back: the tips return and your points do not change.
+4. Leave one set without a weight and another with a weight. Next time, both suggest a similar weight.
 If something fails, take a screenshot and send it with “Contact the creator”.

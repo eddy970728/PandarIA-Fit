@@ -121,7 +121,10 @@ for (const [plat, lang] of [['android', 'es'], ['android', 'en'], ['android', 'p
   // 1.15.1: la primera tarjeta es la 1.15.1 (datos listos para la 2.0, deshacer, widgets; el reloj solo en iPhone) y la 1.15 pasa a segunda
   // 1.15.2: la primera tarjeta es la 1.15.2 (datos más protegidos y 7 días gratis, en los dos sistemas) y la 1.15.1 pasa a segunda
   // 1.15.3: la primera tarjeta es la 1.15.3 (ayuno solo para quien puede) y la 1.15.2 pasa a segunda
-  const cardsY = [...w.document.querySelectorAll('#layers .layer:last-child .card')], k153 = cardsY[0] ? cardsY[0].textContent : '';
+  // 1.15.4: la primera tarjeta es la 1.15.4 (consejos de ayuno) y la 1.15.3 pasa a segunda
+  const cardsX = [...w.document.querySelectorAll('#layers .layer:last-child .card')], k154 = cardsX[0] ? cardsX[0].textContent : '';
+  t(/v1\.15\.4/.test(k154) && {es: /Consejos de ayuno más seguros/, en: /Safer fasting tips/, pt: /Dicas de jejum mais seguras/}[lang].test(k154) && {es: /sin peso anotado/, en: /left without a weight/, pt: /sem peso anotado/}[lang].test(k154), `${plat} ${lang}: la 1.15.4 va primero y traducida`);
+  const cardsY = cardsX.slice(1), k153 = cardsY[0] ? cardsY[0].textContent : '';
   t(/v1\.15\.3/.test(k153) && {es: /Más cuidado con el ayuno y los pesos/, en: /More care with fasting and weights/, pt: /Mais cuidado com o jejum e os pesos/}[lang].test(k153) && {es: /te baja el peso en vez de subirlo/, en: /lowers the weight instead of raising it/, pt: /diminui o peso em vez de aumentar/}[lang].test(k153) && {es: /menores de 18 años/, en: /under 18s/, pt: /menores de 18 anos/}[lang].test(k153), `${plat} ${lang}: la 1.15.3 va primero y traducida`);
   const cardsZ = cardsY.slice(1), k152 = cardsZ[0] ? cardsZ[0].textContent : '';
   t(/v1\.15\.2/.test(k152) && {es: /Tus datos, más protegidos/, en: /Your data, better protected/, pt: /Seus dados, mais protegidos/}[lang].test(k152) && {es: /7 días/, en: /7 days/, pt: /7 dias/}[lang].test(k152), `${plat} ${lang}: la 1.15.2 va primero y traducida`);
