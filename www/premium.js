@@ -247,6 +247,9 @@
     scan:'Escanear códigos de barras es parte de Premium.',
     recetas:'Las 2.185 recetas completas (raciones a tu medida, variantes, filtros, favoritas y sustitutos) son parte de Premium. Gratis tienes 1 receta completa al día.',
     despensa:'Mi despensa completa (todas las recetas con lo que tienes, sugerencias y lo que falta) es parte de Premium. Gratis tienes 1 receta al día.',
+    get quecomo(){ return tx('«¿Qué como hoy?» es parte de Premium: PandarIA te propone 3 platos con lo que tienes, tu alimentación y tu objetivo.','“What should I eat today?” is part of Premium: PandarIA suggests 3 dishes with what you have, your diet and your goal.',{pt:'“O que eu como hoje?” faz parte do Premium: o PandarIA sugere 3 pratos com o que você tem, sua alimentação e seu objetivo.'}); },
+    get plancomidas(){ return tx('El plan de comidas de 7 días es parte de Premium.','The 7-day meal plan is part of Premium.',{pt:'O plano de refeições de 7 dias faz parte do Premium.'}); },
+    get compra(){ return tx('La lista de la compra es parte de Premium.','The shopping list is part of Premium.',{pt:'A lista de compras faz parte do Premium.'}); },
     reloj:'Las opciones avanzadas del Apple Watch (zonas de pulso, comidas, secciones y complicaciones) son parte de Premium.',
     consulta:'Las preguntas sobre ti, respondidas con tus datos, son parte de Premium. Las preguntas generales se responden completas también en la versión gratis.',
     customEx:'En la versión gratis puedes crear hasta 5 ejercicios propios.', routines:'En la versión gratis puedes tener hasta 3 rutinas, contando las archivadas. Para crear otra, elimina alguna (en Mis rutinas o en Ajustes › Entrenamiento › Archivadas) o hazte Premium.', anim:'Ver los músculos que trabajan en cada animación es parte de Premium.', notif:'Este aviso es parte de Premium.'
