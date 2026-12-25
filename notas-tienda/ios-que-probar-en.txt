@@ -3,4 +3,5 @@ What to test in 1.15.4
 2. With Premium and several days of 16:8 fasting, set the age to 16 in Profile: Home and Nutrition no longer show any tip that mentions fasting.
 3. Set your age back: the tips return and your points do not change.
 4. Leave one set without a weight and another with a weight. Next time, both suggest a similar weight.
+5. In Nutrition, turn on habits mode and open “Your starting point”: no calorie or protein figure appears.
 If something fails, take a screenshot and send it with “Contact the creator”.

@@ -3,4 +3,5 @@ Qué probar en la 1.15.4
 2. Con Premium y el ayuno 16:8 en marcha desde hace días, pon en Perfil una edad de 16 años: en Inicio y Nutrición ya no sale ningún consejo que hable de ayunar.
 3. Vuelve a poner tu edad: los consejos salen otra vez y tus puntos no cambian.
 4. Deja una serie sin peso anotado y otra con peso. La próxima vez, las dos sugieren un peso parecido.
+5. En Nutrición, activa el modo hábitos y abre «Tu punto de partida»: no sale ninguna cifra de calorías ni de proteína.
 Si algo falla, haz una captura y envíala con «Contacta al creador».

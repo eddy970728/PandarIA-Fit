@@ -35,6 +35,10 @@ const s = kg => ({ t: 'n', kg, reps: 10, done: true });
 for (const dias of [3, 70]) { const p = peso([s(0), s(60), s(60)], dias, 0); ok(`serie sin peso, hace ${dias} días: sugiere cerca de 60, no el mínimo`, p.kg >= 40 && p.kg <= 65 && (dias < 30 || p.kg <= 60), JSON.stringify(p)); }
 { const p = peso([s(60), s(60), s(60)], 3, 0), q = peso([s(60), s(60), s(60)], 70, 0); ok('con todos los pesos anotados nada cambia', p.kg >= 60 && q.kg < 60 && q.kg >= 30, JSON.stringify([p, q])); }
 { const p = peso([s(0), s(0), s(0)], 70, 0); ok('sin ningún peso ese día no se inventa uno', !(p.kg > 0), JSON.stringify(p)); }
+// modo hábitos: «Tu punto de partida» sin cifras de comida (con y sin Premium); sin modo hábitos, todo como antes
+const CIF = /\d[\d.,]*\s*kcal|\d+\s*g (de|of) prot/i, par = (l, prem, js) => ev(`(()=>{ window.isPremium=()=>${prem}; S=DEF(); S.settings.onboarded=true; S.settings.lang='${l}'; S.profile={name:'P',age:30,height:178,weight:80,sex:'h',injuries:[]}; nut().goal='bajar'; ${js} const d=document.createElement('div'); d.innerHTML=partidaHtml(false); return d.textContent; })()`);
+for (const l of ['es', 'en', 'pt']) for (const pr of [true, false]) { let t = par(l, pr, ''); ok(`${l}: sin modo hábitos salen las cifras de siempre`, CIF.test(t), t); t = par(l, pr, 'nut().habitos=true;'); ok(`${l}: en modo hábitos, ninguna cifra`, !CIF.test(t) && /modo hábitos|habits mode/.test(t), t);
+  t = par(l, pr, `nut().habitos=true; S.profile.sex='m'; S.profile.embarazo=true;`); ok(`${l}: hábitos y embarazo: aviso sin cifras`, !CIF.test(t) && /embarazo y la lactancia|pregnancy and breastfeeding|gravidez e na amamentação/.test(t), t); t = par(l, pr, 'nut().habitos=true; S.profile.weight=48;'); ok(`${l}: hábitos y peso bajo: aviso sin cifras`, !CIF.test(t) && /saludable|healthy|saudável/.test(t), t); }
 // 3) nada de la 2.0
 ok('nada de la 2.0 dentro (guardado en archivos, despensa, recetario, clima)', !/PFArchivos|almMasNuevo|KEY_N=|rdTagsBien|ia20\b/.test(src));
 ok('sin errores de JS', !a.errores.filter(e => !/Not implemented/.test(e)).length, a.errores.join(' | '));

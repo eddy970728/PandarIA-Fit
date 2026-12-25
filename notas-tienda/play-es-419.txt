@@ -1,4 +1,4 @@
 • Los consejos de Inicio y de Nutrición ya no hablan de ayunar a quien no se le recomienda: menores de 18 años, embarazo o peso bajo.
 • Si una serie quedó sin peso anotado, la próxima vez PandarIA te sugiere el de la serie más cercana de ese día.
-• Tus puntos, tu historial y todo lo guardado siguen igual.
+• En modo hábitos, «Tu punto de partida» ya no enseña calorías.
 La Temporada 0 de Mi PandarIA termina el 31 de enero: registra todo hasta entonces, que cuenta para lo que viene. Muy pronto llega la 2.0, con algunas sorpresas.

@@ -1,4 +1,4 @@
 • As dicas de Início e de Nutrição não falam mais em jejum a quem não é recomendado: menores de 18 anos, gravidez ou baixo peso.
 • Se uma série ficou sem peso anotado, na próxima vez o PandarIA sugere o da série mais próxima daquele dia.
-• Seus pontos, seu histórico e tudo o que você salvou continuam iguais.
+• No modo hábitos, «Seu ponto de partida» não mostra mais calorias.
 A Temporada 0 do Mi PandarIA termina em 31 de janeiro: registre tudo até lá, que conta para o que vem aí. Em breve chega a 2.0, com algumas surpresas.
