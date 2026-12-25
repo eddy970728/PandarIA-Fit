@@ -434,3 +434,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Prueba nueva `tests/rutinas-azar-24.mjs` (213 comprobaciones por plataforma; Android e iPhone con Glass y reloj; enganchada en `pruebas.mjs`): 80 operaciones mezcladas por idioma (empezar, marcar series con números buenos y malos, añadir, desmarcar, descartar, terminar guardando o cambiando la rutina, pasar tiempo, cambiar idioma y Premium). Tras cada entreno terminado: una sesión nueva, solo series hechas, volumen igual a `sessionVolume`, ids únicos, ningún número negativo guardado, resumen sin NaN ni «…» ni español en en/pt. SIN HALLAZGOS.
 - Falso positivo de mi prueba (corregido en la prueba): una serie marcada sin números usa lo sugerido («Lo de la última vez»), que es lo correcto.
 - Siguiente ronda: Nutrición › Hoy, Recetas, Despensa y diario.
+
+## Ronda 61 · 24 dic 2026 · Nutrición › Hoy y diario al azar
+- Cola de GitHub: la tanda de auditoria.yml 51676145055 (bloque 51+, lanzada a las 22:11 UTC) sigue en curso, igual que «Pruebas del guardado»; no se lanza otra ni se revisa su informe todavía. No se toca la app ni se sube nada a las tiendas (regla de Eddy, 08:45).
+- Prueba nueva `tests/nutricion-azar-24.mjs` (1803 comprobaciones por plataforma; navegador, Android e iPhone con Glass y reloj; enganchada en `pruebas.mjs`): 90 operaciones mezcladas por idioma (añadir alimentos por la ventana de cantidad con ración y comida al azar, quitar, deshacer, copiar ayer, receta propia al diario); tras cada una, total del día = suma de entradas, ids únicos, comidas válidas, «Te quedan / por encima de tu objetivo» = objetivo − comido (es/en/pt), sin NaN, sin «…» y sin español en en/pt. SIN HALLAZGOS.
+- Falsos positivos de mi prueba (corregidos en la prueba): los textos de «quedan / por encima» en inglés y portugués («over your 2.110 kcal goal», «Faltam … de …», «acima da sua meta de»).
+- Nota de entorno: el clon estaba atascado en un rebase viejo; lo abandoné y lo alineé con origin/v2.0.
+- Siguiente ronda: Agua y mascotas.
