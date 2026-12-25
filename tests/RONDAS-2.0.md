@@ -487,3 +487,13 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - idiomas-auditoria en es→en y es→pt, Android e iPhone: lo marcado «en pantalla» son falsos positivos conocidos (citas científicas en inglés, la palabra «mate», la marca WhatsApp, el panel de diagnóstico). «Más opciones» sin traducir en inglés solo aparece fuera de pantalla (sitio vacío) y el texto sí tiene traducción en la app: sin efecto visible. SIN HALLAZGOS.
 - Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo y enlazado.
 - Siguiente ronda: Rutinas, editor y entreno en curso.
+
+## Ronda 68 · 25 dic 2026 · Rutinas, editor y entreno en curso + informe de la tanda bloque 60
+- Informe de la tanda 51756806883 (bloque 60, semilla 63, 1095 días) revisado. «errores 127» = jsdom «Not implemented: navigation»; «datos 48» = entrenos de rutinas eliminadas con aviso y «datos al 61–81 % del límite tras 2 años» (aviso, no fallo); Filesystem readFile/mkdir = simulador de iPhone (aceptado).
+- ERROR REAL, menor (va a «Correcciones»): si la primera serie de un ejercicio es «mini», «bajada» o «segunda mitad» (se pueden borrar las normales en el editor: `edDelSet` solo exige dejar una serie), `suggestSet0` usa el kg escrito en la rutina y no el historial (`main=k>=0?…:{kg:set.kg}`). Reproducido a mano: historial 6,8 kg, rutina con mini de 46 kg → sugiere 46. Explica los avisos «salto de peso: sentadilla_goblet… Mini serie tras la pausa», «vuelve tras N días… sugiere más peso» y «dolor en rojo… sugiere» (U6113).
+- Prueba nueva `tests/series-metodo-25.mjs`: FALLA a propósito, NO enganchada en `pruebas.mjs` hasta que Eddy mande corregir.
+- EN ESTUDIO: «serie con 610–857 kg» (U6033, YOGA, +5 % por sesión: probable bucle de la simulación que nunca falla) y «modo viaje: no empezó el entreno ni avisó» (1 persona; el texto capturado es la ventana «Subiste a Explorador II»: probable falso positivo). Repetidas en segundo plano (`LISTA=132` y `LISTA=212`, bloque 60, semilla 63).
+- Repasadas en verde en navegador, Android e iPhone con reloj: rutinas-20, rutinas-datos-20, rutinas-azar-24, editor-24, entreno-curso-23, entrenos-detalle-24, nombres-rutinas, rutina-archivar.
+- Nota de entorno: el clon estaba en un rebase atascado; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo y enlazado.
+- Cola de GitHub: no hay tanda en curso y la última ya está revisada → lanzada la siguiente (bloque 63, semilla 64, 365 días). Los «Compilar APK y AAB» los lanza la sesión principal.
+- Siguiente ronda: Nutrición › Hoy, Recetas, Despensa y diario.
