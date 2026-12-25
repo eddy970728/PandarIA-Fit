@@ -534,3 +534,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Repasadas en verde (navegador, Android e iPhone con reloj): historial-20 (342), historial-23, historial-24 (123), historial-azar-24 (2349), historial-datos-20 (657), historial-dias-24 (272). SIN HALLAZGOS.
 - Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo y enlazado.
 - Siguiente ronda: Ajustes, copia de seguridad, importar y exportar, nube, música e idiomas.
+
+## Auditoría (sesión principal) · 25 dic 2026, 19:52
+- Informe de 51827576620 (bloque 66, semilla 65, 730 días, sobre f49a8aa) leído: 303 personas sin datos perdidos ni reglas de salud rotas; «errores 120» = navegación de jsdom; «datos 32» = rutinas eliminadas con aviso; emulador de Android y capturas, 0 hallazgos nuevos. El único fallo (2 textos en español en lo que recibe el reloj) ya está corregido en v2.0 (reloj-idiomas pasa).
+- Lanzada la siguiente: 51860050979 (bloque 69, semilla 66, 1.095 días), con la ronda 2 dentro. No lanzar otra hasta que termine.
