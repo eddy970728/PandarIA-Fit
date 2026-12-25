@@ -17,7 +17,8 @@ public class PandaWidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setWidgetData", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "consumeWidgetActions", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "workout", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "estado", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "estado", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "copiaNube", returnType: CAPPluginReturnPromise)
     ]
     private var ultimoJSON = ""
     private var observador: NSObjectProtocol?
@@ -64,6 +65,27 @@ public class PandaWidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
         } else { r["vivoPermitido"] = false }
         #endif
         call.resolve(r)
+    }
+
+    /// 2.0 · Marca (fuera = true) o desmarca carpetas y archivos para que la copia general del iPhone (iCloud) no se los lleve.
+    /// Solo cambia esa marca: no mueve, no abre y no borra nada. «b»: L = Library, D = Documents. Lo que no existe se salta.
+    @objc func copiaNube(_ call: CAPPluginCall) {
+        let fuera = call.getBool("fuera") ?? false
+        let rutas = call.getArray("rutas")?.compactMap { $0 as? [String: Any] } ?? []
+        DispatchQueue.global(qos: .utility).async {
+            let fm = FileManager.default
+            var hechas = 0, fallos: [String] = []
+            for r in rutas {
+                guard let p = r["p"] as? String, !p.isEmpty, !p.contains(".."),
+                      let base = fm.urls(for: (r["b"] as? String) == "D" ? .documentDirectory : .libraryDirectory, in: .userDomainMask).first else { continue }
+                var u = base.appendingPathComponent(p)
+                guard fm.fileExists(atPath: u.path) else { continue }
+                var v = URLResourceValues()
+                v.isExcludedFromBackup = fuera
+                do { try u.setResourceValues(v); hechas += 1 } catch { fallos.append(p) }
+            }
+            call.resolve(["hechas": hechas, "fallos": fallos])
+        }
     }
 
     @objc func consumeWidgetActions(_ call: CAPPluginCall) {

@@ -12,7 +12,7 @@
   // 1.15.1 escribe esta copia (con fotos) antes de pasar a la 2.0; la 2.0 la usa como último recurso si encuentra los datos vacíos
   const ANTES20 = 'pandaria-antes-2.0.json';
   // 2.0 · Batería 5: almacén de archivos de la app instalada (los usa el guardado nuevo de index.html: «datos/…» y «fotos/…»).
-  // iPhone: carpeta Library de la app (no la ve el usuario, entra en la copia de iCloud del teléfono); Android: datos internos.
+  // iPhone: carpeta Library de la app (no la ve el usuario; desde la 2.0 no entra en la copia de iCloud: ver 13b); Android: datos internos.
   // Cada función contesta siempre: leer da null si el archivo no existe o no se puede leer; escribir y borrar lanzan si fallan.
   if (FS){ const DIR = (C.getPlatform && C.getPlatform() === 'ios') ? 'LIBRARY' : 'DATA';
     window.PFArchivos = { ok: true, tipo: DIR === 'LIBRARY' ? 'ios' : 'android',
@@ -132,7 +132,8 @@
     try{ if (typeof window.PF_almLeer === 'function'){ const r = await window.PF_almLeer();
         if (r && r.D && Array.isArray(r.D.routines) && Array.isArray(r.D.sessions)){
           return recuperado(JSON.stringify(r.D)); } } }catch(e){}
-    for (const path of [BACKUP, BACKUP_PREV, 'anterior', ANTES20]){
+    for (const path of [BACKUP, BACKUP_PREV, 'anterior', 'nube', ANTES20]){
+      if (path === 'nube'){ try{ if (IOS && typeof window.PF_nube === 'object' && await window.PF_nube.recuperar(recuperado)) return true; }catch(e){ if (window.PF_RECARGANDO) window.PF_RECARGANDO = false; } continue; }
       // (2.0 · Batería 5, entrega 2: la copia del día anterior de los archivos va después de la copia interna, que es más nueva)
       if (path === 'anterior'){ try{ const r = typeof window.PF_almLeerAnterior === 'function' ? await window.PF_almLeerAnterior() : null;
           if (r && r.D && Array.isArray(r.D.routines) && Array.isArray(r.D.sessions)) return recuperado(JSON.stringify(r.D)); }catch(e){} continue; }
@@ -161,11 +162,13 @@
       }
       await FS.writeFile({path:BACKUP, directory:'DATA', encoding:'utf8', data});
     }catch(e){}
+    if (window.PF_nube) window.PF_nube.pedir();
   }
   // 1.13 (auditoría): «Borrar todos los datos» también borra las copias internas y las de antes de cada actualización
   window.PF_borrarCopias = async () => {
     lastPrevDay = new Date().toDateString();   // que la próxima copia no rote la vieja a «anterior»
     for (const path of [BACKUP, BACKUP_PREV, ANTES20]) { try{ await FS.deleteFile({path, directory:'DATA'}); }catch(e){} }
+    if (window.PF_nube) try{ await window.PF_nube.borrar(); }catch(e){}
     try{ const r = await FS.readdir({path:'', directory:'DATA'}); for (const f of (r.files || [])){ const n = typeof f === 'string' ? f : f.name; if (/^pandaria-antes-v\d+\.json$/.test(n || '')) try{ await FS.deleteFile({path:n, directory:'DATA'}); }catch(e){} } }catch(e){}
   };
   const scheduleBackup = () => { clearTimeout(bkT); bkT = setTimeout(writeBackup, 3000); };
@@ -1263,7 +1266,7 @@
   async function hcPedir(){
     try{
       const st = await HC.requestAuthorization({read: HC_READ_WK, write: HC_WRITE});
-      const s0 = HCS(); s0.on = true; s0.perm13 = true; s0.perm20 = true; s0.wkPerm = wkConcedido(st); s0.writeFood = s0.writeWater = true; save(); await hcSync(true); refreshHc(); toast('Health Connect conectado'); if (s0.wkPerm) wkPrimera();
+      const s0 = HCS(); s0.on = true; s0.perm13 = true; s0.perm20 = true; s0.wkPerm = wkConcedido(st); s0.writeFood = s0.writeWater = true; if (S.saludVuelve) delete S.saludVuelve.pide; save(); await hcSync(true); refreshHc(); toast('Health Connect conectado'); if (s0.wkPerm) wkPrimera();
     }catch(e){
       // 1.6: en iPhone se dice el motivo real. Instalada con AltStore y un Apple ID gratuito, Apple no da el permiso de Salud a la app
       const m = String(e && (e.message || e) || '');
@@ -1292,6 +1295,7 @@
     // 1.13: primero los entrenos y los datos del reloj, sin esperar a pasos, peso, sueño… (si una lectura tarda, no los frena)
     relojPend();
     hcWorkouts(now);
+    if (S.saludVuelve) saludVolver(force);
     if (s.steps) try{
       // 2.0 · ronda 2: la primera vez se piden 28 días (para el objetivo de pasos); después, los 7 de siempre
       const guardados = typeof pasosDias === 'function' ? pasosDias(28).length : 28, desdeP = guardados < 14 ? d0.getTime() - 27 * 86400000 : start7;
@@ -1492,6 +1496,146 @@
   A.hcWkActivar = () => hcAviso(async () => { const s = HCS(); const falta = () => toast(tx(`Falta el permiso de entrenos en ${ORIGEN()}`,`Missing workouts permission in ${ORIGEN()}`,{pt:`Falta a permissão de treinos no ${ORIGEN()}`}));
     try{ const st = await HC.requestAuthorization({read: HC_READ_WK, write: HC_WRITE}); if (!wkConcedido(st)){ falta(); refreshHc(); return; } s.wkPerm = true; s.wk = true; save(); refreshHc(); wkPrimera(); }catch(e){ falta(); } });
   window.PF_wk = {wkFiltrar, wkSesion, wkImportar, wkPrimera, hcWorkouts};
+  /* ---------- 13b. 2.0 · Copia general del iPhone (iCloud) sin lo leído de Salud (norma 5.1.3 de Apple; aprobado por Eddy, 25 dic) ----------
+     En el teléfono no cambia nada: la app guarda y lee todo donde siempre. Lo que cambia es qué entra en la copia que Apple hace del iPhone:
+     - se escribe una copia aparte («nube/copia.a» y «.b», en Library) con todos los datos MENOS lo que se leyó de Salud;
+     - solo cuando esa copia está escrita y comprobada, lo demás (que sí lleva datos de Salud) se marca para que iCloud no lo copie. Si no se
+       pudo escribir ninguna, no se marca nada y la copia del iPhone sigue como siempre: nadie se queda sin copia.
+     Al restaurar en otro iPhone, la app encuentra solo esa copia, abre con ella y vuelve a leer de Salud lo que faltaba (S.saludVuelve lleva la
+     lista de lo que falta: identificadores y fechas, nunca valores). En Android no aplica: sigue la copia de Google como hasta ahora. */
+  const NUBE = ['nube/copia.a', 'nube/copia.b'], NUBE_L = ['WebKit', 'datos', 'anterior', 'antes', 'cuaderno'];
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x);
+  const SAL_EXT = ['id','routineId','routineName','start','end','intensity','items','prs','vol','cardio','ext'];
+  // Quita de D (una copia suelta, nunca S) lo leído de Salud y apunta en D.saludVuelve qué hay que volver a leer
+  function nubeSepara(D){
+    const V = obj(D.saludVuelve) ? D.saludVuelve : {v: 1}; ['ses', 'med', 'dias'].forEach(k => { if (!obj(V[k])) V[k] = {}; });
+    if (Array.isArray(D.sessions)) D.sessions = D.sessions.filter(x => {
+      if (!obj(x)) return true;
+      if (obj(x.ext) && x.ext.src === 'salud'){ const pid = x.ext.pid || String(x.start), e = {ini: x.start};
+        for (const k of Object.keys(x)) if (!SAL_EXT.includes(k) && !['reloj', 'relojDatos', 'hk', 'relojN', 'relojBack', 'relojVuelve'].includes(k)) (e.x = e.x || {})[k] = x[k];
+        V.ses[pid] = e; return false; }
+      const f = (obj(x.reloj) ? 1 : 0) | (obj(x.relojDatos) ? 2 : 0); if (f) x.relojVuelve = (+x.relojVuelve || 0) | f;
+      if (obj(x.reloj)) delete x.reloj; delete x.relojDatos; delete x.hk; return true; });
+    if (Array.isArray(D.measures)) D.measures = D.measures.filter(m => {
+      if (!obj(m) || m.src !== 'hc') return true;
+      const e = {id: m.id}; if (m.tReg) e.tReg = m.tReg; V.med[m.date] = e;
+      const otros = Object.keys(m).some(k => !['id', 'date', 'peso', 'src', 'tReg'].includes(k) && m[k] != null && m[k] !== ''); if (otros){ e.con = 1; delete m.peso; delete m.src; } return otros; });
+    if (obj(D.diaLog)) for (const k of Object.keys(D.diaLog)){ const d = D.diaLog[k]; if (!obj(d)) continue; let f = V.dias[k] || '';
+      [['su', 's'], ['rhr', 'r'], ['hrv', 'h']].forEach(([c, l]) => { if (d[c] != null){ if (!f.includes(l)) f += l; delete d[c]; } }); if (f) V.dias[k] = f; }
+    const P = D.pasos; if (obj(P)){ const ds = Object.keys(obj(P.d) ? P.d : {}).sort();
+      if (ds.length){ V.pasos = Math.max(+V.pasos || 0, ds.length); V.pasosDe = V.pasosDe && V.pasosDe < ds[0] ? V.pasosDe : ds[0]; }
+      delete P.d; delete P.hr; delete P.hn; delete P.hoy;
+      if (obj(P.s)) for (const k of Object.keys(P.s)){ const l = obj(D.diaLog) && D.diaLog[k]; if (!(l && l.ck && l.ck.sleep === 0)) delete P.s[k]; } }
+    // lo que el cuaderno aprendió a partir del sueño y los pasos: se vuelve a aprender solo con los datos
+    const C = D.cuaderno; if (obj(C) && obj(C.items)){ let q = false; for (const k of Object.keys(C.items)) if (/^(sueno|pasos)/.test((C.items[k] || {}).tipo || k)){ delete C.items[k]; q = true; } if (q && C.h) try{ cuadSellar(C); }catch(e){} }
+    if (Object.keys(V.ses).length || Object.keys(V.med).length || Object.keys(V.dias).length || V.pasos || (D.sessions || []).some(x => x && x.relojVuelve)) D.saludVuelve = V; else delete D.saludVuelve;
+    return D;
+  }
+  // Las otras claves pequeñas de la app (que ya tuvo suscripción, avisos vistos…), que iban en la misma carpeta. Nunca copias de los datos.
+  function nubeClaves(){ const o = {}; try{ for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (!/^(pf-|pandaria-)/.test(k) || k.startsWith(KEY) || /^pandaria-fit-antes-/.test(k) || k === 'pandaria-fit-clima') continue;
+      const v = localStorage.getItem(k); if (v && v.length < 20000) o[k] = v; } }catch(e){} return o; }
+  const nubeLeer1 = t => { if (typeof t !== 'string') return null; const i = t.lastIndexOf('\n'); if (i < 0 || almSuma(t.slice(0, i)) !== t.slice(i + 1)) return null; try{ const o = JSON.parse(t.slice(0, i)); return o && o.d && Array.isArray(o.d.sessions) && Array.isArray(o.d.routines) ? o : null; }catch(e){ return null; } };
+  const nubeFS = n => FS.readFile({path: n, directory: 'LIBRARY', encoding: 'utf8'}).then(r => typeof r.data === 'string' ? r.data : null).catch(() => null);
+  async function nubeLeer(){ const L = []; for (const n of NUBE){ const o = nubeLeer1(await nubeFS(n)); if (o) L.push({o, n}); } return L.sort((a, b) => (+b.o.gen || 0) - (+a.o.gen || 0))[0] || null; }
+  let nubeT = null, nubeCola = Promise.resolve(), nubeUlt = '', nubeEst = null, nubeAl = 0;
+  async function nubeMarcar(fuera){ const W = P('PandaWidgets'); if (!W || !W.copiaNube) return;
+    const L = NUBE_L.map(p => ({b: 'L', p})); [BACKUP, BACKUP_PREV, ANTES20].forEach(p => L.push({b: 'D', p}));
+    try{ const r = await FS.readdir({path: '', directory: 'DATA'}); (r.files || []).forEach(f => { const n = typeof f === 'string' ? f : f.name; if (/^pandaria-antes-v[\w.-]+\.json$/.test(n || '') && n !== ANTES20) L.push({b: 'D', p: n}); }); }catch(e){}
+    await W.copiaNube({fuera: !!fuera, rutas: L}); }
+  function nubeHacer(){ if (!IOS || !FS) return Promise.resolve(false); clearTimeout(nubeT); nubeT = null;
+    nubeCola = nubeCola.catch(() => {}).then(async () => {
+      if (window.PF_RECARGANDO || window.PF_DANADO || !S || !S.settings || !S.settings.onboarded) return false;
+      let bien = false;
+      try{
+        if (!nubeEst) nubeEst = (await nubeLeer()) || {n: NUBE[1], o: {gen: 0}, nada: true};
+        if (typeof window.fotosListo === 'function') await window.fotosListo();
+        const d = nubeSepara(JSON.parse(window.datosCompletosJSON())), cuerpo = JSON.stringify({ls: nubeClaves(), d});
+        if (cuerpo !== nubeUlt){ const gen = (+nubeEst.o.gen || 0) + 1, j = '{"v":1,"gen":' + gen + ',"t":' + Date.now() + ',' + cuerpo.slice(1), txt = j + '\n' + almSuma(j), n = nubeEst.n === NUBE[0] ? NUBE[1] : NUBE[0];
+          await FS.writeFile({path: n, directory: 'LIBRARY', encoding: 'utf8', data: txt, recursive: true});
+          if (await nubeFS(n) !== txt) throw new Error('no se pudo comprobar');
+          nubeEst = {n, o: {gen}}; nubeUlt = cuerpo; }
+        bien = true; nubeAl = Date.now();
+      }catch(e){ almDiag('copia para la nube: ' + (e && e.message)); }
+      // sin ninguna copia buena no se aparta nada: la copia del iPhone sigue llevándolo todo, como antes
+      try{ await nubeMarcar(bien || !!(nubeEst && !nubeEst.nada)); }catch(e){ almDiag('marcar para la nube: ' + (e && e.message)); }
+      return bien; });
+    return nubeCola; }
+  if (IOS && FS) window.PF_nube = { separa: nubeSepara, leer: nubeLeer, hacer: nubeHacer,
+    pedir: () => { if (nubeT) return; nubeT = setTimeout(nubeHacer, nubeAl ? 5 * 60000 : 15000); },
+    borrar: async () => { clearTimeout(nubeT); nubeT = null; await nubeCola.catch(() => {}); for (const n of NUBE) try{ await FS.deleteFile({path: n, directory: 'LIBRARY'}); }catch(e){} nubeUlt = ''; nubeEst = null; try{ await nubeMarcar(false); }catch(e){} },
+    recuperar: async poner => { const r = await nubeLeer(); if (!r) return false; const D = r.o.d; if (obj(D.saludVuelve)){ D.saludVuelve.r = Date.now(); D.saludVuelve.pide = 1; }
+      for (const k of Object.keys(r.o.ls || {})) try{ if (localStorage.getItem(k) == null) localStorage.setItem(k, r.o.ls[k]); }catch(e){}
+      return poner(JSON.stringify(D)); } };
+  // Vuelve a leer de Salud lo que no iba en la copia. Cada cosa sale de la lista cuando llega; lo que tarde (Salud puede tardar días en
+  // bajar de iCloud) se vuelve a buscar cada 6 horas, hasta 60 días. Nunca quita ni cambia nada que la app ya tenga.
+  let volverOcupado = false;
+  async function saludVolver(ya){
+    const V = S.saludVuelve, s = HCS(); if (!IOS || !HC || !s.on || !obj(V) || V.pide || volverOcupado) return;
+    const now = Date.now(); if (!ya && now - (+V.ult || 0) < 6 * 3600000) return; volverOcupado = true; let cambio = false;
+    const vale = () => S.saludVuelve === V;   // si mientras tanto se borraron o importaron datos, no se toca nada
+    ['ses', 'med', 'dias'].forEach(k => { if (!obj(V[k])) V[k] = {}; });
+    const kT = k => new Date(k + 'T12:00').getTime();
+    try{
+      // entrenos de otras apps
+      if (Object.keys(V.ses).length && s.wk){
+        const pend = V.ses; let a = Math.min(...Object.values(pend).map(x => +x.ini || now)) - 86400000;
+        for (let i = 0; i < 40 && a < now; i++){
+          const r = await conLimite(HC.queryWorkouts({startDate: iso(a), endDate: iso(now), limit: 300, ascending: true}), 25000), L = r.workouts || [];
+          for (const w of L){ const ini = Date.parse(w.startDate), fin = Date.parse(w.endDate), pid = w.platformId || String(ini), e = pend[pid]; if (!e || !(fin > ini)) continue;
+            const c = {w: Object.assign({}, w, {sourceName: nombreOrigen(w)}), ini, fin, dur: (fin - ini) / 1000};
+            let hr = null; try{ const q = await HC.readSamples({dataType: 'heartRate', startDate: iso(ini), endDate: iso(fin), limit: 3000}), v = (q.samples || []).map(x => +x.value).filter(x => x > 30 && x < 230); if (v.length >= 3) hr = v.reduce((m, x) => m + x, 0) / v.length; }catch(_){}
+            if (!vale()) return;
+            const ses = Object.assign(wkSesion(c, hr), e.x || {}); delete pend[pid]; cambio = true;
+            if (S.sessions.some(x => x && (x.id === ses.id || (x.start && x.end && wkSolapa({ini: x.start, fin: x.end}, c) > 0.5)))) continue;
+            let n = S.sessions.length; while (n > 0 && ((S.sessions[n - 1] || {}).end || 0) > ses.end) n--; S.sessions.splice(n, 0, ses); }
+          if (L.length < 300 || !Object.keys(pend).length) break;
+          const u = Date.parse(L[L.length - 1].startDate); if (!(u > a)) break; a = u; } }
+      // pesos
+      if (Object.keys(V.med).length && s.weight){ const ks = Object.keys(V.med).map(Number).filter(x => x > 0).sort((x, y) => x - y);
+        if (ks.length){ const L = await leerTramos('weight', ks[0] - 60000, Math.min(now, ks[ks.length - 1] + 60000)); if (!vale()) return;
+          L.forEach(y => { const t = Date.parse(y.startDate), e = V.med[t]; if (!e || !(+y.value > 20)) return; const peso = Math.round(+y.value * 10) / 10; delete V.med[t]; cambio = true;
+            const ya1 = S.measures.find(m => m && m.id === e.id); if (ya1){ if (e.con && ya1.peso == null){ ya1.peso = peso; ya1.src = 'hc'; } return; }
+            const m = {id: e.id || uid(), date: t, peso, src: 'hc'}; if (e.tReg) m.tReg = e.tReg;
+            let n = S.measures.length; while (n > 0 && ((S.measures[n - 1] || {}).date || 0) > t) n--; S.measures.splice(n, 0, m); }); } }
+      // sueño, pulso en reposo y variabilidad de cada día
+      { const ks = Object.keys(V.dias).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+        if (ks.length){ const a = kT(ks[0]) - 36 * 3600000, b = Math.min(now, kT(ks[ks.length - 1]) + 12 * 3600000), por = {}; const hay = l => ks.some(k => V.dias[k].includes(l));
+          const pon = (k, c, v) => { (por[k] = por[k] || {})[c] = v; };
+          if (s.sleep && hay('s')) nochesSueno(await leerTramos('sleep', a, b, 0, 5 * 86400000)).forEach(n => { const k = dayKey(n.fin); if (!por[k] || por[k].su == null || n.min > por[k].su) pon(k, 'su', Math.round(n.min)); });
+          const ult = async (tipo, c, lo, hi) => (await leerTramos(tipo, a, b)).filter(y => +y.value > lo && +y.value < hi).sort((x, y) => Date.parse(x.startDate) - Date.parse(y.startDate)).forEach(y => pon(dayKey(Date.parse(y.startDate)), c, Math.round(+y.value)));
+          if (s.hr && hay('r')) await ult('restingHeartRate', 'rhr', 25, 150); if (s.hrv && hay('h')) await ult('heartRateVariability', 'hrv', 5, 300);
+          if (!vale()) return; const Kh = kb('conexion.sueno').horas * 60;
+          ks.forEach(k => { let f = V.dias[k]; [['su', 's'], ['rhr', 'r'], ['hrv', 'h']].forEach(([c, l]) => { if (!f.includes(l) || !por[k] || por[k][c] == null) return; S.diaLog = S.diaLog || {}; const d = S.diaLog[k] = S.diaLog[k] || {}; if (d[c] == null) d[c] = por[k][c]; f = f.replace(l, ''); cambio = true;
+              if (c === 'su' && d.su < Kh && S.pasos){ pasosS().s[k] = 1; } }); if (f) V.dias[k] = f; else delete V.dias[k]; }); } }
+      // pasos de cada día
+      if (V.pasos && s.steps && V.pasosDe){ const r = await HC.queryAggregated({dataType: 'steps', startDate: iso(new Date(V.pasosDe + 'T00:00').getTime()), endDate: iso(now), bucket: 'day', aggregation: 'sum'}); if (!vale()) return;
+        const L = (r.samples || []).map(x => ({k: dayKey(Date.parse(x.startDate) + 2 * 3600000), n: x.value})).filter(x => x.n > 0); if (L.length) pasosPon(L);
+        if (L.filter(x => x.k >= V.pasosDe).length >= V.pasos * 0.9){ delete V.pasos; delete V.pasosDe; cambio = true; } }
+      // pulso, pasos y calorías del reloj en los entrenos propios
+      if (s.hr !== false){ const L = S.sessions.filter(x => x && x.relojVuelve && x.start && x.end).slice(-60);
+        for (const x of L){ const f = +x.relojVuelve, d = await relojLeer(x); if (!vale()) return; if (!d.hrs.length && !d.pasos) continue; cambio = true;
+          if ((f & 1) && !obj(x.reloj)) relojGuardar(x.id, d.hrs, d.pasos);
+          if ((f & 2) && !obj(x.relojDatos)){ const o = {}; if (d.hrs.length) o.pulso = Math.round(d.hrs.reduce((m, y) => m + y, 0) / d.hrs.length);
+            try{ const r = await HC.queryWorkouts({startDate: iso(x.start - 600000), endDate: iso(x.end + 600000), limit: 20, ascending: true}); const w = (r.workouts || []).find(y => /pandaria/i.test((y.sourceId || '') + (y.sourceName || '')) && +y.totalEnergyBurned > 0 && wkSolapa({ini: x.start, fin: x.end}, {ini: Date.parse(y.startDate), fin: Date.parse(y.endDate)}) > 0.5); if (w) o.kcal = Math.round(+w.totalEnergyBurned); }catch(_){}
+            if (Object.keys(o).length) x.relojDatos = o; }
+          delete x.relojVuelve; } }
+    }catch(e){} finally{ volverOcupado = false; }
+    if (!vale()) return;
+    V.ult = now; const falta = Object.keys(V.ses).length + Object.keys(V.med).length + Object.keys(V.dias).length + (V.pasos ? 1 : 0) + (S.sessions.some(x => x && x.relojVuelve) ? 1 : 0);
+    if (!falta || (V.r && now - V.r > 60 * 86400000)){ delete S.saludVuelve; S.sessions.forEach(x => { if (x) delete x.relojVuelve; }); }
+    save(); if (cambio){ PF_DV++; setTimeout(() => { try{ cuadTalVez(); }catch(e){} }, 1500); render.keep = true; render(); }
+  }
+  window.PF_saludVolver = saludVolver;
+  // La primera vez que se abre tras restaurar el iPhone: se explica y se pide conectar Salud (el permiso no viaja en la copia)
+  function saludVuelvePide(){
+    const V = S && S.saludVuelve; if (!IOS || !obj(V) || !V.pide || !S.settings.onboarded) return;
+    if (LAYERS.length || MODALS.length || S.active){ setTimeout(saludVuelvePide, 5000); return; }
+    confirmBox({title: tx('Tus datos ya están aquí', 'Your data is here', {pt: 'Seus dados já estão aqui'}),
+      text: tx('Solo falta lo que PandarIA leyó de Salud: pasos, sueño, pulso, pesos y entrenos de otras apps. Por las normas de Apple, eso no va en la copia de iCloud. Conecta Salud y lo volvemos a leer.', 'Only what PandarIA read from Health is missing: steps, sleep, heart rate, weights and workouts from other apps. Under Apple rules, that does not go in the iCloud backup. Connect Health and we will read it again.', {pt: 'Só falta o que o PandarIA leu do Saúde: passos, sono, frequência cardíaca, pesos e treinos de outros apps. Pelas regras da Apple, isso não vai na cópia do iCloud. Conecte o Saúde e vamos ler de novo.'}),
+      okText: tx('Conectar Salud', 'Connect Health', {pt: 'Conectar o Saúde'}), ok: () => hcPedir(),
+      noText: tx('Ahora no', 'Not now', {pt: 'Agora não'}), no: () => { const v = S.saludVuelve; if (v) delete v.pide; HCS().on = false; save(); }});
+  }
+  setTimeout(saludVuelvePide, 3000);
   function refreshHc(){ if (LAYERS.length && LAYERS[LAYERS.length - 1].t === 'hcMenu') refreshTop(); else { render.keep = true; render(); } }
   // Escribir entrenos en Salud / Health Connect (Premium).
   // 1.13: en iPhone se guarda como ENTRENO de Salud (tipo, duración y calorías estimadas), no solo como calorías sueltas.
@@ -1708,7 +1852,7 @@
     syncBars();
     if (App){
       if (!IOS) App.addListener('backButton', onBack);
-      App.addListener('pause', () => { save(true); writeBackup(); onPauseNotif(); svcSync(true); pushWidgets(true); });
+      App.addListener('pause', () => { save(true); writeBackup().then(() => window.PF_nube && window.PF_nube.hacer()).catch(() => {}); onPauseNotif(); svcSync(true); pushWidgets(true); });
       App.addListener('resume', () => { onResumeNotif(); svcResync(); consumeWidget(); hcSync(false); if (S.active || (typeof INT !== 'undefined' && INT)) { awakeOn = false; keepAwake(); } render.keep = true; render(); if (LAYERS.length && !capaConCampos()) refreshTop(); });
     }
     if (S.active) keepAwake();
