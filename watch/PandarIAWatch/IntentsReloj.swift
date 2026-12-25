@@ -38,9 +38,17 @@ enum PendientesReloj {
 private func ttR(_ es: String, _ en: String, _ pt: String) -> String { let i = DatosComplicacion.idiomaSistema; return i == "en" ? en : (i == "pt" ? pt : es) }
 
 @available(watchOS 10.0, *)
+enum RelojBebidaVoz: String, AppEnum {
+    case agua, cafe, te, infusion, leche, jugo, refresco
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Bebida"
+    static var caseDisplayRepresentations: [RelojBebidaVoz: DisplayRepresentation] = [.agua: "otro vaso de agua", .cafe: "un café", .te: "un té", .infusion: "una infusión", .leche: "un vaso de leche", .jugo: "un jugo de naranja", .refresco: "un refresco"]
+}
+@available(watchOS 10.0, *)
 struct RelojAguaIntent: AudioPlaybackIntent {
     static var title: LocalizedStringResource = "Añadir agua"
-    static var description = IntentDescription("Suma tu vaso de siempre al agua de hoy.")
+    static var description = IntentDescription("Suma tu vaso de siempre al agua de hoy, o apunta un café, un té u otra bebida.")
+    @Parameter(title: "Bebida", default: .agua) var bebida: RelojBebidaVoz
+    static var parameterSummary: some ParameterSummary { Summary("Añadir \(\.$bebida)") }
     func perform() async throws -> some IntentResult & ProvidesDialog {
         #if PF_EXT
         var d = LlaveroComplicaciones.leer() ?? DatosComplicacion()
@@ -51,6 +59,15 @@ struct RelojAguaIntent: AudioPlaybackIntent {
         WidgetCenter.shared.reloadAllTimelines()
         return .result(dialog: IntentDialog(stringLiteral: "+\(Int(ml)) ml"))
         #else
+        if bebida != .agua {   // 25 dic · otra bebida (Premium en el reloj): la apunta el iPhone en su diario
+            let b = bebida.rawValue
+            let txt: String = await MainActor.run {
+                let t = Tienda.compartida; guard t.premium else { return vozPremium() }
+                t.anotarBebidaVoz(b); return t.voz?.beb?[b]?.t ?? L("Apuntado.", "Added.", "Anotado.")
+            }
+            await darTiempo()
+            return .result(dialog: IntentDialog(stringLiteral: txt))
+        }
         let ml: Double = await MainActor.run { let t = Tienda.compartida; aplicarPendientesReloj(t); let v = t.agua?.vaso.ml ?? 250; t.tomarAgua(v, nombre: t.agua?.vaso.n); return v }
         await darTiempo()
         return .result(dialog: IntentDialog(stringLiteral: ttR("Sumados \(Int(ml)) ml de agua", "Added \(Int(ml)) ml of water", "Somados \(Int(ml)) ml de água")))
@@ -123,6 +140,15 @@ private func duracionR(_ s: Double) -> String {
     return L("Hoy todavía no has apuntado comida.", "You have not logged any food today.", "Hoje você ainda não anotou comida.")
 }
 
+@MainActor private func vozHoy(_ t: Tienda) -> Bool { t.voz?.day == clave(Date()) }
+@MainActor private func vozAbrir() -> String { L("Abre PandarIA en el iPhone un momento y vuelve a preguntarme.", "Open PandarIA on your iPhone for a moment and ask me again.", "Abra o PandarIA no iPhone um momento e pergunte de novo.") }
+@MainActor private func vozUltimo(_ t: Tienda) -> String {
+    guard let ms = t.voz?.ult?.t, let x = t.voz?.ult?.x else { return L("Todavía no tienes entrenos guardados.", "You have no saved workouts yet.", "Você ainda não tem treinos salvos.") }
+    let c = Calendar.current, n = max(0, c.dateComponents([.day], from: c.startOfDay(for: Date(timeIntervalSince1970: ms / 1000)), to: c.startOfDay(for: Date())).day ?? 0)
+    let cu = n == 0 ? L("hoy", "today", "hoje") : (n == 1 ? L("ayer", "yesterday", "ontem") : L("hace \(n) días", "\(n) days ago", "há \(n) dias"))
+    return L("Tu último entreno fue \(cu): \(x).", "Your last workout was \(cu): \(x).", "Seu último treino foi \(cu): \(x).")
+}
+
 @available(watchOS 10.0, *)
 enum RelojComidaVoz: String, AppEnum {
     case desayuno, almuerzo, merienda, cena
@@ -131,9 +157,9 @@ enum RelojComidaVoz: String, AppEnum {
 }
 @available(watchOS 10.0, *)
 enum RelojDatoVoz: String, AppEnum {
-    case semana, deficit, agua, ayuno
+    case semana, deficit, agua, ayuno, proteina, recuperacion, puntos, entreno
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "Dato"
-    static var caseDisplayRepresentations: [RelojDatoVoz: DisplayRepresentation] = [.semana: "mi semana", .deficit: "mi déficit", .agua: "mi agua", .ayuno: "mi ayuno"]
+    static var caseDisplayRepresentations: [RelojDatoVoz: DisplayRepresentation] = [.semana: "mi semana", .deficit: "mi déficit", .agua: "mi agua", .ayuno: "mi ayuno", .proteina: "mi proteína", .recuperacion: "mi recuperación", .puntos: "mis puntos", .entreno: "mi último entreno"]
 }
 @available(watchOS 10.0, *)
 struct RelojVozComida: AppIntent {
@@ -211,14 +237,18 @@ struct RelojVozComer: AppIntent {
 @available(watchOS 10.0, *)
 struct RelojVozConsulta: AppIntent {
     static var title: LocalizedStringResource = "Cómo voy"
-    static var description = IntentDescription("Dice cómo va tu semana, tu agua, tu ayuno o, con Premium, tu déficit de calorías.")
+    static var description = IntentDescription("Dice cómo va tu semana, tu agua, tu ayuno, tus puntos o tu último entreno y, con Premium, tu déficit, tu proteína o tu recuperación.")
     @Parameter(title: "Dato", default: .semana) var dato: RelojDatoVoz
     static var parameterSummary: some ParameterSummary { Summary("Cómo va \(\.$dato)") }
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let q = dato
         let txt: String = await MainActor.run {
             let t = Tienda.compartida
-            switch q { case .semana: return vozSemana(t); case .deficit: return vozDeficit(t); case .agua: return vozAgua(t); case .ayuno: return vozAyuno(t) }
+            switch q { case .semana: return vozSemana(t); case .deficit: return vozDeficit(t); case .agua: return vozAgua(t); case .ayuno: return vozAyuno(t)
+            case .proteina: return !t.premium ? vozPremium() : (vozHoy(t) ? t.voz?.prot : nil) ?? L("Hoy todavía no has apuntado comida.", "You have not logged any food today.", "Hoje você ainda não anotou comida.")
+            case .recuperacion: return !t.premium ? vozPremium() : (vozHoy(t) ? t.voz?.recu : nil) ?? vozAbrir()
+            case .puntos: return (vozHoy(t) ? t.voz?.puntos : nil) ?? vozAbrir()
+            case .entreno: return vozUltimo(t) }
         }
         return .result(dialog: IntentDialog(stringLiteral: txt))
     }
@@ -242,7 +272,11 @@ struct RelojAtajos: AppShortcutsProvider {
             "Sumar un vaso de agua en \(.applicationName)",
             "Apunta un vaso de agua en \(.applicationName)",
             "Bebí agua en \(.applicationName)",
-            "Registra agua en \(.applicationName)"
+            "Registra agua en \(.applicationName)",
+            "Añade \(\.$bebida) en \(.applicationName)",
+            "Apunta \(\.$bebida) en \(.applicationName)",
+            "Tomé \(\.$bebida) en \(.applicationName)",
+            "Bebí \(\.$bebida) en \(.applicationName)"
         ], shortTitle: "Añadir agua", systemImageName: "drop.fill")
         AppShortcut(intent: RelojVozAgua(), phrases: [
             "Cuánta agua llevo en \(.applicationName)",
@@ -299,7 +333,10 @@ struct RelojAtajos: AppShortcutsProvider {
             "Muéstrame cómo va \(\.$dato) en \(.applicationName)",
             "Dime cómo va \(\.$dato) en \(.applicationName)",
             "Cómo llevo \(\.$dato) en \(.applicationName)",
-            "Cómo voy en \(.applicationName)"
+            "Cómo voy en \(.applicationName)",
+            "Dime \(\.$dato) en \(.applicationName)",
+            "Cuál fue \(\.$dato) en \(.applicationName)",
+            "Cuánto me falta de \(\.$dato) en \(.applicationName)"
         ], shortTitle: "Cómo voy", systemImageName: "chart.bar.fill")
         // @fin
     }

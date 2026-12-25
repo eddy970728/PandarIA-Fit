@@ -11,6 +11,10 @@
 "Apunta un vaso de agua en ${applicationName}" = "Apunta un vaso de agua en ${applicationName}";
 "Bebí agua en ${applicationName}" = "Bebí agua en ${applicationName}";
 "Registra agua en ${applicationName}" = "Registra agua en ${applicationName}";
+"Añade ${bebida} en ${applicationName}" = "Añade ${bebida} en ${applicationName}";
+"Apunta ${bebida} en ${applicationName}" = "Apunta ${bebida} en ${applicationName}";
+"Tomé ${bebida} en ${applicationName}" = "Tomé ${bebida} en ${applicationName}";
+"Bebí ${bebida} en ${applicationName}" = "Bebí ${bebida} en ${applicationName}";
 "Cuánta agua llevo en ${applicationName}" = "Cuánta agua llevo en ${applicationName}";
 "Cuánta agua llevo hoy en ${applicationName}" = "Cuánta agua llevo hoy en ${applicationName}";
 "Cuánta agua he bebido en ${applicationName}" = "Cuánta agua he bebido en ${applicationName}";
@@ -52,3 +56,6 @@
 "Dime cómo va ${dato} en ${applicationName}" = "Dime cómo va ${dato} en ${applicationName}";
 "Cómo llevo ${dato} en ${applicationName}" = "Cómo llevo ${dato} en ${applicationName}";
 "Cómo voy en ${applicationName}" = "Cómo voy en ${applicationName}";
+"Dime ${dato} en ${applicationName}" = "Dime ${dato} en ${applicationName}";
+"Cuál fue ${dato} en ${applicationName}" = "Cuál fue ${dato} en ${applicationName}";
+"Cuánto me falta de ${dato} en ${applicationName}" = "Cuánto me falta de ${dato} en ${applicationName}";

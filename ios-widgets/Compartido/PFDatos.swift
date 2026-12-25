@@ -64,7 +64,9 @@ struct WReceta: Codable { var dias: [WRecetaDia]? }
 
 // 2.0 · lo que contesta Siri, ya escrito por la app en su idioma (vozDatos en www/index.html)
 struct WVozComida: Codable { var n: String?; var t: String? }
+struct WVozUlt: Codable { var t: Double?; var x: String? }
 struct WVoz: Codable {
+    var puntos: String?; var ult: WVozUlt?; var beb: [String: WVozComida]?; var recu: String?; var prot: String?   // 25 dic
     var day: String?; var lun: String?; var prem: Bool?; var bloq: Bool?; var riesgo: Bool?
     var comidas: [String: WVozComida]?; var semana: String?; var deficit: String?; var comer: [String: String]?; var resta: String?
 }

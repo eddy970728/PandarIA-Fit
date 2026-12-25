@@ -44,6 +44,16 @@ private func textoDeficit(_ d: PFWidgetDatos) -> String {
     return d.t("Hoy todavía no has apuntado comida.", "You have not logged any food today.", "Hoje você ainda não anotou comida.")
 }
 
+private func hoyVoz(_ d: PFWidgetDatos) -> Bool { d.voz?.day == PFWidgetDatos.hoyClave() }
+private func abrirVoz(_ d: PFWidgetDatos) -> String { d.t("Abre PandarIA un momento y vuelve a preguntarme.", "Open PandarIA for a moment and ask me again.", "Abra o PandarIA um momento e pergunte de novo.") }
+private func textoDeficitVacio(_ d: PFWidgetDatos) -> String { d.t("Hoy todavía no has apuntado comida.", "You have not logged any food today.", "Hoje você ainda não anotou comida.") }
+private func textoUltimo(_ d: PFWidgetDatos) -> String {
+    guard let t = d.voz?.ult?.t, let x = d.voz?.ult?.x else { return d.t("Todavía no tienes entrenos guardados.", "You have no saved workouts yet.", "Você ainda não tem treinos salvos.") }
+    let c = Calendar.current, n = max(0, c.dateComponents([.day], from: c.startOfDay(for: Date(timeIntervalSince1970: t / 1000)), to: c.startOfDay(for: Date())).day ?? 0)
+    let cu = n == 0 ? d.t("hoy", "today", "hoje") : (n == 1 ? d.t("ayer", "yesterday", "ontem") : d.t("hace \(n) días", "\(n) days ago", "há \(n) dias"))
+    return d.t("Tu último entreno fue \(cu): \(x).", "Your last workout was \(cu): \(x).", "Seu último treino foi \(cu): \(x).")
+}
+
 /// Litros u onzas, escrito para leerse en voz alta
 func pfVolumen(_ ml: Double, _ d: PFWidgetDatos) -> String {
     let div = Double(d.L?["wDiv"] ?? "1000") ?? 1000, v = max(0, ml) / div
@@ -65,10 +75,23 @@ struct PFAtajoEntreno: AppIntent {
     }
 }
 @available(iOS 16.0, *)
+enum PFBebidaVoz: String, AppEnum {
+    case agua, cafe, te, infusion, leche, jugo, refresco
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Bebida"
+    static var caseDisplayRepresentations: [PFBebidaVoz: DisplayRepresentation] = [.agua: "otro vaso de agua", .cafe: "un café", .te: "un té", .infusion: "una infusión", .leche: "un vaso de leche", .jugo: "un jugo de naranja", .refresco: "un refresco"]
+}
+@available(iOS 16.0, *)
 struct PFAtajoAgua: AppIntent {
     static var title: LocalizedStringResource = "Añadir un vaso de agua"
-    static var description = IntentDescription("Suma tu vaso de siempre al agua de hoy.")
+    static var description = IntentDescription("Suma tu vaso de siempre al agua de hoy, o apunta un café, un té u otra bebida.")
+    @Parameter(title: "Bebida", default: .agua) var bebida: PFBebidaVoz
+    static var parameterSummary: some ParameterSummary { Summary("Añadir \(\.$bebida)") }
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        if bebida != .agua {   // 25 dic · otra bebida: va al diario y cuenta para el agua (la app la apunta con la hora en que se pidió)
+            let d = datosVoz()
+            PFDatos.anotar(["type": "bebida", "b": bebida.rawValue]); await avisarApp()
+            return .result(dialog: IntentDialog(stringLiteral: d.voz?.beb?[bebida.rawValue]?.t ?? d.t("Apuntado.", "Added.", "Anotado.")))
+        }
         let d = datosVoz(), ml = d.water?.v1?.ml ?? 250
         PFDatos.sumarAgua(ml: ml, nombre: d.water?.v1?.n ?? "")
         await avisarApp()
@@ -102,9 +125,9 @@ enum PFComidaVoz: String, AppEnum {
 }
 @available(iOS 16.0, *)
 enum PFDatoVoz: String, AppEnum {
-    case semana, deficit, agua, ayuno
+    case semana, deficit, agua, ayuno, proteina, recuperacion, puntos, entreno
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "Dato"
-    static var caseDisplayRepresentations: [PFDatoVoz: DisplayRepresentation] = [.semana: "mi semana", .deficit: "mi déficit", .agua: "mi agua", .ayuno: "mi ayuno"]
+    static var caseDisplayRepresentations: [PFDatoVoz: DisplayRepresentation] = [.semana: "mi semana", .deficit: "mi déficit", .agua: "mi agua", .ayuno: "mi ayuno", .proteina: "mi proteína", .recuperacion: "mi recuperación", .puntos: "mis puntos", .entreno: "mi último entreno"]
 }
 @available(iOS 16.0, *)
 struct PFVozComida: AppIntent {
@@ -172,7 +195,7 @@ struct PFVozComer: AppIntent {
 @available(iOS 16.0, *)
 struct PFVozConsulta: AppIntent {
     static var title: LocalizedStringResource = "Cómo voy"
-    static var description = IntentDescription("Dice cómo va tu semana, tu agua, tu ayuno o, con Premium, tu déficit de calorías.")
+    static var description = IntentDescription("Dice cómo va tu semana, tu agua, tu ayuno, tus puntos o tu último entreno y, con Premium, tu déficit, tu proteína o tu recuperación.")
     @Parameter(title: "Dato", default: .semana) var dato: PFDatoVoz
     static var parameterSummary: some ParameterSummary { Summary("Cómo va \(\.$dato)") }
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -182,6 +205,10 @@ struct PFVozConsulta: AppIntent {
         case .deficit: txt = textoDeficit(d)
         case .agua: txt = textoAgua(d)
         case .ayuno: txt = textoAyuno(d)
+        case .proteina: txt = !d.premium ? premiumVoz(d) : (hoyVoz(d) ? d.voz?.prot : nil) ?? textoDeficitVacio(d)
+        case .recuperacion: txt = !d.premium ? premiumVoz(d) : (hoyVoz(d) ? d.voz?.recu : nil) ?? abrirVoz(d)
+        case .puntos: txt = (hoyVoz(d) ? d.voz?.puntos : nil) ?? abrirVoz(d)
+        case .entreno: txt = textoUltimo(d)
         }
         return .result(dialog: IntentDialog(stringLiteral: b ?? txt))
     }
@@ -205,7 +232,11 @@ struct PFAtajos: AppShortcutsProvider {
             "Sumar un vaso de agua en \(.applicationName)",
             "Apunta un vaso de agua en \(.applicationName)",
             "Bebí agua en \(.applicationName)",
-            "Registra agua en \(.applicationName)"
+            "Registra agua en \(.applicationName)",
+            "Añade \(\.$bebida) en \(.applicationName)",
+            "Apunta \(\.$bebida) en \(.applicationName)",
+            "Tomé \(\.$bebida) en \(.applicationName)",
+            "Bebí \(\.$bebida) en \(.applicationName)"
         ], shortTitle: "Añadir agua", systemImageName: "drop.fill")
         AppShortcut(intent: PFVozAgua(), phrases: [
             "Cuánta agua llevo en \(.applicationName)",
@@ -262,7 +293,10 @@ struct PFAtajos: AppShortcutsProvider {
             "Muéstrame cómo va \(\.$dato) en \(.applicationName)",
             "Dime cómo va \(\.$dato) en \(.applicationName)",
             "Cómo llevo \(\.$dato) en \(.applicationName)",
-            "Cómo voy en \(.applicationName)"
+            "Cómo voy en \(.applicationName)",
+            "Dime \(\.$dato) en \(.applicationName)",
+            "Cuál fue \(\.$dato) en \(.applicationName)",
+            "Cuánto me falta de \(\.$dato) en \(.applicationName)"
         ], shortTitle: "Cómo voy", systemImageName: "chart.bar.fill")
         // @fin
     }

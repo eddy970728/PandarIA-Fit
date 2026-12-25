@@ -487,7 +487,7 @@
       case 'aguaDeshacer': aguaDeshacerReloj(o); break;
       case 'diaCalor': if (prem() && !!o.on !== !!((nut().waterExtra || {})[dayKey()])) A.wCalor(); break;
       case 'comida': comidaDesdeReloj(o); break;
-      case 'comidaVoz': if (prem() && !yaHecho(o.id)){ if (!vozComida(String(o.m || ''), null, o.t ? o.t * 1000 : 0, o.id)) rechazar(o.id, T('Esa comida ya no está guardada en el iPhone', 'That meal is no longer saved on your iPhone', 'Essa refeição não está mais salva no iPhone')); else marcar(o.id); } break;
+      case 'comidaVoz': if (prem() && !yaHecho(o.id)){ if (o.beb){ vozBebida(String(o.beb), o.t ? o.t * 1000 : 0, o.id); marcar(o.id); break; } if (!vozComida(String(o.m || ''), null, o.t ? o.t * 1000 : 0, o.id)) rechazar(o.id, T('Esa comida ya no está guardada en el iPhone', 'That meal is no longer saved on your iPhone', 'Essa refeição não está mais salva no iPhone')); else marcar(o.id); } break;
       case 'comidaDeshacer': comidaDeshacerReloj(o); break;
       case 'ayunoEmpezar': ayunoEmpezarReloj(o); break;
       case 'ayunoTerminar': ayunoTerminarReloj(o); break;

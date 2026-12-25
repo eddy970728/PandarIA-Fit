@@ -8,7 +8,8 @@ const F = [
     ['Registra {x} en @', 'Log {x} with @', 'Registrar {x} no @'], ['Suma {x} en @', 'Track {x} in @', 'Anota {x} no @'], ['Añade mi comida en @', 'Add my meal in @', 'Adicionar minha refeição no @']]],
   ['agua', 'drop.fill', ['Añadir agua', 'Add water', 'Adicionar água'], [
     ['Añadir agua en @', 'Add water in @', 'Adicionar água no @'], ['Añade agua en @', 'Add water to @', 'Adiciona água no @'], ['Sumar un vaso de agua en @', 'Add a glass of water in @', 'Somar um copo de água no @'],
-    ['Apunta un vaso de agua en @', 'Log a glass of water in @', 'Anotar um copo de água no @'], ['Bebí agua en @', 'I drank water in @', 'Bebi água no @'], ['Registra agua en @', 'Log water in @', 'Registrar água no @']]],
+    ['Apunta un vaso de agua en @', 'Log a glass of water in @', 'Anotar um copo de água no @'], ['Bebí agua en @', 'I drank water in @', 'Bebi água no @'], ['Registra agua en @', 'Log water in @', 'Registrar água no @'],
+    ['Añade {x} en @', 'Add {x} in @', 'Adicionar {x} no @'], ['Apunta {x} en @', 'Log {x} in @', 'Anotar {x} no @'], ['Tomé {x} en @', 'I had {x} in @', 'Tomei {x} no @'], ['Bebí {x} en @', 'I drank {x} in @', 'Bebi {x} no @']]],
   ['cuantaAgua', 'drop', ['Cuánta agua llevo', 'Water so far', 'Quanta água bebi'], [
     ['Cuánta agua llevo en @', 'How much water have I had in @', 'Quanta água bebi no @'], ['Cuánta agua llevo hoy en @', 'How much water today in @', 'Quanta água bebi hoje no @'], ['Cuánta agua he bebido en @', 'How much water did I drink in @', 'Quanto de água eu bebi no @'],
     ['Cuánta agua me falta en @', 'How much water do I have left in @', 'Quanta água falta no @'], ['Dime mi agua de hoy en @', 'Tell me my water in @', 'Me diz minha água de hoje no @']]],
@@ -32,8 +33,9 @@ const F = [
     ['Qué puedo comer en @', 'What can I eat in @', 'O que posso comer no @'], ['Recomiéndame una comida en @', 'Recommend a meal in @', 'Recomenda uma refeição no @'], ['Qué ceno hoy con @', 'What should I have for dinner with @', 'O que janto hoje com @']]],
   ['consulta', 'chart.bar.fill', ['Cómo voy', 'How am I doing', 'Como estou indo'], [
     ['Cómo va {x} en @', 'How is {x} in @', 'Como vai {x} no @'], ['Muéstrame cómo va {x} en @', 'Show me how {x} is going in @', 'Me mostra como vai {x} no @'], ['Dime cómo va {x} en @', 'Tell me about {x} in @', 'Me diz como vai {x} no @'],
-    ['Cómo llevo {x} en @', 'Check {x} in @', 'Como está {x} no @'], ['Cómo voy en @', 'How am I doing in @', 'Como estou indo no @']]]];
-const DATO = { comida: 'comida', consulta: 'dato' };
+    ['Cómo llevo {x} en @', 'Check {x} in @', 'Como está {x} no @'], ['Cómo voy en @', 'How am I doing in @', 'Como estou indo no @'],
+    ['Dime {x} en @', 'Tell me {x} in @', 'Me diz {x} no @'], ['Cuál fue {x} en @', 'What was {x} in @', 'Qual foi {x} no @'], ['Cuánto me falta de {x} en @', 'How much is left of {x} in @', 'Quanto falta de {x} no @']]]];
+const DATO = { comida: 'comida', consulta: 'dato', agua: 'bebida' };
 const INT = { ios: { comida: 'PFVozComida', agua: 'PFAtajoAgua', cuantaAgua: 'PFVozAgua', ayunoEmpezar: 'PFAtajoAyuno', ayunoTerminar: 'PFVozAyunoFin', ayunoCuanto: 'PFVozAyuno', entreno: 'PFAtajoEntreno', toca: 'PFVozToca', comer: 'PFVozComer', consulta: 'PFVozConsulta' },
   reloj: { comida: 'RelojVozComida', agua: 'RelojAguaIntent', cuantaAgua: 'RelojVozAgua', ayunoEmpezar: 'RelojAyunoIntent', ayunoTerminar: 'RelojVozAyunoFin', ayunoCuanto: 'RelojVozAyuno', entreno: 'RelojEntrenoIntent', toca: 'RelojVozToca', comer: 'RelojVozComer', consulta: 'RelojVozConsulta' } };
 export const FRASES = F;

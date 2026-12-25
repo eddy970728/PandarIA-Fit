@@ -351,6 +351,7 @@ final class Tienda: ObservableObject {
         WKInterfaceDevice.current().play(.start)
     }
     /// 2.0 · «añade mi desayuno» por voz (Premium en el reloj, como el resto de las comidas)
+    func anotarBebidaVoz(_ b: String) { conexion.enviarSegura(["c": "comidaVoz", "beb": b, "id": nuevoId("wv")]) }
     func anotarComidaVoz(_ m: String) { conexion.enviarSegura(["c": "comidaVoz", "m": m, "id": nuevoId("wv")]) }
     func terminarAyuno() {
         guard premium, ayunoInicio != nil else { return }

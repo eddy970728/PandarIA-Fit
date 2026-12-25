@@ -100,6 +100,8 @@ struct ResIPhone: Codable, Equatable {
 // 2.0 · respuestas de Siri (vozDatos en www/index.html)
 struct VozIPhone: Codable, Equatable {
     struct Comida: Codable, Equatable { let n: String?; let t: String? }
+    struct Ult: Codable, Equatable { let t: Double?; let x: String? }
+    var puntos: String?; var ult: Ult?; var beb: [String: Comida]?; var recu: String?; var prot: String?   // 25 dic
     var day: String?; var lun: String?; var comidas: [String: Comida]?; var semana: String?; var deficit: String?; var comer: [String: String]?; var resta: String?
 }
 struct AguaIPhone: Codable, Equatable {

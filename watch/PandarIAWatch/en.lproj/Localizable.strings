@@ -1,6 +1,5 @@
 /* Nombres y descripciones de los atajos */
 "Empezar el entreno de hoy" = "Start today’s workout";
-"Suma tu vaso de siempre al agua de hoy." = "Adds your usual glass to today’s water.";
 "Empezar ayuno" = "Start fast";
 "Añadir agua" = "Add water";
 "Empieza tu ayuno con tu plan." = "Starts your fast with your plan.";
@@ -33,7 +32,21 @@
 "Premium: una receta apta para ti para tu próxima comida y la proteína que te falta hoy." = "Premium: a recipe that suits you for your next meal and the protein you still need today.";
 "Premium: una receta apta para ti para tu próxima comida." = "Premium: a recipe that suits you for your next meal.";
 "Cómo voy" = "How I am doing";
-"Dice cómo va tu semana, tu agua, tu ayuno o, con Premium, tu déficit de calorías." = "Tells you how your week, your water, your fast or, with Premium, your calorie deficit is going.";
 "Añadir comida" = "Add meal";
 "Empezar entreno" = "Start workout";
 "Qué comer" = "What to eat";
+"Bebida" = "Drink";
+"otro vaso de agua" = "another glass of water";
+"un café" = "a coffee";
+"un té" = "a tea";
+"una infusión" = "a herbal tea";
+"un vaso de leche" = "a glass of milk";
+"un jugo de naranja" = "an orange juice";
+"un refresco" = "a soda";
+"mi proteína" = "my protein";
+"mi recuperación" = "my recovery";
+"mis puntos" = "my points";
+"mi último entreno" = "my last workout";
+"Añadir ${bebida}" = "Add ${bebida}";
+"Suma tu vaso de siempre al agua de hoy, o apunta un café, un té u otra bebida." = "Adds your usual glass to today’s water, or logs a coffee, a tea or another drink.";
+"Dice cómo va tu semana, tu agua, tu ayuno, tus puntos o tu último entreno y, con Premium, tu déficit, tu proteína o tu recuperación." = "Tells you how your week, water, fast, points or last workout are going and, with Premium, your deficit, protein or recovery.";

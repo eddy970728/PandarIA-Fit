@@ -1072,6 +1072,7 @@
           if (typeof window.fastHistAdd === 'function') window.fastHistAdd({start: x.start, end, goalH: x.goalH, ok: !x.goalH || el >= x.goalH}); else if (el >= 1){ f.history.push({start: x.start, end, goalH: x.goalH, ok: !x.goalH || el >= x.goalH}); f.history = f.history.slice(-1100); } f.active = null; /* 1.15: antes recortaba el historial a 400 y guardaba ayunos de 1 minuto */ msgs.push(tx('Ayuno terminado desde el widget', 'Fast ended from the widget')); } }
         // 25 dic (Eddy): «empieza mi ayuno» por Siri cuando PandarIA tiene que avisar antes: la pregunta sale en la app en cuanto se abre (como con el reloj)
         else if (a.type === 'fastAsk'){ const f = nut().fast; if (!f.active && f.screened) S.watchAyuno = {t: Math.min(Date.now(), a.at || Date.now())}; }
+        else if (a.type === 'bebida'){ vozBebida(String(a.b || ''), a.at); }   // 25 dic · «añade un café», por voz
         else if (a.type === 'comida'){ vozComida(String(a.m || ''), a.it, a.at); }   // 2.0 · «añade mi desayuno», por voz
         else if (a.type === 'chk'){ const day = a.day || dayKey(); if (!S.checkinDia || S.checkinDia.day !== day) S.checkinDia = {day, sleep: null, energy: null, sore: null};
           if (['sleep', 'energy', 'sore'].includes(a.k)) S.checkinDia[a.k] = +a.v; }
@@ -1652,7 +1653,7 @@
   if (IOS){
     const FR = () => [
       [tx('Añade mi desayuno en PandarIA', 'Add my breakfast in PandarIA', {pt: 'Adicionar meu café da manhã no PandarIA'}), tx('También almuerzo, merienda o cena. Es la comida que guardaste con ese nombre o la que más repites', 'Also lunch, snack or dinner. It is the meal you saved with that name or the one you repeat most', {pt: 'Também almoço, lanche ou jantar. É a refeição que você salvou com esse nome ou a que mais repete'})],
-      [tx('Añadir agua en PandarIA', 'Add water in PandarIA', {pt: 'Adicionar água no PandarIA'}), tx('Tu vaso de siempre', 'Your usual glass', {pt: 'Seu copo de sempre'})],
+      [tx('Añadir agua en PandarIA', 'Add water in PandarIA', {pt: 'Adicionar água no PandarIA'}), tx('Tu vaso de siempre. También «añade un café», un té, una infusión, un vaso de leche, un jugo de naranja o un refresco', 'Your usual glass. Also “add a coffee”, a tea, a herbal tea, a glass of milk, an orange juice or a soda', {pt: 'Seu copo de sempre. Também “adicionar um café”, um chá, um chá de ervas, um copo de leite, um suco de laranja ou um refrigerante'})],
       [tx('Cuánta agua llevo en PandarIA', 'How much water have I had in PandarIA', {pt: 'Quanta água bebi no PandarIA'}), ''],
       [tx('Empezar ayuno en PandarIA', 'Start fast in PandarIA', {pt: 'Começar jejum no PandarIA'}), ''],
       [tx('Terminar ayuno en PandarIA', 'End fast in PandarIA', {pt: 'Terminar jejum no PandarIA'}), ''],
@@ -1660,7 +1661,7 @@
       [tx('Empezar entreno en PandarIA', 'Start workout in PandarIA', {pt: 'Começar treino no PandarIA'}), ''],
       [tx('Qué me toca hoy en PandarIA', 'What is my workout today in PandarIA', {pt: 'Qual é meu treino de hoje no PandarIA'}), ''],
       [tx('Qué me recomiendas comer en PandarIA', 'What should I eat in PandarIA', {pt: 'O que devo comer no PandarIA'}), 'Premium'],
-      [tx('Cómo va mi semana en PandarIA', 'How is my week in PandarIA', {pt: 'Como vai minha semana no PandarIA'}), tx('También «mi déficit» (Premium), «mi agua» y «mi ayuno»', 'Also “my deficit” (Premium), “my water” and “my fast”', {pt: 'Também “meu déficit” (Premium), “minha água” e “meu jejum”'})]];
+      [tx('Cómo va mi semana en PandarIA', 'How is my week in PandarIA', {pt: 'Como vai minha semana no PandarIA'}), tx('También «mis puntos», «mi último entreno», «mi agua» y «mi ayuno». Con Premium, «mi proteína», «mi recuperación» y «mi déficit»', 'Also “my points”, “my last workout”, “my water” and “my fast”. With Premium, “my protein”, “my recovery” and “my deficit”', {pt: 'Também “meus pontos”, “meu último treino”, “minha água” e “meu jejum”. Com o Premium, “minha proteína”, “minha recuperação” e “meu déficit”'})]];
     window.pfVozAjustes = () => { const on = S.settings.vozBloq !== false;
       return `<p class="sm mut" style="line-height:1.45;margin:0 0 12px">${tx('Di «Oye Siri» y una de estas frases, en el iPhone o en el Apple Watch.', 'Say “Hey Siri” and one of these phrases, on your iPhone or Apple Watch.', {pt: 'Diga “E aí, Siri” e uma destas frases, no iPhone ou no Apple Watch.'})}</p>
         <div class="card">${FR().map(([f, d], i) => `<div style="padding:9px 0${i ? ';border-top:1px solid var(--line)' : ''}"><div class="sm b">${f}</div>${d ? `<div class="xs mut" style="line-height:1.4;margin-top:2px">${d}</div>` : ''}</div>`).join('')}</div>
