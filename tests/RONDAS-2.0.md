@@ -522,3 +522,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo.
 - Cola de GitHub: no había tanda en curso y la última ya estaba revisada → lanzada la siguiente (bloque 66, semilla 65, 730 días).
 - Siguiente ronda: Ayuno.
+
+## Ronda 71 · 25 dic 2026 · Ayuno
+- Cola de GitHub: la tanda de auditoria.yml 51827576620 (lanzada a las 18:14) sigue en cola; no se lanza otra ni se revisa informe. Los «Compilar APK y AAB» y «TestFlight» los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (Android e iPhone con reloj): ayuno-20 (342), ayuno-23, ayuno-24 (110), ayuno-azar-24 (7443), ayuno-datos-20 (402), ayuno-flujo-24 (72), ayuno-veto-24, ayuno-reloj-24 (63), widgets-texto-25. SIN HALLAZGOS.
+- Nota de entorno: jsdom 26.1.0 instalado fuera del repo y enlazado (`node_modules` sin subir).
+- Siguiente ronda: Historial.
