@@ -1,0 +1,9 @@
+{
+  "name": "pandaria-scan",
+  "version": "1.0.0",
+  "description": "PandarIA Fit: lector de códigos de barras del iPhone con la cámara de Apple (sin ML Kit)",
+  "license": "UNLICENSED",
+  "author": "LunaDoggyBru Studios",
+  "main": "index.js",
+  "capacitor": { "ios": { "src": "ios" } }
+}

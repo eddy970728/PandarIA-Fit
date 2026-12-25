@@ -6,6 +6,29 @@
     "backgroundColor": "#12151a",
     "allowMixedContent": false
   },
+  "ios": {
+    "includePlugins": [
+      "@capacitor-community/in-app-review",
+      "@capacitor-community/keep-awake",
+      "@capacitor-community/media",
+      "@capacitor-community/text-to-speech",
+      "@capacitor/app",
+      "@capacitor/device",
+      "@capacitor/filesystem",
+      "@capacitor/haptics",
+      "@capacitor/local-notifications",
+      "@capacitor/network",
+      "@capacitor/share",
+      "@capacitor/splash-screen",
+      "@capgo/capacitor-health",
+      "@capgo/capacitor-social-login",
+      "@capgo/native-purchases",
+      "pandaria-glass",
+      "pandaria-scan",
+      "pandaria-watch",
+      "pandaria-widgets"
+    ]
+  },
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 1500,
