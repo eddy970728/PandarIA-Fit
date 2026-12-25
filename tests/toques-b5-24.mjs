@@ -30,7 +30,8 @@ for (const semilla of SEMILLAS) for (const modo of MODOS) {
   // el cuaderno, sellado; el disco, igual que la memoria
   const sello = a.ev(`(()=>{ const c=S.cuaderno; return !c || !c.h || almSuma(cuadContenido(c))===c.h; })()`);
   // (un guardado puede estar esperando a que termine una animación: se guarda ya, como al salir de la app)
-  a.ev('clearTimeout(ALM.t); save(true)'); await a.cola(); await espera(50); await a.cola();
+  // un intervalo en marcha puede pasar de fase entre el guardado y la lectura: se pausa antes de comparar
+  a.ev('if (typeof INT!=="undefined"&&INT&&!INT.paused) INT.paused=Date.now()'); a.ev('clearTimeout(ALM.t); save(true)'); await a.cola(); await espera(50); await a.cola();
   const enDisco = a.ev('!!ALM.migrado') ? await leerDisco(a, B.F) : null;
   // (un intervalo en marcha adelanta su segundo en memoria cada segundo, sin guardar: no es un dato del usuario)
   const sinReloj = d => { d = JSON.parse(JSON.stringify(d)); if (d.intActivo) delete d.intActivo.lastSec; return d; };

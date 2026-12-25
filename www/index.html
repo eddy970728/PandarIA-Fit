@@ -9740,7 +9740,7 @@ SCREENS.intRun = () => {
     ${p.type==='rest'?`<div class="xs" style="text-align:center;opacity:.75;margin-top:-8px">${p.kind==='tanda'?tx('El cambio se aplica también a los siguientes descansos entre tandas','The change also applies to the next rests between blocks',{pt:'A mudança vale também para os próximos descansos entre blocos'}):tx('El cambio se aplica también a los siguientes descansos entre series','The change also applies to the next rests between sets',{pt:'A mudança vale também para os próximos descansos entre séries'})}</div>`:''}
   </div>`;
 };
-A.intPause=()=>{ if(!INT) return; if (INT.paused){ INT.t0+=Date.now()-INT.paused; INT.paused=null; } else INT.paused=Date.now(); refreshTop(); };
+A.intPause=()=>{ if(!INT) return; if (INT.paused){ INT.t0+=Date.now()-INT.paused; INT.paused=null; } else INT.paused=Date.now(); save(); refreshTop(); }; // 2.0 (25 dic): pausar, saltar y sumar rondas se guardan al momento, por si el sistema cierra la app
 // 2.0 (auditoría de los 3000, Q252 y Q272): un toque en «Saltar» o en la X de una pantalla de intervalos que ya terminó (quedó un momento a la vista) no rompe nada
 A.intSkip=()=>{ if (!INT){ refreshTop(); return; } intNext(true); };
 A.intAdj=v=>{
@@ -9754,7 +9754,7 @@ A.intAdj=v=>{
   S.intCfg=clone(c); save(); vibrate(20); sfx&&sfx('tap'); INT.lastSec=null; refreshTop();
   toast(`${p.kind==='tanda'?'Descanso entre tandas':'Descanso entre series'}: ${fmtTime(nd)}`);
 };
-A.intRound=()=>{ INT.rounds++; vibrate(40); refreshTop(); };
+A.intRound=()=>{ if (!INT) return refreshTop(); INT.rounds++; save(); vibrate(40); refreshTop(); };
 function intNext(skipped){
   const p=intCur();
   if (p && p.type==='work'){ const el=Math.round((INT.paused||Date.now())-INT.t0)/1000; INT.done.push({ex:p.ex,time:Math.max(1,Math.round(Math.min(p.dur,el)))}); }
@@ -9762,7 +9762,7 @@ function intNext(skipped){
   const fin0=(!skipped&&p&&!INT.paused)?INT.t0+p.dur*1000:0;
   INT.i++; INT.t0=fin0&&fin0<=Date.now()?fin0:Date.now(); INT.paused=null; INT.lastSec=null;
   if (!intCur()){ intFinish(); return; }
-  if (intLeft()>0) intAnnounce(); refreshTop();
+  save(); if (intLeft()>0) intAnnounce(); refreshTop();
 }
 A.intStop=()=>!INT?refreshTop():confirmBox({title:INT&&INT.cfg.fmt==='cardio'?tx('¿Terminar el cardio?','Finish cardio?',{pt:'Terminar o cardio?'}):tx('¿Terminar los intervalos?','Finish the intervals?',{pt:'Terminar os intervalos?'}),text:tx('Puedes guardar lo que hiciste hasta ahora o descartarlo.','You can save what you did so far or discard it.',{pt:'Você pode salvar o que fez até agora ou descartar.'}),okText:tx('Guardar y terminar','Save and finish',{pt:'Salvar e terminar'}),ok:()=>intFinish(),cancelar:tx('Seguir','Keep going',{pt:'Continuar'}),noText:tx('Descartar','Discard',{pt:'Descartar'}),no:()=>{ INT=null; delete S.intActivo; save(true); releaseAwake(); closeLayer(); toast(tx('Intervalos descartados','Intervals discarded',{pt:'Intervalos descartados'})); }});
 function intTick(){

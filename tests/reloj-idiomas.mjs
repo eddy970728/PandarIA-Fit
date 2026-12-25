@@ -60,7 +60,7 @@ function revisar(lang, donde, o, ruta = ''){
   if (Array.isArray(o)){ o.forEach((x, i) => revisar(lang, donde, x, ruta + '[' + i + ']')); return; }
   if (typeof o === 'object'){ for (const [k, v] of Object.entries(o)){ if (NO_TEXTO.has(k)) continue; revisar(lang, donde, v, ruta ? ruta + '.' + k : k); } return; }
   if (typeof o !== 'string' || o.length < 2) return;
-  const m = o.match(rx(lang));
+  const m = (lang === 'pt' ? String(o).replace(/\bpor cento\b/g, '%') : o).match(rx(lang)); // «por cento» es portugués
   if (!m) return;
   if (lang === 'pt' && PT_OK.test(m[0])) return;
   hall.push(`${lang} ${donde} ${ruta}: «${o}» (${m[0]})`);
