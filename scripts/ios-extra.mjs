@@ -13,7 +13,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const claves = {
   NSHealthShareUsageDescription: 'PandarIA Fit lee tus pasos, peso, pulso, sueño, variabilidad del pulso y entrenos para ajustar tu recuperación y tus objetivos y completar tu historial. Los datos se quedan en tu iPhone.',
   NSHealthUpdateUsageDescription: 'PandarIA Fit guarda en Salud tus entrenos, tu peso, tus comidas y el agua que bebes, solo si lo activas.',
-  NSCameraUsageDescription: 'La cámara se usa para escanear el código de barras de los alimentos y para las fotos de progreso. Nada sale de tu iPhone.',
+  NSCameraUsageDescription: 'La cámara se usa para escanear el código de barras de los alimentos y para las fotos de progreso. La imagen del escáner no sale de tu iPhone.',
   NSPhotoLibraryUsageDescription: 'Para elegir fotos de progreso de tu galería. Se guardan solo dentro de la app.',
   NSPhotoLibraryAddUsageDescription: 'Para guardar en tu galería las tarjetas de tus entrenos si lo pides.'
 };
@@ -224,14 +224,14 @@ p.save`);
     en: {
       NSHealthShareUsageDescription: 'PandarIA Fit reads your steps, weight, heart rate, sleep, heart rate variability and workouts to adjust your recovery and goals and complete your history. Your data stays on your iPhone.',
       NSHealthUpdateUsageDescription: 'PandarIA Fit saves your workouts, weight, meals and the water you drink to Health, only if you turn it on.',
-      NSCameraUsageDescription: 'The camera is used to scan food barcodes and for progress photos. Nothing leaves your iPhone.',
+      NSCameraUsageDescription: 'The camera is used to scan food barcodes and for progress photos. The scanner image does not leave your iPhone.',
       NSPhotoLibraryUsageDescription: 'To choose progress photos from your library. They are kept only inside the app.',
       NSPhotoLibraryAddUsageDescription: 'To save your workout cards to your photo library when you ask.'
     },
     'pt-BR': {
       NSHealthShareUsageDescription: 'O PandarIA Fit lê seus passos, peso, frequência cardíaca, sono, variabilidade da frequência cardíaca e treinos para ajustar sua recuperação e seus objetivos e completar seu histórico. Os dados ficam no seu iPhone.',
       NSHealthUpdateUsageDescription: 'O PandarIA Fit salva no Saúde seus treinos, seu peso, suas refeições e a água que você bebe, só se você ativar.',
-      NSCameraUsageDescription: 'A câmera é usada para escanear o código de barras dos alimentos e para as fotos de progresso. Nada sai do seu iPhone.',
+      NSCameraUsageDescription: 'A câmera é usada para escanear o código de barras dos alimentos e para as fotos de progresso. A imagem do leitor não sai do seu iPhone.',
       NSPhotoLibraryUsageDescription: 'Para escolher fotos de progresso da sua galeria. Elas ficam salvas só dentro do app.',
       NSPhotoLibraryAddUsageDescription: 'Para salvar na sua galeria os cartões dos seus treinos quando você pedir.'
     },
