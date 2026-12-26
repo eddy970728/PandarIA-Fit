@@ -2390,7 +2390,7 @@ function suggestSet0(routine, item, idx){
     const RPE=kb('carga.esfuerzo').rpe;
     // 1.8: las repeticiones en reserva de cada serie dicen más que la nota de toda la sesión: con RIR medio de 3 o más, la sesión no frena la progresión
     const rirL=mainS(last).map(x=>x.rir).filter(x=>x!=null), rirLm=rirL.length>=2?rirL.reduce((a,b)=>a+b,0)/rirL.length:null, duro=last.intensity>=RPE && !(rirLm!=null && rirLm>=kb('carga.esfuerzo').rirOk);
-    if (vuelve){ const e1=Math.max(...MS.filter(x=>+x.kg>0&&+x.reps>0).map(x=>+x.kg*(1+(+x.reps+Math.min(3,+x.rir||0))/kb('fuerza.e1rm').div))); kg=Math.min(kg,roundTo(e1/(1+range[0]/kb('fuerza.e1rm').div),incFor(ex))); reps=range[0]; res.why='Vuelves a más repeticiones con la misma fuerza'; }
+    if (vuelve){ const e1=Math.max(...MS.filter(x=>+x.kg>0&&+x.reps>0).map(x=>+x.kg*(1+(+x.reps+Math.min(3,+x.rir||0))/kb('fuerza.e1rm').div))); kg=Math.min(kg,roundTo(e1/(1+range[0]/kb('fuerza.e1rm').div),incFor(ex))); reps=range[0]; res.why=tx('Vuelves a más repeticiones con la misma fuerza','Back to more reps with the same strength',{pt:'Você volta a mais repetições com a mesma força'}); }
     else if (last.aj){ kg=roundTo(kg/last.aj,incFor(ex)); res.why=last.dol?tx('Mismo peso que antes de la molestia','Same weight as before the discomfort',{pt:'Mesmo peso de antes do incômodo'}):'Mismo peso que antes del día suave'; } // solo hay días aligerados: se vuelve al peso de antes, sin subir
     // 1.8.2: si la sesión fue muy dura pero en este ejercicio te quedó al menos 1 repetición de media, se sube igual (un disco, sin extras)
     else if (allTop && duro && rirLm!=null && rirLm>=1){ const sa=saltoGrande(kg, subeA(kg,incFor(ex),incFor(ex)));
@@ -2417,7 +2417,7 @@ function suggestSet0(routine, item, idx){
       if (nuevo>kg){ kg=nuevo; res.why='Te sobraron muchas repeticiones: sube el peso'; } }
     // 26 dic: si en la semana de recuperación rendiste más de lo que tocaba (más repeticiones con menos peso), se sigue desde ahí
     { const D=hist0.filter(h=>h.fase==='descarga'&&!h.aj&&h.date>last.date&&!normal.includes(h)); if (D.length && kg>0 && !twoFails){ const div=kb('fuerza.e1rm').div, mx=Math.max(0,...D.flatMap(h=>h.sets.filter(x=>!x.m&&+x.kg>0&&+x.reps>0&&+x.reps<=20).map(x=>+x.kg*(1+(+x.reps+Math.min(3,+x.rir||0))/div)))), rp=Math.floor((mx/kg-1)*div+1e-6);
-      if (rp>reps){ const k1=subeA(kg,incFor(ex),incFor(ex)); if (rp>range[1] && k1>kg && mx/(1+range[0]/div)>=k1-1e-6){ kg=k1; reps=range[0]; } else reps=Math.max(reps,Math.min(rp,range[1])); res.why='En tu semana de recuperación rendiste más: seguimos desde ahí'; } } }
+      if (rp>reps){ const k1=subeA(kg,incFor(ex),incFor(ex)); if (rp>range[1] && k1>kg && mx/(1+range[0]/div)>=k1-1e-6){ kg=k1; reps=range[0]; } else reps=Math.max(reps,Math.min(rp,range[1])); res.why=tx('En tu semana de descarga rendiste más: seguimos desde ahí','You did more in your deload week: we carry on from there',{pt:'Na sua semana de deload você rendeu mais: seguimos daí'}); } } }
     const base0=kg; // peso que tocaría sin ajustes de pausa, cansancio ni descarga (para el tope)
     const KP=kb('regreso.pausa'), PD=(+(S.profile||{}).age||0)>=KP.edadMayor?KP.diasMayor:KP.dias; if (days>=PD[0]){ const f=days>=PD[2]?KP.f[2]:days>=PD[1]?KP.f[1]:KP.f[0]; if (kg>0) kg=roundTo(kg*f,incFor(ex)); if (+ref.kg>0 && kg>+ref.kg) kg=+ref.kg; /* auditoría 3: con pesos muy ligeros el redondeo no puede subir tras una pausa */ res.why=`Volviste tras ${Math.round(days)} días: ajustamos el peso`; }
     const AJ=wkAjuste(routine);
