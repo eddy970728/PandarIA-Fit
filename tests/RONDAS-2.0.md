@@ -601,3 +601,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Dos falsos positivos arreglados con Liquid Glass (el aviso es una alerta nativa y no hay ventana ni botón que leer): `musica-24.mjs` («borrar todas pide confirmar») y `nube-salud-25.mjs` (pulsaba «Conectar Salud» que no existe en pantalla). Ahora comprueban que la alerta salió. Pasan con y sin Glass.
 - Nota de entorno: clon atascado en un rebase y sin node_modules; lo alineé con origin/v2.0 y reinstalé jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
+
+## Ronda 82 · 26 dic 2026 · Widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono
+- Cola de GitHub: la tanda de auditoria.yml 51947676055 (bloque 75, 730 días) salió cancelada tras 5 h 5 min (sin informe que revisar); no había otra en curso. Los «Compilar APK y AAB», «TestFlight» y «GPS: vídeo» los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (Android con reloj; iPhone con Glass y reloj): widgets-20 (58), widgets-114, widgets-azar-24, widgets-datos-23 (180), widgets-texto-25 (48), widgets-zonas-25, liquid-glass, reloj-fases (115), reloj-idiomas, reloj-iphone, reloj-salida-26 (22), reloj-vivo-20 (57, solo iPhone), iconos-datos-24. SIN HALLAZGOS REALES.
+- Falso positivo arreglado en `reloj-ordenes-24.mjs`: con Liquid Glass la pregunta «¿Ayunar ahora?» es una alerta nativa (no hay botón «igualmente» en pantalla) y la prueba lo buscaba y fallaba. Ahora acepta el aviso nativo y pulsa solo si el botón existe. Pasa en navegador, Android e iPhone (con y sin Glass).
+- Nota de entorno: clon atascado en un rebase y sin node_modules; lo alineé con origin/v2.0 y reinstalé jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
+- Siguiente ronda: vuelta a empezar, Mi PandarIA y misiones.
+- Tanda lanzada: auditoria.yml (bloque 78, semilla 69, 1095 días). No lanzar otra hasta que termine.
