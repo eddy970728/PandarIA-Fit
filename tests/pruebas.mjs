@@ -917,7 +917,7 @@ if (fs.existsSync(COPIA07)) {
   a.cerrar();
   // cada «por qué» del peso sugerido enlaza con una regla
   const whys = [...ix.matchAll(/res\.why='([^']+)'|n\.why='([^']+)'|why:'((?:Pasaste|No llegaste|Serie Bilbo|Pirámide|Completaste esta serie)[^']*)'/g)].map(m => m[1] || m[2] || m[3]);
-  const rx = [...ix.match(/const KB_WHY=\[([\s\S]*?)\n\];/)[1].matchAll(/\[\/(.+?)\/(i?),'([a-z._]+)'\]/g)].map(m => new RegExp(m[1], m[2]));
+  const rx = [...ix.match(/const KB_WHY=\[([\s\S]*?)\n\];/)[1].matchAll(/\[\/(.+?)\/(i?),'([a-z0-9._]+)'\]/g)].map(m => new RegExp(m[1], m[2]));
   const sinRegla = whys.filter(w => !rx.some(x => x.test(w)));
   // cada enlace a una regla en el código apunta a una regla que existe
   const ids = new Set([...ix.matchAll(/\{id:'([a-z0-9_.]+)', area:/g)].map(m => m[1]));
