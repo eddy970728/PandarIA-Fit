@@ -1,0 +1,9 @@
+{
+  "name": "pandaria-gym",
+  "version": "1.0.0",
+  "description": "PandarIA Fit: radio de «En el gym» (Bluetooth y wifi local) en el iPhone, sin internet",
+  "license": "UNLICENSED",
+  "author": "LunaDoggyBru Studios",
+  "main": "index.js",
+  "capacitor": { "ios": { "src": "ios" } }
+}

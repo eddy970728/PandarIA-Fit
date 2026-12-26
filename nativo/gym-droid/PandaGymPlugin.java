@@ -1,0 +1,154 @@
+package com.pandaria.fit;
+
+import android.Manifest;
+import android.annotation.SuppressLint;
+import android.bluetooth.*;
+import android.bluetooth.le.*;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.PackageManager;
+import android.net.nsd.NsdManager;
+import android.net.nsd.NsdServiceInfo;
+import android.os.Build;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.ParcelUuid;
+import android.util.Base64;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.PermissionState;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
+import java.io.DataInputStream;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.*;
+
+/** 2.0 · Radio de «En el gym»: Bluetooth y wifi local. Solo mueve paquetes ya hechos por www/gym.js; aquí no se lee ni se guarda nada.
+    Todo corre en un solo hilo («h»), así no hay choques entre avisos del sistema. No abre servicio propio: con la app cerrada, no hay radio. */
+@SuppressLint("MissingPermission")
+@CapacitorPlugin(name = "PFGym", permissions = {
+    @Permission(alias = "cerca", strings = { "android.permission.BLUETOOTH_SCAN", "android.permission.BLUETOOTH_ADVERTISE", "android.permission.BLUETOOTH_CONNECT" }),
+    @Permission(alias = "antiguo", strings = { Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION }) })
+public class PandaGymPlugin extends Plugin {
+    static final UUID SRV = UUID.fromString("7a1e5b0c-26d2-4c0e-9d55-50414e444131"), CAR = UUID.fromString("7a1e5b0c-26d2-4c0e-9d55-50414e444132"), CCC = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb");
+    static final String BONJOUR = "_pandariagym._tcp."; static final int TAM = 160, MAX = 6;
+    private Handler h; private boolean on = false, wifi = false; private BluetoothManager bm; private BluetoothAdapter ba;
+    private BluetoothGattServer srv; private BluetoothGattCharacteristic car; private BluetoothLeAdvertiser adv; private BluetoothLeScanner esc;
+    private static class Via { final String id; BluetoothGatt g; BluetoothGattCharacteristic c; BluetoothDevice d; Socket s; OutputStream o; int mtu = 23, turno = 0; boolean ocupada = false, lista = false; final ArrayDeque<byte[]> cola = new ArrayDeque<>(); Via(String i) { id = i; } }
+    private final Map<String, Via> vias = new HashMap<>(); private final Map<String, Long> espera = new HashMap<>(); private int sec = 0;
+    private NsdManager nsd; private ServerSocket oye; private String nombre = ""; private NsdManager.RegistrationListener reg; private NsdManager.DiscoveryListener bus; private boolean resolviendo = false; private final ArrayDeque<NsdServiceInfo> porResolver = new ArrayDeque<>(); private BroadcastReceiver rx;
+
+    @Override public void load() { HandlerThread t = new HandlerThread("pf-gym"); t.start(); h = new Handler(t.getLooper()); bm = (BluetoothManager) getContext().getSystemService(Context.BLUETOOTH_SERVICE); ba = bm == null ? null : bm.getAdapter(); }
+    @Override protected void handleOnDestroy() { h.post(this::apaga); }
+    private String alias() { return Build.VERSION.SDK_INT >= 31 ? "cerca" : "antiguo"; }
+    private boolean tiene() { String[] P = Build.VERSION.SDK_INT >= 31 ? new String[] { "android.permission.BLUETOOTH_SCAN", "android.permission.BLUETOOTH_ADVERTISE", "android.permission.BLUETOOTH_CONNECT" } : new String[] { Manifest.permission.ACCESS_FINE_LOCATION }; for (String p : P) if (getContext().checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) return false; return true; }
+    private JSObject est() { JSObject r = new JSObject(); r.put("hay", ba != null && getContext().getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)); r.put("permiso", tiene() ? "si" : getPermissionState(alias()) == PermissionState.DENIED ? "no" : "preguntar"); r.put("encendido", ba != null && ba.isEnabled()); r.put("activo", on); int b = 0, w = 0; synchronized (vias) { for (Via v : vias.values()) if (v.lista) { if (v.s != null) w++; else b++; } } r.put("bt", b); r.put("wifi", w); return r; }
+    private void cambia() { notifyListeners("estado", est(), false); }
+    @PluginMethod public void estado(PluginCall c) { c.resolve(est()); }
+    @PluginMethod public void permiso(PluginCall c) { if (tiene()) { c.resolve(est()); return; } requestPermissionForAlias(alias(), c, "tras"); }
+    @PermissionCallback private void tras(PluginCall c) { if (c != null) c.resolve(est()); }
+    @PluginMethod public void ajustes(PluginCall c) { try { Intent i = "bluetooth".equals(c.getString("cual", "app")) ? new Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS) : new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", getContext().getPackageName(), null)); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); getContext().startActivity(i); } catch (Exception ignored) { } c.resolve(); }
+    @PluginMethod public void empezar(PluginCall c) { final boolean w = Boolean.TRUE.equals(c.getBoolean("wifi", true)); h.post(() -> { if (!on) { on = true; wifi = w; oyeApagado(); if (tiene()) prendeBt(); if (wifi) prendeWifi(); } c.resolve(est()); }); }
+    @PluginMethod public void parar(PluginCall c) { h.post(() -> { apaga(); c.resolve(est()); }); }
+    @PluginMethod public void emitir(PluginCall c) { final byte[] b; try { b = Base64.decode(c.getString("b", ""), Base64.NO_WRAP); } catch (Exception e) { c.reject("b"); return; } final String menos = c.getString("menos", ""); if (b.length < 16 || b.length > TAM) { c.reject("tam"); return; } h.post(() -> { if (on) for (Via v : copia()) if (v.lista && !v.id.equals(menos)) { if (v.cola.size() < 60) v.cola.add(b); sigue(v); } }); c.resolve(); }
+    /** AES-256-GCM del sistema para lo de amigos. */
+    private void aes(PluginCall c, int modo) { try { javax.crypto.Cipher x = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding"); x.init(modo, new javax.crypto.spec.SecretKeySpec(Base64.decode(c.getString("k", ""), Base64.NO_WRAP), "AES"), new javax.crypto.spec.GCMParameterSpec(128, Base64.decode(c.getString("n", ""), Base64.NO_WRAP))); x.updateAAD(Base64.decode(c.getString("a", ""), Base64.NO_WRAP)); JSObject r = new JSObject(); r.put("d", Base64.encodeToString(x.doFinal(Base64.decode(c.getString("d", ""), Base64.NO_WRAP)), Base64.NO_WRAP)); c.resolve(r); } catch (Exception e) { c.reject("aes"); } }
+    @PluginMethod public void cifrar(PluginCall c) { aes(c, javax.crypto.Cipher.ENCRYPT_MODE); }
+    @PluginMethod public void descifrar(PluginCall c) { aes(c, javax.crypto.Cipher.DECRYPT_MODE); }
+    private List<Via> copia() { synchronized (vias) { return new ArrayList<>(vias.values()); } }
+    private void pon(Via v) { synchronized (vias) { vias.put(v.id, v); } }
+    private Via saca(String id) { Via v; synchronized (vias) { v = vias.remove(id); } if (v != null) { v.lista = false; try { if (v.g != null) { v.g.disconnect(); v.g.close(); } } catch (Exception ignored) { } try { if (v.s != null) v.s.close(); } catch (Exception ignored) { } cambia(); } return v; }
+    private void llega(String de, byte[] b) { if (b == null || b.length < 16 || b.length > TAM) return; JSObject d = new JSObject(); d.put("b", Base64.encodeToString(b, Base64.NO_WRAP)); d.put("de", de); notifyListeners("paquete", d, false); }
+
+    /** Un paquete a la vez por cada conexión: si se mandan dos seguidos, Android tira el segundo sin avisar. */
+    private void sigue(Via v) {
+        if (v.ocupada || !v.lista) return; byte[] b = v.cola.poll(); if (b == null) return;
+        try {
+            if (v.s != null) { final byte[] f = new byte[b.length + 1]; f[0] = (byte) b.length; System.arraycopy(b, 0, f, 1, b.length); v.ocupada = true; new Thread(() -> { boolean ok; try { v.o.write(f); v.o.flush(); ok = true; } catch (Exception e) { ok = false; } final boolean k = ok; h.post(() -> { v.ocupada = false; if (k) sigue(v); else saca(v.id); }); }).start(); return; }
+            if (b.length > v.mtu - 3) { sigue(v); return; }
+            boolean ok;
+            if (v.g != null) { v.c.setWriteType(BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE); if (Build.VERSION.SDK_INT >= 33) ok = v.g.writeCharacteristic(v.c, b, BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE) == BluetoothStatusCodes.SUCCESS; else { v.c.setValue(b); ok = v.g.writeCharacteristic(v.c); } }
+            else { if (Build.VERSION.SDK_INT >= 33) ok = srv.notifyCharacteristicChanged(v.d, car, false, b) == BluetoothStatusCodes.SUCCESS; else { car.setValue(b); ok = srv.notifyCharacteristicChanged(v.d, car, false); } }
+            v.ocupada = ok; if (ok) { final int n = ++v.turno; h.postDelayed(() -> { if (v.ocupada && n == v.turno) { v.ocupada = false; sigue(v); } }, 3000); } else h.postDelayed(() -> sigue(v), 400);
+        } catch (Exception e) { saca(v.id); }
+    }
+    private void libre(String id) { Via v; synchronized (vias) { v = vias.get(id); } if (v != null) { v.ocupada = false; sigue(v); } }
+
+    // ---------- Bluetooth
+    private void prendeBt() {
+        if (ba == null || !ba.isEnabled()) return;
+        try {
+            car = new BluetoothGattCharacteristic(CAR, BluetoothGattCharacteristic.PROPERTY_NOTIFY | BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE, BluetoothGattCharacteristic.PERMISSION_WRITE);
+            car.addDescriptor(new BluetoothGattDescriptor(CCC, BluetoothGattDescriptor.PERMISSION_READ | BluetoothGattDescriptor.PERMISSION_WRITE));
+            srv = bm.openGattServer(getContext(), servidor); BluetoothGattService s = new BluetoothGattService(SRV, BluetoothGattService.SERVICE_TYPE_PRIMARY); s.addCharacteristic(car); if (srv != null) srv.addService(s);
+            adv = ba.getBluetoothLeAdvertiser(); if (adv != null) adv.startAdvertising(new AdvertiseSettings.Builder().setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_BALANCED).setTxPowerLevel(AdvertiseSettings.ADVERTISE_TX_POWER_HIGH).setConnectable(true).setTimeout(0).build(), new AdvertiseData.Builder().setIncludeDeviceName(false).setIncludeTxPowerLevel(false).addServiceUuid(new ParcelUuid(SRV)).build(), anuncio);
+            esc = ba.getBluetoothLeScanner(); if (esc != null) esc.startScan(Collections.singletonList(new ScanFilter.Builder().setServiceUuid(new ParcelUuid(SRV)).build()), new ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_BALANCED).build(), escaner);
+        } catch (Exception e) { apagaBt(); }
+        cambia();
+    }
+    private void apagaBt() {
+        try { if (esc != null && ba != null && ba.isEnabled()) esc.stopScan(escaner); } catch (Exception ignored) { } try { if (adv != null && ba != null && ba.isEnabled()) adv.stopAdvertising(anuncio); } catch (Exception ignored) { }
+        for (Via v : copia()) if (v.s == null) saca(v.id); try { if (srv != null) { srv.clearServices(); srv.close(); } } catch (Exception ignored) { } esc = null; adv = null; srv = null; espera.clear();
+    }
+    private void oyeApagado() { if (rx != null) return; rx = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) { int s = i.getIntExtra(BluetoothAdapter.EXTRA_STATE, 0); h.post(() -> { if (!on) return; if (s == BluetoothAdapter.STATE_ON && tiene()) prendeBt(); else if (s == BluetoothAdapter.STATE_OFF) { apagaBt(); cambia(); } }); } }; IntentFilter f = new IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED); if (Build.VERSION.SDK_INT >= 33) getContext().registerReceiver(rx, f, Context.RECEIVER_NOT_EXPORTED); else getContext().registerReceiver(rx, f); }
+    private final AdvertiseCallback anuncio = new AdvertiseCallback() { };
+    private final ScanCallback escaner = new ScanCallback() { @Override public void onScanResult(int t, ScanResult r) { final BluetoothDevice d = r.getDevice(); h.post(() -> conecta(d)); } };
+    private void conecta(BluetoothDevice d) {
+        if (!on || srv == null) return; String id = "c" + d.getAddress(); int n = 0; for (Via v : copia()) { if (v.id.equals(id) || v.id.equals("p" + d.getAddress())) return; if (v.g != null) n++; } if (n >= MAX) return; Long u = espera.get(id); if (u != null && System.currentTimeMillis() - u < 20000) return; espera.put(id, System.currentTimeMillis()); if (espera.size() > 300) espera.clear();
+        final Via v = new Via(id); v.d = d; pon(v); v.g = d.connectGatt(getContext(), false, new Cliente(v), BluetoothDevice.TRANSPORT_LE); if (v.g == null) { saca(id); return; }
+        h.postDelayed(() -> { Via x; synchronized (vias) { x = vias.get(id); } if (x == v && !v.lista) saca(id); }, 15000);
+    }
+    private class Cliente extends BluetoothGattCallback {
+        final Via v; Cliente(Via v) { this.v = v; }
+        @Override public void onConnectionStateChange(BluetoothGatt g, int st, int ns) { h.post(() -> { if (ns == BluetoothProfile.STATE_CONNECTED && st == 0) { if (!g.requestMtu(247)) g.discoverServices(); } else if (ns == BluetoothProfile.STATE_DISCONNECTED) { try { g.close(); } catch (Exception ignored) { } Via x; synchronized (vias) { x = vias.get(v.id); } if (x == v) saca(v.id); } }); }
+        @Override public void onMtuChanged(BluetoothGatt g, int m, int st) { h.post(() -> { if (st == 0) v.mtu = m; try { g.discoverServices(); } catch (Exception ignored) { } }); }
+        @Override public void onServicesDiscovered(BluetoothGatt g, int st) { h.post(() -> { try { BluetoothGattService s = g.getService(SRV); v.c = s == null ? null : s.getCharacteristic(CAR); if (v.c == null) { saca(v.id); return; } g.setCharacteristicNotification(v.c, true); BluetoothGattDescriptor d = v.c.getDescriptor(CCC); if (d == null) { saca(v.id); return; } if (Build.VERSION.SDK_INT >= 33) g.writeDescriptor(d, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE); else { d.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE); g.writeDescriptor(d); } } catch (Exception e) { saca(v.id); } }); }
+        @Override public void onDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor d, int st) { h.post(() -> { if (st == 0) { v.lista = true; cambia(); sigue(v); } else saca(v.id); }); }
+        @Override public void onCharacteristicWrite(BluetoothGatt g, BluetoothGattCharacteristic c, int st) { h.post(() -> libre(v.id)); }
+        @Override public void onCharacteristicChanged(BluetoothGatt g, BluetoothGattCharacteristic c) { if (Build.VERSION.SDK_INT < 33) { byte[] b = c.getValue(); llega(v.id, b == null ? null : b.clone()); } }
+        @Override public void onCharacteristicChanged(BluetoothGatt g, BluetoothGattCharacteristic c, byte[] b) { llega(v.id, b); }
+    }
+    private final BluetoothGattServerCallback servidor = new BluetoothGattServerCallback() {
+        private Via de(BluetoothDevice d) { synchronized (vias) { return vias.get("p" + d.getAddress()); } }
+        @Override public void onConnectionStateChange(BluetoothDevice d, int st, int ns) { h.post(() -> { if (ns == BluetoothProfile.STATE_CONNECTED) { if (de(d) == null) { Via v = new Via("p" + d.getAddress()); v.d = d; pon(v); } } else { Via v = de(d); if (v != null) saca(v.id); } }); }
+        @Override public void onMtuChanged(BluetoothDevice d, int m) { h.post(() -> { Via v = de(d); if (v != null) v.mtu = m; }); }
+        @Override public void onDescriptorReadRequest(BluetoothDevice d, int q, int o, BluetoothGattDescriptor x) { try { srv.sendResponse(d, q, 0, 0, BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE); } catch (Exception ignored) { } }
+        @Override public void onDescriptorWriteRequest(BluetoothDevice d, int q, BluetoothGattDescriptor x, boolean p, boolean r, int o, byte[] b) { try { if (r && srv != null) srv.sendResponse(d, q, 0, 0, null); } catch (Exception ignored) { } h.post(() -> { Via v = de(d); if (v == null) { v = new Via("p" + d.getAddress()); v.d = d; pon(v); } v.lista = b != null && b.length > 0 && b[0] != 0; cambia(); sigue(v); }); }
+        @Override public void onCharacteristicWriteRequest(BluetoothDevice d, int q, BluetoothGattCharacteristic c, boolean p, boolean r, int o, byte[] b) { try { if (r && srv != null) srv.sendResponse(d, q, 0, 0, null); } catch (Exception ignored) { } if (CAR.equals(c.getUuid()) && !p && o == 0) llega("p" + d.getAddress(), b); }
+        @Override public void onNotificationSent(BluetoothDevice d, int st) { h.post(() -> libre("p" + d.getAddress())); }
+    };
+
+    // ---------- Wifi local, sin internet: se anuncian en la misma red con un nombre al azar
+    private void prendeWifi() {
+        try {
+            nsd = (NsdManager) getContext().getSystemService(Context.NSD_SERVICE); byte[] z = new byte[6]; new java.security.SecureRandom().nextBytes(z); StringBuilder s = new StringBuilder(); for (byte x : z) s.append(String.format(Locale.ROOT, "%02x", x)); nombre = s.toString();
+            oye = new ServerSocket(0); final ServerSocket ss = oye; new Thread(() -> { while (!ss.isClosed()) try { Socket k = ss.accept(); h.post(() -> { int n = 0; for (Via v : copia()) if (v.s != null) n++; if (!on || n >= 12) { try { k.close(); } catch (Exception ignored) { } } else enchufa(k, "w" + (++sec)); }); } catch (Exception e) { break; } }).start();
+            NsdServiceInfo i = new NsdServiceInfo(); i.setServiceName(nombre); i.setServiceType(BONJOUR); i.setPort(oye.getLocalPort());
+            reg = new NsdManager.RegistrationListener() { public void onRegistrationFailed(NsdServiceInfo a, int e) { } public void onUnregistrationFailed(NsdServiceInfo a, int e) { } public void onServiceRegistered(NsdServiceInfo a) { h.post(() -> nombre = a.getServiceName()); } public void onServiceUnregistered(NsdServiceInfo a) { } };
+            nsd.registerService(i, NsdManager.PROTOCOL_DNS_SD, reg);
+            bus = new NsdManager.DiscoveryListener() { public void onStartDiscoveryFailed(String t, int e) { } public void onStopDiscoveryFailed(String t, int e) { } public void onDiscoveryStarted(String t) { } public void onDiscoveryStopped(String t) { } public void onServiceLost(NsdServiceInfo a) { }
+                public void onServiceFound(NsdServiceInfo a) { h.post(() -> { if (on && a.getServiceName().compareTo(nombre) > 0) { porResolver.add(a); resuelve(); } }); } };   // solo llama el de nombre menor: una conexión por pareja
+            nsd.discoverServices(BONJOUR, NsdManager.PROTOCOL_DNS_SD, bus);
+        } catch (Exception e) { apagaWifi(); }
+    }
+    private void resuelve() {
+        if (resolviendo || !on || nsd == null) return; NsdServiceInfo a = porResolver.poll(); if (a == null) return; String id = "w" + a.getServiceName(); synchronized (vias) { if (vias.containsKey(id)) { h.post(this::resuelve); return; } } resolviendo = true;
+        try { nsd.resolveService(a, new NsdManager.ResolveListener() { public void onResolveFailed(NsdServiceInfo x, int e) { h.post(() -> { resolviendo = false; resuelve(); }); }
+            public void onServiceResolved(NsdServiceInfo x) { new Thread(() -> { Socket k = null; try { k = new Socket(); k.connect(new InetSocketAddress(x.getHost(), x.getPort()), 5000); } catch (Exception e) { try { if (k != null) k.close(); } catch (Exception ignored) { } k = null; } final Socket f = k; h.post(() -> { resolviendo = false; if (f != null) { if (on) enchufa(f, id); else try { f.close(); } catch (Exception ignored) { } } resuelve(); }); }).start(); } }); } catch (Exception e) { resolviendo = false; }
+    }
+    private void enchufa(Socket k, String id) {
+        try { k.setTcpNoDelay(true); k.setKeepAlive(true); final Via v = new Via(id); v.s = k; v.o = k.getOutputStream(); v.lista = true; pon(v); cambia(); final DataInputStream in = new DataInputStream(k.getInputStream());
+            new Thread(() -> { try { while (true) { int n = in.readUnsignedByte(); if (n < 16 || n > TAM) break; byte[] b = new byte[n]; in.readFully(b); llega(id, b); } } catch (Exception ignored) { } h.post(() -> { Via x; synchronized (vias) { x = vias.get(id); } if (x == v) saca(id); }); }).start();
+        } catch (Exception e) { try { k.close(); } catch (Exception ignored) { } }
+    }
+    private void apagaWifi() { try { if (nsd != null && bus != null) nsd.stopServiceDiscovery(bus); } catch (Exception ignored) { } try { if (nsd != null && reg != null) nsd.unregisterService(reg); } catch (Exception ignored) { } try { if (oye != null) oye.close(); } catch (Exception ignored) { } for (Via v : copia()) if (v.s != null) saca(v.id); bus = null; reg = null; oye = null; porResolver.clear(); resolviendo = false; }
+    private void apaga() { if (!on) return; on = false; apagaBt(); apagaWifi(); try { if (rx != null) getContext().unregisterReceiver(rx); } catch (Exception ignored) { } rx = null; cambia(); }
+}

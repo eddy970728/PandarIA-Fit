@@ -25,6 +25,7 @@
       "@capgo/native-purchases",
       "pandaria-glass",
       "pandaria-gps",
+      "pandaria-gym",
       "pandaria-scan",
       "pandaria-watch",
       "pandaria-widgets"

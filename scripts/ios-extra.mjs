@@ -17,7 +17,9 @@ const claves = {
   NSPhotoLibraryUsageDescription: 'Para elegir fotos de progreso de tu galería. Se guardan solo dentro de la app.',
   NSPhotoLibraryAddUsageDescription: 'Para guardar en tu galería las tarjetas de tus entrenos si lo pides.',
   NSLocationWhenInUseUsageDescription: 'PandarIA Fit usa tu ubicación solo mientras dura una salida que tú empiezas, también con la pantalla bloqueada, para medir la distancia, el ritmo y la ruta. Se queda en tu iPhone.',
-  NSMotionUsageDescription: 'PandarIA Fit usa el barómetro durante una salida para medir cuánto subes y bajas. Se queda en tu iPhone.'
+  NSMotionUsageDescription: 'PandarIA Fit usa el barómetro durante una salida para medir cuánto subes y bajas. Se queda en tu iPhone.',
+  NSBluetoothAlwaysUsageDescription: '«En el gym» usa el Bluetooth, solo si lo activas, para que los teléfonos cercanos con PandarIA Fit se vean sin internet: puntos de hoy y lo que compartes con tus amigos.',
+  NSLocalNetworkUsageDescription: '«En el gym» busca, solo si lo activas, otros teléfonos con PandarIA Fit conectados al mismo wifi. No usa internet.'
 };
 let pl = readFileSync(PL, 'utf8');
 const fin = pl.lastIndexOf('</dict>'); if (fin < 0) fallo('Info.plist sin </dict>');
@@ -26,6 +28,7 @@ for (const [k, v] of Object.entries(claves)) if (!pl.includes(`<key>${k}</key>`)
 for (const k of ['UIFileSharingEnabled', 'LSSupportsOpeningDocumentsInPlace']) if (!pl.includes(`<key>${k}</key>`)) extra += `\t<key>${k}</key>\n\t<true/>\n`;
 // 1.14 · actividades en vivo (entreno y ayuno) en la pantalla bloqueada y la Dynamic Island (extensión de ios-widgets/)
 if (existsSync('ios-widgets') && !pl.includes('<key>NSSupportsLiveActivities</key>')) extra += '\t<key>NSSupportsLiveActivities</key>\n\t<true/>\n';
+if (!pl.includes('<key>NSBonjourServices</key>')) extra += '\t<key>NSBonjourServices</key>\n\t<array>\n\t\t<string>_pandariagym._tcp</string>\n\t</array>\n';   // 2.0 · «En el gym»
 if (!pl.includes('<key>ITSAppUsesNonExemptEncryption</key>')) extra += '\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>\n';
 // 1.13 · idiomas de la app: la App Store solo listaba «English» (el proyecto no declaraba ninguno); la app está en español, inglés y portugués
 if (!pl.includes('<key>CFBundleLocalizations</key>')) extra += '\t<key>CFBundleLocalizations</key>\n\t<array>\n\t\t<string>es</string>\n\t\t<string>en</string>\n\t\t<string>pt-BR</string>\n\t</array>\n';
@@ -235,6 +238,8 @@ p.save`);
       NSPhotoLibraryUsageDescription: 'To choose progress photos from your library. They are kept only inside the app.',
       NSPhotoLibraryAddUsageDescription: 'To save your workout cards to your photo library when you ask.',
       NSLocationWhenInUseUsageDescription: 'PandarIA Fit uses your location only during an outing you start, also with the screen locked, to measure distance, pace and route. It stays on your iPhone.',
+      NSBluetoothAlwaysUsageDescription: '“At the gym” uses Bluetooth, only if you turn it on, so nearby phones with PandarIA Fit can see each other without internet: points today and what you share with your friends.',
+      NSLocalNetworkUsageDescription: '“At the gym” looks, only if you turn it on, for other phones with PandarIA Fit on the same Wi-Fi. It does not use the internet.',
       NSMotionUsageDescription: 'PandarIA Fit uses the barometer during an outing to measure how much you climb and descend. It stays on your iPhone.',
       Salida: 'With your precise location, PandarIA Fit can measure the distance and pace of this outing.'
     },
@@ -245,6 +250,8 @@ p.save`);
       NSPhotoLibraryUsageDescription: 'Para escolher fotos de progresso da sua galeria. Elas ficam salvas só dentro do app.',
       NSPhotoLibraryAddUsageDescription: 'Para salvar na sua galeria os cartões dos seus treinos quando você pedir.',
       NSLocationWhenInUseUsageDescription: 'O PandarIA Fit usa sua localização só durante uma saída que você começa, também com a tela bloqueada, para medir a distância, o ritmo e a rota. Ela fica no seu iPhone.',
+      NSBluetoothAlwaysUsageDescription: '“Na academia” usa o Bluetooth, só se você ativar, para que os celulares próximos com PandarIA Fit se vejam sem internet: pontos de hoje e o que você compartilha com seus amigos.',
+      NSLocalNetworkUsageDescription: '“Na academia” procura, só se você ativar, outros celulares com PandarIA Fit no mesmo Wi-Fi. Não usa a internet.',
       NSMotionUsageDescription: 'O PandarIA Fit usa o barômetro durante uma saída para medir quanto você sobe e desce. Fica no seu iPhone.',
       Salida: 'Com sua localização precisa, o PandarIA Fit consegue medir a distância e o ritmo desta saída.'
     },

@@ -19,7 +19,7 @@ jobs:
       - name: Compilar la APK de depuración
         run: |
           set -e; npm install && node scripts/parche-compras.mjs && node scripts/parche-health.mjs
-          sed -i 's#</body>#<script src="native.js"></script><script src="premium.js"></script><script src="gps.js"></script><script src="salidas.js"></script></body>#' www/index.html
+          sed -i 's#</body>#<script src="native.js"></script><script src="premium.js"></script><script src="gps.js"></script><script src="salidas.js"></script><script src="gym.js"></script><script src="gimnasio.js"></script></body>#' www/index.html
           npx cap add android && npx @capacitor/assets generate --android --iconBackgroundColor '#12151a' --iconBackgroundColorDark '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a' >/dev/null
           npx cap sync android && node scripts/android-extra.mjs
           cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
