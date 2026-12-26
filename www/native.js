@@ -1266,7 +1266,8 @@
   async function hcPedir(){
     try{
       const st = await HC.requestAuthorization({read: HC_READ_WK, write: HC_WRITE});
-      const s0 = HCS(); s0.on = true; s0.perm13 = true; s0.perm20 = true; s0.wkPerm = wkConcedido(st); s0.writeFood = s0.writeWater = true; if (S.saludVuelve) delete S.saludVuelve.pide; save(); await hcSync(true); refreshHc(); toast('Health Connect conectado'); if (s0.wkPerm) wkPrimera();
+      const s0 = HCS(); s0.on = true; s0.perm13 = true; s0.perm20 = true; s0.wkPerm = wkConcedido(st); if (S.saludVuelve) delete S.saludVuelve.pide; else s0.writeFood = s0.writeWater = true; save();   // (tras restaurar el iPhone se respeta lo que la persona tenía)
+       await hcSync(true); refreshHc(); toast('Health Connect conectado'); if (s0.wkPerm) wkPrimera();
     }catch(e){
       // 1.6: en iPhone se dice el motivo real. Instalada con AltStore y un Apple ID gratuito, Apple no da el permiso de Salud a la app
       const m = String(e && (e.message || e) || '');
@@ -1563,7 +1564,8 @@
   if (IOS && FS) window.PF_nube = { separa: nubeSepara, leer: nubeLeer, hacer: nubeHacer,
     pedir: () => { if (nubeT) return; nubeT = setTimeout(nubeHacer, nubeAl ? 5 * 60000 : 15000); },
     borrar: async () => { clearTimeout(nubeT); nubeT = null; await nubeCola.catch(() => {}); for (const n of NUBE) try{ await FS.deleteFile({path: n, directory: 'LIBRARY'}); }catch(e){} nubeUlt = ''; nubeEst = null; try{ await nubeMarcar(false); }catch(e){} },
-    recuperar: async poner => { const r = await nubeLeer(); if (!r) return false; const D = r.o.d; if (obj(D.saludVuelve)){ D.saludVuelve.r = Date.now(); D.saludVuelve.pide = 1; }
+    recuperar: async poner => { const r = await nubeLeer(); if (!r) return false; const D = r.o.d; if (obj(D.saludVuelve)){ D.saludVuelve.r = Date.now(); D.saludVuelve.pide = 1;  }
+      try{ const c = D.settings && D.settings.cloud; if (c && obj(c.hist)){ c.histV = 0; Object.keys(c.hist).forEach(y => { if (c.hist[y]){ c.hist[y].s = ''; delete c.hist[y].mio; } }); } }catch(e){}
       for (const k of Object.keys(r.o.ls || {})) try{ if (localStorage.getItem(k) == null) localStorage.setItem(k, r.o.ls[k]); }catch(e){}
       return poner(JSON.stringify(D)); } };
   // Vuelve a leer de Salud lo que no iba en la copia. Cada cosa sale de la lista cuando llega; lo que tarde (Salud puede tardar días en
@@ -1612,7 +1614,7 @@
         const L = (r.samples || []).map(x => ({k: dayKey(Date.parse(x.startDate) + 2 * 3600000), n: x.value})).filter(x => x.n > 0); if (L.length) pasosPon(L);
         if (L.filter(x => x.k >= V.pasosDe).length >= V.pasos * 0.9){ delete V.pasos; delete V.pasosDe; cambio = true; } }
       // pulso, pasos y calorías del reloj en los entrenos propios
-      if (s.hr !== false){ const L = S.sessions.filter(x => x && x.relojVuelve && x.start && x.end).slice(-60);
+      if (s.hr !== false){ const L = S.sessions.filter(x => x && x.relojVuelve && x.start && x.end).slice(-800).reverse();
         for (const x of L){ const f = +x.relojVuelve, d = await relojLeer(x); if (!vale()) return; if (!d.hrs.length && !d.pasos) continue; cambio = true;
           if ((f & 1) && !obj(x.reloj)) relojGuardar(x.id, d.hrs, d.pasos);
           if ((f & 2) && !obj(x.relojDatos)){ const o = {}; if (d.hrs.length) o.pulso = Math.round(d.hrs.reduce((m, y) => m + y, 0) / d.hrs.length);
@@ -1621,14 +1623,40 @@
           delete x.relojVuelve; } }
     }catch(e){} finally{ volverOcupado = false; }
     if (!vale()) return;
-    V.ult = now; const falta = Object.keys(V.ses).length + Object.keys(V.med).length + Object.keys(V.dias).length + (V.pasos ? 1 : 0) + (S.sessions.some(x => x && x.relojVuelve) ? 1 : 0);
+    V.ult = now; volverCierra(V, now, cambio);
+  }
+  function volverCierra(V, now, cambio){
+    const n = k => obj(V[k]) ? Object.keys(V[k]).length : 0, falta = n('ses') + n('med') + n('dias') + (V.pasos ? 1 : 0) + (S.sessions.some(x => x && x.relojVuelve) ? 1 : 0);
     if (!falta || (V.r && now - V.r > 60 * 86400000)){ delete S.saludVuelve; S.sessions.forEach(x => { if (x) delete x.relojVuelve; }); }
     save(); if (cambio){ PF_DV++; setTimeout(() => { try{ cuadTalVez(); }catch(e){} }, 1500); render.keep = true; render(); }
   }
+  // Lo que falta, desde una copia completa de la persona (la de su Google Drive). index.html la llama ANTES de subir nada a Drive: así una
+  // copia sin lo de Salud nunca pisa a una que sí lo lleva. Solo añade lo que está en la lista; lo que la app ya tiene no se toca.
+  window.PF_saludDeCopia = E => {
+    const V = S.saludVuelve; if (!obj(V) || !obj(E)) return 0; let n = 0; ['ses', 'med', 'dias'].forEach(k => { if (!obj(V[k])) V[k] = {}; });
+    const cp = x => JSON.parse(JSON.stringify(x));
+    (Array.isArray(E.sessions) ? E.sessions : []).forEach(x => { if (!obj(x)) return;
+      if (obj(x.ext) && x.ext.src === 'salud'){ const pid = x.ext.pid || String(x.start); if (!V.ses[pid]) return; delete V.ses[pid]; n++;
+        if (S.sessions.some(y => y && (y.id === x.id || (y.start && y.end && x.end > x.start && wkSolapa({ini: y.start, fin: y.end}, {ini: x.start, fin: x.end}) > 0.5)))) return;
+        let i = S.sessions.length; while (i > 0 && ((S.sessions[i - 1] || {}).end || 0) > x.end) i--; S.sessions.splice(i, 0, cp(x)); return; }
+      const y = (obj(x.reloj) || obj(x.relojDatos)) && x.id && S.sessions.find(z => z && z.id === x.id && z.relojVuelve); if (!y) return; let f = +y.relojVuelve;
+      if (obj(x.reloj) && !obj(y.reloj)) y.reloj = cp(x.reloj); if (obj(x.relojDatos) && !obj(y.relojDatos)) y.relojDatos = cp(x.relojDatos); if (obj(x.hk) && !y.hk) y.hk = cp(x.hk);
+      if (obj(y.reloj)) f &= ~1; if (obj(y.relojDatos)) f &= ~2; if (f) y.relojVuelve = f; else delete y.relojVuelve; n++; });
+    (Array.isArray(E.measures) ? E.measures : []).forEach(m => { const e = obj(m) && m.src === 'hc' && V.med[m.date]; if (!e || !(+m.peso > 0)) return; delete V.med[m.date]; n++;
+      const y = S.measures.find(z => z && z.id === m.id); if (y){ if (e.con && y.peso == null){ y.peso = m.peso; y.src = 'hc'; } return; }
+      let i = S.measures.length; while (i > 0 && ((S.measures[i - 1] || {}).date || 0) > m.date) i--; S.measures.splice(i, 0, cp(m)); });
+    if (obj(E.diaLog)) for (const k of Object.keys(V.dias)){ const d0 = E.diaLog[k]; if (!obj(d0)) continue; let f = V.dias[k]; [['su', 's'], ['rhr', 'r'], ['hrv', 'h']].forEach(([c, l]) => { if (!f.includes(l) || d0[c] == null) return; S.diaLog = S.diaLog || {}; const d = S.diaLog[k] = S.diaLog[k] || {}; if (d[c] == null) d[c] = d0[c]; f = f.replace(l, ''); n++; }); if (f) V.dias[k] = f; else delete V.dias[k]; }
+    if (obj(E.pasos) && obj(E.pasos.d)){ const P = pasosS(); let c = 0; for (const k of Object.keys(E.pasos.d)) if (/^\d{4}-\d{2}-\d{2}$/.test(k) && +E.pasos.d[k] > (+P.d[k] || 0)){ P.d[k] = +E.pasos.d[k]; c++; }
+      if (obj(E.pasos.s)) for (const k of Object.keys(E.pasos.s)) if (!P.s[k]) P.s[k] = E.pasos.s[k]; if (!Array.isArray(P.hr) && Array.isArray(E.pasos.hr)){ P.hr = cp(E.pasos.hr); P.hn = E.pasos.hn; }
+      n += c; if (V.pasos && Object.keys(P.d).length >= V.pasos * 0.9){ delete V.pasos; delete V.pasosDe; } }
+    volverCierra(V, Date.now(), n > 0); return n;
+  };
   window.PF_saludVolver = saludVolver;
   // La primera vez que se abre tras restaurar el iPhone: se explica y se pide conectar Salud (el permiso no viaja en la copia)
   function saludVuelvePide(){
     const V = S && S.saludVuelve; if (!IOS || !obj(V) || !V.pide || !S.settings.onboarded) return;
+    if (!V.drive){ V.drive = 1; let ya = false; const sigue = () => { if (!ya){ ya = true; saludVuelvePide(); } }; setTimeout(sigue, 20000);   // primero, su copia de Google Drive (si la usa): quizá ya lo trae todo
+      try{ if (typeof cloudSaludTraer === 'function'){ cloudSaludTraer().then(sigue, sigue); return; } }catch(e){} }
     if (LAYERS.length || MODALS.length || S.active){ setTimeout(saludVuelvePide, 5000); return; }
     confirmBox({title: tx('Tus datos ya están aquí', 'Your data is here', {pt: 'Seus dados já estão aqui'}),
       text: tx('Solo falta lo que PandarIA leyó de Salud: pasos, sueño, pulso, pesos y entrenos de otras apps. Por las normas de Apple, eso no va en la copia de iCloud. Conecta Salud y lo volvemos a leer.', 'Only what PandarIA read from Health is missing: steps, sleep, heart rate, weights and workouts from other apps. Under Apple rules, that does not go in the iCloud backup. Connect Health and we will read it again.', {pt: 'Só falta o que o PandarIA leu do Saúde: passos, sono, frequência cardíaca, pesos e treinos de outros apps. Pelas regras da Apple, isso não vai na cópia do iCloud. Conecte o Saúde e vamos ler de novo.'}),

@@ -17584,6 +17584,7 @@ async function cloudBackup(o){
       c.conflict={at:info.at, modelo:info.modelo, r:info.r, id:info.id}; save(true); CLOUD_BUSY=false;
       if (o.manual) cloudConflictAsk(); else toast(tx('Hay una copia más nueva de otro teléfono en tu Drive. Revisa Ajustes › tu nombre › Mi cuenta.','There is a newer backup from another phone in your Drive. Check Settings › your name › My account.'));
       return false; }
+    if (info) await cloudSaludAntes(info);   // iPhone recién restaurado: antes de subir, se recupera de Drive lo leído de Salud que aquí falta
     const env=cloudEnvelope(), r=env.resumen;
     const props={at:String(env.at), dev:env.dev, modelo:String(env.modelo||'').slice(0,60), ver:APP_VERSION, entrenos:String(r.entrenos), rutinas:String(r.rutinas), dias:String(r.dias), fotos:String(r.fotos)};
     const id=await driveUpload(await gzBlob(JSON.stringify(env)), props, info?info.id:null);
@@ -17596,6 +17597,15 @@ async function cloudBackup(o){
     CLOUD_BUSY=false; const cc=cloudS(); if (cc){ cc.pending=true; cc.err=cloudErrTxt(e); cc.reauth=/^auth$/.test(String(e&&e.message)); save(true); }
     if (o.manual){ const t=cloudErrTxt(e); if (t) toast(t); }
     return false; } }
+// 2.0 (25 dic) · iPhone restaurado desde iCloud: la copia del iPhone no lleva lo leído de Salud (S.saludVuelve dice qué falta), pero la de su
+// Google Drive sí. Se recupera de ahí antes de subir nada, para que la copia de Drive nunca se quede con menos de lo que tenía. Si no se puede
+// descargar (sin red, sesión caducada), no se sube: se vuelve a intentar. Si la de Drive está dañada, no hay nada que proteger.
+async function cloudSaludAntes(info){ if (!S.saludVuelve || typeof window.PF_saludDeCopia!=='function' || !info || !info.id) return 0;
+  const b=await (await gfetch(`${DRIVE_API}/${info.id}?alt=media`)).arrayBuffer(); let env=null;
+  try{ env=JSON.parse(await unGz(b)); }catch(e){ if (typeof DecompressionStream==='undefined') throw e; return 0; }
+  return S.saludVuelve&&env&&env.app==='PandarIA Fit'&&env.data?window.PF_saludDeCopia(env.data):0; }
+async function cloudSaludTraer(){ const c=cloudS(); if (!c || !cloudAvail() || c.conflict || CLOUD_BUSY || !S.saludVuelve) return 0;
+  const f=await driveFind(); return f?await cloudSaludAntes(fileInfo(f)):0; }
 // Copia automática: al terminar un entreno, al abrir la app si pasó más de un día, y al volver la conexión
 function cloudAuto(motivo){ const c=cloudS(); if (!c || c.conflict || !S.settings.onboarded) return;
   if (motivo==='entreno' || c.pending || Date.now()-(c.at||0)>20*3600e3) cloudBackup({}); }
