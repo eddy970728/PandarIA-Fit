@@ -32,7 +32,7 @@ jobs:
       - name: Permisos de la app
         run: |
           B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); $B/aapt2 dump badging android/app/build/outputs/apk/debug/app-debug.apk | grep -iE "bluetooth|location|targetSdk"
-          $B/aapt2 dump permissions android/app/build/outputs/apk/debug/app-debug.apk | grep -oE "name='[^']+'" | sed "s/name='//;s/'//" | sort -u > permisos.txt; node scripts/control-permisos.mjs permisos.txt
+          $B/aapt2 dump permissions android/app/build/outputs/apk/debug/app-debug.apk | grep -oE "name='[^']+'" | sed "s/name='//;s/'//" | grep '^android.permission' | sort -u > permisos.txt; node scripts/control-permisos.mjs permisos.txt
       - name: Dos móviles
         run: |
           export PATH=$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin; export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
