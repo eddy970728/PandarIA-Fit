@@ -1,0 +1,33 @@
+name: Play · subir un paquete ya probado
+# Sube a las pistas de prueba el AAB de una compilación que ya pasó su batería, sin repetirla. Nunca a producción (subir-play.mjs no puede).
+# Se lanza cambiando tests/lanzar/play.json en v2.0: {"run":…,"vc":…,"version":"2.0","pistas":"interna","borrador":true}
+on:
+  push:
+    branches: [v2.0]
+    paths: ['tests/lanzar/play.json']
+permissions:
+  contents: read
+  actions: read
+concurrency: play-paquete
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - name: Bajar el paquete, comprobar que su batería pasó y subirlo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          J=tests/lanzar/play.json; for k in run vc version pistas borrador; do v=$(jq -r ".$k" $J); [[ "$v" =~ ^[0-9a-z.,]+$ ]] || { echo "dato raro: $k"; exit 1; }; declare "$k=$v"; done
+          gh run view "$run" -R "$GITHUB_REPOSITORY" --json headBranch,headSha,jobs > r.json
+          [ "$(jq -r .headBranch r.json)" = "v2.0" ] || { echo "ERROR: ese paquete no es de v2.0"; exit 1; }
+          jq -e '[.jobs[].steps[]|select(.name|startswith("Pruebas automaticas"))|.conclusion]|(length>0 and all(.=="success"))' r.json || { echo "ERROR: ese paquete no pasó la batería"; exit 1; }
+          echo "Paquete del commit $(jq -r .headSha r.json)"
+          gh run download "$run" -R "$GITHUB_REPOSITORY" -n "PandarIA-Fit-$version.$vc-prueba" -D paq
+          B=""; [ "$borrador" = "true" ] && B="--borrador"
+          node scripts/subir-play.mjs --aab paq/PandarIA-Fit.aab --vc "$vc" --nombre "$version.$vc" --pistas "$pistas" $B

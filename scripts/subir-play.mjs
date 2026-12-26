@@ -100,6 +100,7 @@ async function api(metodo, ruta, { cuerpo, binario, subida, query = '' } = {}) {
 
 function explicar(e) {
   const m = e.msg || e.message || '';
+  if (m && (e.status === 401 || e.status === 403)) console.error('Respuesta de Google: ' + m.slice(0, 700)); // 26 dic: el mensaje exacto (p. ej. falta una declaración)
   if (e.status === 401 || e.status === 403) {
     if (/permission|caller does not have/i.test(m)) return 'la cuenta de servicio no tiene permiso en Play Console. Invítala en Usuarios y permisos con «Publicar apps en canales de prueba» para PandarIA Fit (puede tardar hasta 24 h en activarse).';
     if (/not been used|disabled|SERVICE_DISABLED/i.test(m)) return 'la API de Google Play no está habilitada en el proyecto de Google Cloud de la cuenta de servicio.';
