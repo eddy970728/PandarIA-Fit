@@ -571,3 +571,4 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - recetario-20 solo vale sin PLAT/NATIVO (ya sabido).
 - Nota de entorno: clon otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps.
 - Siguiente ronda: Agua y mascotas.
+- Tanda lanzada: auditoria.yml (bloque 72, semilla 67, 365 días). No lanzar otra hasta que termine.
