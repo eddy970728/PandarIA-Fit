@@ -59,7 +59,8 @@ jobs:
           cp tests/gps/iphone.js www/gps-iphone.js
           node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"glass.js\"></script><script src=\"premium.js\"></script><script src=\"gps.js\"></script><script src=\"salidas.js\"></script><script src=\"gps-iphone.js\"></script></body>');fs.writeFileSync('www/index.html',h)"
           npx cap add ios --packagemanager CocoaPods || true
-          node scripts/ios-extra.mjs && npx cap sync ios
+          node scripts/ios-extra.mjs
+          npx cap sync ios
           plutil -extract UIBackgroundModes json -o - ios/App/App/Info.plist; echo; plutil -extract NSLocationTemporaryUsageDescriptionDictionary json -o - ios/App/App/Info.plist; echo
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: .*PFGps|BUILD (SUCCEEDED|FAILED)" | head -60
       - name: Salida simulada, en segundo plano y con la app cerrada

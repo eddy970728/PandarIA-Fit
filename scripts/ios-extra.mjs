@@ -248,12 +248,12 @@ p.save`);
       NSMotionUsageDescription: 'O PandarIA Fit usa o barômetro durante uma saída para medir quanto você sobe e desce. Fica no seu iPhone.',
       Salida: 'Com sua localização precisa, o PandarIA Fit consegue medir a distância e o ritmo desta saída.'
     },
-    es: claves
+    es: { ...claves, Salida: 'Con tu ubicación precisa, PandarIA Fit puede medir la distancia y el ritmo de esta salida.' }
   };
   const { mkdirSync } = await import('node:fs');
   const q = v => v.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
   for (const [l, d] of Object.entries(T)){
-    if (Object.keys(d).length !== Object.keys(claves).length) fallo('faltan textos de permisos en ' + l);
+    if (Object.keys(T.es).some(k => !d[k]) || Object.keys(d).length !== Object.keys(T.es).length) fallo('faltan textos de permisos en ' + l);
     mkdirSync(`ios/App/App/${l}.lproj`, { recursive: true });
     writeFileSync(`ios/App/App/${l}.lproj/InfoPlist.strings`, '/* PandarIA Fit · textos de los permisos */\n' + Object.entries(d).map(([k, v]) => `"${k}" = "${q(v)}";`).join('\n') + '\n');
   }
