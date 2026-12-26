@@ -26,7 +26,8 @@ function abrir(storage) {
   vc.on('error', e => errores.push(String(e).slice(0, 300)));
   const dom = new JSDOM(fs.readFileSync(HTML, 'utf8'), {
     runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc,
-    beforeParse(w) { w.__pfSinSalida = true;
+    beforeParse(w) { w.fetch = w.fetch || (() => Promise.reject(new TypeError('Failed to fetch')));   // como un teléfono sin internet
+      w.__pfSinSalida = true;
       w.PF_REGION = 'ES'; // 1.9.2: unidades métricas en las pruebas, aunque el navegador simulado sea de EE. UU.
       let now = NOW;
       const RD = w.Date;

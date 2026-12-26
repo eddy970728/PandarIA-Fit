@@ -41,7 +41,8 @@ export function idbFalsa(DB) {
 // ---------- abrir la app con un almacén y un localStorage dados ----------
 export async function abrir({ B, ls = {}, idb = new Map(), lsLleno = null, sinArchivos = false, antes = null } = {}) {
   const errores = []; const vc = new VirtualConsole(); vc.on('jsdomError', e => errores.push(String(e.message || e).slice(0, 300)));
-  const dom = new JSDOM(HTML, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w) {
+  const dom = new JSDOM(HTML, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w) { w.fetch = w.fetch || (() => Promise.reject(new TypeError('Failed to fetch')));   // como un teléfono sin internet
+     
     w.__pfSinSalida = true; w.PF_REGION = 'ES';
     // un lienzo 2D de mentira (como en sim/app.mjs): acepta cualquier dibujo
     const ctx = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'measureText' ? () => ({ width: 10 }) : k === 'getImageData' ? () => ({ data: new Uint8ClampedArray(4) }) : /^create/.test(String(k)) ? () => ({ addColorStop() {} }) : () => {}, set: (t, k, v) => { t[k] = v; return true; } });

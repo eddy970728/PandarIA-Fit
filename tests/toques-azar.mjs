@@ -13,7 +13,8 @@ for (const semilla of SEMILLAS) for (const usada of [false, true]) {
   let x = semilla * 7919 + (usada ? 1 : 0); const r = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
   const errs = []; const vc = new VirtualConsole();
   vc.on('jsdomError', e => { const t = String(e && (e.detail && e.detail.stack || e.stack || e.message) || e); if (!DE_JSDOM.test(t)) errs.push(t.replace(/\n\s+/g, ' ‖ ').slice(0, 300)); });
-  const dom = new JSDOM(html, {runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w){
+  const dom = new JSDOM(html, {runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w){ w.fetch = w.fetch || (() => Promise.reject(new TypeError('Failed to fetch')));   // como un teléfono sin internet
+     
     w.PF_REGION = ['UY', 'US', 'BR', 'ES'][semilla % 4]; w.HTMLCanvasElement.prototype.getContext = () => null;
     w.matchMedia = () => ({matches: false, addEventListener(){}, removeEventListener(){}, addListener(){}});
     w.scrollTo = () => {}; w.Element.prototype.scrollTo = () => {}; w.Element.prototype.scrollBy = () => {}; w.Element.prototype.scrollIntoView = () => {};
@@ -37,7 +38,8 @@ for (const semilla of SEMILLAS) for (const usada of [false, true]) {
 }
 // Caso fijo (el que vio el emulador): pantalla del perfil y otra encima; se toca un botón de la de debajo mientras la nueva entra
 { const errs = []; const vc = new VirtualConsole(); vc.on('jsdomError', e => { const t = String(e && (e.detail && e.detail.stack || e.stack || e.message) || e); if (!DE_JSDOM.test(t)) errs.push(t.split('\n')[0].slice(0, 200)); });
-  const dom = new JSDOM(html, {runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w){ w.PF_REGION = 'UY'; w.HTMLCanvasElement.prototype.getContext = () => null; w.matchMedia = () => ({matches: false, addEventListener(){}, removeEventListener(){}, addListener(){}}); w.Element.prototype.scrollTo = () => {}; }});
+  const dom = new JSDOM(html, {runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://localhost/', virtualConsole: vc, beforeParse(w){ w.fetch = w.fetch || (() => Promise.reject(new TypeError('Failed to fetch')));   // como un teléfono sin internet
+      w.PF_REGION = 'UY'; w.HTMLCanvasElement.prototype.getContext = () => null; w.matchMedia = () => ({matches: false, addEventListener(){}, removeEventListener(){}, addListener(){}}); w.Element.prototype.scrollTo = () => {}; }});
   const w = dom.window; await espera(400);
   w.eval(`window.confetti=()=>{}; S.settings.onboarded=true; S.profile=Object.assign(S.profile||{},{name:'Ana',age:34,height:165,weight:62,sex:'m',fitness:'activo',injuries:[]}); MODALS.length=0; render(); A.openProfile(); openLayer('picker',{q:''});`); await espera(50);
   const abajo = w.document.querySelector('#layers .layer.atras [data-a="pfInj"]');
