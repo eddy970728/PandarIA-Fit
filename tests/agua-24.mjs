@@ -52,7 +52,7 @@ for (const L of ['es', 'en', 'pt']) for (const unidad of ['ml', 'oz']) for (cons
   base(L, prem, unidad, perfil); a.avanzar(800); limpiar(); a.errores.splice(0); llenar();
   let t = vista(); chk(`${T} Agua`, t, L);
   ok(`${T} meta razonable`, ev('waterGoal()') >= 1200 && ev('waterGoal()') < 6000, ev('waterGoal()'));
-  const sal = /(corazón|riñón|heart|kidney|coração|rim)/i.test(t);
+  const sal = /(corazón|riñón|heart|kidney|coração|rim)/i.test(ev(`document.querySelector('#view .novbtn.av')?novLista('agua').map(x=>x.h).join():''`));   // 26 dic: en la campanita, en rojo
   if (perfil === 'corazon' || perfil === 'rinon') ok(`${T} avisa de limitar líquidos si el médico lo indicó`, sal, '');
   if (perfil === 'embarazo' || perfil === 'lactancia') ok(`${T} suma 300/700 ml a la meta`, ev('waterGoal()') - ev('waterGoalBase()') === 0 && ev('waterGoalBase()') >= 1900, `${ev('waterGoal()')} ${ev('waterGoalBase()')}`);
   // Estadísticas
