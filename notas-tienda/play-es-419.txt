@@ -1,10 +1,10 @@
 PandarIA 2.0. Novedades:
 • 2.185 recetas, tus propias recetas, Mi despensa y, en Premium, «¿Qué como hoy?», plan de comidas y lista de la compra.
-• El clima de tu ciudad en Nutrición, sin usar tu ubicación.
+• El clima de tu ciudad en Nutrición.
 • Caminatas, carreras y bici con GPS, y tus pasos del día.
-• Cuatro anillos, calidad del día y gasto real.
+• Cuatro anillos y gasto real.
 • Agua con mascotas que se llenan.
 • PandarIA aprende de ti (Premium).
-• Ayuno renovado.
+• En el gym: quién entrena cerca, sin internet.
 • Premium anual y 7 días gratis.
 • Correcciones de errores menores.

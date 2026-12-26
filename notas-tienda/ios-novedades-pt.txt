@@ -9,4 +9,5 @@ PandarIA 2.0. Novidades:
 • Clima da sua cidade, seus passos e saídas com GPS para caminhar, correr ou pedalar.
 • Premium anual, também no plano família, e 7 dias grátis para experimentar.
 • Siri no iPhone e no Apple Watch: sua refeição, sua água, seu jejum e como você está indo.
+• Na academia: veja quem treina por perto e encontre seus amigos, sem internet.
 • Correções de erros menores.

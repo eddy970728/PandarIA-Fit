@@ -1,5 +1,6 @@
-Qué probar en la 2.0 (prueba) · ronda 3 de novedades
+Qué probar en la 2.0 (prueba) · ronda 4 de novedades
 Lo nuevo de esta ronda:
+0) En el gym: en Mi PandarIA, abre «En el gym», elige «Solo amigos» y pásale tu código a alguien con la 2.0; él te pasa el suyo. Al entrenar cerca, se ven, y pueden pedir ayuda y avisar de que terminaron. Usa Bluetooth y wifi, sin internet.
 1) Salidas con GPS: en Rutinas, toca + › Cardio ahora, elige caminar, correr o bici, activa el GPS y sal 15 minutos o más con la pantalla apagada. Compara la distancia con otra app. En el Apple Watch puedes pausar y terminar.
 2) Semana de descarga: el reloj la dice y, al terminar, vuelves a tus pesos de antes.
 3) Campanita en Nutrición, Agua y Ayuno, con lo que hay que ver hoy.

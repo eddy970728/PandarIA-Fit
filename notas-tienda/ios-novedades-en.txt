@@ -9,4 +9,5 @@ PandarIA 2.0. What's new:
 • Your city's weather, your steps and GPS outings to walk, run or ride.
 • Yearly Premium, also as a family plan, and 7 free days to try it.
 • Siri on iPhone and Apple Watch: your meal, your water, your fast and how you are doing.
+• At the gym: see who is training nearby and find your friends, no internet.
 • Minor bug fixes.
