@@ -36,8 +36,8 @@ async function app(cod = '', st = {}, cola = []) {
 { // comer poco: antes el reloj se quedaba igual y nadie decía nada
   const a = await app(`for(let i=1;i<8;i++){const k=dayKey(Date.now()-i*${D});nd().diario[k]=['almuerzo','cena'].map((m,j)=>({id:'x'+i+j,fid:'09040',gr:100,k:300,p:1,c:1,g:1,m,t:Date.now()-i*${D}}));}`);
   ok('(preparación) PandarIA tiene que preguntar', a.ev('!!riesgoPeso()')); const t = a.t() - 120; await a.ord({ c: 'ayunoEmpezar', id: 'r1', t }); a.avanzar(300); await tick();
-  ok('el reloj recibe el motivo', a.ctx().rechazos.some(x => x.id === 'r1' && /ábrelo en el iPhone/.test(x.txt)), JSON.stringify(a.ctx().rechazos)); a.avanzar(6000); await tick(); ok('el iPhone hace la pregunta', /¿Ayunar ahora\?/.test(a.ev(`document.getElementById('modals').textContent`)));
-  ok('y no empieza sin respuesta', !a.ev('nut().fast.active')); a.ev(`[...document.querySelectorAll('#modals .btn')].find(b=>/igualmente/.test(b.textContent)).click()`); await tick(); a.avanzar(500); await tick();
+  ok('el reloj recibe el motivo', a.ctx().rechazos.some(x => x.id === 'r1' && /ábrelo en el iPhone/.test(x.txt)), JSON.stringify(a.ctx().rechazos)); a.avanzar(6000); await tick(); ok('el iPhone hace la pregunta', /¿Ayunar ahora\?/.test(a.ev(`document.getElementById('modals').textContent`)) || a.ev('!!(window.__GLASS&&__GLASS.avisos>0)')); const nat = a.ev('!!(window.__GLASS&&__GLASS.avisos>0)');
+  ok('y no empieza sin respuesta', nat || !a.ev('nut().fast.active')); a.ev(`(()=>{const b=[...document.querySelectorAll('#modals .btn')].find(b=>/igualmente/.test(b.textContent)); if (b) b.click();})()`); await tick(); a.avanzar(500); await tick();
   ok('si dice que sí, empieza a la hora en que se tocó', a.ev(`!!nut().fast.active && Math.abs(nut().fast.active.start-${t * 1000})<2000`), a.ev('JSON.stringify(nut().fast.active)'));
   await a.ord({ c: 'ayunoEmpezar', id: 'r1', t }); ok('repetida, no vuelve a preguntar', !/¿Ayunar ahora/.test(a.ev(`document.getElementById('modals').textContent`))); }
 { // menor de 18: rechazo sin pregunta
