@@ -578,3 +578,12 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Repasadas en verde (Android; las pruebas recorren navegador, Android e iPhone con Glass y reloj): agua-20 (324), agua-24 (3204), agua-azar-24 (5418), agua-borrar-25 (489), agua-celebra-24 (21), agua-datos-23 (3312), agua-flujo-24 (915), widgets-mascota-24 (217). SIN HALLAZGOS.
 - Nota de entorno: clon otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Ayuno.
+
+## Ronda 79 · 26 dic 2026 · Ayuno
+- Cola de GitHub: la tanda de auditoria.yml 51920238472 (bloque 72, semilla 67, 365 días) terminó y se revisó su informe (13 alertas). Los «Compilar APK y AAB» los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (Android e iPhone con reloj y Glass): ayuno-20 (342), ayuno-23 (14), ayuno-24 (110), ayuno-azar-24 (7443), ayuno-datos-20 (402), ayuno-flujo-24 (72), ayuno-reloj-24 (63), ayuno-veto-24 (5). SIN HALLAZGOS.
+- Informe de la tanda, 3 avisos nuevos analizados a mano y vueltos a correr con la misma persona y semilla (U7360 Q259 y U7117 Q016, 365 días): NO se reproducen (0 avisos de ciencia en Q259; en Q016 sin «salto de peso»). También probé 400 historiales al azar en libras con semana de descarga (sentadilla, 8 sesiones): ninguna sugerencia sube más de un 10 % + un disco. Y `A.intSkip()` en intervalos, repetido hasta terminar, en navegador y Android: sin error (el código ya comprueba que INT exista). Quedan como observación, no se apuntan en Correcciones: «meta de 1.460 kcal con objetivo bajar bajo el suelo de 1.500» (hombre de 64 años; el cálculo da `max(suelo, mantenimiento − déficit)` y no baja del suelo), «salto de peso en libras con descarga» y «intSkip con INT nulo (1 persona de 303)». Los 17 «faltan N entrenos por rutina eliminada (con aviso)» y los «Not implemented: navigation» son ruido ya conocido.
+- Aparte, en la corrida local de Q016 salió 28 veces «grasa 63 g ≠ 52 g (peso de referencia 65)» (solo en esa corrida, no en el informe de la tanda). No lo analicé más: queda para la ronda de Nutrición › Hoy.
+- Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
+- Siguiente ronda: Historial.
+- Tanda lanzada: auditoria.yml 51947676055 (bloque 75, semilla 68, 730 días). No lanzar otra hasta que termine.
