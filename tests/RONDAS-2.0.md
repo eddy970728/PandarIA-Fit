@@ -616,3 +616,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Falso positivo arreglado en `misiones-iguales-24.mjs`: en Android no hay reloj de Apple y la prueba llamaba a `PF_watchDebug`, que no existe; ahora compara con el reloj solo si existe. Pasa en navegador, Android e iPhone (con y sin reloj/Glass).
 - Nota de entorno: clon otra vez atascado en un rebase (detached HEAD); lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Rutinas, editor y entreno en curso.
+
+## Ronda 84 · 26 dic 2026 · Rutinas, editor y entreno en curso
+- Cola de GitHub: la tanda de auditoria.yml 51989871558 (bloque 78, semilla 69, 1095 días) sigue en cola (más de 3 h 40 min sin arrancar); no se lanza otra ni hay informe que revisar. Las pruebas de «En el gym» y el «Compilar APK y AAB» los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (navegador, Android con reloj, iPhone con Glass y reloj): rutinas-20 (165), editor-24 (195), entreno-curso-23 (441), entrenos-detalle-24 (22), nombres-rutinas, rutina-archivar, rutinas-azar-24 (426), rutinas-datos-20 (417). SIN HALLAZGOS.
+- Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 reinstalado en /home/claude/deps (enlazado, sin subir).
+- Siguiente ronda: Nutrición › Hoy, Recetas, Despensa y diario (revisar el aviso «grasa 63 g ≠ 52 g» de Q016 pendiente de la ronda 79).
