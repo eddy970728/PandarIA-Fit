@@ -557,3 +557,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Repasadas en verde (Android e iPhone con reloj): mipandaria-20, mipandaria-calculo-24, mipandaria-datos-23, mipandaria-memo-24, mipandaria-misiones-24, misiones-iguales-24 (solo iPhone: sin reloj en Android da error de arranque, ya sabido), consultas-perfil-24, perfil-fuerza. SIN HALLAZGOS.
 - Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Rutinas, editor y entreno en curso.
+
+## Ronda 76 · 26 dic 2026 · Rutinas, editor y entreno en curso
+- Cola de GitHub: la tanda de auditoria.yml 51897151863 sigue en cola; no se lanza otra. La anterior (51860050979, bloque 69) terminó: leído su informe (17 alertas). «Atrás con la sugerencia de Premium» y «clase guiada con todas las posturas saltadas» ya los trató la sesión principal en a92f9c6; «Connect to the internet…» es ruido del detector (el texto tiene es/en/pt y la palabra «internet» es igual en los tres); los errores de Filesystem son del simulador de iOS en CI. Los «Compilar APK y AAB» y «TestFlight» los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (Android e iPhone con reloj): rutinas-20 (165), editor-24 (195), entreno-curso-23 (441), entrenos-detalle-24 (22), nombres-rutinas, rutina-archivar, rutinas-azar-24 (426), rutinas-datos-20 (417), salud-entrenos. SIN HALLAZGOS.
+- Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
+- Siguiente ronda: Nutrición › Hoy, Recetas, Despensa y diario.
