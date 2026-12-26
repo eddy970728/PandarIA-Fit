@@ -194,7 +194,7 @@ ok('Objetivo sin perfil: pide completarlo', /Completa tu perfil/.test(ev(`docume
 limpiar(); ev(`S.profile={name:'Ana',age:34,height:165,weight:62,sex:'m',fitness:'activo',injuries:[]}; nut().habitos=true; A.nGoalPick()`); a.avanzar(200);
 ok('Objetivo en modo hábitos: sin números', /modo hábitos/.test(ev(`document.querySelector('#layers').innerHTML`)) && !/CALORÍAS/.test(ev(`document.querySelector('#layers').innerHTML`)));
 limpiar(); ev(`nut().habitos=false; S.profile.age=70; nut().goal='bajar'; save(); A.tabNav('nutricion')`); a.avanzar(200);
-ok('Aviso ESPEN (+65 bajando) sigue en Nutrición', /Bajar de peso después de los 65/.test(vista()));
+ok('Aviso ESPEN (+65 bajando) en la campanita de Nutrición, en rojo', /Bajar de peso después de los 65/.test(ev(`novLista('comida').map(x=>x.h).join()`)) && !!ev(`!!document.querySelector('#view .novbtn.av')`));
 ev(`S.profile.age=34; nut().goal='bajar'; save();`);
 
 // ---------- 6. Comida: barra, anillos, cuadros de comidas y ventanas ----------

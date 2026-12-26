@@ -22,10 +22,10 @@ for (const lang of ['es', 'en', 'pt']){
   btnModal(0).dispatchEvent(new w.MouseEvent('click', {bubbles: true})); await espera(200);
   const c = JSON.parse(w.eval(`JSON.stringify(calcNutrition())`));
   ok(`${lang}: si confirma, se respeta: objetivo bajar con déficit y marca de aviso`, w.eval(`nut().goal`) === 'bajar' && c.goal === 'bajar' && c.mayores === true && c.kcal < c.tdee, JSON.stringify([w.eval('nut().goal'), c.goal, c.mayores, c.kcal, c.tdee]));
-  w.eval(`MODALS.length=0; renderModals(); A.tab('nutricion'); render();`); await espera(30);
-  const v = w.document.querySelector('#view').textContent;
-  ok(`${lang}: Nutrición muestra el aviso con el botón para pasar a mantenimiento`, /ESPEN/.test(v) && !!w.document.querySelector('#view [data-a="nGoal"][data-v="mantener"]'), v.slice(0, 80));
-  const bt = w.document.querySelector('#view .banner [data-a="nGoal"][data-v="mantener"]'); if (bt) bt.dispatchEvent(new w.MouseEvent('click', {bubbles: true})); await espera(200);
+  w.eval(`closeAllLayers(); MODALS.length=0; renderModals(); A.tab('nutricion'); render(); A.novAbrir('comida');`); await espera(30);
+  const v = w.document.querySelector('#layers').textContent;
+  ok(`${lang}: Nutrición muestra el aviso con el botón para pasar a mantenimiento`, /ESPEN/.test(v) && !!w.document.querySelector('#layers [data-a="nGoal"][data-v="mantener"]'), v.slice(0, 80));
+  const bt = w.document.querySelector('#layers .banner [data-a="nGoal"][data-v="mantener"]'); if (bt) bt.dispatchEvent(new w.MouseEvent('click', {bubbles: true})); await espera(200);
   ok(`${lang}: el botón del aviso cambia a mantenimiento`, w.eval(`nut().goal`) === 'mantener');
   // si elige «mejor mantenimiento» en el aviso, se queda en mantenimiento
   w.eval(`MODALS.length=0; renderModals(); A.nGoal('bajar')`); await espera(20);

@@ -37,7 +37,7 @@ const txt = w => (w.document.querySelector('#layers .layer:last-child') || w.doc
   const r = JSON.parse(w.eval(`(()=>{ const c=calcNutrition(); return JSON.stringify({prot:c.prot, w:bodyWeight(), nota:(c.notes||[]).some(n=>/KDIGO/.test(n))}); })()`));
   ok('#5 riñón: proteína 0,8 g/kg con aviso KDIGO', Math.abs(r.prot - Math.round(r.w * 0.8)) <= 1 && r.nota, JSON.stringify(r)); }
 { const w = await app(); const g0 = w.eval('waterGoal()'); w.eval(`S.profile.embarazo=true; saludSet('corazon',true); save(); NSEG='agua'; TAB='nutricion'; render();`);
-  const g1 = w.eval('waterGoal()'), t = w.document.getElementById('view').textContent;
+  const g1 = w.eval('waterGoal()'), t = w.eval(`novLista('agua').map(x=>x.h).join()`);
   ok('#5 agua: +300 ml con embarazo y aviso con corazón o riñón', g1 - g0 >= 250 && /limitar los líquidos/.test(t) && /700 ml/.test(t), `${g0} → ${g1}`); }
 
 // #4 · embarazo en las rutinas
