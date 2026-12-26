@@ -16,7 +16,7 @@ if (!process.env.HIJO) {
   console.log(mal ? `\n✗ ${mal} plataformas con fallos` : '\n✓ Todo correcto · música que se descarga (Android e iPhone)');
   process.exit(mal ? 1 : 0);
 }
-const { abrirApp, IOS } = await import('./sim/app.mjs');
+const { abrirApp, IOS, GLASS } = await import('./sim/app.mjs');
 const res = []; let mal = 0; const ok = (n, c, x) => { res.push(`${c ? 'OK ' : 'MAL'} ${n}${c ? '' : ' · ' + String(x ?? '').slice(0, 400)}`); if (!c) mal++; };
 const tick = async (n = 40) => { for (let i = 0; i < n; i++) await new Promise(r => setImmediate(r)); };
 const RAIZ = new URL('../', import.meta.url);
@@ -151,7 +151,8 @@ const GYM = BASE.filter(x => x.g === 'gym').length, HIIT = BASE.filter(x => x.g 
 // 9 · borrar: no vuelve sola; a mano sí
 { const X = mundo(); const a = await abrir(X, {}, 'musCfg().gym=true; musCfg().auto=true;'); await pasa(a, 40000); a.ev(`A.ajGrupo('musica')`); await tick(60); a.ev(`A.musBorrarUna('t0-gym-last-set')`); await tick(60);
   ok('borrar una', X.tengo().length === GYM - 1 && !X.tengo().includes('t0-gym-last-set')); a.ev('MUSD.auto=0; musPrevia(true)'); await pasa(a, 5000); ok('lo borrado no vuelve solo con wifi', X.tengo().length === GYM - 1, X.tengo().length);
-  a.ev('A.musBorrarTodas()'); const m = modal(a); await pasa(a, 1000); await toca(a, 'Borrar'); await pasa(a, 1000); ok('borrar todas pide confirmar y dice cuánto libera', /¿Borrar la música descargada\?/.test(m) && /MB/.test(m) && X.tengo().length === 0, m + X.tengo().length);
+  a.ev('A.musBorrarTodas()'); const m = modal(a); await pasa(a, 1000); await toca(a, 'Borrar'); await pasa(a, 1000); // con Liquid Glass el aviso es una alerta nativa: no hay ventana con texto que leer; se comprueba que la alerta salió
+  ok('borrar todas pide confirmar y dice cuánto libera', GLASS ? a.ev('window.__GLASS.avisos') > 0 : /¿Borrar la música descargada\?/.test(m) && /MB/.test(m) && X.tengo().length === 0, m + X.tengo().length);
   a.ev('MUSD.auto=0; musPrevia(true)'); await pasa(a, 5000); await empieza(a); await pasa(a, 3000); ok('tras borrar todas, ni con wifi ni al entrenar se vuelven a bajar solas', X.tengo().length === 0 && !modal(a), X.tengo().length + modal(a)); await acaba(a);
   a.ev(`A.ajGrupo('musica'); A.musBajarTodas()`); await pasa(a, 5000); ok('a mano, vuelven', X.tengo().length === TOT, X.tengo().length); await a.cerrar(); }
 
