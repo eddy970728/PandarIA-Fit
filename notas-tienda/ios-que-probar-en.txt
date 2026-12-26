@@ -1,5 +1,12 @@
-What to test in 2.0 (beta) · new features, round 2
+What to test in 2.0 (beta) · round 3 of what's new
 New in this round:
+1) GPS outings: in Routines, tap + › Cardio now, pick walking, running or cycling, turn on GPS and go out for 15 minutes or more with the screen off. Compare the distance with another app. You can pause and finish on Apple Watch.
+2) Deload week: the watch shows it and, once it ends, you go back to your previous weights.
+3) Bell in Nutrition, Water and Fasting with what to look at today.
+4) New awards and challenges, in More › History.
+5) Today's pandas: join, leave and join again; it must not count you twice.
+
+From round 2:
 A. Weather: in Nutrition, choose your city and check today, the next 5 days and the heat or cold notices. Switch between °C and °F. The app does not use your location.
 B. Steps: in Mi PandarIA, compare your steps with Health and set your goal. With Premium, try “Outdo yourself”.
 C. My recipes: in Nutrition › Recipes, create one of your own, change the servings and log it in your diary. Close the app and check that it is still there.

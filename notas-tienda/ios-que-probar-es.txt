@@ -1,5 +1,12 @@
-Qué probar en la 2.0 (prueba) · ronda 2 de novedades
+Qué probar en la 2.0 (prueba) · ronda 3 de novedades
 Lo nuevo de esta ronda:
+1) Salidas con GPS: en Rutinas, toca + › Cardio ahora, elige caminar, correr o bici, activa el GPS y sal 15 minutos o más con la pantalla apagada. Compara la distancia con otra app. En el Apple Watch puedes pausar y terminar.
+2) Semana de descarga: el reloj la dice y, al terminar, vuelves a tus pesos de antes.
+3) Campanita en Nutrición, Agua y Ayuno, con lo que hay que ver hoy.
+4) Logros y retos nuevos, en Más › Historial.
+5) Pandas de hoy: entra, sal y vuelve a entrar; no debe sumar de más.
+
+De la ronda 2:
 A. Clima: en Nutrición, elige tu ciudad y mira hoy, los próximos 5 días y los avisos de calor o frío. Cambia entre °C y °F. La app no usa tu ubicación.
 B. Pasos: en Mi PandarIA, compara los pasos con los de Salud y pon tu objetivo. Con Premium, prueba «Superarte».
 C. Mis recetas: en Nutrición › Recetas, crea una de tu casa, cambia las raciones y apúntala en tu diario. Cierra la app y comprueba que sigue.

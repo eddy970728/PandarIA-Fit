@@ -6,6 +6,7 @@ PandarIA 2.0. Novidades:
 • Seus dados, também salvos em arquivos.
 • Barra nova, app mais fluido e leve: a música é baixada à parte.
 • Jejum renovado e ícones do app para escolher.
+• Clima da sua cidade, seus passos e saídas com GPS para caminhar, correr ou pedalar.
 • Premium anual, também no plano família, e 7 dias grátis para experimentar.
 • Siri no iPhone e no Apple Watch: sua refeição, sua água, seu jejum e como você está indo.
 • Correções de erros menores.

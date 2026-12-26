@@ -1,7 +1,7 @@
 PandarIA 2.0. What's new:
 • 2,185 recipes, your own recipes, My pantry and, in Premium, “What should I eat today?”, a meal plan and a shopping list.
 • Your city's weather in Nutrition, without using your location.
-• Your steps and your goal in Mi PandarIA.
+• Walks, runs and rides with GPS, plus your daily steps.
 • Four rings, daily quality and real energy burned.
 • Water with mascots that fill up.
 • PandarIA learns from you (Premium).

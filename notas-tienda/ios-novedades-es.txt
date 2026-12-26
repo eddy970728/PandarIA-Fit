@@ -6,6 +6,7 @@ PandarIA 2.0. Novedades:
 • Tus datos, también guardados en archivos.
 • Barra nueva, app más fluida y ligera: la música se descarga aparte.
 • Ayuno renovado e iconos de la app a elegir.
+• Clima de tu ciudad, tus pasos y salidas con GPS para caminar, correr o ir en bici.
 • Premium anual, también en plan familiar, y 7 días gratis para probarlo.
 • Siri en iPhone y Apple Watch: tu comida, tu agua, tu ayuno y cómo vas.
 • Correcciones de errores menores.
