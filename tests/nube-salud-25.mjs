@@ -123,6 +123,9 @@ if (!IOS) {
   ok('y al llegar lo demás se completa, sin repetir nada', !g.ev('S.saludVuelve') && g.ev('S.sessions.map(s=>s.id).join()') === ori.sessions.map(s => s.id).join() && g.ev('S.measures.length') === 4, JSON.stringify(g.ev('S.saludVuelve') || null).slice(0, 300) + g.ev('S.sessions.map(s=>s.id).join()'));
   // 8 · otra copia hecha con cosas pendientes conserva la lista
   const p8 = await abrir(fsFalso(viaja()), { [KEY]: x.raw }, salud({ on: false })); const s8 = p8.ev('PF_nube.separa(JSON.parse(datosCompletosJSON()))'); ok('una copia hecha con cosas pendientes conserva la lista entera', Object.keys(s8.saludVuelve.ses).length === 2 && Object.keys(s8.saludVuelve.med).length === 2 && s8.sessions.filter(q => q.relojVuelve).length === 2);
+  // 8b · en mitad de un entreno no se copia sola (con muchos datos se notaría); al terminar, sí
+  { const h = await abrir(fsFalso(viaja()), { [KEY]: x.raw }, salud({ on: false })); await tick(60); h.avanzar(400000); await tick(60); const n0 = h.marcas.length; h.ev('S.active={id:"e",routineId:"r",routineName:"Día",start:Date.now(),items:[],cur:0}; PF_nube.pedir()');
+    h.avanzar(700000); await tick(60); ok('con un entreno en curso, la copia sola espera', h.marcas.length === n0, h.marcas.length + ' ' + n0); h.ev('S.active=null; PF_nube.pedir()'); h.avanzar(320000); await tick(60); ok('y al terminar el entreno se hace', h.marcas.length > n0 && h.marcas.at(-1).fuera === true, J(h.marcas.at(-1))); }
   // 9 · borrar todo
   await a.ev('PF_borrarCopias()'); await tick(); ok('«Borrar todos los datos» borra también esta copia', ![...F.M.keys()].some(k => /nube/.test(k)));
 }

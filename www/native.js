@@ -1562,7 +1562,8 @@
       return bien; });
     return nubeCola; }
   if (IOS && FS) window.PF_nube = { separa: nubeSepara, leer: nubeLeer, hacer: nubeHacer,
-    pedir: () => { if (nubeT) return; nubeT = setTimeout(nubeHacer, nubeAl ? 5 * 60000 : 15000); },
+    // nunca en mitad de un entreno (con años de datos y fotos se notaría un tirón): espera a que termine o a que la app pase a segundo plano
+    pedir: () => { if (nubeT) return; nubeT = setTimeout(() => { nubeT = null; if (S && S.active) window.PF_nube.pedir(); else nubeHacer(); }, nubeAl ? 5 * 60000 : 15000); },
     borrar: async () => { clearTimeout(nubeT); nubeT = null; await nubeCola.catch(() => {}); for (const n of NUBE) try{ await FS.deleteFile({path: n, directory: 'LIBRARY'}); }catch(e){} nubeUlt = ''; nubeEst = null; try{ await nubeMarcar(false); }catch(e){} },
     recuperar: async poner => { const r = await nubeLeer(); if (!r) return false; const D = r.o.d; if (obj(D.saludVuelve)){ D.saludVuelve.r = Date.now(); D.saludVuelve.pide = 1;  }
       try{ const c = D.settings && D.settings.cloud; if (c && obj(c.hist)){ c.histV = 0; Object.keys(c.hist).forEach(y => { if (c.hist[y]){ c.hist[y].s = ''; delete c.hist[y].mio; } }); } }catch(e){}
