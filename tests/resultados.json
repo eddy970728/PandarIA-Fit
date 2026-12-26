@@ -1076,7 +1076,7 @@
   "ritmo": "lento",
   "adapt": {
    "ok": false,
-   "why": "Faltan días de diario: 0 de 14"
+   "why": "Llevas 0 de 14 días de diario"
   },
   "semana": 0.4,
   "limite": false
@@ -1095,7 +1095,7 @@
   "ritmo": "lento",
   "adapt": {
    "ok": false,
-   "why": "Faltan días de diario: 0 de 14"
+   "why": "Llevas 0 de 14 días de diario"
   },
   "semana": null,
   "limite": false
@@ -1114,7 +1114,7 @@
   "ritmo": "normal",
   "adapt": {
    "ok": false,
-   "why": "Faltan días de diario: 0 de 14"
+   "why": "Llevas 0 de 14 días de diario"
   },
   "semana": null,
   "limite": false
@@ -1133,7 +1133,7 @@
   "ritmo": "normal",
   "adapt": {
    "ok": false,
-   "why": "Faltan días de diario: 0 de 14"
+   "why": "Llevas 0 de 14 días de diario"
   },
   "semana": null,
   "limite": false
@@ -1154,7 +1154,7 @@
   "ritmo": "lento",
   "adapt": {
    "ok": false,
-   "why": "Faltan días de diario: 0 de 14"
+   "why": "Llevas 0 de 14 días de diario"
   },
   "semana": null,
   "limite": false
@@ -1175,7 +1175,7 @@
   "ritmo": "lento",
   "adapt": {
    "ok": false,
-   "why": "Faltan días de diario: 0 de 14"
+   "why": "Llevas 0 de 14 días de diario"
   },
   "semana": null,
   "limite": false
@@ -5885,41 +5885,41 @@
   [
    {
     "kg": null,
-    "reps": 11,
+    "reps": 8,
     "time": null,
-    "why": "Una repetición más que la última vez"
+    "why": "Semana de descarga: más liviano"
    },
    {
     "kg": null,
-    "reps": 11,
+    "reps": 8,
     "time": null,
-    "why": "Una repetición más que la última vez"
+    "why": "Semana de descarga: más liviano"
    },
    {
     "kg": null,
-    "reps": 11,
+    "reps": 8,
     "time": null,
-    "why": "Una repetición más que la última vez"
+    "why": "Semana de descarga: más liviano"
    }
   ],
   [
    {
     "kg": null,
     "reps": null,
-    "time": 60,
-    "why": ""
+    "time": 45,
+    "why": "Semana de descarga: más liviano"
    },
    {
     "kg": null,
     "reps": null,
-    "time": 60,
-    "why": ""
+    "time": 45,
+    "why": "Semana de descarga: más liviano"
    },
    {
     "kg": null,
     "reps": null,
-    "time": 60,
-    "why": ""
+    "time": 45,
+    "why": "Semana de descarga: más liviano"
    }
   ]
  ],
@@ -6264,22 +6264,32 @@
   "ext_cuad_polea",
   "ext_cuad_unilateral",
   "ext_cuadriceps",
+  "jumping_jacks",
+  "mountain_climbers",
   "nordico_inverso",
   "saltar_comba",
+  "sentadilla",
   "sentadilla_bulgara",
   "sentadilla_cosaca",
   "sentadilla_frontal",
+  "sentadilla_hack",
   "sentadilla_pistol",
   "sentadilla_salto",
   "sentadilla_sissy",
   "sentadilla_zercher",
   "skater",
+  "skipping",
   "smith_bulgara",
+  "smith_frontal",
   "smith_zancada",
   "sprint",
+  "step_up_man",
+  "thrusters",
   "wall_ball",
   "zancada_caminando_barra",
   "zancada_caminando_man",
+  "zancada_inversa_barra",
+  "zancada_lateral",
   "zancada_salto",
   "zancadas",
   "zancadas_pc"
@@ -7051,7 +7061,7 @@
   "mal": {
    "lvl": "baja",
    "msgs": [
-    "pecho, espalda (dorsales) trabajados hace menos de 48 h",
+    "pecho, espalda (dorsales): hace menos de 48 h del último entreno",
     "varios días con poco descanso"
    ]
   }
@@ -7119,51 +7129,51 @@
  },
  "menu_de_ejemplo": {
   "todo:": {
-   "kcal": 2373,
+   "kcal": 2486,
    "objetivo": 2830,
-   "prot": 123,
+   "prot": 146,
    "conflictos": [],
    "comidas": [
     "desayuno:20038/90,01132/183,09176/165",
     "almuerzo:15262/130,20029/300,11210/150,11136/100,04053/13.5",
     "merienda:01116/310,09040/118",
-    "cena:01129/150,11367/300,11959/60,11091/100,04053/13.5"
+    "cena:16426/240,11367/300,11959/60,11091/100,04053/13.5"
    ]
   },
   "vegetariano:": {
-   "kcal": 2710,
+   "kcal": 2666,
    "objetivo": 2830,
-   "prot": 125,
+   "prot": 123,
    "conflictos": [],
    "comidas": [
     "desayuno:20038/90,01132/183,09176/165",
-    "almuerzo:16070/320,20029/300,11210/150,11136/100,04053/13.5",
+    "almuerzo:16070/300,20029/300,11210/150,11136/100,04053/13.5",
     "merienda:01116/310,09040/118",
-    "cena:16057/320,11367/150,11959/60,11091/100,04053/10"
+    "cena:16015/300,11367/240,11959/60,11091/100,04053/13.5"
    ]
   },
   "vegano:": {
-   "kcal": 2781,
-   "objetivo": 2830,
-   "prot": 119,
-   "conflictos": [],
-   "comidas": [
-    "desayuno:20038/110,16139/486,09176/165",
-    "almuerzo:16070/320,20029/300,11210/150,11136/100,04053/13.5",
-    "merienda:09003/364,12061/30",
-    "cena:16015/320,11367/220,11959/60,11091/100,04053/13.5"
-   ]
-  },
-  "todo:LG": {
-   "kcal": 2401,
+   "kcal": 2749,
    "objetivo": 2830,
    "prot": 116,
    "conflictos": [],
    "comidas": [
-    "desayuno:36415/180,01123/150,09176/165",
-    "almuerzo:15262/160,11508/300,11210/150,11136/100,04053/13.5",
+    "desayuno:20038/110,16139/486,09176/165",
+    "almuerzo:16070/300,20029/300,11210/150,11136/100,04053/13.5",
     "merienda:09003/364,12061/30",
-    "cena:01129/150,11367/300,11959/60,11091/100,04053/13.5"
+    "cena:16015/300,11367/240,11959/60,11091/100,04053/13.5"
+   ]
+  },
+  "todo:LG": {
+   "kcal": 2488,
+   "objetivo": 2830,
+   "prot": 134,
+   "conflictos": [],
+   "comidas": [
+    "desayuno:36415/180,01123/150,09176/165",
+    "almuerzo:15262/140,11508/300,11210/150,11136/100,04053/13.5",
+    "merienda:09003/364,12061/30",
+    "cena:16426/240,11367/300,11959/60,11091/100,04053/13.5"
    ]
   },
   "todo:PCH": {
@@ -7385,7 +7395,6 @@
    "3 a 5 g al día",
    "24 g al día",
    "3 a 6 mg por kg",
-   "240–400 mg para ti)",
    "400 mg al día",
    "4 a 6 g al día",
    "128 g al día"

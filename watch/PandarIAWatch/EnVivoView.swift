@@ -214,7 +214,7 @@ struct SerieView: View {
                             .font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
                         if tienda.premium && tienda.zonas != nil { ZonaSerie(salud: tienda.salud) }
                     }
-                    Text(x.nombre).font(.headline).lineLimit(2).minimumScaleFactor(0.7)
+                    Text(x.nombre).font(e.rutina.desc == nil ? .headline : .system(size: 13, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true) // 26 dic: con «Semana de descarga» debajo, el nombre se cortaba a una línea
                     if let d = e.rutina.desc { Text(d).font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.pfAgua).lineLimit(1).minimumScaleFactor(0.7) }
                 }
                 Spacer(minLength: 0)
