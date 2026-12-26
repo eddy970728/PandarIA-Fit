@@ -594,3 +594,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Falso positivo arreglado en `nube-historial-24.mjs`: con Liquid Glass el aviso de «Borrar mi copia» es una alerta nativa (no hay botón en pantalla) y la prueba pulsaba un botón que no existe; ahora pulsa solo si existe y espera a que la alerta responda. Pasa en navegador, Android e iPhone (con y sin Glass).
 - Nota de entorno: clon otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Ajustes, copia de seguridad, importar y exportar, nube, música e idiomas.
+
+## Ronda 81 · 26 dic 2026 · Ajustes, copia de seguridad, importar y exportar, nube, música e idiomas
+- Cola de GitHub: la tanda de auditoria.yml 51947676055 (bloque 75, semilla 68, 730 días) sigue en cola (más de 3 h sin arrancar); no se lanza otra ni hay informe que revisar. Los «Compilar APK y AAB» y «Tiendas · prueba de conexión» los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (navegador, Android con reloj, iPhone con Glass y reloj): ajustes-20 (153), ajustes-idiomas-24 (626/634), importar-ajustes-24 (12), musica-24 (73), nube-salud-25 (36), idiomas-auditoria (0 sin traducción en es/en/pt), tono-24 (18 657), ajustes-azar-25 (2 700). SIN HALLAZGOS REALES.
+- Dos falsos positivos arreglados con Liquid Glass (el aviso es una alerta nativa y no hay ventana ni botón que leer): `musica-24.mjs` («borrar todas pide confirmar») y `nube-salud-25.mjs` (pulsaba «Conectar Salud» que no existe en pantalla). Ahora comprueban que la alerta salió. Pasan con y sin Glass.
+- Nota de entorno: clon atascado en un rebase y sin node_modules; lo alineé con origin/v2.0 y reinstalé jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
+- Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.

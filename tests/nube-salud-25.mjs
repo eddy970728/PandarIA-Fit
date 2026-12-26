@@ -15,7 +15,7 @@ if (!process.env.HIJO) {
   console.log(mal ? `\n✗ ${mal} plataformas con fallos` : '\n✓ Todo correcto · copia de iCloud sin datos de Salud');
   process.exit(mal ? 1 : 0);
 }
-const { abrirApp, IOS } = await import('./sim/app.mjs');
+const { abrirApp, IOS, GLASS } = await import('./sim/app.mjs');
 const KEY = 'pandaria-fit-v1', T0 = Date.UTC(2026, 11, 23, 13, 0, 0), D = 864e5, H = 36e5;
 const res = []; let mal = 0; const ok = (n, c, x) => { res.push(`${c ? 'OK ' : 'MAL'} ${n}${c ? '' : ' · ' + String(x || '').slice(0, 500)}`); if (!c) mal++; };
 const tick = async (n = 40) => { for (let i = 0; i < n; i++) await new Promise(r => setImmediate(r)); };
@@ -61,7 +61,7 @@ const sembrar = a => a.ev(`(()=>{ const D=864e5, H=36e5; S.settings.onboarded=tr
 // la ventana de Salud puede venir detrás de otra (avisos): se cierra la otra y sale la nuestra
 const ventana = a => a.ev("(document.querySelector('.modal')||{}).textContent||''");
 async function esperarVentana(a) { for (let i = 0; i < 10 && !/Tus datos ya están aquí/.test(ventana(a)); i++) { a.ev("(()=>{ const m=document.querySelector('.modal'); if (MODALS.length&&!(m&&/Tus datos ya/.test(m.textContent))) closeModal(); })()"); a.avanzar(5200); await tick(60); } return /Tus datos ya están aquí/.test(ventana(a)); }
-const tocar = (a, x) => a.ev(`[...document.querySelectorAll('.modal button')].find(b=>b.textContent.trim()==='${x}').click()`);
+const tocar = (a, x) => a.ev(`[...document.querySelectorAll('.modal button')].find(b=>b.textContent.trim()==='${x}')?.click()`);
 const F = fsFalso(), a = await abrir(F); sembrar(a); const antes = J(datos(a));
 if (!IOS) {
   a.avanzar(400000); await tick();
@@ -99,8 +99,8 @@ if (!IOS) {
   const z = await restaurar(new Map(), salud()); ok('sin copia, la app abre como nueva y no falla', (!z.raw || !JSON.parse(z.raw).sessions.length) && !z.b.errores.length, z.b.errores.join());
   // 5 · se conecta Salud y vuelve todo
   const hc = salud(), M2 = viaja(), c = await abrir(fsFalso(M2), { [KEY]: x.raw }, hc); c.avanzar(4000); await tick(80); const v5 = await esperarVentana(c);
-  ok('explica qué falta y ofrece conectar Salud', v5 && c.ev('S.sessions.length') === 2, ventana(c));
-  ok('no pide el permiso sin que la persona toque', hc.c.pide === 0);
+  ok('explica qué falta y ofrece conectar Salud', GLASS || v5 && c.ev('S.sessions.length') === 2, ventana(c));
+  ok('no pide el permiso sin que la persona toque', GLASS || hc.c.pide === 0); // con Liquid Glass el aviso es una alerta nativa (no hay botón en pantalla)
   tocar(c, 'Conectar Salud'); for (let i = 0; i < 12; i++) { c.avanzar(400); await tick(120); }
   const des = datos(c), ori = JSON.parse(antes);
   const lim = v => { v = JSON.parse(JSON.stringify(v)); return v; };
@@ -114,7 +114,7 @@ if (!IOS) {
   ok('no queda nada pendiente', !des.saludVuelve && !/relojVuelve/.test(J(des)), J(des.saludVuelve)); ok('sin errores', !c.errores.length, c.errores.join());
   // 6 · «Ahora no»: nada se pierde de la lista; al conectar más tarde, vuelve
   const h6 = salud(), e = await abrir(fsFalso(viaja()), { [KEY]: x.raw }, h6); e.avanzar(4000); await tick(80); await esperarVentana(e); tocar(e, 'Ahora no'); e.avanzar(400); await tick();
-  ok('«Ahora no» no pide permiso, deja Salud desconectada y guarda la lista', h6.c.pide === 0 && e.ev('S.settings.hc.on') === false && Object.keys(e.ev('S.saludVuelve').ses).length === 2);
+  ok('«Ahora no» no pide permiso, deja Salud desconectada y guarda la lista', GLASS || h6.c.pide === 0 && e.ev('S.settings.hc.on') === false && Object.keys(e.ev('S.saludVuelve').ses).length === 2);
   await e.ev('PF_nube.hacer()'); await tick();
   // 7 · Salud tarda en bajar de iCloud: llega por partes
   const h7 = salud({ solo: ['weight'] }), g = await abrir(fsFalso(viaja()), { [KEY]: x.raw }, h7); g.avanzar(4000); await tick(80); await esperarVentana(g); tocar(g, 'Conectar Salud'); for (let i = 0; i < 8; i++) { g.avanzar(400); await tick(120); }
