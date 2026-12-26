@@ -67,7 +67,64 @@ jobs:
           U=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])"); xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null
           APP=$(ls -d build/Build/Products/Debug-iphonesimulator/App.app); ID=$(plutil -extract CFBundleIdentifier raw "$APP/Info.plist"); xcrun simctl install $U "$APP"; xcrun simctl privacy $U grant location $ID || true
           xcrun simctl location $U start --speed=3 --interval=1 40.000000,10.000000 40.030000,10.000000
-          (xcrun simctl launch --console-pty $U $ID > c1.log 2>&1 &) ; sleep 75; xcrun simctl io $U screenshot --display=3 g1.png || xcrun simctl io $U screenshot g1.png || true; xcrun simctl launch $U com.apple.mobilesafari; sleep 90; xcrun simctl launch $U $ID; sleep 20; xcrun simctl io $U screenshot --display=3 g2.png || xcrun simctl io $U screenshot g2.png || true
+          (xcrun simctl launch --console-pty $U $ID > c1.log 2>&1 &) ; sleep 75; xcrun simctl io $U screenshot --display=1 g1.png || xcrun simctl io $U screenshot g1.png || true; xcrun simctl launch $U com.apple.mobilesafari; sleep 90; xcrun simctl launch $U $ID; sleep 20; xcrun simctl io $U screenshot --display=1 g2.png || xcrun simctl io $U screenshot g2.png || true
           echo "--- primera parte"; grep -E "@@GPS|Terminating|crash" c1.log | cut -c1-420
-          xcrun simctl terminate $U $ID; sleep 30; (xcrun simctl launch --console-pty $U $ID > c2.log 2>&1 &) ; sleep 35; xcrun simctl io $U screenshot --display=3 g3.png || xcrun simctl io $U screenshot g3.png || true; echo "--- tras cerrarla"; grep "@@GPS" c2.log | cut -c1-420
+          xcrun simctl terminate $U $ID; sleep 30; (xcrun simctl launch --console-pty $U $ID > c2.log 2>&1 &) ; sleep 35; xcrun simctl io $U screenshot --display=1 g3.png || xcrun simctl io $U screenshot g3.png || true; echo "--- tras cerrarla"; grep "@@GPS" c2.log | cut -c1-420
           for f in g1 g2 g3; do sips -Z 800 $f.png --out $f.s.png >/dev/null; base64 -i $f.s.png | tr -d '\n' | fold -w 30000 | awk -v n=$f.png '{print "@@IMG " n " " NR " " $0}'; done
+  reloj:
+    runs-on: xcode-27   # 1.15: las máquinas macos-26 ya no toman trabajos; se compila con Xcode 27 como la 1.15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with:
+          node-version: 22
+
+      - name: Elegir Xcode 27
+        run: |
+          X=$(ls -d /Applications/Xcode_27*.app /Applications/Xcode.app 2>/dev/null | head -1)
+          [ -n "$X" ] || { echo "ERROR: esta máquina no tiene Xcode 27"; exit 1; }
+          sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
+
+      - name: Instalar Capacitor y la gema xcodeproj
+        run: |
+          npm install
+          gem install xcodeproj --no-document --user-install >/dev/null 2>&1 || sudo gem install xcodeproj --no-document >/dev/null
+          ruby -e "require 'xcodeproj'; puts 'xcodeproj ' + Xcodeproj::VERSION"
+
+      - name: Crear proyecto iOS y añadir el reloj
+        run: |
+          node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"premium.js\"></script><script src=\"gps.js\"></script><script src=\"salidas.js\"></script></body>');fs.writeFileSync('www/index.html',h);"
+          node scripts/version-play.mjs www/index.html
+          node scripts/version-ios.mjs
+          npx cap add ios --packagemanager CocoaPods || echo "pod install se repite tras ajustar el Podfile"
+          npx @capacitor/assets generate --ios --iconBackgroundColor '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a'
+          node scripts/ios-extra.mjs
+          npx cap sync ios
+          ruby scripts/watch-target.rb
+
+      - name: Compilar solo el reloj (simulador)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -target PandarIAWatch -configuration Debug -sdk watchsimulator \
+            SYMROOT=$PWD/build-reloj CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=1.13 CURRENT_PROJECT_VERSION=1 build > build-reloj.log 2>&1 \
+            || { grep -E "error:" build-reloj.log | sort -u | head -80; exit 1; }
+          tail -n 5 build-reloj.log
+          ls build-reloj/Debug-watchsimulator/PandarIAWatch.app
+          ls build-reloj/Debug-watchsimulator/PandarIAWatch.app/PlugIns/PandarIAWidgets.appex && echo "Complicaciones dentro del reloj: OK"
+
+      - name: Capturas de la salida en dos tamaños
+        run: |
+          for M in "46mm" "40mm"; do
+          W=$(xcrun simctl list devices available -j | M=$M python3 -c "import json,sys,os; d=json.load(sys.stdin)['devices']; c=[x for rt,L in d.items() if 'watchOS' in rt for x in L if os.environ['M'] in x['name']]; print(c[-1]['udid'] if c else '')")
+          [ -n "$W" ] || { echo "sin reloj de $M"; continue; }
+          xcrun simctl boot "$W" || true; xcrun simctl bootstatus "$W" -b >/dev/null; xcrun simctl install "$W" build-reloj/Debug-watchsimulator/PandarIAWatch.app; mkdir -p cap
+          foto(){ n=$1; shift; xcrun simctl terminate "$W" com.pandaria.fit.watchkitapp >/dev/null 2>&1 || true; sleep 1; xcrun simctl launch "$W" com.pandaria.fit.watchkitapp "$@" >/dev/null || echo "no abrió $n"; sleep 5; xcrun simctl io "$W" screenshot "cap/$M-$n.png" >/dev/null || true; }
+          foto 1-gratis -demo -fasesSalida
+          foto 2-premium -demo -premium -fasesSalida
+          foto 3-pausa-pt -demo -premium -fasesSalida -pausa -pt
+          foto 4-larga-en -demo -premium -fasesSalida -larga -en
+          xcrun simctl shutdown "$W" || true
+          done
+          for f in cap/*.png; do n=$(basename $f); base64 -i $f | tr -d '\n' | fold -w 30000 | awk -v n=$n '{print "@@IMG " n " " NR " " $0}'; done

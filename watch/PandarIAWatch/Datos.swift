@@ -216,6 +216,20 @@ struct FasesIPhone: Decodable, Equatable {
     let saltar: Bool?
     // 2.0 (Eddy, 21 dic): las fases que vienen; si iOS congela la app del iPhone, el reloj sigue solo con ellas
     var cola: [Paso]? = nil
+    // 2.0 (ronda 3) · salida con GPS: el iPhone mide y el reloj lo enseña con el pulso
+    var gps: Salida? = nil
+    struct Salida: Decodable, Equatable {
+        let km: String        // ya escrito como en el iPhone (2,41)
+        let uni: String       // km o mi
+        let vuelta: Int       // kilómetros o millas enteros
+        let mov: Double       // segundos en movimiento…
+        let t: Double         // …a esta hora
+        let corre: Bool       // en marcha y con señal
+        let medio: String
+        let medioU: String
+        let ahora: String?    // Premium
+        let est: String
+    }
     struct Paso: Decodable, Equatable {
         let fase: String
         let etiqueta: String

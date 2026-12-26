@@ -124,7 +124,7 @@ final class Tienda: ObservableObject {
         if esDemo && args.contains("-celebrar"), let r = mp?.rango { celebracion = MPIPhone.Rango(r: r.r, nivel: r.nivel + 1, txt: r.sig, color: r.color, pct: 0, falta: 0, sig: "") }
         if esDemo && args.contains("-actividad"), let a = mp?.actividades?.first { empezarActividad(a) }
         // 1.13 · capturas: intervalos y clase guiada del iPhone en el reloj
-        if esDemo && (args.contains("-fasesHiit") || args.contains("-fasesYoga") || args.contains("-fasesFin")) {
+        if esDemo && (args.contains("-fasesHiit") || args.contains("-fasesYoga") || args.contains("-fasesSalida") || args.contains("-fasesFin")) {
             let ahora = Date().timeIntervalSince1970, pausa = args.contains("-pausa")
             if args.contains("-fasesHiit") {
                 fasesVivo = FasesIPhone(tipo: "intervalos", clase: "hiit", id: "d1", nombre: "Tabata", fase: args.contains("-descanso") ? "rest" : "work",
@@ -137,6 +137,12 @@ final class Tienda: ObservableObject {
                     etiqueta: L("POSTURA 4 DE 12", "POSE 4 OF 12", "POSTURA 4 DE 12"), sub: L("Vuelta 1 de 2", "Round 1 of 2", "Volta 1 de 2"),
                     ex: "yoga_perro", ejercicio: L("Perro boca abajo", "Downward dog", "Cachorro olhando para baixo"), ahora: true, sig: L("Cobra", "Cobra", "Cobra"),
                     fin: ahora + 24, dur: 40, pausa: nil, inicio: ahora - 300, amrap: false, hecho: false, saltar: true)
+            } else if args.contains("-fasesSalida") {
+                fasesVivo = FasesIPhone(tipo: "intervalos", clase: "cardio:correr", id: "sal-1", nombre: L("Correr", "Running", "Correr"), fase: "work",
+                    etiqueta: L("Correr", "Running", "Correr"), sub: "", ex: nil, ejercicio: "", ahora: true, sig: "", fin: nil, dur: 0, pausa: pausa ? 0 : nil,
+                    inicio: ahora - 1500, amrap: nil, hecho: nil, saltar: false,
+                    gps: .init(km: args.contains("-larga") ? "12.48" : "4.37", uni: "km", vuelta: 4, mov: args.contains("-larga") ? 4391 : 1427, t: ahora, corre: !pausa, medio: "5:27", medioU: "/km",
+                               ahora: premium ? "5:12" : nil, est: pausa ? L("En pausa", "Paused", "Em pausa") : L("Midiendo", "Measuring", "Medindo")))
             } else {
                 fasesVivo = FasesIPhone(tipo: "intervalos", clase: "hiit", id: "d3", nombre: "Tabata", fase: "fin", etiqueta: L("TERMINADO", "DONE", "CONCLUÍDO"),
                     sub: L("Guarda o descarta en el iPhone", "Save or discard on your iPhone", "Salve ou descarte no iPhone"), ex: nil, ejercicio: "", ahora: false, sig: "",
@@ -624,7 +630,7 @@ final class Tienda: ObservableObject {
 
     // ---------- 1.13 · Intervalos y clases guiadas del iPhone en el reloj ----------
     // Tipo de entreno de Salud según la clase (para los anillos y el cálculo de calorías)
-    func configuracion(_ clase: String?) -> HKWorkoutConfiguration? {
+    func configuracion(_ clase: String?, fuera: Bool = false) -> HKWorkoutConfiguration? {
         guard let clase else { return nil }
         let c = HKWorkoutConfiguration()
         c.locationType = .indoor
@@ -643,7 +649,7 @@ final class Tienda: ObservableObject {
                 "remo_ergometro": .rowing, "escaladora": .stairClimbing, "stepper": .stepTraining, "versaclimber": .stairClimbing,
                 "comba": .jumpRope, "boxeo": .boxing, "ergometro_brazos": .handCycling]
             c.activityType = tipos[act] ?? .mixedCardio
-            if ["correr", "caminar", "bici"].contains(act) { c.locationType = .unknown }
+            if ["correr", "caminar", "bici"].contains(act) { c.locationType = fuera ? .outdoor : .unknown }
         }
         return c
     }
@@ -659,13 +665,15 @@ final class Tienda: ObservableObject {
             WKInterfaceDevice.current().play(.start)
         } else if antes?.id != f.id && !(antes?.vigente().fase == f.fase && abs((antes?.vigente().fin ?? 0) - (f.fin ?? -9)) < 2) {   // 2.0: no vibrar dos veces si el reloj ya pasó de fase solo
             WKInterfaceDevice.current().play(f.fase == "fin" ? .success : (f.fase == "work" ? .start : .stop))
+        } else if let g = f.gps, let a = antes?.gps, g.vuelta > a.vuelta {   // un kilómetro (o milla) más
+            WKInterfaceDevice.current().play(.notification)
         } else if (antes?.pausa == nil) != (f.pausa == nil) {
             WKInterfaceDevice.current().play(.click)
         }
         // intervalos: no hay entreno de rutina, la sesión de Salud la lleva esto
         if f.tipo == "intervalos" && f.fase != "fin" && enCurso == nil {
             if antes == nil || antes?.inicio != f.inicio { ivNombre = f.nombre; ivInicio = Date(timeIntervalSince1970: f.inicio) }
-            if pulsoActivo && !salud.activa && !esDemo { salud.empezar(configuracion(f.clase)) }
+            if pulsoActivo && !salud.activa && !esDemo { salud.empezar(configuracion(f.clase, fuera: f.gps != nil)) }
         }
     }
     // Pausa, saltar, +1 ronda y «Hecho» (son el mando del iPhone, para todos)
@@ -674,7 +682,8 @@ final class Tienda: ObservableObject {
         let iv = f.tipo == "intervalos"
         var o: [String: Any] = ["t": Date().timeIntervalSince1970, "id": f.id]
         switch c {
-        case "pausa": o["c"] = iv ? "ivPausa" : "guiPausa"; o["pausa"] = f.pausa == nil
+        case "pausa": o["c"] = f.gps != nil ? "salPausa" : (iv ? "ivPausa" : "guiPausa"); o["pausa"] = f.pausa == nil
+        case "salFin": o["c"] = "salFin"
         case "saltar": o["c"] = iv ? "ivSaltar" : "guiSaltar"
         case "ronda": o["c"] = "ivRonda"
         case "hecho": o["c"] = "guiHecho"

@@ -138,6 +138,9 @@ struct IntervalosView: View {
 struct FasesVivoView: View {
     let f: FasesIPhone
     var body: some View {
+        if let g = f.gps { SalidaVivoView(f: f, g: g) } else { fases }
+    }
+    private var fases: some View {
         TimelineView(.periodic(from: .now, by: 0.5)) { ctx in
             let v = f.vigente(ctx.date)
             FasesVivoCuerpo(f: v)
@@ -243,5 +246,66 @@ struct FasesVivoCuerpo: View {
     func tiempo(_ q: Double) -> String {
         let s = Int(q.rounded(.up))
         return s >= 60 ? String(format: "%d:%02d", s / 60, s % 60) : "\(s)"
+    }
+}
+
+// 2.0 (ronda 3) · Salida con GPS que mide el iPhone: distancia, tiempo, ritmo y pulso en la muñeca.
+// Gratis: distancia, tiempo, ritmo medio y pulso. Premium: también el ritmo de ahora.
+struct SalidaVivoView: View {
+    @EnvironmentObject var tienda: Tienda
+    let f: FasesIPhone
+    let g: FasesIPhone.Salida
+    @Environment(\.isLuminanceReduced) private var aod
+    @State private var terminando = false
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { ctx in
+            let mas = g.corre && f.pausa == nil ? min(20, max(0, ctx.date.timeIntervalSince1970 - g.t)) : 0   // si el iPhone tarda, el tiempo no se adelanta más de 20 s
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 4) {
+                    Text(f.pausa == nil && g.corre ? f.nombre : g.est).font(.system(size: 12, weight: .bold)).foregroundStyle(f.pausa == nil ? Color.pfNaranja : .pfDorado).lineLimit(2).minimumScaleFactor(0.7)
+                    Spacer(minLength: 0)
+                    if tienda.salud.pulso > 0 {
+                        Label("\(tienda.salud.pulso)", systemImage: "heart.fill").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color(hex: 0xFF5A5A)).monospacedDigit().labelStyle(.titleAndIcon)
+                    }
+                }
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(g.km).font(.system(size: 46, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                    Text(g.uni).font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.pfGris)
+                }
+                .opacity(aod ? 0.7 : 1)
+                HStack(spacing: 8) {
+                    dato(textoReloj(g.mov + mas), L("Tiempo", "Time", "Tempo"))
+                    dato(g.medio, L("Media", "Average", "Média") + " " + g.medioU)
+                    if let a = g.ahora { dato(a, L("Ahora", "Now", "Agora")) }
+                }
+                Spacer(minLength: 2)
+                HStack(spacing: 6) {
+                    Button { tienda.ordenFases("pausa") } label: { Image(systemName: f.pausa == nil ? "pause.fill" : "play.fill").frame(maxWidth: .infinity) }
+                        .buttonStyle(.bordered).tint(.pfNaranja)
+                        .accessibilityLabel(f.pausa == nil ? L("Pausa", "Pause", "Pausar") : L("Seguir", "Resume", "Continuar"))
+                    Button { terminando = true } label: { Image(systemName: "stop.fill").frame(maxWidth: .infinity) }
+                        .buttonStyle(.bordered).tint(.red)
+                        .accessibilityLabel(L("Terminar", "Finish", "Terminar"))
+                }
+                .soloDespierto()
+            }
+            .padding(.horizontal, 6)
+        }
+        .background(Color.black.ignoresSafeArea())
+        .confirmationDialog(L("¿Terminar la salida?", "Finish the outing?", "Terminar a saída?"), isPresented: $terminando, titleVisibility: .visible) {
+            Button(L("Terminar", "Finish", "Terminar")) { tienda.ordenFases("salFin") }
+            Button(L("Seguir", "Keep going", "Continuar"), role: .cancel) {}
+        }
+    }
+    private func dato(_ v: String, _ t: String) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(v).font(.system(size: 17, weight: .semibold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+            Text(t).font(.system(size: 10)).foregroundStyle(Color.pfGris).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    private func textoReloj(_ x: Double) -> String {
+        let s = Int(x), h = s / 3600
+        return h > 0 ? String(format: "%d:%02d:%02d", h, s % 3600 / 60, s % 60) : String(format: "%d:%02d", s / 60, s % 60)
     }
 }

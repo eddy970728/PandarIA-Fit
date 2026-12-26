@@ -319,6 +319,11 @@
   // 1.13 · Intervalos (Tabata, HIIT, EMOM, AMRAP y cardio libre) y clases guiadas (yoga, pilates, movilidad) en el reloj:
   // el iPhone manda la fase actual con su hora de fin; el reloj cuenta solo, vibra al cambiar y puede pausar o saltar.
   const segFin = (t0, dur, pausa) => pausa ? null : (t0 + dur * 1000) / 1000;
+  // 2.0 (ronda 3) · salida con GPS en el iPhone: distancia, tiempo y ritmo en el reloj, con pausa y terminar
+  const salVivo = () => { try{ return window.PF_salida && PF_salida.vivo ? PF_salida.vivo() : null; }catch(e){ return null; } };
+  function fasesSal(){ const v = salVivo(); if (!v) return null;
+    return {tipo: 'intervalos', clase: 'cardio:' + v.act, id: 'sal-' + v.ini, nombre: v.nombre, fase: 'work', etiqueta: v.nombre, sub: '', ex: null, ejercicio: '', ahora: true, sig: '',
+      fin: null, dur: 0, pausa: v.pausa ? 0 : null, inicio: v.ini / 1000, saltar: false, gps: v.g}; }
   function fasesInt(){
     if (typeof INT === 'undefined' || !INT) return null;
     const p = INT.ph[INT.i]; if (!p) return null;
@@ -361,7 +366,7 @@
   }
   function enVivo(){
     if (!WS().envivo) return null;
-    const fi = fasesInt(); if (fi) return {fases: fi};
+    const fi = fasesSal() || fasesInt(); if (fi) return {fases: fi};
     // intervalos terminados que esperan «Guardar» o «Descartar» en el iPhone
     if (ivInicio && S.intPend) return {fases: {tipo: 'intervalos', clase: 'hiit', id: 'fin-' + ivInicio, fase: 'fin', nombre: '', etiqueta: T('TERMINADO', 'DONE', 'CONCLUÍDO'),
       sub: T('Guarda o descarta aquí o en el iPhone', 'Save or discard here or on your iPhone', 'Salve ou descarte aqui ou no iPhone'), ex: null, ejercicio: '', ahora: false, sig: '', fin: null, dur: 0, pausa: null, inicio: ivInicio / 1000}};
@@ -375,10 +380,11 @@
       // 14 dic (Eddy): la serie que toca según el orden del iPhone (no la primera sin hacer) y el ejercicio saltado de más arriba
       ...(() => { try{ const sg = wkSiguiente(), pe = wkPendiente(sg); return {sig: sg ? {id: sg.it.uid, i: sg.i} : null, pend: pe ? trS(getEx(pe.it.exId).n) : null}; }catch(e){ return {}; } })()};
   }
-  let ultC = '', ultA = '', tC = null, tA = null, activoAntes = false, inicioAntes = 0, ptsAntes = 0, tC0 = 0, ivInicio = 0, ivPts = 0, ivAntes = false;
+  let tS = null, ultC = '', ultA = '', tC = null, tA = null, activoAntes = false, inicioAntes = 0, ptsAntes = 0, tC0 = 0, ivInicio = 0, ivPts = 0, ivAntes = false;
   function pedir(){
     // 1.13 · intervalos: al guardar o descartar en el iPhone, el reloj guarda (o no) su sesión de Salud y enseña el resumen
-    const ivAhora = typeof INT !== 'undefined' && INT ? INT.start : 0;
+    const sal = salVivo(), ivAhora = sal ? sal.ini : typeof INT !== 'undefined' && INT ? INT.start : 0;
+    clearTimeout(tS); if (sal && EST.instalada) tS = setTimeout(pedir, 5000);   // la salida cambia sola: el reloj se pone al día cada 5 s
     if (ivAhora && ivAhora !== ivInicio){ ivInicio = ivAhora; ivPts = puntosHoy(); }
     if (!ivAhora && ivInicio && !S.intPend){
       const ses = S.sessions.find(x => x.start === ivInicio); let res = null;
@@ -401,7 +407,7 @@
     clearTimeout(tC); if (!tC0) tC0 = Date.now();
     tC = setTimeout(() => { tC0 = 0; if (!EST.emparejado) return; const j = JSON.stringify(contexto()); if (j !== ultC){ ultC = j; safe(() => W.contexto({json: j})); } }, Math.max(0, Math.min(1500, 4000 - (Date.now() - tC0))));
     // 1.15 (Eddy): «Cardio ahora» y «Modo intervalos» no tienen S.active (van en INT): antes el reloj no se abría solo con ellos
-    const ahora = !!S.active, ivYa = typeof INT !== 'undefined' && !!INT;
+    const ahora = !!S.active, ivYa = !!sal || (typeof INT !== 'undefined' && !!INT);
     if (((ahora && !activoAntes) || (ivYa && !ivAntes)) && !window.__pfDesdeReloj && WS().abrir && EST.instalada) { window.__pfRelojAbre = Date.now(); safe(() => W.abrirReloj({})); }   // 1.14: la actividad en vivo espera unos segundos (ver native.js)
     window.__pfDesdeReloj = false; activoAntes = ahora; ivAntes = ivYa;
   }
@@ -428,7 +434,7 @@
     // «empezar» viejo podía arrancar un entreno solo, horas después. Las sesiones hechas en el reloj sí llegan siempre.
     // Solo se descartan las que no tienen sentido tarde (empezar, +30 s, saltar descanso); las series marcadas en el reloj
     // sin cobertura sí se guardan aunque lleguen después.
-    if (o.t && ['empezar', 'mas30', 'menos15', 'saltarDescanso', 'ivPausa', 'ivSaltar', 'ivRonda', 'guiPausa', 'guiSaltar', 'guiHecho'].includes(o.c) && Date.now() - o.t * 1000 > 30000) return;
+    if (o.t && ['empezar', 'mas30', 'menos15', 'saltarDescanso', 'ivPausa', 'ivSaltar', 'ivRonda', 'guiPausa', 'guiSaltar', 'guiHecho', 'salPausa', 'salFin'].includes(o.c) && Date.now() - o.t * 1000 > 30000) return;
     const a = S.active;
     const it = a && o.uid ? a.items.find(x => x.uid === o.uid) : null, s = it && o.i != null ? it.sets[o.i] : null;
     switch (o.c){
@@ -454,6 +460,8 @@
       case 'menos15': A.wkRestAdj('-15'); break;   // 1.15: −15 s desde el reloj
       // 1.13 · intervalos y clases guiadas desde el reloj (para todos: es el mando del iPhone)
       case 'ivPausa': if (typeof INT !== 'undefined' && INT && (o.pausa == null || !!o.pausa !== !!INT.paused)) A.intPause(); break;
+      case 'salPausa': if (window.PF_salida) PF_salida.orden('pausa', o.id, o.pausa); break;
+      case 'salFin': if (window.PF_salida) PF_salida.orden('fin', o.id); break;
       case 'ivSaltar': if (typeof INT !== 'undefined' && INT && (o.id == null || o.id === INT.start + '-' + INT.i)) A.intSkip(); break;
       case 'ivRonda': if (typeof INT !== 'undefined' && INT && INT.ph[INT.i] && INT.ph[INT.i].amrap) A.intRound(); break;
       case 'guiPausa': if (typeof GUI !== 'undefined' && GUI && (o.pausa == null || !!o.pausa !== !!GUI.paused)) A.guiPausa(); break;
