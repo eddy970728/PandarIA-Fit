@@ -86,8 +86,8 @@ for (const [rel, content] of Object.entries(FILES)) {
   else write(`${APP}/${rel}`, content);
 }
 
-// 2.0 · ronda 3: salidas con GPS (nativo/android)
-for (const f of readdirSync('nativo/android').filter(x => x.endsWith('.java'))) write(`${APP}/java/com/pandaria/fit/${f}`, readFileSync(`nativo/android/${f}`, 'utf8'));
+// 2.0 · ronda 3: salidas con GPS (nativo/gps-droid)
+for (const f of readdirSync('nativo/gps-droid').filter(x => x.endsWith('.java'))) write(`${APP}/java/com/pandaria/fit/${f}`, readFileSync(`nativo/gps-droid/${f}`, 'utf8'));
 
 // 2b) 2.0 · las mascotas de Agua para el widget (scripts/mascotas-nativas.mjs)
 {

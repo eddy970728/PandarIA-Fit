@@ -65,7 +65,7 @@ jobs:
         run: |
           U=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])"); xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null
           APP=$(ls -d build/Build/Products/Debug-iphonesimulator/App.app); ID=$(plutil -extract CFBundleIdentifier raw "$APP/Info.plist"); xcrun simctl install $U "$APP"; xcrun simctl privacy $U grant location $ID || true
-          xcrun simctl location $U start --speed=3 --interval=1 -34.9,-56.18 -34.88,-56.18
+          xcrun simctl location $U start --speed=3 --interval=1 40.000000,10.000000 40.030000,10.000000
           (xcrun simctl launch --console-pty $U $ID > c1.log 2>&1 &) ; sleep 75; xcrun simctl io $U screenshot g1.png; xcrun simctl launch $U com.apple.mobilesafari; sleep 90; xcrun simctl launch $U $ID; sleep 20; xcrun simctl io $U screenshot g2.png
           echo "--- primera parte"; grep -E "@@GPS|Terminating|crash" c1.log | cut -c1-420
           xcrun simctl terminate $U $ID; sleep 30; (xcrun simctl launch --console-pty $U $ID > c2.log 2>&1 &) ; sleep 35; xcrun simctl io $U screenshot g3.png; echo "--- tras cerrarla"; grep "@@GPS" c2.log | cut -c1-420
