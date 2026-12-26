@@ -1,0 +1,100 @@
+/* PandarIA Fit 2.0 · Ronda 3 (26 dic 2026): motor de las salidas con GPS (caminar, correr y bici).
+   Solo cuentas: recibe puntos del teléfono y da distancia, ritmo, kilómetros, paradas y desnivel. No pide permisos, no dibuja y no envía nada.
+   Todo el estado es un objeto normal (E) que se puede guardar con JSON y seguir después, por si el sistema cierra la app a mitad de la salida.
+   punto: {t:ms, la, lo, ac:metros de precisión, v:m/s (sensor, −1 si no hay), al:altitud, bar:altura relativa del barómetro} */
+(function(G){
+'use strict';
+// por actividad: vMax = velocidad imposible · vPara = por debajo está quieto · seg = segundos quieto para pausar · acel = cuánto puede cambiar la velocidad
+const ACT={caminar:{vMax:4.5,vPara:.45,seg:8,acel:.6}, correr:{vMax:11,vPara:.75,seg:6,acel:.9}, bici:{vMax:30,vPara:.9,seg:6,acel:1.5}};
+const K={acMax:40, hueco:12, salto:5, minPaso:.05, desBar:1.2, desGps:4, max:20000, km:1000};
+const RAD=Math.PI/180, R=6371008.8;
+function nueva(act,t){ return {v:1, act:ACT[act]?act:'correr', ini:t||Date.now(), t:0, o:null, k:null, d:0, est:0, mov:0, total:0, quieto:0, para:false, pausaT:0, paradas:[], km:[], kmT0:0, kmM0:0, kmS0:0, sub:0, baj:0, ref:null, srcAlt:null, p:[], malos:0, sep:[], n:0, vv:0, pasos:0, pz:0}; }
+const aXY=(E,la,lo)=>[(lo-E.o[1])*RAD*R*Math.cos(E.o[0]*RAD),(la-E.o[0])*RAD*R];
+const aLL=(E,x,y)=>[E.o[0]+y/R/RAD,E.o[1]+x/(R*Math.cos(E.o[0]*RAD))/RAD];
+// Filtro de Kalman (posición y velocidad) en cada eje: quita el temblor sin recortar las curvas
+function kIni(x,y,ac){ const v=ac*ac; return {x,y,vx:0,vy:0,a:v,b:0,c:4}; }
+function kPred(k,dt,q){ k.x+=k.vx*dt; k.y+=k.vy*dt; const a=k.a+2*dt*k.b+dt*dt*k.c+q*dt*dt*dt/3, b=k.b+dt*k.c+q*dt*dt/2, c=k.c+q*dt; k.a=a; k.b=b; k.c=c; }
+function kMide(k,x,y,r){ const s=k.a+r, g=k.a/s, h=k.b/s, dx=x-k.x, dy=y-k.y; k.x+=g*dx; k.y+=g*dy; k.vx+=h*dx; k.vy+=h*dy; const a=k.a, b=k.b; k.a=(1-g)*a; k.b=(1-g)*b; k.c-=h*b; }
+// la rapidez del sensor (Doppler) es muy buena: ajusta el tamaño de la velocidad y deja el rumbo como está
+function kRap(k,v){ const s=Math.hypot(k.vx,k.vy); if (s<.3) return; const f=1+(v/s-1)*.5; k.vx*=f; k.vy*=f; }
+function altura(E,p){ const bar=p.bar!=null&&isFinite(p.bar), h=bar?p.bar:(p.al!=null&&isFinite(p.al)&&!(p.vac>12)?p.al:null); if (h==null) return; const s=bar?'bar':'gps';
+  if (E.srcAlt==='bar'&&s==='gps') return; if (E.srcAlt!==s){ E.srcAlt=s; E.ref=h; E.hs=h; return; }
+  E.hs+=(h-E.hs)*(bar?.5:ALF); const u=bar?K.desBar:UMB, d=E.hs-E.ref; if (d>=u){ E.sub+=d; E.ref=E.hs; } else if (d<=-u){ E.baj-=d; E.ref=E.hs; } }
+function suma(E,d,ms,est){ if (!(d>0)) return; let queda=d; const d0=E.d;
+  while (Math.floor((E.d+queda)/K.km+1e-9)>Math.floor(E.d/K.km+1e-9)){ const corte=(Math.floor(E.d/K.km+1e-9)+1)*K.km, a=corte-E.d; E.d=corte; queda-=a; const m=E.mov-ms*queda/d; E.km.push({s:Math.round((m-E.kmM0)/100)/10, sub:Math.round(E.sub-E.kmS0)}); E.kmM0=m; E.kmS0=E.sub; if (queda<=0) break; }
+  E.d=d0+d; if (E.d%K.km>K.km-1e-6) E.d=Math.round(E.d); if (est) E.est+=d; }
+function guarda(E,p,f){ const [la,lo]=aLL(E,E.k.x,E.k.y), u=E.p[E.p.length-1]; if (u&&!f&&p.t-u[0]<2500&&!0) return;
+  E.p.push([p.t,Math.round(la*1e6)/1e6,Math.round(lo*1e6)/1e6,Math.round(E.d),E.hs==null?null:Math.round(E.hs*10)/10,f||0]);
+  if (E.p.length>K.max) E.p=E.p.filter((x,i)=>x[5]||i%2===0); }
+// f del punto guardado: 0 normal · 1 empieza o sigue tras una pausa · 2 llega de un hueco sin señal (tramo estimado)
+function punto(E,p){
+  if (E.fin||E.man||!p||!isFinite(p.la)||!isFinite(p.lo)||!isFinite(p.t)||Math.abs(p.la)>90||Math.abs(p.lo)>180) return false;
+  const ac=Math.max(1,+p.ac||20); if (ac>K.acMax||p.t<=E.t) return false;
+  const C=ACT[E.act], v=p.v!=null&&p.v>=0&&p.v<C.vMax*1.2?+p.v:null; E.n++;
+  if (!E.o){ E.o=[p.la,p.lo]; E.k=kIni(0,0,ac); E.t=p.t; E.iniP=p.t; altura(E,p); guarda(E,p,1); return true; }
+  const [x,y]=aXY(E,p.la,p.lo); let dt=(p.t-E.t)/1000; const k=E.k;
+  if (E.nuevo){ E.k=kIni(x,y,ac); E.anc=null; E.t=p.t; E.nuevo=0; E.srcAlt=null; altura(E,p); guarda(E,p,1); return true; }   // tras una pausa a mano: lo andado en la pausa no cuenta
+  if (dt>K.hueco){ // sin señal: línea recta, o los pasos si dicen que anduvo más
+    const L=Math.hypot(x-k.x,y-k.y), vm=L/dt, zan=E.pz>200&&E.pasos0?E.dz/E.pz:0, porP=zan?(E.pasos-(E.pasosH||0))*zan:0; let d=vm<=C.vMax&&L>ac*1.5?L:0; if (porP>d&&porP/dt<=C.vMax) d=porP;
+    if (d>0){ if (E.para) cierraPara(E,p.t); E.mov+=dt*1000; suma(E,d,dt*1000,true); } else if (!E.para){ E.para=true; E.paradas.push({t:E.t,m:Math.round(E.d),s:0}); }
+    E.k=kIni(x,y,ac); E.anc=null; E.t=p.t; E.quieto=0; E.malos=0; altura(E,p); guarda(E,p,2); return true; }
+  const pre={x:k.x,y:k.y}, q=C.acel*C.acel; const kk=Object.assign({},k); kPred(kk,dt,q);
+  const inn=Math.hypot(x-kk.x,y-kk.y), lim=Math.max(12,3.5*Math.sqrt(kk.a+ac*ac));
+  if (inn>lim||inn/Math.max(dt,1)>C.vMax*3){ // salto imposible: se ignora; si varios seguidos dicen lo mismo, es verdad y se vuelve a empezar desde ahí
+    E.sep.push([x,y,p.t]); if (E.sep.length>K.salto) E.sep.shift(); const S=E.sep;
+    if (S.length===K.salto&&S.every((z,i)=>!i||Math.hypot(z[0]-S[i-1][0],z[1]-S[i-1][1])<=C.vMax*Math.max(1,(z[2]-S[i-1][2])/1000)+4)){ const d=Math.hypot(x-k.x,y-k.y), ds=(p.t-E.t)/1000; E.sep=[]; if (d/ds<=C.vMax){ E.mov+=ds*1000; suma(E,d,ds*1000,true); } E.k=kIni(x,y,ac); E.anc=null; E.t=p.t; guarda(E,p,2); return true; }
+    return false; }
+  E.sep=[]; kMide(kk,x,y,ac*ac*C_R); if (v!=null) kRap(kk,v); E.k=kk; E.t=p.t; altura(E,p);
+  const vf=Math.hypot(kk.vx,kk.vy), dp=Math.hypot(kk.x-pre.x,kk.y-pre.y), ve=v!=null?v:vf; E.vv+=(ve-E.vv)*Math.min(1,dt/4);
+  // parado: poca velocidad seguida; mientras se decide, lo andado se guarda aparte y vuelve si sigue
+  if (ve<C.vPara){ E.quieto+=dt; } else E.quieto=0;
+  if (E.para){ if (E.quieto===0) E.va=(E.va||0)+dt; else E.va=0; if (E.va>=2||(v==null&&E.va>=3)){ cierraPara(E,p.t); guarda(E,p,1); } else { E.pausaT+=dt*1000; return true; } }
+  else if (E.quieto>=C.seg){ E.para=true; E.va=0; E.mov=Math.max(E.kmM0,E.mov-(E.quieto-dt)*1000); E.paradas.push({t:p.t-E.quieto*1000,m:Math.round(E.d),s:0}); E.pausaT+=E.quieto*1000; guarda(E,p,1); return true; }
+  let d=0; const paso=Math.max(TR,ac*TM);
+  if (!E.anc) E.anc=[pre.x,pre.y,0];
+  if (v!=null){ // con la rapidez del sensor: se suma tal cual, y cada tramo largo se compara con el sitio al que se llegó
+    d=v<C.vPara*.6?0:v*dt; E.anc[2]+=d; const L=Math.hypot(kk.x-E.anc[0],kk.y-E.anc[1]);
+    if (E.anc[2]>=VIG||L>=VIG){ const falta=L-3*ac-E.anc[2]; if (falta>0) d+=falta; E.anc=[kk.x,kk.y,0]; } }   // nunca puede haber andado menos que la línea recta
+  else { const L=Math.hypot(kk.x-E.anc[0],kk.y-E.anc[1]); E.anc[3]=(E.anc[3]||0)+dt; if (L>=paso){ if (L/E.anc[3]>=C.vPara) d=L; E.anc=[kk.x,kk.y,0]; } }   // sin ella: tramos rectos más largos que el temblor de la señal
+  E.mov+=dt*1000; suma(E,d,dt*1000,false); E.dz=(E.dz||0)+d; guarda(E,p,0); return true; }
+const C_R=1, TR=12, TM=2.6; const VIG=150;
+const ALF=.03, UMB=8;   // altitud del GPS: tiembla mucho; mejor quedarse algo corto que inventar cuestas
+function cierraPara(E,t){ const u=E.paradas[E.paradas.length-1]; if (u&&!u.s) u.s=Math.max(1,Math.round((t-u.t)/1000)); if (u&&u.s<C_MIN) E.paradas.pop(); E.para=false; E.va=0; E.quieto=0; }
+const C_MIN=5;
+// pasos acumulados del sensor: sirven para saber su zancada y cubrir los tramos sin señal
+function pasos(E,total){ if (!(total>=0)) return; if (E.pasosB==null) E.pasosB=total; E.pasos=total-E.pasosB; if (E.t&&!E.pasos0) E.pasos0=1; const ahora=E.pasos-(E.pasosU||0); if (ahora>0&&Date.now){ E.pz+=ahora; } E.pasosU=E.pasos; E.pasosH=E.pasos; }
+function pausar(E,t){ if (E.man||E.fin) return; if (E.para) cierraPara(E,t); E.man=t; }
+function seguir(E,t){ if (!E.man) return; E.manT=(E.manT||0)+Math.max(0,t-E.man); E.man=0; E.nuevo=1; E.t=Math.max(E.t,E.man); E.sep=[]; }
+function ritmo(E){ return E.vv>.3?1000/E.vv:null; } // segundos por km, ahora mismo
+function resumen(E,t){ t=t||E.t; const tot=Math.max(0,t-E.ini-(E.manT||0)-(E.man?t-E.man:0)); return {m:E.d, est:E.est, mov:Math.round(E.mov/1000), total:Math.round(tot/1000), medio:E.d>50?E.mov/E.d:null, kmh:E.mov?E.d/E.mov*3600:0, km:E.km.slice(), resto:E.d%K.km, restoS:Math.round((E.mov-E.kmM0)/1000), paradas:E.paradas.filter(x=>x.s>=C_MIN||!x.s).map(x=>Object.assign({},x)), sub:E.srcAlt?Math.round(E.sub):null, baj:E.srcAlt?Math.round(E.baj):null, alt:E.srcAlt}; }
+function acabar(E,t){ if (E.fin) return resumen(E); if (E.para) cierraPara(E,t); E.fin=t; return resumen(E,t); }
+/* «Tu bambú» (idea aprobada por Eddy): la ruta con su forma real, sin mapa, como una caña. Nudo = kilómetro · color = ritmo · grosor = subida · anillo = parada · hoja = el kilómetro más rápido.
+   Devuelve un SVG. o: {w,h, oscuro, hasta:0..1 (para dibujarla poco a poco), vivo:true (punto luminoso), recorta:metros (compartir sin enseñar dónde vives), nudos:false, etiqueta(i,s)} */
+function bambu(E,o){ o=o||{}; const W=o.w||340, H=o.h||340, M=o.margen||30; let P=(E.p||[]).filter(x=>x&&isFinite(x[1])&&isFinite(x[2])); if (o.recorta){ const D=P.length?P[P.length-1][3]:0; P=P.filter(x=>x[3]>=o.recorta&&x[3]<=D-o.recorta); }
+  if (P.length<2) return ''; const c=Math.cos(P[0][1]*RAD), X=P.map(p=>[p[2]*c,-p[1]]); let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; X.forEach(([x,y])=>{ x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); });
+  const min=60/111000, k=Math.min((W-2*M)/Math.max(x1-x0,min),(H-2*M)/Math.max(y1-y0,min)), ox=(W-(x1-x0)*k)/2, oy=(H-(y1-y0)*k)/2, n2=x=>Math.round(x*10)/10;
+  // se quitan los puntos que caen casi encima y se redondean las esquinas
+  let Q=[]; X.forEach(([x,y],i)=>{ const q=[ox+(x-x0)*k,oy+(y-y0)*k,P[i][3],P[i][0],P[i][4],P[i][5]], u=Q[Q.length-1]; if (!u||i===X.length-1||Math.hypot(q[0]-u[0],q[1]-u[1])>=3) Q.push(q); });
+  for (let r=0;r<2;r++) Q=Q.map((q,i)=>!i||i===Q.length-1?q:[(Q[i-1][0]+2*q[0]+Q[i+1][0])/4,(Q[i-1][1]+2*q[1]+Q[i+1][1])/4,...q.slice(2)]);
+  const Dt=Q[Q.length-1][2], fin=Q[0][2]+(Dt-Q[0][2])*(o.hasta==null?1:Math.max(.02,o.hasta)); let V=Q.filter(q=>q[2]<=fin); if (V.length<2) V=Q.slice(0,2);
+  // ritmo suave por tramos: la escala va de tu tramo más lento al más rápido de esta salida
+  const vel=V.map((q,i)=>{ const a=V[Math.max(0,i-4)], b=V[Math.min(V.length-1,i+4)], s=(b[3]-a[3])/1000; return s>0?(b[2]-a[2])/s:0; }), or=vel.slice().sort((a,b)=>a-b), lo=or[Math.floor(or.length*.08)], hi=or[Math.floor(or.length*.92)], fr=v=>hi-lo<.15?.5:Math.max(0,Math.min(1,(v-lo)/(hi-lo)));
+  const mez=(a,b,f)=>a.map((x,i)=>Math.round(x+(b[i]-x)*f)), hex=a=>'#'+a.map(x=>x.toString(16).padStart(2,'0')).join(''), C1=o.oscuro?[214,226,140]:[196,205,104], C2=o.oscuro?[96,190,104]:[92,160,72], C3=o.oscuro?[28,138,84]:[20,104,62], col=f=>hex(f<.5?mez(C1,C2,f*2):mez(C2,C3,f*2-1)), bor=o.oscuro?'#0f3d27':'#0d4028';
+  const cues=V.map((q,i)=>{ const a=V[Math.max(0,i-5)], b=V[Math.min(V.length-1,i+5)], d=b[2]-a[2]; return q[4]==null||d<20?0:Math.max(0,Math.min(1,(b[4]-a[4])/d/.08)); }), g=o.grosor||8, an=i=>g*(1+.75*cues[i]);
+  let s1='', s2='', s3='', bri=-1; for (let i=1;i<V.length;i++){ const a=V[i-1], b=V[i], w=(an(i)+an(i-1))/2, d=`M${n2(a[0])} ${n2(a[1])}L${n2(b[0])} ${n2(b[1])}`; if (b[5]===2){ s2+=`<path d="${d}" stroke="${col(fr(vel[i]))}" stroke-width="${n2(w*.55)}" stroke-dasharray="3 5"/>`; continue; }
+    s1+=`<path d="${d}" stroke="${bor}" stroke-width="${n2(w+2.4)}"/>`; s2+=`<path d="${d}" stroke="${col(fr(vel[i]))}" stroke-width="${n2(w)}"/>`; s3+=(s3&&bri===i-1?'':`M${n2(a[0]-w*.17)} ${n2(a[1]-w*.17)}`)+`L${n2(b[0]-w*.17)} ${n2(b[1]-w*.17)}`; bri=i; }
+  const en=m=>{ for (let i=1;i<V.length;i++) if (V[i][2]>=m){ const a=V[i-1], b=V[i], f=(m-a[2])/Math.max(.1,b[2]-a[2]), l=Math.hypot(b[0]-a[0],b[1]-a[1])||1; return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,(b[0]-a[0])/l,(b[1]-a[1])/l,an(i)]; } return null; };
+  const KM=E.km||[], rap=KM.length>1?KM.reduce((m,x,i)=>x.s<KM[m].s?i:m,0):-1, cada=KM.length>24?5:1, tx=o.oscuro?'#eef3ea':'#16301f'; let nu='', fi='', ho='', pa='', puestas=[]; const cam=Dt-Q[0][2], tra=cam<=6000?200:cam<=15000?500:0;
+  // entre kilómetro y kilómetro, las juntas finas de la caña
+  if (tra) for (let m=Math.ceil((V[0][2]+30)/tra)*tra;m<fin-30;m+=tra){ if (m%1000===0) continue; const q=en(m); if (!q) continue; const w=q[4]/2+.6, nx=-q[3], ny=q[2]; fi+=`<path d="M${n2(q[0]-nx*w)} ${n2(q[1]-ny*w)}L${n2(q[0]+nx*w)} ${n2(q[1]+ny*w)}" stroke="${bor}" stroke-width="1.7" stroke-opacity=".75" stroke-linecap="butt"/>`; }
+  if (o.nudos!==false) KM.forEach((x,i)=>{ const q=en((i+1)*1000); if (!q||(i+1)%cada) return; const w=q[4]/2+2.6, nx=-q[3], ny=q[2]; nu+=`<path d="M${n2(q[0]-nx*w)} ${n2(q[1]-ny*w)}L${n2(q[0]+nx*w)} ${n2(q[1]+ny*w)}" stroke="${bor}" stroke-width="4.6"/><path d="M${n2(q[0]-nx*(w-.8))} ${n2(q[1]-ny*(w-.8))}L${n2(q[0]+nx*(w-.8))} ${n2(q[1]+ny*(w-.8))}" stroke="${o.oscuro?'#f3f0c8':'#eef0c0'}" stroke-width="2"/>`;
+    // el número va al lado con más sitio libre
+    let me=null; for (const s of [1,-1]) for (const d of [15,21]){ const a=[q[0]+nx*s*(w+d-6),q[1]+ny*s*(w+d-6)], lib=Math.min(...V.map(z=>Math.hypot(z[0]-a[0],z[1]-a[1])),...puestas.map(z=>Math.hypot(z[0]-a[0],z[1]-a[1])-6),a[0]-6,W-6-a[0],a[1]-4,H-6-a[1]); if (!me||lib>me[2]+1) me=[a[0],a[1],lib]; }
+    if (me[2]>7){ puestas.push(me); nu+=`<text x="${n2(me[0])}" y="${n2(me[1]+4)}" font-size="11.5" font-weight="700" text-anchor="middle" fill="${tx}" stroke="none">${o.etiqueta?o.etiqueta(i+1,x.s):i+1}</text>`; } });
+  if (rap>=0){ let me=null; for (const f of [.3,.4,.5,.6,.7]) for (const s of [1,-1]){ const q=en((rap+f)*1000); if (!q) continue; const a=[q[0]-q[3]*s*24,q[1]+q[2]*s*24], lib=Math.min(...V.map(z=>Math.hypot(z[0]-a[0],z[1]-a[1])),...puestas.map(z=>Math.hypot(z[0]-a[0],z[1]-a[1])-4)); if (!me||lib>me[2]+1) me=[q,s,lib]; }
+    if (me){ const [q,s]=me, L=(a,e)=>`<g transform="translate(${n2(q[0])} ${n2(q[1])}) rotate(${n2(Math.atan2(q[3],q[2])*180/Math.PI+s*a)}) scale(${e})"><path d="M3 0C10 -8 22 -8 33 0C22 6 10 6 3 0Z" fill="${col(1)}" stroke="${bor}" stroke-width="1.4"/><path d="M5 0L28 0" stroke="${o.oscuro?'#bfe3b0':'#8fc27a'}" stroke-width="1"/></g>`; ho=L(108,.8)+L(80,1)+L(52,.85); } }
+  (E.paradas||[]).forEach(p=>{ if (!(p.s>=20)) return; const q=en(Math.max(p.m,V[0][2]+.1)); if (q) pa+=`<circle cx="${n2(q[0])}" cy="${n2(q[1])}" r="${n2(q[4]/2+4.5)}" fill="none" stroke="${o.oscuro?'#ffb27a':'#c2500c'}" stroke-width="2"/>`; });
+  const a=V[0], z=V[V.length-1], pu=o.vivo?`<circle cx="${n2(z[0])}" cy="${n2(z[1])}" r="13" fill="#e0620d" fill-opacity=".22" stroke="none"/><circle cx="${n2(z[0])}" cy="${n2(z[1])}" r="6.5" fill="#e0620d" stroke="#fff" stroke-width="2"/>`:`<circle cx="${n2(z[0])}" cy="${n2(z[1])}" r="5.5" fill="#e0620d" stroke="${o.oscuro?'#15181d':'#fff'}" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" style="display:block"><g fill="none" stroke-linecap="round" stroke-linejoin="round">${s1}${ho}${s2}<path d="${s3}" stroke="#fff" stroke-opacity=".28" stroke-width="${n2(g*.24)}"/>${fi}${pa}${nu}<circle cx="${n2(a[0])}" cy="${n2(a[1])}" r="5" fill="${o.oscuro?'#15181d':'#fff'}" stroke="${bor}" stroke-width="2.4"/>${pu}</g></svg>`; }
+G.PFGps={ACT,K,nueva,punto,pasos,pausar,seguir,ritmo,resumen,acabar,bambu};
+})(typeof window!=='undefined'?window:globalThis);
