@@ -1076,7 +1076,7 @@
   "ritmo": "lento",
   "adapt": {
    "ok": false,
-   "why": "Faltan días de diario: 0 de 14"
+   "why": "Llevas 0 de 14 días de diario"
   },
   "semana": 0.4,
   "limite": false
@@ -1095,7 +1095,7 @@
   "ritmo": "lento",
   "adapt": {
    "ok": false,
-   "why": "Faltan días de diario: 0 de 14"
+   "why": "Llevas 0 de 14 días de diario"
   },
   "semana": null,
   "limite": false
@@ -1105,8 +1105,8 @@
   "tdee": 2828,
   "kcal": 3110,
   "prot": 144,
-  "fat": 64,
-  "carbs": 490,
+  "fat": 69,
+  "carbs": 478,
   "goal": "ganar",
   "notes": [],
   "pk": 1.8,
@@ -1114,7 +1114,7 @@
   "ritmo": "normal",
   "adapt": {
    "ok": false,
-   "why": "Faltan días de diario: 0 de 14"
+   "why": "Llevas 0 de 14 días de diario"
   },
   "semana": null,
   "limite": false
@@ -1124,8 +1124,8 @@
   "tdee": 2060,
   "kcal": 2270,
   "prot": 108,
-  "fat": 48,
-  "carbs": 352,
+  "fat": 50,
+  "carbs": 347,
   "goal": "ganar",
   "notes": [],
   "pk": 1.8,
@@ -1133,7 +1133,7 @@
   "ritmo": "normal",
   "adapt": {
    "ok": false,
-   "why": "Faltan días de diario: 0 de 14"
+   "why": "Llevas 0 de 14 días de diario"
   },
   "semana": null,
   "limite": false
@@ -1143,8 +1143,8 @@
   "tdee": 2488,
   "kcal": 2490,
   "prot": 88,
-  "fat": 44,
-  "carbs": 436,
+  "fat": 55,
+  "carbs": 411,
   "goal": "mantener",
   "notes": [
    "Tu índice de masa corporal es bajo: no recomendamos déficit calórico. Te mostramos el mantenimiento."
@@ -1154,7 +1154,7 @@
   "ritmo": "lento",
   "adapt": {
    "ok": false,
-   "why": "Faltan días de diario: 0 de 14"
+   "why": "Llevas 0 de 14 días de diario"
   },
   "semana": null,
   "limite": false
@@ -1164,8 +1164,8 @@
   "tdee": 2274,
   "kcal": 2270,
   "prot": 96,
-  "fat": 48,
-  "carbs": 364,
+  "fat": 50,
+  "carbs": 359,
   "goal": "mantener",
   "notes": [
    "En menores de 18 las necesidades cambian con el crecimiento: usa esto solo como orientación y consulta a un profesional."
@@ -1175,7 +1175,7 @@
   "ritmo": "lento",
   "adapt": {
    "ok": false,
-   "why": "Faltan días de diario: 0 de 14"
+   "why": "Llevas 0 de 14 días de diario"
   },
   "semana": null,
   "limite": false
@@ -6264,22 +6264,32 @@
   "ext_cuad_polea",
   "ext_cuad_unilateral",
   "ext_cuadriceps",
+  "jumping_jacks",
+  "mountain_climbers",
   "nordico_inverso",
   "saltar_comba",
+  "sentadilla",
   "sentadilla_bulgara",
   "sentadilla_cosaca",
   "sentadilla_frontal",
+  "sentadilla_hack",
   "sentadilla_pistol",
   "sentadilla_salto",
   "sentadilla_sissy",
   "sentadilla_zercher",
   "skater",
+  "skipping",
   "smith_bulgara",
+  "smith_frontal",
   "smith_zancada",
   "sprint",
+  "step_up_man",
+  "thrusters",
   "wall_ball",
   "zancada_caminando_barra",
   "zancada_caminando_man",
+  "zancada_inversa_barra",
+  "zancada_lateral",
   "zancada_salto",
   "zancadas",
   "zancadas_pc"
@@ -6954,17 +6964,17 @@
   "ganar:lento": [
    2970,
    144,
-   455
+   450
   ],
   "ganar:normal": [
    3110,
    144,
-   490
+   478
   ],
   "ganar:rapido": [
    3250,
    144,
-   525
+   507
   ],
   "grande": 2600
  },
@@ -7051,7 +7061,7 @@
   "mal": {
    "lvl": "baja",
    "msgs": [
-    "pecho, espalda (dorsales) trabajados hace menos de 48 h",
+    "pecho, espalda (dorsales): hace menos de 48 h del último entreno",
     "varios días con poco descanso"
    ]
   }
@@ -7119,63 +7129,63 @@
  },
  "menu_de_ejemplo": {
   "todo:": {
-   "kcal": 2767,
+   "kcal": 2738,
    "objetivo": 2830,
-   "prot": 148,
+   "prot": 142,
    "conflictos": [],
    "comidas": [
     "desayuno:20038/95,01132/160,09176/165",
     "almuerzo:15262/140,20029/420,11210/150,11136/100,04053/20",
     "merienda:01116/200,09040/118,01289/243,09316/18",
-    "cena:16057/380,11508/85,11091/150,11261/100,04053/5"
+    "cena:16057/300,11508/150,11091/150,11261/100,04053/10"
    ]
   },
   "vegetariano:": {
-   "kcal": 2847,
+   "kcal": 2822,
    "objetivo": 2830,
-   "prot": 141,
+   "prot": 138,
    "conflictos": [],
    "comidas": [
     "desayuno:20038/95,01132/160,09176/165",
-    "almuerzo:16070/360,20029/290,11210/150,11136/100,04053/20",
+    "almuerzo:16070/300,20029/330,11210/150,11136/100,04053/20",
     "merienda:01116/200,09040/118,01289/243,09316/18",
     "cena:16109/180,11508/270,11091/150,11261/100,04053/20"
    ]
   },
   "vegano:": {
-   "kcal": 2896,
+   "kcal": 2871,
    "objetivo": 2830,
-   "prot": 132,
+   "prot": 128,
    "conflictos": [],
    "comidas": [
     "desayuno:20038/120,16139/380,09176/165",
-    "almuerzo:16070/360,20029/290,11210/150,11136/100,04053/20",
+    "almuerzo:16070/300,20029/330,11210/150,11136/100,04053/20",
     "merienda:09003/85,12061/30,16139/85,09040/118",
     "cena:16109/180,11508/270,11091/150,11261/100,04053/20"
    ]
   },
   "todo:LG": {
-   "kcal": 2716,
+   "kcal": 2693,
    "objetivo": 2830,
-   "prot": 131,
+   "prot": 126,
    "conflictos": [],
    "comidas": [
     "desayuno:36415/180,01123/168,09176/165",
     "almuerzo:15262/140,11508/420,11210/150,11136/100,04053/20",
     "merienda:09003/85,12061/30,16139/85,09040/118",
-    "cena:16057/380,11367/75,11091/150,11261/100,04053/5"
+    "cena:16057/300,11367/150,11091/150,11261/100,04053/10"
    ]
   },
   "todo:PCH": {
-   "kcal": 2747,
+   "kcal": 2735,
    "objetivo": 2830,
-   "prot": 149,
+   "prot": 143,
    "conflictos": [],
    "comidas": [
     "desayuno:20038/150,01015/42,09176/165",
     "almuerzo:05711/130,20029/420,11210/150,11136/100,04053/20",
     "merienda:01116/200,09040/118,01289/243,09316/18",
-    "cena:16015/380,11508/140,11091/150,11261/100,04053/10"
+    "cena:16015/300,11508/210,11091/150,11261/100,04053/13.5"
    ]
   }
  },
@@ -7385,7 +7395,6 @@
    "3 a 5 g al día",
    "24 g al día",
    "3 a 6 mg por kg",
-   "240–400 mg para ti)",
    "400 mg al día",
    "4 a 6 g al día",
    "128 g al día"

@@ -11146,7 +11146,7 @@ function pesoRefNut(w,h){ const K=kb('nut.proteina'), m=(+h||0)/100; if (!m||!w)
 function mayorSinObesidad(){ const p=S.profile||{}, K=kb('seguridad.mayores_deficit'), bm=bmi(); return +p.age>=K.edad && !!bm && bm<K.imc; }
 function avisoMayoresTxt(){ return tx('A partir de los 65 años y sin obesidad, la guía de nutrición en mayores de la ESPEN (2022) desaconseja las dietas para bajar de peso: suelen hacer perder músculo y hueso. Si quieres seguir, adelante; te proponemos el mantenimiento junto con tus entrenos de fuerza.','From age 65 and without obesity, the ESPEN guideline on nutrition in older adults (2022) advises against weight-loss diets: they tend to cost muscle and bone. If you want to go ahead, you can; we suggest maintenance together with your strength training.',{pt:'A partir dos 65 anos e sem obesidade, a diretriz de nutrição em idosos da ESPEN (2022) desaconselha dietas para perder peso: costumam fazer perder músculo e osso. Se quiser continuar, tudo bem; sugerimos a manutenção junto com seus treinos de força.'}); }
 // 2.0 (Eddy, 26 dic): al menos el 20 % de las calorías en grasa, solo en Premium y para quien empieza o cambia su objetivo desde ahora (nadie ve moverse sus cifras solo)
-function grasaMinOn(){ if (!premOK()) return false; const n=nut(); if (n.grasaMin==null) n.grasaMin=S.sessions.length||Object.keys(n.diario||{}).length?0:1; return !!n.grasaMin; }
+function grasaMinOn(){ if (!premOK()) return false; const n=nut(); if (n.grasaMin==null&&!S.sessions.length&&!Object.keys(n.diario||{}).length) n.grasaMin=1; return !!n.grasaMin; }
 function calcNutrition(){
   const p=S.profile||{}; const n=nut();
   const w=bodyWeight(), h=+p.height, a=+p.age;
@@ -17993,7 +17993,7 @@ function obCommit(){ const p=pkP(); if (['nombre','edad','cuerpo'].includes(p.pa
 function obIr(paso){ const p=pkP(); p.paso=paso; if (paso==='analisis') obEmpezarAnalisis(p); if (paso==='premium' && window.pfCargarPlanes) pfCargarPlanes();
   refreshTop(); const b=document.querySelector('#layers .layer:last-child .lbody'); if (b) b.scrollTop=0; }
 A.obNext=()=>{ if (LAYERS.length && LAYERS[LAYERS.length-1].t==='regreso') return A.rgNext(); const p=pkP(); obCommit();
-  if (['edad','cuerpo'].includes(p.paso)){ const er=perfilErr(p.pf); if (er) return toast(er); }
+  if (['edad','cuerpo'].includes(p.paso)){ const er=perfilErr(p.pf); if (er&&!(p.paso==='edad'&&+p.pf.age>=1&&+p.pf.age<18)) return toast(er); }   // un menor pasa a la pantalla que se lo explica
   if (p.paso==='cuenta' && !p.modo) return;
   if (p.paso==='objetivos' && !p.obj) return toast(tx('Elige tu objetivo principal','Pick your main goal'));
   if (p.paso==='analisis' && (p.anal||0)<obAnalisis().length) return;

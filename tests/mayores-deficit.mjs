@@ -11,7 +11,7 @@ const w = dom.window; await espera(400);
 const res = []; let mal = 0; const ok = (n, c, d) => { res.push(`${c ? 'OK ' : 'MAL'} ${n}${c ? '' : ' · ' + (d || '')}`); if (!c) mal++; };
 const perfil = (age, kg, cm, sex) => w.eval(`S.settings.onboarded=true; window.isPremium=()=>true; S.profile=Object.assign(S.profile||{},{name:'P',age:${age},height:${cm},weight:${kg},sex:'${sex}',fitness:'activo',injuries:[]}); S.measures.length=0; S.measures.push({id:'m',date:Date.now()-DAY,peso:${kg}}); nut().goal='mantener'; MODALS.length=0; renderModals();`); w.eval('MODALS.length=0; renderModals()');
 const modal = () => [...w.document.querySelectorAll('#modals .modal')].map(m => m.textContent).filter(t => /ESPEN/.test(t)).join(' ');
-const btnModal = i => { const m = [...w.document.querySelectorAll('#modals .modal')].find(m => /ESPEN/.test(m.textContent)); return m ? m.querySelector(i === 0 ? '.btn.pri' : '.btn:not(.pri)') : null; };
+const btnModal = i => { const m = [...w.document.querySelectorAll('#modals .modal')].find(m => /ESPEN/.test(m.textContent)); return m ? m.querySelector(i === 0 ? '.btn:not(.pri)' : '.btn.pri') : null; };
 for (const lang of ['es', 'en', 'pt']){
   w.eval(`A.setLang('${lang}'); S.settings.trNuevaVista=true; MODALS.length=0; renderModals();`);
   // 85 años, 44 kg, 152 cm (IMC 19): avisa, permite y propone mantenimiento

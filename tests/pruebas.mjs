@@ -802,7 +802,7 @@ if (fs.existsSync(COPIA07)) {
     // estado del día
     S.sessions=[]; S.checkinDia=null; out.eSin=estadoDia().score===null;
     S.checkinDia={day:dayKey(),sleep:2,energy:2,sore:2}; const e1=estadoDia(); out.eBien=e1.score===100&&e1.w==='listo';
-    S.checkinDia={day:dayKey(),sleep:0,energy:0,sore:0}; const e2=estadoDia(); out.eMal=e2.score===60&&e2.w==='normal'&&e2.top.length===3;
+    S.checkinDia={day:dayKey(),sleep:0,energy:0,sore:0}; const e2=estadoDia(); out.eMal=e2.score<=60&&e2.w!=='normal'&&e2.top.length===3; /* 26 dic: con las tres peores respuestas nunca es «Normal» */
     window.PF_SUENO={last:300,avg:420,n:10,at:Date.now()}; window.PF_HRV={last:40,avg:60,n:10,at:Date.now(),m7:40,n7:5,base:60,nb:20}; S.checkinDia={day:dayKey(),sleep:0,energy:1,sore:2}; const e3=estadoDiaCalc(); window.PF_HRV={last:60,avg:60,n:10,at:Date.now(),m7:60,n7:5,base:60,nb:20}; const e3b=estadoDiaCalc(); out.e3=[e3.score,e3b.score]; S.checkinDia=null; out.eSuave=e3.score===Math.max(0,e3b.score-kb('estado.dia').p.hrv);
     window.PF_SUENO=null; window.PF_HRV=null; S.checkinDia=null;
     // tu línea base: con menos de 14 días no compara
