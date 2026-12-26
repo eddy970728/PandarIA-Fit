@@ -267,7 +267,10 @@ func pfColor(_ hex: String?) -> Color {
 func pfLitros(_ ml: Double, _ d: PFWidgetDatos) -> String {
     let dec = d.L?["dec"] ?? ","
     if let div = Double(d.L?["wDiv"] ?? "1000"), div < 1000 { return String(Int((ml / div).rounded())) + " oz" }
-    return String(format: "%.1f", ml / 1000).replacingOccurrences(of: ".", with: dec) + " L"
+    var s = String(format: "%.2f", ml / 1000)   // 2.0 (26 dic): dos decimales como en la app (250 ml salía 0,3)
+    while s.hasSuffix("0") { s.removeLast() }
+    if s.hasSuffix(".") { s.removeLast() }
+    return s.replacingOccurrences(of: ".", with: dec) + " L"
 }
 
 /// Vista de un widget Premium sin suscripción: contenido desenfocado y acceso a los planes
