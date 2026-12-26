@@ -40,5 +40,10 @@ jobs:
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 600 node tests/gps/video.mjs out/video
       - if: always()
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1; cd out/video
+          [ -f gps-play.mp4 ] && ffmpeg -v error -y -i gps-play.mp4 -vf "fps=30,scale=540:-2" -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart v.mp4 && base64 -w 30000 v.mp4 | awk '{print "@@IMG v.mp4 " NR " " $0}'
+          [ -f fallo.png ] && ffmpeg -v error -y -i fallo.png -vf scale=360:-2 fallo.jpg && base64 -w 30000 fallo.jpg | awk '{print "@@IMG fallo.jpg " NR " " $0}'; true
+      - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4 (fijada: nadie puede cambiarla por detrás)
         with: { name: video-gps, path: out/video, retention-days: 7 }
