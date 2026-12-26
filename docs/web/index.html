@@ -12989,7 +12989,7 @@ const refreshTopSafe=()=>{ if (LAYERS.length) refreshTop(); };
    sin internet. La lógica de Mi despensa copia la referencia en Python (scripts/despensa_logica.py) y tiene que dar lo mismo
    que ella (tests/despensa-paridad.mjs con los casos exportados). Seguridad primero: alergias, dieta, embarazo, lactancia,
    menores, TCA y riñón mandan sobre todo lo demás. */
-let RD=null, RD_P=null, RD_ERR=0; const RD_PASOS={}, RD_PASOS_P={};
+let RD=null, RD_P=null, RD_ERR=0, RD_FALLO=0; const RD_PASOS={}, RD_PASOS_P={};
 const RD_FL={leche:'L',huevo:'H',gluten:'G',mani:'M',frutos_secos:'N',soja:'S',pescado:'P',mariscos:'C',moluscos:'O',apio:'Y',mostaza:'U',sulfitos:'X',altramuz:'T',sesamo:'Z'};
 const RD_CAT_APP={salsa:'condimento',hongo:'verdura',hierba:'condimento',otro:'preparado'};
 const RD_COMIDAS=['desayuno','almuerzo','merienda','cena','snack','postre','bebida'];
@@ -13006,11 +13006,12 @@ function rdCargar(){
     const t0=performance.now(); RD=rdArmar(I,R,Su,D,C); RD.ms=Math.round(performance.now()-t0);
     if (svg && !document.getElementById('ingIconos')){ const d=document.createElement('div'); d.id='ingIconos'; d.setAttribute('aria-hidden','true'); d.style.cssText='position:absolute;width:0;height:0;overflow:hidden'; d.innerHTML=svg; document.body.appendChild(d); }
     RD.ico=!!svg; rdListo(); return RD;
-  }).catch(e=>{ RD_P=null; RD_ERR++; try{ console.warn('PandarIA · datos de alimentación', e); }catch(_){} if (TAB==='nutricion'&&NSUB!=='hoy'){ render.keep=true; render(); } return null; });
+  }).catch(e=>{ RD_P=null; RD_ERR++; RD_FALLO=Date.now(); try{ console.warn('PandarIA · datos de alimentación', e); }catch(_){} if (TAB==='nutricion'&&NSUB!=='hoy'){ render.keep=true; render(); } return null; });
   return RD_P;
 }
 // las recetas y la despensa se piden al abrir Nutrición; el buscador de comida también las pide (para los 3.013 ingredientes)
-function rdPedir(){ if (!RD && !RD_P) setTimeout(()=>rdCargar(),0); }
+// 25 dic: si no se pudieron abrir, no se vuelve a pedir en cada pintado (se quedaba pidiéndolos sin parar); solo pasados 30 s o al tocar «Reintentar»
+function rdPedir(){ if (!RD && !RD_P && !(RD_ERR && Math.abs(Date.now()-RD_FALLO)<30000)) setTimeout(()=>rdCargar(),0); }
 // 2.0 (revisión del 25 dic): «Keto» y «Baja en carbohidratos» se comprueban con los números de una ración (carbohidratos sin la fibra). Hasta 330 recetas
 // llevaban la etiqueta sin cumplirla, y alguien con diabetes puede fiarse de ella. mr=[kcal,proteína,carbohidratos,grasa,fibra,…]
 function rdTagsBien(r){ const m=r.mr||[], k=+m[0]||0, c=+m[2], net=Math.max(0,c-(+m[4]||0)); if (!r.tags.some(t=>t==='keto'||t==='low_carb')) return r.tags; if (!isFinite(c)) return r.tags.filter(t=>t!=='keto'&&t!=='low_carb');
