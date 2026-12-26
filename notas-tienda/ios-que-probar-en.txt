@@ -1,4 +1,13 @@
-What to test in 2.0 (beta) · new features, round 1
+What to test in 2.0 (beta) · new features, round 2
+New in this round:
+A. Weather: in Nutrition, choose your city and check today, the next 5 days and the heat or cold notices. Switch between °C and °F. The app does not use your location.
+B. Steps: in Mi PandarIA, compare your steps with Health and set your goal. With Premium, try “Outdo yourself”.
+C. My recipes: in Nutrition › Recipes, create one of your own, change the servings and log it in your diary. Close the app and check that it is still there.
+D. Pandas today: at the top of Mi PandarIA; decide whether you join or not.
+E. Barcode: in Nutrition, scan several products, also in low light.
+F. Your data: everything must stay the same after updating, including what comes from Health and Apple Watch.
+
+From the previous round, if you have not tested it:
 1. Music: open Settings › Music. Yoga music is already in the app; gym and HIIT music downloads. The app asks you only once, and in Settings › Music you choose whether it downloads by itself on Wi-Fi or on mobile data too. Try downloading one, deleting one and training offline.
 2. Your data: open the app after updating and check that everything is there (routines, history, meals, water, fasts, measurements and photos). Settings › your name › Google Drive backup: make a backup.
 3. PandarIA learns (Premium): Settings › your name › What PandarIA learned shows what it knows about you; you can pause or delete it.

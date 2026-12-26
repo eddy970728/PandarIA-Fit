@@ -1,10 +1,10 @@
 PandarIA 2.0. What's new:
-• 2,185 recipes, My pantry and, in Premium, “What should I eat today?”, a meal plan and a shopping list.
-• Nutrition › Today: four rings, daily quality and real energy burned.
-• Water with mascots that fill with what you drink.
-• PandarIA learns from you and adjusts your weights (Premium).
-• Your data, also saved to files.
-• Smoother and lighter.
+• 2,185 recipes, your own recipes, My pantry and, in Premium, “What should I eat today?”, a meal plan and a shopping list.
+• Your city's weather in Nutrition, without using your location.
+• Your steps and your goal in Mi PandarIA.
+• Four rings, daily quality and real energy burned.
+• Water with mascots that fill up.
+• PandarIA learns from you (Premium).
 • Refreshed fasting.
-• Yearly Premium and 7 free days to try it.
+• Yearly Premium and 7 free days.
 • Minor bug fixes.

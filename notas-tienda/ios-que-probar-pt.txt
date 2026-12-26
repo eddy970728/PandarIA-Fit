@@ -1,4 +1,13 @@
-O que testar na 2.0 (beta) · novidades, rodada 1
+O que testar na 2.0 (beta) · novidades, rodada 2
+Novo nesta rodada:
+A. Clima: em Nutrição, escolha sua cidade e veja hoje, os próximos 5 dias e os avisos de calor ou frio. Troque entre °C e °F. O app não usa sua localização.
+B. Passos: em Mi PandarIA, compare seus passos com os do Saúde e defina sua meta. Com Premium, teste “Supere-se”.
+C. Minhas receitas: em Nutrição › Receitas, crie uma da sua casa, mude as porções e registre no diário. Feche o app e confira se ela continua lá.
+D. Pandas de hoje: no topo de Mi PandarIA; você decide se participa ou não.
+E. Código de barras: em Nutrição, escaneie vários produtos, também com pouca luz.
+F. Seus dados: tudo deve continuar igual depois de atualizar, inclusive o que vem do Saúde e do Apple Watch.
+
+Da rodada anterior, se você ainda não testou:
 1. Música: abra Ajustes › Música. A de yoga já está no app; a de academia e HIIT é baixada. O app pergunta uma única vez, e em Ajustes › Música você escolhe se ela baixa sozinha no wi-fi ou também com dados. Teste baixar uma, apagar uma e treinar sem internet.
 2. Seus dados: abra o app depois de atualizar e confira se tudo continua (rotinas, histórico, refeições, água, jejuns, medidas e fotos). Ajustes › seu nome › Cópia no Google Drive: faça uma cópia.
 3. O PandarIA aprende (Premium): Ajustes › seu nome › O que o PandarIA aprendeu mostra o que ele sabe de você; você pode pausar ou apagar.

@@ -1,4 +1,13 @@
-Qué probar en la 2.0 (prueba) · ronda 1 de novedades
+Qué probar en la 2.0 (prueba) · ronda 2 de novedades
+Lo nuevo de esta ronda:
+A. Clima: en Nutrición, elige tu ciudad y mira hoy, los próximos 5 días y los avisos de calor o frío. Cambia entre °C y °F. La app no usa tu ubicación.
+B. Pasos: en Mi PandarIA, compara los pasos con los de Salud y pon tu objetivo. Con Premium, prueba «Superarte».
+C. Mis recetas: en Nutrición › Recetas, crea una de tu casa, cambia las raciones y apúntala en tu diario. Cierra la app y comprueba que sigue.
+D. Pandas de hoy: arriba en Mi PandarIA; decide si te sumas o no.
+E. Código de barras: en Nutrición, escanea varios productos, también con poca luz.
+F. Tus datos: todo tiene que seguir igual al actualizar, también lo que viene de Salud y del Apple Watch.
+
+Lo de la ronda anterior, si no lo probaste:
 1. Música: abre Ajustes › Música. La de yoga ya está en la app; la de gym y HIIT se descarga. La app te lo pregunta una sola vez, y en Ajustes › Música eliges si se baja sola con wifi o también con datos. Prueba a descargar una, borrar una y entrenar sin internet.
 2. Tus datos: abre la app después de actualizar y comprueba que todo sigue (rutinas, historial, comidas, agua, ayunos, medidas y fotos). Ajustes › tu nombre › Copia en Google Drive: haz una copia.
 3. PandarIA aprende (Premium): Ajustes › tu nombre › Qué aprendió PandarIA muestra lo que sabe de ti; puedes pausarlo o borrarlo.
