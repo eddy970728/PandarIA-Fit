@@ -1858,7 +1858,7 @@ const KB_WHY=[
   [/^(Hoy llegas con poco descanso|Sesión suave)/,'recuperacion.ajuste'],
   [/^Completaste todas las series/,'carga.subida'], [/^El siguiente peso es un salto grande/,'carga.salto'], [/^Hiciste todas las repeticiones/,'carga.doble'], [/^Te sobraron muchas repeticiones/,'carga.rir'], [/^Dos sesiones sin llegar/,'carga.bajada'], [/^Sesión anterior muy exigente/,'carga.esfuerzo'],
   [/^(Intenta una repetición más|Mismo peso|Una repetición más|Mantén las repeticiones|Un poco más que)/,'carga.doble'], [/^Volviste tras/,'regreso.pausa'],
-  [/descarga/i,'descarga'], [/^Ajusté el peso con tu primera serie/,'peso.calibracion'], [/^Con lastre sigues/,'peso.lastre'], [/^Primer lastre calculado/,'peso.lastre'], [/^Mismo peso que antes del día suave/,'recuperacion.ajuste'], [/^(Serie Bilbo|Pasaste de 15 repeticiones|No llegaste a 15)/,'metodo.bilbo'], [/pirámide|^Pirámide/i,'metodo.piramide'], [/^Serie de calentamiento/,'calentamiento'], [/^Peso inicial estimado/,'peso.inicial'], [/bloque de intensidad/,'bloque']
+  [/descarga|deload/i,'descarga'], [/^(Vuelves a más repeticiones|Back to more reps|Você volta a mais)/,'fuerza.e1rm'], [/^Ajusté el peso con tu primera serie/,'peso.calibracion'], [/^Con lastre sigues/,'peso.lastre'], [/^Primer lastre calculado/,'peso.lastre'], [/^Mismo peso que antes del día suave/,'recuperacion.ajuste'], [/^(Serie Bilbo|Pasaste de 15 repeticiones|No llegaste a 15)/,'metodo.bilbo'], [/pirámide|^Pirámide/i,'metodo.piramide'], [/^Serie de calentamiento/,'calentamiento'], [/^Peso inicial estimado/,'peso.inicial'], [/bloque de intensidad/,'bloque']
 ];
 const KB_SUGG={actualizar:'carga.subida', descarga:'descarga', recuperacion:'sueno.adultos'};
 // Textos de las reglas en inglés (pantalla Ciencia en inglés)
