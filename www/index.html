@@ -7870,7 +7870,7 @@ const A = {
   masIr(v){ masPopCerrar(); A.tab(v); },
   back(){ goBack(); },
   closeModal(){ goBack(); },
-  cbm(k){ const f=CB[k]; const box=document.querySelector('#modals .scrim:last-child'); MV={}; if(box) box.querySelectorAll('input,textarea,select').forEach(el=>{ if(el.id) MV[el.id]=el.value; }); closeModal(); setTimeout(()=>f&&f(),90); },
+  cbm(k){ if (String(k)[0]==='k') return A.cbk(String(k).slice(1)); const f=CB[k]; const box=document.querySelector('#modals .scrim:last-child'); MV={}; if(box) box.querySelectorAll('input,textarea,select').forEach(el=>{ if(el.id) MV[el.id]=el.value; }); closeModal(); setTimeout(()=>f&&f(),90); },
   // 26 dic: formularios: si falta algo se avisa y la ventana sigue abierta con lo escrito (la función devuelve true cuando ya se guardó)
   cbk(k){ const f=CB[k]; if (!f) return; const box=document.querySelector('#modals .scrim:last-child'); MV={}; if(box) box.querySelectorAll('input,textarea,select').forEach(el=>{ if(el.id) MV[el.id]=el.value; }); if (f(true)===true){ closeModal(); setTimeout(()=>f(false),90); } },
   cb(k,el,e){ const f=CB[k]; f&&f(el,e); },
@@ -9997,7 +9997,7 @@ function relojZona(s){ const r=s&&s.reloj, fm=fcMax(), K=kb('reloj.pulso'); if (
 function relojHtml(s){
   // 1.13: s.reloj solo cuenta si es el objeto con los datos (la marca antigua reloj:true no); las kcal que midió el Apple Watch también se muestran
   const R=s.reloj&&typeof s.reloj==='object'?s.reloj:null, D=s.relojDatos||{}, kc=+D.kcal>0?Math.round(+D.kcal):0;
-  const espera=window.PF_HC_ON&&(Date.now()-s.end<24*3600e3||s.relojBack)&&(s.relojN||0)<4;
+  const espera=window.PF_HC_ON&&(s.relojBack||S.sessions.some(x=>x&&x.id!==s.id&&x.reloj&&typeof x.reloj==='object'&&x.reloj.hr))&&(Date.now()-s.end<24*3600e3||s.relojBack)&&(s.relojN||0)<4;
   const aviso=espera?`<div class="xs mut" style="margin:10px 2px">${I('heart',12).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${tx('Esperando los datos de tu reloj (pueden tardar unos minutos)…','Waiting for your watch data (it can take a few minutes)…')}</div>`:'';
   if (!R&&!kc) return aviso;
   const r=R||{}, z=R?relojZona(s):null, st=(v,l)=>`<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`;
@@ -11266,7 +11266,7 @@ function ingestaMedia(n){ const D=(S.nutri&&S.nutri.diario)||{}, dias=[...Array(
 function nutAdapt(tdeeF, w){
   const K=kb('nut.adaptativo'), D=(S.nutri&&S.nutri.diario)||{}; const end=Date.now()-DAY;
   const days=[...Array(K.dias).keys()].map(i=>diaMenos(i,end)).filter(k=>{ const it=D[k]||[]; return it.length>=2 && it.reduce((a,e)=>a+(+e.k||0),0)>=K.minKcal; });
-  if (days.length<K.minDias) return {ok:false, why:`Faltan días de diario: ${days.length} de ${K.minDias}`};
+  if (days.length<K.minDias) return {ok:false, why:`Llevas ${days.length} de ${K.minDias} días de diario`};
   const pts=S.measures.filter(m=>m.peso && m.date>=end-(K.dias+3)*DAY && m.date<=Date.now()).map(m=>[m.date/DAY,+m.peso]).sort((x,y)=>x[0]-y[0]);
   if (pts.length<2 || pts[pts.length-1][0]-pts[0][0]<K.minSpan) return {ok:false, why:`Faltan pesajes: necesito al menos dos separados ${K.minSpan} días`};
   const mx=pts.reduce((a,p)=>a+p[0],0)/pts.length, my=pts.reduce((a,p)=>a+p[1],0)/pts.length;
@@ -13730,7 +13730,7 @@ A.rdDiario=()=>{ const p=rdP(); if (!p) return; if (!rdAcceso(p.id)) return rdLi
     <div id="rdaqprev" class="sm" style="margin:4px 4px 12px">${prev()}</div>
     ${dayKeyOf()!==dayKey()?`<div class="xs" style="margin:0 4px 10px;color:var(--bluet)">${tx(`Se añade al ${fmtDate(new Date(dayKeyOf()+'T12:00').getTime())}, el día que estás viendo en el diario.`,`It will be added to ${fmtDate(new Date(dayKeyOf()+'T12:00').getTime())}, the day you are viewing in the diary.`,{pt:`Será adicionada em ${fmtDate(new Date(dayKeyOf()+'T12:00').getTime())}, o dia que você está vendo no diário.`})}</div>`:''}
     <div class="chips" style="margin-bottom:12px">${MEALS.map(([m,lb])=>`<button class="chip ${RD_AQ.m===m?'on':''}" data-a="rdaqMeal" data-v="${m}">${lb}</button>`).join('')}</div>
-    <button class="btn pri big" data-a="cbk" data-v="${ok}">${tx('Añadir','Add',{pt:'Adicionar'})}</button></div>`);
+    <button class="btn pri big" data-a="cbm" data-v="k${ok}">${tx('Añadir','Add',{pt:'Adicionar'})}</button></div>`);
 };
 let RD_AQ=null;
 function rdAnotar(r,q){
@@ -14263,7 +14263,7 @@ function amountModal(f, o){
     <div id="aqgbox" class="row" style="gap:8px;margin-bottom:10px;${AQ.pi<0?'':'display:none'}"><span class="sm grow">Gramos</span><input id="aqg" class="inp" style="width:110px;text-align:center" type="text" inputmode="decimal" autocomplete="off" min="0" value="${numIn(Math.round(AQ.gr))}" data-in="aqG"></div>
     <div id="aqprev" class="sm" style="margin:4px 4px 12px">${aqPreview()}</div>
     <div class="chips" style="margin-bottom:12px">${MEALS.map(([m,l])=>`<button class="chip ${AQ.m===m?'on':''}" data-a="aqMeal" data-v="${m}">${l}</button>`).join('')}</div>
-    <button class="btn pri big" data-a="cbk" data-v="${ok}">${o.edit?'Guardar cambios':'Añadir'}</button>
+    <button class="btn pri big" data-a="cbm" data-v="k${ok}">${o.edit?'Guardar cambios':'Añadir'}</button>
     ${del?`<button class="btn ghost wide" style="margin-top:6px;color:var(--bad)" data-a="cbm" data-v="${del}">Quitar del diario</button>`:''}
     ${f.nuevo&&f.fte?`<div class="xs mut" style="margin:10px 4px 0;line-height:1.45">${tx('Fuente','Source',{pt:'Fonte'})}: <span translate="no" data-cita="1">${esc(f.fte)}</span> · <button class="link xs" data-a="nutInfoEst">${tx('Valores estimados','Estimated values',{pt:'Valores estimados'})}</button></div>`:''}
     ${f.nuevo?'':f.usda?`<div class="xs mut" style="margin:10px 4px 0">Fuente: USDA, base de datos de nutrientes de referencia.</div>`:f.taco?`<div class="xs mut" style="margin:10px 4px 0">Fuente: TACO, Tabela Brasileira de Composição de Alimentos (NEPA–UNICAMP).</div>`:''}${f.rec?recIngHtml(f):''}</div>`);
@@ -14770,7 +14770,7 @@ A.fastEdit=v=>{ const f=nut().fast, nuevo=v==='nuevo', x=nuevo?{start:Date.now()
   openModal(`<div class="sheet"><div class="grab"></div><h3>${nuevo?tx('Añadir un ayuno olvidado','Add a forgotten fast'):tx('Corregir ayuno','Edit fast')}</h3>
     <div class="field"><label>${tx('Empezó','Started')}</label><input id="feS" class="inp" type="datetime-local" value="${toLocalInput(x.start)}" max="${toLocalInput(Date.now())}"></div>
     <div class="field"><label>${tx('Terminó','Ended')}</label><input id="feE" class="inp" type="datetime-local" value="${toLocalInput(x.end)}" max="${toLocalInput(Date.now())}"></div>
-    <button class="btn pri big" data-a="cbk" data-v="${ok}">${tx('Guardar','Save')}</button>${nuevo?'':`<button class="btn ghost wide" style="margin-top:6px;color:var(--bad)" data-a="cbm" data-v="${del}">${I('trash',16)} ${tx('Borrar este ayuno','Delete this fast')}</button>`}
+    <button class="btn pri big" data-a="cbm" data-v="k${ok}">${tx('Guardar','Save')}</button>${nuevo?'':`<button class="btn ghost wide" style="margin-top:6px;color:var(--bad)" data-a="cbm" data-v="${del}">${I('trash',16)} ${tx('Borrar este ayuno','Delete this fast')}</button>`}
     ${nuevo?'':`<button class="btn ghost wide" style="margin-top:2px" data-a="cbm" data-v="${cb(()=>A.fastSentir(v))}">${tx('Cómo me sentí','How I felt')}</button>`}</div>`); };
 // ----- estadísticas -----
 function fastRachas(){ const H=nut().fast.history.filter(fastValido); let act=0, mej=0, c=0; for (const x of H){ if (x.ok){ c++; mej=Math.max(mej,c); } else c=0; } for (let i=H.length-1;i>=0&&H[i].ok;i--) act++; return {act,mej}; }
@@ -15094,7 +15094,7 @@ A.wVasos=()=>{ const V=vasos().map(v=>Object.assign({},v)); const fila=(v,i)=>`<
     if (!out.length) return toast(tx('Deja al menos un recipiente','Keep at least one container')); if (mira) return true; nut().vasos=out.slice(0,4); save(); render.keep=true; render(); toast(tx('Recipientes guardados','Containers saved')); });
   while (V.length<4) V.push({n:'',ml:''});
   openModal(`<div class="sheet"><div class="grab"></div><h3>${tx('Tus recipientes','Your containers')}</h3><p class="sm mut" style="margin:-6px 4px 14px;line-height:1.45">${tx('Tu taza, tu termo, tu botella del gimnasio… Hasta 4, cada uno con un toque. Deja vacío el nombre para quitar uno.','Your mug, your flask, your gym bottle… Up to 4, one tap each. Leave the name empty to remove one.')}</p>
-    ${V.slice(0,4).map(fila).join('')}<button class="btn pri big" style="margin-top:6px" data-a="cbk" data-v="${ok}">${tx('Guardar','Save')}</button></div>`); };
+    ${V.slice(0,4).map(fila).join('')}<button class="btn pri big" style="margin-top:6px" data-a="cbm" data-v="k${ok}">${tx('Guardar','Save')}</button></div>`); };
 // estadísticas del agua
 function wDiaMl(k){ return waterToday(k); }
 // 2.0 (ronda 21): las rachas miran todo lo registrado; con el tope de 120 días, una racha de 200 salía como 120
@@ -20478,7 +20478,7 @@ const EN_08_RX=[
   [/^Te quedan ([\d.,]+) kcal de ([\d.,]+) kcal$/,'$1 kcal left of $2 kcal'],[/^([\d.,]+) kcal por encima de tu objetivo de ([\d.,]+) kcal$/,'$1 kcal over your goal of $2 kcal'],
   [/^Alrededor de ([\d.,]+) (kg|lb) por semana \(([\d.,]+) % de tu peso\)\.(.*)$/,(m,a,u,b,c)=>`About ${a} ${u} per week (${b} % of your weight).${c?' PandarIA applied its safety limit: it never removes more than 25 % of your expenditure or goes below your resting metabolism.':''}`],
   [/^(\d+) % más de calorías que tu mantenimiento\.$/,'$1 % more calories than your maintenance.'],
-  [/^Objetivo que se ajusta solo: Faltan días de diario: (\d+) de (\d+)\.$/,'Self-adjusting target: diary days missing: $1 of $2.'],
+  [/^Objetivo que se ajusta solo: Llevas (\d+) de (\d+) días de diario\.$/,'Self-adjusting target: $1 of $2 diary days so far.'],
   [/^Objetivo que se ajusta solo: Faltan pesajes: necesito al menos dos separados (\d+) días\.$/,'Self-adjusting target: missing weigh-ins: I need at least two, $1 days apart.'],
   [/^Objetivo que se ajusta solo: (.*)$/,'Self-adjusting target: the data does not match the formula (missing meals in the diary?), so it is not used.'],
   [/^con tu perfil y tus entrenos de la semana\. Proteína: ([\d.,]+) g por kg \(la ISSN recomienda 1,4–2,0 g\/kg si entrenas, y algo más en déficit\)\.$/,(m,a)=>`with your profile and this week’s workouts. Protein: ${a} g per kg (ISSN recommends 1.4–2.0 g/kg if you train, and a bit more in a deficit).`],
@@ -22500,7 +22500,7 @@ const EN_09_RX = [
   [/^Start (.+)$/,(m,x)=>{ const r=trText(x); return 'Start '+(r!=null?r:x); }],
   [/^Iniciar descanso de (\S+)$/,'Start a $1 rest'],
   [/^Prepárate (\d+)$/,'Get ready $1'],
-  [/^Faltan días de diario: (\d+) de (\d+)$/,'Missing diary days: $1 of $2'],
+  [/^Llevas (\d+) de (\d+) días de diario$/,'$1 of $2 diary days so far'],
   [/^Faltan pesajes: necesito al menos dos separados (\d+) días$/,'Missing weigh-ins: I need at least two $1 days apart'],
   [/^Hoy llegas con poco descanso: (\d+) % menos de carga$/,'You are short on rest today: $1 % less load'],
   [/^Sesión suave: (\d+) % menos de carga$/,'Easy session: $1 % less load'],
@@ -23359,7 +23359,7 @@ const PT_RX = [
   [/^Añadir a (.+)$/, (m,a)=>`Adicionar a ${trS(a)}`],
   [/^Iniciar descanso de (\S+)$/, 'Iniciar descanso de $1'],
   [/^Prepárate (\d+)$/, 'Prepare-se $1'],
-  [/^Faltan días de diario: (\d+) de (\d+)$/, 'Faltam dias de diário: $1 de $2'],
+  [/^Llevas (\d+) de (\d+) días de diario$/, 'Você tem $1 de $2 dias de diário'],
   [/^Faltan pesajes: necesito al menos dos separados (\d+) días$/, 'Faltam pesagens: preciso de pelo menos duas separadas por $1 dias'],
   [/^Hoy llegas con poco descanso: (\d+) % menos de carga$/, 'Hoje você chega com pouco descanso: $1 % menos de carga'],
   [/^Sesión suave: (\d+) % menos de carga$/, 'Sessão leve: $1 % menos de carga'],
@@ -23450,7 +23450,7 @@ const PT_RX = [
   [/^([\d.,]+) kcal por encima de tu objetivo de ([\d.,]+) kcal$/, '$1 kcal acima do seu objetivo de $2 kcal'],
   [/^Alrededor de ([\d.,]+) (kg|lb) por semana \(([\d.,]+) % de tu peso\)\.(.*)$/, (m,a,u,p,r)=>`Cerca de ${a} ${u} por semana (${p} % do seu peso).${r?' O PandarIA aplicou seu limite de segurança: nunca tira mais de 25 % do seu gasto nem fica abaixo do seu metabolismo em repouso.':''}`],
   [/^(\d+) % más de calorías que tu mantenimiento\.$/, '$1 % mais calorias que sua manutenção.'],
-  [/^Objetivo que se ajusta solo: Faltan días de diario: (\d+) de (\d+)\.$/, 'Objetivo que se ajusta sozinho: faltam dias de diário: $1 de $2.'],
+  [/^Objetivo que se ajusta solo: Llevas (\d+) de (\d+) días de diario\.$/, 'Objetivo que se ajusta sozinho: você tem $1 de $2 dias de diário.'],
   [/^Objetivo que se ajusta solo: Faltan pesajes: necesito al menos dos separados (\d+) días\.$/, 'Objetivo que se ajusta sozinho: faltam pesagens: preciso de pelo menos duas separadas por $1 dias.'],
   [/^Objetivo que se ajusta solo: (.*)$/, (m,a)=>`Objetivo que se ajusta sozinho: ${trS(a)}`],
   [/^con tu perfil y tus entrenos de la semana\. Proteína: ([\d.,]+) g por kg \(la ISSN recomienda 1,4–2,0 g\/kg si entrenas, y algo más en déficit\)\.$/, 'com seu perfil e seus treinos da semana. Proteína: $1 g por kg (a ISSN recomenda 1,4–2,0 g/kg se você treina, e um pouco mais em déficit).'],
@@ -23857,11 +23857,11 @@ SCREENS.mpDia=p=>{ const C=mpCalc(), x=C.dias[p.k], P=x&&x.P;
 A.mpDia=k=>openLayer('mpDia',{k});
 SCREENS.mpCal=p=>{ const C=mpCalc(), hoy=dayKey(), mes=p.m||hoy.slice(0,7), [y,m]=mes.split('-').map(Number), d1=new Date(y,m-1,1,12), nd=new Date(y,m,0).getDate(), pad=(d1.getDay()+6)%7;
   const prev=dayKey(new Date(y,m-2,1,12).getTime()).slice(0,7), next=dayKey(new Date(y,m,1,12).getTime()).slice(0,7);
-  const nom=[...Array(7)].map((_,i)=>new Date(2026,10,23+i).toLocaleDateString(LOC(),{weekday:'narrow'})), med=new Set(S.measures.map(x=>dayKey(x.date)));
+  const nom=[...Array(7)].map((_,i)=>new Date(2026,10,23+i).toLocaleDateString(LOC(),{weekday:'narrow'})), med=new Set(S.measures.map(x=>dayKey(x.date))), ent=new Set(S.sessions.map(s=>dayKey(s.start||s.end)));   // 26 dic: un entreno corto también pinta su punto
   let g=`<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center">`+nom.map(n=>`<div class="xs mut b">${n}</div>`).join('')+'<div></div>'.repeat(pad);
   for (let i=1;i<=nd;i++){ const k=`${mes}-${String(i).padStart(2,'0')}`, x=C.dias[k], fut=k>hoy||k<MP_INI;
-    const dots=x?[[x.norm||x.acts.length,'#ff7a1a'],[x.P.agua,'#4da3ff'],[x.comidas,'#3ecf8e'],[x.ayuno,'#a77bff'],[med.has(k),'#f2b632']].filter(z=>z[0]).map(z=>`<i style="width:5px;height:5px;border-radius:50%;background:${z[1]}"></i>`).join(''):'';
-    g+=`<button ${fut?'disabled':`data-a="mpDia" data-v="${k}"`} style="height:46px;border-radius:10px;border:${k===hoy?'2px solid var(--ac)':'1px solid var(--line)'};background:${fut?'transparent':'var(--card)'};color:inherit;opacity:${fut?.45:1};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;padding:0">${i}<span style="display:flex;gap:2px;min-height:5px">${C.comodines[k]?`<span style="color:var(--azult)">${I('heart',10)}</span>`:dots}</span></button>`; }
+    const dots=x?[[x.norm||x.acts.length||ent.has(k),'#ff7a1a'],[x.P.agua,'#4da3ff'],[x.comidas,'#3ecf8e'],[x.ayuno,'#a77bff'],[med.has(k),'#f2b632']].filter(z=>z[0]).map(z=>`<i style="width:5px;height:5px;border-radius:50%;background:${z[1]}"></i>`).join(''):'';
+    g+=`<button ${fut?'disabled':`data-a="mpDia" data-v="${k}"`} style="height:46px;border-radius:10px;border:${k===hoy?'2px solid var(--ac)':'1px solid var(--line)'};background:${fut?'transparent':'var(--card)'};color:inherit;opacity:${fut?.45:1};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;padding:0">${i}<span style="display:flex;gap:2px;min-height:5px">${C.comodines[k]?`<span style="color:var(--azult);line-height:0;margin-top:-2px">${I('heart',9)}</span>`:''}${dots}</span></button>`; }
   g+=`</div>`;
   const ley=[['#ff7a1a',tx('Entreno','Workout',{pt:'Treino'})],['#4da3ff',tx('Agua','Water',{pt:'Água'})],['#3ecf8e',tx('Comida','Food',{pt:'Comida'})],['#a77bff',tx('Ayuno','Fast',{pt:'Jejum'})],['#f2b632',tx('Cuerpo','Body',{pt:'Corpo'})]].map(z=>`<span class="row xs" style="gap:5px"><i style="width:8px;height:8px;border-radius:50%;background:${z[0]}"></i>${z[1]}</span>`).join('');
   const T=MP_TEMP.find(t=>t.id==='t0');

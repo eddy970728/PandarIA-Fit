@@ -30,7 +30,7 @@ const nuevoConDatos = L => {
   a.avanzar(300); ev('A.tabNav("ayuno")'); a.avanzar(300);
 };
 // edita (o añade con 'nuevo') por la ventana, como lo haría la persona
-const editar = (v, s, e) => {
+const editar = (v, s, e) => { ev('MODALS.length=0; renderModals()'); /* un formulario rechazado sigue abierto (26 dic) */
   ev(`A.fastEdit(${JSON.stringify(v)})`); a.avanzar(300);
   ev(`document.getElementById('feS').value=toLocalInput(${s}); document.getElementById('feE').value=toLocalInput(${e});`);
   ev(`(document.querySelector('#modals .scrim:last-child [data-a=cbm].pri')||{click(){}}).click()`); a.avanzar(500);
