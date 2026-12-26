@@ -271,7 +271,7 @@
     // 2.0 (Batería 4): desde Recetas o Despensa, «atrás» vuelve primero a Hoy
     if (TAB === 'nutricion' && typeof NSUB !== 'undefined' && NSUB !== 'hoy'){ A.nsub('hoy'); return; }
     if (TAB !== 'rutinas'){ A.tab('rutinas'); return; }
-    const busy = !!S.active || (typeof INT !== 'undefined' && INT);
+    const busy = !!S.active || !!S.salida || (typeof INT !== 'undefined' && INT);
     if (Date.now() - lastBack < 2000){
       save(true); writeBackup();
       if (busy) safe(() => App.minimizeApp()); else safe(() => App.exitApp());
@@ -1930,7 +1930,7 @@
   const valPide = por => { const R = P('InAppReview'); if (!R || !R.requestReview) return false; const v = valV();
     if (por === 'racha'){ try{ v.racha = mpCalc().racha; }catch(e){} } else if (por !== 'record') v[por] = 1;
     v.ult = Date.now(); v.veces = (v.veces || []).concat(v.ult).slice(-5); save(); R.requestReview().catch(() => {}); return true; };
-  const valQuieta = () => !document.hidden && !MODALS.length && !LAYERS.length && !S.active && !(typeof INT !== 'undefined' && INT) && !(typeof GUI !== 'undefined' && GUI)
+  const valQuieta = () => !document.hidden && !MODALS.length && !LAYERS.length && !S.active && !S.salida && !(typeof INT !== 'undefined' && INT) && !(typeof GUI !== 'undefined' && GUI)
     && !(window.pfSug && pfSug.visible()) && !document.querySelector('.pfpop,.toast.undo') && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
   {
     const _fwV = finishWorkout;

@@ -18327,7 +18327,7 @@ A.ciLater=()=>{ S.settings.cloudIntro=true; save(); closeLayer(); };
 A.ciGoogle=async()=>{ S.settings.cloudIntro=true; save(); closeLayer(); await cloudSignIn('intro'); };
 function cloudBoot(){
   if (!cloudAvail()) return;
-  if (S.settings.onboarded && !S.settings.cloudIntro && !cloudS()) setTimeout(()=>{ if (!LAYERS.length && !MODALS.length && !S.active) openLayer('cloudIntro',{}); },2500);
+  if (S.settings.onboarded && !S.settings.cloudIntro && !cloudS()) setTimeout(()=>{ if (!LAYERS.length && !MODALS.length && !S.active && !S.salida) openLayer('cloudIntro',{}); },2500);
   setTimeout(()=>cloudAuto('inicio'),5000);
   document.addEventListener('visibilitychange',()=>{ if (!document.hidden) cloudAuto('volver'); });
   window.addEventListener('online',()=>{ const c=cloudS(); if (c && c.pending) cloudBackup({}); });
