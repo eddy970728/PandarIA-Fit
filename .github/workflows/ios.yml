@@ -40,8 +40,8 @@ jobs:
         run: |
           node -e "
           const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');
-          if(!h.includes('<script src=\"premium.js\">')) h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"premium.js\"></script></body>');
-          if(!h.includes('<script src=\"native.js\"></script><script src=\"premium.js\"></script></body>')){console.error('ERROR: native.js o premium.js no quedaron conectados');process.exit(1);}
+          if(!h.includes('<script src=\"premium.js\">')) h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"premium.js\"></script><script src=\"gps.js\"></script><script src=\"salidas.js\"></script></body>');
+          if(!h.includes('<script src=\"native.js\"></script><script src=\"premium.js\"></script><script src=\"gps.js\"></script><script src=\"salidas.js\"></script></body>')){console.error('ERROR: native.js o premium.js no quedaron conectados');process.exit(1);}
           h=h.replace('<head>','<head><script>window.PF_BUILD=${{ github.run_number }}</script>');
           fs.writeFileSync('www/index.html',h);"
           # sin avisos ni descargas de GitHub (en iPhone no se puede instalar un APK) y con los nombres de Apple

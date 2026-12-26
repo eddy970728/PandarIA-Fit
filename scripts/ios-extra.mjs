@@ -15,7 +15,9 @@ const claves = {
   NSHealthUpdateUsageDescription: 'PandarIA Fit guarda en Salud tus entrenos, tu peso, tus comidas y el agua que bebes, solo si lo activas.',
   NSCameraUsageDescription: 'La cámara se usa para escanear el código de barras de los alimentos y para las fotos de progreso. La imagen del escáner no sale de tu iPhone.',
   NSPhotoLibraryUsageDescription: 'Para elegir fotos de progreso de tu galería. Se guardan solo dentro de la app.',
-  NSPhotoLibraryAddUsageDescription: 'Para guardar en tu galería las tarjetas de tus entrenos si lo pides.'
+  NSPhotoLibraryAddUsageDescription: 'Para guardar en tu galería las tarjetas de tus entrenos si lo pides.',
+  NSLocationWhenInUseUsageDescription: 'PandarIA Fit usa tu ubicación solo mientras dura una salida que tú empiezas, también con la pantalla bloqueada, para medir la distancia, el ritmo y la ruta. Se queda en tu iPhone.',
+  NSMotionUsageDescription: 'PandarIA Fit usa el barómetro durante una salida para medir cuánto subes y bajas. Se queda en tu iPhone.'
 };
 let pl = readFileSync(PL, 'utf8');
 const fin = pl.lastIndexOf('</dict>'); if (fin < 0) fallo('Info.plist sin </dict>');
@@ -118,6 +120,11 @@ if (!pbx2.includes('CODE_SIGN_ENTITLEMENTS')) {
 { let p2 = readFileSync(PL, 'utf8');
   if (!p2.includes('<key>UIBackgroundModes</key>')) { const f2 = p2.lastIndexOf('</dict>'); p2 = p2.slice(0, f2) + '\t<key>UIBackgroundModes</key>\n\t<array>\n\t\t<string>audio</string>\n\t</array>\n' + p2.slice(f2); writeFileSync(PL, p2); }
   else if (!/<key>UIBackgroundModes<\/key>\s*<array>[\s\S]*?<string>audio<\/string>/.test(p2)) p2 = p2.replace(/(<key>UIBackgroundModes<\/key>\s*<array>)/, '$1\n\t\t<string>audio</string>'), writeFileSync(PL, p2);
+  // 2.0 · ronda 3: salidas con GPS con la pantalla bloqueada (modo de fondo «location») y permiso puntual de ubicación precisa
+  { let p3 = readFileSync(PL, 'utf8');
+    if (!/<string>location<\/string>/.test(p3)) p3 = p3.replace(/(<key>UIBackgroundModes<\/key>\s*<array>)/, '$1\n\t\t<string>location</string>');
+    if (!p3.includes('NSLocationTemporaryUsageDescriptionDictionary')) { const f3 = p3.lastIndexOf('</dict>'); p3 = p3.slice(0, f3) + '\t<key>NSLocationTemporaryUsageDescriptionDictionary</key>\n\t<dict>\n\t\t<key>Salida</key>\n\t\t<string>Con tu ubicación precisa, PandarIA Fit puede medir la distancia y el ritmo de esta salida.</string>\n\t</dict>\n' + p3.slice(f3); }
+    if (!/<string>location<\/string>/.test(p3)) fallo('falta el modo de fondo location'); writeFileSync(PL, p3); }
   const SW = 'ios/App/App/PandaAudio.swift', SB = 'ios/App/App/Base.lproj/Main.storyboard';
   writeFileSync(SW, `import Foundation
 import AVFoundation
@@ -226,14 +233,20 @@ p.save`);
       NSHealthUpdateUsageDescription: 'PandarIA Fit saves your workouts, weight, meals and the water you drink to Health, only if you turn it on.',
       NSCameraUsageDescription: 'The camera is used to scan food barcodes and for progress photos. The scanner image does not leave your iPhone.',
       NSPhotoLibraryUsageDescription: 'To choose progress photos from your library. They are kept only inside the app.',
-      NSPhotoLibraryAddUsageDescription: 'To save your workout cards to your photo library when you ask.'
+      NSPhotoLibraryAddUsageDescription: 'To save your workout cards to your photo library when you ask.',
+      NSLocationWhenInUseUsageDescription: 'PandarIA Fit uses your location only during an outing you start, also with the screen locked, to measure distance, pace and route. It stays on your iPhone.',
+      NSMotionUsageDescription: 'PandarIA Fit uses the barometer during an outing to measure how much you climb and descend. It stays on your iPhone.',
+      Salida: 'With your precise location, PandarIA Fit can measure the distance and pace of this outing.'
     },
     'pt-BR': {
       NSHealthShareUsageDescription: 'O PandarIA Fit lê seus passos, peso, frequência cardíaca, sono, variabilidade da frequência cardíaca e treinos para ajustar sua recuperação e seus objetivos e completar seu histórico. Os dados ficam no seu iPhone.',
       NSHealthUpdateUsageDescription: 'O PandarIA Fit salva no Saúde seus treinos, seu peso, suas refeições e a água que você bebe, só se você ativar.',
       NSCameraUsageDescription: 'A câmera é usada para escanear o código de barras dos alimentos e para as fotos de progresso. A imagem do leitor não sai do seu iPhone.',
       NSPhotoLibraryUsageDescription: 'Para escolher fotos de progresso da sua galeria. Elas ficam salvas só dentro do app.',
-      NSPhotoLibraryAddUsageDescription: 'Para salvar na sua galeria os cartões dos seus treinos quando você pedir.'
+      NSPhotoLibraryAddUsageDescription: 'Para salvar na sua galeria os cartões dos seus treinos quando você pedir.',
+      NSLocationWhenInUseUsageDescription: 'O PandarIA Fit usa sua localização só durante uma saída que você começa, também com a tela bloqueada, para medir a distância, o ritmo e a rota. Ela fica no seu iPhone.',
+      NSMotionUsageDescription: 'O PandarIA Fit usa o barômetro durante uma saída para medir quanto você sobe e desce. Fica no seu iPhone.',
+      Salida: 'Com sua localização precisa, o PandarIA Fit consegue medir a distância e o ritmo desta saída.'
     },
     es: claves
   };

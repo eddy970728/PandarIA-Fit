@@ -24,6 +24,7 @@
       "@capgo/capacitor-social-login",
       "@capgo/native-purchases",
       "pandaria-glass",
+      "pandaria-gps",
       "pandaria-scan",
       "pandaria-watch",
       "pandaria-widgets"

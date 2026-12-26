@@ -290,7 +290,7 @@ jobs:
         run: |
           set +e; mkdir -p out
           ( npm install && node scripts/parche-compras.mjs && node scripts/parche-health.mjs \
-            && sed -i 's#</body>#<script src="native.js"></script><script src="premium.js"></script></body>#' www/index.html \
+            && sed -i 's#</body>#<script src="native.js"></script><script src="premium.js"></script><script src="gps.js"></script><script src="salidas.js"></script></body>#' www/index.html \
             && npx cap add android && npx @capacitor/assets generate --android --iconBackgroundColor '#12151a' --iconBackgroundColorDark '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a' \
             && npx cap sync android && node scripts/android-extra.mjs \
             && cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q ) > out/emu-compilar.log 2>&1
@@ -337,7 +337,7 @@ jobs:
           set +e; mkdir -p out
           node -e "const fs=require('fs'),p=JSON.parse(fs.readFileSync('package.json'));delete p.dependencies['@capacitor-mlkit/barcode-scanning'];fs.writeFileSync('package.json',JSON.stringify(p,null,1))"
           ( npm install \
-            && node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"premium.js\"></script></body>');fs.writeFileSync('www/index.html',h)" \
+            && node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"premium.js\"></script><script src=\"gps.js\"></script><script src=\"salidas.js\"></script></body>');fs.writeFileSync('www/index.html',h)" \
             && node scripts/version-play.mjs www/index.html && node scripts/version-ios.mjs \
             && { npx cap add ios --packagemanager CocoaPods || true; } \
             && npx @capacitor/assets generate --ios --iconBackgroundColor '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a' \

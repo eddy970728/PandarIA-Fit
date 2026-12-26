@@ -9875,7 +9875,7 @@ function intPedirGuardar(session, cdo){
   openModal(`<div class="sheet" id="intPendM"><div class="grab"></div><h3>${cdo?tx('¡Cardio completado!','Cardio done!',{pt:'Cardio concluído!'}):tx('¡Intervalos completados!','Intervals complete!',{pt:'Intervalos concluídos!'})}</h3>
     <div class="card int-wrap"><div class="b" style="text-align:center">¿Cómo te fue hoy?</div><div class="int-val" id="intv">${iv}/10 · ${INT_LBL[iv]}</div>
     <input type="range" min="1" max="10" step="1" value="${iv}" data-in="intInt"></div>
-    ${cdo?cardioDatosHtml(session):''}
+    ${session.gps?(window.PF_salida?PF_salida.ver(session):''):cdo?cardioDatosHtml(session):''}
     <button class="btn pri big" data-a="cbm" data-v="${cb(()=>saveIntSession(session))}">Guardar en el historial</button>
     <button class="btn ghost wide" style="margin-top:6px;color:var(--bad)" data-a="cbm" data-v="${cb(()=>{ delete S.intPend; save(true); closeLayer(); toast(tx('No se guardó','Not saved',{pt:'Não foi salvo'})); })}">${tx('Descartar','Discard',{pt:'Descartar'})}</button></div>`,{locked:true});
   IN.intInt=el=>{ session.intensity=+el.value; $('#intv').textContent=`${el.value}/10 · ${INT_LBL[+el.value]}`; };
@@ -9955,7 +9955,8 @@ SCREENS.cardio = p => {
   const chip=a=>`<button class="chip ${c.act===a.id?'on':''}" data-a="cardioAct" data-v="${a.id}" aria-pressed="${c.act===a.id}">${esc(cardioActN(a.id))}</button>`;
   let b=`<div class="sec">${tx('Actividad','Activity')}</div><div class="chips">${libre.map(chip).join('')}</div>`;
   if (maq.length) b+=`<div class="xs mut" style="margin:12px 2px 6px">${tx('Máquinas de tu equipamiento','Machines in your equipment')}</div><div class="chips">${maq.map(chip).join('')}</div>`;
-  b+=`<div class="sec">${tx('Tiempo','Time')}</div><div class="card"><div class="chips" style="margin-bottom:10px">${quick.map(m=>`<button class="chip ${c.min===m?'on':''}" data-a="cardioMin" data-v="${m}" aria-pressed="${c.min===m}">${m} min</button>`).join('')}</div>
+  const conGps=!!(window.PF_salida&&PF_salida.usar(c.act)); if (window.PF_salida) b+=PF_salida.opcion(c);   // 2.0 · ronda 3: salidas con GPS
+  if (!conGps) b+=`<div class="sec">${tx('Tiempo','Time')}</div><div class="card"><div class="chips" style="margin-bottom:10px">${quick.map(m=>`<button class="chip ${c.min===m?'on':''}" data-a="cardioMin" data-v="${m}" aria-pressed="${c.min===m}">${m} min</button>`).join('')}</div>
     <div class="row" style="flex-wrap:wrap;row-gap:8px"><span class="grow">${tx('Minutos','Minutes')}</span><span class="row" style="gap:12px;flex:0 0 auto"><button class="stb" style="flex:0 0 44px" data-a="cardioNum" data-v="-5" aria-label="${tx('Quitar 5 minutos','Remove 5 minutes')}">−</button><b style="min-width:70px;text-align:center;white-space:nowrap">${c.min} min</b><button class="stb" style="flex:0 0 44px" data-a="cardioNum" data-v="5" aria-label="${tx('Añadir 5 minutos','Add 5 minutes')}">+</button></span></div></div>`;
   b+=`<div class="sec">${tx('Intensidad','Intensity')}</div><div class="card" style="padding:4px 14px">${Object.entries(CARDIO_INT).map(([k,v],i)=>`<button class="row wide" style="padding:12px 0;min-height:48px;text-align:left;background:none;color:inherit;${i?'border-top:1px solid var(--line)':''}" data-a="cardioInt" data-v="${k}" aria-pressed="${c.int===k}"><span style="color:${c.int===k?'var(--act)':'var(--mut)'}">${c.int===k?I('check',18):'<span style="display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor"></span>'}</span><span class="grow"><b>${tx(v.n,v.en)}</b><br><span class="sm mut">${tx(v.d,v.den)}</span></span></button>`).join('')}</div>`;
   b+=climaAvisoHtml(c.act); // 2.0 (ronda 2): seguridad al aire libre (gratis) y la mejor hora (Premium)
@@ -9963,7 +9964,7 @@ SCREENS.cardio = p => {
   if (pierna && premOK()){ const mejor=['bici_estatica','bici_reclinada','eliptica','arc_trainer','ergometro_brazos'].filter(id=>acts.some(a=>a.id===id)).map(cardioActN);
     b+=`<div class="banner"><span class="ic">${I('alert',18)}</span><div class="grow sm" style="line-height:1.45"><b>${tx(`Hoy toca pierna (${esc(rh.name)})`,`Leg day today (${esc(trS(rh.name))})`,{pt:`Hoje é dia de perna (${esc(trS(rh.name))})`})}</b><br>${(([a,b])=>tx(`Haz ${a} a ${b} minutos suaves ahora como calentamiento y el cardio largo al final.`,`Do ${a} to ${b} easy minutes now as a warm-up and the long cardio at the end.`,{pt:`Faça ${a} a ${b} minutos leves agora como aquecimento e o cardio longo no final.`}))(kb('cardio.pierna').suave)}${mejor.length?' '+tx(`Cansan menos las piernas: ${mejor.join(', ')}.`,`Easier on the legs: ${mejor.join(', ')}.`,{pt:`Cansam menos as pernas: ${mejor.join(', ')}.`}):''}${kbLink('cardio.pierna',tx('Por qué','Why',{pt:'Por quê'}))}<div style="margin-top:8px"><button class="btn sm pri" data-a="cardioLuego" data-v="${rh.id}">${tx('Primero la rutina, el cardio al final','Routine first, cardio at the end',{pt:'Primeiro a rotina, o cardio no final'})}</button></div></div></div>`; }
   const pg=cardioProgresion(c.act); if (pg && premOK()) b+=`<div class="banner blue"><span class="ic">${I('up',20)}</span><div class="grow sm" style="line-height:1.45">${pg.subir?tx(`Tus dos últimos cardios de esta actividad fueron de ${pg.min} min: prueba ${pg.min+kb('cardio.progresion').sube}.`,`Your last two cardio sessions of this activity were ${pg.min} min: try ${pg.min+kb('cardio.progresion').sube}.`,{pt:`Seus dois últimos cardios desta atividade foram de ${pg.min} min: experimente ${pg.min+kb('cardio.progresion').sube}.`}):tx(`Ya llegas a ${pg.min} min: el siguiente paso es subir la intensidad.`,`You already reach ${pg.min} min: the next step is raising the intensity.`,{pt:`Você já chega a ${pg.min} min: o próximo passo é subir a intensidade.`})}${kbLink('cardio.progresion',tx('Por qué','Why',{pt:'Por quê'}))}</div></div>`;
-  const ses={start:0,end:c.min*60000,intensity:CARDIO_INT[c.int].v}, kc=gastoSesion(ses);
+  const ses={start:0,end:c.min*60000,intensity:CARDIO_INT[c.int].v}, kc=conGps?0:gastoSesion(ses);
   b+=`<div class="xs mut" style="margin:10px 4px 0;line-height:1.45">${tx('Hacer cardio y pesas el mismo día no te quita músculo.','Doing cardio and weights on the same day does not cost you muscle.',{pt:'Fazer cardio e musculação no mesmo dia não tira seu músculo.'})}${kbLink('cardio.compatible',tx('Por qué','Why',{pt:'Por quê'}))}</div>`;
   b+=`<div class="banner blue"><span class="ic">${I('heart',20)}</span><div class="grow sm">${kc?tx(`Unas <b>${kc} kcal</b> estimadas. `,`About <b>${kc} kcal</b> estimated. `,{pt:`Umas <b>${kc} kcal</b> estimadas. `}):''}${tx('Cuenta para tu racha y tus minutos activos. No sustituye la rutina de tu plan: si hoy te toca, sigue pendiente.','It counts for your streak and active minutes. It does not replace your plan routine: if one is due today, it stays pending.')}</div></div>`;
   return lhdr(tx('Cardio ahora','Cardio now'))+`<div class="lbody">${b}</div><div class="lfoot"><button class="btn pri big" data-a="cardioStart">${I('play',20)} ${tx('Empezar','Start')}</button></div>`;
@@ -9979,7 +9980,8 @@ A.cardioMin=v=>{ pkP().cfg.min=+v; refreshTop(); };
 A.cardioNum=v=>{ const c=pkP().cfg; c.min=Math.max(5,Math.min(240,c.min+(+v))); refreshTop(); };
 A.cardioInt=v=>{ if (CARDIO_INT[v]) pkP().cfg.int=v; refreshTop(); };
 A.cardioStart=()=>{
-  const c=Object.assign({fmt:'cardio'},clone(pkP().cfg)); S.cardioCfg={act:c.act,min:c.min,int:c.int}; save();
+  if (window.PF_salida&&PF_salida.usar(pkP().cfg.act)) return PF_salida.empezar(clone(pkP().cfg));   // 2.0 · ronda 3
+  const c=Object.assign({fmt:'cardio'},clone(pkP().cfg)); S.cardioCfg=Object.assign({},S.cardioCfg&&S.cardioCfg.gps?{gps:true}:{},{act:c.act,min:c.min,int:c.int}); save();
   const ex=cardioAct(c.act).ex||null;
   INT={cfg:c, ph:[{type:'prep',dur:5,label:'Prepárate'},{type:'work',dur:c.min*60,ex}], i:0, t0:Date.now(), paused:null, rounds:0, start:Date.now(), done:[], lastSec:null};
   S.intActivo=INT; save(true);
@@ -10176,7 +10178,7 @@ SCREENS.session = p => {
   const s=S.sessions.find(x=>x.id===p.id); if(!s) return lhdr('Entreno')+'<div class="empty">No encontrado</div>';
   let b=`<div style="font-size:22px;font-weight:800">${esc(s.routineName)}</div><div class="mut sm" style="margin:4px 0 14px">${fmtDateL(s.start||s.end)}${Number.isFinite(+new Date(s.start))?' · '+new Date(s.start).toTimeString().slice(0,5):''}</div>
   <div class="stats"><div class="stat"><div class="v">${fmtDur(s.end-s.start)}</div><div class="l">Duración</div></div>${(s.vol||0)>0?`<div class="stat"><div class="v">${fmtNum(toUnit(s.vol))}</div><div class="l">${tx('Volumen','Volume',{pt:'Volume'})} (${S.settings.unit})</div></div>`:`<div class="stat"><div class="v">${(s.items||[]).reduce((a,i)=>a+((i.sets||[]).filter(x=>x&&x.t!=='c').length),0)}</div><div class="l">${tx('Series','Sets',{pt:'Séries'})}</div></div>`}${s.intensity!=null&&INT_LBL[s.intensity]!=null?`<div class="stat"><div class="v">${s.intensity}/10</div><div class="l">${INT_LBL[s.intensity]}</div></div>`:''}</div>`; /* auditoría 2: entrenos sin intensidad (del reloj, de Salud o de copias viejas) no muestran «undefined/10» */
-  b+=cardioDatosVer(s)+relojHtml(s);
+  b+=(s.gps&&window.PF_salida?PF_salida.ver(s):'')+cardioDatosVer(s)+relojHtml(s);
   s.items.forEach(it=>{ const ex=getEx(it.exId);
     b+=`<div class="card"><div class="row" data-a="openEx" data-v="${ex.id}">${exIcon(ex)}<div class="grow b">${esc(ex.n)}</div>${I('right',18)}</div>${it.note?`<div class="note sm mut" style="margin-top:8px">${tx('Nota: ','Note: ',{pt:'Nota: '})}${esc(it.note)}</div>`:''}
     <div style="margin-top:8px">${it.sets.map((x,i)=>`<div class="kv"><span class="mut">${x.t==='c'?'Calent.':x.t==='f'?'Al fallo':x.t==='d'?'Drop set':tx('Serie','Set',{pt:'Série'})+' '+it.sets.slice(0,i+1).filter(y=>y&&y.t!=='c').length}${x.rd?` <span class="xs">· ${tx('descanso','rest',{pt:'descanso'})} ${fmtTime(x.rd)}</span>`:''}</span><b>${serieTxt(ex.mode,x)}${x.pr?' <span style="color:var(--goldt)">★</span>':''}</b></div>`).join('')}</div></div>`; });
@@ -17707,7 +17709,7 @@ const fileInfo = f => { const a=(f&&f.appProperties)||{}; return {id:f.id, at:+a
 /* ---------- Copia: guardar ---------- */
 let CLOUD_BUSY=false;
 function cloudEnvelope(){
-  const data=JSON.parse(datosCompletosJSON()); delete data.settings.cloud;
+  const data=JSON.parse(datosCompletosJSON()); delete data.settings.cloud; if (window.PF_salida) PF_salida.sinRuta(data);   // la ruta del GPS, solo si la persona lo pide
   const env={app:'PandarIA Fit', fmt:1, ver:APP_VERSION, dataVer:DATA_VER, at:Date.now(), dev:cloudDev(), modelo:(window.PF_MODELO||''), resumen:cloudResumen(), data};
   if (typeof window.pfAccountLicense==='function'){ const l=window.pfAccountLicense(); if (l) env.prem=l; }
   return env; }
@@ -17830,7 +17832,7 @@ async function cloudFetchEnvelope(id){
   if (!env || env.app!=='PandarIA Fit' || !env.data || !Array.isArray(env.data.routines) || !Array.isArray(env.data.sessions)) throw new Error('formato');
   return env; }
 function cloudApply(env, fileId){
-  const cur=S.settings.cloud, d=env.data; migrateData(d, null); try{ sanearDatos(d); }catch(e){}
+  const cur=S.settings.cloud, d=env.data; if (window.PF_salida) PF_salida.conserva(S,d); migrateData(d, null); try{ sanearDatos(d); }catch(e){}
   S=Object.assign(DEF(), d); S.settings=Object.assign(DEF().settings, d.settings||{});
   S.settings.cloud=Object.assign({}, cur, {at:env.at, fileId, pending:false, err:null, conflict:null});
   S.settings.onboarded=true; S.settings.cloudIntro=true; iaTrasRestaurar();
@@ -17898,6 +17900,7 @@ function cloudCardHtml(){
     <div class="sm" style="margin-top:10px;line-height:1.45">${estado}</div>
     ${c.conflict?`<button class="btn pri wide" style="margin-top:10px" data-a="cloudConflict">${tx('Elegir qué datos usar','Choose which data to keep')}</button>`:''}
     ${c.reauth&&!c.conflict?`<button class="btn pri wide" style="margin-top:10px" data-a="cloudSignIn">${I('user',18)} ${tx('Volver a iniciar sesión','Sign in again')}</button>`:''}
+    ${window.PF_salida?`<button class="row" style="width:100%;gap:12px;text-align:left;margin-top:12px" data-a="salCopia" role="switch" aria-checked="${!!S.settings.rutaCopia}"><span class="grow"><span class="sm b">${tx('Incluir la ruta de mis salidas','Include my outing routes',{pt:'Incluir a rota das minhas saídas'})}</span><br><span class="xs mut">${tx('Apagado, la copia lleva distancia y tiempos, pero no por dónde fuiste.','When off, the backup has distance and times, but not where you went.',{pt:'Desligado, a cópia leva distância e tempos, mas não por onde você foi.'})}</span></span><span class="toggle ${S.settings.rutaCopia?'on':''}"></span></button>`:''}
     <div class="row" style="gap:8px;margin-top:10px"><button class="btn grow sm" data-a="cloudSave">${I('upload',16)} ${tx('Guardar ahora','Save now')}</button><button class="btn grow sm" data-a="cloudRestore">${I('download',16)} ${tx('Recuperar','Restore')}</button></div>
     <div class="row" style="gap:8px;margin-top:8px"><button class="btn grow sm ghost" data-a="cloudSignOut">${tx('Cerrar sesión','Sign out')}</button><button class="btn grow sm ghost" style="color:var(--bad)" data-a="cloudDelete">${tx('Borrar mi copia','Delete my backup')}</button></div>${nhHtml(c)}
     <div class="xs mut" style="margin-top:8px;line-height:1.4">${tx('Se guarda sola al terminar cada entreno y una vez al día, si hay internet.','It saves itself after each workout and once a day, when online.')}</div></div>`;

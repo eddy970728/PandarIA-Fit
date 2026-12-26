@@ -35,7 +35,7 @@ jobs:
 
       - name: Crear proyecto iOS y añadir el reloj
         run: |
-          node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"premium.js\"></script></body>');fs.writeFileSync('www/index.html',h);"
+          node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"premium.js\"></script><script src=\"gps.js\"></script><script src=\"salidas.js\"></script></body>');fs.writeFileSync('www/index.html',h);"
           node scripts/version-play.mjs www/index.html
           node scripts/version-ios.mjs
           npx cap add ios --packagemanager CocoaPods || echo "pod install se repite tras ajustar el Podfile"

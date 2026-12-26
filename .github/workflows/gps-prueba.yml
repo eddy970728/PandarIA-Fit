@@ -1,0 +1,72 @@
+name: Ronda 3 · probar el GPS en un Android y un iPhone simulados
+# No firma ni sube nada. Se lanza cambiando tests/lanzar/gps.json en la rama gps.
+on:
+  push:
+    branches: [gps]
+    paths: ['tests/lanzar/gps.json']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { api: [30, 34, 36] } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { distribution: temurin, java-version: 21 }
+      - name: Compilar la APK de depuración
+        run: |
+          set -e; npm install && node scripts/parche-compras.mjs && node scripts/parche-health.mjs
+          sed -i 's#</body>#<script src="native.js"></script><script src="premium.js"></script><script src="gps.js"></script><script src="salidas.js"></script></body>#' www/index.html
+          npx cap add android && npx @capacitor/assets generate --android --iconBackgroundColor '#12151a' --iconBackgroundColorDark '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a' >/dev/null
+          npx cap sync android && node scripts/android-extra.mjs
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: npm install --no-save --ignore-scripts playwright@1.49.1
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2 (fijada: nadie puede cambiarla por detrás)
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 1500 node tests/gps/emulador.mjs out/gps
+      - if: always()
+        run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1; for f in out/gps/*.png; do [ -f "$f" ] || continue; convert "$f" -resize 360x "$f.jpg" || continue; base64 -w 30000 "$f.jpg" | awk -v n=$(basename "$f").jpg '{print "@@IMG " n " " NR " " $0}'; done
+  iphone:
+    runs-on: xcode-27
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - run: npm install
+      - name: Proyecto y compilación para el simulador
+        run: |
+          set -o pipefail
+          X=$(ls -d /Applications/Xcode_27*.app /Applications/Xcode.app 2>/dev/null | head -1); sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
+          cp tests/gps/iphone.js www/gps-iphone.js
+          node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"glass.js\"></script><script src=\"premium.js\"></script><script src=\"gps.js\"></script><script src=\"salidas.js\"></script><script src=\"gps-iphone.js\"></script></body>');fs.writeFileSync('www/index.html',h)"
+          npx cap add ios --packagemanager CocoaPods || true
+          node scripts/ios-extra.mjs && npx cap sync ios
+          plutil -extract UIBackgroundModes json -o - ios/App/App/Info.plist; echo; plutil -extract NSLocationTemporaryUsageDescriptionDictionary json -o - ios/App/App/Info.plist; echo
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: .*PFGps|BUILD (SUCCEEDED|FAILED)" | head -60
+      - name: Salida simulada, en segundo plano y con la app cerrada
+        run: |
+          U=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])"); xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null
+          APP=$(ls -d build/Build/Products/Debug-iphonesimulator/App.app); ID=$(plutil -extract CFBundleIdentifier raw "$APP/Info.plist"); xcrun simctl install $U "$APP"; xcrun simctl privacy $U grant location $ID || true
+          xcrun simctl location $U start --speed=3 --interval=1 -34.9,-56.18 -34.88,-56.18
+          (xcrun simctl launch --console-pty $U $ID > c1.log 2>&1 &) ; sleep 75; xcrun simctl io $U screenshot g1.png; xcrun simctl launch $U com.apple.mobilesafari; sleep 90; xcrun simctl launch $U $ID; sleep 20; xcrun simctl io $U screenshot g2.png
+          echo "--- primera parte"; grep -E "@@GPS|Terminating|crash" c1.log | cut -c1-420
+          xcrun simctl terminate $U $ID; sleep 30; (xcrun simctl launch --console-pty $U $ID > c2.log 2>&1 &) ; sleep 35; xcrun simctl io $U screenshot g3.png; echo "--- tras cerrarla"; grep "@@GPS" c2.log | cut -c1-420
+          for f in g1 g2 g3; do sips -Z 800 $f.png --out $f.s.png >/dev/null; base64 -i $f.s.png | tr -d '\n' | fold -w 30000 | awk -v n=$f.png '{print "@@IMG " n " " NR " " $0}'; done

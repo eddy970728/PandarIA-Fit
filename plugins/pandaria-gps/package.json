@@ -1,0 +1,9 @@
+{
+  "name": "pandaria-gps",
+  "version": "1.0.0",
+  "description": "PandarIA Fit: salidas con GPS en el iPhone, con la pantalla bloqueada y sin sacar nada del teléfono",
+  "license": "UNLICENSED",
+  "author": "LunaDoggyBru Studios",
+  "main": "index.js",
+  "capacitor": { "ios": { "src": "ios" } }
+}

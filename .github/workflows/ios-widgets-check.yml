@@ -28,7 +28,7 @@ jobs:
           sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
       - name: Crear proyecto iOS
         run: |
-          node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');if(!h.includes('<script src=\"premium.js\">')) h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"glass.js\"></script><script src=\"watch.js\"></script><script src=\"premium.js\"></script></body>');fs.writeFileSync('www/index.html',h);"
+          node -e "const fs=require('fs');let h=fs.readFileSync('www/index.html','utf8');if(!h.includes('<script src=\"premium.js\">')) h=h.replace('</body>','<script src=\"native.js\"></script><script src=\"glass.js\"></script><script src=\"watch.js\"></script><script src=\"premium.js\"></script><script src=\"gps.js\"></script><script src=\"salidas.js\"></script></body>');fs.writeFileSync('www/index.html',h);"
           npx cap add ios --packagemanager CocoaPods || echo "pod install se repite tras ajustar el Podfile"
           node scripts/ios-extra.mjs
           npx cap sync ios
