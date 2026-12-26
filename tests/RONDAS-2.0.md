@@ -586,3 +586,4 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Aparte, en la corrida local de Q016 salió 28 veces «grasa 63 g ≠ 52 g (peso de referencia 65)» (solo en esa corrida, no en el informe de la tanda). No lo analicé más: queda para la ronda de Nutrición › Hoy.
 - Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Historial.
+- Tanda lanzada: auditoria.yml 51947676055 (bloque 75, semilla 68, 730 días). No lanzar otra hasta que termine.
