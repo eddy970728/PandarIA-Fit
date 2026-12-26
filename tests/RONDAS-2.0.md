@@ -551,3 +551,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Prueba nueva `tests/widgets-zonas-25.mjs` (600 comprobaciones; 6 zonas × Android/iPhone × 10 fechas alrededor de los cambios de hora): hoy = fecha local y los 7 días de «luego» son fechas seguidas, distintas y empiezan mañana. SIN HALLAZGOS. Enganchada en `pruebas.mjs`.
 - Nota de entorno: el clon tenía un rebase a medias con commits viejos de main; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Mi PandarIA y misiones.
+
+## Ronda 75 · 26 dic 2026 · Mi PandarIA y misiones
+- Cola de GitHub: la tanda de auditoria.yml 51860050979 (bloque 69, semilla 66, 1.095 días) sigue en curso (solo faltan 2 grupos de simulacion300 y el informe); no se lanza otra ni se revisa informe. Los «Compilar APK y AAB» y «TestFlight» (uno fallido 03:18, otro verde 03:34) los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (Android e iPhone con reloj): mipandaria-20, mipandaria-calculo-24, mipandaria-datos-23, mipandaria-memo-24, mipandaria-misiones-24, misiones-iguales-24 (solo iPhone: sin reloj en Android da error de arranque, ya sabido), consultas-perfil-24, perfil-fuerza. SIN HALLAZGOS.
+- Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
+- Siguiente ronda: Rutinas, editor y entreno en curso.
