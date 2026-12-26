@@ -72,7 +72,7 @@ jobs:
 
       # 23 dic: la batería tarda 46 min en la Mac. Si ese mismo código ya la pasó entera en la compilación de Android, no se repite.
       # Se comprueban dos cosas; si falla cualquiera, se pasan las pruebas como siempre:
-      #  1) hay una compilación de Android de ese commit que terminó bien (si la batería falla, esa compilación falla);
+      #  1) hay una compilación de Android de ese commit con el paso de la batería terminado bien;
       #  2) desde ese commit no cambió nada más que pruebas, documentos y flujos de GitHub.
       - name: ¿La batería ya pasó con este mismo código?
         id: probada
@@ -83,12 +83,14 @@ jobs:
         run: |
           echo "ya=no" >> $GITHUB_OUTPUT
           if ! printf '%s' "$SHA" | grep -qE '^[0-9a-f]{40}$'; then echo "Sin commit probado: se pasan las pruebas"; exit 0; fi
-          BIEN=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO/actions/workflows/android.yml/runs?head_sha=$SHA&status=success&per_page=5" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{console.log(JSON.parse(s).workflow_runs.filter(r=>r.head_sha===process.argv[1]&&r.conclusion==='success').length)}catch(e){console.log(0)}})" "$SHA" || echo 0)
-          if [ "${BIEN:-0}" -lt 1 ] 2>/dev/null; then echo "Ese commit no tiene una compilación de Android terminada bien: se pasan las pruebas"; exit 0; fi
+          # 26 dic: se mira el paso de la batería, no toda la compilación (puede fallar solo la subida a Play, que no toca la app)
+          RUNS=$(gh api "repos/$REPO/actions/workflows/android.yml/runs?head_sha=$SHA&status=completed&per_page=5" --jq '.workflow_runs[].id' || true)
+          BIEN=0; for r in $RUNS; do n=$(gh api "repos/$REPO/actions/runs/$r/jobs" --jq '[.jobs[]|select(.name=="apk")|.steps[]|select(.name|startswith("Pruebas automaticas"))|select(.conclusion=="success")]|length' || echo 0); [ "${n:-0}" -ge 1 ] && BIEN=1; done
+          if [ "${BIEN:-0}" -lt 1 ] 2>/dev/null; then echo "Ese commit no tiene la batería de Android terminada bien: se pasan las pruebas"; exit 0; fi
           git fetch -q --depth 1 origin "$SHA" || { echo "No se pudo traer ese commit: se pasan las pruebas"; exit 0; }
-          if git diff --quiet "$SHA" HEAD -- . ':(exclude)tests' ':(exclude)docs' ':(exclude).github' ':(exclude)*.md' ':(exclude)notas-tienda'; then
+          if git diff --quiet "$SHA" HEAD -- . ':(exclude)tests' ':(exclude)docs' ':(exclude).github' ':(exclude)*.md' ':(exclude)notas-tienda' ':(exclude)scripts/subir-play.mjs'; then
             echo "Mismo código que $SHA, con la batería completa bien: no se repite"; echo "ya=si" >> $GITHUB_OUTPUT
-          else echo "La app cambió desde ese commit: se pasan las pruebas"; git diff --stat "$SHA" HEAD -- . ':(exclude)tests' ':(exclude)docs' ':(exclude).github' ':(exclude)*.md' ':(exclude)notas-tienda' | tail -5; fi
+          else echo "La app cambió desde ese commit: se pasan las pruebas"; git diff --stat "$SHA" HEAD -- . ':(exclude)tests' ':(exclude)docs' ':(exclude).github' ':(exclude)*.md' ':(exclude)notas-tienda' ':(exclude)scripts/subir-play.mjs' | tail -5; fi
 
       - name: Pruebas automaticas (si fallan, no se sube)
         if: steps.probada.outputs.ya != 'si'
