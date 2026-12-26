@@ -609,3 +609,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Nota de entorno: clon atascado en un rebase y sin node_modules; lo alineé con origin/v2.0 y reinstalé jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: vuelta a empezar, Mi PandarIA y misiones.
 - Tanda lanzada: auditoria.yml (bloque 78, semilla 69, 1095 días). No lanzar otra hasta que termine.
+
+## Ronda 83 · 26 dic 2026 · Mi PandarIA y misiones
+- Cola de GitHub: la tanda de auditoria.yml 51989871558 (bloque 78, semilla 69, 1095 días) sigue en cola (más de 1 h 40 min sin arrancar); no se lanza otra ni hay informe que revisar. El «Compilar APK y AAB» 51992372070 lo lanzó la sesión principal: no se toca. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (navegador, Android e iPhone con Glass y reloj): mipandaria-20, mipandaria-calculo-24, mipandaria-datos-23, mipandaria-memo-24, mipandaria-misiones-24, misiones-iguales-24 (814/769), logros-26 (56), consultas-perfil-24, perfil-fuerza. SIN HALLAZGOS REALES.
+- Falso positivo arreglado en `misiones-iguales-24.mjs`: en Android no hay reloj de Apple y la prueba llamaba a `PF_watchDebug`, que no existe; ahora compara con el reloj solo si existe. Pasa en navegador, Android e iPhone (con y sin reloj/Glass).
+- Nota de entorno: clon otra vez atascado en un rebase (detached HEAD); lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
+- Siguiente ronda: Rutinas, editor y entreno en curso.
