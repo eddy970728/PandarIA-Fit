@@ -29,6 +29,7 @@ struct Rutina: Identifiable, Codable, Equatable {
     var minutos: Int
     var ultima: String         // «Hace 3 días», «Nunca»
     var ejercicios: [Ejercicio]
+    var desc: String? = nil    // 2.0 (Eddy, 26 dic) · «Semana de descarga» si hoy toca más liviano
 }
 
 struct Resumen: Codable, Equatable {

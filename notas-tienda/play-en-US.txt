@@ -1,4 +1,6 @@
-• Tips in Home and Nutrition no longer mention fasting to people it isn’t recommended for: under 18s, pregnancy or low weight.
-• If a set was left without a weight, next time PandarIA suggests the one from the closest set that day.
-• In habits mode, “Your starting point” no longer shows calories.
-Season 0 of Mi PandarIA ends on 31 January: log everything until then, as it counts for what’s coming. Version 2.0 is coming soon, with a few surprises.
+• After a deload week you go back to your weights and keep going up.
+• What you improve that week counts.
+• Safer: alerts for chest pain, healthy weight goals, and plans that take better care of an injury or pregnancy.
+• Forms no longer lose what you type.
+• Numbers fixed when you delete a workout, change your weight or undo a drink.
+2.0 is coming very soon, with a few surprises.

@@ -1,7 +1,7 @@
-O que testar na 1.15.4
-1. Instale a 1.15.4 por cima da versão que você tem. Confira se seus treinos, rotinas, diário, água, jejuns, medidas e fotos continuam lá.
-2. Com Premium e vários dias de jejum 16:8, coloque a idade de 16 anos no Perfil: Início e Nutrição não mostram mais nenhuma dica que fale em jejum.
-3. Coloque sua idade de volta: as dicas voltam e seus pontos não mudam.
-4. Deixe uma série sem peso anotado e outra com peso. Na próxima vez, as duas sugerem um peso parecido.
-5. Em Nutrição, ative o modo hábitos e abra «Seu ponto de partida»: não aparece nenhum número de calorias nem de proteína.
-Se algo falhar, faça uma captura e envie com «Fale com o criador».
+O que testar na 1.15.5
+1. Instale a 1.15.5 por cima da versão que você tem. Confira se seus treinos, rotinas, diário, água, jejuns, medidas e fotos continuam lá.
+2. Se estiver numa semana de deload, comece um treino: o relógio avisa, com menos peso e uma série a menos.
+3. Quando essa semana terminar, os pesos e as séries voltam a ser os de antes.
+4. No guia, escreva «dor no peito»: aparece um aviso para parar e pedir ajuda.
+5. Crie uma meta de peso muito baixa: ela não é salva e você vê o motivo.
+Se algo falhar, faça uma captura e envie em «Fale com o criador».

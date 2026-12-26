@@ -122,7 +122,10 @@ for (const [plat, lang] of [['android', 'es'], ['android', 'en'], ['android', 'p
   // 1.15.2: la primera tarjeta es la 1.15.2 (datos más protegidos y 7 días gratis, en los dos sistemas) y la 1.15.1 pasa a segunda
   // 1.15.3: la primera tarjeta es la 1.15.3 (ayuno solo para quien puede) y la 1.15.2 pasa a segunda
   // 1.15.4: la primera tarjeta es la 1.15.4 (consejos de ayuno) y la 1.15.3 pasa a segunda
-  const cardsX = [...w.document.querySelectorAll('#layers .layer:last-child .card')], k154 = cardsX[0] ? cardsX[0].textContent : '';
+  // 1.15.5: la primera tarjeta es la 1.15.5 (semana de descarga y seguridad) y la 1.15.4 pasa a segunda
+  const cardsW = [...w.document.querySelectorAll('#layers .layer:last-child .card')], k155 = cardsW[0] ? cardsW[0].textContent : '';
+  t(/v1\.15\.5/.test(k155) && {es: /Vuelves más fuerte de la semana de descarga/, en: /Come back stronger from your deload week/, pt: /Volte mais forte da semana de deload/}[lang].test(k155) && {es: /dolor de pecho/, en: /chest pain/, pt: /dor no peito/}[lang].test(k155) && (plat === 'ios' ? /Apple Watch/.test(k155) : !/Apple Watch/.test(k155)), `${plat} ${lang}: la 1.15.5 va primero y traducida`);
+  const cardsX = cardsW.slice(1), k154 = cardsX[0] ? cardsX[0].textContent : '';
   t(/v1\.15\.4/.test(k154) && {es: /Consejos de ayuno más seguros/, en: /Safer fasting tips/, pt: /Dicas de jejum mais seguras/}[lang].test(k154) && {es: /sin peso anotado/, en: /left without a weight/, pt: /sem peso anotado/}[lang].test(k154) && {es: /modo hábitos/, en: /habits mode/, pt: /modo hábitos/}[lang].test(k154), `${plat} ${lang}: la 1.15.4 va primero y traducida`);
   const cardsY = cardsX.slice(1), k153 = cardsY[0] ? cardsY[0].textContent : '';
   t(/v1\.15\.3/.test(k153) && {es: /Más cuidado con el ayuno y los pesos/, en: /More care with fasting and weights/, pt: /Mais cuidado com o jejum e os pesos/}[lang].test(k153) && {es: /te baja el peso en vez de subirlo/, en: /lowers the weight instead of raising it/, pt: /diminui o peso em vez de aumentar/}[lang].test(k153) && {es: /menores de 18 años/, en: /under 18s/, pt: /menores de 18 anos/}[lang].test(k153), `${plat} ${lang}: la 1.15.3 va primero y traducida`);

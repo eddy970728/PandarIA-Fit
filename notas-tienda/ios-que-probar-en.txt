@@ -1,7 +1,7 @@
-What to test in 1.15.4
-1. Install 1.15.4 over the version you have. Check that your workouts, routines, diary, water, fasts, measurements and photos are all still there.
-2. With Premium and several days of 16:8 fasting, set the age to 16 in Profile: Home and Nutrition no longer show any tip that mentions fasting.
-3. Set your age back: the tips return and your points do not change.
-4. Leave one set without a weight and another with a weight. Next time, both suggest a similar weight.
-5. In Nutrition, turn on habits mode and open “Your starting point”: no calorie or protein figure appears.
+What to test in 1.15.5
+1. Install 1.15.5 over the version you have. Check that your workouts, routines, diary, water, fasts, measurements and photos are all still there.
+2. If you are in a deload week, start a workout: the watch says so, with less weight and one set fewer.
+3. When that week ends, your weights and sets go back to what they were.
+4. In the guide, type “chest pain”: it tells you to stop and get help.
+5. Create a very low weight goal: it is not saved and it tells you why.
 If something fails, take a screenshot and send it with “Contact the creator”.
