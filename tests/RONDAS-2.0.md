@@ -544,3 +544,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Repasadas en verde (Android e iPhone con reloj, sobre ec4287a): ajustes-20, ajustes-azar-25, ajustes-idiomas-24, importar-ajustes-24, musica-24, nube-historial-24, nube-salud-25 (la copia de iCloud sin datos de Salud), reloj-idiomas. SIN HALLAZGOS.
 - Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo y enlazado (`node_modules` sin subir).
 - Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
+
+## Ronda 74 · 25 dic 2026 · Widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono
+- Cola de GitHub: la tanda de auditoria.yml 51860050979 (bloque 69, semilla 66, 1.095 días) sigue en cola; no se lanza otra ni se revisa informe. Los «widgets de iPhone» (51866754552 y 51863725047, verdes) los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (Android e iPhone con reloj): widgets-114, widgets-azar-24, widgets-datos-23, widgets-mascota-24, widgets-texto-25, nativo-20 (215), liquid-glass, reloj-fases, reloj-idiomas, reloj-iphone, reloj-ordenes-24, ayuno-reloj-24, iconos-datos-24, avisos-datos-24. (widgets-20 y avisos-20 sueltos fallan al arrancar sin PLAT/NATIVO: ya sabido, no es error.)
+- Prueba nueva `tests/widgets-zonas-25.mjs` (600 comprobaciones; 6 zonas × Android/iPhone × 10 fechas alrededor de los cambios de hora): hoy = fecha local y los 7 días de «luego» son fechas seguidas, distintas y empiezan mañana. SIN HALLAZGOS. Enganchada en `pruebas.mjs`.
+- Nota de entorno: el clon tenía un rebase a medias con commits viejos de main; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
+- Siguiente ronda: Mi PandarIA y misiones.
