@@ -517,11 +517,11 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
               // a medias con la clase todavía avanzando. Ahora espera lo que dura la clase entera (con margen para pausas y +15 s).
               const durClase = +a.ev(`GUI?GUI.pasos.slice(GUI.k).reduce((t,p)=>t+p.dur+p.rest,0):0`) || 0;
               const tope = Math.min(6000, Math.max(900, Math.ceil(durClase / 4 * 1.3) + 100));
-              let n = 0;
+              let n = 0, saltos = 0;
               while (n++ < tope && a.ev(`!!(S.active && LAYERS.some(l=>l.t==='guiado'))`)) {
                 const x = r();
                 if (x < 0.02) { a.tocar('guiPausa'); a.avanzar(15000); a.tocar('guiPausa'); }
-                else if (x < 0.05) a.tocar('guiSaltar');
+                else if (x < 0.05) { a.tocar('guiSaltar'); saltos++; }
                 else if (x < 0.07) a.tocar('guiAdj', '15');
                 else if (x < 0.6 && a.ev(`!!document.querySelector('[data-a=guiHecho]')`)) a.tocar('guiHecho');
                 a.avanzar(4000);
@@ -530,7 +530,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
                 kg:S.active?S.active.items.filter(it=>['yoga','estiramiento','movilidad','pilates'].includes(getEx(it.exId).pat)).flatMap(it=>it.sets.filter(s=>s.done&&+s.kg>0).map(s=>it.exId+':'+s.kg)):[],
                 desc:Object.fromEntries((S.active?[...new Set(S.active.items.map(i=>i.exId))]:[]).filter(id=>GUI_VOZ[id]).map(id=>[id,(window.__voz||[]).filter(v=>v.includes(guiDesc(id))).length]))})`));
               if (g.sigue) f.errores.add(`clase guiada que no termina sola (día ${dia}) · ${a.ev(`JSON.stringify(GUI?{k:GUI.k,n:GUI.pasos.length,fase:GUI.fase,pausa:!!GUI.paused,quedan:Math.round(guiLeft()),dur:GUI.dur}:{gui:null})+' capas:'+LAYERS.map(l=>l.t).join(',')+' modales:'+MODALS.length+' viaje:'+!!(S.active&&S.active.viaje)`)}`);
-              if (!g.hechas) f.datos.add(`clase guiada sin ninguna postura guardada (día ${dia}) · ${g.act ? 'entreno abierto' : 'ya sin entreno abierto (la clase terminó y se cerró)'} · ${g.ex.length} ejercicios · ${g.voz.length} frases de voz`); // 20 dic (ronda 3): con S.active nulo la cuenta sale 0 aunque se guardaran
+              if (!g.hechas && !(saltos && saltos >= g.ex.length)) f.datos.add(`clase guiada sin ninguna postura guardada (día ${dia}) · ${g.act ? 'entreno abierto' : 'ya sin entreno abierto (la clase terminó y se cerró)'} · ${g.ex.length} ejercicios · ${g.voz.length} frases de voz · ${saltos} saltos`); // 26 dic: si la persona saltó todas las posturas, no guardar ninguna es lo correcto. 20 dic (ronda 3): con S.active nulo la cuenta sale 0 aunque se guardaran
               if (g.kg.length) f.ciencia.add('kilos sugeridos en posturas de yoga/pilates: ' + g.kg.slice(0, 3).join(', '));
               const dos = Object.entries(g.desc).filter(([, n]) => n > 1).map(([id]) => id); if (dos.length) f.datos.add('la voz explicó dos veces la misma postura en una clase: ' + dos.join(', '));
               const nunca = Object.entries(g.desc).filter(([, n]) => n === 0).length; (f.lento.guiada = f.lento.guiada || []).push([dia, g.hechas, g.voz.length, nunca]);

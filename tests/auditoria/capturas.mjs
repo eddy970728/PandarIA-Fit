@@ -15,7 +15,7 @@ const PLAT = process.argv[3] || 'android';
 const VP0 = PLAT === 'ios' ? {width: 393, height: 852} : {width: 412, height: 915};
 const VP = process.env.VPW ? {width: +process.env.VPW, height: +process.env.VPH || 640} : ORI === 'horizontal' ? {width: VP0.height, height: VP0.width} : VP0;
 const nav = await chromium.launch({executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox']});
-const pag = await nav.newPage({viewport: VP, deviceScaleFactor: 2, isMobile: true, hasTouch: true});
+const pag = await nav.newPage({bypassCSP: true, viewport: VP, deviceScaleFactor: 2, isMobile: true, hasTouch: true});
 const errores = []; pag.on('pageerror', e => errores.push(String(e.stack || e.message).slice(0, 400)));
 await pag.addInitScript(p => { window.PF_REGION = 'UY'; if (p === 'ios') document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.add('native-ios'));
   // Auditoría: un Capacitor de mentira (cada plugin responde vacío) para poder cargar native.js, premium.js y watch.js,

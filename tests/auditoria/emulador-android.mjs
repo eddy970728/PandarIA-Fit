@@ -56,6 +56,9 @@ if (page) {
   // (se cierran de verdad, con su historial: vaciar LAYERS a mano dejaba entradas viejas y el «atrás» caía en una de ellas)
   await page.evaluate(() => { while (MODALS.length) closeModal(); closeAllLayers(); }); await page.waitForTimeout(700);
   await page.evaluate(() => { A.openProfile(); }); await page.waitForTimeout(800);
+  // la sugerencia de Premium puede salir justo aquí: «atrás» la cierra primero, y está bien (parecía un fallo intermitente, 24-26 dic)
+  const sug = () => page.evaluate(() => !!(document.getElementById('pfSug') && window.pfSug && pfSug.visible())).catch(() => false);
+  if (await sug()) { await sh('input keyevent 4'); await page.waitForTimeout(800); dato('atrás quitó antes la sugerencia de Premium'); if (await sug()) mal('el botón atrás no quitó la sugerencia de Premium'); }
   const nomCapas = () => page.evaluate(() => LAYERS.map(l => l.t).concat(MODALS.map((m, i) => 'ventana ' + ((document.querySelectorAll('#modals .modal h3')[i] || {}).textContent || ''))).join(' › ')).catch(() => '?'), antesN = await nomCapas();
   const capas = await page.evaluate(() => LAYERS.length + MODALS.length); await sh('input keyevent 4'); await page.waitForTimeout(1000);
   const capas2 = await page.evaluate(() => LAYERS.length + MODALS.length).catch(() => -1), foco = await sh('dumpsys window | grep -E "mCurrentFocus|mFocusedApp"'), delante = /com\.pandaria\.fit/.test(foco);
