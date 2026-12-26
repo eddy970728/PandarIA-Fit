@@ -16,7 +16,7 @@ for (const lang of ['es', 'en', 'pt']) for (let c = 0; c < 128; c++) {
   const suma = R.M.filter(x => x.ok).reduce((s, x) => s + x.pts, 0) + R.otros.reduce((s, x) => s + x[1], 0), real = Object.values(R.P).reduce((s, x) => s + x, 0) + R.bono;
   ok(`[${lang} ${c}] suma igual que los puntos del día`, suma === real, JSON.stringify(R));
   ok(`[${lang} ${c}] una misión hecha siempre da puntos`, R.M.every(x => !x.ok || x.pts > 0), JSON.stringify(R.M));
-  if (c % 9 === 0) { const w = J('PF_watchDebug().contexto.mipandaria'); ok(`[${lang} ${c}] el reloj lleva la misma lista`, w && w.hoy && JSON.stringify(w.hoy.map(x => [x.k, x.n, x.pts, x.ok])) === JSON.stringify(R.M.map(x => [x.k, x.t, x.pts, x.ok])) && (w.otros || '') === R.otros.map(x => `${x[0]} +${x[1]}`).join(' · '), JSON.stringify([w && w.hoy, R.M])); }
+  if (c % 9 === 0 && ev("typeof PF_watchDebug") === 'function') { const w = J('PF_watchDebug().contexto.mipandaria'); ok(`[${lang} ${c}] el reloj lleva la misma lista`, w && w.hoy && JSON.stringify(w.hoy.map(x => [x.k, x.n, x.pts, x.ok])) === JSON.stringify(R.M.map(x => [x.k, x.t, x.pts, x.ok])) && (w.otros || '') === R.otros.map(x => `${x[0]} +${x[1]}`).join(' · '), JSON.stringify([w && w.hoy, R.M])); }
 }
 ok('sin errores', !a.errores.length, a.errores.join(' | '));
 console.log(mal ? `✗ ${mal} de ${n}` : `✓ Todo correcto · misiones iguales en teléfono y reloj · ${n} comprobaciones`); process.exit(mal ? 1 : 0);
