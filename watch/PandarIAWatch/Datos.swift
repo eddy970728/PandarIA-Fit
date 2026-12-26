@@ -2,7 +2,7 @@ import Foundation
 
 // Lo que llega del iPhone (www/watch.js): datos del día y entreno en vivo
 struct DatosIPhone: Decodable {
-    struct R: Decodable { let id: String; let nombre: String; let minutos: Int; let ultima: String; let ejercicios: [E] }
+    struct R: Decodable { let id: String; let nombre: String; let minutos: Int; let ultima: String; let ejercicios: [E]; let desc: String? }
     struct E: Decodable { let id: String; let ex: String; let nombre: String; let series: [S]; let descanso: Int; let porTiempo: Bool; let lb: Bool? }
     struct S: Decodable { let kg: Double; let reps: Int }
     struct Res: Decodable {
@@ -183,6 +183,7 @@ struct VivoIPhone: Decodable {
     let descanso: D?
     let aviso: String?
     let fin: String?      // «guardado» o «descartado» al terminar
+    let desc: String?     // 2.0 · «Semana de descarga» (la sesión de hoy es de recuperación)
     let viaje: Bool?      // 1.14 · entreno en modo viaje: sin «Guardar y actualizar rutina»
     struct Sig: Decodable { let id: String; let i: Int }
     let sig: Sig?         // 1.14 · la serie que toca según el iPhone (sigue el orden aunque te saltaras un ejercicio)
@@ -259,6 +260,6 @@ extension DatosIPhone.R {
     var rutina: Rutina {
         Rutina(id: id, nombre: nombre, minutos: minutos, ultima: ultima, ejercicios: ejercicios.map {
             Ejercicio(id: $0.id, ex: $0.ex, nombre: $0.nombre, series: $0.series.map { Serie(kg: $0.kg, reps: $0.reps) }, descanso: $0.descanso, porTiempo: $0.porTiempo, lb: $0.lb)
-        })
+        }, desc: desc)
     }
 }

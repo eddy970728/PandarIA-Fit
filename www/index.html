@@ -2102,7 +2102,7 @@ function exHistory(exId, limit){
     if (!it) continue;
     const work=it.sets.filter(x=>x.done && x.t!=='c');
     if (!work.length) continue;
-    out.push({date:s.end||s.start, sets:work, all:it.sets, intensity:s.intensity||6, sid:s.id, chk:s.checkin||null, aj:(f=>f<1?f:0)((s.ajuste&&s.ajuste.f<1?s.ajuste.f:1)*(it.dolorAj>0&&it.dolorAj<1?it.dolorAj:1)), dol:!!it.dolorAj}); // 1.9.5.1: los días con la carga bajada por dolor tampoco son referencia
+    out.push({date:s.end||s.start, sets:work, all:it.sets, intensity:s.intensity||6, sid:s.id, chk:s.checkin||null, fase:faseDe(s,s.end||s.start), aj:(f=>f<1?f:0)((s.ajuste&&s.ajuste.f<1?s.ajuste.f:1)*(it.dolorAj>0&&it.dolorAj<1?it.dolorAj:1)), dol:!!it.dolorAj}); // 1.9.5.1: los días con la carga bajada por dolor tampoco son referencia
     if (limit && out.length>=limit) break;
   }
   return out;
@@ -2113,7 +2113,7 @@ function exHistory(exId, limit){
    repeticiones o menos, sin calentamiento ni días con dolor o ajuste), se quitan los valores imposibles y se usa la mediana de las 3 más recientes.
    Nunca pasa de lo mejor que hiciste en tus dos últimas sesiones, así la primera serie del ejercicio nuevo sigue siendo prudente. */
 function fuerzaPerfil(exId, ex){
-  ex=ex||getEx(exId); const H=exHistory(exId,6); if (!H.length) return null;
+  ex=ex||getEx(exId); const H0=exHistory(exId,8), H1=H0.filter(h=>h.fase!=='descarga'), H=(H1.length?H1:H0).slice(0,6); if (!H.length) return null;
   const ultimo=sessionScore(H[0],ex);
   const K=kb('fuerza.e1rm'), lim=Date.now()-180*DAY;
   const v=H.filter((h,i)=>i===0||(h.date||0)>=lim).filter(h=>!h.aj&&!h.dol).map(h=>{ const f=h.sets.filter(x=>x.t!=='c'&&+x.kg>0&&+x.reps>0&&+x.reps<=K.mejorReps);
@@ -2238,7 +2238,17 @@ function lastreKg(ex, reps){
   return Math.max(0, roundTo((tot-bw)*kb('peso.inicial').final, incFor(ex)));
 }
 /* ---------- Sugerencia en vivo para cada serie ---------- */
-function deloadActive(){ return premOK() && !!S.deload && S.deload.until>Date.now(); }
+// 2.0 (Eddy, 26 dic) · semana de recuperación de principio a fin. Cada entreno guarda en qué fase se hizo («fase»); con SIN_DESC se calcula lo que
+// toca fuera de la semana y sin el ajuste del día, que es lo que se escribe en la rutina: así la rutina nunca se queda con los pesos livianos.
+let SIN_DESC=0; const sinDesc=f=>{ SIN_DESC++; try{ return f(); } finally { SIN_DESC--; } };
+function deloadActive(){ return !SIN_DESC && premOK() && !!S.deload && S.deload.until>Date.now(); }
+// empieza la semana; con los bloques encendidos, el ciclo vuelve a empezar al terminarla (si no, podía venir otra semana liviana enseguida)
+function deloadPon(){ const now=Date.now(); S.deload={start:now,until:now+7*DAY}; S.lastDeload=now; if (S.settings.period!==false && (S.periodStart||S.firstSession)) S.periodStart=S.deload.until; }
+// ¿la sesión de hoy en esta rutina es de recuperación? (solo rutinas con PandarIA y Premium)
+function enDescarga(r){ return !SIN_DESC && !!(r&&r.pandaria) && premOK() && (deloadActive()||(typeof periodPhase==='function'&&periodPhase(r)==='descarga')); }
+function faseHoy(r){ if (!r||!r.pandaria||!premOK()) return ''; return enDescarga(r)?'descarga':(periodPhase(r)||''); }
+// fase de un entreno: la guardada o, en los de antes, la que tocaba por fecha si la rutina es de PandarIA
+function faseDe(s,ts){ if (s&&typeof s.fase==='string') return s.fase; const r=s&&s.routineId?S.routines.find(x=>x.id===s.routineId):null; if (r&&!r.pandaria) return ''; return inDeloadWindow(ts)?'descarga':phaseAt(ts)||''; }
 function phaseAt(ts){ const st=S.periodStart||S.firstSession; if(!st||S.settings.period===false||ts<st) return null; const B=kb('bloque'), w=Math.floor((ts-st)/(7*DAY))%(B.vol+B.int+B.des); return w<B.vol?'volumen':w<B.vol+B.int?'intensidad':'descarga'; }
 function inDeloadWindow(ts){ return !!((S.deload && ts>=S.deload.start && ts<=S.deload.until) || phaseAt(ts)==='descarga'); }
 // 1.9.5.1 · Semáforo del dolor de 0 a 10 (Silbernagel y col., 2007)
@@ -2292,11 +2302,15 @@ function suggestSet0(routine, item, idx){
   const work=item.sets.filter(x=>x.t!=='c');
   const wIdx=work.indexOf(set);
   let range=item.range||[(+set.reps||10),(+set.reps||10)+2];
-  const ph=(typeof periodPhase==='function')?periodPhase(routine):null;
-  if (ph==='intensidad') range=[Math.max(1,range[0]-2),Math.max(2,range[1]-2)];
+  const ph0=(typeof periodPhase==='function')?periodPhase(routine):null, ph=SIN_DESC&&ph0==='descarga'?'volumen':ph0;
+  const base2=range.slice(), rgDe=f=>f==='intensidad'?[Math.max(1,base2[0]-2),Math.max(2,base2[1]-2)]:base2;   // el rango de cada fase
+  range=rgDe(ph);
   // las semanas de descarga no cuentan como referencia de progreso
   // 1.5: tampoco los días aligerados (poco descanso o «sesión suave»): si no, un mal día te hacía retroceder
-  const normal=hist0.filter(h=>!inDeloadWindow(h.date) && !h.aj);
+  // 26 dic: si en la semana de recuperación hiciste el mismo peso (o más) y al menos las mismas repeticiones que antes, eso sí es progreso y cuenta
+  const mejorD=h=>{ const n=hist0.find(x=>x.fase!=='descarga'&&!x.aj&&x.date<h.date); if (!n) return false; const mk=x=>Math.max(0,...x.sets.filter(z=>!z.m).map(z=>+z.kg||0)), mr=(x,k)=>Math.max(0,...x.sets.filter(z=>!z.m&&(+z.kg||0)>=k).map(z=>+(ex.mode==='t'?z.time:z.reps)||0));
+    if (ex.mode!=='p') return mr(h,0)>mr(n,0); const a=mk(h), b=mk(n); return a>0&&a>=b&&(a>b||mr(h,a)>=mr(n,b)); };
+  const normal=hist0.filter(h=>!h.aj && (h.fase!=='descarga'||mejorD(h)));
   const hist=(normal.length?normal:hist0).slice(0,3);
   const res={kg:set.kg, reps:set.reps, time:set.time, why:''};
   // partes de un método especial: mismo peso que la serie principal (−20 % en cada bajada)
@@ -2367,13 +2381,17 @@ function suggestSet0(routine, item, idx){
     // 1.8.2: las repeticiones bajan un poco de serie a serie aunque el peso sea el correcto. Por eso la última serie (con 3 o más) puede quedarse
     // a una repetición del tope y aun así se sube, y «no llegar» es no llegar en la primera serie o en la mitad o más (antes bastaba una sola serie)
     const MS=mainS(last), allTop=MS.length>0 && MS.every((x,i)=>(+x.reps||0)>=range[1]-(i===MS.length-1&&MS.length>=3?1:0));
-    const fails = h => { if (!h) return false; const m=mainS(h); if (!m.length) return false; const bajo=m.filter(x=>(+x.reps||0)<range[0]).length; return (+m[0].reps||0)<range[0] || bajo*2>=m.length+(m.length%2); };
+    const fails = h => { if (!h) return false; const m=mainS(h); if (!m.length) return false; const g0=Math.min(range[0],rgDe(h.fase)[0]), bajo=m.filter(x=>(+x.reps||0)<g0).length; return (+m[0].reps||0)<g0 || bajo*2>=m.length+(m.length%2); };
     const twoFails = fails(hist[0]) && fails(hist[1]);
     let kg=+ref.kg||0, reps=+ref.reps||range[0];
+    // 26 dic: del bloque de intensidad (menos repeticiones, más peso) se vuelve al rango normal con la misma fuerza. Antes 65 × 7 contaba como «no llegar» a 8
+    // y PandarIA bajaba un 10 % en cada ciclo: el peso no pasaba nunca del de antes
+    const vuelve=last.fase==='intensidad' && ph!=='intensidad' && kg>0 && !last.aj && reps<range[0] && !fails(last);
     const RPE=kb('carga.esfuerzo').rpe;
     // 1.8: las repeticiones en reserva de cada serie dicen más que la nota de toda la sesión: con RIR medio de 3 o más, la sesión no frena la progresión
     const rirL=mainS(last).map(x=>x.rir).filter(x=>x!=null), rirLm=rirL.length>=2?rirL.reduce((a,b)=>a+b,0)/rirL.length:null, duro=last.intensity>=RPE && !(rirLm!=null && rirLm>=kb('carga.esfuerzo').rirOk);
-    if (last.aj){ kg=roundTo(kg/last.aj,incFor(ex)); res.why=last.dol?tx('Mismo peso que antes de la molestia','Same weight as before the discomfort',{pt:'Mesmo peso de antes do incômodo'}):'Mismo peso que antes del día suave'; } // solo hay días aligerados: se vuelve al peso de antes, sin subir
+    if (vuelve){ const e1=Math.max(...MS.filter(x=>+x.kg>0&&+x.reps>0).map(x=>+x.kg*(1+(+x.reps+Math.min(3,+x.rir||0))/kb('fuerza.e1rm').div))); kg=Math.min(kg,roundTo(e1/(1+range[0]/kb('fuerza.e1rm').div),incFor(ex))); reps=range[0]; res.why='Vuelves a más repeticiones con la misma fuerza'; }
+    else if (last.aj){ kg=roundTo(kg/last.aj,incFor(ex)); res.why=last.dol?tx('Mismo peso que antes de la molestia','Same weight as before the discomfort',{pt:'Mesmo peso de antes do incômodo'}):'Mismo peso que antes del día suave'; } // solo hay días aligerados: se vuelve al peso de antes, sin subir
     // 1.8.2: si la sesión fue muy dura pero en este ejercicio te quedó al menos 1 repetición de media, se sube igual (un disco, sin extras)
     else if (allTop && duro && rirLm!=null && rirLm>=1){ const sa=saltoGrande(kg, subeA(kg,incFor(ex),incFor(ex)));
       if (sa){ reps=sa; res.why='El siguiente peso es un salto grande: suma una repetición más antes de subir'; } else { kg=subeA(kg,incFor(ex),incFor(ex)); reps=range[0]; res.why='Completaste todas las series: sube el peso'; } }
@@ -2397,6 +2415,9 @@ function suggestSet0(routine, item, idx){
       const e1=Math.max(...rs.map(x=>+x.kg*(1+(+x.reps+ +x.rir)/kb('fuerza.e1rm').div)));
       const nuevo=roundTo(Math.min(e1/(1+(reps+KR.rirObj)/kb('fuerza.e1rm').div), (+ref.kg||0)*(1+KR.maxSube)), incFor(ex));
       if (nuevo>kg){ kg=nuevo; res.why='Te sobraron muchas repeticiones: sube el peso'; } }
+    // 26 dic: si en la semana de recuperación rendiste más de lo que tocaba (más repeticiones con menos peso), se sigue desde ahí
+    { const D=hist0.filter(h=>h.fase==='descarga'&&!h.aj&&h.date>last.date&&!normal.includes(h)); if (D.length && kg>0 && !twoFails){ const div=kb('fuerza.e1rm').div, mx=Math.max(0,...D.flatMap(h=>h.sets.filter(x=>!x.m&&+x.kg>0&&+x.reps>0&&+x.reps<=20).map(x=>+x.kg*(1+(+x.reps+Math.min(3,+x.rir||0))/div)))), rp=Math.floor((mx/kg-1)*div+1e-6);
+      if (rp>reps){ const k1=subeA(kg,incFor(ex),incFor(ex)); if (rp>range[1] && k1>kg && mx/(1+range[0]/div)>=k1-1e-6){ kg=k1; reps=range[0]; } else reps=Math.max(reps,Math.min(rp,range[1])); res.why='En tu semana de recuperación rendiste más: seguimos desde ahí'; } } }
     const base0=kg; // peso que tocaría sin ajustes de pausa, cansancio ni descarga (para el tope)
     const KP=kb('regreso.pausa'), PD=(+(S.profile||{}).age||0)>=KP.edadMayor?KP.diasMayor:KP.dias; if (days>=PD[0]){ const f=days>=PD[2]?KP.f[2]:days>=PD[1]?KP.f[1]:KP.f[0]; if (kg>0) kg=roundTo(kg*f,incFor(ex)); if (+ref.kg>0 && kg>+ref.kg) kg=+ref.kg; /* auditoría 3: con pesos muy ligeros el redondeo no puede subir tras una pausa */ res.why=`Volviste tras ${Math.round(days)} días: ajustamos el peso`; }
     const AJ=wkAjuste(routine);
@@ -2407,6 +2428,8 @@ function suggestSet0(routine, item, idx){
     if (dolorR){ const st=incFor(ex), t=(+ref.kg||kg)*kb('dolor.semaforo').baja; kg=Math.floor(t/st+1e-6)*st; if (kg<st) kg=Math.min(+ref.kg||st, st); res.why=tx('Te dolía: −25 % de carga','It hurt: −25 % load',{pt:'Doía: −25 % de carga'}); }
     if (deloadActive()){ kg=roundTo(kg*kb('descarga').f,incFor(ex)); res.why='Semana de descarga: más liviano'; }
     else if (ph==='descarga'){ kg=roundTo(kg*kb('descarga').f,incFor(ex)); res.why='Semana de descarga del bloque: más liviano'; }
+    // 26 dic: con pesos pequeños el 10 % se pierde al redondear (10 kg seguía en 10): entonces la semana liviana va por repeticiones
+    if ((deloadActive()||ph==='descarga') && base0>0 && kg>=base0) reps=Math.max(Math.min(5,range[0]),Math.round(reps*0.75));
     // 1.8: los ajustes que bajan el peso se multiplican; nunca más de un 40 % de una vez
     if (base0>0 && kg<base0*kb('carga.tope').min && !dolorR) kg=roundTo(base0*kb('carga.tope').min,incFor(ex));
     else if (ph==='intensidad') res.why+=' · bloque de intensidad (menos reps, más peso)';
@@ -2417,9 +2440,9 @@ function suggestSet0(routine, item, idx){
     let reps=+ref.reps||range[0];
     if (last.intensity<9) reps+=1;
     if (days>=14) reps=Math.max(range[0],Math.round(reps*0.85));
-    if (deloadActive()) reps=Math.max(range[0],Math.round(reps*0.75));
-    res.reps=reps; res.why= last.intensity<9?'Una repetición más que la última vez':'Mantén las repeticiones';
-    const AJr=wkAjuste(routine); if (AJr && !deloadActive()){ res.reps=Math.max(range[0],Math.round(reps*AJr.f)); res.why=AJr.why; }
+    const dsR=deloadActive()||ph==='descarga'; if (dsR) reps=Math.max(Math.min(range[0],+ref.reps||range[0]),Math.round(reps*0.75));   // 26 dic: también en la semana de recuperación del bloque
+    res.reps=reps; res.why= dsR?'Semana de descarga: más liviano':last.intensity<9?'Una repetición más que la última vez':'Mantén las repeticiones';
+    const AJr=wkAjuste(routine); if (AJr && !dsR){ res.reps=Math.max(range[0],Math.round(reps*AJr.f)); res.why=AJr.why; }
   } else {
     let t=+ref.time||+set.time||30;
     // 1.11: en posturas (yoga, movilidad, estiramientos, pilates) el tiempo lo marca la rutina: una vuelta corta o una pausa larga
@@ -2429,13 +2452,14 @@ function suggestSet0(routine, item, idx){
     if (last.intensity<9 && !['cardio','movilidad','estiramiento','yoga'].includes(ex.pat) && !item.warm && !item.cool) t+=5;
     if (days>=14) t=Math.round(t*0.85);
     // 14 dic (revisión a mano): en posturas, volver al tiempo de la rutina no es «un poco más» (p. ej. de 0:40 a 5:00): sin texto
-    res.time=t; res.why= t>(+ref.time||0) && !(postura && t===+set.time && t>(+ref.time||0)+10)?'Un poco más que la última vez':'';
+    const dsT=(deloadActive()||ph==='descarga')&&!postura&&ex.pat!=='cardio'; if (dsT) t=Math.max(10,Math.round(t*0.75/5)*5);
+    res.time=t; res.why= dsT?'Semana de descarga: más liviano':t>(+ref.time||0) && !(postura && t===+set.time && t>(+ref.time||0)+10)?'Un poco más que la última vez':'';
   }
   return res;
 }
 // Ajuste del día (check-in con poco descanso o «empezar suave»): solo mientras se prepara la sesión
 let WK_AJUSTE=null;
-function wkAjuste(routine){ const w=WK_AJUSTE; if (w && routine && (!w.rid||w.rid===routine.id) && Date.now()-(w.t||0)<600000) return w;
+function wkAjuste(routine){ if (SIN_DESC) return null; const w=WK_AJUSTE; if (w && routine && (!w.rid||w.rid===routine.id) && Date.now()-(w.t||0)<600000) return w;
   return S.active&&S.active.ajuste&&routine&&S.active.routineId===routine.id?S.active.ajuste:null; }
 // 1.13 · cómo se escribe una serie guardada: si falta el dato del tipo del ejercicio (p. ej. un ejercicio de repeticiones hecho
 // por tiempo en unos intervalos o en Mi PandarIA), se muestra lo que sí hay en vez de «null reps» o «0 reps»
@@ -2705,7 +2729,7 @@ function weekKey(ts){ if (typeof ts==='number'){ const c=WK_C.get(ts); if (c!==u
 // 1.8.2: mover semanas con el calendario y no restando 7×24 h (la semana del cambio de hora tiene 23 o 25 h y la resta no caía en el lunes)
 function weekShift(k,n){ const d=new Date(k); d.setDate(d.getDate()+7*n); return weekKey(d.getTime()); }
 function hasSugg(r, kind, itemUid){ return (r.sugg||[]).some(x=>x.kind===kind && (!itemUid||x.uid===itemUid)); }
-function setsFromSuggest(r,it){ return it.sets.map((s,i)=>{ const g=suggestSet(r,it,i); return Object.assign({},s,{kg:g.kg??s.kg, reps:g.reps??s.reps, time:g.time??s.time}); }); }
+function setsFromSuggest(r,it){ return sinDesc(()=>it.sets.map((s,i)=>{ const g=suggestSet(r,it,i); return Object.assign({},s,{kg:g.kg??s.kg, reps:g.reps??s.reps, time:g.time??s.time}); })); }
 function afterSession(session){
   const r=S.routines.find(x=>x.id===session.routineId);
   const created=[];
@@ -2758,7 +2782,7 @@ const maxKg = e => Math.max(0,...e.sets.map(s=>+s.kg||0));
 function reviewExercise(r, it){
   const ex=getEx(it.exId);
   if (it.warm||it.cool||['movilidad','estiramiento'].includes(ex.pat)||ex.missing) return null;
-  const h=exHistory(it.exId,4);
+  const h=exHistory(it.exId,8).filter(x=>x.fase!=='descarga').slice(0,4);   // 26 dic: una semana liviana no es bajar de rendimiento
   if (h.length<3) return null;
   const tired = c => c && (c.sleep===0 || c.energy===0);
   const sc=h.map(e=>sessionScore(e,ex)); // reciente → antiguo
@@ -2788,7 +2812,7 @@ function reviewExercise(r, it){
     return {progress:true,uid:it.uid,sets,line:`${name} ${val}`};
   }
   if (last<first && tired(h[0].chk)) return null; // vino cansado: no se cuenta en contra
-  if (new Set(h.map(x=>phaseAt(x.date))).size>1) return null; // cambio de bloque: los números no son comparables
+  if (new Set(h.map(x=>x.fase)).size>1) return null; // cambio de bloque: los números no son comparables
   if (last<=first*0.93){
     const sets=it.sets.map(s=>Object.assign({},s,{kg:s.kg?roundTo(s.kg*0.9,incFor(ex)):s.kg}));
     return {kind:'bajar',uid:it.uid,exId:it.exId,title:`${name}: bajemos un poco`,text:`Tu rendimiento bajó un ${Math.round((1-last/first)*100)} % en los últimos entrenos. Bajo la carga un 10 % para recuperar la técnica y la confianza.`,why:'Una caída sostenida suele indicar fatiga: revisa sueño, comida y estrés.',data:{sets},stagnant:true};
@@ -2807,7 +2831,7 @@ function renewRoutine(r){
   const items=r.items.map(it=>{
     const ex=getEx(it.exId);
     if (it.warm||it.cool||ex.custom){ keep++; return Object.assign({},it,{uid:uid()}); }
-    const h=exHistory(it.exId,6);
+    const h=exHistory(it.exId,10).filter(x=>x.fase!=='descarga').slice(0,6);
     let progressing=false;
     if (h.length>=2){ const a=sessionScore(h[h.length-1],ex), b=sessionScore(h[0],ex); progressing=(b-a)/(a||1)>=0.03; }
     const dislike=avoided(it.exId);
@@ -2832,7 +2856,7 @@ function applySuggestion(r, s){
     case 'series': if (it){ const w=it.sets.filter(x=>x.t!=='c'); it.sets.push(Object.assign({},w[w.length-1]||{t:'n',reps:10})); } break;
     case 'cambiar': if (it){ const to=getEx(s.data.to), rng=it.range||[8,12]; it.exId=to.id; it.range=to.mode==='t'?null:rng; const kg=to.mode==='p'?estimateKg(to.id,rng[0]):null; it.sets=it.sets.map(x=>({t:x.t,kg,reps:to.mode==='t'?null:rng[0],time:to.mode==='t'?(x.time||30):null})); } break;
     case 'renovar': r.prevEx=r.items.map(x=>x.exId); r.items=s.data.items; break;
-    case 'descarga': S.deload={start:Date.now(),until:Date.now()+7*DAY}; S.lastDeload=Date.now(); break;
+    case 'descarga': deloadPon(); break;
   }
   r.sugg=r.sugg.filter(x=>x.id!==s.id);
   S.applied=(S.applied||0)+1;
@@ -9106,9 +9130,9 @@ function calentCortoPoner(a){
 function activeItemFrom(tplItem, r){
   const it=clone(tplItem);
   // 1.8: en semana de descarga, una serie menos en los ejercicios con 3 o más (Bell y col.: bajar carga y volumen)
-  let src=tplItem.sets; const KDs=kb('descarga'), desc=r&&r.pandaria&&(deloadActive()||((typeof periodPhase==='function')&&periodPhase(r)==='descarga'));
+  let src=tplItem.sets; const KDs=kb('descarga'), desc=enDescarga(r); delete it.quita;
   const nW=src.filter(s=>s.t!=='c').length;
-  if (desc && nW>=KDs.quitaSerie){ const lw=src.map(s=>s.t).lastIndexOf(src.filter(s=>s.t!=='c').pop().t); src=src.filter((s,i)=>i!==lw); }
+  if (desc && nW>=KDs.quitaSerie){ const lw=src.map(s=>s.t).lastIndexOf(src.filter(s=>s.t!=='c').pop().t); it.quita={i:lw,s:clone(src[lw])}; src=src.filter((s,i)=>i!==lw); }
   if (r && r.pandaria && getEx(tplItem.exId).mode==='p' && dolorRojo(tplItem.exId)) it.dolorAj=kb('dolor.semaforo').baja; else delete it.dolorAj;
   it.sets=src.map((s,i)=>{
     const g=suggestSet(r,tplItem,i);
@@ -9130,6 +9154,7 @@ A.startWorkout=rid=>{
     const base=vj?r.items.map(it=>travelItem(it,vEq,vUsed)):r.items, quitados=vj?r.items.filter((it,i)=>!base[i]).map(it=>getEx(it.exId)).filter(Boolean):[];
     if (vj && !base.some(Boolean)) return toast(tx('Con ese material no hay ningún ejercicio de esta rutina que se pueda hacer. Prueba con otra opción de material.','With that equipment none of this routine’s exercises can be done. Try another equipment option.',{pt:'Com esse material nenhum exercício desta rotina pode ser feito. Tente outra opção de material.'}));   // 1.13 (auditoría 2)
     S.active={routineId:r.id, name:r.name, start:Date.now(), items:base.filter(Boolean).map(it=>activeItemFrom(it,r)), rest:null, rec:snap, intensity:6};
+    { const f=faseHoy(r); if (f) S.active.fase=f; }
     calentCortoPoner(S.active);
     if (vj){ S.active.viaje={eq:vj.eq, n:S.active.items.filter(x=>x.viajeDe).length}; WK_VIAJE=null;
       if (quitados.length) setTimeout(()=>toast(tx(`Sin el material de ${quitados.map(e=>e.n).join(', ')}: lo quitamos de la sesión de hoy`,`Without the equipment for ${quitados.map(e=>trS(e.n)).join(', ')}: removed from today's session`,{pt:`Sem o material de ${quitados.map(e=>trS(e.n)).join(', ')}: tiramos da sessão de hoje`})),1200); }
@@ -9542,7 +9567,7 @@ function finishWorkout(mode,endAt){
   if (endAt==null&&finPreguntar(mode)) return;
   const end=endAt!=null?Math.min(Date.now(),Math.max(a.start+1000,+endAt)):Date.now();
   const r=findR(a.routineId);
-  const session={id:uid(), routineId:a.routineId, routineName:a.name, start:a.start, end, planned:a.items.filter(it=>!it.warm&&!it.cool).map(it=>it.exId), intensity:a.intensity||6, checkin:a.checkin||null, ...(a.ajuste&&a.ajuste.f<1?{ajuste:{f:a.ajuste.f}}:{}),
+  const session={id:uid(), routineId:a.routineId, routineName:a.name, start:a.start, end, planned:a.items.filter(it=>!it.warm&&!it.cool).map(it=>it.exId), intensity:a.intensity||6, checkin:a.checkin||null, ...(a.ajuste&&a.ajuste.f<1?{ajuste:{f:a.ajuste.f}}:{}), fase:a.fase||'',
     items:a.items.map(it=>({exId:it.exId, note:it.note||'', ...(it.dolorAj?{dolorAj:it.dolorAj}:{}), sets:it.sets.filter(s=>s.done).map(s=>{ const o={t:s.t,kg:s.kg,reps:s.reps,time:s.time,done:true,pr:!!s.pr,rir:s.rir??null}; if(s.rd!=null) o.rd=s.rd; if(s.m) o.m=s.m; return o; })})).filter(x=>x.sets.length)};
   session.vol=sessionVolume(session);
   session.prs=[]; session.items.forEach(it=>it.sets.forEach(s=>{ if(s.pr) session.prs.push({exId:it.exId,kg:s.kg,reps:s.reps,time:s.time}); }));
@@ -9552,8 +9577,12 @@ function finishWorkout(mode,endAt){
   S.sessions.push(session); S.firstSession=S.firstSession||end; S.periodStart=S.periodStart||end;
   // 1.14: en modo viaje los ejercicios sin equipo son solo de hoy: nunca sustituyen a los de la rutina
   if (mode==='update' && r && !a.viaje){
+    // 26 dic: en la semana de recuperación o en un día aligerado, lo que PandarIA bajó no pasa a la rutina: vuelven su peso y la serie que se quitó.
+    // Si la persona hizo más de lo que tenía escrito, eso sí se guarda
+    if (a.fase==='descarga'||(a.ajuste&&a.ajuste.f<1)) a.items.forEach(it=>{ (it.sets||[]).forEach(s=>{ if (s.t==='c') return; const L=[['kg','tk','sk'],['reps','tr','sr'],['time','tt','st']], sube=s.done&&+s.kg>0&&+s.tk>0&&+s.kg>+s.tk; if (sube) return; L.forEach(([k,tp])=>{ if (s[tp]!=null) s['_'+k]=s[tp]; }); });
+      if (it.quita&&it.quita.s) it._mas=it.quita; });
     r.items=a.items.map(it=>({uid:it.uid, exId:it.exId, rest:it.rest, superset:it.superset||null, note:'', sticky:it.sticky||'', range:it.range||null, warm:it.warm, cool:it.cool,
-      sets:it.sets.map(s=>{ const o={t:s.t, kg:s.done?s.kg:(s.kg??s.tk??null), reps:s.done?s.reps:(s.reps??s.tr??null), time:s.done?s.time:(s.time??s.tt??null)}; if(s.rest!=null&&!s.rsug) o.rest=+s.rest; return o; })}));
+      sets:(L=>{ if (it._mas) L.splice(Math.min(it._mas.i,L.length),0,it._mas.s); return L; })(it.sets.map(s=>{ const o={t:s.t, kg:s._kg??(s.done?s.kg:(s.kg??s.tk??null)), reps:s._reps??(s.done?s.reps:(s.reps??s.tr??null)), time:s._time??(s.done?s.time:(s.time??s.tt??null))}; if(s.rest!=null&&!s.rsug) o.rest=+s.rest; return o; }))}));
     const uids=new Set(r.items.map(x=>x.uid)); r.sugg=(r.sugg||[]).filter(s=>!s.uid||uids.has(s.uid));
   }
   const created=afterSession(session);
@@ -16259,7 +16288,7 @@ function cansancioAcum(){ if (!premOK()) return null; const K=kb('cansancio.acum
     if (hv&&hv.avg&&hv.n>=kb('conexion.hrv').min&&d.hrv&&d.hrv<=hv.avg*(1-kb('conexion.hrv').pct/100)) cuenta.hrv++;
     if (rh&&rh.avg&&rh.n>=kb('conexion.pulso').min&&d.rhr&&d.rhr-rh.avg>=kb('conexion.pulso').lpm) cuenta.rhr++;
     if ((d.su&&d.su<kb('conexion.sueno').horas*60)||(d.ck&&d.ck.sleep===0)) cuenta.sueno++; });
-  S.sessions.filter(s=>s.end&&Date.now()-s.end<K.dias*DAY).forEach(s=>{ const p=perfDe(s); if (p!=null&&p<=1-K.caida) cuenta.rend++; });
+  S.sessions.filter(s=>s.end&&Date.now()-s.end<K.dias*DAY&&faseDe(s,s.end)!=='descarga').forEach(s=>{ const p=perfDe(s); if (p!=null&&p<=1-K.caida) cuenta.rend++; });
   const tipos=Object.entries(cuenta).filter(([,n])=>n>=K.minDias).map(([t])=>t);
   if (tipos.length<K.minTipos) return null;
   if (deloadActive() || (S.lastDeload && Date.now()-S.lastDeload<K.trasDescarga*DAY)) return null;
@@ -16412,7 +16441,7 @@ function pesoPrediccion(){ if (!premOK()) return null; const T=pesoTendencia(), 
 
 /* ----- todo lo que llega por el panda ----- */
 function v3Propuestas(){ if (!premOK()) return []; const L=[], P=PANDA();
-  const ca=cansancioAcum(); if (ca) L.push({k:'descargaYa-'+weekKey(Date.now()),t:tx('Adelantar una semana de descarga','Bring forward a deload week'),d:tx(`Estos días se repiten varias señales: ${ca.txt.join(', ')}. Una semana más liviana ahora suele rendir más que forzar.`,`Several signals keep repeating: ${ca.txt.join(', ')}. A lighter week now usually pays off more than pushing through.`,{pt:`Nestes dias se repetem vários sinais: ${trS(ca.txt.join(', '))}. Uma semana mais leve agora costuma render mais que forçar.`}),kb:'cansancio.acumulado',ok:tx('Descarga activada hasta el ','Deload on until ')+fmtDate(Date.now()+7*DAY),fn:()=>{ S.deload={start:Date.now(),until:Date.now()+7*DAY}; S.lastDeload=Date.now(); }});
+  const ca=cansancioAcum(); if (ca) L.push({k:'descargaYa-'+weekKey(Date.now()),t:tx('Adelantar una semana de descarga','Bring forward a deload week'),d:tx(`Estos días se repiten varias señales: ${ca.txt.join(', ')}. Una semana más liviana ahora suele rendir más que forzar.`,`Several signals keep repeating: ${ca.txt.join(', ')}. A lighter week now usually pays off more than pushing through.`,{pt:`Nestes dias se repetem vários sinais: ${trS(ca.txt.join(', '))}. Uma semana mais leve agora costuma render mais que forçar.`}),kb:'cansancio.acumulado',ok:tx('Descarga activada hasta el ','Deload on until ')+fmtDate(Date.now()+7*DAY),fn:deloadPon});
   aprendeSeries().slice(0,1).forEach(o=>L.push({k:`series-${o.m}-${o.dir}-${weekKey(Date.now())}`,t:o.dir>0?tx(`Una serie más de ${mN(o.m)}`,`One more set of ${mN(o.m)}`,{pt:`Uma série a mais de ${mN(o.m)}`}):tx(`Una serie menos de ${mN(o.m)}`,`One fewer set of ${mN(o.m)}`,{pt:`Uma série a menos de ${mN(o.m)}`}),
     d:tx(`En tus últimas ${o.pasos} semanas progresaste un ${String(o.dif).replace('.',',')} % más por semana con ${o.dir>0?'más':'menos'} series de ${mN(o.m)}. Ahora haces unas ${o.act} a la semana: PandarIA ${o.dir>0?'añade':'quita'} una serie en ${o.dir>0?'hasta 2 ejercicios':'hasta 2 ejercicios'} de tu plan, sin salir del rango recomendado.`,`Over your last ${o.pasos} weeks you progressed ${o.dif} % more per week with ${o.dir>0?'more':'fewer'} sets of ${mN(o.m)}. You now do about ${o.act} a week: PandarIA ${o.dir>0?'adds':'removes'} one set in up to 2 exercises of your plan, within the recommended range.`,{pt:`Nas suas últimas ${o.pasos} semanas você progrediu ${String(o.dif).replace('.',',')} % mais por semana com ${o.dir>0?'mais':'menos'} séries de ${mN(o.m)}. Agora você faz umas ${o.act} por semana: o PandarIA ${o.dir>0?'adiciona':'tira'} uma série em até 2 exercícios do seu plano, sem sair da faixa recomendada.`}),
     kb:'aprende.series',ok:tx('Series ajustadas en tu plan','Sets adjusted in your plan'),fn:()=>aplicaSeries(o.m,o.dir)}));

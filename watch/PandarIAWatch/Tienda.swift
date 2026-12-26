@@ -169,6 +169,10 @@ final class Tienda: ObservableObject {
                 apuntar(f, por: f.pors.first?.l ?? "100 g", q: 1, gr: f.pors.first?.g ?? 100, m: nutri?.ahora ?? "almuerzo")
             }
         }
+        if esDemo && args.contains("-semDesc") {   // capturas: semana de recuperación
+            let d = L("Semana de descarga", "Deload week", "Semana de deload")
+            hoy?.desc = d; for i in rutinas.indices { rutinas[i].desc = d }
+        }
         if args.contains("-empezar"), let hoy = hoy {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 // capturas: un entreno en marcha como si lo hubiera empezado el iPhone (en gratis no se empieza desde el reloj)
@@ -790,7 +794,7 @@ final class Tienda: ObservableObject {
             Ejercicio(id: e.id, ex: e.ex, nombre: e.nombre,
                       series: e.series.map { Serie(kg: $0.kg, reps: $0.reps, hecha: $0.hecha, i: $0.i, calent: $0.calent ?? false, d: $0.d) },
                       descanso: e.descanso, porTiempo: e.porTiempo, lb: e.lb)
-        })
+        }, desc: v.desc)
         // Un entreno que el reloj lleva solo (sin iPhone) no se pisa con lo que mande el iPhone… salvo que sea el mismo:
         // 1.13.2 (Eddy, 10 dic) · si se empezó en el reloj con la app del iPhone cerrada, el iPhone puede contestar tarde al
         // «empezar» (o la persona lo empieza también en el iPhone) y arrancar la misma rutina. Antes el reloj seguía por su

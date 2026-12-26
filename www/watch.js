@@ -33,15 +33,20 @@
   /* ---------- Lo que se manda al reloj ---------- */
   // 1.14 · cada ejercicio lleva su unidad (kg o lb): se puede elegir libras solo en un ejercicio
   const lbDe = it => { try{ return typeof exUnit === 'function' ? exUnit(it.exId) === 'lb' : (S.settings.unit === 'lb'); }catch(e){ return false; } };
+  const descR = r => { try{ return typeof enDescarga === 'function' && enDescarga(r); }catch(e){ return false; } };
+  const DESC = () => T('Semana de descarga', 'Deload week', 'Semana de deload');
   function seriesDe(r, it){
     const ex = getEx(it.exId) || {}, porTiempo = ex.mode === 't';
-    return (it.sets || []).filter(s => s.t !== 'c').map((s, i) => { let g = {}; try{ g = suggestSet(r, it, i) || {}; }catch(e){}
+    let L = (it.sets || []).filter(s => s.t !== 'c');
+    // 26 dic: en la semana de recuperación, una serie menos, igual que en el iPhone (el reloj solo bajaba el peso)
+    if (descR(r) && L.length >= kb('descarga').quitaSerie) L = L.slice(0, -1);
+    return L.map(s => { let g = {}; try{ g = suggestSet(r, it, it.sets.indexOf(s)) || {}; }catch(e){}
       return {kg: +(g.kg ?? s.kg ?? 0) || 0, reps: porTiempo ? (+(g.time ?? s.time ?? 30) || 30) : (+(g.reps ?? s.reps ?? 10) || 10), hecha: false}; });
   }
   function ultimaVez(r){ const s = S.sessions.filter(x => x.routineId === r.id).sort((a, b) => b.end - a.end)[0]; if (!s) return T('Nunca', 'Never', 'Nunca');
     const d = Math.floor((Date.now() - s.end) / 864e5); return d <= 0 ? T('Hoy', 'Today', 'Hoje') : d === 1 ? T('Ayer', 'Yesterday', 'Ontem') : T(`Hace ${d} días`, `${d} days ago`, `Há ${d} dias`); }
   function rutinaReloj(r){
-    return {id: r.id, nombre: trS(r.name), minutos: (typeof routineMinutes === 'function' ? routineMinutes(r) : 45) || 45, ultima: ultimaVez(r),
+    return {id: r.id, nombre: trS(r.name), minutos: (typeof routineMinutes === 'function' ? routineMinutes(r) : 45) || 45, ultima: ultimaVez(r), ...(descR(r) ? {desc: DESC()} : {}),
       ejercicios: r.items.filter(it => getEx(it.exId)).map(it => { const ex = getEx(it.exId);
         return {id: it.uid || it.exId, ex: ex.custom && ex.like ? ex.like : (ex.base || ex.id), nombre: trS(ex.n), series: seriesDe(r, it), descanso: +it.rest || 60, porTiempo: ex.mode === 't', lb: lbDe(it)}; })};
   }
@@ -372,7 +377,7 @@
       sub: T('Guarda o descarta aquí o en el iPhone', 'Save or discard here or on your iPhone', 'Salve ou descarte aqui ou no iPhone'), ex: null, ejercicio: '', ahora: false, sig: '', fin: null, dur: 0, pausa: null, inicio: ivInicio / 1000}};
     const a = S.active; if (!a) return null;
     // 1.14 (Eddy): en modo viaje el reloj no ofrece «Guardar y actualizar rutina» (la rutina de gimnasio no se toca)
-    return {fases: fasesGui(), rid: a.routineId, nombre: trS(a.name), inicio: a.start / 1000, viaje: !!a.viaje,
+    return {fases: fasesGui(), rid: a.routineId, nombre: trS(a.name), inicio: a.start / 1000, viaje: !!a.viaje, ...(a.fase === 'descarga' ? {desc: DESC()} : {}),
       ejercicios: a.items.filter(it => getEx(it.exId)).map(it => { const ex = getEx(it.exId), t = ex.mode === 't';
         return {id: it.uid, ex: ex.custom && ex.like ? ex.like : (ex.base || ex.id), nombre: trS(ex.n), descanso: +it.rest || 60, porTiempo: t, lb: lbDe(it),
           series: it.sets.map((s, i) => ({i, kg: +(s.kg ?? s.sk ?? s.tk ?? 0) || 0, reps: t ? (+(s.time ?? s.st ?? s.tt ?? 0) || 0) : (+(s.reps ?? s.sr ?? s.tr ?? 0) || 0), hecha: !!s.done, calent: s.t === 'c', d: descansoTras(a, it, i)}))}; }),

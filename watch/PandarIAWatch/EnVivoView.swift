@@ -83,6 +83,7 @@ struct ControlesView: View {
     var body: some View {
         VStack(spacing: 6) {
             Text(e.rutina.nombre).font(.system(size: 14, weight: .semibold)).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.8)
+            if let d = e.rutina.desc { Label(d, systemImage: "arrow.down.heart.fill").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.pfAgua).lineLimit(1).minimumScaleFactor(0.7) }
             Text(e.inicio, style: .timer).font(.system(size: 30, weight: .semibold, design: .rounded).monospacedDigit()).foregroundStyle(Color.pfNaranja)
             Text("\(e.seriesHechas) " + L("de", "of", "de") + " \(e.seriesTotales) " + L("series", "sets", "séries")).font(.system(size: 11)).foregroundStyle(Color.pfGris)
             PulsoLinea(salud: tienda.salud)
@@ -214,6 +215,7 @@ struct SerieView: View {
                         if tienda.premium && tienda.zonas != nil { ZonaSerie(salud: tienda.salud) }
                     }
                     Text(x.nombre).font(.headline).lineLimit(2).minimumScaleFactor(0.7)
+                    if let d = e.rutina.desc { Text(d).font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.pfAgua).lineLimit(1).minimumScaleFactor(0.7) }
                 }
                 Spacer(minLength: 0)
                 // 1.13: gratis ve la imagen quieta; la animación y la técnica a pantalla completa son Premium

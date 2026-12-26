@@ -315,6 +315,18 @@ struct FilaRutina: View {
 extension Rutina: Hashable { func hash(into h: inout Hasher) { h.combine(id) } }
 
 // Detalle de la rutina con «Empezar»
+// 2.0 (Eddy, 26 dic) · semana de recuperación: los pesos y las series de hoy ya vienen más livianos
+struct AvisoDescarga: View {
+    let texto: String
+    var body: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Label(texto, systemImage: "arrow.down.heart.fill").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.pfAgua)
+            Text(L("Hoy, más liviano. Después vuelves a tus pesos.", "Lighter today. Then you go back to your weights.", "Hoje, mais leve. Depois você volta aos seus pesos.")).font(.system(size: 11)).foregroundStyle(Color.pfGris).fixedSize(horizontal: false, vertical: true)
+        }
+        .tarjeta()
+    }
+}
+
 struct RutinaView: View {
     @EnvironmentObject var tienda: Tienda
     let r: Rutina
@@ -322,6 +334,7 @@ struct RutinaView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 5) {
+                if let d = r.desc { AvisoDescarga(texto: d) }
                 ForEach(r.ejercicios) { e in
                     HStack(spacing: 8) {
                         Monigote(id: e.ex, animado: false).frame(width: 30, height: 30).clipShape(RoundedRectangle(cornerRadius: 7))
