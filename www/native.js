@@ -250,6 +250,7 @@
     // 1.1: barras transparentes (borde a borde); solo cambia el color de los iconos (el color de fondo de las barras quedó obsoleto en Android 15).
     const light = document.documentElement.dataset.theme === 'light';
     safe(() => SystemBars.setStyle({style: light ? 'LIGHT' : 'DARK'}));
+    if (!window.PF_IOS) safe(() => { const N = P('PandaNative'), c = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); if (N && N.fondo && /^#[0-9a-f]{6}$/i.test(c)) return N.fondo({color: c}); });
   }
   const _applyTheme = applyTheme;
   applyTheme = function(){ _applyTheme(); syncBars(); };
