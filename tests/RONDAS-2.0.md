@@ -563,3 +563,11 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Repasadas en verde (Android e iPhone con reloj): rutinas-20 (165), editor-24 (195), entreno-curso-23 (441), entrenos-detalle-24 (22), nombres-rutinas, rutina-archivar, rutinas-azar-24 (426), rutinas-datos-20 (417), salud-entrenos. SIN HALLAZGOS.
 - Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Nutrición › Hoy, Recetas, Despensa y diario.
+
+## Ronda 77 · 26 dic 2026 · Nutrición › Hoy, Recetas, Despensa y diario
+- Cola de GitHub: la tanda 51897151863 (bloque 72) salió cancelada tras 2 h 22 min (sin informe que revisar); no había otra en curso. Los «Compilar APK y AAB» y «TestFlight» los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (Android e iPhone con reloj): nutricion-20 (123), nutricion-24 (396), nutricion-azar-24 (5409), nutricion-datos-20 (444), nutricion-pestanas-25 (288), despensa-datos-23, despensa-paridad, diario-flujo-24 (438), misrecetas-25 (84). SIN HALLAZGOS REALES.
+- Falso positivo arreglado en `misrecetas-25.mjs`: con Liquid Glass el aviso «¿Hacer este cambio?» / «borrar» es una alerta nativa (no hay botón en pantalla) y la prueba pulsaba un botón que no existe; ahora pulsa solo si existe y espera a que la alerta responda. Pasa en navegador, Android e iPhone (con y sin Glass).
+- recetario-20 solo vale sin PLAT/NATIVO (ya sabido).
+- Nota de entorno: clon otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps.
+- Siguiente ronda: Agua y mascotas.
