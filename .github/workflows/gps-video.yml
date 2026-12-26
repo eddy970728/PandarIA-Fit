@@ -1,0 +1,44 @@
+name: Vídeo del GPS para Google Play
+# Graba la app en un Android simulado para la declaración de «servicio en primer plano». No sube nada a ninguna tienda.
+on:
+  push:
+    branches: [gps]
+    paths: ['tests/lanzar/video.json']
+permissions:
+  contents: read
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { distribution: temurin, java-version: 21 }
+      - name: Compilar la APK de depuración
+        run: |
+          set -e; npm install && node scripts/parche-compras.mjs && node scripts/parche-health.mjs
+          sed -i 's#</body>#<script src="native.js"></script><script src="premium.js"></script><script src="gps.js"></script><script src="salidas.js"></script></body>#' www/index.html
+          npx cap add android && npx @capacitor/assets generate --android --iconBackgroundColor '#12151a' --iconBackgroundColorDark '#12151a' --splashBackgroundColor '#12151a' --splashBackgroundColorDark '#12151a' >/dev/null
+          npx cap sync android && node scripts/android-extra.mjs
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: npm install --no-save --ignore-scripts playwright@1.49.1
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2 (fijada: nadie puede cambiarla por detrás)
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 600 node tests/gps/video.mjs out/video
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { name: video-gps, path: out/video, retention-days: 7 }
