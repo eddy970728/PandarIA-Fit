@@ -538,3 +538,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 ## Auditoría (sesión principal) · 25 dic 2026, 19:52
 - Informe de 51827576620 (bloque 66, semilla 65, 730 días, sobre f49a8aa) leído: 303 personas sin datos perdidos ni reglas de salud rotas; «errores 120» = navegación de jsdom; «datos 32» = rutinas eliminadas con aviso; emulador de Android y capturas, 0 hallazgos nuevos. El único fallo (2 textos en español en lo que recibe el reloj) ya está corregido en v2.0 (reloj-idiomas pasa).
 - Lanzada la siguiente: 51860050979 (bloque 69, semilla 66, 1.095 días), con la ronda 2 dentro. No lanzar otra hasta que termine.
+
+## Ronda 73 · 25 dic 2026 · Ajustes, copia de seguridad, importar y exportar, nube, música e idiomas
+- Cola de GitHub: la tanda de auditoria.yml 51860050979 (bloque 69, semilla 66, 1.095 días) sigue en cola; no se lanza otra ni se revisa informe. Los «widgets de iPhone» los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (Android e iPhone con reloj, sobre ec4287a): ajustes-20, ajustes-azar-25, ajustes-idiomas-24, importar-ajustes-24, musica-24, nube-historial-24, nube-salud-25 (la copia de iCloud sin datos de Salud), reloj-idiomas. SIN HALLAZGOS.
+- Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo y enlazado (`node_modules` sin subir).
+- Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
