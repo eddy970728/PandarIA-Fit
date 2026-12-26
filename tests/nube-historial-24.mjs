@@ -83,7 +83,7 @@ const D = drive(); let ls1;
   ok('un archivo cortado a la mitad se arregla con la copia de otro teléfono', r.h && r.h.subidos === 1 && enteros(E, b), JSON.stringify(r)); await a.cerrar(); await b.cerrar(); }
 
 // 5 · «Borrar mi copia» borra también los años
-{ const a = await abrir(D, { storage: ls1, datos: false }); a.ev('A.cloudDelete()'); a.avanzar(200); a.ev(`document.querySelector('#modals .scrim:last-child [data-a="cbm"]').click()`); a.avanzar(200); await tick(120);
+{ const a = await abrir(D, { storage: ls1, datos: false }); a.ev('A.cloudDelete()'); a.avanzar(200); a.ev(`(()=>{ const b=document.querySelector('#modals .scrim:last-child [data-a="cbm"]'); if (b) b.click(); })()`); for (let i = 0; i < 6; i++) { a.avanzar(200); await tick(120); }
   ok('«Borrar mi copia» deja Drive vacío (copia y años) y no toca el teléfono', D.F.size === 0 && a.ev('S.sessions.length') === 30 && !a.ev('S.settings.cloud'), D.nombres().join()); await a.cerrar(); }
 
 // 6 · sin años archivados (lo normal hoy) no hay peticiones de más ni sale nada; idiomas

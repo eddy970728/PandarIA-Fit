@@ -587,3 +587,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Historial.
 - Tanda lanzada: auditoria.yml 51947676055 (bloque 75, semilla 68, 730 días). No lanzar otra hasta que termine.
+
+## Ronda 80 · 26 dic 2026 · Historial
+- Cola de GitHub: la tanda de auditoria.yml 51947676055 (bloque 75, semilla 68, 730 días) sigue en cola (más de 1 h 40 min sin arrancar); no se lanza otra ni hay informe que revisar. Los «Compilar APK y AAB» y «TestFlight» (v1.15.5) los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (navegador, Android con reloj e iPhone con Glass y reloj): historial-20, historial-23, historial-24, historial-azar-24, historial-datos-20, historial-dias-24, nube-historial-azar-24. SIN HALLAZGOS REALES.
+- Falso positivo arreglado en `nube-historial-24.mjs`: con Liquid Glass el aviso de «Borrar mi copia» es una alerta nativa (no hay botón en pantalla) y la prueba pulsaba un botón que no existe; ahora pulsa solo si existe y espera a que la alerta responda. Pasa en navegador, Android e iPhone (con y sin Glass).
+- Nota de entorno: clon otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
+- Siguiente ronda: Ajustes, copia de seguridad, importar y exportar, nube, música e idiomas.
