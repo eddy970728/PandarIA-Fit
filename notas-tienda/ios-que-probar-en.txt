@@ -1,8 +1,8 @@
-What to test in 2.0 (beta) · round 5 of what's new
+What to test in 2.0 (beta) · round 6 of what's new
 New in this round:
-0) At the gym: in Mi PandarIA, open “At the gym”, choose “Friends only” and swap codes with someone who has 2.0. When you train nearby you see each other, and you can ask for help and say you finished. It uses Bluetooth and Wi-Fi, no internet. Update both phones: this version and the previous one cannot see each other as friends. Phones no longer appear twice and the connection retries by itself.
-1) GPS outings: in Routines, tap + › Cardio now, pick walking, running or cycling, turn on GPS and go out for 15 minutes or more with the screen off. Compare the distance with another app. You can pause and finish on Apple Watch.
-2) Deload week: the watch shows it and, once it ends, you go back to your previous weights.
+0) At the gym, now also with the screen off: start a workout on two phones with 2.0 that are friends, lock them for 10 minutes and check they still see each other. Ask for help: it must arrive as a notification. Walk away slowly and note how many metres it takes to lose each other. Update both phones.
+1) GPS outings: distance is now checked against your steps. Walk for 15 minutes or more, also slowly and with stops, with the screen off, and compare it with another app. On Apple Watch, pause, resume and finish with the iPhone locked.
+2) Deload week: in Routines you see how many days are left; open it to end it early and see your results.
 3) Bell in Nutrition, Water and Fasting with what to look at today.
 4) New awards and challenges, in More › History.
 5) Today's pandas: join, leave and join again; it must not count you twice.
