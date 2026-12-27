@@ -18,7 +18,7 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
     private let q = DispatchQueue(label: "pf.gym")
     private var on = false, wifi = false
     private var cen: CBCentralManager?, per: CBPeripheralManager?, car: CBMutableCharacteristic?
-    private final class Via { let id: String; var p: CBPeripheral?; var c: CBCharacteristic?; var s: CBCentral?; var w: NWConnection?; var lista = false; var cola: [Data] = []; var ocupada = false; init(_ i: String) { id = i } }
+    private final class Via { let id: String; var p: CBPeripheral?; var c: CBCharacteristic?; var s: CBCentral?; var w: NWConnection?; var lista = false; var cola: [Data] = []; var ocupada = false; var espera = false; init(_ i: String) { id = i } }
     private var vias: [String: Via] = [:], espera: [String: Date] = [:], sec = 0
     private var oye: NWListener?, bus: NWBrowser?, nombre = ""
     private var pendientes: [CAPPluginCall] = []
@@ -49,7 +49,7 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
     @objc func empezar(_ call: CAPPluginCall) {
         let w = call.getBool("wifi") ?? true
         q.async {
-            if !self.on { self.on = true; self.wifi = w; if self.perm() == "si" { self.prendeBt() }; if w { self.prendeWifi() } }
+            if !self.on { self.on = true; self.wifi = w; if self.perm() == "si" { self.prendeBt() }; if w { self.prendeWifi() }; self.vuelta += 1; self.repasa(self.vuelta) }
             call.resolve(self.est())
         }
     }
@@ -83,13 +83,35 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
                 return
             }
             if let p = v.p, let c = v.c {
-                if !p.canSendWriteWithoutResponse { return }   // sigue en peripheralIsReady
+                if !p.canSendWriteWithoutResponse && !v.espera {   // sigue en peripheralIsReady; pero a veces iOS dice que no hasta que se escribe la primera vez y nunca avisa: a los 0,6 s se escribe igual
+                    v.espera = true
+                    q.asyncAfter(deadline: .now() + 0.6) { [weak self] in if v.lista && !v.cola.isEmpty { self?.fuerza(v) } else { v.espera = false } }
+                    return
+                }
+                if !p.canSendWriteWithoutResponse { return }
                 v.cola.removeFirst(); if b.count <= p.maximumWriteValueLength(for: .withoutResponse) { p.writeValue(b, for: c, type: .withoutResponse) }
             } else if let s = v.s, let c = car, let m = per {
                 if b.count > s.maximumUpdateValueLength { v.cola.removeFirst(); continue }
                 if !m.updateValue(b, for: c, onSubscribedCentrals: [s]) { return }   // sigue en peripheralManagerIsReady
                 v.cola.removeFirst()
             } else { return }
+        }
+    }
+
+    private func fuerza(_ v: Via) {
+        v.espera = false
+        guard let p = v.p, let c = v.c, p.state == .connected, !v.cola.isEmpty else { return }
+        let b = v.cola.removeFirst(); if b.count <= p.maximumWriteValueLength(for: .withoutResponse) { p.writeValue(b, for: c, type: .withoutResponse) }
+        sigue(v)
+    }
+    // Cada 25 s se vuelve a buscar por las dos radios: iOS avisa una sola vez de cada teléfono, y si esa conexión falla no lo repite.
+    private var vuelta = 0
+    private func repasa(_ n: Int) {
+        q.asyncAfter(deadline: .now() + 25) { [weak self] in
+            guard let s = self, s.on, s.vuelta == n else { return }
+            if let c = s.cen, c.state == .poweredOn { c.stopScan(); s.busca() }
+            if s.wifi { if s.oye == nil || s.bus == nil { s.apagaWifi(); s.prendeWifi() } else if let b = s.bus { s.llama(b.browseResults) } }
+            s.repasa(n)
         }
     }
 
@@ -145,17 +167,21 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
         if let l = try? NWListener(using: param()) {
             l.service = NWListener.Service(name: nombre, type: "_pandariagym._tcp"); oye = l
             l.newConnectionHandler = { [weak self] k in guard let s = self else { return }; if !s.on || s.vias.values.filter({ $0.w != nil }).count >= 12 { k.cancel(); return }; s.sec += 1; s.enchufa(k, "w\(s.sec)") }
+            l.stateUpdateHandler = { [weak self, weak l] st in if case .failed = st, let s = self, let x = l, s.oye === x { x.cancel(); s.oye = nil } }
             l.start(queue: q)
         }
         let b = NWBrowser(for: .bonjour(type: "_pandariagym._tcp", domain: nil), using: param()); bus = b
-        b.browseResultsChangedHandler = { [weak self] rs, _ in guard let s = self, s.on else { return }
-            for r in rs { if case let .service(name, _, _, _) = r.endpoint, name > s.nombre, s.vias["w" + name] == nil { s.enchufa(NWConnection(to: r.endpoint, using: s.param()), "w" + name) } } }   // solo llama el de nombre menor
+        b.browseResultsChangedHandler = { [weak self] rs, _ in if let s = self, s.on { s.llama(rs) } }
+        b.stateUpdateHandler = { [weak self, weak b] st in if case .failed = st, let s = self, let x = b, s.bus === x { x.cancel(); s.bus = nil } }
         b.start(queue: q)
     }
+    private func llama(_ rs: Set<NWBrowser.Result>) { for r in rs { if case let .service(name, _, _, _) = r.endpoint, name > nombre, vias["w" + name] == nil { enchufa(NWConnection(to: r.endpoint, using: param()), "w" + name) } } }   // solo llama el de nombre menor
+    private func apagaWifi() { bus?.cancel(); bus = nil; oye?.cancel(); oye = nil; for v in Array(vias.values) where v.w != nil { saca(v.id) } }
     private func enchufa(_ k: NWConnection, _ id: String) {
         let v = Via(id); v.w = k; vias[id] = v
         k.stateUpdateHandler = { [weak self] st in guard let s = self else { return }; switch st { case .ready: v.lista = true; s.cambia(); s.sigue(v); s.lee(v); case .failed, .cancelled: if let x = s.vias[id], x === v { s.saca(id) }; default: break } }
         k.start(queue: q)
+        q.asyncAfter(deadline: .now() + 12) { [weak self] in if let s = self, let x = s.vias[id], x === v, !v.lista { s.saca(id) } }
     }
     private func lee(_ v: Via) {
         v.w?.receive(minimumIncompleteLength: 1, maximumLength: 1) { [weak self] d, _, fin, e in

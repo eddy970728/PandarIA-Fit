@@ -44,7 +44,7 @@ public class PandaGymPlugin extends Plugin {
     private BluetoothGattServer srv; private BluetoothGattCharacteristic car; private BluetoothLeAdvertiser adv; private BluetoothLeScanner esc;
     private static class Via { final String id; BluetoothGatt g; BluetoothGattCharacteristic c; BluetoothDevice d; Socket s; OutputStream o; int mtu = 23, turno = 0; boolean ocupada = false, lista = false; final ArrayDeque<byte[]> cola = new ArrayDeque<>(); Via(String i) { id = i; } }
     private final Map<String, Via> vias = new HashMap<>(); private final Map<String, Long> espera = new HashMap<>(); private int sec = 0;
-    private NsdManager nsd; private ServerSocket oye; private String nombre = ""; private NsdManager.RegistrationListener reg; private NsdManager.DiscoveryListener bus; private boolean resolviendo = false; private final ArrayDeque<NsdServiceInfo> porResolver = new ArrayDeque<>(); private BroadcastReceiver rx;
+    private NsdManager nsd; private ServerSocket oye; private String nombre = ""; private NsdManager.RegistrationListener reg; private NsdManager.DiscoveryListener bus; private boolean resolviendo = false; private final Map<String, NsdServiceInfo> hallados = new HashMap<>(); private int vuelta = 0; private final ArrayDeque<NsdServiceInfo> porResolver = new ArrayDeque<>(); private BroadcastReceiver rx;
 
     @Override public void load() { HandlerThread t = new HandlerThread("pf-gym"); t.start(); h = new Handler(t.getLooper()); bm = (BluetoothManager) getContext().getSystemService(Context.BLUETOOTH_SERVICE); ba = bm == null ? null : bm.getAdapter(); }
     @Override protected void handleOnDestroy() { h.post(this::apaga); }
@@ -56,7 +56,7 @@ public class PandaGymPlugin extends Plugin {
     @PluginMethod public void permiso(PluginCall c) { if (tiene()) { c.resolve(est()); return; } requestPermissionForAlias(alias(), c, "tras"); }
     @PermissionCallback private void tras(PluginCall c) { if (c != null) c.resolve(est()); }
     @PluginMethod public void ajustes(PluginCall c) { try { Intent i = "bluetooth".equals(c.getString("cual", "app")) ? new Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS) : new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", getContext().getPackageName(), null)); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); getContext().startActivity(i); } catch (Exception ignored) { } c.resolve(); }
-    @PluginMethod public void empezar(PluginCall c) { final boolean w = Boolean.TRUE.equals(c.getBoolean("wifi", true)); h.post(() -> { if (!on) { on = true; wifi = w; oyeApagado(); if (tiene()) prendeBt(); if (wifi) prendeWifi(); } c.resolve(est()); }); }
+    @PluginMethod public void empezar(PluginCall c) { final boolean w = Boolean.TRUE.equals(c.getBoolean("wifi", true)); h.post(() -> { if (!on) { on = true; wifi = w; oyeApagado(); if (tiene()) prendeBt(); if (wifi) prendeWifi(); repasa(++vuelta); } c.resolve(est()); }); }
     @PluginMethod public void parar(PluginCall c) { h.post(() -> { apaga(); c.resolve(est()); }); }
     @PluginMethod public void emitir(PluginCall c) { final byte[] b; try { b = Base64.decode(c.getString("b", ""), Base64.NO_WRAP); } catch (Exception e) { c.reject("b"); return; } final String menos = c.getString("menos", ""); if (b.length < 16 || b.length > TAM) { c.reject("tam"); return; } h.post(() -> { if (on) for (Via v : copia()) if (v.lista && !v.id.equals(menos)) { if (v.cola.size() < 60) v.cola.add(b); sigue(v); } }); c.resolve(); }
     /** AES-256-GCM del sistema para lo de amigos. */
@@ -134,11 +134,13 @@ public class PandaGymPlugin extends Plugin {
             NsdServiceInfo i = new NsdServiceInfo(); i.setServiceName(nombre); i.setServiceType(BONJOUR); i.setPort(oye.getLocalPort());
             reg = new NsdManager.RegistrationListener() { public void onRegistrationFailed(NsdServiceInfo a, int e) { } public void onUnregistrationFailed(NsdServiceInfo a, int e) { } public void onServiceRegistered(NsdServiceInfo a) { h.post(() -> nombre = a.getServiceName()); } public void onServiceUnregistered(NsdServiceInfo a) { } };
             nsd.registerService(i, NsdManager.PROTOCOL_DNS_SD, reg);
-            bus = new NsdManager.DiscoveryListener() { public void onStartDiscoveryFailed(String t, int e) { } public void onStopDiscoveryFailed(String t, int e) { } public void onDiscoveryStarted(String t) { } public void onDiscoveryStopped(String t) { } public void onServiceLost(NsdServiceInfo a) { }
-                public void onServiceFound(NsdServiceInfo a) { h.post(() -> { if (on && a.getServiceName().compareTo(nombre) > 0) { porResolver.add(a); resuelve(); } }); } };   // solo llama el de nombre menor: una conexión por pareja
+            bus = new NsdManager.DiscoveryListener() { public void onStartDiscoveryFailed(String t, int e) { } public void onStopDiscoveryFailed(String t, int e) { } public void onDiscoveryStarted(String t) { } public void onDiscoveryStopped(String t) { } public void onServiceLost(NsdServiceInfo a) { h.post(() -> hallados.remove(a.getServiceName())); }
+                public void onServiceFound(NsdServiceInfo a) { h.post(() -> { if (on && a.getServiceName().compareTo(nombre) > 0) { hallados.put(a.getServiceName(), a); porResolver.add(a); resuelve(); } }); } };   // solo llama el de nombre menor: una conexión por pareja
             nsd.discoverServices(BONJOUR, NsdManager.PROTOCOL_DNS_SD, bus);
         } catch (Exception e) { apagaWifi(); }
     }
+    /** Android avisa una vez de cada teléfono del wifi: si esa conexión falla o se corta, aquí se reintenta. */
+    private void repasa(int n) { h.postDelayed(() -> { if (!on || n != vuelta) return; for (Map.Entry<String, NsdServiceInfo> e : hallados.entrySet()) { boolean ya; synchronized (vias) { ya = vias.containsKey("w" + e.getKey()); } if (!ya) porResolver.add(e.getValue()); } resuelve(); repasa(n); }, 25000); }
     private void resuelve() {
         if (resolviendo || !on || nsd == null) return; NsdServiceInfo a = porResolver.poll(); if (a == null) return; String id = "w" + a.getServiceName(); synchronized (vias) { if (vias.containsKey(id)) { h.post(this::resuelve); return; } } resolviendo = true;
         try { nsd.resolveService(a, new NsdManager.ResolveListener() { public void onResolveFailed(NsdServiceInfo x, int e) { h.post(() -> { resolviendo = false; resuelve(); }); }
@@ -149,6 +151,6 @@ public class PandaGymPlugin extends Plugin {
             new Thread(() -> { try { while (true) { int n = in.readUnsignedByte(); if (n < 16 || n > TAM) break; byte[] b = new byte[n]; in.readFully(b); llega(id, b); } } catch (Exception ignored) { } h.post(() -> { Via x; synchronized (vias) { x = vias.get(id); } if (x == v) saca(id); }); }).start();
         } catch (Exception e) { try { k.close(); } catch (Exception ignored) { } }
     }
-    private void apagaWifi() { try { if (nsd != null && bus != null) nsd.stopServiceDiscovery(bus); } catch (Exception ignored) { } try { if (nsd != null && reg != null) nsd.unregisterService(reg); } catch (Exception ignored) { } try { if (oye != null) oye.close(); } catch (Exception ignored) { } for (Via v : copia()) if (v.s != null) saca(v.id); bus = null; reg = null; oye = null; porResolver.clear(); resolviendo = false; }
+    private void apagaWifi() { try { if (nsd != null && bus != null) nsd.stopServiceDiscovery(bus); } catch (Exception ignored) { } try { if (nsd != null && reg != null) nsd.unregisterService(reg); } catch (Exception ignored) { } try { if (oye != null) oye.close(); } catch (Exception ignored) { } for (Via v : copia()) if (v.s != null) saca(v.id); bus = null; reg = null; oye = null; porResolver.clear(); hallados.clear(); resolviendo = false; }
     private void apaga() { if (!on) return; on = false; apagaBt(); apagaWifi(); try { if (rx != null) getContext().unregisterReceiver(rx); } catch (Exception ignored) { } rx = null; cambia(); }
 }
