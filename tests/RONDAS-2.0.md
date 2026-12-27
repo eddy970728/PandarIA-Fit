@@ -655,3 +655,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
   - Resto: «navigation not implemented» de jsdom (valorarApp, pfMail…), «faltan N entrenos por rutina eliminada (con aviso)» y errores de Filesystem de iOS simulador: ya aceptados.
 - Siguiente ronda: Historial.
 - Tanda lanzada: auditoria.yml (bloque 84, semilla 71, 730 días). No lanzar otra hasta que termine.
+
+## Ronda 88 · 27 dic 2026 · Historial
+- Cola de GitHub: la tanda de auditoria.yml 52058601179 (bloque 84, semilla 71, 730 días) sigue en cola; no se lanza otra ni hay informe que revisar. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (navegador, Android con reloj, iPhone con Glass y reloj): historial-20, historial-23, historial-24, historial-azar-24, historial-datos-20, historial-dias-24. SIN HALLAZGOS.
+- Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 reinstalado en /home/claude/deps (enlazado, sin subir).
+- Siguiente ronda: Ajustes, copia de seguridad, importar y exportar, nube, música e idiomas.
