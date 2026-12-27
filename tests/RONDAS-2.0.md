@@ -678,3 +678,4 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
   - Resto: «navigation not implemented» de jsdom y «faltan N entrenos por rutina eliminada (con aviso)»: ya aceptados.
 - Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Mi PandarIA y misiones.
+- Tanda lanzada: auditoria.yml (bloque 87, semilla 72, 1095 días). No lanzar otra hasta que termine.
