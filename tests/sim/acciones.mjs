@@ -49,7 +49,7 @@ export const ESTADOS = [
   `(()=>{ const f=nut().fast; f.deshacer={a:{start:Date.now()-15*3600e3,goalH:16},end:Date.now()-60000,guardado:true}; save(true); A.tab('nutricion'); NSEG='ayuno'; render(); })()`,
   `(()=>{ const s0=S.sessions[0]; for(let k=0;k<160;k++){ const s=JSON.parse(JSON.stringify(s0)); s.id='v'+k; s.end=Date.now()-(60+k*4)*DAY; s.start=s.end-3600e3; S.sessions.unshift(s);} save(true); A.tab('historial'); })()`,
   `A.tab('historial'); try{ HSEG='retos'; }catch(e){} render();`,
-  `openLayer('wizGrupo',{muscles:['pecho','espalda'],goal:'musculo',minutes:45});`,
+  `openLayer('wizGrupo',{muscles:['pecho','dorsales'],goal:'musculo',minutes:45});`,
   `A.mpPausaIni(5); A.tab('mipandaria');`,
   `A.openIntervals(); A.intStart();`,
   W1 + ` A.guiAbrir && A.guiAbrir();`,

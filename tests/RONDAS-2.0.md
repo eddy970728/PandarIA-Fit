@@ -644,3 +644,13 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Repasadas en verde (navegador, Android con reloj, iPhone con Glass y reloj): agua-20 (108), agua-24 (1 068), agua-azar-24 (1 806), agua-borrar-25 (489), agua-celebra-24 (21), agua-datos-23 (1 104), agua-flujo-24 (305), pandas-25 (67), bilbo-pausa-24 (16), widgets-mascota-24 (223/217), tono-24 (18 243–18 676), musica-24 (73). SIN HALLAZGOS.
 - Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 reinstalado en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Ayuno.
+
+## Ronda 87 · 27 dic 2026 · Ayuno + informe de la tanda del bloque 81
+- Tanda auditoria.yml 52029960324 (bloque 81, semilla 70, 365 días, commit a071a9c) terminó bien tras 2 h 22 min; informe revisado (16 alertas). «Play · subir un paquete» (2.0.350) falló en 45 s: lo lanzó la sesión principal, solo se apunta aquí. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde: ayuno-20, ayuno-23, ayuno-24 (110, navegador/Android/iPhone con Glass y reloj), ayuno-azar-24, ayuno-datos-20, ayuno-flujo-24 (72), ayuno-veto-24, ayuno-reloj-24 (63), avisos-20 y tono-24 (Android). SIN HALLAZGOS REALES en Ayuno.
+- Informe de la tanda, revisado a mano (reproducido con la misma persona, semilla y bloque):
+  - `wgGo` «Cannot read properties of undefined (reading 'toLowerCase')» (4 personas): FALSO POSITIVO de la prueba. El camino de `rutas-acciones.json` y `acciones.mjs` abría «Rutina por grupo muscular» con el músculo `'espalda'`, que no existe (la clave real es `'dorsales'`); la pantalla real no puede producir esa clave. Reproducido con `'espalda'` (falla) y `'dorsales'` (ok). Corregido en las dos pruebas.
+  - «vuelve tras N días y sugiere más peso (4 → 4,536 kg)» (2 personas): FALSO POSITIVO del oráculo. Reproducido con U8051 Q050: la última sesión real (en la ventana de descarga) fue con 4,536 kg (10 lb) y la app sugiere como mucho ese peso (la pausa se cuenta desde la última sesión); el oráculo comparaba con la última sesión «normal» (4 kg). Ahora compara con lo más pesado de la última sesión real.
+  - «salto de peso» peso_muerto 35 → 47,5 kg (U8203 Q202) y peso_muerto_rumano 25 → 31,75 kg (U8025 Q024), y «dolor en rojo en prensa_unilateral, sugiere 30 kg (la última vez 25)»: NO se reproducen con la misma persona y semilla (0 números). En observación; no se apuntan en Correcciones.
+  - Resto: «navigation not implemented» de jsdom (valorarApp, pfMail…), «faltan N entrenos por rutina eliminada (con aviso)» y errores de Filesystem de iOS simulador: ya aceptados.
+- Siguiente ronda: Historial.

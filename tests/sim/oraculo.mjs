@@ -101,7 +101,8 @@ export const oraculoJS = (o = {}) => `(()=>{ try { const RAROS=${!!o.raros};
       const vuelve=/molestia|carga normal|día suave|discomfort|normal load|easy day|incômodo|carga normal|dia leve/i.test(String(sg.why||''));
       if (!vuelve && k>last*tope+i0+0.01) num('salto de peso: '+it.exId+' de '+last+' a '+k+' kg (más del '+Math.round((tope-1)*100)+' % y de un disco) · «'+String(sg.why||'').slice(0,90)+'» · '+(typeof exUnit==='function'?exUnit(it.exId):'')+' · inc '+(+i0).toFixed(2)+' · series '+(h.sets||[]).map(x=>(+x.kg).toFixed(1)+'x'+x.reps+(x.rir!=null?'@'+x.rir:'')+(x.m?'/'+x.m:'')).join(' ')+' · '+H8.length+' sesiones');
       if (typeof dolorRojo==='function'&&dolorRojo(it.exId)&&k>last*0.8+i0+0.01) regla('dolor en rojo en '+it.exId+' y aun así sugiere '+k+' kg (la última vez '+last+'; debería bajar un 25 %)');
-      if (dias>60&&k>last+0.01) regla('vuelve tras '+Math.round(dias)+' días sin '+it.exId+' y le sugiere más peso que la última vez ('+last+' → '+k+' kg)');
+      { const ult=Math.max(last,...(h0.sets||[]).filter(x=>!x.m&&x.t!=='c'&&+x.kg>0).map(x=>+x.kg)); /* la pausa se cuenta desde la ÚLTIMA sesión (también en descarga): el tope es lo que levantó entonces, no la última «normal» */
+        if (dias>60&&k>ult+0.01) regla('vuelve tras '+Math.round(dias)+' días sin '+it.exId+' y le sugiere más peso que la última vez ('+ult+' → '+k+' kg)'); }
     } } catch(e){ num('progresión: '+String(e&&e.message||e).slice(0,120)); }
   // 7) avisos de salud en pantalla: come muy poco, pierde peso muy rápido, diabetes con ayuno
   try { const ver=t=>{ MODALS.length=0; renderModals(); LAYERS.length=0; renderLayers(); if (t==='nutricion') NSUB='hoy'; /* 2.0: como la barra de abajo, que siempre entra en Hoy */ A.tab(t); return (document.getElementById('view')||{}).textContent||''; };
