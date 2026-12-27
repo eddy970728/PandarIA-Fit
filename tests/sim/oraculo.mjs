@@ -91,7 +91,9 @@ export const oraculoJS = (o = {}) => `(()=>{ try { const RAROS=${!!o.raros};
   // 6) progresión de pesos (tanda 2): lo que PandarIA sugiere para la próxima vez, ejercicio por ejercicio, en sus rutinas con PandarIA
   try { const inc=(ex)=>typeof incFor==='function'?incFor(ex):2.5;
     for (const r of S.routines.filter(r=>!r.archived&&r.pandaria)) for (const it of r.items){ if (it.warm||it.cool) continue; const ex=getEx(it.exId); if (!ex||ex.mode!=='p') continue;
-      const H8=exHistory(it.exId,8), h0=H8[0]; if (!h0) continue; const h=H8.find(x=>!(typeof inDeloadWindow==='function'&&inDeloadWindow(x.date))&&!x.aj)||h0; /* misma referencia que usa la app: la última sesión normal (sin descarga ni día aligerado) */
+      const H8=exHistory(it.exId,8), h0=H8[0]; if (!h0) continue; /* misma referencia que usa la app: la última sesión normal (sin descarga ni día aligerado). 27 dic: la app manda la fase GUARDADA en cada sesión (x.fase, como faseDe) y solo cuenta una de descarga si en ella se hizo al menos lo mismo que en la anterior normal (mejorD); antes el oráculo miraba si la fecha cae hoy en la ventana de descarga y daba 24 «saltos de peso» falsos */
+      const mejorD=h=>{ const n=H8.find(x=>x.fase!=='descarga'&&!x.aj&&x.date<h.date); if (!n) return false; const mk=x=>Math.max(0,...x.sets.filter(z=>!z.m).map(z=>+z.kg||0)), mr=(x,k)=>Math.max(0,...x.sets.filter(z=>!z.m&&(+z.kg||0)>=k).map(z=>+(ex.mode==='t'?z.time:z.reps)||0)); const a=mk(h), b=mk(n); return a>0&&a>=b&&(a>b||mr(h,a)>=mr(n,b)); };
+      const h=H8.find(x=>!x.aj&&(x.fase!=='descarga'||mejorD(x)))||h0;
       const ms=(h.sets||[]).filter(x=>!x.m&&x.t!=='c'&&+x.kg>0); if (!ms.length) continue;
       const last=Math.max(...ms.map(x=>+x.kg)), wi=it.sets.findIndex(x=>x.t!=='c'); if (wi<0) continue; chk();
       const sg=suggestSet(r,it,wi), k=+sg.kg||0, dias=(Date.now()-h0.date)/DAY, i0=inc(ex);
