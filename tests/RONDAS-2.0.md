@@ -622,3 +622,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Repasadas en verde (navegador, Android con reloj, iPhone con Glass y reloj): rutinas-20 (165), editor-24 (195), entreno-curso-23 (441), entrenos-detalle-24 (22), nombres-rutinas, rutina-archivar, rutinas-azar-24 (426), rutinas-datos-20 (417). SIN HALLAZGOS.
 - Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 reinstalado en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Nutrición › Hoy, Recetas, Despensa y diario (revisar el aviso «grasa 63 g ≠ 52 g» de Q016 pendiente de la ronda 79).
+
+## Ronda 85 · 26 dic 2026 · Nutrición › Hoy, Recetas, Despensa y diario
+- Cola de GitHub: la tanda de auditoria.yml 51989871558 (bloque 78, 1095 días) salió cancelada tras 5 h 27 min (sin informe que revisar); no había otra en curso. «Compilar APK y AAB», «TestFlight» y «Play · subir un paquete» (2.0.350) los lanzó la sesión principal: no se tocan (el de Play falló en 45 s; solo se apunta aquí). No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (navegador, Android con reloj, iPhone con Glass y reloj): nutricion-20 (123), nutricion-24 (396), nutricion-azar-24 (5 409), nutricion-datos-20 (453), nutricion-pestanas-25 (288), misrecetas-25 (84), despensa-datos-23, despensa-paridad, diario-flujo-24 (438); recetario-20 en navegador y con PLAT sin NATIVO. SIN HALLAZGOS REALES.
+- Aviso pendiente de la ronda 79 «grasa 63 g ≠ 52 g (peso de referencia 65)»: FALSO POSITIVO del oráculo. Reproducido: en Premium con «grasa mínima» activa (es lo normal al empezar) la app sube la grasa al 20 % de las calorías a propósito (175–195 cm, 65 kg, ganar: 57 g en vez de 52 g). El oráculo (`tests/sim/oraculo.mjs`) no lo contemplaba; ahora lo acepta cuando `grasaMinOn()` y la grasa es el 20 % de las calorías.
+- Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 reinstalado en /home/claude/deps (enlazado, sin subir). `recetario-20` solo vale sin NATIVO (ya sabido).
+- Siguiente ronda: Agua y mascotas.
