@@ -25,6 +25,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Sin resolver: «clase guiada sin ninguna postura guardada» (usuario Q091, días 405–417). Una clase de yoga completa, con pausas o con saltos, sí guarda las posturas; probablemente es la cuenta de la prueba (da 0 si ya no hay entreno abierto). El mensaje ahora dice si había entreno abierto, cuántos ejercicios y cuánta voz, para ver la causa en la próxima tanda.
 - Aceptados: `jsdom: Not implemented: navigation` (ya en aceptados.txt).
 - Siguiente ronda: Agua y mascotas.
+- Tanda lanzada: auditoria.yml (bloque 81, semilla 70, 365 días). No lanzar otra hasta que termine.
 - Estado: commit 9bc1764 en v2.0 con `pruebas.mjs` «✓ Todo correcto»; SIN subir a las tiendas (la última subida fue a las 04:33 UTC; la próxima, a partir de las 10:33 UTC). Tanda lanzada: bloque 18, semilla 49, 365 días (run 50593387748).
 
 ## Ronda 4 · 20 dic 08:10 UTC · Agua y mascotas
@@ -164,6 +165,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Pruebas en `nutricion-20` (41 × 3); `pruebas.mjs` completo correcto.
 - Sin subir aún (última subida 15:42 UTC, otra sesión; siguiente a partir de las 21:42). Tanda 50777224607 aún en curso.
 - Siguiente ronda: Agua y mascotas.
+- Tanda lanzada: auditoria.yml (bloque 81, semilla 70, 365 días). No lanzar otra hasta que termine.
 
 ## Ronda 21 · 21 dic 19:10 UTC (16:10 Montevideo) · Agua y mascotas
 - ERROR REAL (arreglado, uso normal; también en la 1.15): la racha actual y la mejor racha de agua tenían un tope de 120 días (con 200 salía 120).
@@ -233,6 +235,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL (arreglado, poco frecuente; también en la 1.15): «Deshacer» al eliminar una rutina (con sus entrenos), al eliminar una rutina archivada o al limpiar entrenos y ayunos de prueba devolvía la lista vieja entera y quitaba lo guardado después (un entreno terminado, una rutina creada) en los 6 s del aviso; además, al eliminar una rutina, «Deshacer» devolvía el plan semanal viejo y borraba cambios hechos después. Ahora reinserta solo lo borrado, en su sitio (`reponerItems`), y no toca el plan. Misma clase de fallo que las rondas 23 y 24.
 - Test nuevo: `tests/borrar-23.mjs` (10 comprobaciones × 3 plataformas; 19 fallos sin el arreglo, 0 con él; enganchado en `pruebas.mjs`). Nota: con iPhone + Liquid Glass las preguntas de confirmar son avisos nativos (el simulador no las dibuja), por eso la prueba acepta la pregunta sin dibujarla.
 - Siguiente ronda: Agua y mascotas.
+- Tanda lanzada: auditoria.yml (bloque 81, semilla 70, 365 días). No lanzar otra hasta que termine.
 
 ## Ronda 30 · 22 dic 10:30 UTC (07:30 Montevideo) · Agua y mascotas
 - Cola de GitHub: tanda 51013889461 en curso y otras 2 en cola, más la subida de TestFlight; no se lanza otra tanda ni otra subida (Android compiló bien a las 08:44 UTC).
@@ -281,6 +284,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Cola de GitHub: la tanda bloque 33, semilla 54 (run 51182675586) sigue en marcha (la plataforma la mantiene «queued» con jobs en curso); no se lanza otra. Android y TestFlight del 22 dic 22:42 UTC compilaron bien.
 - Prueba nueva `tests/nutricion-24.mjs` (396 comprobaciones en 3 plataformas): Nutrición › Hoy con los cuatro apartados abiertos (Mis alimentos, Comido frente a gastado, El día por horas, Tendencias) y 14 días de diario, agua y entrenos × gratis/Premium/menor de edad × es/en/pt: totales de los cuadros = anillo, día por horas ordenado y con el agua junta, balance con etiqueta que coincide con el signo, un entreno no baja el gasto, cada botón sin NaN ni errores. SIN ERRORES REALES. Falsos positivos de mi prueba corregidos en la prueba: «Preparando las recetas…» es un aviso de carga (no un texto cortado) y las horas de en son de 12 h (había que compararlas como minutos).
 - Siguiente ronda: Agua y mascotas.
+- Tanda lanzada: auditoria.yml (bloque 81, semilla 70, 365 días). No lanzar otra hasta que termine.
 
 ## Ronda 38 · 23 dic 02:10 UTC (23:10 Montevideo del 22) · Agua y mascotas
 - Cola de GitHub: dos tandas de auditoría (51216123600 y 51216127873, lanzadas por otra sesión) siguen «queued»; no se lanza otra. TestFlight 123 falló en la máquina Mac (lo lleva la sesión principal con la rama diag-mac); Android 2.0.300 compiló bien.
@@ -395,6 +399,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - ERROR REAL (corregido en v2.0; no es de la batería 3), reproducido a mano: «Crear alimento» existía pero no había forma de borrar un alimento propio. En gratis el tope es de 10 (propios + recetas), así que al llegar a 10 no se podía crear otro nunca más, ni quitar uno equivocado. Ahora cada fila de «Mis alimentos» lleva un botón de borrar con confirmación («Tu diario no cambia») y «Deshacer» (devuelve el alimento, su favorito y su código de barras). Las entradas del diario conservan sus números; al tocar una entrada de un alimento borrado se ofrece «Quitar del diario» como ya hacía. Prueba nueva `tests/alimentos-propios-24.mjs` (74 comprobaciones; es/en/pt × gratis/Premium × 3 plataformas; enganchada en `pruebas.mjs`). Está igual en la 1.15 (no es un fallo de datos; sin parche).
 - Falsos positivos de mi prueba (corregidos en la prueba): en iPhone+Glass el aviso de confirmar y el menú son nativos (no hay `data-a=cbm`), y capas de una vuelta anterior quedaban abiertas.
 - Siguiente ronda: Agua y mascotas.
+- Tanda lanzada: auditoria.yml (bloque 81, semilla 70, 365 días). No lanzar otra hasta que termine.
 
 ## Ronda 54 · 24 dic 2026 · Agua y mascotas (al azar) + informe de la tanda bloque 45
 - Informe bloque 45 (303 personas, 3 años, commit f0fd9fc): `correcciones-t3` («2 mal») y `nutricion-casos` («1 con cifras distintas») eran FALSOS POSITIVOS ya corregidos en 65171cd (posterior a ese commit); con el código actual dan 31 bien · 0 mal y 66 casos · 0 distintas. `correcciones-b3` (#35 singular con 1) es de la batería 3. «errores 10» = jsdom «Not implemented: navigation»; «datos 20» = entrenos de rutinas eliminadas con aviso. El «nuevo» (`claro`, readFile/NativePurchases) ya estaba aceptado.
@@ -448,6 +453,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Falsos positivos de mi prueba (corregidos en la prueba): los textos de «quedan / por encima» en inglés y portugués («over your 2.110 kcal goal», «Faltam … de …», «acima da sua meta de»).
 - Nota de entorno: el clon estaba atascado en un rebase viejo; lo abandoné y lo alineé con origin/v2.0.
 - Siguiente ronda: Agua y mascotas.
+- Tanda lanzada: auditoria.yml (bloque 81, semilla 70, 365 días). No lanzar otra hasta que termine.
 
 ## Ronda 62 · 24 dic 2026 · Agua y mascotas (cantidades raras y unidades) + informe de la tanda bloque 54
 - Informe bloque 54 (303 personas, 365 días, commit 04a6de9) revisado: «errores 78» = jsdom «Not implemented: navigation» (valorarApp, pfMail, abrir rutina); «datos 13» = entrenos de rutinas eliminadas con aviso; «Consejos sin tarjetas ni aviso» = falso positivo ya corregido en la prueba en la ronda 57 (el commit de la tanda es anterior). El job «iphone-simulador» salió cancelado (no es de la app). SIN ERRORES NUEVOS.
@@ -514,6 +520,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Observación, no se apunta (solo con copia editada a mano): una entrada con una comida que no existe (p. ej. «brunch») sí suma en el total de Hoy (720 kcal) pero no sale en ninguna de las 5 tarjetas de comida (600 kcal). La app siempre guarda `desayuno/almuerzo/merienda/cena/snack` y no hay rastro en el historial de otro valor. Los ids repetidos sí los arregla la importación (`dup` → `dup-1b6u`).
 - Nota de entorno: el clon estaba otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 instalado fuera del repo y enlazado (`node_modules` sin subir).
 - Siguiente ronda: Agua y mascotas.
+- Tanda lanzada: auditoria.yml (bloque 81, semilla 70, 365 días). No lanzar otra hasta que termine.
 
 ## Ronda 70 · 25 dic 2026 · Agua y mascotas + informe de la tanda bloque 63
 - Informe de la tanda 51798064984 (bloque 63, semilla 64, 365 días) revisado: «errores 84» = jsdom «Not implemented: navigation»; «datos 16» = entrenos de rutinas eliminadas con aviso; Filesystem readFile/mkdir = simulador (aceptado). Nuevo en el emulador de Android: «el botón atrás no cerró la pantalla abierta» (capas 1 → 1, profile → profile). Es el fallo intermitente ya visto el 24 dic (2 de 6 tandas, pasó en otra); el código de `onBack` cierra la capa con `goBack()` y no hay forma de reproducirlo sin el emulador. EN ESTUDIO, no se apunta en Correcciones.
@@ -571,6 +578,7 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - recetario-20 solo vale sin PLAT/NATIVO (ya sabido).
 - Nota de entorno: clon otra vez atascado en un rebase; lo abandoné y lo alineé con origin/v2.0. jsdom 26.1.0 en /home/claude/deps.
 - Siguiente ronda: Agua y mascotas.
+- Tanda lanzada: auditoria.yml (bloque 81, semilla 70, 365 días). No lanzar otra hasta que termine.
 - Tanda lanzada: auditoria.yml (bloque 72, semilla 67, 365 días). No lanzar otra hasta que termine.
 
 ## Ronda 78 · 26 dic 2026 · Agua y mascotas
@@ -629,3 +637,4 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Aviso pendiente de la ronda 79 «grasa 63 g ≠ 52 g (peso de referencia 65)»: FALSO POSITIVO del oráculo. Reproducido: en Premium con «grasa mínima» activa (es lo normal al empezar) la app sube la grasa al 20 % de las calorías a propósito (175–195 cm, 65 kg, ganar: 57 g en vez de 52 g). El oráculo (`tests/sim/oraculo.mjs`) no lo contemplaba; ahora lo acepta cuando `grasaMinOn()` y la grasa es el 20 % de las calorías.
 - Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 reinstalado en /home/claude/deps (enlazado, sin subir). `recetario-20` solo vale sin NATIVO (ya sabido).
 - Siguiente ronda: Agua y mascotas.
+- Tanda lanzada: auditoria.yml (bloque 81, semilla 70, 365 días). No lanzar otra hasta que termine.
