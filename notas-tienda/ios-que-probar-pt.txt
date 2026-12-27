@@ -1,6 +1,6 @@
-O que testar na 2.0 (beta) · rodada 4 de novidades
+O que testar na 2.0 (beta) · rodada 5 de novidades
 Novo nesta rodada:
-0) Na academia: em Mi PandarIA, abra “Na academia”, escolha “Só amigos” e troque códigos com alguém que tenha a 2.0. Ao treinar por perto, vocês se veem, e podem pedir ajuda e avisar que terminaram. Usa Bluetooth e Wi-Fi, sem internet.
+0) Na academia: em Mi PandarIA, abra “Na academia”, escolha “Só amigos” e troque códigos com alguém que tenha a 2.0. Ao treinar por perto, vocês se veem, e podem pedir ajuda e avisar que terminaram. Usa Bluetooth e Wi-Fi, sem internet. Atualize os dois celulares: esta versão e a anterior não se entendem entre amigos. Os celulares não aparecem mais repetidos e a conexão tenta de novo sozinha.
 1) Saídas com GPS: em Rotinas, toque em + › Cardio agora, escolha caminhar, correr ou pedalar, ative o GPS e saia por 15 minutos ou mais com a tela apagada. Compare a distância com outro app. No Apple Watch você pode pausar e terminar.
 2) Semana de deload: o relógio avisa e, ao terminar, você volta aos seus pesos de antes.
 3) Sininho em Nutrição, Água e Jejum, com o que ver hoje.
