@@ -88,7 +88,7 @@ p,li{color:#c9ced8} .muted{color:#8b94a3;font-size:13px}
 <p>When you scan a product, the scanner processes the image on your phone and the image is not sent. On iPhone, the reader is Apple’s own, which comes with the system. On Android it is Google’s ML Kit, which may send Google technical data to know whether it works well: the phone model and system, the app version, timings, errors and an installation identifier, which does not carry your name. We do not receive those data. To look up the product, the app sends only the barcode number to Open Food Facts, an open food database; it does not send your name, your account or your health data. As with any internet connection, Open Food Facts receives your connection’s IP address. The products you save stay on your phone (and in your Drive backup, if you turn it on). Product data come from Open Food Facts, under the ODbL license.</p>
 
 <h2>GPS outings (optional)</h2>
-<p>If you turn on “Measure distance with GPS” in Cardio, the app uses your phone’s precise location to work out the distance, pace, stops and climb of that outing, and to draw its route. It comes turned off and your phone asks for permission the first time.</p>
+<p>If you turn on “Measure distance with GPS” in Cardio, the app uses your phone’s precise location to work out the distance, pace, stops and climb of that outing, and to draw its route. It comes turned off and your phone asks for permission the first time. On walks and runs it also counts your steps with the phone’s sensor so the distance is right; on Android it asks for permission and, if you say no, it measures with GPS only.</p>
 <ul>
 <li><b>When it is used:</b> only from the moment you tap Start until you tap Finish or Discard, also with the screen off or another app in front. While it measures, your phone shows it with a notification or an indicator. Outside an outing, the app does not use your location.</li>
 <li><b>Where it stays:</b> the route is saved on your phone, inside that workout. We do not receive it, it is not used for advertising and it is not shared with anyone.</li>
@@ -96,6 +96,15 @@ p,li{color:#c9ced8} .muted{color:#8b94a3;font-size:13px}
 <li><b>How to delete it:</b> deleting the workout deletes its route. You can remove the permission at any time in your phone’s settings; everything else works the same.</li>
 </ul>
 
+<h2>At the gym (optional)</h2>
+<p>It comes turned off. If you turn it on, your phone communicates over Bluetooth, and over the Wi-Fi network it is connected to, with nearby phones that also have it on. It works while you train, also with the screen off; if you are not training, with its screen open and up to 30 minutes after you leave the app. On Android a fixed notification shows it. It does not go through the internet or our servers.</p>
+<ul>
+<li><b>In public mode:</b> others see a random name that changes every day, your points today and your rank. It is for people aged 18 or over.</li>
+<li><b>Your friends,</b> who are the people that have your code and whose code you have, also see the exercise and set you are doing, whether you are resting and the notices you send them. That is encrypted. Other phones may pass it on without being able to read it.</li>
+<li><b>What is never sent:</b> your name, your weight, your meals, your location or your health data.</li>
+<li><b>Where it stays:</b> your friends’ codes and nicknames are stored on your phone and in your backups.</li>
+<li><b>Permissions:</b> Bluetooth or nearby devices. On Android 11 and earlier, the system requires the location permission to search by Bluetooth; we do not use it to know where you are.</li>
+</ul>
 <h2>Weather (optional)</h2>
 <p>The weather appears only if you choose a city from the app’s list. The weather does not ask for your location or use it. To get the forecast, the app sends our server, hosted on Cloudflare, only the approximate coordinates of that city: it does not send your name, your account or your health data. Our server asks the Norwegian Meteorological Institute (MET Norway) for the forecast, which receives only those coordinates, and does not store who asked. As with any internet connection, Cloudflare receives your connection’s IP address so it can answer you. The city, the forecast and the temperature of your outdoor sessions stay on your phone (the city and the sessions also in your Drive backup, if you turn it on). You can hide the weather in Nutrition › Today › Edit. Forecast by MET Norway and cities by GeoNames, under the CC BY 4.0 license.</p>
 

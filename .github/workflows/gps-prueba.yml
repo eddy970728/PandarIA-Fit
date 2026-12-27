@@ -45,6 +45,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq imagemagick >/dev/null 2>&1; for f in out/gps/*.png; do [ -f "$f" ] || continue; convert "$f" -resize 360x "$f.jpg" || continue; base64 -w 30000 "$f.jpg" | awk -v n=$(basename "$f").jpg '{print "@@IMG " n " " NR " " $0}'; done
   iphone:
+    if: ${{ !contains(github.event.head_commit.message,'[solo-droid]') }}
     runs-on: xcode-27
     timeout-minutes: 75
     steps:
@@ -73,6 +74,7 @@ jobs:
           xcrun simctl terminate $U $ID; sleep 30; (xcrun simctl launch --console-pty $U $ID > c2.log 2>&1 &) ; sleep 35; xcrun simctl io $U screenshot --display=1 g3.png || xcrun simctl io $U screenshot g3.png || true; echo "--- tras cerrarla"; grep "@@GPS" c2.log | cut -c1-420
           for f in g1 g2 g3; do sips -Z 800 $f.png --out $f.s.png >/dev/null; base64 -i $f.s.png | tr -d '\n' | fold -w 30000 | awk -v n=$f.png '{print "@@IMG " n " " NR " " $0}'; done
   reloj:
+    if: ${{ !contains(github.event.head_commit.message,'[solo-droid]') }}
     runs-on: xcode-27   # 1.15: las máquinas macos-26 ya no toman trabajos; se compila con Xcode 27 como la 1.15
     timeout-minutes: 60
     steps:

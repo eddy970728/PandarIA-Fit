@@ -104,7 +104,7 @@ p,li{color:#c9ced8} .muted{color:#8b94a3;font-size:13px}
 <p>Cuando escaneas un producto, el escáner procesa la imagen dentro de tu teléfono y la imagen no se envía. En iPhone, el lector es el de Apple, que viene con el sistema. En Android es ML Kit, de Google, que puede enviar a Google datos técnicos para saber si funciona bien: el modelo y el sistema del teléfono, la versión de la app, tiempos, errores y un identificador de la instalación, que no lleva tu nombre. Nosotros no recibimos esos datos. Para buscar el producto, la app envía solo el número del código de barras a Open Food Facts, una base de datos abierta de alimentos; no envía tu nombre, tu cuenta ni tus datos de salud. Como en cualquier conexión a internet, Open Food Facts recibe la dirección IP de tu conexión. Los productos que guardas quedan en tu teléfono (y en tu copia de Drive, si la activas). Los datos de los productos son de Open Food Facts, con licencia ODbL.</p>
 
 <h2>Salidas con GPS (opcional)</h2>
-<p>Si en Cardio enciendes «Medir la distancia con GPS», la app usa la ubicación exacta de tu teléfono para calcular la distancia, el ritmo, las paradas y la subida de esa salida, y para dibujar su ruta. Viene apagado y tu teléfono te pide permiso la primera vez.</p>
+<p>Si en Cardio enciendes «Medir la distancia con GPS», la app usa la ubicación exacta de tu teléfono para calcular la distancia, el ritmo, las paradas y la subida de esa salida, y para dibujar su ruta. Viene apagado y tu teléfono te pide permiso la primera vez. En las salidas a pie cuenta además tus pasos con el sensor del teléfono, para que la distancia salga bien; en Android te pide permiso y, si dices que no, mide solo con el GPS.</p>
 <ul>
 <li><b>Cuándo se usa:</b> solo desde que tocas Empezar hasta que tocas Terminar o Descartar, también con la pantalla apagada o con otra app delante. Mientras mide, tu teléfono lo enseña con una notificación o un indicador. Fuera de una salida, la app no usa tu ubicación.</li>
 <li><b>Dónde se queda:</b> la ruta se guarda en tu teléfono, dentro de ese entreno. No la recibimos, no se usa para publicidad y no se comparte con nadie.</li>
@@ -112,6 +112,15 @@ p,li{color:#c9ced8} .muted{color:#8b94a3;font-size:13px}
 <li><b>Cómo borrarla:</b> al borrar el entreno se borra su ruta. Puedes quitar el permiso cuando quieras en los ajustes del teléfono; lo demás funciona igual.</li>
 </ul>
 
+<h2>En el gym (opcional)</h2>
+<p>Viene apagado. Si lo activas, tu teléfono se comunica por Bluetooth, y por la red wifi a la que esté conectado, con los teléfonos cercanos que también lo tengan activado. Funciona mientras entrenas, también con la pantalla apagada; si no entrenas, con su pantalla abierta y hasta 30 minutos después de salir de la app. En Android lo enseña una notificación fija. No pasa por internet ni por nuestros servidores.</p>
+<ul>
+<li><b>En modo público:</b> los demás ven un nombre al azar que cambia cada día, tus puntos de hoy y tu rango. Es para mayores de 18 años.</li>
+<li><b>Tus amigos,</b> que son quienes tienen tu código y tú el suyo, ven además el ejercicio y la serie que haces, si descansas y los avisos que les mandas. Eso va cifrado. Otros teléfonos pueden reenviarlo sin poder leerlo.</li>
+<li><b>Qué no se envía nunca:</b> tu nombre, tu peso, tus comidas, tu ubicación ni tus datos de salud.</li>
+<li><b>Dónde queda:</b> los códigos y motes de tus amigos se guardan en tu teléfono y en tus copias.</li>
+<li><b>Permisos:</b> Bluetooth o dispositivos cercanos. En Android 11 y anteriores, el sistema exige el permiso de ubicación para buscar por Bluetooth; no lo usamos para saber dónde estás.</li>
+</ul>
 <h2>Clima (opcional)</h2>
 <p>El clima aparece solo si eliges una ciudad de la lista de la app. El clima no pide tu ubicación ni la usa. Para traer el pronóstico, la app envía a nuestro servidor, alojado en Cloudflare, únicamente las coordenadas aproximadas de esa ciudad: no envía tu nombre, tu cuenta ni tus datos de salud. Nuestro servidor pide el pronóstico al Instituto Meteorológico de Noruega (MET Norway), que recibe solo esas coordenadas, y no guarda quién lo consultó. Como en cualquier conexión a internet, Cloudflare recibe la dirección IP de tu conexión para poder responderte. La ciudad, el pronóstico y la temperatura de tus sesiones al aire libre quedan en tu teléfono (la ciudad y las sesiones, también en tu copia de Drive, si la activas). Puedes ocultar el clima en Nutrición › Hoy › Editar. Pronóstico de MET Norway y ciudades de GeoNames, con licencia CC BY 4.0.</p>
 
