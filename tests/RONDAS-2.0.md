@@ -661,3 +661,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Repasadas en verde (navegador, Android con reloj, iPhone con Glass y reloj): historial-20, historial-23, historial-24, historial-azar-24, historial-datos-20, historial-dias-24. SIN HALLAZGOS.
 - Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 reinstalado en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Ajustes, copia de seguridad, importar y exportar, nube, música e idiomas.
+
+## Ronda 89 · 27 dic 2026 · Ajustes, copia de seguridad, importar y exportar, nube, música e idiomas
+- Cola de GitHub: la tanda de auditoria.yml 52058601179 (bloque 84, semilla 71, 730 días) sigue en cola; no se lanza otra ni hay informe que revisar. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (navegador, Android con reloj, iPhone con Glass y reloj): ajustes-20 (51), ajustes-azar-25 (900), ajustes-idiomas-24 (566–634), importar-ajustes-24, musica-24 (73), nube-historial-24, nube-historial-azar-24, nube-salud-25, nube-salud-azar-25, idiomas-auditoria (es/en/pt, 0 botones sin traducir). SIN HALLAZGOS.
+- Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 reinstalado en /home/claude/deps (enlazado, sin subir).
+- Siguiente ronda: widgets, notificaciones, actividad en vivo, Liquid Glass, reloj e icono de la app.
