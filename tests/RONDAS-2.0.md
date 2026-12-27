@@ -654,3 +654,4 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
   - «salto de peso» peso_muerto 35 → 47,5 kg (U8203 Q202) y peso_muerto_rumano 25 → 31,75 kg (U8025 Q024), y «dolor en rojo en prensa_unilateral, sugiere 30 kg (la última vez 25)»: NO se reproducen con la misma persona y semilla (0 números). En observación; no se apuntan en Correcciones.
   - Resto: «navigation not implemented» de jsdom (valorarApp, pfMail…), «faltan N entrenos por rutina eliminada (con aviso)» y errores de Filesystem de iOS simulador: ya aceptados.
 - Siguiente ronda: Historial.
+- Tanda lanzada: auditoria.yml (bloque 84, semilla 71, 730 días). No lanzar otra hasta que termine.
