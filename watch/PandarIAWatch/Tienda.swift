@@ -172,7 +172,7 @@ final class Tienda: ObservableObject {
             }
         }
         if esDemo && args.contains("-semDesc") {   // capturas: semana de recuperación
-            let d = L("Semana de descarga", "Deload week", "Semana de deload")
+            let d = L("Semana de descarga · 4 días", "Deload week · 4 days", "Semana de deload · 4 dias")
             hoy?.desc = d; for i in rutinas.indices { rutinas[i].desc = d }
         }
         if args.contains("-empezar"), let hoy = hoy {

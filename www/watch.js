@@ -34,7 +34,8 @@
   // 1.14 · cada ejercicio lleva su unidad (kg o lb): se puede elegir libras solo en un ejercicio
   const lbDe = it => { try{ return typeof exUnit === 'function' ? exUnit(it.exId) === 'lb' : (S.settings.unit === 'lb'); }catch(e){ return false; } };
   const descR = r => { try{ return typeof enDescarga === 'function' && enDescarga(r); }catch(e){ return false; } };
-  const DESC = () => T('Semana de descarga', 'Deload week', 'Semana de deload');
+  // 27 dic (Eddy): también cuántos días quedan
+  const DESC = () => { const t = T('Semana de descarga', 'Deload week', 'Semana de deload'); let d = null; try{ d = descInfo(); }catch(e){} return d ? t + ' · ' + (d.dias <= 1 ? T('último día', 'last day', 'último dia') : T(`${d.dias} días`, `${d.dias} days`, `${d.dias} dias`)) : t; };
   function seriesDe(r, it){
     const ex = getEx(it.exId) || {}, porTiempo = ex.mode === 't';
     let L = (it.sets || []).filter(s => s.t !== 'c');
