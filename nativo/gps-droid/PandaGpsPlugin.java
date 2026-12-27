@@ -23,7 +23,8 @@ import java.nio.charset.StandardCharsets;
 
 /** Puente de las salidas con GPS (ronda 3). Mismos métodos que en iPhone: estado, permiso, empezar, pausar, seguir, texto, leer, parar, borrar, ajustes. */
 @CapacitorPlugin(name = "PFGps", permissions = {
-    @Permission(alias = "ubicacion", strings = { Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION }) })
+    @Permission(alias = "ubicacion", strings = { Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION }),
+    @Permission(alias = "pasos", strings = { "android.permission.ACTIVITY_RECOGNITION" }) })
 public class PandaGpsPlugin extends Plugin {
     private static WeakReference<PandaGpsPlugin> yo = new WeakReference<>(null);
     @Override public void load() { yo = new WeakReference<>(this); }
@@ -47,6 +48,11 @@ public class PandaGpsPlugin extends Plugin {
     @PluginMethod public void estado(PluginCall call) { call.resolve(est()); }
     @PluginMethod public void permiso(PluginCall call) { if ("si".equals(perm())) { call.resolve(est()); return; } requestPermissionForAlias("ubicacion", call, "trasPermiso"); }
     @PermissionCallback private void trasPermiso(PluginCall call) { if (call != null) call.resolve(est()); }
+
+    private boolean conPasos() { return Build.VERSION.SDK_INT < 29 || getContext().checkSelfPermission("android.permission.ACTIVITY_RECOGNITION") == android.content.pm.PackageManager.PERMISSION_GRANTED; }
+    /** Contar los pasos de la salida: ayuda a medir bien la distancia. Es opcional; sin él se mide solo con el GPS. */
+    @PluginMethod public void permisoPasos(PluginCall call) { if (conPasos()) { JSObject r = new JSObject(); r.put("pasos", true); call.resolve(r); return; } requestPermissionForAlias("pasos", call, "trasPasos"); }
+    @PermissionCallback private void trasPasos(PluginCall call) { if (call != null) { JSObject r = new JSObject(); r.put("pasos", conPasos()); call.resolve(r); } }
 
     private void manda(String a) throws Exception {
         Intent i = new Intent(getContext(), SalidaService.class).setAction(a);

@@ -16,12 +16,24 @@ public class PFGpsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate
     private let d = UserDefaults.standard
     private var lm: CLLocationManager?
     private let alt = CMAltimeter()
+    private let pod = CMPedometer()   // pasos y metros del propio iPhone: comprueban lo que dice el GPS
+    private var pasos0 = 0, metros0 = 0.0   // lo ya contado antes de que el sistema cerrara la app
+    private var pasosU = -1
     private var altura: Double?
     private var altura0: Double = 0
     private var f: FileHandle?
     private var viva = false
     private var n = 0   // línea del archivo
     private var pendiente: CAPPluginCall?
+
+    // 27 dic · orden del Apple Watch (la pasa PFWatchPlugin): se cumple aquí aunque la parte web esté dormida; ella la lee luego del archivo
+    override public func load() {
+        NotificationCenter.default.addObserver(forName: Notification.Name("PFSalidaOrden"), object: nil, queue: .main) { [weak self] n in
+            guard let s = self, let u = n.userInfo, s.viva, let id = u["sal"] as? String, id == "sal-\(Int64(s.d.double(forKey: "pfgps.ini")))" else { return }
+            s.ponPausa(u["pausa"] as? Bool ?? true)
+        }
+    }
+    private func ponPausa(_ p: Bool) { if d.bool(forKey: "pfgps.pausa") != p { d.set(p, forKey: "pfgps.pausa"); marca(p ? "P" : "S") } }
 
     // fuera de la copia de iCloud: la ruta solo se copia si la persona lo activa en la app
     private var url: URL {
@@ -85,13 +97,31 @@ public class PFGpsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate
         g.allowsBackgroundLocationUpdates = true
         g.showsBackgroundLocationIndicator = true
         g.startUpdatingLocation()
+        cuentaPasos(nueva: nueva)
         if CMAltimeter.isRelativeAltitudeAvailable() {
             altura0 = nueva ? 0 : d.double(forKey: "pfgps.alt")
             alt.startRelativeAltitudeUpdates(to: .main) { [weak self] x, _ in guard let s = self, let x = x else { return }; let a = s.altura0 + x.relativeAltitude.doubleValue; s.altura = a; s.d.set(a, forKey: "pfgps.alt") }
         }
     }
+    // línea «#T,hora ms,pasos,metros»: acumulado desde que empezó la salida
+    private func cuentaPasos(nueva: Bool) {
+        guard CMPedometer.isStepCountingAvailable() else { return }
+        if nueva { pasos0 = 0; metros0 = 0 } else { pasos0 = d.integer(forKey: "pfgps.pasos"); metros0 = d.double(forKey: "pfgps.metros") }
+        pasosU = -1
+        pod.startUpdates(from: Date()) { [weak self] x, _ in
+            guard let x = x else { return }
+            DispatchQueue.main.async {
+                guard let s = self, s.viva else { return }
+                let p = s.pasos0 + x.numberOfSteps.intValue, m = s.metros0 + (x.distance?.doubleValue ?? 0)
+                if p == s.pasosU { return }
+                s.pasosU = p; s.d.set(p, forKey: "pfgps.pasos"); s.d.set(m, forKey: "pfgps.metros")
+                s.escribir("#T,\(Int64(x.endDate.timeIntervalSince1970 * 1000)),\(p),\(s.num(m, 1))")
+            }
+        }
+    }
     private func detener() {
         viva = false
+        pod.stopUpdates()
         lm?.stopUpdatingLocation(); lm?.allowsBackgroundLocationUpdates = false
         alt.stopRelativeAltitudeUpdates(); altura = nil
         try? f?.close(); f = nil
@@ -101,7 +131,7 @@ public class PFGpsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate
             guard self.perm() == "si" else { call.reject("permiso"); return }
             if self.viva { self.detener() }
             self.d.set(true, forKey: "pfgps.activa"); self.d.set(false, forKey: "pfgps.pausa"); self.d.set(Double(self.ms()), forKey: "pfgps.ini")
-            self.d.set(call.getString("id") ?? "", forKey: "pfgps.id"); self.d.removeObject(forKey: "pfgps.alt")
+            self.d.set(call.getString("id") ?? "", forKey: "pfgps.id"); for k in ["alt", "pasos", "metros"] { self.d.removeObject(forKey: "pfgps." + k) }
             self.arrancar(nueva: true); call.resolve(self.est())
         }
     }
@@ -112,8 +142,8 @@ public class PFGpsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate
             call.resolve(self.est())
         }
     }
-    @objc func pausar(_ call: CAPPluginCall) { enMain { if !self.d.bool(forKey: "pfgps.pausa") { self.d.set(true, forKey: "pfgps.pausa"); self.marca("P") }; call.resolve() } }
-    @objc func seguir(_ call: CAPPluginCall) { enMain { if self.d.bool(forKey: "pfgps.pausa") { self.d.set(false, forKey: "pfgps.pausa"); self.marca("S") }; call.resolve() } }
+    @objc func pausar(_ call: CAPPluginCall) { enMain { self.ponPausa(true); call.resolve() } }
+    @objc func seguir(_ call: CAPPluginCall) { enMain { self.ponPausa(false); call.resolve() } }
     @objc func texto(_ call: CAPPluginCall) { call.resolve() }
     @objc func leer(_ call: CAPPluginCall) {
         let desde = max(0, call.getInt("desde") ?? 0)
@@ -130,7 +160,7 @@ public class PFGpsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate
     }
     @objc func parar(_ call: CAPPluginCall) { enMain { self.d.set(false, forKey: "pfgps.activa"); self.detener(); call.resolve() } }
     @objc func borrar(_ call: CAPPluginCall) {
-        enMain { if !self.viva { try? FileManager.default.removeItem(at: self.url); for k in ["activa", "pausa", "ini", "id", "alt"] { self.d.removeObject(forKey: "pfgps." + k) } }; call.resolve() }
+        enMain { if !self.viva { try? FileManager.default.removeItem(at: self.url); for k in ["activa", "pausa", "ini", "id", "alt", "pasos", "metros"] { self.d.removeObject(forKey: "pfgps." + k) } }; call.resolve() }
     }
     @objc func ajustes(_ call: CAPPluginCall) { enMain { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }; call.resolve() } }
 

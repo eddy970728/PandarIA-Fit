@@ -69,8 +69,8 @@
      «rechazos» con el motivo, y el reloj lo enseña. */
   const rechazos = () => (S.watchRech = (Array.isArray(S.watchRech) ? S.watchRech : []).filter(x => x && Date.now() - x.t < 864e5).slice(-8));
   const rechazar = (id, txt) => { if (!id){ avisoReloj(txt); return; } if (yaHecho(id)) return; marcar(id); rechazos().push({id, txt, t: Date.now()}); };
-  const DURAS = ['agua', 'aguaDeshacer', 'comida', 'comidaDeshacer', 'diaCalor', 'ayunoEmpezar', 'ayunoTerminar', 'ayunoPlan', 'mpExtraHecho', 'comidaVoz'];
-  const claveOrden = o => o && DURAS.includes(o.c) && o.id ? String(o.id) : o && o.c === 'sesionReloj' && o.s && o.s.id ? 's:' + o.s.id : null;
+  const DURAS = ['agua', 'aguaDeshacer', 'comida', 'comidaDeshacer', 'diaCalor', 'ayunoEmpezar', 'ayunoTerminar', 'ayunoPlan', 'mpExtraHecho', 'comidaVoz', 'salPausa', 'salFin'];
+  const claveOrden = o => o && /^sal/.test(o.c) && !o.sal ? null : o && DURAS.includes(o.c) && o.id ? String(o.id) : o && o.c === 'sesionReloj' && o.s && o.s.id ? 's:' + o.s.id : null;
   function aguaReloj(){
     const n = nut(), k = dayKey(), V = (typeof vasos === 'function' ? vasos() : [{n: 'Vaso', ml: 250}]);
     let ml = 0, meta = 2000; try{ ml = Math.round(waterToday(k)); meta = Math.round(waterGoal()); }catch(e){}
@@ -439,7 +439,7 @@
     // «empezar» viejo podía arrancar un entreno solo, horas después. Las sesiones hechas en el reloj sí llegan siempre.
     // Solo se descartan las que no tienen sentido tarde (empezar, +30 s, saltar descanso); las series marcadas en el reloj
     // sin cobertura sí se guardan aunque lleguen después.
-    if (o.t && ['empezar', 'mas30', 'menos15', 'saltarDescanso', 'ivPausa', 'ivSaltar', 'ivRonda', 'guiPausa', 'guiSaltar', 'guiHecho', 'salPausa', 'salFin'].includes(o.c) && Date.now() - o.t * 1000 > 30000) return;
+    if (o.t && !o.sal && ['empezar', 'mas30', 'menos15', 'saltarDescanso', 'ivPausa', 'ivSaltar', 'ivRonda', 'guiPausa', 'guiSaltar', 'guiHecho', 'salPausa', 'salFin'].includes(o.c) && Date.now() - o.t * 1000 > 30000) return;
     const a = S.active;
     const it = a && o.uid ? a.items.find(x => x.uid === o.uid) : null, s = it && o.i != null ? it.sets[o.i] : null;
     switch (o.c){
@@ -465,8 +465,8 @@
       case 'menos15': A.wkRestAdj('-15'); break;   // 1.15: −15 s desde el reloj
       // 1.13 · intervalos y clases guiadas desde el reloj (para todos: es el mando del iPhone)
       case 'ivPausa': if (typeof INT !== 'undefined' && INT && (o.pausa == null || !!o.pausa !== !!INT.paused)) A.intPause(); break;
-      case 'salPausa': if (window.PF_salida) PF_salida.orden('pausa', o.id, o.pausa); break;
-      case 'salFin': if (window.PF_salida) PF_salida.orden('fin', o.id); break;
+      case 'salPausa': if (window.PF_salida) PF_salida.orden('pausa', o.sal || o.id, o.pausa); break;
+      case 'salFin': if (window.PF_salida) PF_salida.orden('fin', o.sal || o.id); break;
       case 'ivSaltar': if (typeof INT !== 'undefined' && INT && (o.id == null || o.id === INT.start + '-' + INT.i)) A.intSkip(); break;
       case 'ivRonda': if (typeof INT !== 'undefined' && INT && INT.ph[INT.i] && INT.ph[INT.i].amrap) A.intRound(); break;
       case 'guiPausa': if (typeof GUI !== 'undefined' && GUI && (o.pausa == null || !!o.pausa !== !!GUI.paused)) A.guiPausa(); break;

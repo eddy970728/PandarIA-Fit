@@ -145,10 +145,11 @@ public class PFWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
     // la había cerrado iOS, y se perdía. Ahora se guarda antes de avisar y solo se borra cuando la app confirma que la aplicó.
     private static let claveCola = "pfReloj.cola"
     private static let candado = NSLock()
-    private static let duras: Set<String> = ["agua", "aguaDeshacer", "comida", "comidaDeshacer", "diaCalor", "ayunoEmpezar", "ayunoTerminar", "ayunoPlan", "mpExtraHecho"]
+    private static let duras: Set<String> = ["agua", "aguaDeshacer", "comida", "comidaDeshacer", "diaCalor", "ayunoEmpezar", "ayunoTerminar", "ayunoPlan", "mpExtraHecho", "salPausa", "salFin"]
     private static func clave(_ txt: String) -> String? {
         guard let d = txt.data(using: .utf8), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], let c = o["c"] as? String else { return nil }
         if c == "sesionReloj" { return ((o["s"] as? [String: Any])?["id"] as? String).map { "s:" + $0 } }
+        if c.hasPrefix("sal") && o["sal"] == nil { return nil }   // reloj sin actualizar: su id es el de la salida y se repite
         return duras.contains(c) ? o["id"] as? String : nil
     }
     private static func cola(_ cambio: ((inout [[String: String]]) -> Void)? = nil) -> [[String: String]] {
@@ -167,6 +168,10 @@ public class PFWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
     private func recibir(_ m: [String: Any]) {
         guard let txt = m["m"] as? String else { return }
         if let k = Self.clave(txt) { _ = Self.cola { L in if !L.contains(where: { $0["k"] == k }) { L.append(["k": k, "m": txt]) } } }
+        // 27 dic (Eddy): pausar y terminar la salida no pueden esperar a que despierte la parte web: el GPS del iPhone los cumple en el acto
+        if let d = txt.data(using: .utf8), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], let c = o["c"] as? String, c == "salPausa" || c == "salFin", let s = o["sal"] as? String {
+            NotificationCenter.default.post(name: Notification.Name("PFSalidaOrden"), object: nil, userInfo: ["sal": s, "pausa": c == "salFin" ? true : (o["pausa"] as? Bool ?? true)])
+        }
         DispatchQueue.main.async {
             // unos segundos de margen para que la app la aplique y conteste al reloj aunque esté en segundo plano
             var tarea = UIBackgroundTaskIdentifier.invalid

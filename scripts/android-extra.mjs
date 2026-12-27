@@ -103,7 +103,8 @@ const mf = `${APP}/AndroidManifest.xml`;
 let m = readFileSync(mf, 'utf8');
 // 1.13.1: health.WRITE_EXERCISE (guardar los entrenos de PandarIA como sesión de ejercicio); el complemento solo declara el de leer
 const perms = ['POST_PROMOTED_NOTIFICATIONS', 'FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_SPECIAL_USE', 'WAKE_LOCK', 'VIBRATE', 'POST_NOTIFICATIONS', 'health.WRITE_EXERCISE',
-  'ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'FOREGROUND_SERVICE_LOCATION']; // ronda 3: salidas con GPS, solo mientras duran
+  'ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'FOREGROUND_SERVICE_LOCATION', 'ACTIVITY_RECOGNITION', // ronda 3: salidas con GPS (y sus pasos), solo mientras duran
+  'FOREGROUND_SERVICE_CONNECTED_DEVICE']; // «En el gym» con la pantalla apagada
 for (const p of perms) {
   if (!m.includes(`android.permission.${p}"`)) m = m.replace('</manifest>', `    <uses-permission android:name="android.permission.${p}" />\n</manifest>`);
 }
@@ -134,6 +135,7 @@ const tileSvc = (cls, k, ic) => `
             <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="${k === 'fast' ? 'true' : 'false'}" />
         </service>`;
 m = m.replace('</application>', `
+ <service android:name=".GymService" android:exported="false" android:foregroundServiceType="connectedDevice" />
         <service android:name=".SalidaService" android:exported="false" android:foregroundServiceType="location" />
         <service android:name=".WorkoutService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Cronómetro de descansos e intervalos del entreno con la pantalla apagada" />
@@ -165,7 +167,7 @@ if (!/xmlns:tools=/.test(m)) m = m.replace(/<manifest\b/, '<manifest xmlns:tools
 const quitar = [...HC_QUITAR.map(p => 'android.permission.health.' + p), ...OTROS_QUITAR];
 m = m.replace('</manifest>', quitar.map(p => `    <uses-permission android:name="${p}" tools:node="remove" />`).join('\n') + '\n</manifest>');
 // 1.4: la cámara no es obligatoria (el escáner de códigos es opcional): así Play no excluye teléfonos ni tablets sin cámara
-m = m.replace('</manifest>', ['android.hardware.camera', 'android.hardware.camera.autofocus', 'android.hardware.camera.any', 'android.hardware.location', 'android.hardware.location.gps', 'android.hardware.sensor.barometer'].map(f => `    <uses-feature android:name="${f}" android:required="false" tools:replace="android:required" />`).join('\n') + '\n</manifest>');
+m = m.replace('</manifest>', ['android.hardware.camera', 'android.hardware.camera.autofocus', 'android.hardware.camera.any', 'android.hardware.location', 'android.hardware.location.gps', 'android.hardware.sensor.barometer', 'android.hardware.sensor.stepcounter'].map(f => `    <uses-feature android:name="${f}" android:required="false" tools:replace="android:required" />`).join('\n') + '\n</manifest>');
 // 1.8: el lector de códigos de ML Kit (GmsBarcodeScanningDelegateActivity) se abre siempre en vertical, y Play deduce de ahí que la app
 // exige pantalla vertical: avisa que excluye tablets, Chromebooks y Android XR. La pantalla vertical no es obligatoria.
 m = m.replace('</manifest>', '    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />\n</manifest>');

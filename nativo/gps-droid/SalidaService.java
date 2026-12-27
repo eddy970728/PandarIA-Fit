@@ -104,13 +104,29 @@ public class SalidaService extends Service implements LocationListener, SensorEv
             try { lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, this, Looper.getMainLooper()); } catch (Exception e) { marca("E"); }
         } else marca("E");
         if (sm != null) { Sensor b = sm.getDefaultSensor(Sensor.TYPE_PRESSURE); if (b != null) sm.registerListener(this, b, SensorManager.SENSOR_DELAY_NORMAL); }
+        // pasos del propio teléfono, si la persona dio el permiso: comprueban lo que dice el GPS
+        if (nueva) { pasos = 0; } else pasos = prefs(this).getInt("pasos", 0);
+        if (sm != null && (Build.VERSION.SDK_INT < 29 || checkSelfPermission("android.permission.ACTIVITY_RECOGNITION") == PackageManager.PERMISSION_GRANTED)) {
+            Sensor c = sm.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
+            if (c != null) { cuenta0 = -1; pasosU = pasos; try { if (sm.registerListener(this, c, SensorManager.SENSOR_DELAY_NORMAL, 0)) escribir("#T," + System.currentTimeMillis() + "," + pasos + ",0"); } catch (Exception ignored) { } }
+        }
         h.removeCallbacks(vigila); h.postDelayed(vigila, 15000);
+    }
+    private int pasos = 0, pasosU = 0; private float cuenta0 = -1; private long pasoT = 0;
+    // línea «#T,hora ms,pasos,0»: acumulado desde que empezó la salida, como mucho una por segundo. El sensor cuenta desde que se encendió el teléfono
+    private void paso(SensorEvent e) {
+        float c = e.values[0]; if (cuenta0 < 0 || c < cuenta0) { cuenta0 = c; return; }
+        pasos += Math.round(c - cuenta0); cuenta0 = c; if (pasos == pasosU) return;
+        long t = System.currentTimeMillis() - Math.max(0, Math.min(15000, (SystemClock.elapsedRealtimeNanos() - e.timestamp) / 1000000L));
+        if (t - pasoT < 1000) return;
+        pasoT = t; pasosU = pasos; prefs(this).edit().putInt("pasos", pasos).apply(); escribir("#T," + t + "," + pasos + ",0");
     }
 
     private final Runnable vigila = new Runnable() { @Override public void run() { vaciar(); if (arrancada) h.postDelayed(this, 15000); } };
 
     @Override
     public void onSensorChanged(SensorEvent e) {
+        if (e.sensor.getType() == Sensor.TYPE_STEP_COUNTER) { paso(e); return; }
         float p = e.values[0]; if (!(p > 300 && p < 1100)) return;
         suave = suave == 0 ? p : suave + (p - suave) * .12f;
         if (presion0 == 0) { presion0 = prefs(this).getFloat("p0", 0); if (presion0 == 0) { presion0 = suave; prefs(this).edit().putFloat("p0", presion0).apply(); } }

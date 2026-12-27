@@ -3,6 +3,7 @@ import UIKit
 import CoreBluetooth
 import Network
 import CryptoKit
+import UserNotifications
 import Capacitor
 
 // PandarIA Fit · 2.0 «En el gym»: radio del iPhone (Bluetooth y wifi local). Solo mueve paquetes ya hechos por www/gym.js: aquí no se lee ni se guarda nada.
@@ -11,14 +12,14 @@ import Capacitor
 public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate, CBPeripheralDelegate, CBPeripheralManagerDelegate {
     public let identifier = "PFGymPlugin"
     public let jsName = "PFGym"
-    public let pluginMethods: [CAPPluginMethod] = ["estado", "permiso", "empezar", "parar", "emitir", "ajustes", "cifrar", "descifrar"].map { CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise) }
+    public let pluginMethods: [CAPPluginMethod] = ["estado", "permiso", "empezar", "parar", "emitir", "ajustes", "cifrar", "cifrarLote", "descifrar", "fondo", "dormir", "despertar"].map { CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise) }
 
     private let SRV = CBUUID(string: "7A1E5B0C-26D2-4C0E-9D55-50414E444131"), CAR = CBUUID(string: "7A1E5B0C-26D2-4C0E-9D55-50414E444132")
     private let TAM = 160, MAXC = 6
     private let q = DispatchQueue(label: "pf.gym")
     private var on = false, wifi = false
     private var cen: CBCentralManager?, per: CBPeripheralManager?, car: CBMutableCharacteristic?
-    private final class Via { let id: String; var p: CBPeripheral?; var c: CBCharacteristic?; var s: CBCentral?; var w: NWConnection?; var lista = false; var cola: [Data] = []; var ocupada = false; var espera = false; init(_ i: String) { id = i } }
+    private final class Via { let id: String; var p: CBPeripheral?; var c: CBCharacteristic?; var s: CBCentral?; var w: NWConnection?; var lista = false; var cola: [Data] = []; var ocupada = false; var espera = false; var rx = Date(); var late = false; init(_ i: String) { id = i } }
     private var vias: [String: Via] = [:], espera: [String: Date] = [:], sec = 0
     private var oye: NWListener?, bus: NWBrowser?, nombre = ""
     private var pendientes: [CAPPluginCall] = []
@@ -49,7 +50,7 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
     @objc func empezar(_ call: CAPPluginCall) {
         let w = call.getBool("wifi") ?? true
         q.async {
-            if !self.on { self.on = true; self.wifi = w; if self.perm() == "si" { self.prendeBt() }; if w { self.prendeWifi() }; self.vuelta += 1; self.repasa(self.vuelta) }
+            if !self.on { self.on = true; self.wifi = w; if self.perm() == "si" { self.prendeBt() }; if w { self.prendeWifi() }; self.vuelta += 1; self.repasa(self.vuelta); self.bucle(self.vuelta) }
             call.resolve(self.est())
         }
     }
@@ -66,12 +67,109 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
         guard dat(call, "k").count == 32, let n = try? AES.GCM.Nonce(data: dat(call, "n")), let s = try? AES.GCM.seal(dat(call, "d"), using: SymmetricKey(data: dat(call, "k")), nonce: n, authenticating: dat(call, "a")) else { call.reject("aes"); return }
         call.resolve(["d": (s.ciphertext + s.tag).base64EncodedString()])
     }
+    // muchos de una vez: [clave, nonce, datos, cabecera] en base64
+    @objc func cifrarLote(_ call: CAPPluginCall) {
+        let L = (call.getArray("l") ?? []).compactMap { $0 as? [String] }
+        DispatchQueue.global(qos: .userInitiated).async {
+            let r: [String] = L.map { x in
+                guard x.count == 4, let k = Data(base64Encoded: x[0]), k.count == 32, let n = Data(base64Encoded: x[1]).flatMap({ try? AES.GCM.Nonce(data: $0) }), let d = Data(base64Encoded: x[2]), let a = Data(base64Encoded: x[3]),
+                      let s = try? AES.GCM.seal(d, using: SymmetricKey(data: k), nonce: n, authenticating: a) else { return "" }
+                return (s.ciphertext + s.tag).base64EncodedString()
+            }
+            call.resolve(["d": r])
+        }
+    }
     @objc func descifrar(_ call: CAPPluginCall) {
         let d = dat(call, "d")
         guard d.count > 16, dat(call, "k").count == 32, let n = try? AES.GCM.Nonce(data: dat(call, "n")), let b = try? AES.GCM.SealedBox(nonce: n, ciphertext: d.dropLast(16), tag: d.suffix(16)), let r = try? AES.GCM.open(b, using: SymmetricKey(data: dat(call, "k")), authenticating: dat(call, "a")) else { call.reject("aes"); return }
         call.resolve(["d": r.base64EncodedString()])
     }
-    private func llega(_ de: String, _ b: Data) { if b.count >= 16 && b.count <= TAM { notifyListeners("paquete", data: ["b": b.base64EncodedString(), "de": de]) } }
+    private func llega(_ de: String, _ b: Data) {
+        if let v = vias[de] { v.rx = Date(); if b.count == 1 { v.late = true } }
+        if dormida { despierto() }
+        guard b.count >= 16 && b.count <= TAM else { return }
+        if dormida { recibeDormida(de, b) } else { notifyListeners("paquete", data: ["b": b.base64EncodedString(), "de": de]) }
+    }
+
+    // ---------- 27 dic (Eddy) · con la app minimizada o el iPhone bloqueado
+    // La parte web duerme. iOS despierta a la app unos segundos cada vez que llega algo por Bluetooth: en ese rato se contesta con un toque de un byte, y ese toque despierta al otro.
+    // Aquí solo se repiten latidos ya hechos, se reenvía lo de los demás, y se reconoce el aviso de un amigo para poner la notificación. Lo que llega se guarda en memoria hasta volver.
+    private struct Amigo { let cod: String, mote: String, cif: SymmetricKey, m: Set<Data> }
+    private var dormida = false, hasta = Date.distantFuture, latidos: [(t: Double, b: [Data])] = [], ultLatido = 0.0, amigos: [Amigo] = [], nombres: [String: String] = [:], textos: [String: String] = [:]
+    private var vistos = Set<Data>(), ordenV: [Data] = [], guardados: [[String: String]] = [], avisos: [[String: Any]] = [], dados: [String: Date] = [:]
+    private var tarea = UIBackgroundTaskIdentifier.invalid, tareaN = 0, ultTic = Date.distantPast
+    @objc func fondo(_ call: CAPPluginCall) { call.resolve() }   // el aviso fijo es cosa de Android
+    @objc func dormir(_ call: CAPPluginCall) {
+        let lat: [(t: Double, b: [Data])] = (call.getArray("latidos") ?? []).compactMap { x in guard let o = x as? [String: Any], let t = (o["t"] as? NSNumber)?.doubleValue else { return nil }; return (t, ((o["b"] as? [String]) ?? []).compactMap { Data(base64Encoded: $0) }) }
+        let am: [Amigo] = (call.getArray("amigos") ?? []).compactMap { x in guard let o = x as? [String: Any], let c = o["cod"] as? String, let k = (o["cif"] as? String).flatMap({ Data(base64Encoded: $0) }), k.count == 32 else { return nil }; return Amigo(cod: c, mote: o["mote"] as? String ?? "", cif: SymmetricKey(data: k), m: Set(((o["m"] as? [String]) ?? []).compactMap { Data(base64Encoded: $0) })) }
+        let nn = call.getObject("nombres")?.compactMapValues { $0 as? String }, tt = call.getObject("textos")?.compactMapValues { $0 as? String }, h = call.getDouble("hasta") ?? 0
+        q.async {
+            guard self.on else { call.resolve(self.est()); return }
+            self.latidos = lat; self.ultLatido = 0; self.amigos = am; if let nn = nn { self.nombres = nn }; if let tt = tt { self.textos = tt }
+            self.hasta = Date(timeIntervalSince1970: h / 1000); self.dormida = true; self.despierto(); self.tic(); call.resolve(self.est())
+        }
+    }
+    @objc func despertar(_ call: CAPPluginCall) {
+        q.async {
+            var r = self.est(); r["paquetes"] = self.guardados; r["avisos"] = self.avisos
+            self.olvidaDormida(); call.resolve(r)
+        }
+    }
+    private func olvidaDormida() { dormida = false; latidos = []; amigos = []; guardados = []; avisos = []; vistos = []; ordenV = []; dados = [:]; hasta = .distantFuture }
+    /// Unos segundos más de vida para contestar antes de que iOS duerma la app
+    private func despierto() {
+        tareaN += 1; let n = tareaN
+        DispatchQueue.main.async {
+            if self.tarea == .invalid { self.tarea = UIApplication.shared.beginBackgroundTask(withName: "gym") { self.sueltaTarea() } }
+            DispatchQueue.main.asyncAfter(wallDeadline: .now() + 13) { self.q.async { if self.tareaN == n { DispatchQueue.main.async { self.sueltaTarea() } } } }
+        }
+    }
+    private func sueltaTarea() { if tarea != .invalid { UIApplication.shared.endBackgroundTask(tarea); tarea = .invalid } }
+    private func apunta(_ k: Data) -> Bool { if vistos.contains(k) { return false }; vistos.insert(k); ordenV.append(k); if ordenV.count > 600 { ordenV.prefix(200).forEach { vistos.remove($0) }; ordenV.removeFirst(200) }; return true }
+    private func manda(_ b: Data, menos: String = "") { for v in Array(vias.values) where v.lista && v.id != menos { if v.cola.count < 60 { v.cola.append(b) }; sigue(v) } }
+    private func recibeDormida(_ de: String, _ b0: Data) {
+        let b = Data(b0), cuerpo = Data(b.dropFirst(2))
+        guard b[0] == 1, apunta(cuerpo) else { return }
+        if cuerpo.count == 149, cuerpo[0] == 2, let a = amigos.first(where: { $0.m.contains(cuerpo.subdata(in: 1..<9)) }) {
+            if let n = try? AES.GCM.Nonce(data: cuerpo.subdata(in: 9..<21)), let s = try? AES.GCM.SealedBox(nonce: n, ciphertext: cuerpo.subdata(in: 21..<133), tag: cuerpo.subdata(in: 133..<149)), let r = try? AES.GCM.open(s, using: a.cif, authenticating: cuerpo.subdata(in: 0..<21)), r.count == 112 {
+                let c = Data(r), t = c.subdata(in: 1..<5).reduce(0.0) { $0 * 256 + Double($1) }
+                if let que = [2: "ayuda", 3: "fin", 4: "voy", 5: "no"][Int(c[0])] {
+                    if abs(Date().timeIntervalSince1970 - t) <= 180, Date().timeIntervalSince(dados[a.cod + que] ?? .distantPast) >= 110 {
+                        dados[a.cod + que] = Date()
+                        let L = min(106, Int(c[5])), j = (try? JSONSerialization.jsonObject(with: c.subdata(in: 6..<(6 + L)))) as? [String: Any], ej = j?["e"] as? String ?? ""
+                        avisos.append(["cod": a.cod, "tipo": que, "ej": ej, "t": Date().timeIntervalSince1970 * 1000]); if avisos.count > 30 { avisos.removeFirst() }
+                        avisa(que, a.mote, nombres[ej] ?? "")
+                    }
+                    return
+                }
+            }
+            guarda(de, b); return
+        }
+        guarda(de, b)
+        if b[1] > 0 && b[1] <= 3 { var r = b; r[1] = b[1] - 1; manda(r, menos: de) }
+    }
+    private func guarda(_ de: String, _ b: Data) { guardados.append(["b": b.base64EncodedString(), "de": de]); if guardados.count > 250 { guardados.removeFirst(50) } }
+    private func avisa(_ que: String, _ mote: String, _ ej: String) {
+        let txt = (que == "ayuda" && !ej.isEmpty ? textos["ayudaCon"] : textos[que]) ?? ""
+        if txt.isEmpty { return }
+        let c = UNMutableNotificationContent(); c.title = textos["titulo"] ?? "PandarIA Fit"; c.sound = .default
+        c.body = txt.replacingOccurrences(of: "{e}", with: ej).replacingOccurrences(of: "{m}", with: mote)
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "pfgym-" + que + "-" + UUID().uuidString, content: c, trigger: nil))
+    }
+    // Cada 10 s: un toque a cada teléfono unido; el que lleva 75 s sin contestar ya no está aunque el sistema diga que sí, y se vuelve a buscar
+    private func tic() {
+        guard on else { return }
+        let ya = Date(); if ya.timeIntervalSince(ultTic) < 4 { return }; ultTic = ya
+        if dormida && ya > hasta { apaga(); return }
+        for v in Array(vias.values) where v.lista && v.w == nil {
+            if v.late && ya.timeIntervalSince(v.rx) > 75 { let p = v.p; saca(v.id); if p != nil { rebusca() }; continue }
+            if v.cola.count < 5 { v.cola.append(Data([0])) }; sigue(v)
+        }
+        if dormida, let l = latidos.last(where: { $0.t <= ya.timeIntervalSince1970 }), l.t > ultLatido, ya.timeIntervalSince1970 - l.t < 170 { ultLatido = l.t; for b in l.b { _ = apunta(Data(b.dropFirst(2))); manda(b) } }
+    }
+    private func bucle(_ n: Int) { q.asyncAfter(wallDeadline: .now() + 10) { [weak self] in guard let s = self, s.on, s.vuelta == n else { return }; s.tic(); s.bucle(n) } }
+    /// Se acaba de unir un teléfono con la app dormida: que nos vea ya, sin esperar al próximo minuto
+    private func unido() { cambia(); if dormida { despierto(); ultLatido = 0; ultTic = .distantPast; tic() } }
     private func saca(_ id: String) { guard let v = vias.removeValue(forKey: id) else { return }; v.lista = false; if let p = v.p, cen?.state == .poweredOn { cen?.cancelPeripheralConnection(p) }; v.w?.cancel(); cambia() }
 
     private func sigue(_ v: Via) {
@@ -107,7 +205,7 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
     // Cada 25 s se vuelve a buscar por las dos radios: iOS avisa una sola vez de cada teléfono, y si esa conexión falla no lo repite.
     private var vuelta = 0
     private func repasa(_ n: Int) {
-        q.asyncAfter(deadline: .now() + 25) { [weak self] in
+        q.asyncAfter(wallDeadline: .now() + 25) { [weak self] in
             guard let s = self, s.on, s.vuelta == n else { return }
             if let c = s.cen, c.state == .poweredOn { c.stopScan(); s.busca() }
             if s.wifi { if s.oye == nil || s.bus == nil { s.apagaWifi(); s.prendeWifi() } else if let b = s.bus { s.llama(b.browseResults) } }
@@ -140,24 +238,37 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
         let v = Via(id); v.p = p; vias[id] = v; p.delegate = self; c.connect(p)
         q.asyncAfter(deadline: .now() + 15) { [weak self] in if let s = self, let x = s.vias[id], x === v, !v.lista { s.saca(id) } }
     }
-    public func centralManager(_ c: CBCentralManager, didConnect p: CBPeripheral) { p.discoverServices([SRV]) }
+    public func centralManager(_ c: CBCentralManager, didConnect p: CBPeripheral) {
+        let id = "c" + p.identifier.uuidString; vuelven[p.identifier] = nil
+        if !on { c.cancelPeripheralConnection(p); return }
+        if vias[id] == nil { let v = Via(id); v.p = p; vias[id] = v; p.delegate = self; q.asyncAfter(deadline: .now() + 15) { [weak self] in if let s = self, let x = s.vias[id], x === v, !v.lista { s.saca(id) } } }   // vuelve uno que se había perdido
+        if dormida { despierto() }
+        p.discoverServices([SRV])
+    }
+    // Los que se pierden al alejarse: se deja pedida la conexión, sin límite de tiempo, y iOS la hace sola cuando vuelven a estar al alcance, también con el iPhone bloqueado
+    private var vuelven: [UUID: CBPeripheral] = [:]
+    private func pideVuelta(_ p: CBPeripheral) {
+        guard on, let c = cen, c.state == .poweredOn, vuelven.count < 4 else { return }
+        vuelven[p.identifier] = p; espera["c" + p.identifier.uuidString] = nil; c.connect(p)
+        q.asyncAfter(wallDeadline: .now() + 600) { [weak self] in guard let s = self, s.vuelven[p.identifier] === p else { return }; s.vuelven[p.identifier] = nil; if s.cen?.state == .poweredOn { s.cen?.cancelPeripheralConnection(p) } }
+    }
     private func rebusca() { q.asyncAfter(deadline: .now() + 21) { [weak self] in if let s = self, s.on, s.cen?.state == .poweredOn { s.cen?.stopScan(); s.busca() } } }   // sin duplicados, iOS no vuelve a avisar del mismo teléfono hasta reiniciar la búsqueda
     public func centralManager(_ c: CBCentralManager, didFailToConnect p: CBPeripheral, error: Error?) { saca("c" + p.identifier.uuidString); rebusca() }
-    public func centralManager(_ c: CBCentralManager, didDisconnectPeripheral p: CBPeripheral, error: Error?) { saca("c" + p.identifier.uuidString); rebusca() }
+    public func centralManager(_ c: CBCentralManager, didDisconnectPeripheral p: CBPeripheral, error: Error?) { let id = "c" + p.identifier.uuidString, v = vias[id], bien = v?.lista ?? false; if dormida { despierto() }; if v != nil { v?.p = nil; saca(id) }; if bien && error != nil { pideVuelta(p) }; rebusca() }
     public func peripheral(_ p: CBPeripheral, didDiscoverServices error: Error?) { if let s = p.services?.first(where: { $0.uuid == SRV }) { p.discoverCharacteristics([CAR], for: s) } else { saca("c" + p.identifier.uuidString) } }
     public func peripheral(_ p: CBPeripheral, didDiscoverCharacteristicsFor s: CBService, error: Error?) {
         guard let v = vias["c" + p.identifier.uuidString], let c = s.characteristics?.first(where: { $0.uuid == CAR }) else { saca("c" + p.identifier.uuidString); return }
         v.c = c; p.setNotifyValue(true, for: c)
     }
-    public func peripheral(_ p: CBPeripheral, didUpdateNotificationStateFor c: CBCharacteristic, error: Error?) { guard let v = vias["c" + p.identifier.uuidString] else { return }; if error != nil { saca(v.id) } else { v.lista = true; cambia(); sigue(v) } }
+    public func peripheral(_ p: CBPeripheral, didUpdateNotificationStateFor c: CBCharacteristic, error: Error?) { guard let v = vias["c" + p.identifier.uuidString] else { return }; if error != nil { saca(v.id) } else { v.lista = true; v.rx = Date(); unido(); sigue(v) } }
     public func peripheral(_ p: CBPeripheral, didUpdateValueFor c: CBCharacteristic, error: Error?) { if let b = c.value { llega("c" + p.identifier.uuidString, b) } }
     public func peripheralIsReady(toSendWriteWithoutResponse p: CBPeripheral) { if let v = vias["c" + p.identifier.uuidString] { sigue(v) } }
     public func peripheral(_ p: CBPeripheral, didModifyServices s: [CBService]) { saca("c" + p.identifier.uuidString); rebusca() }
 
     public func peripheralManagerDidUpdateState(_ m: CBPeripheralManager) { if m.state == .poweredOn { anuncia() } else { car = nil; for v in Array(vias.values) where v.s != nil { saca(v.id) } } }
-    public func peripheralManager(_ m: CBPeripheralManager, central s: CBCentral, didSubscribeTo c: CBCharacteristic) { let id = "p" + s.identifier.uuidString; let v = vias[id] ?? Via(id); v.s = s; v.lista = true; vias[id] = v; m.setDesiredConnectionLatency(.medium, for: s); cambia(); sigue(v) }
+    public func peripheralManager(_ m: CBPeripheralManager, central s: CBCentral, didSubscribeTo c: CBCharacteristic) { let id = "p" + s.identifier.uuidString; let v = vias[id] ?? Via(id); v.s = s; v.lista = true; vias[id] = v; v.rx = Date(); m.setDesiredConnectionLatency(.medium, for: s); unido(); sigue(v) }
     public func peripheralManager(_ m: CBPeripheralManager, central s: CBCentral, didUnsubscribeFrom c: CBCharacteristic) { saca("p" + s.identifier.uuidString) }
-    public func peripheralManager(_ m: CBPeripheralManager, didReceiveWrite rs: [CBATTRequest]) { for r in rs { if r.characteristic.uuid == CAR, r.offset == 0, let b = r.value { llega("p" + r.central.identifier.uuidString, b) } } }
+    public func peripheralManager(_ m: CBPeripheralManager, didReceiveWrite rs: [CBATTRequest]) { for r in rs { if r.characteristic.uuid == CAR, r.offset == 0, let b = r.value { let k = "p" + r.central.identifier.uuidString; if on, vias[k] == nil { let v = Via(k); v.s = r.central; v.lista = true; vias[k] = v; unido() }; llega("p" + r.central.identifier.uuidString, b) } } }
     public func peripheralManagerIsReady(toUpdateSubscribers m: CBPeripheralManager) { for v in Array(vias.values) where v.s != nil { sigue(v) } }
 
     // ---------- Wifi local, sin internet: se anuncian en la misma red con un nombre al azar
@@ -190,7 +301,8 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
         }
     }
     private func apaga() {
-        if !on { return }; on = false
+        if !on { return }; on = false; olvidaDormida()
+        for p in vuelven.values where cen?.state == .poweredOn { cen?.cancelPeripheralConnection(p) }; vuelven = [:]
         if cen?.state == .poweredOn { cen?.stopScan() }
         for v in Array(vias.values) { saca(v.id) }
         if let m = per { if m.state == .poweredOn { m.stopAdvertising(); m.removeAllServices() } }; car = nil; per = nil; espera = [:]

@@ -56,6 +56,8 @@ final class Tienda: ObservableObject {
     @Published var celebracion: MPIPhone.Rango?  // al subir de rango
     @Published var resumenFin: ResumenFin?
     @Published var intervalos: SesionIntervalos? // actividad de Mi PandarIA hecha en el reloj (Premium)
+    @Published var salTermina: Date?             // se pidió terminar la salida desde el reloj
+    private var salPendiente: (pausa: Bool, hasta: Date)?
     @Published var fasesVivo: FasesIPhone?       // 1.13: intervalos o clase guiada que se hacen en el iPhone
     private var ivNombre = "", ivInicio = Date()
     private var vigilar: AnyCancellable?
@@ -659,10 +661,14 @@ final class Tienda: ObservableObject {
     }
     // El iPhone manda la fase actual: el reloj la enseña, vibra al cambiar y empieza la sesión de Salud
     func aplicarFases(_ f: FasesIPhone?) {
-        guard let f else { if fasesVivo != nil { fasesVivo = nil }; return }
+        guard var f else { if fasesVivo != nil { fasesVivo = nil }; salPendiente = nil; salTermina = nil; return }
+        // lo que acabas de tocar manda unos segundos: un estado viejo del iPhone no lo deshace
+        if f.gps == nil { salPendiente = nil; salTermina = nil }
+        else if let p = salPendiente { if (f.pausa != nil) == p.pausa || Date() > p.hasta { salPendiente = nil } else { f.pausa = p.pausa ? 0 : nil; f.gps?.corre = !p.pausa } }
         conectado = true
         conectando = nil
         let antes = fasesVivo
+        if antes?.gps == nil || antes?.id != f.id { salPendiente = nil; salTermina = nil }
         fasesVivo = f
         if antes == nil {
             ruta = NavigationPath()
@@ -686,8 +692,16 @@ final class Tienda: ObservableObject {
         let iv = f.tipo == "intervalos"
         var o: [String: Any] = ["t": Date().timeIntervalSince1970, "id": f.id]
         switch c {
-        case "pausa": o["c"] = f.gps != nil ? "salPausa" : (iv ? "ivPausa" : "guiPausa"); o["pausa"] = f.pausa == nil
-        case "salFin": o["c"] = "salFin"
+        case "pausa" where f.gps != nil, "salFin" where f.gps != nil:
+            // 27 dic (Eddy): se guarda y se repite hasta que el iPhone la confirma, y aquí se ve en el acto
+            o["sal"] = f.id; o["id"] = UUID().uuidString; o["c"] = c == "pausa" ? "salPausa" : "salFin"
+            let p = c == "salFin" || f.pausa == nil
+            if c == "pausa" { o["pausa"] = p } else { salTermina = Date() }
+            salPendiente = (p, Date().addingTimeInterval(20))
+            var g = f; g.pausa = p ? 0 : nil; g.gps?.corre = !p; fasesVivo = g
+            conexion.enviarSegura(o); WKInterfaceDevice.current().play(.click)
+            return
+        case "pausa": o["c"] = iv ? "ivPausa" : "guiPausa"; o["pausa"] = f.pausa == nil
         case "saltar": o["c"] = iv ? "ivSaltar" : "guiSaltar"
         case "ronda": o["c"] = "ivRonda"
         case "hecho": o["c"] = "guiHecho"

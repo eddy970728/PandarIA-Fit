@@ -262,7 +262,7 @@ struct SalidaVivoView: View {
             let mas = g.corre && f.pausa == nil ? min(20, max(0, ctx.date.timeIntervalSince1970 - g.t)) : 0   // si el iPhone tarda, el tiempo no se adelanta más de 20 s
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 4) {
-                    Text(f.pausa == nil && g.corre ? f.nombre : g.est).font(.system(size: 12, weight: .bold)).foregroundStyle(f.pausa == nil ? Color.pfNaranja : .pfDorado).lineLimit(2).minimumScaleFactor(0.7)
+                    Text(cabeza(ctx.date)).font(.system(size: 12, weight: .bold)).foregroundStyle(f.pausa == nil ? Color.pfNaranja : .pfDorado).lineLimit(2).minimumScaleFactor(0.7)
                     Spacer(minLength: 0)
                     if tienda.salud.pulso > 0 {
                         Label("\(tienda.salud.pulso)", systemImage: "heart.fill").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color(hex: 0xFF5A5A)).monospacedDigit().labelStyle(.titleAndIcon)
@@ -296,6 +296,11 @@ struct SalidaVivoView: View {
             Button(L("Terminar", "Finish", "Terminar")) { tienda.ordenFases("salFin") }
             Button(L("Seguir", "Keep going", "Continuar"), role: .cancel) {}
         }
+    }
+    private func cabeza(_ d: Date) -> String {
+        if let t = tienda.salTermina { return d.timeIntervalSince(t) < 12 ? L("Terminando", "Finishing", "Terminando") : L("Ábrela en el iPhone para guardar", "Open it on iPhone to save", "Abra no iPhone para salvar") }
+        if f.pausa != nil { return L("En pausa", "Paused", "Em pausa") }
+        return g.corre ? f.nombre : g.est
     }
     private func dato(_ v: String, _ t: String) -> some View {
         VStack(alignment: .leading, spacing: 0) {

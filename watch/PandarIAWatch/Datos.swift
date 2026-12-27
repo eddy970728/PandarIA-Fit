@@ -210,7 +210,7 @@ struct FasesIPhone: Decodable, Equatable {
     let sig: String
     let fin: Double?          // hora de fin (segundos); nil en pausa
     let dur: Double
-    let pausa: Double?        // segundos que quedan, si está en pausa
+    var pausa: Double?        // segundos que quedan, si está en pausa
     let inicio: Double
     let amrap: Bool?
     let hecho: Bool?
@@ -225,7 +225,7 @@ struct FasesIPhone: Decodable, Equatable {
         let vuelta: Int       // kilómetros o millas enteros
         let mov: Double       // segundos en movimiento…
         let t: Double         // …a esta hora
-        let corre: Bool       // en marcha y con señal
+        var corre: Bool       // en marcha y con señal
         let medio: String
         let medioU: String
         let ahora: String?    // Premium
