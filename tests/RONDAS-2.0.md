@@ -638,3 +638,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 reinstalado en /home/claude/deps (enlazado, sin subir). `recetario-20` solo vale sin NATIVO (ya sabido).
 - Siguiente ronda: Agua y mascotas.
 - Tanda lanzada: auditoria.yml (bloque 81, semilla 70, 365 días). No lanzar otra hasta que termine.
+
+## Ronda 86 · 26 dic 2026 · Agua y mascotas
+- Cola de GitHub: la tanda de auditoria.yml 52029960324 (bloque 81, semilla 70, 365 días) sigue en curso (casi 2 h); no se lanza otra ni hay informe que revisar. «Compilar APK y AAB», «TestFlight» y «Play · subir un paquete» (2.0.350, falló en 45 s) los lanzó la sesión principal: no se tocan. No se toca la app (regla de Eddy, 08:45).
+- Repasadas en verde (navegador, Android con reloj, iPhone con Glass y reloj): agua-20 (108), agua-24 (1 068), agua-azar-24 (1 806), agua-borrar-25 (489), agua-celebra-24 (21), agua-datos-23 (1 104), agua-flujo-24 (305), pandas-25 (67), bilbo-pausa-24 (16), widgets-mascota-24 (223/217), tono-24 (18 243–18 676), musica-24 (73). SIN HALLAZGOS.
+- Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 reinstalado en /home/claude/deps (enlazado, sin subir).
+- Siguiente ronda: Ayuno.
