@@ -1,0 +1,129 @@
+name: Una persona, 15 días
+
+# La llama quince-dias.yml: tres tramos seguidos de 5 días en el emulador; cada uno sigue con los datos que dejó el anterior.
+on:
+  workflow_call:
+    inputs:
+      persona: { type: number, required: true }
+      dias: { type: string, default: '' }
+permissions:
+  contents: read
+jobs:
+  tramo_a:
+    name: 'días 1-5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { name: quince-apk, path: apk }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { pattern: 'quince-estado-P${{ inputs.persona }}-*', path: previos }
+      - name: Preparar
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get install -y -qq webp >/dev/null 2>&1 || true; npm install --no-save --ignore-scripts playwright@1.49.1
+          mkdir -p out/quince; U=$(ls -d previos/*/ 2>/dev/null | sort | tail -1); if [ -n "$U" ]; then cp "$U"memoria.json "$U"datos.tgz out/quince/; echo "sigo desde $(jq .dia out/quince/memoria.json)"; fi
+      - name: Emulador
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2 (fijada: nadie puede cambiarla por detrás)
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -camera-back none
+          script: |
+            bash tests/quince/prepara.sh
+            PERSONA=${{ inputs.persona }} MODO=android DIAS=${{ inputs.dias || '1-5' }} OUT=out/quince PARTE=1-5 BASE=$(jq -r .base tests/lanzar/quince.json) DIA_FIN=tests/quince/dia-fin.sh PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 19800 node tests/quince/quince.mjs > out/quince-1-5.log 2>&1; echo "exit $?" >> out/quince-1-5.log; tail -n 150 out/quince-1-5.log
+      - name: Guardar el estado para el tramo siguiente
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: 'quince-estado-P${{ inputs.persona }}-0', path: "out/quince/memoria.json\nout/quince/datos.tgz", retention-days: 14 }
+      - name: Guardar fotos y diario
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: 'quince-dias-P${{ inputs.persona }}-1-5', path: "out/quince\nout/*.log\n!out/quince/datos.tgz", retention-days: 14 }
+  tramo_b:
+    name: 'días 6-10'
+    needs: tramo_a
+    if: ${{ !cancelled() && inputs.dias == '' && needs.tramo_a.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { name: quince-apk, path: apk }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { pattern: 'quince-estado-P${{ inputs.persona }}-*', path: previos }
+      - name: Preparar
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get install -y -qq webp >/dev/null 2>&1 || true; npm install --no-save --ignore-scripts playwright@1.49.1
+          mkdir -p out/quince; U=$(ls -d previos/*/ 2>/dev/null | sort | tail -1); if [ -n "$U" ]; then cp "$U"memoria.json "$U"datos.tgz out/quince/; echo "sigo desde $(jq .dia out/quince/memoria.json)"; fi
+      - name: Emulador
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2 (fijada: nadie puede cambiarla por detrás)
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -camera-back none
+          script: |
+            bash tests/quince/prepara.sh
+            PERSONA=${{ inputs.persona }} MODO=android DIAS=6-10 OUT=out/quince PARTE=6-10 BASE=$(jq -r .base tests/lanzar/quince.json) DIA_FIN=tests/quince/dia-fin.sh PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 19800 node tests/quince/quince.mjs > out/quince-6-10.log 2>&1; echo "exit $?" >> out/quince-6-10.log; tail -n 150 out/quince-6-10.log
+      - name: Guardar el estado para el tramo siguiente
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: 'quince-estado-P${{ inputs.persona }}-1', path: "out/quince/memoria.json\nout/quince/datos.tgz", retention-days: 14 }
+      - name: Guardar fotos y diario
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: 'quince-dias-P${{ inputs.persona }}-6-10', path: "out/quince\nout/*.log\n!out/quince/datos.tgz", retention-days: 14 }
+  tramo_c:
+    name: 'días 11-15'
+    needs: tramo_b
+    if: ${{ !cancelled() && inputs.dias == '' && needs.tramo_b.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { name: quince-apk, path: apk }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { pattern: 'quince-estado-P${{ inputs.persona }}-*', path: previos }
+      - name: Preparar
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get install -y -qq webp >/dev/null 2>&1 || true; npm install --no-save --ignore-scripts playwright@1.49.1
+          mkdir -p out/quince; U=$(ls -d previos/*/ 2>/dev/null | sort | tail -1); if [ -n "$U" ]; then cp "$U"memoria.json "$U"datos.tgz out/quince/; echo "sigo desde $(jq .dia out/quince/memoria.json)"; fi
+      - name: Emulador
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2 (fijada: nadie puede cambiarla por detrás)
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -camera-back none
+          script: |
+            bash tests/quince/prepara.sh
+            PERSONA=${{ inputs.persona }} MODO=android DIAS=11-15 OUT=out/quince PARTE=11-15 BASE=$(jq -r .base tests/lanzar/quince.json) DIA_FIN=tests/quince/dia-fin.sh PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 19800 node tests/quince/quince.mjs > out/quince-11-15.log 2>&1; echo "exit $?" >> out/quince-11-15.log; tail -n 150 out/quince-11-15.log
+      - name: Guardar el estado para el tramo siguiente
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: 'quince-estado-P${{ inputs.persona }}-2', path: "out/quince/memoria.json\nout/quince/datos.tgz", retention-days: 14 }
+      - name: Guardar fotos y diario
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: 'quince-dias-P${{ inputs.persona }}-11-15', path: "out/quince\nout/*.log\n!out/quince/datos.tgz", retention-days: 14 }
