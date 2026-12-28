@@ -8,6 +8,9 @@
   const App = P('App'), Haptics = P('Haptics'), SystemBars = P('SystemBars'), Splash = P('SplashScreen'),
         FS = P('Filesystem'), Share = P('Share'), TTS = P('TextToSpeech'), Awake = P('KeepAwake');
   const safe = (fn) => { try { const r = fn(); if (r && r.catch) r.catch(()=>{}); return r; } catch(e){} };
+  // 28 dic (Eddy, A16) · con los 3 botones de Android la barra de abajo mide más de 36 px y es transparente: las pantallas terminan justo encima. Con gestos (24 px) y en iPhone no cambia nada
+  if (C.getPlatform && C.getPlatform() === 'android'){ const mideB = () => safe(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;visibility:hidden;height:var(--safe-b)'; document.body.appendChild(d); const h = d.offsetHeight; d.remove(); document.documentElement.classList.toggle('tresb', h >= 36); });
+    [0, 600, 2000, 5000].forEach(t => setTimeout(mideB, t)); addEventListener('resize', () => setTimeout(mideB, 200)); document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(mideB, 300); }); }
   const BACKUP = 'pandaria-backup.json', BACKUP_PREV = 'pandaria-backup-anterior.json';
   // 1.15.1 escribe esta copia (con fotos) antes de pasar a la 2.0; la 2.0 la usa como último recurso si encuentra los datos vacíos
   const ANTES20 = 'pandaria-antes-2.0.json';
