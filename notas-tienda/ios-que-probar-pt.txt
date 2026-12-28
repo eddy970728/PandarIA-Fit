@@ -1,12 +1,13 @@
 O que testar nesta versão 2.0:
 
 Receitas da comunidade (Nutrição › Receitas)
-• Compartilhe uma receita ou um alimento seu, também os que você criou antes de atualizar. Grátis, 1 de cada por semana; com Premium, 10.
-• Retire em «O que você enviou».
-• As aprovadas aparecem sozinhas na lista, sem atualizar o app.
+• Toque em «Buscar novas»: já há receitas publicadas.
+• As novas chegam sozinhas, em silêncio, a cada hora com o app aberto.
+• O que você enviou continua aparecendo como seu mesmo que o nome seja corrigido na revisão.
 
-Receitas
-• Corrigidas as calorias e o sal de 18 receitas: bacalhau, costela, asinhas, coelho e outras.
+Apple Watch
+• Termine um treino com o iPhone bloqueado: o relógio diz que foi enviado ao iPhone e não pergunta de novo.
+• «Pedir ajuda a» mostra o nome do seu amigo.
 
 Ainda pendente da versão anterior
 • GPS a pé, de 20 minutos ou mais.
