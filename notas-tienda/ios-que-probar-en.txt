@@ -1,4 +1,4 @@
-2.0, test version. What to check in this one:
+What to test in this 2.0 version:
 
 Community recipes (Nutrition › Recipes)
 • Share a recipe or food of yours, including those you created before updating. Free, 1 of each per week; with Premium, 10.
