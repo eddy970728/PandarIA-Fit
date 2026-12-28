@@ -186,6 +186,7 @@ final class Tienda: ObservableObject {
                 if args.contains("-terminar") { e.preguntarFin = true }
                 if args.contains("-lista") { self.paginaDemo = 2 }
                 if args.contains("-controles") { self.paginaDemo = 0 }
+                if args.contains("-amigos") { e.amigos = [AmigoGym(c: "a", m: "Berta"), AmigoGym(c: "b", m: "Carlos")] }
                 if args.contains("-hecha") || args.contains("-descanso") { e.serieHecha() }
                 if args.contains("-descanso") { e.empezarDescanso() }
                 if args.contains("-ficha") { e.verFicha = true }
@@ -527,6 +528,12 @@ final class Tienda: ObservableObject {
         mandarPendientes()
     }
 
+    /// 2.0 (28 dic) · pedir ayuda a un amigo de «En el gym». cod vacío: a todos los que están cerca. false: el iPhone no contesta
+    func pedirAyudaGym(_ cod: String) -> Bool {
+        if esDemo { return true }
+        guard conexion.alcanzable else { return false }
+        conexion.enviar(["c": "gymAyuda", "cod": cod]); return true
+    }
     func mandarPendientes() {
         guard conexion.activa, var L0 = UserDefaults.standard.array(forKey: clavePend) as? [Data], !L0.isEmpty else { return }
         // transferUserInfo se entrega siempre (aunque la app del iPhone esté cerrada); el iPhone no la guarda dos veces
@@ -835,13 +842,13 @@ final class Tienda: ObservableObject {
         let desc = v.descanso.map { (Date(timeIntervalSince1970: $0.fin), $0.total) }
         defer { aplicarFases(v.fases) }   // 1.13: clase guiada (yoga, pilates, movilidad) encima del entreno
         if let e = enCurso, e.rutina.id == rid {
-            e.enViaje = v.viaje ?? false
+            e.enViaje = v.viaje ?? false; if e.amigos != (v.gym ?? []) { e.amigos = v.gym ?? [] }
             e.aplicar(rutina, descanso: desc, sig: v.sig.map { ($0.id, $0.i) }, pend: v.pend)
         } else {
             let e = EntrenoEnCurso(rutina: rutina, premium: premium, inicio: v.inicio.map { Date(timeIntervalSince1970: $0) } ?? Date())
             e.enviar = { [weak self] o in self?.conexion.enviar(o) }
             e.avisoAntes = aviso10
-            e.enViaje = v.viaje ?? false
+            e.enViaje = v.viaje ?? false; if e.amigos != (v.gym ?? []) { e.amigos = v.gym ?? [] }
             e.aplicar(rutina, descanso: desc, sig: v.sig.map { ($0.id, $0.i) }, pend: v.pend)
             enCurso = e
             ruta = NavigationPath()

@@ -73,7 +73,8 @@ public class PandaGymPlugin extends Plugin {
 
     // ---------- 27 dic (Eddy) · con la app minimizada o la pantalla apagada
     // La parte web duerme: aquí se repiten latidos ya hechos, se reenvía lo de los demás y se reconoce el aviso de un amigo para poner la notificación. Lo que llega se guarda en memoria hasta volver. Igual que en el iPhone.
-    private static class Amigo { String cod, mote; byte[] cif; final Set<String> m = new HashSet<>(); }
+    private static class Amigo { String cod, mote; byte[] cif; boolean lle; long vi; final Set<String> m = new HashSet<>(); }
+    private boolean nomol = false; private long llegaDesde = 0;
     private boolean dormida = false; private long hasta = Long.MAX_VALUE, ultTic = 0; private double ultLatido = 0; private final List<Object[]> latidos = new ArrayList<>(); private final List<Amigo> amigos = new ArrayList<>();
     private JSObject nombres = new JSObject(), textos = new JSObject(); private final LinkedHashSet<String> vistos = new LinkedHashSet<>(); private final ArrayDeque<JSObject> guardados = new ArrayDeque<>(), avisos = new ArrayDeque<>(); private final Map<String, Long> dados = new HashMap<>(); private int nid = 2130;
     private static String clave(byte[] b, int a, int z) { return Base64.encodeToString(Arrays.copyOfRange(b, a, z), Base64.NO_WRAP); }
@@ -83,9 +84,9 @@ public class PandaGymPlugin extends Plugin {
         h.post(() -> { if (on) try {
             latidos.clear(); amigos.clear(); com.getcapacitor.JSArray L = c.getArray("latidos", new com.getcapacitor.JSArray()), A = c.getArray("amigos", new com.getcapacitor.JSArray());
             for (int i = 0; i < L.length(); i++) { org.json.JSONObject o = L.getJSONObject(i); org.json.JSONArray p = o.getJSONArray("b"); List<byte[]> B = new ArrayList<>(); for (int j = 0; j < p.length(); j++) B.add(de64(p.getString(j))); latidos.add(new Object[] { o.getDouble("t"), B }); }
-            for (int i = 0; i < A.length(); i++) { org.json.JSONObject o = A.getJSONObject(i); Amigo a = new Amigo(); a.cod = o.getString("cod"); a.mote = o.optString("mote"); a.cif = de64(o.getString("cif")); org.json.JSONArray m = o.getJSONArray("m"); for (int j = 0; j < m.length(); j++) a.m.add(clave(de64(m.getString(j)), 0, 8)); amigos.add(a); }
+            for (int i = 0; i < A.length(); i++) { org.json.JSONObject o = A.getJSONObject(i); Amigo a = new Amigo(); a.cod = o.getString("cod"); a.mote = o.optString("mote"); a.cif = de64(o.getString("cif")); a.lle = o.optBoolean("lle", false); a.vi = o.optLong("vi", 0); org.json.JSONArray m = o.getJSONArray("m"); for (int j = 0; j < m.length(); j++) a.m.add(clave(de64(m.getString(j)), 0, 8)); amigos.add(a); }
             if (c.getObject("nombres") != null) nombres = c.getObject("nombres"); if (c.getObject("textos") != null) textos = c.getObject("textos");
-            Double f = c.getDouble("hasta"); hasta = f == null ? Long.MAX_VALUE : f.longValue(); ultLatido = 0; ultTic = 0; dormida = true; modoBusca(); tic();
+            nomol = Boolean.TRUE.equals(c.getBoolean("nomol", false)); Double ld = c.getDouble("llegaDesde"); llegaDesde = ld == null ? Long.MAX_VALUE : ld.longValue(); Double f = c.getDouble("hasta"); hasta = f == null ? Long.MAX_VALUE : f.longValue(); ultLatido = 0; ultTic = 0; dormida = true; modoBusca(); tic();
         } catch (Exception e) { android.util.Log.w("PandarIA", "gym: dormir", e); } c.resolve(est()); });
     }
     @PluginMethod public void despertar(PluginCall c) { h.post(() -> { JSObject r = est(); com.getcapacitor.JSArray p = new com.getcapacitor.JSArray(), a = new com.getcapacitor.JSArray(); for (JSObject x : guardados) p.put(x); for (JSObject x : avisos) a.put(x); r.put("paquetes", p); r.put("avisos", a); olvidaDormida(); modoBusca(); c.resolve(r); }); }
@@ -99,7 +100,11 @@ public class PandaGymPlugin extends Plugin {
         if (b[0] != 1 || !apunta(clave(b, 2, b.length))) return;
         if (b.length == 151 && b[2] == 2) { String m = clave(b, 3, 11); for (Amigo a : amigos) if (a.m.contains(m)) {
             try { javax.crypto.Cipher x = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding"); x.init(javax.crypto.Cipher.DECRYPT_MODE, new javax.crypto.spec.SecretKeySpec(a.cif, "AES"), new javax.crypto.spec.GCMParameterSpec(128, Arrays.copyOfRange(b, 11, 23))); x.updateAAD(b, 2, 21); byte[] c = x.doFinal(b, 23, 128);
-                String que = c[0] == 2 ? "ayuda" : c[0] == 3 ? "fin" : c[0] == 4 ? "voy" : c[0] == 5 ? "no" : null; long t = ((c[1] & 255L) << 24) | ((c[2] & 255L) << 16) | ((c[3] & 255L) << 8) | (c[4] & 255L), ya = System.currentTimeMillis();
+                String que = c[0] == 2 ? "ayuda" : c[0] == 3 ? "fin" : c[0] == 4 ? "voy" : c[0] == 5 ? "no" : c[0] == 7 ? "dos" : null; long t = ((c[1] & 255L) << 24) | ((c[2] & 255L) << 16) | ((c[3] & 255L) << 8) | (c[4] & 255L), ya = System.currentTimeMillis();
+                if (que != null && nomol && (c[0] == 2 || c[0] == 3)) return;   // «No molestar»
+                // 28 dic (Eddy) · «llegó al gym»: un amigo que entrena cerca y al que no se veía desde hacía 3 horas. Mismas reglas que www/gimnasio.js
+                if (c[0] == 1 && Math.abs(ya / 1000 - t) <= 180) { int de = 0; try { de = new org.json.JSONObject(new String(c, 6, Math.min(106, c[5] & 255), java.nio.charset.StandardCharsets.UTF_8)).optInt("d", 0); } catch (Exception ignored) { }
+                    if (de > 0) { boolean nuevo = ya - a.vi >= 3 * 3600000L; a.vi = ya; if (nuevo) { JSObject o = new JSObject(); o.put("cod", a.cod); o.put("tipo", "llego"); o.put("ej", ""); o.put("t", ya); avisos.add(o); if (avisos.size() > 30) avisos.poll(); if (a.lle && !nomol && ya >= llegaDesde) avisa("llego", a.mote, ""); } } }
                 if (que != null) { Long u = dados.get(a.cod + que); if (Math.abs(ya / 1000 - t) <= 180 && (u == null || ya - u >= 110000)) { dados.put(a.cod + que, ya); String ej = ""; try { ej = new org.json.JSONObject(new String(c, 6, Math.min(106, c[5] & 255), java.nio.charset.StandardCharsets.UTF_8)).optString("e", ""); } catch (Exception ignored) { }
                         JSObject o = new JSObject(); o.put("cod", a.cod); o.put("tipo", que); o.put("ej", ej); o.put("t", ya); avisos.add(o); if (avisos.size() > 30) avisos.poll(); avisa(que, a.mote, nombres.optString(ej, "")); } return; }
             } catch (Exception ignored) { }

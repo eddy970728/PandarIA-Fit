@@ -378,7 +378,7 @@
       sub: T('Guarda o descarta aquí o en el iPhone', 'Save or discard here or on your iPhone', 'Salve ou descarte aqui ou no iPhone'), ex: null, ejercicio: '', ahora: false, sig: '', fin: null, dur: 0, pausa: null, inicio: ivInicio / 1000}};
     const a = S.active; if (!a) return null;
     // 1.14 (Eddy): en modo viaje el reloj no ofrece «Guardar y actualizar rutina» (la rutina de gimnasio no se toca)
-    return {fases: fasesGui(), rid: a.routineId, nombre: trS(a.name), inicio: a.start / 1000, viaje: !!a.viaje, ...(a.fase === 'descarga' ? {desc: DESC()} : {}),
+    return {fases: fasesGui(), rid: a.routineId, nombre: trS(a.name), inicio: a.start / 1000, viaje: !!a.viaje, ...(a.fase === 'descarga' ? {desc: DESC()} : {}), gym: window.PF_gimnasio && PF_gimnasio.reloj ? PF_gimnasio.reloj() : undefined,
       ejercicios: a.items.filter(it => getEx(it.exId)).map(it => { const ex = getEx(it.exId), t = ex.mode === 't';
         return {id: it.uid, ex: ex.custom && ex.like ? ex.like : (ex.base || ex.id), nombre: trS(ex.n), descanso: +it.rest || 60, porTiempo: t, lb: lbDe(it),
           series: it.sets.map((s, i) => ({i, kg: +(s.kg ?? s.sk ?? s.tk ?? 0) || 0, reps: t ? (+(s.time ?? s.st ?? s.tt ?? 0) || 0) : (+(s.reps ?? s.sr ?? s.tr ?? 0) || 0), hecha: !!s.done, calent: s.t === 'c', d: descansoTras(a, it, i)}))}; }),
@@ -440,7 +440,7 @@
     // «empezar» viejo podía arrancar un entreno solo, horas después. Las sesiones hechas en el reloj sí llegan siempre.
     // Solo se descartan las que no tienen sentido tarde (empezar, +30 s, saltar descanso); las series marcadas en el reloj
     // sin cobertura sí se guardan aunque lleguen después.
-    if (o.t && !o.sal && ['empezar', 'mas30', 'menos15', 'saltarDescanso', 'ivPausa', 'ivSaltar', 'ivRonda', 'guiPausa', 'guiSaltar', 'guiHecho', 'salPausa', 'salFin'].includes(o.c) && Date.now() - o.t * 1000 > 30000) return;
+    if (o.t && !o.sal && ['empezar', 'mas30', 'menos15', 'saltarDescanso', 'ivPausa', 'ivSaltar', 'ivRonda', 'guiPausa', 'guiSaltar', 'guiHecho', 'salPausa', 'salFin', 'gymAyuda'].includes(o.c) && Date.now() - o.t * 1000 > 30000) return;
     const a = S.active;
     const it = a && o.uid ? a.items.find(x => x.uid === o.uid) : null, s = it && o.i != null ? it.sets[o.i] : null;
     switch (o.c){
@@ -468,6 +468,7 @@
       case 'ivPausa': if (typeof INT !== 'undefined' && INT && (o.pausa == null || !!o.pausa !== !!INT.paused)) A.intPause(); break;
       case 'salPausa': if (window.PF_salida) PF_salida.orden('pausa', o.sal || o.id, o.pausa); break;
       case 'salFin': if (window.PF_salida) PF_salida.orden('fin', o.sal || o.id); break;
+      case 'gymAyuda': if (window.PF_gimnasio) PF_gimnasio.pideReloj(o.cod || ''); break;   // 28 dic (Eddy): pedir ayuda a un amigo desde el reloj
       case 'ivSaltar': if (typeof INT !== 'undefined' && INT && (o.id == null || o.id === INT.start + '-' + INT.i)) A.intSkip(); break;
       case 'ivRonda': if (typeof INT !== 'undefined' && INT && INT.ph[INT.i] && INT.ph[INT.i].amrap) A.intRound(); break;
       case 'guiPausa': if (typeof GUI !== 'undefined' && GUI && (o.pausa == null || !!o.pausa !== !!GUI.paused)) A.guiPausa(); break;
@@ -651,5 +652,6 @@
   const listo = () => typeof S !== 'undefined' && S && S.settings && typeof SCREENS === 'object';
   const go = () => listo() ? iniciar() : setTimeout(go, 100);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  window.PF_relojPedir = pedir;
   window.PF_watchDebug = () => ({contexto: contexto(), enVivo: enVivo(), EST});
 })();

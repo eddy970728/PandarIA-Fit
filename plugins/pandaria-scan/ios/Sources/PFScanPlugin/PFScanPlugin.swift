@@ -16,24 +16,25 @@ public class PFScanPlugin: CAPPlugin, CAPBridgedPlugin {
     private var abierto = false
 
     @objc func scan(_ call: CAPPluginCall) {
+        let qr = (call.getArray("formats") ?? []).contains { $0 as? String == "QR_CODE" }   // 28 dic: añadir un amigo de «En el gym»
         let titulo = call.getString("titulo") ?? "", cerrar = call.getString("cerrar") ?? "Cerrar"
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
-            DispatchQueue.main.async { self.abrir(call, titulo, cerrar) }
+            DispatchQueue.main.async { self.abrir(call, titulo, cerrar, qr) }
         case .notDetermined:
             AVCaptureDevice.requestAccess(for: .video) { si in
-                DispatchQueue.main.async { if si { self.abrir(call, titulo, cerrar) } else { call.reject("camera permission denied") } }
+                DispatchQueue.main.async { if si { self.abrir(call, titulo, cerrar, qr) } else { call.reject("camera permission denied") } }
             }
         default:
             call.reject("camera permission denied")
         }
     }
 
-    private func abrir(_ call: CAPPluginCall, _ titulo: String, _ cerrar: String) {
+    private func abrir(_ call: CAPPluginCall, _ titulo: String, _ cerrar: String, _ qr: Bool) {
         guard !abierto else { call.reject("canceled"); return }
         guard let base = bridge?.viewController else { call.reject("no view"); return }
         let v = PFScanController()
-        v.titulo = titulo
+        v.titulo = titulo; v.qr = qr
         v.cerrar = cerrar
         v.modalPresentationStyle = .fullScreen
         v.alTerminar = { [weak self] codigo, fallo in
@@ -46,7 +47,7 @@ public class PFScanPlugin: CAPPlugin, CAPBridgedPlugin {
 }
 
 final class PFScanController: UIViewController, AVCaptureMetadataOutputObjectsDelegate {
-    var titulo = ""
+    var titulo = "", qr = false
     var cerrar = "Cerrar"
     var alTerminar: ((String?, String?) -> Void)?
     private let sesion = AVCaptureSession()
@@ -66,7 +67,7 @@ final class PFScanController: UIViewController, AVCaptureMetadataOutputObjectsDe
         guard sesion.canAddOutput(salida) else { sesion.commitConfiguration(); return fallar() }
         sesion.addOutput(salida)
         salida.setMetadataObjectsDelegate(self, queue: .main)
-        let quiero: [AVMetadataObject.ObjectType] = [.ean13, .ean8, .upce]
+        let quiero: [AVMetadataObject.ObjectType] = qr ? [.qr] : [.ean13, .ean8, .upce]
         salida.metadataObjectTypes = quiero.filter { salida.availableMetadataObjectTypes.contains($0) }
         sesion.commitConfiguration()
         let p = AVCaptureVideoPreviewLayer(session: sesion)
@@ -113,7 +114,7 @@ final class PFScanController: UIViewController, AVCaptureMetadataOutputObjectsDe
             marco.centerYAnchor.constraint(equalTo: view.centerYAnchor),
             ancho,
             marco.widthAnchor.constraint(lessThanOrEqualToConstant: 420),
-            marco.heightAnchor.constraint(equalTo: marco.widthAnchor, multiplier: 0.55),
+            marco.heightAnchor.constraint(equalTo: marco.widthAnchor, multiplier: qr ? 1 : 0.55),
             texto.bottomAnchor.constraint(equalTo: marco.topAnchor, constant: -20),
             texto.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 24),
             texto.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -24),

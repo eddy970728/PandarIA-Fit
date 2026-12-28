@@ -94,28 +94,30 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
     // ---------- 27 dic (Eddy) · con la app minimizada o el iPhone bloqueado
     // La parte web duerme. iOS despierta a la app unos segundos cada vez que llega algo por Bluetooth: en ese rato se contesta con un toque de un byte, y ese toque despierta al otro.
     // Aquí solo se repiten latidos ya hechos, se reenvía lo de los demás, y se reconoce el aviso de un amigo para poner la notificación. Lo que llega se guarda en memoria hasta volver.
-    private struct Amigo { let cod: String, mote: String, cif: SymmetricKey, m: Set<Data> }
+    private struct Amigo { let cod: String, mote: String, cif: SymmetricKey, m: Set<Data>, yo: [Data], lle: Bool; var vi: Double }
+    private var nomol = false, llegaDesde = Double.greatestFiniteMagnitude, h0 = 0, ejMio = "", pedidos: [[String: Any]] = []
     private var dormida = false, hasta = Date.distantFuture, latidos: [(t: Double, b: [Data])] = [], ultLatido = 0.0, amigos: [Amigo] = [], nombres: [String: String] = [:], textos: [String: String] = [:]
     private var vistos = Set<Data>(), ordenV: [Data] = [], guardados: [[String: String]] = [], avisos: [[String: Any]] = [], dados: [String: Date] = [:]
     private var tarea = UIBackgroundTaskIdentifier.invalid, tareaN = 0, ultTic = Date.distantPast
     @objc func fondo(_ call: CAPPluginCall) { call.resolve() }   // el aviso fijo es cosa de Android
     @objc func dormir(_ call: CAPPluginCall) {
         let lat: [(t: Double, b: [Data])] = (call.getArray("latidos") ?? []).compactMap { x in guard let o = x as? [String: Any], let t = (o["t"] as? NSNumber)?.doubleValue else { return nil }; return (t, ((o["b"] as? [String]) ?? []).compactMap { Data(base64Encoded: $0) }) }
-        let am: [Amigo] = (call.getArray("amigos") ?? []).compactMap { x in guard let o = x as? [String: Any], let c = o["cod"] as? String, let k = (o["cif"] as? String).flatMap({ Data(base64Encoded: $0) }), k.count == 32 else { return nil }; return Amigo(cod: c, mote: o["mote"] as? String ?? "", cif: SymmetricKey(data: k), m: Set(((o["m"] as? [String]) ?? []).compactMap { Data(base64Encoded: $0) })) }
+        let am: [Amigo] = (call.getArray("amigos") ?? []).compactMap { x in guard let o = x as? [String: Any], let c = o["cod"] as? String, let k = (o["cif"] as? String).flatMap({ Data(base64Encoded: $0) }), k.count == 32 else { return nil }; return Amigo(cod: c, mote: o["mote"] as? String ?? "", cif: SymmetricKey(data: k), m: Set(((o["m"] as? [String]) ?? []).compactMap { Data(base64Encoded: $0) }), yo: ((o["yo"] as? [String]) ?? []).compactMap { Data(base64Encoded: $0) }, lle: o["lle"] as? Bool ?? false, vi: (o["vi"] as? NSNumber)?.doubleValue ?? 0) }
+        let nm = call.getBool("nomol") ?? false, ld = call.getDouble("llegaDesde") ?? Double.greatestFiniteMagnitude, hh = call.getInt("h0") ?? 0, ej = call.getString("ej") ?? ""
         let nn = call.getObject("nombres")?.compactMapValues { $0 as? String }, tt = call.getObject("textos")?.compactMapValues { $0 as? String }, h = call.getDouble("hasta") ?? 0
         q.async {
             guard self.on else { call.resolve(self.est()); return }
-            self.latidos = lat; self.ultLatido = 0; self.amigos = am; if let nn = nn { self.nombres = nn }; if let tt = tt { self.textos = tt }
+            self.nomol = nm; self.llegaDesde = ld; self.h0 = hh; self.ejMio = ej; self.latidos = lat; self.ultLatido = 0; self.amigos = am; if let nn = nn { self.nombres = nn }; if let tt = tt { self.textos = tt }
             self.hasta = Date(timeIntervalSince1970: h / 1000); self.dormida = true; self.despierto(); self.tic(); call.resolve(self.est())
         }
     }
     @objc func despertar(_ call: CAPPluginCall) {
         q.async {
-            var r = self.est(); r["paquetes"] = self.guardados; r["avisos"] = self.avisos
+            var r = self.est(); r["paquetes"] = self.guardados; r["avisos"] = self.avisos; r["pedidos"] = self.pedidos
             self.olvidaDormida(); call.resolve(r)
         }
     }
-    private func olvidaDormida() { dormida = false; latidos = []; amigos = []; guardados = []; avisos = []; vistos = []; ordenV = []; dados = [:]; hasta = .distantFuture }
+    private func olvidaDormida() { dormida = false; latidos = []; amigos = []; guardados = []; avisos = []; pedidos = []; vistos = []; ordenV = []; dados = [:]; hasta = .distantFuture }
     /// Unos segundos más de vida para contestar antes de que iOS duerma la app
     private func despierto() {
         tareaN += 1; let n = tareaN
@@ -130,10 +132,20 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
     private func recibeDormida(_ de: String, _ b0: Data) {
         let b = Data(b0), cuerpo = Data(b.dropFirst(2))
         guard b[0] == 1, apunta(cuerpo) else { return }
-        if cuerpo.count == 149, cuerpo[0] == 2, let a = amigos.first(where: { $0.m.contains(cuerpo.subdata(in: 1..<9)) }) {
+        if cuerpo.count == 149, cuerpo[0] == 2, let k = amigos.firstIndex(where: { $0.m.contains(cuerpo.subdata(in: 1..<9)) }) {
+            let a = amigos[k]
             if let n = try? AES.GCM.Nonce(data: cuerpo.subdata(in: 9..<21)), let s = try? AES.GCM.SealedBox(nonce: n, ciphertext: cuerpo.subdata(in: 21..<133), tag: cuerpo.subdata(in: 133..<149)), let r = try? AES.GCM.open(s, using: a.cif, authenticating: cuerpo.subdata(in: 0..<21)), r.count == 112 {
                 let c = Data(r), t = c.subdata(in: 1..<5).reduce(0.0) { $0 * 256 + Double($1) }
-                if let que = [2: "ayuda", 3: "fin", 4: "voy", 5: "no"][Int(c[0])] {
+                if nomol && (c[0] == 2 || c[0] == 3) { return }   // «No molestar»
+                // 28 dic (Eddy) · «llegó al gym»: un amigo que entrena cerca y al que no se veía desde hacía 3 horas. Mismas reglas que www/gimnasio.js
+                if c[0] == 1, abs(Date().timeIntervalSince1970 - t) <= 180 {
+                    let L = min(106, Int(c[5])), j = (try? JSONSerialization.jsonObject(with: c.subdata(in: 6..<(6 + L)))) as? [String: Any], ya = Date().timeIntervalSince1970 * 1000
+                    if ((j?["d"] as? NSNumber)?.intValue ?? 0) > 0 {
+                        let nuevo = ya - a.vi >= 3 * 3_600_000; amigos[k].vi = ya
+                        if nuevo { avisos.append(["cod": a.cod, "tipo": "llego", "ej": "", "t": ya]); if avisos.count > 30 { avisos.removeFirst() }; if a.lle && !nomol && ya >= llegaDesde { avisa("llego", a.mote, "") } }
+                    }
+                }
+                if let que = [2: "ayuda", 3: "fin", 4: "voy", 5: "no", 7: "dos"][Int(c[0])] {
                     if abs(Date().timeIntervalSince1970 - t) <= 180, Date().timeIntervalSince(dados[a.cod + que] ?? .distantPast) >= 110 {
                         dados[a.cod + que] = Date()
                         let L = min(106, Int(c[5])), j = (try? JSONSerialization.jsonObject(with: c.subdata(in: 6..<(6 + L)))) as? [String: Any], ej = j?["e"] as? String ?? ""
@@ -155,6 +167,22 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
         let c = UNMutableNotificationContent(); c.title = textos["titulo"] ?? "PandarIA Fit"; c.sound = .default
         c.body = txt.replacingOccurrences(of: "{e}", with: ej).replacingOccurrences(of: "{m}", with: mote)
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "pfgym-" + que + "-" + UUID().uuidString, content: c, trigger: nil))
+    }
+    /// 28 dic (Eddy) · pedir ayuda desde el Apple Watch con el iPhone dormido: el paquete se cierra aquí, con la clave de esa pareja, igual que en www/gym.js.
+    override public func load() {
+        NotificationCenter.default.addObserver(forName: Notification.Name("PFGymAyuda"), object: nil, queue: nil) { [weak self] n in let c = n.userInfo?["cod"] as? String ?? ""; self?.q.async { self?.pide(c) } }
+    }
+    private func pide(_ cod: String) {
+        guard on, dormida else { return }   // despierta: lo hace la parte web, que recibe la misma orden
+        despierto(); let t = Int(Date().timeIntervalSince1970), h = t / 3600 - h0
+        var d = Data("{}".utf8); if !ejMio.isEmpty, let j = try? JSONSerialization.data(withJSONObject: ["e": String(ejMio.prefix(40))]), j.count <= 106 { d = j }
+        var claro = Data(count: 112); claro[0] = 2; for i in 0..<4 { claro[1 + i] = UInt8((t >> (24 - 8 * i)) & 255) }; claro[5] = UInt8(d.count); claro.replaceSubrange(6..<(6 + d.count), with: d)
+        for a in amigos where (cod.isEmpty || a.cod == cod) && h >= 0 && h < a.yo.count && a.yo[h].count == 8 {
+            if let u = pedidos.last(where: { $0["cod"] as? String == a.cod })?["t"] as? Double, Double(t) * 1000 - u < 120_000 { continue }
+            let nonce = AES.GCM.Nonce(), cab = Data([2]) + a.yo[h] + Data(nonce)
+            guard let s = try? AES.GCM.seal(claro, using: a.cif, nonce: nonce, authenticating: cab) else { continue }
+            let cuerpo = cab + s.ciphertext + s.tag; _ = apunta(cuerpo); manda(Data([1, 3]) + cuerpo); pedidos.append(["cod": a.cod, "t": Double(t) * 1000]); if pedidos.count > 60 { pedidos.removeFirst() }
+        }
     }
     // Cada 10 s: un toque a cada teléfono unido; el que lleva 75 s sin contestar ya no está aunque el sistema diga que sí, y se vuelve a buscar
     private func tic() {

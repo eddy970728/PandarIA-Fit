@@ -80,13 +80,34 @@ struct ControlesView: View {
     @EnvironmentObject var tienda: Tienda
     @ObservedObject var e: EntrenoEnCurso
     @State private var aviso: String?
+    @State private var pidiendo = false
+    @State private var dicho: String?
+    @State private var ultima = Date.distantPast
     var body: some View {
+        // con un amigo cerca hay un botón más: entonces la página se desliza
+        Group { if e.amigos.isEmpty { cuerpo } else { ScrollView { cuerpo.padding(.bottom, 8) } } }
+        .avisoPremium($aviso)
+        .confirmationDialog(L("¿A quién se la pides?", "Who do you want to ask?", "Para quem você pede?"), isPresented: $pidiendo, titleVisibility: .visible) {
+            Button(L("A todos los que están cerca", "Everyone nearby", "Todos que estão por perto")) { pedir("") }
+            ForEach(e.amigos) { a in Button(a.m) { pedir(a.c) } }
+            Button(L("Cancelar", "Cancel", "Cancelar"), role: .cancel) {}
+        }
+    }
+    @ViewBuilder private var cuerpo: some View {
         VStack(spacing: 6) {
             Text(e.rutina.nombre).font(.system(size: 14, weight: .semibold)).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.8)
             if let d = e.rutina.desc { Label(d, systemImage: "arrow.down.heart.fill").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.pfAgua).lineLimit(1).minimumScaleFactor(0.7) }
             Text(e.inicio, style: .timer).font(.system(size: 30, weight: .semibold, design: .rounded).monospacedDigit()).foregroundStyle(Color.pfNaranja)
             Text("\(e.seriesHechas) " + L("de", "of", "de") + " \(e.seriesTotales) " + L("series", "sets", "séries")).font(.system(size: 11)).foregroundStyle(Color.pfGris)
             PulsoLinea(salud: tienda.salud)
+            // 2.0 (28 dic, Eddy) · antes de la serie pesada: pedir ayuda sin sacar el iPhone
+            if !e.amigos.isEmpty {
+                Button { if e.amigos.count == 1 { pedir(e.amigos[0].c) } else { pidiendo = true } } label: {
+                    Label(dicho ?? L("Pedir ayuda", "Ask for help", "Pedir ajuda"), systemImage: "person.2.fill").lineLimit(2).minimumScaleFactor(0.7).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
+                .soloDespierto()
+            }
             Button(role: .destructive) { e.preguntarFin = true } label: { Label(L("Terminar", "Finish", "Terminar"), systemImage: "xmark").frame(maxWidth: .infinity) }
                 .buttonStyle(.bordered).tint(.red)
                 .soloDespierto()
@@ -100,7 +121,14 @@ struct ControlesView: View {
                 }
             }
         }
-        .avisoPremium($aviso)
+    }
+    private func pedir(_ cod: String) {
+        let t: String
+        if Date().timeIntervalSince(ultima) < 120 { t = L("Repite en 2 min", "Repeat in 2 min", "Repita em 2 min"); WKInterfaceDevice.current().play(.failure) }
+        else if tienda.pedirAyudaGym(cod) { ultima = Date(); t = L("Aviso enviado", "Notice sent", "Aviso enviado"); WKInterfaceDevice.current().play(.success) }
+        else { t = L("El iPhone no responde", "iPhone not responding", "O iPhone não responde"); WKInterfaceDevice.current().play(.failure) }
+        dicho = t
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { if dicho == t { dicho = nil } }
     }
 }
 

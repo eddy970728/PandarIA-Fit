@@ -25,6 +25,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     @Published var preguntarFin = false
     @Published var esfuerzo = 6              // 2.0 (Eddy, 21 dic): esfuerzo 1–10 al terminar, elegido en el reloj
     @Published var modoEsfuerzo: String?     // «guardar» o «actualizar» mientras se elige el esfuerzo
+    @Published var amigos: [AmigoGym] = []   // 2.0 (28 dic) · «En el gym»: a quién se le puede pedir ayuda
     @Published var enViaje = false       // 1.14 · modo viaje: no se puede actualizar la rutina
     let premium: Bool
     let inicio: Date

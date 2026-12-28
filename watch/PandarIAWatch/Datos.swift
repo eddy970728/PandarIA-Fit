@@ -192,7 +192,9 @@ struct VivoIPhone: Decodable {
     let fases: FasesIPhone?   // 1.13: intervalos o clase guiada en el iPhone (fase actual)
     let ivFin: Bool?          // 1.13: el «guardado»/«descartado» es de unos intervalos
     let esf: Int?             // 1.13.2: esfuerzo 1–10 de «¿Cómo te fue hoy?» (va a Fitness con el entreno)
+    let gym: [AmigoGym]?      // 2.0 (28 dic): amigos de «En el gym» que están cerca y pueden ayudarte
 }
+struct AmigoGym: Decodable, Equatable, Identifiable { let c: String; let m: String; var id: String { c } }
 
 // 1.13 · Intervalos (Tabata, HIIT, EMOM, AMRAP, cardio) y clases guiadas (yoga, pilates, movilidad) que se hacen en el iPhone:
 // la fase actual con su hora de fin (el reloj cuenta solo) y los textos ya en el idioma de la app.

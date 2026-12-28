@@ -172,6 +172,10 @@ public class PFWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
         if let d = txt.data(using: .utf8), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], let c = o["c"] as? String, c == "salPausa" || c == "salFin", let s = o["sal"] as? String {
             NotificationCenter.default.post(name: Notification.Name("PFSalidaOrden"), object: nil, userInfo: ["sal": s, "pausa": c == "salFin" ? true : (o["pausa"] as? Bool ?? true)])
         }
+        // 28 dic (Eddy): pedir ayuda a un amigo de «En el gym» tampoco espera: con el iPhone dormido la manda la radio. Una orden con más de 30 s ya no sirve
+        if let d = txt.data(using: .utf8), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], o["c"] as? String == "gymAyuda", Date().timeIntervalSince1970 - ((o["t"] as? NSNumber)?.doubleValue ?? 0) < 30 {
+            NotificationCenter.default.post(name: Notification.Name("PFGymAyuda"), object: nil, userInfo: ["cod": o["cod"] as? String ?? ""])
+        }
         DispatchQueue.main.async {
             // unos segundos de margen para que la app la aplique y conteste al reloj aunque esté en segundo plano
             var tarea = UIBackgroundTaskIdentifier.invalid
