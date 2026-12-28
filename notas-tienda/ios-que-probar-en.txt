@@ -1,12 +1,13 @@
 2.0, test version. What to check in this one:
 
-GPS
-• Distance is compared with the real path: if GPS constantly reads too long or too short, it is corrected. You will notice it from about 15 minutes on foot.
+Community recipes (Nutrition › Recipes)
+• Share a recipe or food of yours, including those you created before updating. Free, 1 of each per week; with Premium, 10.
+• Withdraw it from “What you sent”.
+• Approved ones show up in the list by themselves, with no app update.
 
-At the gym (with another phone on this same version)
-• Add a friend by scanning their QR code, both of you.
-• “Ask for help” with one tap during the workout, and reply On my way, In 2 minutes or Not now.
-• Ask for help from the Apple Watch, also with the iPhone locked: with a workout running, swipe to the controls page.
-• Notice when a friend arrives at the gym. It does not show in your first 2 minutes or if you saw each other less than 3 hours ago.
-• “Do not disturb” and “How others see you”.
-• If the connection is lost, your friend stays visible for 5 minutes.
+Recipes
+• Fixed the calories and salt of 18 recipes: cod, ribs, wings, rabbit and others.
+
+Still to check from the previous version
+• GPS on foot, 20 minutes or more.
+• At the gym: QR, Ask for help (also from the Apple Watch with the iPhone locked), arrival notice and Do not disturb.

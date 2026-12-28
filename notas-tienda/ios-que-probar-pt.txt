@@ -1,12 +1,13 @@
 2.0, versão de teste. O que olhar nesta:
 
-GPS
-• A distância é comparada com o percurso real: se o GPS marca sempre a mais ou a menos, ela é corrigida. Dá para notar a partir de uns 15 minutos a pé.
+Receitas da comunidade (Nutrição › Receitas)
+• Compartilhe uma receita ou um alimento seu, também os que você criou antes de atualizar. Grátis, 1 de cada por semana; com Premium, 10.
+• Retire em «O que você enviou».
+• As aprovadas aparecem sozinhas na lista, sem atualizar o app.
 
-Na academia (com outro celular que tenha esta mesma versão)
-• Adicionar amigo lendo o QR dele, os dois.
-• “Pedir ajuda” com um toque no treino, e responder Já vou, Em 2 minutos ou Agora não.
-• Pedir ajuda pelo Apple Watch, também com o iPhone bloqueado: com o treino em andamento, deslize até a página dos controles.
-• Aviso quando um amigo chega à academia. Não aparece nos seus 2 primeiros minutos nem se vocês se viram há menos de 3 horas.
-• “Não perturbe” e “Como veem você”.
-• Se a conexão cair, seu amigo continua visível por 5 minutos.
+Receitas
+• Corrigidas as calorias e o sal de 18 receitas: bacalhau, costela, asinhas, coelho e outras.
+
+Ainda pendente da versão anterior
+• GPS a pé, de 20 minutos ou mais.
+• Na academia: QR, Pedir ajuda (também pelo Apple Watch com o iPhone bloqueado), aviso de chegada e Não perturbe.

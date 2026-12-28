@@ -1,12 +1,13 @@
 2.0, versión de prueba. Qué mirar en esta:
 
-GPS
-• La distancia se compara con el recorrido real: si el GPS marca de más o de menos de forma constante, se corrige. Se nota a partir de unos 15 minutos a pie.
+Recetas de la comunidad (Nutrición › Recetas)
+• Comparte una receta o un alimento tuyo, también los que creaste antes de actualizar. Gratis, 1 de cada por semana; con Premium, 10.
+• Retírala desde «Lo que enviaste».
+• Las aprobadas aparecen solas en la lista, sin actualizar la app.
 
-En el gym (con otro teléfono que tenga esta misma versión)
-• Añadir amigo escaneando su QR, los dos.
-• «Pedir ayuda» con un toque en el entreno, y responder Voy, En 2 minutos o Ahora no.
-• Pedir ayuda desde el Apple Watch, también con el iPhone bloqueado: entreno en curso, desliza a la página de los controles.
-• Aviso cuando un amigo llega al gym. No sale en tus 2 primeros minutos ni si se vieron hace menos de 3 horas.
-• «No molestar» y «Así te ven».
-• Si se pierde la conexión, tu amigo sigue visible 5 minutos.
+Recetas
+• Corregidas las calorías y la sal de 18 recetas: bacalao, costillas, alitas, conejo y otras.
+
+Sigue pendiente de la versión anterior
+• GPS a pie, de 20 minutos o más.
+• En el gym: QR, Pedir ayuda (también desde el Apple Watch con el iPhone bloqueado), aviso de llegada y No molestar.
