@@ -8,6 +8,7 @@ struct EnVivoView: View {
     @State private var camino = NavigationPath()
     var body: some View {
         NavigationStack(path: $camino) {
+            Group { if e.finEnviado != nil { FinEnviadoView(e: e) } else {
             TabView(selection: $pagina) {
                 // (capturas: «-aod» también dentro de cada página, que el TabView vuelve a leer del sistema)
                 ControlesView(e: e).modifier(ForzarAOD()).tag(0)
@@ -15,6 +16,7 @@ struct EnVivoView: View {
                 ListaEjerciciosView(e: e, pagina: $pagina).modifier(ForzarAOD()).tag(2)
             }
             .tabViewStyle(.page)
+            } }
             .background(Color.black.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(isPresented: $e.verFicha) { FichaView(ejercicio: e.ejercicio) }
@@ -103,7 +105,7 @@ struct ControlesView: View {
             // 2.0 (28 dic, Eddy) · antes de la serie pesada: pedir ayuda sin sacar el iPhone
             if !e.amigos.isEmpty {
                 Button { if e.amigos.count == 1 { pedir(e.amigos[0].c) } else { pidiendo = true } } label: {
-                    Label(dicho ?? L("Pedir ayuda", "Ask for help", "Pedir ajuda"), systemImage: "person.2.fill").lineLimit(2).minimumScaleFactor(0.7).frame(maxWidth: .infinity)
+                    Label(dicho ?? (e.amigos.count == 1 ? L("Pedir ayuda a ", "Ask help from ", "Pedir ajuda a ") + e.amigos[0].m : L("Pedir ayuda", "Ask for help", "Pedir ajuda")), systemImage: "person.2.fill").lineLimit(2).minimumScaleFactor(0.7).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
                 .soloDespierto()
@@ -430,6 +432,24 @@ struct FinView: View {
                     .font(.system(size: 11)).foregroundStyle(Color.pfGris)
                 Button { e.preguntarFin = true } label: { Text(L("Guardar", "Save", "Salvar")).frame(maxWidth: .infinity) }
                     .buttonStyle(.borderedProminent).tint(.pfNaranja).foregroundStyle(Color.pfSobreNaranja)
+            }
+        }
+    }
+}
+
+// 2.0 (28 dic, Eddy) · con el iPhone bloqueado o cerrado la orden queda en cola: se dice así y no se vuelve a preguntar
+// («Terminar» volvía a salir y la persona daba vueltas entre guardar y elegir el esfuerzo)
+struct FinEnviadoView: View {
+    @ObservedObject var e: EntrenoEnCurso
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 6) {
+                Image(systemName: "iphone.gen3").font(.system(size: 28)).foregroundStyle(Color.pfNaranja)
+                Text(e.finEnviado == "descartar" ? L("Descartado", "Discarded", "Descartado") : L("Enviado al iPhone", "Sent to iPhone", "Enviado ao iPhone"))
+                    .font(.headline).multilineTextAlignment(.center)
+                Text(L("Si esta pantalla no se cierra, abre PandarIA en el iPhone.", "If this screen stays open, open PandarIA on your iPhone.", "Se esta tela não fechar, abra o PandarIA no iPhone."))
+                    .font(.system(size: 12)).foregroundStyle(Color.pfGris).multilineTextAlignment(.center)
+                Button(L("Enviar otra vez", "Send again", "Enviar de novo")) { e.terminar(e.finEnviado ?? "guardar") }.buttonStyle(.bordered)
             }
         }
     }

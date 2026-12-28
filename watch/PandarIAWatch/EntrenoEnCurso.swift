@@ -34,6 +34,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     private var ultimoTic = -1
     private var reloj: Timer?
     var enviar: (([String: Any]) -> Void)?
+    @Published var finEnviado: String?   // 2.0 (28 dic, Eddy): «guardar»… ya mandado al iPhone, que aún no contestó
     var alTerminarLocal: ((String) -> Void)?   // sin iPhone: «guardar», «actualizar» o «descartar»
     private var forzado: Int?
     private var descansoIPhone: (Date, Int)?
@@ -352,6 +353,7 @@ final class EntrenoEnCurso: ObservableObject, Identifiable {
     func terminar(_ modo: String) {
         if let enviar { var o: [String: Any] = ["c": "terminar", "modo": modo]; if modo != "descartar" { o["esf"] = esfuerzo }; enviar(o) } else { alTerminarLocal?(modo) }
         fase = .fin
+        if conIPhone { finEnviado = modo }
         WKInterfaceDevice.current().play(modo == "descartar" ? .failure : .stop)
     }
 
