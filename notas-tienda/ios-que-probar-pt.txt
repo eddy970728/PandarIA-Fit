@@ -1,29 +1,12 @@
-O que testar na 2.0 (beta) · rodada 6 de novidades
-Novo nesta rodada:
-0) Na academia, agora também com a tela apagada: comece um treino em dois celulares com a 2.0 que sejam amigos, bloqueie-os por 10 minutos e veja se continuam se vendo. Peça ajuda: tem que chegar como notificação. Afaste-se aos poucos e anote a quantos metros se perdem. Atualize os dois celulares.
-1) Saídas com GPS: a distância é conferida com seus passos. Caminhe 15 minutos ou mais, também devagar e com paradas, com a tela apagada, e compare com outro app. No Apple Watch, pause, continue e termine com o iPhone bloqueado.
-2) Semana de deload: em Rotinas você vê quantos dias faltam; abra para terminá-la antes e ver seus resultados.
-3) Sininho em Nutrição, Água e Jejum, com o que ver hoje.
-4) Conquistas e desafios novos, em Mais › Histórico.
-5) Pandas de hoje: entre, saia e entre de novo; não deve contar você duas vezes.
+2.0, versão de teste. O que olhar nesta:
 
-Da rodada 2:
-A. Clima: em Nutrição, escolha sua cidade e veja hoje, os próximos 5 dias e os avisos de calor ou frio. Troque entre °C e °F. O app não usa sua localização.
-B. Passos: em Mi PandarIA, compare seus passos com os do Saúde e defina sua meta. Com Premium, teste “Supere-se”.
-C. Minhas receitas: em Nutrição › Receitas, crie uma da sua casa, mude as porções e registre no diário. Feche o app e confira se ela continua lá.
-D. Pandas de hoje: no topo de Mi PandarIA; você decide se participa ou não.
-E. Código de barras: em Nutrição, escaneie vários produtos, também com pouca luz.
-F. Seus dados: tudo deve continuar igual depois de atualizar, inclusive o que vem do Saúde e do Apple Watch.
+GPS
+• A distância é comparada com o percurso real: se o GPS marca sempre a mais ou a menos, ela é corrigida. Dá para notar a partir de uns 15 minutos a pé.
 
-Da rodada anterior, se você ainda não testou:
-1. Música: abra Ajustes › Música. A de yoga já está no app; a de academia e HIIT é baixada. O app pergunta uma única vez, e em Ajustes › Música você escolhe se ela baixa sozinha no wi-fi ou também com dados. Teste baixar uma, apagar uma e treinar sem internet.
-2. Seus dados: abra o app depois de atualizar e confira se tudo continua (rotinas, histórico, refeições, água, jejuns, medidas e fotos). Ajustes › seu nome › Cópia no Google Drive: faça uma cópia.
-3. O PandarIA aprende (Premium): Ajustes › seu nome › O que o PandarIA aprendeu mostra o que ele sabe de você; você pode pausar ou apagar.
-4. Nutrição: Hoje, Receitas e Despensa; os quatro anéis; um alimento seu pode ser apagado.
-5. Treino: faça um completo com descanso, recorde e resumo. Com Bilbo ou pirâmide, depois de muito tempo sem um exercício, o peso sugerido diminui.
-6. Água e Jejum: some, corrija e termine um jejum.
-7. Apple Watch: treino, água, jejum e complicações; o que você faz no relógio deve aparecer no iPhone e vice-versa.
-8. Siri (iPhone e relógio): «E aí Siri, adicionar meu café da manhã no PandarIA», «quanta água bebi no PandarIA», «como vai minha semana no PandarIA». A lista está em Ajustes › Siri.
-9. Widgets e Tela Bloqueada: Água com seu mascote, Receita do dia (novo), Mi PandarIA com anel, jejum, sequência e treino ao vivo.
-10. Novo nesta versão (Premium): em Nutrição, “O que eu como hoje?” (toque nos botões para ver outro prato e para registrar), o plano de refeições de 7 dias e a lista de compras (ícone do carrinho). Na Siri: sua proteína, sua recuperação, seus pontos, seu último treino e registrar um café. Na ficha de um exercício, o botão para ver os músculos na animação.
-Se algo falhar, tire uma captura e envie com «Enviar sua opinião».
+Na academia (com outro celular que tenha esta mesma versão)
+• Adicionar amigo lendo o QR dele, os dois.
+• “Pedir ajuda” com um toque no treino, e responder Já vou, Em 2 minutos ou Agora não.
+• Pedir ajuda pelo Apple Watch, também com o iPhone bloqueado: com o treino em andamento, deslize até a página dos controles.
+• Aviso quando um amigo chega à academia. Não aparece nos seus 2 primeiros minutos nem se vocês se viram há menos de 3 horas.
+• “Não perturbe” e “Como veem você”.
+• Se a conexão cair, seu amigo continua visível por 5 minutos.
