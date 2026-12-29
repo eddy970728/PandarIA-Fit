@@ -37,8 +37,8 @@ function ventana(E,t){ E.w={t,s:0,q:0,c:0,z:E.z?E.z.n:0,m:E.z?E.z.m:0}; }
 function contra(E,t){ const w=E.w, z=E.z; if (!w||!z||E.act==='bici'||t-w.t<W.t) return; const ds=(t-w.t)/1000, dz=z.n-w.z, Z=dePasos(E,dz,ds,z.m-w.m);
   // señal limpia y sin ceros: el GPS manda y además enseña cuánto mide su paso
   const lim=limpia(E)&&w.q>=20&&w.c<=w.q*.05;
-  if (lim&&dz>=20&&w.s>15){ const K=dz/ds>2.25?'kr':'ka', u=(z.m-w.m)>0?z.m-w.m:K==='kr'?dz*(E.alto||1.68):dePasos(Object.assign({},E,{ka:null}),dz,ds,0), x=w.s/(E.f||1)/u, ap=z.m>0; if (!E.sucia&&(ap?x>.85&&x<1.17:x>.6&&x<(K==='kr'?1:1.3))){ aprende(E,K,x); E.f=1+((E.f||1)-1)*.5; ventana(E,t); return; } }
-  if (Z>0&&dz>=12){ const c=dz/ds>2.25?E.kr:E.ka, to=c&&c[1]>1?W.tolC:z.m>0?W.tolA:W.tol; let B=w.s; if (w.s>Z*(1+to)) B=Z*(1+to*.3); else if (w.s<Z*(1-to)) B=Z*(1-to*.3); if (B!==w.s){ E.deu=(E.deu||0)+B-w.s; if (w.s>5) E.f=Math.max(.45,Math.min(1.25,(E.f||1)*Math.sqrt(B/w.s))); } }
+  if (lim&&dz>=20&&w.s>15){ const K=dz/ds>2.25?'kr':'ka', u=(z.m-w.m)>0?z.m-w.m:K==='kr'?dz*(E.alto||1.68):dePasos(Object.assign({},E,{ka:null}),dz,ds,0), x=w.s/(E.f||1)/u, ap=z.m>0; if (!E.sucia&&!aTrozos(E)&&(ap?x>.85&&x<1.17:x>.6&&x<(K==='kr'?1:1.3))){ aprende(E,K,x); E.f=1+((E.f||1)-1)*.5; ventana(E,t); return; } }
+  if (Z>0&&dz>=12){ const c=dz/ds>2.25?E.kr:E.ka, to=c&&c[1]>1?W.tolC:z.m>0?W.tolA:W.tol; let B=w.s; if (w.s>Z*(1+to)&&!(aTrozos(E)&&w.s<Z*1.6)) B=Z*(1+to*.3); else if (w.s<Z*(1-to)) B=Z*(1-to*.3); if (B!==w.s){ E.deu=(E.deu||0)+B-w.s; if (w.s>5) E.f=Math.max(.45,Math.min(1.25,(E.f||1)*Math.sqrt(B/w.s))); } }
   ventana(E,t); }
 // una rapidez que salta de un segundo a otro es ruido: entonces se confía más en el sitio
 const limpia=E=>E.jv!=null&&E.jv<.05;
@@ -56,6 +56,14 @@ function cuerda(E,k,ac,d){ const b=E.cb; if (!b){ E.cb={x:k.x,y:k.y,u:k.x,w:k.y,
   if (b.s<Math.max(CU.min,b.a*CU.pr)&&L<Math.max(CU.min,b.a*CU.pr)) return; const p=b.p+Math.hypot(k.x-b.u,k.y-b.w); E.cb=null; cuerda(E,k,ac,0); if (!(p>0)||L/p<CU.rec||L<CU.min*.6) return;
   const c=E.cu||(E.cu={L:0,S:0,v:0,n:0}); c.L+=L; c.S+=b.s; c.v+=b.a*b.a*CU.err; c.n++; if (c.n<CU.n||c.L<CU.lar) return; const x=c.L*CU.cur/c.S-1, se=Math.sqrt(c.v)/c.L, u=(E.act==='correr'?CU.kr:CU.k)*se+CU.base, m=Math.abs(x)*Math.max(0,Math.min(1,(Math.abs(x)-u)/u/CU.w)), g=Math.max(.8,Math.min(1.2,1+Math.sign(x)*m)), g0=E.g||1; E.gd=(E.gd||0)+(g-g0)*(E.sA||0); E.g=g; }
 const CU={sub:22,min:60,pr:9,rec:.97,err:1.2,n:8,lar:600,cur:1.006,k:1.3,base:.005,w:.6,kr:2.2};
+/* 29 dic 2026 (Eddy, A16: 9 % de menos en 3 km) · con el teléfono en el bolsillo, la rapidez del A16 falta en uno de cada cinco puntos y el resto se queda un tercio corta. Como es suave, parecía señal limpia y enseñaba un paso demasiado corto: nada la levantaba.
+   Entonces manda el sitio: la media de cada 15 s quita el temblor, y cada 300 m lo sumado se ajusta a ese camino. Solo si la rapidez llega a trozos y la señal se puede creer. */
+const SU={s:15000,m:300,ac:16,f:1.01,faltan:.08,mas:1.03};
+// el iPhone da los metros de su podómetro y no lo necesita; sin ninguna rapidez ya se mide por el sitio
+const aTrozos=E=>E.sinV>SU.faltan&&E.sinV<.6&&!(E.z&&E.z.m>0);
+function suelo(E,x,y,ac,t){ let b=E.su; const w=1/Math.max(16,ac*ac); if (!b) b=E.su={i:t,x:0,y:0,w:0,L:0,a:0,n:0,d:E.d+(E.deu||0)}; if (t-b.i>=SU.s&&b.w>0){ const X=b.x/b.w, Y=b.y/b.w; if (b.X!=null) b.L+=Math.hypot(X-b.X,Y-b.Y); b.X=X; b.Y=Y; b.i=t; b.x=b.y=b.w=0;
+    if (b.L>=SU.m){ const m=E.d+(E.deu||0)+(E.gd||0)-b.d, B=b.L*SU.f; if (b.a/b.n<=SU.ac&&aTrozos(E)&&(m<B||(E.act==='caminar'&&m>B*SU.mas))) E.deu=(E.deu||0)+(m<B?B:B*SU.mas)-m; b.L=0; b.a=b.n=0; b.d=E.d+(E.deu||0)+(E.gd||0); } }
+  b.x+=x*w; b.y+=y*w; b.w+=w; b.a+=ac; b.n++; }
 // f del punto guardado: 0 normal · 1 empieza o sigue tras una pausa · 2 llega de un hueco sin señal (tramo estimado)
 function punto(E,p){
   if (E.fin||E.man||!p||!isFinite(p.la)||!isFinite(p.lo)||!isFinite(p.t)||Math.abs(p.la)>90||Math.abs(p.lo)>180) return false;
@@ -63,34 +71,34 @@ function punto(E,p){
   const C=ACT[E.act], v=p.v!=null&&p.v>=0&&p.v<C.vMax*1.2?+p.v:null; E.n++;
   if (!E.o){ E.o=[p.la,p.lo]; E.k=kIni(0,0,ac); E.t=p.t; E.iniP=p.t; altura(E,p); guarda(E,p,1); return true; }
   const [x,y]=aXY(E,p.la,p.lo); let dt=(p.t-E.t)/1000; const k=E.k;
-  if (E.nuevo){ E.k=kIni(x,y,ac); E.anc=E.l=E.cb=null; ventana(E,p.t); E.zP=E.z?[E.z.n,E.z.m]:null; E.t=p.t; E.nuevo=0; E.srcAlt=null; altura(E,p); guarda(E,p,1); return true; }   // tras una pausa a mano: lo andado en la pausa no cuenta
+  if (E.nuevo){ E.k=kIni(x,y,ac); E.anc=E.l=E.cb=E.su=null; ventana(E,p.t); E.zP=E.z?[E.z.n,E.z.m]:null; E.t=p.t; E.nuevo=0; E.srcAlt=null; altura(E,p); guarda(E,p,1); return true; }   // tras una pausa a mano: lo andado en la pausa no cuenta
   if (dt>K.hueco){ // sin señal: línea recta, o los pasos si dicen que anduvo más
     const L=Math.hypot(x-k.x,y-k.y), vm=L/dt, porP=E.z&&E.zP&&E.act!=='bici'?dePasos(E,E.z.n-E.zP[0],dt,E.z.m-E.zP[1])||0:0; let d=vm<=C.vMax&&L>ac*1.5?L:0; if (porP>d&&porP/dt<=C.vMax) d=porP;
     if (d>0){ if (E.para) cierraPara(E,p.t); E.mov+=dt*1000; suma(E,d,dt*1000,true); } else if (!E.para){ E.para=true; E.paradas.push({t:E.t,m:Math.round(E.d),s:0}); }
-    E.k=kIni(x,y,ac); E.anc=E.l=E.cb=null; ventana(E,p.t); E.zP=E.z?[E.z.n,E.z.m]:null; E.t=p.t; E.quieto=0; E.malos=0; altura(E,p); guarda(E,p,2); return true; }
+    E.k=kIni(x,y,ac); E.anc=E.l=E.cb=E.su=null; ventana(E,p.t); E.zP=E.z?[E.z.n,E.z.m]:null; E.t=p.t; E.quieto=0; E.malos=0; altura(E,p); guarda(E,p,2); return true; }
   const pre={x:k.x,y:k.y}, q=C.acel*C.acel; const kk=Object.assign({},k); kPred(kk,dt,q);
   const inn=Math.hypot(x-kk.x,y-kk.y), lim=Math.max(12,3.5*Math.sqrt(kk.a+ac*ac));
   if (inn>lim||inn/Math.max(dt,1)>C.vMax*3){ // salto imposible: se ignora; si varios seguidos dicen lo mismo, es verdad y se vuelve a empezar desde ahí
     E.sep.push([x,y,p.t]); if (E.sep.length>K.salto) E.sep.shift(); const S=E.sep;
-    if (S.length===K.salto&&S.every((z,i)=>!i||Math.hypot(z[0]-S[i-1][0],z[1]-S[i-1][1])<=C.vMax*Math.max(1,(z[2]-S[i-1][2])/1000)+4)){ const d=Math.hypot(x-k.x,y-k.y), ds=(p.t-E.t)/1000; E.sep=[]; if (d/ds<=C.vMax){ E.mov+=ds*1000; suma(E,d,ds*1000,true); } E.k=kIni(x,y,ac); E.anc=E.l=E.cb=null; ventana(E,p.t); E.zP=E.z?[E.z.n,E.z.m]:null; E.t=p.t; guarda(E,p,2); return true; }
+    if (S.length===K.salto&&S.every((z,i)=>!i||Math.hypot(z[0]-S[i-1][0],z[1]-S[i-1][1])<=C.vMax*Math.max(1,(z[2]-S[i-1][2])/1000)+4)){ const d=Math.hypot(x-k.x,y-k.y), ds=(p.t-E.t)/1000; E.sep=[]; if (d/ds<=C.vMax){ E.mov+=ds*1000; suma(E,d,ds*1000,true); } E.k=kIni(x,y,ac); E.anc=E.l=E.cb=E.su=null; ventana(E,p.t); E.zP=E.z?[E.z.n,E.z.m]:null; E.t=p.t; guarda(E,p,2); return true; }
     return false; }
   E.sep=[]; kMide(kk,x,y,ac*ac*C_R); if (v!=null) kRap(kk,v); E.k=kk; E.t=p.t; altura(E,p);
-  const vf=Math.hypot(kk.vx,kk.vy), dp=Math.hypot(kk.x-pre.x,kk.y-pre.y), ve=v!=null?v:vf; if (v!=null){ if (E.v0!=null) E.jv=(E.jv||0)+((v-E.v0)*(v-E.v0)/2-(E.jv||0))*.03; E.v0=v; } E.vv+=(ve-E.vv)*Math.min(1,dt/4);
+  const vf=Math.hypot(kk.vx,kk.vy), dp=Math.hypot(kk.x-pre.x,kk.y-pre.y), ve=v!=null?v:vf; if (v!=null){ if (E.v0!=null) E.jv=(E.jv||0)+((v-E.v0)*(v-E.v0)/2-(E.jv||0))*.03; E.v0=v; } E.sinV=(E.sinV||0)+((v==null||v<.05?1:0)-(E.sinV||0))*Math.max(.0015,1/(E.nV=(E.nV||0)+1)); E.vv+=(ve-E.vv)*Math.min(1,dt/4);
   const pie=andando(E,p.t), z0=E.zP, dz=E.z&&z0?E.z.n-z0[0]:0, dm=E.z&&z0?E.z.m-z0[1]:0; E.zP=E.z?[E.z.n,E.z.m]:null;
   // sin un solo paso en 12 s y casi en el mismo sitio, está parado aunque la rapidez tiemble
   const sinP=!!E.z&&E.act!=='bici'&&E.z.n>40&&p.t-E.z.u>12000&&ve<C.vPara*4;
   // parado: poca velocidad seguida; mientras se decide, lo andado se guarda aparte y vuelve si sigue
   if (sinP||(ve<C.vPara&&!pie)){ E.quieto+=dt; } else E.quieto=0;
-  if (E.para){ if (E.quieto===0) E.va=(E.va||0)+dt; else E.va=0; if (E.va>=2||(v==null&&E.va>=3)){ cierraPara(E,p.t); ventana(E,p.t); E.l=E.cb=null; guarda(E,p,1); } else { E.pausaT+=dt*1000; ventana(E,p.t); E.l=E.cb=null; return true; } }
-  else if (E.quieto>=C.seg){ E.para=true; E.va=0; E.mov=Math.max(E.kmM0,E.mov-(E.quieto-dt)*1000); E.paradas.push({t:p.t-E.quieto*1000,m:Math.round(E.d),s:0}); E.pausaT+=E.quieto*1000; ventana(E,p.t); E.l=E.cb=null; guarda(E,p,1); return true; }
+  if (E.para){ if (E.quieto===0) E.va=(E.va||0)+dt; else E.va=0; if (E.va>=2||(v==null&&E.va>=3)){ cierraPara(E,p.t); ventana(E,p.t); E.l=E.cb=E.su=null; guarda(E,p,1); } else { E.pausaT+=dt*1000; ventana(E,p.t); E.l=E.cb=E.su=null; return true; } }
+  else if (E.quieto>=C.seg){ E.para=true; E.va=0; E.mov=Math.max(E.kmM0,E.mov-(E.quieto-dt)*1000); E.paradas.push({t:p.t-E.quieto*1000,m:Math.round(E.d),s:0}); E.pausaT+=E.quieto*1000; ventana(E,p.t); E.l=E.cb=E.su=null; guarda(E,p,1); return true; }
   let d=0; const paso=Math.max(TR,ac*TM);
   if (!E.anc) E.anc=[pre.x,pre.y,0];
   if (v!=null){ // con la rapidez del sensor: se suma tal cual, y cada tramo largo se compara con el sitio al que se llegó
     d=v<C.vPara*.6?0:v*dt*(E.f||1); E.anc[2]+=d*(E.g||1); const L=Math.hypot(kk.x-E.anc[0],kk.y-E.anc[1]);
     if (E.anc[2]>=VIG||L>=VIG){ const falta=L-3*ac-E.anc[2]; if (falta>0) d+=falta/(E.g||1); E.anc=[kk.x,kk.y,0]; } }   // nunca puede haber andado menos que la línea recta
-  else if (E.z&&E.act!=='bici'&&dePasos(E,100,60,0)!=null&&(E.z.m>0||dz===0||dePasos(E,dz,dz/1.8,dm)!=null)&&E.z.n>40){ d=dz>0?dePasos(E,dz,Math.max(dz/2.2,(E.z.u-(E.zu||E.z.u-dz*550))/1000),dm)||0:0; if (dz>0) E.zu=E.z.u; }   // sin rapidez pero con pasos: mandan los pasos
-  else { const L=Math.hypot(kk.x-E.anc[0],kk.y-E.anc[1]); E.anc[3]=(E.anc[3]||0)+dt; if (L>=paso){ if (L/E.anc[3]>=C.vPara) d=L; E.anc=[kk.x,kk.y,0]; } }   // sin ella: tramos rectos más largos que el temblor de la señal
-  if (!E.w) ventana(E,E.t); E.w.s+=d; if (v!=null){ E.w.q++; if (v<C.vPara*.6) E.w.c++; } if (E.l) E.l.s+=d; if (v!=null) contra(E,p.t); lugar(E,kk,ac,p.t);
+  else if (E.z&&E.act!=='bici'&&dePasos(E,100,60,0)!=null&&(E.z.m>0||dz===0||dePasos(E,dz,dz/1.8,dm)!=null)&&E.z.n>40){ d=dz>0?dePasos(E,dz,Math.max(dz/2.2,(E.z.u-(E.zu||E.z.u-dz*550))/1000),dm)||0:0; if (dz>0) E.zu=E.z.u; E.anc[2]+=d*(E.g||1); }   // sin rapidez pero con pasos: mandan los pasos
+  else { const L=Math.hypot(kk.x-E.anc[0],kk.y-E.anc[1]); E.anc[3]=(E.anc[3]||0)+dt; if (L>=paso){ if (L/E.anc[3]>=C.vPara) d=Math.max(0,L-E.anc[2]); E.anc=[kk.x,kk.y,0]; } }   // sin ella: tramos rectos más largos que el temblor de la señal
+  if (E.act!=='bici') suelo(E,x,y,ac,p.t); if (!E.w) ventana(E,E.t); E.w.s+=d; if (v!=null){ E.w.q++; if (v<C.vPara*.6) E.w.c++; } if (E.l) E.l.s+=d; if (v!=null) contra(E,p.t); lugar(E,kk,ac,p.t);
   if (E.deu>0){ d+=E.deu; E.deu=0; } else if (E.deu<0){ const q=Math.min(d*.7,-E.deu); d-=q; E.deu+=q; }
   if (E.act!=='bici'&&v!=null) cuerda(E,kk,ac,d); else E.cb=null; E.sA=(E.sA||0)+d; d*=E.g||1; if (E.gd>0){ d+=E.gd; E.gd=0; } else if (E.gd<0){ const q=Math.min(d*.35,-E.gd); d-=q; E.gd+=q; }
   E.mov+=dt*1000; suma(E,d,dt*1000,false); guarda(E,p,0); return true; }

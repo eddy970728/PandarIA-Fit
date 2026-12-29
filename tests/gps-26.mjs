@@ -44,4 +44,8 @@ for (const act in V) for (const dop of [true, false]) { const x = corre({ vel: (
 }
 // 12 · otras latitudes
 for (const la of [23.1, 60, -34.9, 0]) { const p = peor({ vel: () => 2.9, dur: 900, sig: 4, la }, 'correr', 3); ok('latitud ' + la, p < 1.5, p.toFixed(2)); }
+// 14 · 29 dic (Eddy, A16 en el bolsillo): la rapidez falta en 1 de cada 5 puntos y el resto se queda un tercio corta. Antes, 9 % de menos
+for (const forma of ['manzanas', 'parque', 'recta']) for (const sig of [5, 8, 10]) for (const pasos of [true, false]) { const L = []; for (let s = 1; s <= 8; s++) { const S = salida({ forma, vel: () => 1.35, dur: 2200, sig, dopR: .05, semilla: s * 13 }), r = azar(s * 31), E = G.nueva('caminar', S.t0); E.alto = 1.79; let falta = 0;
+    S.P.forEach((p, i) => { if (falta > 0) falta--; else if (r() < .06) falta = 3; if (pasos && i % 3 === 0) G.pasos(E, p.t, Math.round(i * 1.35 / .735), 0); G.punto(E, { ...p, ac: Math.max(12, sig * 1.3), v: falta ? -1 : p.v * .67 }); }); G.acabar(E, S.t0 + 2200000); L.push((E.d / S.real - 1) * 100); }
+  L.sort((a, b) => a - b); ok(`rapidez a trozos y corta · ${forma} · señal ${sig} · ${pasos ? 'con' : 'sin'} pasos`, Math.abs(L[4]) < 7 && L[0] > -9 && L[7] < 9, L.map(x => x.toFixed(1)).join(' ')); }
 console.log(mal ? `✗ ${mal} de ${n}` : `✓ Todo correcto · motor del GPS · ${n} comprobaciones`); process.exit(mal ? 1 : 0);
