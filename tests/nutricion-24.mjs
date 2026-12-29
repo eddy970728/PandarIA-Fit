@@ -41,7 +41,7 @@ const llenar = () => {
   }
   ev('save(true); render()');
 };
-const abrirTodo = () => { ev('A.tabNav("nutricion")'); a.avanzar(300); for (const f of ['nMisAl', 'nBal', 'nHoras', 'nTend']) if (!ev(`foldOpen('${f}')`)) ev(`A.fold('${f}')`); a.avanzar(300); };
+const abrirTodo = () => { ev('A.tabNav("nutricion")'); a.avanzar(300); if (!ev(`foldOpen('nMisAl')`)) ev(`A.fold('nMisAl')`); a.avanzar(300); };
 const num = s => +String(s).replace(/[^\d]/g, '');
 for (const L of ['es', 'en', 'pt']) for (const [modo, prem, edad] of [['Premium', true, 34], ['gratis', false, 34], ['menor', true, 15]]) {
   const T = `[${L} ${modo}]`;
@@ -53,15 +53,18 @@ for (const L of ['es', 'en', 'pt']) for (const [modo, prem, edad] of [['Premium'
   const t2 = t.replace(/(Preparando las recetas|Preparing the recipes|Preparando as receitas)…/g, '');   // aviso de carga, no un texto cortado
   ok(`${T} sin «…»`, !/…|\.\.\./.test(t2), (/.{20}(…|\.\.\.).{10}/.exec(t2) || [''])[0]);
   if (L !== 'es') ok(`${T} sin español`, !ES.test(t), (ES.exec(t) || [''])[0]);
-  const html = ev('document.getElementById("view").innerHTML');
-  ok(`${T} cuatro apartados (tres si es menor)`, ['nMisAl', 'nHoras', 'nTend'].every(f => html.includes(`data-v="${f}"`)) && (edad < 18 ? !html.includes('data-v="nBal"') : html.includes('data-v="nBal"')), '');
+  ok(`${T} Hoy: Mis alimentos, y lo de Análisis ya no`, ev('document.getElementById("view").innerHTML').includes('data-v="nMisAl"') && ev(`!document.querySelector('#view .nhoras')`), '');
+  ev("A.nsub('analisis')"); a.avanzar(300); const html = ev('document.getElementById("view").innerHTML'), an = a.texto(); ok(`${T} Análisis sin NaN`, !RAROS.test(an), (RAROS.exec(an) || [''])[0]); if (L !== 'es') ok(`${T} Análisis sin español`, !ES.test(an), (ES.exec(an) || [''])[0]);
+  { const B = { es: 'Comido frente a gastado', en: 'Eaten vs burned', pt: 'Comido x gasto' }[L]; ok(`${T} Análisis: calidad, horas, tendencias y comido frente a gastado (menos si es menor)`, html.includes('nhoras') && (edad < 18 ? !an.includes(B) : an.includes(B)), an.slice(0, 200)); }
   // totales: anillo de calorías = suma de los cuadros = dayTotals
   const hoy = dia(0), Tk = J(`dayTotals('${hoy}')`);
   ok(`${T} hoy suma 1400 (310+500+600 con i=0: 300+500+600)`, Tk.k === 1400, JSON.stringify(Tk));
+  ev("A.nsub('hoy')"); a.avanzar(200);
   const tiles = J(`[...document.querySelectorAll('.mtile .mt')].map(b=>b.getAttribute('aria-label'))`);
   const sumT = tiles.map(s => { const m = /: ([\d.,]+) ?kcal/.exec(s); return m ? num(m[1]) : 0; }).reduce((x, y) => x + y, 0);
   ok(`${T} los cuadros de comida suman el total`, sumT === Tk.k, tiles.join(' | '));
   // día por horas: una fila por comida y el agua seguida junta
+  ev("A.nsub('analisis')"); a.avanzar(200);
   const horas = J(`[...document.querySelectorAll('.nhoras .nh')].map(e=>e.textContent)`);
   ok(`${T} día por horas: 3 comidas + 2 grupos de agua (+ entreno si hay)`, horas.length >= 5 && horas.length <= 6, horas.join(' | '));
   const hh = J(`[...document.querySelectorAll('.nhoras .nh .nht')].map(e=>e.textContent)`);
@@ -84,6 +87,7 @@ for (const L of ['es', 'en', 'pt']) for (const [modo, prem, edad] of [['Premium'
     const g2 = J(`nutGasto('${hoy}')`); ok(`${T} un entreno hoy no baja el gasto previsto`, g2.previsto >= antes, antes + ' → ' + g2.previsto);
   }
   // Mis alimentos: favoritos y comidas guardadas
+  ev("A.nsub('hoy')"); a.avanzar(200);
   ev(`(()=>{ const n=nd(); n.fav=[]; n.comidas=[{id:'c1',n:'Mi desayuno',items:[]},{id:'c2',n:'',items:[]}]; save(true); render(); })()`);
   t = a.texto(); ok(`${T} Mis alimentos con una comida sin nombre usa «Comida/Meal/Refeição»`, /(Comida|Meal|Refeição)/.test(t) && !RAROS.test(t));
   if (L !== 'es') ok(`${T} Mis alimentos sin español`, !ES.test(t), (ES.exec(t) || [''])[0]);

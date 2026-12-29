@@ -719,6 +719,7 @@
   function sugOcupado(){
     if (typeof S === 'undefined' || !S || !S.settings || !S.settings.onboarded || document.hidden) return true;
     if (LAYERS.length || MODALS.length || S.active || S.intPend) return true;
+    if (typeof TAB !== 'undefined' && ['nutricion', 'agua', 'ayuno'].includes(TAB)) return true;   // 29 dic (Eddy): nunca encima de donde se está apuntando
     if ((typeof INT !== 'undefined' && INT) || (typeof GUI !== 'undefined' && GUI)) return true;
     if (document.querySelector('#modals .scrim,.pfpop,#pfMusWin:not([hidden])')) return true;
     const a = document.activeElement; return !!(a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)); }

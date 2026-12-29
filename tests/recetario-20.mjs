@@ -121,8 +121,8 @@ ev(`dsS().tengo['16015']={t:1};`); ok(ev(`dsPuedeEditar()`) === true, 'despensa 
 ev(`window.isPremium=()=>true; dsS().gratis={}; DS_CALC.k=null; render();`); avanzar(400);
 const niv = JSON.parse(ev(`(()=>{ const c=dsCalculo(); return JSON.stringify({u:dsUnicas(c,['solo','sustituto']), s:RD_COMIDAS.reduce((a,m)=>a+c.res[m].solo.length,0), t:RD_COMIDAS.reduce((a,m)=>a+c.res[m].sustituto.length,0), f:RD_COMIDAS.reduce((a,m)=>a+c.res[m].faltan.length,0), ms:c.ms}); })()`));
 ok(niv.s > 0 && niv.f > 0, `despensa con 10 ingredientes: niveles vacíos ${JSON.stringify(niv)}`);
-ev(`A.nsub('hoy'); render();`); avanzar(300);
-ok(ev('$("#view").textContent').includes(`${niv.u} recetas con lo que tienes`), `el resumen de Hoy no coincide con la despensa (${niv.u})`);
+avanzar(300);
+ok(ev(`(()=>{ const d=document.createElement('div'); d.innerHTML=rdResumenHoy(); return d.textContent; })()`).includes(`${niv.u} recetas con lo que tienes`), `el resumen de Hoy no coincide con la despensa (${niv.u})`);
 // TCA: ni calorías ni macros en las pantallas nuevas
 ev(`S.profile.salud=Object.assign(saludPerfil(),{tca:true}); RD_SEG.sig=null; DS_CALC.k=null; A.nsub('recetas'); render();`); avanzar(300);
 const kcalRe = /\d\s?kcal|calorías|Calories|Calorias|proteína por ración/i;

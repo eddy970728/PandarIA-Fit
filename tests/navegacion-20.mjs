@@ -216,7 +216,7 @@ for (const [m, ml] of [['desayuno', 'Desayuno'], ['almuerzo', 'Almuerzo'], ['mer
 }
 ok('Comida: el desayuno muestra sus calorías (415 kcal)', /<b>Desayuno<\/b><span class="xs mut">415 kcal/.test(v), (v.match(/<b>Desayuno<\/b>.{0,60}/) || [''])[0]);
 ok('Comida: merienda vacía', /<b>Merienda<\/b><span class="xs mut">Vacío/.test(v));
-ok('Comida: calidad del día', /Calidad del día/.test(v));
+ok('Comida: las comidas van justo debajo de los anillos', v.indexOf('class="mgrid"')>0 && v.indexOf('class="mgrid"')<(v.indexOf('data-a="climaVer"')<0?1e9:v.indexOf('data-a="climaVer"')) && !/Calidad del día/.test(v));
 ok('Comida: Copiar ayer', /data-a="dCopy"/.test(v));
 ok('Comida: Guardar comida', /data-a="dSaveMeal"/.test(v));
 ok('Comida: «Ver más» con los 7 días', /Ver más/.test(v) && /data-v="diarioMas"/.test(v));
