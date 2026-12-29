@@ -679,3 +679,13 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Nota de entorno: clon atascado en un rebase; lo abandoné y lo alineé con origin/v2.0; jsdom 26.1.0 en /home/claude/deps (enlazado, sin subir).
 - Siguiente ronda: Mi PandarIA y misiones.
 - Tanda lanzada: auditoria.yml (bloque 87, semilla 72, 1095 días). No lanzar otra hasta que termine.
+
+## Ronda 91 · 29 dic 2026 · Mi PandarIA y misiones + informe de la tanda del bloque 87
+- Repasadas en verde (navegador, Android con reloj, iPhone con Glass y reloj): mipandaria-20, mipandaria-calculo-24, mipandaria-datos-23, mipandaria-memo-24, mipandaria-misiones-24, misiones-iguales-24 (814), logros-26 (56), consultas-perfil-24, perfil-fuerza. SIN HALLAZGOS en Mi PandarIA.
+- Tanda 52096080670 (bloque 87, semilla 72, 1095 días) figura «cancelled» solo porque el job «bateria» pasó de sus 60 min; el job «informe» sí salió. Revisar el informe aunque la tanda diga cancelada.
+  - `correcciones-b1` #62: REAL. Con lesión de rodilla, Explorar («Reto sin pesas», «Potencia y cambio de dirección») deja `zancada_lateral` (sin alternativa). Anotado en «Correcciones».
+  - `correcciones-t2` y `-t3` (aviso de pérdida rápida): el aviso ahora va en «N novedades hoy» (`novLista`), no en la vista. Pruebas desactualizadas, no es error.
+  - «serie con 621,42 kg guardada» (U8729 Q128): NO se reproduce (mismos bloque, semilla y días). En observación.
+  - «navigation not implemented», «faltan N entrenos por rutina eliminada (con aviso)» y avisos de Filesystem de iOS simulador: ya aceptados.
+- Siguiente ronda: Rutinas, editor y entreno en curso.
+- Tanda lanzada: auditoria.yml 52466400970 (bloque 90, semilla 73, 365 días). No lanzar otra hasta que termine.
