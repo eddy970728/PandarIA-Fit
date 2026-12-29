@@ -1,0 +1,137 @@
+[
+ {
+  "k": "GUION: no encuentro el botón|wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 4,
+  "que": "GUION: no encuentro el botón",
+  "det": "wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 10,
+  "foto": "1007-todas-las-series-hechas",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 4,
+  "que": "GUION: no encuentro el botón",
+  "det": "finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 10,
+  "foto": "1009-pongo-el-esfuerzo-en-1-de-10",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Empuje B",
+  "dia": 4,
+  "que": "el entreno no se cerró",
+  "det": "Empuje B",
+  "veces": 2,
+  "foto": "1010-resumen-de-empuje-b",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Tirón B",
+  "dia": 5,
+  "que": "el entreno no se cerró",
+  "det": "Tirón B",
+  "veces": 2,
+  "foto": "1292-resumen-de-tiron-b",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "no encuentra la bebida|kombucha",
+  "dia": 5,
+  "que": "no encuentra la bebida",
+  "det": "kombucha",
+  "veces": 1,
+  "foto": "1300-toco-otra-bebida",
+  "donde": "agua › alimBuscar"
+ },
+ {
+  "k": "botón tapado|«Pierna B PandarIA 4 ejercicios · ~41 min · Nunca» por mini",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Pierna B PandarIA 4 ejercicios · ~41 min · Nunca» por mini",
+  "veces": 2,
+  "foto": "1806-sale-sola-una-ventana",
+  "donde": "rutinas › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "botón tapado|«Empezar Pierna B» por mini",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Empezar Pierna B» por mini",
+  "veces": 2,
+  "foto": "1807-toco-pierna-b-pandaria-4-ejercicios-41-min-nunca",
+  "donde": "rutinas › routine"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna B",
+  "dia": 7,
+  "que": "el entreno no se cerró",
+  "det": "Pierna B",
+  "veces": 2,
+  "foto": "1826-resumen-de-pierna-b",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Empuje A",
+  "dia": 8,
+  "que": "el entreno no se cerró",
+  "det": "Empuje A",
+  "veces": 2,
+  "foto": "2124-resumen-de-empuje-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|fastEnd en ayuno › ventana «¡Intervalos completados!»",
+  "dia": 8,
+  "que": "GUION: no encuentro el botón",
+  "det": "fastEnd en ayuno › ventana «¡Intervalos completados!»",
+  "veces": 2,
+  "foto": "2134-ayuno-antes-de-terminar",
+  "donde": "ayuno › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Tirón A",
+  "dia": 9,
+  "que": "el entreno no se cerró",
+  "det": "Tirón A",
+  "veces": 1,
+  "foto": "2424-resumen-de-tiron-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|dAdd en nutricion › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "dAdd en nutricion › ventana «¡Intervalos completados!»",
+  "veces": 1,
+  "foto": "2439-mi-pandaria-al-final-del-dia",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← lentejas",
+  "dia": 9,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← lentejas",
+  "veces": 1,
+  "foto": "2442-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|lentejas",
+  "dia": 9,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "lentejas",
+  "veces": 1,
+  "foto": "2442-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna A",
+  "dia": 10,
+  "que": "el entreno no se cerró",
+  "det": "Pierna A",
+  "veces": 1,
+  "foto": "2698-resumen-de-pierna-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ }
+]

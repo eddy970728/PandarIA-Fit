@@ -1,0 +1,20 @@
+[
+ {
+  "k": "no encuentra la bebida|kombucha",
+  "dia": 4,
+  "que": "no encuentra la bebida",
+  "det": "kombucha",
+  "veces": 1,
+  "foto": "0835-toco-otra-bebida",
+  "donde": "agua › alimBuscar"
+ },
+ {
+  "k": "botón tapado|«Mazamorra con leche Argentina · Uruguay · 19 min · 259 kcal por ración» por pfsug-t",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Mazamorra con leche Argentina · Uruguay · 19 min · 259 kcal por ración» por pfsug-t",
+  "veces": 1,
+  "foto": "1488-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ }
+]

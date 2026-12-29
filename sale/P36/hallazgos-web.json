@@ -1,0 +1,110 @@
+[
+ {
+  "k": "GUION: no encuentro el botón|wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 3,
+  "que": "GUION: no encuentro el botón",
+  "det": "wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 5,
+  "foto": "0845-todas-las-series-hechas",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 3,
+  "que": "GUION: no encuentro el botón",
+  "det": "finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 5,
+  "foto": "0847-pongo-el-esfuerzo-en-2-de-10",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Rutina de espalda y bíceps",
+  "dia": 3,
+  "que": "el entreno no se cerró",
+  "det": "Rutina de espalda y bíceps",
+  "veces": 1,
+  "foto": "0848-resumen-de-rutina-de-espalda-y-biceps",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|fastEnd en ayuno › ventana «¡Intervalos completados!»",
+  "dia": 3,
+  "que": "GUION: no encuentro el botón",
+  "det": "fastEnd en ayuno › ventana «¡Intervalos completados!»",
+  "veces": 2,
+  "foto": "0849-ayuno-antes-de-terminar",
+  "donde": "ayuno › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Torso A",
+  "dia": 5,
+  "que": "el entreno no se cerró",
+  "det": "Torso A",
+  "veces": 1,
+  "foto": "1494-resumen-de-torso-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna A",
+  "dia": 6,
+  "que": "el entreno no se cerró",
+  "det": "Pierna A",
+  "veces": 1,
+  "foto": "1786-resumen-de-pierna-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Torso B",
+  "dia": 7,
+  "que": "el entreno no se cerró",
+  "det": "Torso B",
+  "veces": 1,
+  "foto": "2080-resumen-de-torso-b",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|dAdd en nutricion › ventana «¡Intervalos completados!»",
+  "dia": 7,
+  "que": "GUION: no encuentro el botón",
+  "det": "dAdd en nutricion › ventana «¡Intervalos completados!»",
+  "veces": 1,
+  "foto": "2091-mi-pandaria-al-final-del-dia",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← pechuga de pollo",
+  "dia": 7,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← pechuga de pollo",
+  "veces": 1,
+  "foto": "2094-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|pechuga de pollo",
+  "dia": 7,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "pechuga de pollo",
+  "veces": 1,
+  "foto": "2094-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna B",
+  "dia": 8,
+  "que": "el entreno no se cerró",
+  "det": "Pierna B",
+  "veces": 1,
+  "foto": "2379-resumen-de-pierna-b",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "no encuentra la bebida|kombucha",
+  "dia": 8,
+  "que": "no encuentra la bebida",
+  "det": "kombucha",
+  "veces": 1,
+  "foto": "2387-toco-otra-bebida",
+  "donde": "agua › alimBuscar"
+ }
+]

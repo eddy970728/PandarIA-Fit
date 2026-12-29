@@ -1,0 +1,56 @@
+[
+ {
+  "k": "GUION: no encuentro el botón|wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 4,
+  "que": "GUION: no encuentro el botón",
+  "det": "wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 6,
+  "foto": "1093-todas-las-series-hechas",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 4,
+  "que": "GUION: no encuentro el botón",
+  "det": "finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 6,
+  "foto": "1095-pongo-el-esfuerzo-en-1-de-10",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Torso",
+  "dia": 4,
+  "que": "el entreno no se cerró",
+  "det": "Torso",
+  "veces": 1,
+  "foto": "1096-resumen-de-torso",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna",
+  "dia": 7,
+  "que": "el entreno no se cerró",
+  "det": "Pierna",
+  "veces": 3,
+  "foto": "1922-resumen-de-pierna",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Empuje",
+  "dia": 8,
+  "que": "el entreno no se cerró",
+  "det": "Empuje",
+  "veces": 2,
+  "foto": "2220-resumen-de-empuje",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "no encuentra la bebida|kombucha",
+  "dia": 9,
+  "que": "no encuentra la bebida",
+  "det": "kombucha",
+  "veces": 1,
+  "foto": "2451-toco-otra-bebida",
+  "donde": "agua › alimBuscar"
+ }
+]

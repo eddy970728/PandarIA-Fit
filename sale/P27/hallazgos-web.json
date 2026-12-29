@@ -1,0 +1,65 @@
+[
+ {
+  "k": "no encuentra la bebida|kombucha",
+  "dia": 2,
+  "que": "no encuentra la bebida",
+  "det": "kombucha",
+  "veces": 1,
+  "foto": "0473-toco-otra-bebida",
+  "donde": "agua › alimBuscar"
+ },
+ {
+  "k": "GUION: no encuentro el botón|wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 3,
+  "foto": "2288-todas-las-series-hechas",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 3,
+  "foto": "2290-pongo-el-esfuerzo-en-6-de-10",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna B",
+  "dia": 9,
+  "que": "el entreno no se cerró",
+  "det": "Pierna B",
+  "veces": 1,
+  "foto": "2291-resumen-de-pierna-b",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Torso A",
+  "dia": 11,
+  "que": "el entreno no se cerró",
+  "det": "Torso A",
+  "veces": 1,
+  "foto": "2818-resumen-de-torso-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|fastEnd en ayuno › ventana «¡Intervalos completados!»",
+  "dia": 11,
+  "que": "GUION: no encuentro el botón",
+  "det": "fastEnd en ayuno › ventana «¡Intervalos completados!»",
+  "veces": 1,
+  "foto": "2828-ayuno-antes-de-terminar",
+  "donde": "ayuno › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna A",
+  "dia": 14,
+  "que": "el entreno no se cerró",
+  "det": "Pierna A",
+  "veces": 1,
+  "foto": "3605-resumen-de-pierna-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ }
+]

@@ -1,0 +1,200 @@
+[
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1305,\"p\":71},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "dia": 2,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1305,\"p\":71},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "veces": 1,
+  "foto": "0484-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1231,\"p\":86},\"app\":{\"k\":null,\"p\":null},\"n\":13}",
+  "dia": 3,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1231,\"p\":86},\"app\":{\"k\":null,\"p\":null},\"n\":13}",
+  "veces": 2,
+  "foto": "0698-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1265,\"p\":80},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "dia": 4,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1265,\"p\":80},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "veces": 1,
+  "foto": "0948-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1337,\"p\":77},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "dia": 5,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1337,\"p\":77},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "veces": 1,
+  "foto": "1166-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":2719,\"p\":164},\"app\":{\"k\":null,\"p\":null},\"n\":27}",
+  "dia": 6,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":2719,\"p\":164},\"app\":{\"k\":null,\"p\":null},\"n\":27}",
+  "veces": 1,
+  "foto": "1387-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1318,\"p\":79},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "dia": 7,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1318,\"p\":79},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "veces": 1,
+  "foto": "1649-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1337,\"p\":69},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "dia": 8,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1337,\"p\":69},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "veces": 1,
+  "foto": "1906-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "GUION: no encuentro el botón|wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 3,
+  "foto": "2161-todas-las-series-hechas",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 3,
+  "foto": "2163-pongo-el-esfuerzo-en-6-de-10",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna B",
+  "dia": 9,
+  "que": "el entreno no se cerró",
+  "det": "Pierna B",
+  "veces": 1,
+  "foto": "2164-resumen-de-pierna-b",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|dAdd en nutricion › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "dAdd en nutricion › ventana «¡Intervalos completados!»",
+  "veces": 1,
+  "foto": "2164-resumen-de-pierna-b",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← atún",
+  "dia": 9,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← atún",
+  "veces": 1,
+  "foto": "2165-anadir-a-cena-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|atún",
+  "dia": 9,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "atún",
+  "veces": 1,
+  "foto": "2165-anadir-a-cena-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1332,\"p\":76},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "dia": 9,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1332,\"p\":76},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "veces": 1,
+  "foto": "2169-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1260,\"p\":80},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "dia": 10,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1260,\"p\":80},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "veces": 1,
+  "foto": "2391-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "el entreno no se cerró|Torso A",
+  "dia": 11,
+  "que": "el entreno no se cerró",
+  "det": "Torso A",
+  "veces": 1,
+  "foto": "2638-resumen-de-torso-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1190,\"p\":70},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "dia": 11,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1190,\"p\":70},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "veces": 1,
+  "foto": "2644-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "no encuentra la bebida|kombucha",
+  "dia": 12,
+  "que": "no encuentra la bebida",
+  "det": "kombucha",
+  "veces": 1,
+  "foto": "2846-toco-otra-bebida",
+  "donde": "agua › alimBuscar"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1229,\"p\":86},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "dia": 12,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1229,\"p\":86},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "veces": 1,
+  "foto": "2875-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1570,\"p\":91},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "dia": 13,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1570,\"p\":91},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "veces": 1,
+  "foto": "3101-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna A",
+  "dia": 14,
+  "que": "el entreno no se cerró",
+  "det": "Pierna A",
+  "veces": 1,
+  "foto": "3348-resumen-de-pierna-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1190,\"p\":69},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "dia": 14,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1190,\"p\":69},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "veces": 1,
+  "foto": "3354-cena-anotado",
+  "donde": "nutricion"
+ }
+]

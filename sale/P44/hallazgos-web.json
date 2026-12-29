@@ -1,0 +1,74 @@
+[
+ {
+  "k": "el buscador de alimentos no encuentra|leche entera",
+  "dia": 5,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "leche entera",
+  "veces": 2,
+  "foto": "1227-desayuno-avena-1-2-taza-156-kcal-60-g",
+  "donde": "nutricion › alimBuscar › ventana «Avena»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|pan integral",
+  "dia": 6,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "pan integral",
+  "veces": 1,
+  "foto": "1473-desayuno-huevo-1-unidad-72-kcal-120-g",
+  "donde": "nutricion › alimBuscar › ventana «Huevo»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 3,
+  "foto": "2356-todas-las-series-hechas",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 3,
+  "foto": "2358-pongo-el-esfuerzo-en-6-de-10",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna B",
+  "dia": 9,
+  "que": "el entreno no se cerró",
+  "det": "Pierna B",
+  "veces": 1,
+  "foto": "2359-resumen-de-pierna-b",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Torso A",
+  "dia": 11,
+  "que": "el entreno no se cerró",
+  "det": "Torso A",
+  "veces": 1,
+  "foto": "2893-resumen-de-torso-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna A",
+  "dia": 14,
+  "que": "el entreno no se cerró",
+  "det": "Pierna A",
+  "veces": 1,
+  "foto": "3677-resumen-de-pierna-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "no encuentra la bebida|kombucha",
+  "dia": 15,
+  "que": "no encuentra la bebida",
+  "det": "kombucha",
+  "veces": 1,
+  "foto": "3904-toco-otra-bebida",
+  "donde": "agua › alimBuscar"
+ }
+]

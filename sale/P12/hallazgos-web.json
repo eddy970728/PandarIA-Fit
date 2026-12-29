@@ -1,0 +1,101 @@
+[
+ {
+  "k": "no encuentra la bebida|kombucha",
+  "dia": 2,
+  "que": "no encuentra la bebida",
+  "det": "kombucha",
+  "veces": 1,
+  "foto": "0460-toco-otra-bebida",
+  "donde": "agua › alimBuscar"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por pfsug-t",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por pfsug-t",
+  "veces": 2,
+  "foto": "1198-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por pfsug-d",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por pfsug-d",
+  "veces": 3,
+  "foto": "1198-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Torta de ricota sencilla Uruguay · Italia · 1 h 27 min · 353 kcal por ración» por pfSug",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Torta de ricota sencilla Uruguay · Italia · 1 h 27 min · 353 kcal por ración» por pfSug",
+  "veces": 1,
+  "foto": "1660-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "GUION: no encuentro el botón|wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 3,
+  "foto": "2167-todas-las-series-hechas",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 3,
+  "foto": "2169-pongo-el-esfuerzo-en-6-de-10",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Cuerpo completo en casa",
+  "dia": 9,
+  "que": "el entreno no se cerró",
+  "det": "Cuerpo completo en casa",
+  "veces": 3,
+  "foto": "2170-resumen-de-cuerpo-completo-en-casa",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|dAdd en nutricion › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "dAdd en nutricion › ventana «¡Intervalos completados!»",
+  "veces": 1,
+  "foto": "2185-mi-pandaria-al-final-del-dia",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← lentejas",
+  "dia": 9,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← lentejas",
+  "veces": 1,
+  "foto": "2188-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|lentejas",
+  "dia": 9,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "lentejas",
+  "veces": 1,
+  "foto": "2188-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|fastEnd en ayuno › ventana «¡Intervalos completados!»",
+  "dia": 11,
+  "que": "GUION: no encuentro el botón",
+  "det": "fastEnd en ayuno › ventana «¡Intervalos completados!»",
+  "veces": 1,
+  "foto": "2676-ayuno-antes-de-terminar",
+  "donde": "ayuno › ventana «¡Intervalos completados!»"
+ }
+]

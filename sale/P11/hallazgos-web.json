@@ -1,0 +1,56 @@
+[
+ {
+  "k": "no encuentra la bebida|kombucha",
+  "dia": 3,
+  "que": "no encuentra la bebida",
+  "det": "kombucha",
+  "veces": 1,
+  "foto": "0632-toco-otra-bebida",
+  "donde": "agua › alimBuscar"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child textarea[data-in=recPasos] ← Lava y corta todo. Cocina a fuego medio 30 minutos. Deja reposar 5 minutos.",
+  "dia": 4,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child textarea[data-in=recPasos] ← Lava y corta todo. Cocina a fuego medio 30 minutos. Deja reposar 5 minutos.",
+  "veces": 1,
+  "foto": "0853-receta-guiso-de-la-prueba",
+  "donde": "ayuno › receta › alimBuscar"
+ },
+ {
+  "k": "GUION: no encuentro el botón|recSave en ayuno › receta › alimBuscar",
+  "dia": 4,
+  "que": "GUION: no encuentro el botón",
+  "det": "recSave en ayuno › receta › alimBuscar",
+  "veces": 1,
+  "foto": "0853-receta-guiso-de-la-prueba",
+  "donde": "ayuno › receta › alimBuscar"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|manzana",
+  "dia": 5,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "manzana",
+  "veces": 1,
+  "foto": "1068-merienda-yogur-natural-entero-1-pote-76-kcal-200-g",
+  "donde": "nutricion › alimBuscar › ventana «Yogur natural entero»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|naranja",
+  "dia": 6,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "naranja",
+  "veces": 1,
+  "foto": "1274-merienda-queso-fresco-1-rebanada-84-kcal-60-g",
+  "donde": "nutricion › alimBuscar › ventana «Queso fresco»"
+ },
+ {
+  "k": "botón tapado|«Torta de ricota sencilla Uruguay · Italia · 1 h 27 min · 353 kcal por ración» por pfSug",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Torta de ricota sencilla Uruguay · Italia · 1 h 27 min · 353 kcal por ración» por pfSug",
+  "veces": 1,
+  "foto": "1492-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ }
+]

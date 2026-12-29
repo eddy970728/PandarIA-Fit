@@ -1,0 +1,83 @@
+[
+ {
+  "k": "no encuentra la bebida|kombucha",
+  "dia": 8,
+  "que": "no encuentra la bebida",
+  "det": "kombucha",
+  "veces": 1,
+  "foto": "1955-toco-otra-bebida",
+  "donde": "agua › alimBuscar"
+ },
+ {
+  "k": "GUION: no encuentro el botón|wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 3,
+  "foto": "2227-todas-las-series-hechas",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 3,
+  "foto": "2229-pongo-el-esfuerzo-en-6-de-10",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna B",
+  "dia": 9,
+  "que": "el entreno no se cerró",
+  "det": "Pierna B",
+  "veces": 1,
+  "foto": "2230-resumen-de-pierna-b",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Torso A",
+  "dia": 11,
+  "que": "el entreno no se cerró",
+  "det": "Torso A",
+  "veces": 1,
+  "foto": "2743-resumen-de-torso-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|dAdd en nutricion › ventana «¡Intervalos completados!»",
+  "dia": 11,
+  "que": "GUION: no encuentro el botón",
+  "det": "dAdd en nutricion › ventana «¡Intervalos completados!»",
+  "veces": 1,
+  "foto": "2754-mi-pandaria-al-final-del-dia",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← carne picada",
+  "dia": 11,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← carne picada",
+  "veces": 1,
+  "foto": "2757-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|carne picada",
+  "dia": 11,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "carne picada",
+  "veces": 1,
+  "foto": "2757-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Pierna A",
+  "dia": 14,
+  "que": "el entreno no se cerró",
+  "det": "Pierna A",
+  "veces": 1,
+  "foto": "3493-resumen-de-pierna-a",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ }
+]

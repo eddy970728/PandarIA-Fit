@@ -1,0 +1,227 @@
+[
+ {
+  "k": "GUION: no encuentro el botón|wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 2,
+  "que": "GUION: no encuentro el botón",
+  "det": "wkFinish en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 38,
+  "foto": "0542-todas-las-series-hechas",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "dia": 2,
+  "que": "GUION: no encuentro el botón",
+  "det": "finDo en rutinas › workout › ventana «¡Intervalos completados!»",
+  "veces": 38,
+  "foto": "0544-pongo-el-esfuerzo-en-1-de-10",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el entreno no se cerró|Cuerpo completo en casa",
+  "dia": 2,
+  "que": "el entreno no se cerró",
+  "det": "Cuerpo completo en casa",
+  "veces": 38,
+  "foto": "0545-resumen-de-cuerpo-completo-en-casa",
+  "donde": "rutinas › workout › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|dAdd en nutricion › ventana «¡Intervalos completados!»",
+  "dia": 2,
+  "que": "GUION: no encuentro el botón",
+  "det": "dAdd en nutricion › ventana «¡Intervalos completados!»",
+  "veces": 19,
+  "foto": "0561-mi-pandaria-al-final-del-dia",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← pechuga de pollo",
+  "dia": 2,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← pechuga de pollo",
+  "veces": 3,
+  "foto": "0564-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|pechuga de pollo",
+  "dia": 2,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "pechuga de pollo",
+  "veces": 3,
+  "foto": "0564-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← yogur natural",
+  "dia": 2,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← yogur natural",
+  "veces": 3,
+  "foto": "0593-anadir-a-merienda-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|yogur natural",
+  "dia": 2,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "yogur natural",
+  "veces": 3,
+  "foto": "0593-anadir-a-merienda-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|openRoutine en rutinas › ventana «¡Intervalos completados!»",
+  "dia": 2,
+  "que": "GUION: no encuentro el botón",
+  "det": "openRoutine en rutinas › ventana «¡Intervalos completados!»",
+  "veces": 15,
+  "foto": "0606-pregunto-bajerendimiento",
+  "donde": "rutinas › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← salmón",
+  "dia": 2,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← salmón",
+  "veces": 4,
+  "foto": "0628-anadir-a-cena-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|salmón",
+  "dia": 2,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "salmón",
+  "veces": 4,
+  "foto": "0628-anadir-a-cena-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← queso fresco",
+  "dia": 3,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← queso fresco",
+  "veces": 1,
+  "foto": "0878-anadir-a-merienda-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|queso fresco",
+  "dia": 3,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "queso fresco",
+  "veces": 1,
+  "foto": "0878-anadir-a-merienda-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← atún",
+  "dia": 3,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← atún",
+  "veces": 3,
+  "foto": "0911-anadir-a-cena-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|atún",
+  "dia": 3,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "atún",
+  "veces": 3,
+  "foto": "0911-anadir-a-cena-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no encuentro el botón|fastEnd en ayuno › ventana «¡Intervalos completados!»",
+  "dia": 4,
+  "que": "GUION: no encuentro el botón",
+  "det": "fastEnd en ayuno › ventana «¡Intervalos completados!»",
+  "veces": 2,
+  "foto": "1145-ayuno-antes-de-terminar",
+  "donde": "ayuno › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← lentejas",
+  "dia": 7,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← lentejas",
+  "veces": 2,
+  "foto": "2084-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|lentejas",
+  "dia": 7,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "lentejas",
+  "veces": 2,
+  "foto": "2084-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← carne picada",
+  "dia": 12,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← carne picada",
+  "veces": 1,
+  "foto": "3664-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|carne picada",
+  "dia": 12,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "carne picada",
+  "veces": 1,
+  "foto": "3664-anadir-a-almuerzo-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← pan integral",
+  "dia": 13,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← pan integral",
+  "veces": 1,
+  "foto": "3990-anadir-a-merienda-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|pan integral",
+  "dia": 13,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "pan integral",
+  "veces": 1,
+  "foto": "3990-anadir-a-merienda-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← merluza",
+  "dia": 13,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← merluza",
+  "veces": 1,
+  "foto": "4023-anadir-a-cena-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|merluza",
+  "dia": 13,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "merluza",
+  "veces": 1,
+  "foto": "4023-anadir-a-cena-sale-otra-cosa",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "no encuentra la bebida|kombucha",
+  "dia": 15,
+  "que": "no encuentra la bebida",
+  "det": "kombucha",
+  "veces": 1,
+  "foto": "4559-toco-otra-bebida",
+  "donde": "agua › alimBuscar"
+ }
+]
