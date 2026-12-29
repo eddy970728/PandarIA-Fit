@@ -1,0 +1,20 @@
+[
+ {
+  "k": "error en la consola|{message: Request review failed}",
+  "dia": 14,
+  "que": "error en la consola",
+  "det": "{message: Request review failed}",
+  "veces": 1,
+  "foto": "0955-toco-actualizar-rutina-guarda-en-la-rutina-los-pesos-series-",
+  "donde": "rutinas › summary"
+ },
+ {
+  "k": "error en la consola|{message: Request review task Failed}",
+  "dia": 14,
+  "que": "error en la consola",
+  "det": "{message: Request review task Failed}",
+  "veces": 1,
+  "foto": "0955-toco-actualizar-rutina-guarda-en-la-rutina-los-pesos-series-",
+  "donde": "rutinas › summary"
+ }
+]

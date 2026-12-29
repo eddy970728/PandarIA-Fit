@@ -1,0 +1,29 @@
+[
+ {
+  "k": "el buscador de alimentos no encuentra|avena",
+  "dia": 11,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "avena",
+  "veces": 1,
+  "foto": "0805-confirmo-que-termino",
+  "donde": "ayuno › ventana «¿Terminar el ayuno?»"
+ },
+ {
+  "k": "error en la consola|{message: Request review failed}",
+  "dia": 11,
+  "que": "error en la consola",
+  "det": "{message: Request review failed}",
+  "veces": 1,
+  "foto": "0812-almuerzo-aceite-de-oliva-1-cucharadita-40-kcal-10-g",
+  "donde": "nutricion › alimBuscar › ventana «Aceite de oliva»"
+ },
+ {
+  "k": "error en la consola|{message: Request review task Failed}",
+  "dia": 11,
+  "que": "error en la consola",
+  "det": "{message: Request review task Failed}",
+  "veces": 1,
+  "foto": "0812-almuerzo-aceite-de-oliva-1-cucharadita-40-kcal-10-g",
+  "donde": "nutricion › alimBuscar › ventana «Aceite de oliva»"
+ }
+]

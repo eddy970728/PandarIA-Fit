@@ -1,0 +1,29 @@
+[
+ {
+  "k": "el buscador de alimentos no encuentra|avena",
+  "dia": 7,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "avena",
+  "veces": 1,
+  "foto": "0539-confirmo-que-termino",
+  "donde": "ayuno › ventana «¿Terminar el ayuno?»"
+ },
+ {
+  "k": "error en la consola|{message: Request review failed}",
+  "dia": 7,
+  "que": "error en la consola",
+  "det": "{message: Request review failed}",
+  "veces": 1,
+  "foto": "0545-almuerzo-tomate-1-mediano-22-kcal-96-g",
+  "donde": "nutricion › alimBuscar › ventana «Tomate»"
+ },
+ {
+  "k": "error en la consola|{message: Request review task Failed}",
+  "dia": 7,
+  "que": "error en la consola",
+  "det": "{message: Request review task Failed}",
+  "veces": 1,
+  "foto": "0545-almuerzo-tomate-1-mediano-22-kcal-96-g",
+  "donde": "nutricion › alimBuscar › ventana «Tomate»"
+ }
+]

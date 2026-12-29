@@ -1,0 +1,20 @@
+[
+ {
+  "k": "no encuentra la bebida|kombucha",
+  "dia": 8,
+  "que": "no encuentra la bebida",
+  "det": "kombucha",
+  "veces": 1,
+  "foto": "0621-toco-otra-bebida",
+  "donde": "agua › alimBuscar"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|huevo",
+  "dia": 8,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "huevo",
+  "veces": 1,
+  "foto": "0627-confirmo-que-termino",
+  "donde": "ayuno › ventana «¿Terminar el ayuno?»"
+ }
+]
