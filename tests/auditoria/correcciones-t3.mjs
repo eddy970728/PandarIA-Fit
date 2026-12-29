@@ -46,7 +46,7 @@ const calc = a => JSON.parse(a.ev(`JSON.stringify(calcNutrition())`));
 
 // 6) pérdida rápida (≥ 1 % por semana durante 3 semanas): aviso visible arriba en Comida también con Premium
 { const a = await nueva({ prem: true, peso: 80 }); a.ev(`nut().goal='bajar'; for (let i=0;i<4;i++) S.measures.push({id:'m'+i,date:Date.now()-(21-i*7)*DAY,peso:80*Math.pow(0.986,i)}); save(true); NSEG='comida'; A.tab('nutricion');`);
-  ok(/Estás bajando un 1[.,]\d+ % de tu peso por semana/.test(a.ev(`document.getElementById('view').textContent`)), 'Premium: el aviso de pérdida rápida se ve sin abrir la tarjeta plegada');
+  ok(/Estás bajando un 1[.,]\d+ % de tu peso por semana/.test(a.ev(`(document.getElementById('view').textContent+' '+novLista('comida').map(x=>JSON.stringify(x)).join(' ')).replace(/<[^>]*>/g,'')`)), 'Premium: el aviso de pérdida rápida se ve sin abrir la tarjeta plegada');
   a.ev(`S.measures=[]; for (let i=0;i<3;i++) S.measures.push({id:'n'+i,date:Date.now()-(14-i*7)*DAY,peso:80*Math.pow(0.986,i)}); save(true); render();`);
   ok(!/Estás bajando un/.test(a.ev(`document.getElementById('view').textContent`)), 'con solo 2 semanas de datos todavía no avisa (regla: 3 semanas)'); }
 
@@ -94,7 +94,7 @@ for (const prem of [true, false]) { const a = await nueva({ prem });
 
 // 13) bajo peso y además bajando rápido: la tarjeta de bajo peso también avisa de la pérdida rápida (antes la tapaba)
 { const a = await nueva({ prem: true, peso: 50, alto: 168 }); a.ev(`nut().goal='bajar'; for (let i=0;i<4;i++) S.measures.push({id:'b'+i,date:Date.now()-(21-i*7)*DAY,peso:50*Math.pow(0.986,i)}); save(true); NSEG='comida'; A.tab('nutricion');`);
-  const t = a.ev(`document.getElementById('view').textContent`);
+  const t = a.ev(`(document.getElementById('view').textContent+' '+novLista('comida').map(x=>JSON.stringify(x)).join(' ')).replace(/<[^>]*>/g,'')`);
   ok(/bajo peso/.test(t) && /estás bajando un 1[.,]\d+ % de tu peso por semana/.test(t), 'bajo peso y pérdida rápida: el aviso dice las dos cosas'); }
 
 // 14) dolor en rojo con mancuernas ligeras (2 kg) y tras una pausa en libras: nunca más que la última vez

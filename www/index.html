@@ -2746,10 +2746,12 @@ function generateByMuscles(o){
 }
 function templateItems(tpl, goal){
   const L=userLevel();
-  return tpl.ex.filter(id=>EX[id]).map(id=>{
+  // 29 dic: lo desaconsejado que no tiene ninguna alternativa buena se quita (si quedan al menos 3 ejercicios)
+  let T=tpl.ex.filter(id=>EX[id]); const sin=T.filter(id=>profileBlocks(id)&&!alternatives(id).some(x=>!profileBlocks(x))); if (sin.length&&T.length-sin.length>=3) T=T.filter(id=>!sin.includes(id));
+  return T.map(id=>{
     let use=id;
     // auditoría 1.13: lo que el perfil desaconseja (lesión, edad, peso o embarazo) se cambia también sin Premium: es seguridad
-    if ((premOK() && (!hasEquip(EX[id])||avoided(id))) || profileBlocks(id)){ const a=alternatives(id)[0]; if (a) use=a; }
+    if ((premOK() && (!hasEquip(EX[id])||avoided(id))) || profileBlocks(id)){ const L0=alternatives(id), a=L0.find(x=>!profileBlocks(x))||L0[0]; if (a) use=a; }   // 29 dic: la alternativa tampoco puede ser una desaconsejada
     const it=buildItem(use, goal||tpl.g, L);
     if (tpl.g==='grasa' && getEx(use).mode==='t'){ it.sets.forEach(s=>s.time=30); it.rest=20; }
     return it;
@@ -17890,9 +17892,9 @@ const NVB={a:357,i:161}, NV=[
   {k:'openLib',v:'1'},{k:'tabNav:nutricion',v:'1'},{k:'openPlan',v:'1'},{k:'fzAbrir',v:'1'},{k:'fold:mapa',v:'1'},{k:'hgrp:g:cuerpo',v:'1'},{k:'hgrp:g:logros',v:'1'},{k:'mpCal',v:'1'},{k:'aguaStats',v:'1'},{k:'fastStats',v:'1'},{k:'ajGrupo:avisos',v:'1'},{k:'ajGrupo:entreno',v:'1'},{k:'estadoVer',v:'1',p:1}];
 const nvCmp=(a,b)=>{ const x=String(a).split('.').map(Number), y=String(b).split('.').map(Number); for (let i=0;i<4;i++){ const d=(x[i]||0)-(y[i]||0); if (d) return d; } return 0; };
 const nvTiene=(x,e)=>{ const d=nvCmp(e.v,x.v); return d>0||(d===0&&(!x.n||(+e.b||0)>=NVB[e.p==='i'?'i':'a'])); };
-const nvVis=()=>S.vis&&typeof S.vis==='object'&&!Array.isArray(S.vis)?S.vis:(S.vis={});
+const nvVis=()=>S.vis&&typeof S.vis==='object'&&!Array.isArray(S.vis)?S.vis:{};   // solo lee: mirar qué marcar no cambia lo guardado
 let NV_G=0; const NV_K=new Set(NV.map(x=>x.k));
-function nvVisto(k){ if (!NV_K.has(k)) k=k.split(':')[0]; if (!NV_K.has(k)||!S||!S.settings||!S.settings.onboarded) return; const V=nvVis(); if (V[k]) return; V[k]=Date.now(); clearTimeout(NV_G); NV_G=setTimeout(()=>{ try{ save(); }catch(e){} },1500); }
+function nvVisto(k){ if (!NV_K.has(k)) k=k.split(':')[0]; if (!NV_K.has(k)||!S||!S.settings||!S.settings.onboarded) return; const V=nvVis(); if (V[k]) return; S.vis=V; V[k]=Date.now(); clearTimeout(NV_G); NV_G=setTimeout(()=>{ try{ save(); }catch(e){} },1500); }
 // {k:'Nuevo'|'Pruébalo'} de lo que toca marcar ahora
 function nvActivas(){ const R={}; if (!S||!S.settings||!S.settings.onboarded||S.active) return R; const L=verLista(); if (!L.length) return R; const V=nvVis(), hoy=Date.now(), prem=premOK(), vale=x=>!V[x.k]&&(!x.p||prem);
   const nuevo=tx('Nuevo','New',{pt:'Novo'});

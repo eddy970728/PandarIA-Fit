@@ -13,13 +13,13 @@ const nueva = async (lang = 'es') => { const a = await abrirApp({ t0: Date.UTC(2
 
 // 2) modo hábitos: aviso sin cifras si el peso baja demasiado rápido
 { const a = await nueva(); a.ev(`const n=nut(); n.habitos=true; n.goal='bajar'; for (let i=0;i<5;i++) S.measures.push({id:'m'+i,date:Date.now()-(28-i*7)*DAY,peso:80*Math.pow(0.985,i)}); save(true); NSEG='comida'; A.tab('nutricion');`);
-  const t = a.ev(`document.getElementById('view').textContent`);
+  const t = a.ev(`(document.getElementById('view').textContent+' '+novLista('comida').map(x=>JSON.stringify(x)).join(' ')).replace(/<[^>]*>/g,'')`);
   ok(/más rápido de lo recomendable/.test(t), 'modo hábitos y pérdida de 1,5 % por semana: aparece el aviso');
   ok(!/\d+[.,]?\d*\s*%\s*por semana/.test(t), 'el aviso del modo hábitos no muestra cifras'); }
 
 // 2b) gratis y con cifras: también se avisa (antes solo salía en la tarjeta Premium)
 { const a = await nueva(); a.ev(`window.isPremium=()=>false; const n=nut(); n.goal='bajar'; for (let i=0;i<5;i++) S.measures.push({id:'m'+i,date:Date.now()-(28-i*7)*DAY,peso:80*Math.pow(0.985,i)}); save(true); NSEG='comida'; A.tab('nutricion');`);
-  ok(/Estás bajando un 1[.,]5\d* % de tu peso por semana/.test(a.ev(`document.getElementById('view').textContent`)), 'gratis: aparece el aviso de pérdida rápida con su porcentaje'); }
+  ok(/Estás bajando un 1[.,]5\d* % de tu peso por semana/.test(a.ev(`(document.getElementById('view').textContent+' '+novLista('comida').map(x=>JSON.stringify(x)).join(' ')).replace(/<[^>]*>/g,'')`)), 'gratis: aparece el aviso de pérdida rápida con su porcentaje'); }
 
 // 3) ayuno «desde la última comida» no empieza antes de que terminara el anterior
 { const a = await nueva(); a.ev(`const f=nut().fast; f.screened=true; f.plan='16:8'; f.history=[{start:Date.now()-20*3600e3,end:Date.now()-2*3600e3,goalH:16,ok:true}];

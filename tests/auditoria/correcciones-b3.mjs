@@ -74,7 +74,7 @@ ok('#37 zonas táctiles de 44 px (editor, animación, alimentos)', /button\[data
 // #38 contraste
 ok('#38 contraste: --bad en claro y --mut2 en oscuro', /--bad:#c62a38/.test(html) && /--mut2:#737b8a/.test(html));
 // #33 panda
-ok('#33 el panda se aparta de los botones anchos', /el\.tagName==='BUTTON'\?ix>6&&iy>8/.test(html));
+ok('#33 el panda se aparta de los botones anchos', /if \(tapa\(0\)\) for \(let k=8;k<=160/.test(html));
 // #84 color-mix con reserva
 ok('#84 color de reserva antes de cada color-mix de fondo', /background:var\(--card2\);background:color-mix/.test(html) && /html\.native-ios #nav\{background:var\(--bg2\);background:color-mix/.test(html));
 // #76 idioma inicial

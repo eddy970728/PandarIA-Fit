@@ -42,3 +42,6 @@ directo → (mascotas|guiaAbrir) \[palabra: mate\]
 scr:animRev → animFbSend
 # 2.0 (21 dic) · Contenido de Mi PandarIA sobre cardio en ayunas: el texto en inglés está bien; el detector marca «balance», que se escribe igual en español
 A \d+-week study of young women in a calorie deficit compared fasted cardio
+
+# 29 dic · Todas las filas del buscador de alimentos llevan ☆ a la derecha: el panda (medio transparente, se arrastra) siempre queda sobre alguna
+buscar-alimento: tapado por el panda · ☆

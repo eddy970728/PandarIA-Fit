@@ -5,8 +5,8 @@
   "bmr": 1270,
   "goal": "mantener",
   "prot": 66,
-  "fat": 33,
-  "carbs": 305,
+  "fat": 40,
+  "carbs": 289,
   "w": 41,
   "limite": false,
   "adapt": {
@@ -88,7 +88,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "h-sedentario-ganar": {
   "kcal": 2850,
@@ -130,7 +130,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "h-activo-bajar": {
   "kcal": 2660,
@@ -176,7 +176,7 @@
   "bloqueados": [
    "burpees"
   ],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "h-activo-mantener": {
   "kcal": 3450,
@@ -184,8 +184,8 @@
   "bmr": 2155,
   "goal": "mantener",
   "prot": 137,
-  "fat": 69,
-  "carbs": 570,
+  "fat": 77,
+  "carbs": 552,
   "w": 128,
   "wr": 85.9,
   "limite": false,
@@ -362,7 +362,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "h-muy_activo-ganar": {
   "kcal": 3270,
@@ -370,8 +370,8 @@
   "bmr": 1580,
   "goal": "ganar",
   "prot": 132,
-  "fat": 58,
-  "carbs": 555,
+  "fat": 73,
+  "carbs": 521,
   "w": 96,
   "wr": 73.1,
   "limite": false,
@@ -409,7 +409,7 @@
   "bloqueados": [
    "burpees"
   ],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "m-sedentario-bajar": {
   "kcal": 3050,
@@ -598,7 +598,7 @@
   "bloqueados": [
    "burpees"
   ],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "m-activo-mantener": {
   "kcal": 2500,
@@ -645,7 +645,7 @@
   "bloqueados": [
    "burpees"
   ],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "m-activo-ganar": {
   "kcal": 3770,
@@ -750,8 +750,8 @@
   "bmr": 1199,
   "goal": "mantener",
   "prot": 93,
-  "fat": 46,
-  "carbs": 344,
+  "fat": 48,
+  "carbs": 339,
   "w": 58,
   "limite": false,
   "adapt": {
@@ -784,7 +784,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "m-muy_activo-ganar": {
   "kcal": 2910,
@@ -826,7 +826,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "x-sedentario-bajar": {
   "kcal": 2040,
@@ -874,7 +874,7 @@
   "bloqueados": [
    "burpees"
   ],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "x-sedentario-mantener": {
   "kcal": 3590,
@@ -930,8 +930,8 @@
   "bmr": 1187,
   "goal": "ganar",
   "prot": 74,
-  "fat": 33,
-  "carbs": 329,
+  "fat": 42,
+  "carbs": 309,
   "w": 41,
   "limite": false,
   "adapt": {
@@ -1011,7 +1011,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "x-activo-mantener": {
   "kcal": 2650,
@@ -1053,7 +1053,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "x-activo-ganar": {
   "kcal": 3500,
@@ -1097,7 +1097,7 @@
   "bloqueados": [
    "burpees"
   ],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "x-muy_activo-bajar": {
   "kcal": 3730,
@@ -1105,8 +1105,8 @@
   "bmr": 2072,
   "goal": "mantener",
   "prot": 137,
-  "fat": 69,
-  "carbs": 640,
+  "fat": 83,
+  "carbs": 609,
   "w": 128,
   "wr": 85.9,
   "limite": false,
@@ -1247,8 +1247,8 @@
   "bmr": 1257,
   "goal": "mantener",
   "prot": 77,
-  "fat": 38,
-  "carbs": 340,
+  "fat": 45,
+  "carbs": 324,
   "w": 48,
   "limite": false,
   "adapt": {
@@ -1296,8 +1296,8 @@
   "bmr": 1227,
   "goal": "mantener",
   "prot": 72,
-  "fat": 36,
-  "carbs": 337,
+  "fat": 44,
+  "carbs": 319,
   "w": 45,
   "limite": false,
   "adapt": {
@@ -1384,7 +1384,7 @@
   "bloqueados": [
    "burpees"
   ],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "imc-30-justo": {
   "kcal": 1830,
@@ -1426,7 +1426,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "menor-bajar": {
   "kcal": 2860,
@@ -1478,8 +1478,8 @@
   "bmr": 1254,
   "goal": "mantener",
   "prot": 80,
-  "fat": 40,
-  "carbs": 333,
+  "fat": 45,
+  "carbs": 321,
   "w": 50,
   "limite": false,
   "adapt": {
@@ -1558,7 +1558,7 @@
   "bloqueados": [
    "burpees"
   ],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "mayor-65-obeso": {
   "kcal": 1730,
@@ -1605,7 +1605,7 @@
   "bloqueados": [
    "burpees"
   ],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "tca": {
   "kcal": 2130,
@@ -1695,7 +1695,7 @@
   "bloqueados": [
    "burpees"
   ],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "diabetes-ayuno": {
   "kcal": 2360,
@@ -1742,7 +1742,7 @@
   "bloqueados": [
    "burpees"
   ],
-  "ayuno": "Ayuno intermitenteDiabetes con medicaciónCon insulina u otros fármacos que bajan el azúcar, el ayuno y el ejercicio pueden causar bajadas de azúcar. Las guías de diabetes piden ajustar la medicación y planificar el ayuno con tu médico, y romperlo si notas síntomas de azúcar baja. FuentePlan 16:8El más popular.CambiarVENTANA DE COMIDAPlan 16:8: ayunas 16 h y comes en 8 h. Poner un horario fijo Empe"
+  "ayuno": "Ayuno intermitenteDiabetes con medicaciónCon insulina u otros fármacos que bajan el azúcar, el ayuno y el ejercicio pueden causar bajadas de azúcar. Las guías de diabetes piden ajustar la medicación y planificar el ayuno con tu médico, y romperlo si notas síntomas de azúcar baja. FuentePlan 16:8El más popular.CambiarHorario fijoTe avisa cada día a tu horaPonerVENTANA DE COMIDAPlan 16:8: ayunas 16 "
  },
  "emb-sin-etapa": {
   "kcal": 2140,
@@ -1899,8 +1899,8 @@
   "bmr": 1340,
   "goal": "mantener",
   "prot": 99,
-  "fat": 50,
-  "carbs": 396,
+  "fat": 54,
+  "carbs": 387,
   "w": 62,
   "limite": false,
   "adapt": null,
@@ -1949,8 +1949,8 @@
   "bmr": 1380,
   "goal": "mantener",
   "prot": 106,
-  "fat": 53,
-  "carbs": 397,
+  "fat": 55,
+  "carbs": 393,
   "w": 66,
   "limite": false,
   "adapt": null,
@@ -2000,8 +2000,8 @@
   "bmr": 1420,
   "goal": "mantener",
   "prot": 112,
-  "fat": 56,
-  "carbs": 450,
+  "fat": 61,
+  "carbs": 438,
   "w": 70,
   "limite": false,
   "adapt": null,
@@ -2050,8 +2050,8 @@
   "bmr": 1440,
   "goal": "mantener",
   "prot": 115,
-  "fat": 58,
-  "carbs": 450,
+  "fat": 62,
+  "carbs": 441,
   "w": 72,
   "limite": false,
   "adapt": null,
@@ -2101,8 +2101,8 @@
   "bmr": 1355,
   "goal": "mantener",
   "prot": 102,
-  "fat": 51,
-  "carbs": 451,
+  "fat": 59,
+  "carbs": 433,
   "w": 64,
   "limite": false,
   "adapt": null,
@@ -2151,8 +2151,8 @@
   "bmr": 1335,
   "goal": "mantener",
   "prot": 99,
-  "fat": 50,
-  "carbs": 439,
+  "fat": 58,
+  "carbs": 421,
   "w": 62,
   "limite": false,
   "adapt": null,
@@ -2200,8 +2200,8 @@
   "bmr": 1355,
   "goal": "mantener",
   "prot": 102,
-  "fat": 51,
-  "carbs": 441,
+  "fat": 58,
+  "carbs": 425,
   "w": 64,
   "limite": false,
   "adapt": null,
@@ -2249,8 +2249,8 @@
   "bmr": 1205,
   "goal": "mantener",
   "prot": 78,
-  "fat": 39,
-  "carbs": 484,
+  "fat": 58,
+  "carbs": 442,
   "w": 49,
   "limite": false,
   "adapt": null,
@@ -2337,7 +2337,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "habitos": {
   "kcal": 1850,
@@ -2379,7 +2379,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "come-poco": {
   "kcal": 1740,
@@ -2426,7 +2426,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "come-justo-basal": {
   "kcal": 2790,
@@ -2473,7 +2473,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "adapt-premium": {
   "kcal": 2050,
@@ -2518,7 +2518,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "adapt-gratis": {
   "kcal": 2340,
@@ -2560,7 +2560,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "adapt-apagado": {
   "kcal": 2340,
@@ -2602,7 +2602,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "rapido-1.5": {
   "kcal": 1890,
@@ -2647,7 +2647,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "rapido-0.9": {
   "kcal": 1910,
@@ -2692,7 +2692,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "mantener-sube": {
   "kcal": 2860,
@@ -2742,7 +2742,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "mantener-baja": {
   "kcal": 2800,
@@ -2792,7 +2792,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "ganar-no-sube": {
   "kcal": 2840,
@@ -2800,8 +2800,8 @@
   "bmr": 1693,
   "goal": "ganar",
   "prot": 126,
-  "fat": 56,
-  "carbs": 458,
+  "fat": 63,
+  "carbs": 442,
   "w": 70,
   "limite": false,
   "adapt": {
@@ -2842,7 +2842,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "ganar-muy-rapido": {
   "kcal": 2880,
@@ -2850,8 +2850,8 @@
   "bmr": 1717,
   "goal": "ganar",
   "prot": 130,
-  "fat": 58,
-  "carbs": 460,
+  "fat": 64,
+  "carbs": 446,
   "w": 72.4,
   "limite": false,
   "adapt": {
@@ -2892,7 +2892,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "ayuno-5-2": {
   "kcal": 2010,
@@ -2978,7 +2978,7 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitentePlan 16:8El más popular.CambiarVENTANA DE COMIDAPlan 16:8: ayunas 16 h y comes en 8 h. Poner un horario fijo Empezar ayuno ahora Empecé antes: elegir horaDurante el ayuno puedes tomar agua, café o té sin azúcar. Estadísticas e historial Añadir"
+  "ayuno": "Ayuno intermitentePlan 16:8El más popular.CambiarHorario fijoTe avisa cada día a tu horaPonerVENTANA DE COMIDAPlan 16:8: ayunas 16 h y comes en 8 h. Empezar ayuno ahora Empecé antes: elegir horaDurante el ayuno puedes tomar agua, café o té sin azúcar. Estadísticas e historial Añadir"
  },
  "deficit-500-entrena": {
   "kcal": 2770,
@@ -3026,7 +3026,7 @@
   "bloqueados": [
    "burpees"
   ],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  },
  "sin-perfil": {
   "kcal": null,
@@ -3066,6 +3066,6 @@
   "extraEmb": null,
   "embarazada": false,
   "bloqueados": [],
-  "ayuno": "Ayuno intermitenteAyuno supervisado por PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
+  "ayuno": "Ayuno intermitenteAyuno con PandarIAPlanes 12:12, 14:10, 16:8, 18:6, 20:4, 5:2 o libre, con temporizador, historial y consejos según tus entrenos.Configurar ayuno"
  }
 }

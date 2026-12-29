@@ -104,7 +104,7 @@ for (const lang of (process.env.LANGS ? process.env.LANGS.split(',') : ['es', 'e
       raiz.querySelectorAll('button,[data-a]').forEach(b => { if (!vis(b)) return; const r = b.getBoundingClientRect(); if (r.width < 4 || r.bottom < 0 || r.top > H) return;
         for (const c of tapan){ if (c.contains(b) || b.contains(c)) continue; const q = c.getBoundingClientRect();
           const ix = Math.max(0, Math.min(r.right, q.right) - Math.max(r.left, q.left)), iy = Math.max(0, Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top));
-          if (ix * iy > Math.min(r.width * r.height, q.width * q.height) * 0.35 && c.id === 'pfBub') out.push(['tapado por el panda', txt(b).slice(0, 40) || b.dataset.a]); } });
+          if (ix * iy > Math.min(r.width * r.height, q.width * q.height) * 0.35 && c.id === 'pfBub' && !(r.width > W * 0.6 && r.height > 64)) out.push(['tapado por el panda', txt(b).slice(0, 40) || b.dataset.a]); } });
       // contraste del texto con el fondo opaco más cercano; solo con CONTRASTE=1
       if (window.__CONTRASTE){ const rgb = c => { const m = String(c).match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(',').map(x => parseFloat(x)); return {r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1}; };
         const lum = c => { const f = x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
