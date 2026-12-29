@@ -32,7 +32,7 @@ import java.net.Socket;
 import java.util.*;
 
 /** 2.0 · Radio de «En el gym»: Bluetooth y wifi local. Solo mueve paquetes ya hechos por www/gym.js; aquí no se lee ni se guarda nada.
-    Todo corre en un solo hilo («h»), así no hay choques entre avisos del sistema. Con la app minimizada la mantiene viva GymService; con la app cerrada, no hay radio. */
+    Todo corre en un solo hilo («h»), así no hay choques entre avisos del sistema. Con la app minimizada la mantiene viva GymService; si Android cierra la app o la persona la quita de recientes, vuelve al abrirla. */
 @SuppressLint("MissingPermission")
 @CapacitorPlugin(name = "PFGym", permissions = {
     @Permission(alias = "cerca", strings = { "android.permission.BLUETOOTH_SCAN", "android.permission.BLUETOOTH_ADVERTISE", "android.permission.BLUETOOTH_CONNECT" }),
@@ -46,8 +46,11 @@ public class PandaGymPlugin extends Plugin {
     private final Map<String, Via> vias = new HashMap<>(); private final Map<String, Long> espera = new HashMap<>(); private int sec = 0;
     private NsdManager nsd; private ServerSocket oye; private String nombre = ""; private NsdManager.RegistrationListener reg; private NsdManager.DiscoveryListener bus; private boolean resolviendo = false; private final Map<String, NsdServiceInfo> hallados = new HashMap<>(); private int vuelta = 0; private final ArrayDeque<NsdServiceInfo> porResolver = new ArrayDeque<>(); private BroadcastReceiver rx;
 
-    @Override public void load() { HandlerThread t = new HandlerThread("pf-gym"); t.start(); h = new Handler(t.getLooper()); bm = (BluetoothManager) getContext().getSystemService(Context.BLUETOOTH_SERVICE); ba = bm == null ? null : bm.getAdapter(); }
-    @Override protected void handleOnDestroy() { h.post(this::apaga); }
+    @Override public void load() { HandlerThread t = new HandlerThread("pf-gym"); t.start(); h = new Handler(t.getLooper()); bm = (BluetoothManager) getContext().getSystemService(Context.BLUETOOTH_SERVICE); ba = bm == null ? null : bm.getAdapter();
+        final PandaGymPlugin otra = viva; viva = this; if (otra != null && otra != this) otra.h.post(() -> otra.apaga(false)); }   // 29 dic: si la app se reabre con la radio de antes encendida, manda la nueva
+    private static volatile PandaGymPlugin viva = null;
+    static void quita() { final PandaGymPlugin p = viva; if (p != null) p.h.post(() -> p.apaga()); }
+    @Override protected void handleOnDestroy() { h.post(() -> { if (!dormida || !tiene()) apaga(); }); }   // dormida: sigue con su aviso fijo
     private String alias() { return Build.VERSION.SDK_INT >= 31 ? "cerca" : "antiguo"; }
     private boolean tiene() { String[] P = Build.VERSION.SDK_INT >= 31 ? new String[] { "android.permission.BLUETOOTH_SCAN", "android.permission.BLUETOOTH_ADVERTISE", "android.permission.BLUETOOTH_CONNECT" } : new String[] { Manifest.permission.ACCESS_FINE_LOCATION }; for (String p : P) if (getContext().checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) return false; return true; }
     private JSObject est() { JSObject r = new JSObject(); r.put("hay", ba != null && getContext().getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)); r.put("permiso", tiene() ? "si" : getPermissionState(alias()) == PermissionState.DENIED ? "no" : "preguntar"); r.put("encendido", ba != null && ba.isEnabled()); r.put("activo", on); int b = 0, w = 0; synchronized (vias) { for (Via v : vias.values()) if (v.lista) { if (v.s != null) w++; else b++; } } r.put("bt", b); r.put("wifi", w); return r; }
@@ -73,25 +76,29 @@ public class PandaGymPlugin extends Plugin {
 
     // ---------- 27 dic (Eddy) · con la app minimizada o la pantalla apagada
     // La parte web duerme: aquí se repiten latidos ya hechos, se reenvía lo de los demás y se reconoce el aviso de un amigo para poner la notificación. Lo que llega se guarda en memoria hasta volver. Igual que en el iPhone.
-    private static class Amigo { String cod, mote; byte[] cif; boolean lle; long vi; final Set<String> m = new HashSet<>(); }
+    private static class Amigo { String cod, mote; byte[] cif; final List<byte[]> yo = new ArrayList<>(); long acuse = 0; boolean lle; long vi; final Set<String> m = new HashSet<>(); }
+    private final ArrayDeque<Object[]> paso = new ArrayDeque<>(); private final Set<String> esperan = new HashSet<>(), llegados = new LinkedHashSet<>(); private long h0 = 0; private boolean reposo = false; private int sueno = 0;
     private boolean nomol = false; private long llegaDesde = 0;
     private boolean dormida = false; private long hasta = Long.MAX_VALUE, ultTic = 0; private double ultLatido = 0; private final List<Object[]> latidos = new ArrayList<>(); private final List<Amigo> amigos = new ArrayList<>();
     private JSObject nombres = new JSObject(), textos = new JSObject(); private final LinkedHashSet<String> vistos = new LinkedHashSet<>(); private final ArrayDeque<JSObject> guardados = new ArrayDeque<>(), avisos = new ArrayDeque<>(); private final Map<String, Long> dados = new HashMap<>(); private int nid = 2130;
     private static String clave(byte[] b, int a, int z) { return Base64.encodeToString(Arrays.copyOfRange(b, a, z), Base64.NO_WRAP); }
     /** Aviso fijo que mantiene viva la radio. Se pide con la app a la vista. */
-    @PluginMethod public void fondo(PluginCall c) { GymService.pon(getContext(), Boolean.TRUE.equals(c.getBoolean("on", false)) && tiene(), c.getString("canal"), c.getString("titulo"), c.getString("texto")); c.resolve(); }
+    @PluginMethod public void fondo(PluginCall c) { GymService.pon(getContext(), Boolean.TRUE.equals(c.getBoolean("on", false)) && tiene(), c.getString("canal"), c.getString("titulo"), c.getString("texto"), Boolean.TRUE.equals(c.getBoolean("reposo", false))); c.resolve(); }
     @PluginMethod public void dormir(PluginCall c) {
         h.post(() -> { if (on) try {
             latidos.clear(); amigos.clear(); com.getcapacitor.JSArray L = c.getArray("latidos", new com.getcapacitor.JSArray()), A = c.getArray("amigos", new com.getcapacitor.JSArray());
             for (int i = 0; i < L.length(); i++) { org.json.JSONObject o = L.getJSONObject(i); org.json.JSONArray p = o.getJSONArray("b"); List<byte[]> B = new ArrayList<>(); for (int j = 0; j < p.length(); j++) B.add(de64(p.getString(j))); latidos.add(new Object[] { o.getDouble("t"), B }); }
-            for (int i = 0; i < A.length(); i++) { org.json.JSONObject o = A.getJSONObject(i); Amigo a = new Amigo(); a.cod = o.getString("cod"); a.mote = o.optString("mote"); a.cif = de64(o.getString("cif")); a.lle = o.optBoolean("lle", false); a.vi = o.optLong("vi", 0); org.json.JSONArray m = o.getJSONArray("m"); for (int j = 0; j < m.length(); j++) a.m.add(clave(de64(m.getString(j)), 0, 8)); amigos.add(a); }
+            for (int i = 0; i < A.length(); i++) { org.json.JSONObject o = A.getJSONObject(i); Amigo a = new Amigo(); a.cod = o.getString("cod"); a.mote = o.optString("mote"); a.cif = de64(o.getString("cif")); a.lle = o.optBoolean("lle", false); a.vi = o.optLong("vi", 0); org.json.JSONArray m = o.getJSONArray("m"); for (int j = 0; j < m.length(); j++) a.m.add(clave(de64(m.getString(j)), 0, 8)); org.json.JSONArray yo = o.optJSONArray("yo"); for (int j = 0; yo != null && j < yo.length(); j++) a.yo.add(de64(yo.getString(j))); amigos.add(a); }
+            h0 = c.getData().optLong("h0", 0); reposo = Boolean.TRUE.equals(c.getBoolean("reposo", false)); esperan.clear(); final int s0 = ++sueno; com.getcapacitor.JSArray Q = c.getArray("ped", new com.getcapacitor.JSArray());
+            // «Necesito tu ayuda» sin confirmar: se sigue insistiendo con los paquetes ya hechos, hasta que el otro teléfono confirme
+            for (int i = 0; i < Q.length(); i++) { org.json.JSONObject o = Q.getJSONObject(i); final String cod = o.getString("cod"); org.json.JSONArray p = o.getJSONArray("b"); esperan.add(cod); for (int k = 0; k < p.length() && k < 10; k++) { final byte[] b = de64(p.getString(k)); h.postDelayed(() -> { if (on && dormida && s0 == sueno && esperan.contains(cod)) { apunta(clave(b, 2, b.length)); manda(b, ""); } }, k * 2400L); } }
             if (c.getObject("nombres") != null) nombres = c.getObject("nombres"); if (c.getObject("textos") != null) textos = c.getObject("textos");
             nomol = Boolean.TRUE.equals(c.getBoolean("nomol", false)); llegaDesde = c.getData().optLong("llegaDesde", Long.MAX_VALUE); hasta = c.getData().optLong("hasta", Long.MAX_VALUE);   // 28 dic: getDouble no lee enteros largos y «hasta» no se cumplía en Android
             ultLatido = 0; ultTic = 0; dormida = true; android.util.Log.i("PandarIA", "gym: dormida, " + latidos.size() + " latidos, " + amigos.size() + " amigos"); modoBusca(); tic();
         } catch (Exception e) { android.util.Log.w("PandarIA", "gym: dormir", e); } c.resolve(est()); });
     }
-    @PluginMethod public void despertar(PluginCall c) { h.post(() -> { android.util.Log.i("PandarIA", "gym: despierta, " + guardados.size() + " guardados, " + avisos.size() + " avisos"); JSObject r = est(); com.getcapacitor.JSArray p = new com.getcapacitor.JSArray(), a = new com.getcapacitor.JSArray(); for (JSObject x : guardados) p.put(x); for (JSObject x : avisos) a.put(x); r.put("paquetes", p); r.put("avisos", a); olvidaDormida(); modoBusca(); c.resolve(r); }); }
-    private void olvidaDormida() { dormida = false; hasta = Long.MAX_VALUE; latidos.clear(); amigos.clear(); guardados.clear(); avisos.clear(); vistos.clear(); dados.clear(); }
+    @PluginMethod public void despertar(PluginCall c) { h.post(() -> { android.util.Log.i("PandarIA", "gym: despierta, " + guardados.size() + " guardados, " + avisos.size() + " avisos"); JSObject r = est(); com.getcapacitor.JSArray p = new com.getcapacitor.JSArray(), a = new com.getcapacitor.JSArray(); for (JSObject x : guardados) p.put(x); for (JSObject x : avisos) a.put(x); r.put("paquetes", p); r.put("avisos", a); com.getcapacitor.JSArray z = new com.getcapacitor.JSArray(); for (String x : llegados) z.put(x); r.put("llegados", z); olvidaDormida(); modoBusca(); c.resolve(r); }); }
+    private void olvidaDormida() { dormida = false; reposo = false; sueno++; esperan.clear(); llegados.clear(); paso.clear(); hasta = Long.MAX_VALUE; latidos.clear(); amigos.clear(); guardados.clear(); avisos.clear(); vistos.clear(); dados.clear(); }
     private boolean apunta(String k) { if (!vistos.add(k)) return false; if (vistos.size() > 600) { Iterator<String> it = vistos.iterator(); for (int i = 0; i < 200; i++) { it.next(); it.remove(); } } return true; }
     private void manda(byte[] b, String menos) { for (Via v : copia()) if (v.lista && !v.id.equals(menos)) { if (v.cola.size() < 60) v.cola.add(b); sigue(v); } }
     private void llega0(String de, byte[] b) {
@@ -106,11 +113,22 @@ public class PandaGymPlugin extends Plugin {
                 // 28 dic (Eddy) · «llegó al gym»: un amigo que entrena cerca y al que no se veía desde hacía 3 horas. Mismas reglas que www/gimnasio.js
                 if (c[0] == 1 && Math.abs(ya / 1000 - t) <= 180) { int series = 0; try { series = new org.json.JSONObject(new String(c, 6, Math.min(106, c[5] & 255), java.nio.charset.StandardCharsets.UTF_8)).optInt("d", 0); } catch (Exception ignored) { }
                     if (series > 0) { boolean nuevo = ya - a.vi >= 3 * 3600000L; a.vi = ya; if (nuevo) { JSObject o = new JSObject(); o.put("cod", a.cod); o.put("tipo", "llego"); o.put("ej", ""); o.put("t", ya); avisos.add(o); if (avisos.size() > 30) avisos.poll(); if (a.lle && !nomol && ya >= llegaDesde) avisa("llego", a.mote, ""); } } }
+                if (c[0] == 8) { if (Math.abs(ya / 1000 - t) <= 180 && esperan.remove(a.cod)) llegados.add(a.cod); return; }
+                if (c[0] == 2 && Math.abs(ya / 1000 - t) <= 180) acusa(a, ya);
                 if (que != null) { Long u = dados.get(a.cod + que); if (Math.abs(ya / 1000 - t) <= 180 && (u == null || ya - u >= 110000)) { dados.put(a.cod + que, ya); String ej = ""; try { ej = new org.json.JSONObject(new String(c, 6, Math.min(106, c[5] & 255), java.nio.charset.StandardCharsets.UTF_8)).optString("e", ""); } catch (Exception ignored) { }
                         JSObject o = new JSObject(); o.put("cod", a.cod); o.put("tipo", que); o.put("ej", ej); o.put("t", ya); avisos.add(o); if (avisos.size() > 30) avisos.poll(); avisa(que, a.mote, nombres.optString(ej, "")); } return; }
             } catch (Exception e) { android.util.Log.w("PandarIA", "gym: paquete " + e.getClass().getSimpleName()); }
             guarda(de, b); return; } }
-        guarda(de, b); if (b[1] > 0 && b[1] <= 3) { byte[] r = b.clone(); r[1]--; manda(r, de); }
+        guarda(de, b); if (b[1] > 0 && b[1] <= 7) { byte[] r = b.clone(); r[1]--; manda(r, de); if (b.length == 151) { paso.add(new Object[] { System.currentTimeMillis(), r, de }); if (paso.size() > 60) paso.poll(); } }
+    }
+    /** «Me llegó»: contesta a una petición de ayuda con la clave de esa pareja, igual que www/gym.js (tipo 8). */
+    private void acusa(Amigo a, long ya) {
+        int k = (int) (ya / 3600000L - h0); if (ya - a.acuse < 2000 || k < 0 || k >= a.yo.size() || a.yo.get(k).length != 8) return; a.acuse = ya;
+        try { byte[] n = new byte[12], cab = new byte[21], claro = new byte[112]; new java.security.SecureRandom().nextBytes(n); cab[0] = 2; System.arraycopy(a.yo.get(k), 0, cab, 1, 8); System.arraycopy(n, 0, cab, 9, 12);
+            long s = ya / 1000; claro[0] = 8; for (int i = 0; i < 4; i++) claro[1 + i] = (byte) (s >> (24 - 8 * i)); claro[5] = 2; claro[6] = '{'; claro[7] = '}';
+            javax.crypto.Cipher x = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding"); x.init(javax.crypto.Cipher.ENCRYPT_MODE, new javax.crypto.spec.SecretKeySpec(a.cif, "AES"), new javax.crypto.spec.GCMParameterSpec(128, n)); x.updateAAD(cab); byte[] z = x.doFinal(claro), b = new byte[2 + 21 + z.length];
+            b[0] = 1; b[1] = 7; System.arraycopy(cab, 0, b, 2, 21); System.arraycopy(z, 0, b, 23, z.length); apunta(clave(b, 2, b.length)); manda(b, ""); android.util.Log.i("PandarIA", "gym: confirmo ayuda");
+        } catch (Exception e) { android.util.Log.w("PandarIA", "gym: confirmar " + e.getClass().getSimpleName()); }
     }
     private void guarda(String de, byte[] b) { JSObject d = new JSObject(); d.put("b", Base64.encodeToString(b, Base64.NO_WRAP)); d.put("de", de); guardados.add(d); if (guardados.size() > 250) guardados.poll(); }
     private void avisa(String que, String mote, String ej) {
@@ -129,10 +147,10 @@ public class PandaGymPlugin extends Plugin {
     private void bucle(int n) { h.postDelayed(() -> { if (!on || n != vuelta) return; tic(); bucle(n); }, 10000); }
     private void suelta(Via v) { espera.remove("c" + v.d.getAddress()); try { if (v.g == null && srv != null) srv.cancelConnection(v.d); } catch (Exception ignored) { } saca(v.id); }
     /** Se acaba de unir un teléfono con la app dormida: que nos vea ya, sin esperar al próximo minuto. */
-    private void unido(Via v) { v.rx = System.currentTimeMillis(); cambia(); if (dormida) { ultLatido = 0; ultTic = 0; tic(); } }
+    private void unido(Via v) { v.rx = System.currentTimeMillis(); cambia(); if (dormida) { long t = System.currentTimeMillis(); for (Object[] x : paso) if (t - (long) x[0] < 60000 && !v.id.equals(x[2]) && v.cola.size() < 60) v.cola.add((byte[]) x[1]); ultLatido = 0; ultTic = 0; tic(); } }
     // Con la app a la vista y nadie unido, se busca y se anuncia a toda potencia; con alguien unido o en segundo plano, con menos gasto
     private int modoB = -1; private long busT = 0;
-    private void modoBusca() { if (esc == null || ba == null || !ba.isEnabled()) return; int n = 0; for (Via v : copia()) if (v.lista && v.s == null) n++; int m = !dormida && n == 0 ? ScanSettings.SCAN_MODE_LOW_LATENCY : ScanSettings.SCAN_MODE_BALANCED; long ya = System.currentTimeMillis();
+    private void modoBusca() { if (esc == null || ba == null || !ba.isEnabled()) return; int n = 0; for (Via v : copia()) if (v.lista && v.s == null) n++; int m = !dormida && n == 0 ? ScanSettings.SCAN_MODE_LOW_LATENCY : dormida && reposo ? ScanSettings.SCAN_MODE_LOW_POWER : ScanSettings.SCAN_MODE_BALANCED; long ya = System.currentTimeMillis();
         if (m == modoB && ya - busT < 600000 || ya - busT < 15000 && busT > 0) return;   // Android deja de buscar en serio a los 30 minutos: se reinicia cada 10; y no admite más de 5 arranques en 30 s
         boolean cambio = m != modoB; modoB = m; busT = ya; try { esc.stopScan(escaner); } catch (Exception ignored) { } try { esc.startScan(Collections.singletonList(new ScanFilter.Builder().setServiceUuid(new ParcelUuid(SRV)).build()), new ScanSettings.Builder().setScanMode(m).setCallbackType(ScanSettings.CALLBACK_TYPE_ALL_MATCHES).setMatchMode(ScanSettings.MATCH_MODE_AGGRESSIVE).build(), escaner); } catch (Exception ignored) { } if (cambio) anuncia(); }
     private void anuncia() { if (adv == null || ba == null || !ba.isEnabled()) return; try { adv.stopAdvertising(anuncio); } catch (Exception ignored) { } try { adv.startAdvertising(new AdvertiseSettings.Builder().setAdvertiseMode(modoB == ScanSettings.SCAN_MODE_LOW_LATENCY ? AdvertiseSettings.ADVERTISE_MODE_LOW_LATENCY : AdvertiseSettings.ADVERTISE_MODE_BALANCED).setTxPowerLevel(AdvertiseSettings.ADVERTISE_TX_POWER_HIGH).setConnectable(true).setTimeout(0).build(), new AdvertiseData.Builder().setIncludeDeviceName(false).setIncludeTxPowerLevel(false).addServiceUuid(new ParcelUuid(SRV)).build(), anuncio); } catch (Exception ignored) { } }
@@ -220,5 +238,6 @@ public class PandaGymPlugin extends Plugin {
         } catch (Exception e) { try { k.close(); } catch (Exception ignored) { } }
     }
     private void apagaWifi() { try { if (nsd != null && bus != null) nsd.stopServiceDiscovery(bus); } catch (Exception ignored) { } try { if (nsd != null && reg != null) nsd.unregisterService(reg); } catch (Exception ignored) { } try { if (oye != null) oye.close(); } catch (Exception ignored) { } for (Via v : copia()) if (v.s != null) saca(v.id); bus = null; reg = null; oye = null; porResolver.clear(); hallados.clear(); resolviendo = false; }
-    private void apaga() { if (!on) return; on = false; olvidaDormida(); GymService.pon(getContext(), false, null, null, null); apagaBt(); apagaWifi(); try { if (rx != null) getContext().unregisterReceiver(rx); } catch (Exception ignored) { } rx = null; cambia(); }
+    private void apaga() { apaga(true); }
+    private void apaga(boolean aviso) { if (!on) return; on = false; olvidaDormida(); if (aviso) GymService.pon(getContext(), false, null, null, null); apagaBt(); apagaWifi(); try { if (rx != null) getContext().unregisterReceiver(rx); } catch (Exception ignored) { } rx = null; cambia(); }
 }

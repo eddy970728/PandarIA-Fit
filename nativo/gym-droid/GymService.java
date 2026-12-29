@@ -21,11 +21,13 @@ public class GymService extends Service {
     static volatile boolean viva = false;
     private PowerManager.WakeLock wl;
 
-    static void pon(Context c, boolean on, String canal, String titulo, String texto) {
+    static void pon(Context c, boolean on, String canal, String titulo, String texto) { pon(c, on, canal, titulo, texto, false); }
+    /** reposo (29 dic): encendida sin entrenar. El aviso sigue, pero sin impedir que el teléfono duerma: así no gasta batería todo el día. */
+    static void pon(Context c, boolean on, String canal, String titulo, String texto, boolean reposo) {
         try {
             Intent i = new Intent(c, GymService.class);
             if (!on) { c.stopService(i); return; }
-            i.putExtra("canal", canal).putExtra("titulo", titulo).putExtra("texto", texto);
+            i.putExtra("canal", canal).putExtra("titulo", titulo).putExtra("texto", texto).putExtra("reposo", reposo);
             if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i);
         } catch (Exception e) { android.util.Log.w("PandarIA", "gym: sin servicio", e); }
     }
@@ -35,7 +37,8 @@ public class GymService extends Service {
         catch (Exception e) { android.util.Log.w("PandarIA", "gym: sin primer plano", e); stopSelf(); return START_NOT_STICKY; }
         viva = true;
         PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-        if (pm != null && wl == null) { wl = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "pandaria:gym"); wl.setReferenceCounted(false); wl.acquire(5 * 3600000L); }
+        if (i != null && i.getBooleanExtra("reposo", false)) { if (wl != null && wl.isHeld()) try { wl.release(); } catch (Exception ignored) { } wl = null; }
+        else if (pm != null && wl == null) { wl = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "pandaria:gym"); wl.setReferenceCounted(false); wl.acquire(5 * 3600000L); }
         return START_NOT_STICKY;   // si el sistema cierra la app, la radio ya no existe: no se vuelve a levantar sola
     }
     private Notification nota(Intent i) {
@@ -48,7 +51,7 @@ public class GymService extends Service {
             .setContentIntent(PendingIntent.getActivity(this, 2120, abrir, PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0))).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false);
         return b.build();
     }
-    // la persona quitó la app de recientes: la radio se va con ella
-    @Override public void onTaskRemoved(Intent i) { stopSelf(); super.onTaskRemoved(i); }
+    // la persona quitó la app de recientes: la radio se va con ella hasta que la abra otra vez, igual que en el iPhone
+    @Override public void onTaskRemoved(Intent i) { PandaGymPlugin.quita(); stopSelf(); super.onTaskRemoved(i); }
     @Override public void onDestroy() { viva = false; if (wl != null && wl.isHeld()) try { wl.release(); } catch (Exception ignored) { } wl = null; super.onDestroy(); }
 }

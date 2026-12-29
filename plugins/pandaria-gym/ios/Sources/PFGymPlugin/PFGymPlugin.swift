@@ -94,8 +94,8 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
     // ---------- 27 dic (Eddy) · con la app minimizada o el iPhone bloqueado
     // La parte web duerme. iOS despierta a la app unos segundos cada vez que llega algo por Bluetooth: en ese rato se contesta con un toque de un byte, y ese toque despierta al otro.
     // Aquí solo se repiten latidos ya hechos, se reenvía lo de los demás, y se reconoce el aviso de un amigo para poner la notificación. Lo que llega se guarda en memoria hasta volver.
-    private struct Amigo { let cod: String, mote: String, cif: SymmetricKey, m: Set<Data>, yo: [Data], lle: Bool; var vi: Double }
-    private var nomol = false, llegaDesde = Double.greatestFiniteMagnitude, h0 = 0, ejMio = "", pedidos: [[String: Any]] = []
+    private struct Amigo { let cod: String, mote: String, cif: SymmetricKey, m: Set<Data>, yo: [Data], lle: Bool; var vi: Double, acuse = Date.distantPast }
+    private var nomol = false, llegaDesde = Double.greatestFiniteMagnitude, h0 = 0, ejMio = "", pedidos: [[String: Any]] = [], paso: [(t: Date, b: Data, de: String)] = [], esperan = Set<String>(), llegados: [String] = [], sueno = 0
     private var dormida = false, hasta = Date.distantFuture, latidos: [(t: Double, b: [Data])] = [], ultLatido = 0.0, amigos: [Amigo] = [], nombres: [String: String] = [:], textos: [String: String] = [:]
     private var vistos = Set<Data>(), ordenV: [Data] = [], guardados: [[String: String]] = [], avisos: [[String: Any]] = [], dados: [String: Date] = [:]
     private var tarea = UIBackgroundTaskIdentifier.invalid, tareaN = 0, ultTic = Date.distantPast
@@ -104,20 +104,23 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
         let lat: [(t: Double, b: [Data])] = (call.getArray("latidos") ?? []).compactMap { x in guard let o = x as? [String: Any], let t = (o["t"] as? NSNumber)?.doubleValue else { return nil }; return (t, ((o["b"] as? [String]) ?? []).compactMap { Data(base64Encoded: $0) }) }
         let am: [Amigo] = (call.getArray("amigos") ?? []).compactMap { x in guard let o = x as? [String: Any], let c = o["cod"] as? String, let k = (o["cif"] as? String).flatMap({ Data(base64Encoded: $0) }), k.count == 32 else { return nil }; return Amigo(cod: c, mote: o["mote"] as? String ?? "", cif: SymmetricKey(data: k), m: Set(((o["m"] as? [String]) ?? []).compactMap { Data(base64Encoded: $0) }), yo: ((o["yo"] as? [String]) ?? []).compactMap { Data(base64Encoded: $0) }, lle: o["lle"] as? Bool ?? false, vi: (o["vi"] as? NSNumber)?.doubleValue ?? 0) }
         let nm = call.getBool("nomol") ?? false, ld = call.getDouble("llegaDesde") ?? Double.greatestFiniteMagnitude, hh = call.getInt("h0") ?? 0, ej = call.getString("ej") ?? ""
+        let ped: [(String, [Data])] = (call.getArray("ped") ?? []).compactMap { x in guard let o = x as? [String: Any], let c = o["cod"] as? String else { return nil }; return (c, ((o["b"] as? [String]) ?? []).prefix(10).compactMap { Data(base64Encoded: $0) }) }
         let nn = call.getObject("nombres")?.compactMapValues { $0 as? String }, tt = call.getObject("textos")?.compactMapValues { $0 as? String }, h = call.getDouble("hasta") ?? 0
         q.async {
             guard self.on else { call.resolve(self.est()); return }
             self.nomol = nm; self.llegaDesde = ld; self.h0 = hh; self.ejMio = ej; self.latidos = lat; self.ultLatido = 0; self.amigos = am; if let nn = nn { self.nombres = nn }; if let tt = tt { self.textos = tt }
-            self.hasta = Date(timeIntervalSince1970: h / 1000); self.dormida = true; self.despierto(); self.tic(); call.resolve(self.est())
+            self.hasta = Date(timeIntervalSince1970: h / 1000); self.dormida = true; self.sueno += 1; self.esperan = []; self.despierto(); self.tic()
+            for (c, L) in ped { self.insiste(c, L) }   // «Necesito tu ayuda» sin confirmar: se sigue insistiendo
+            call.resolve(self.est())
         }
     }
     @objc func despertar(_ call: CAPPluginCall) {
         q.async {
-            var r = self.est(); r["paquetes"] = self.guardados; r["avisos"] = self.avisos; r["pedidos"] = self.pedidos
+            var r = self.est(); r["paquetes"] = self.guardados; r["avisos"] = self.avisos; r["pedidos"] = self.pedidos; r["llegados"] = self.llegados
             self.olvidaDormida(); call.resolve(r)
         }
     }
-    private func olvidaDormida() { dormida = false; latidos = []; amigos = []; guardados = []; avisos = []; pedidos = []; vistos = []; ordenV = []; dados = [:]; hasta = .distantFuture }
+    private func olvidaDormida() { dormida = false; sueno += 1; esperan = []; llegados = []; paso = []; latidos = []; amigos = []; guardados = []; avisos = []; pedidos = []; vistos = []; ordenV = []; dados = [:]; hasta = .distantFuture }
     /// Unos segundos más de vida para contestar antes de que iOS duerma la app
     private func despierto() {
         tareaN += 1; let n = tareaN
@@ -129,6 +132,18 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
     private func sueltaTarea() { if tarea != .invalid { UIApplication.shared.endBackgroundTask(tarea); tarea = .invalid } }
     private func apunta(_ k: Data) -> Bool { if vistos.contains(k) { return false }; vistos.insert(k); ordenV.append(k); if ordenV.count > 600 { ordenV.prefix(200).forEach { vistos.remove($0) }; ordenV.removeFirst(200) }; return true }
     private func manda(_ b: Data, menos: String = "") { for v in Array(vias.values) where v.lista && v.id != menos { if v.cola.count < 60 { v.cola.append(b) }; sigue(v) } }
+    /// Manda cada 2,4 s un paquete ya hecho hasta que el otro teléfono confirma
+    private func insiste(_ cod: String, _ L: [Data]) {
+        let n = sueno; esperan.insert(cod); if L.count > 5 { q.asyncAfter(wallDeadline: .now() + 10) { [weak self] in if let s = self, s.dormida, s.sueno == n, s.esperan.contains(cod) { s.despierto() } } }
+        for (i, b) in L.enumerated() where b.count == 151 { q.asyncAfter(wallDeadline: .now() + 2.4 * Double(i)) { [weak self] in guard let s = self, s.on, s.dormida, s.sueno == n, s.esperan.contains(cod) else { return }; _ = s.apunta(Data(b.dropFirst(2))); s.manda(b) } }
+    }
+    /// Cierra un paquete para un amigo con la clave de esa pareja, igual que www/gym.js
+    private func paquete(_ a: Amigo, _ tipo: UInt8, _ d: Data) -> Data? {
+        let t = Int(Date().timeIntervalSince1970), h = t / 3600 - h0; guard h >= 0, h < a.yo.count, a.yo[h].count == 8, d.count <= 106 else { return nil }
+        var claro = Data(count: 112); claro[0] = tipo; for i in 0..<4 { claro[1 + i] = UInt8((t >> (24 - 8 * i)) & 255) }; claro[5] = UInt8(d.count); claro.replaceSubrange(6..<(6 + d.count), with: d)
+        let nonce = AES.GCM.Nonce(), cab = Data([2]) + a.yo[h] + Data(nonce); guard let s = try? AES.GCM.seal(claro, using: a.cif, nonce: nonce, authenticating: cab) else { return nil }
+        return Data([1, 7]) + cab + s.ciphertext + s.tag
+    }
     private func recibeDormida(_ de: String, _ b0: Data) {
         let b = Data(b0), cuerpo = Data(b.dropFirst(2))
         guard b[0] == 1, apunta(cuerpo) else { return }
@@ -145,6 +160,8 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
                         if nuevo { avisos.append(["cod": a.cod, "tipo": "llego", "ej": "", "t": ya]); if avisos.count > 30 { avisos.removeFirst() }; if a.lle && !nomol && ya >= llegaDesde { avisa("llego", a.mote, "") } }
                     }
                 }
+                if c[0] == 8 { if abs(Date().timeIntervalSince1970 - t) <= 180, esperan.remove(a.cod) != nil { llegados.append(a.cod) }; return }
+                if c[0] == 2, abs(Date().timeIntervalSince1970 - t) <= 180, Date().timeIntervalSince(a.acuse) >= 2 { amigos[k].acuse = Date(); if let p = paquete(a, 8, Data("{}".utf8)) { _ = apunta(Data(p.dropFirst(2))); manda(p) } }   // «me llegó»
                 if let que = [2: "ayuda", 3: "fin", 4: "voy", 5: "no", 7: "dos"][Int(c[0])] {
                     if abs(Date().timeIntervalSince1970 - t) <= 180, Date().timeIntervalSince(dados[a.cod + que] ?? .distantPast) >= 110 {
                         dados[a.cod + que] = Date()
@@ -158,7 +175,7 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
             guarda(de, b); return
         }
         guarda(de, b)
-        if b[1] > 0 && b[1] <= 3 { var r = b; r[1] = b[1] - 1; manda(r, menos: de) }
+        if b[1] > 0 && b[1] <= 7 { var r = b; r[1] = b[1] - 1; manda(r, menos: de); if b.count == 151 { paso.append((Date(), r, de)); if paso.count > 60 { paso.removeFirst() } } }
     }
     private func guarda(_ de: String, _ b: Data) { guardados.append(["b": b.base64EncodedString(), "de": de]); if guardados.count > 250 { guardados.removeFirst(50) } }
     private func avisa(_ que: String, _ mote: String, _ ej: String) {
@@ -174,14 +191,12 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
     }
     private func pide(_ cod: String) {
         guard on, dormida else { return }   // despierta: lo hace la parte web, que recibe la misma orden
-        despierto(); let t = Int(Date().timeIntervalSince1970), h = t / 3600 - h0
+        despierto(); let t = Date().timeIntervalSince1970 * 1000
         var d = Data("{}".utf8); if !ejMio.isEmpty, let j = try? JSONSerialization.data(withJSONObject: ["e": String(ejMio.prefix(40))]), j.count <= 106 { d = j }
-        var claro = Data(count: 112); claro[0] = 2; for i in 0..<4 { claro[1 + i] = UInt8((t >> (24 - 8 * i)) & 255) }; claro[5] = UInt8(d.count); claro.replaceSubrange(6..<(6 + d.count), with: d)
-        for a in amigos where (cod.isEmpty || a.cod == cod) && h >= 0 && h < a.yo.count && a.yo[h].count == 8 {
-            if let u = pedidos.last(where: { $0["cod"] as? String == a.cod })?["t"] as? Double, Double(t) * 1000 - u < 120_000 { continue }
-            let nonce = AES.GCM.Nonce(), cab = Data([2]) + a.yo[h] + Data(nonce)
-            guard let s = try? AES.GCM.seal(claro, using: a.cif, nonce: nonce, authenticating: cab) else { continue }
-            let cuerpo = cab + s.ciphertext + s.tag; _ = apunta(cuerpo); manda(Data([1, 3]) + cuerpo); pedidos.append(["cod": a.cod, "t": Double(t) * 1000]); if pedidos.count > 60 { pedidos.removeFirst() }
+        for a in amigos where cod.isEmpty || a.cod == cod {
+            if let u = pedidos.last(where: { $0["cod"] as? String == a.cod })?["t"] as? Double, t - u < 120_000 { continue }
+            let L = (0..<9).compactMap { _ in paquete(a, 2, d) }; if L.isEmpty { continue }   // 20 s insistiendo, cada uno con su propio cifrado
+            insiste(a.cod, L); pedidos.append(["cod": a.cod, "t": t]); if pedidos.count > 60 { pedidos.removeFirst() }
         }
     }
     // Cada 10 s: un toque a cada teléfono unido; el que lleva 75 s sin contestar ya no está aunque el sistema diga que sí, y se vuelve a buscar
@@ -197,7 +212,7 @@ public class PFGymPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate,
     }
     private func bucle(_ n: Int) { q.asyncAfter(wallDeadline: .now() + 10) { [weak self] in guard let s = self, s.on, s.vuelta == n else { return }; s.tic(); s.bucle(n) } }
     /// Se acaba de unir un teléfono con la app dormida: que nos vea ya, sin esperar al próximo minuto
-    private func unido() { cambia(); if dormida { despierto(); ultLatido = 0; ultTic = .distantPast; tic() } }
+    private func unido() { cambia(); if dormida { despierto(); let ya = Date(); for x in paso where ya.timeIntervalSince(x.t) < 60 { manda(x.b, menos: x.de) }; ultLatido = 0; ultTic = .distantPast; tic() } }
     private func saca(_ id: String) { guard let v = vias.removeValue(forKey: id) else { return }; v.lista = false; if let p = v.p, cen?.state == .poweredOn { cen?.cancelPeripheralConnection(p) }; v.w?.cancel(); cambia() }
 
     private func sigue(_ v: Via) {
