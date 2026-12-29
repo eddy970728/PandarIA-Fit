@@ -1,0 +1,128 @@
+[
+ {
+  "k": "GUION: no pude escribir|#ob_name ← Prueba",
+  "dia": 1,
+  "que": "GUION: no pude escribir",
+  "det": "#ob_name ← Prueba",
+  "veces": 1,
+  "foto": "0006-toco-siguiente",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "GUION: no encuentro el botón|Hombre en rutinas › onboard",
+  "dia": 1,
+  "que": "GUION: no encuentro el botón",
+  "det": "Hombre en rutinas › onboard",
+  "veces": 1,
+  "foto": "0009-toco-siguiente",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "GUION: no pude escribir|#ob_age ← 34",
+  "dia": 1,
+  "que": "GUION: no pude escribir",
+  "det": "#ob_age ← 34",
+  "veces": 1,
+  "foto": "0009-toco-siguiente",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "GUION: no pude escribir|#ob_height ← 176",
+  "dia": 1,
+  "que": "GUION: no pude escribir",
+  "det": "#ob_height ← 176",
+  "veces": 1,
+  "foto": "0011-toco-siguiente",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "GUION: no pude escribir|#ob_weight ← 82",
+  "dia": 1,
+  "que": "GUION: no pude escribir",
+  "det": "#ob_weight ← 82",
+  "veces": 1,
+  "foto": "0011-toco-siguiente",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "GUION: no encuentro el botón|obSet en rutinas › onboard",
+  "dia": 1,
+  "que": "GUION: no encuentro el botón",
+  "det": "obSet en rutinas › onboard",
+  "veces": 3,
+  "foto": "0011-toco-siguiente",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "GUION: no encuentro el botón|obLevel en rutinas › onboard",
+  "dia": 1,
+  "que": "GUION: no encuentro el botón",
+  "det": "obLevel en rutinas › onboard",
+  "veces": 1,
+  "foto": "0011-toco-siguiente",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "GUION: no encuentro el botón|obPreset en rutinas › onboard",
+  "dia": 1,
+  "que": "GUION: no encuentro el botón",
+  "det": "obPreset en rutinas › onboard",
+  "veces": 1,
+  "foto": "0012-toco-siguiente",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "GUION: no encuentro el botón|Ninguna en rutinas › onboard",
+  "dia": 1,
+  "que": "GUION: no encuentro el botón",
+  "det": "Ninguna en rutinas › onboard",
+  "veces": 1,
+  "foto": "0013-toco-siguiente",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "GUION: no encuentro el botón|obObj en rutinas › onboard",
+  "dia": 1,
+  "que": "GUION: no encuentro el botón",
+  "det": "obObj en rutinas › onboard",
+  "veces": 1,
+  "foto": "0014-toco-siguiente",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "GUION: no encuentro el botón|Comer mejor en rutinas › onboard",
+  "dia": 1,
+  "que": "GUION: no encuentro el botón",
+  "det": "Comer mejor en rutinas › onboard",
+  "veces": 1,
+  "foto": "0014-toco-siguiente",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "botón apagado|obNext",
+  "dia": 1,
+  "que": "botón apagado",
+  "det": "obNext",
+  "veces": 6,
+  "foto": "0016-tu-punto-de-partida",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "GUION: no encuentro el botón|obEnd en rutinas › onboard",
+  "dia": 1,
+  "que": "GUION: no encuentro el botón",
+  "det": "obEnd en rutinas › onboard",
+  "veces": 1,
+  "foto": "0022-toco-siguiente",
+  "donde": "rutinas › onboard"
+ },
+ {
+  "k": "la salida con GPS no se guardó|caminata-20",
+  "dia": 1,
+  "que": "la salida con GPS no se guardó",
+  "det": "caminata-20",
+  "veces": 1,
+  "foto": "0235-resumen-de-caminata-20",
+  "donde": "rutinas"
+ }
+]
