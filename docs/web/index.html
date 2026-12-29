@@ -2455,7 +2455,7 @@ function suggestSet0(routine, item, idx){
     const base0=kg; // peso que tocaría sin ajustes de pausa, cansancio ni descarga (para el tope)
     const KP=kb('regreso.pausa'), PD=(+(S.profile||{}).age||0)>=KP.edadMayor?KP.diasMayor:KP.dias; if (days>=PD[0]){ const f=days>=PD[2]?KP.f[2]:days>=PD[1]?KP.f[1]:KP.f[0]; if (kg>0) kg=roundTo(kg*f,incFor(ex)); if (+ref.kg>0 && kg>+ref.kg) kg=+ref.kg; /* auditoría 3: con pesos muy ligeros el redondeo no puede subir tras una pausa */ res.why=`Volviste tras ${Math.round(days)} días: ajustamos el peso`; }
     const AJ=wkAjuste(routine);
-    if (AJ && !deloadActive() && ph!=='descarga'){ const r=alivio(last.aj?kg:Math.min(kg,+ref.kg||kg), Math.max(range[0],Math.min(+ref.reps||range[0],range[1])), AJ, incFor(ex), range); kg=r.kg; reps=r.reps; res.why=AJ.why; }
+    if (AJ && !deloadActive() && ph!=='descarga'){ const r=alivio(last.aj?kg:Math.min(kg,+ref.kg||kg), Math.max(range[0],Math.min(+ref.reps||range[0],range[1])), AJ, incFor(ex), range), k0=last.aj?kg:Math.min(kg,+ref.kg||kg); kg=r.kg; reps=r.reps; res.why=alivioWhy(AJ,Math.abs(r.kg-k0)<1e-6); }
     // auditoría 4: con dolor rojo, −25 % sobre el peso de la última vez (sin progresar), redondeando hacia abajo: con mancuernas
     // ligeras el redondeo normal podía dejarlo igual o subirlo (2 → 4 kg)
     const dolorR=dolorRojo(item.exId);
@@ -2495,6 +2495,8 @@ function suggestSet0(routine, item, idx){
 let WK_AJUSTE=null;
 // 29 dic (Eddy) · alivio de un día: siempre desde lo último que se hizo, nunca desde el peso que tocaría hoy (al redondear quedaba el mismo).
 // «menos»: un 10 % menos con las repeticiones de siempre. «reps»: algo menos de peso y 2 repeticiones más. Con pesos pequeños, donde un disco es más del 20 %, mismo peso y menos repeticiones
+// con pesos pequeños no baja el peso sino las repeticiones: el texto lo dice
+const alivioWhy=(AJ,igual)=>igual&&AJ.modo?tx('Solo por hoy: mismo peso y menos repeticiones','Just for today: same weight and fewer reps',{pt:'Só por hoje: mesmo peso e menos repetições'}):AJ.why;
 function alivio(kg,reps,AJ,st,range){ if (!(kg>0)) return {kg,reps}; let k=roundTo(kg*AJ.f,st); if (k>=kg-1e-6) k=kg-st;
   if (k<st-1e-6 || (kg-k)/kg>kb('recuperacion.ajuste').tope+1e-6) return {kg,reps:Math.max(1,Math.min(reps-1,Math.round(reps*0.8)))};
   return {kg:k,reps:AJ.modo==='reps'?Math.min(reps+2,range[1]+2):reps}; }
@@ -10696,7 +10698,7 @@ function cansHoja(rid,ok){ const r=findR(rid), Z=cansItem(r), q=cansSabe(), n=es
 // siguió normal y la primera serie sale floja: se ofrece una vez más, y nada más
 function cansSerie(it,s,i,ex){ const a=S.active; if (!a||a.cansado!=='normal'||a.cansOf||ex.mode!=='p'||s.t==='c'||it.warm||it.cool) return; const obj=+(s.sr??s.tr)||0; if (!obj||(+s.reps||0)>obj-2||it.sets.filter(x=>x.done&&x.t!=='c').length!==1) return;
   a.cansOf=1; setTimeout(()=>{ if (S.active!==a||MODALS.length) return; confirmBox({title:tx('¿Aligeramos el resto?','Ease off for the rest?',{pt:'Aliviamos o resto?'}),text:tx('Esta serie costó más de lo normal y hoy llegaste cansado. Puedo bajar un 10 % lo que queda, solo por hoy.','That set was harder than usual and you arrived tired today. I can lower what is left by 10 %, just for today.',{pt:'Essa série custou mais que o normal e hoje você chegou cansado. Posso baixar 10 % do que falta, só por hoje.'}),okText:tx('Sí, aligerar','Yes, ease off',{pt:'Sim, aliviar'}),noText:tx('No, sigo igual','No, carry on',{pt:'Não, sigo igual'}),ok:()=>{ if (S.active!==a) return; const J=cansAj('menos',a.routineId); a.cansado='menos'; a.ajuste={f:J.f,why:J.why};
-      a.items.forEach(z=>{ const e=getEx(z.exId); if (e.mode!=='p'||z.warm||z.cool) return; const st=incFor(e); z.sets.forEach(n=>{ if (n.done||n.t==='c'||n.kg!=null) return; const k0=+(n.sk??n.tk)||0; if (!k0) return; const r=alivio(k0,+(n.sr??n.tr)||1,J,st,[1,99]); n.sk=r.kg; n.sr=r.reps; n.why=J.why; }); }); save(); refreshTop(); }}); },500); }
+      a.items.forEach(z=>{ const e=getEx(z.exId); if (e.mode!=='p'||z.warm||z.cool) return; const st=incFor(e); z.sets.forEach(n=>{ if (n.done||n.t==='c'||n.kg!=null) return; const k0=+(n.sk??n.tk)||0; if (!k0) return; const r=alivio(k0,+(n.sr??n.tr)||1,J,st,[1,99]); n.sk=r.kg; n.sr=r.reps; n.why=alivioWhy(J,Math.abs(r.kg-k0)<1e-6); }); }); save(); refreshTop(); }}); },500); }
 // 1.9.5.1: seguimiento del dolor: al empezar el siguiente entreno con un ejercicio en amarillo o rojo, PandarIA pregunta cómo sigue (antes de calcular los pesos)
 const _swDolor=A.startWorkout;
 A.startWorkout=rid=>{

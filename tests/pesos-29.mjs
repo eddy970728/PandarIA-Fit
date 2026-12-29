@@ -21,6 +21,7 @@ ev(base(32.5)); empieza(); ok('propone y no decide sola', /Hoy llegas cansado.*A
 ok('aligerar: baja', ev('S.active.items[0].sets[0].sk') === 30 && ev('S.active.cansado') === 'menos' && ev('S.active.ajuste.f') === .9, J('S.active.items[0].sets[0]')); limpia();
 empieza(); pulsa(/^Seguir normal/); a.avanzar(400); ok('normal: no baja', ev('S.active.cansado') === 'normal' && ev('S.active.items[0].sets[0].sk') >= 32.5 && !ev('S.active.ajuste'), J('S.active.items[0].sets[0]'));
 { const u = ev('S.active.items[0].uid'); ev(`(()=>{ const s=S.active.items[0].sets[0]; s.kg=32.5; s.reps=5; completeSet('${u}',0,true); })()`); a.avanzar(900); ok('la primera sale floja: lo ofrece', /Aligeramos el resto/.test(modal()), modal()); pulsa(/Sí, aligerar/); a.avanzar(300); ok('y baja lo que queda', ev('S.active.items[0].sets[1].sk') === 30 && ev('S.active.cansado') === 'menos', J('S.active.items[0].sets')); ev(`(()=>{ const s=S.active.items[0].sets[1]; s.kg=30; s.reps=4; completeSet('${u}',1,true); })()`); a.avanzar(900); ok('una sola vez', !/Aligeramos/.test(modal())); limpia(); }
+ev(base(10)); ev("WK_AJUSTE=cansAj('menos','r1')"); { const r = J('__P()'); ok('peso pequeño: el texto dice lo que hace', r.kg === 10 && r.reps < 10 && /mismo peso y menos repeticiones/.test(r.why), r); } ev('WK_AJUSTE=null');
 // lo aligerado no es referencia
 ev(base(32.5) + "; __S(1,30,[10,10,10],{s:{ajuste:{f:.9},cansado:'menos'}})"); { const r = J('__P()'); ok('la próxima vuelve a su peso', r.kg === 32.5 && r.reps === 11, r); }
 // aprende
