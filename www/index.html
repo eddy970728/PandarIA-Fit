@@ -7680,7 +7680,7 @@ function render(){
   if (rehecha && antes) contAplicar(v,antes);
   renderNav(); renderMini(); startAnims(); nutVentanasAlDia();
   try{ if (TAB==='agua') mascMontar(); mascRevisar(); }catch(e){ console.error(e); }
-  try{ iconoRevisar(); }catch(e){ console.error(e); } try{ t1Revisar(); }catch(e){ console.error(e); }   // batería 4: un fallo de uno no salta los demás
+  try{ verRegistra(); }catch(e){ console.error(e); } try{ iconoRevisar(); }catch(e){ console.error(e); } try{ t1Revisar(); }catch(e){ console.error(e); }   // batería 4: un fallo de uno no salta los demás
   const ms=Math.round(performance.now()-t0); PF_PERF.ult=ms; PF_PERF.n++; if (PF_PERF.n>1) PF_PERF.max=Math.max(PF_PERF.max,ms);
 }
 // 2.0 (fluidez): al cerrar una pantalla, la de debajo solo se rehace si algo cambió mientras estaba tapada (datos guardados,
@@ -17791,6 +17791,15 @@ const t1Items=()=>{ const c=changelogPlat()[0]; return c&&c.v===APP_VERSION?c.it
 function t1Existente(){ const d=mascS().desde, n=nut()||{};
   return (S.firstSession&&S.firstSession<d)||S.sessions.some(x=>(x.start||x.end||d)<d)||(S.measures||[]).some(m=>(m.date||d)<d)
     ||Object.keys(n.waterLog||{}).some(k=>k<dayKey(d))||Object.keys(n.diario||{}).some(k=>k<dayKey(d)); }
+// 29 dic (Eddy) · de qué versión viene cada persona. Va con sus datos (y su copia): S.vers=[{v,b,p,t}], la última es la de ahora.
+// Hasta la 2.0.356 no se apuntaba: a quien ya usaba la app se le deduce una vez («e:1»): 2.0 si hay rastro de la 2.0, si no 1.15 (o anterior)
+const verLista=()=>(Array.isArray(S.vers)?S.vers:[]).filter(x=>x&&typeof x==='object'&&typeof x.v==='string'&&/^\d+(\.\d+){0,3}$/.test(x.v));
+function verRegistra(){ if (!S||!S.settings||!S.settings.onboarded) return; const v=verTxt(), b=updBuild(), p=esIOS()?'i':'a', L=verLista(), u=L[L.length-1];
+  if (u&&u.v===v&&(u.b||null)===b&&u.p===p) return;
+  if (!L.length&&t1Existente()) L.push({v:S.settings.t1Visto||S.recetario?'2.0':'1.15',b:null,p,t:0,e:1});
+  L.push({v,b,p,t:Date.now()}); S.vers=L.slice(-20); }   // sin guardar aparte: va con el próximo guardado, y si no lo hay se vuelve a apuntar igual al abrir
+// la versión de la que viene, o null si PandarIA es nueva para esta persona
+function verAnterior(){ const L=verLista(); return L.length>1?L[L.length-2]:null; }
 let T1_T=0;
 function t1Revisar(){ if (T1_T||S.settings.t1Visto||!S.settings.onboarded||/jsdom/i.test(navigator.userAgent||'')) return;
   // batería 4: si en ese momento hay algo abierto (check-in, avisos, un entreno) o la app está en segundo plano, vuelve a
