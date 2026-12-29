@@ -1,14 +1,17 @@
 What to test in this 2.0 version:
 
-Community recipes (Nutrition › Recipes)
-• Tap “Check for new ones”: there are published recipes now.
-• New ones arrive by themselves, silently, every hour while the app is open.
-• What you sent still shows as yours even if its name was corrected in review.
+Workout
+• Answer that you arrive tired: PandarIA suggests easing off and you decide.
+• Weights go down if you fell far short of the minimum and go up more if you had plenty left.
 
-Apple Watch
-• Finish a workout with the iPhone locked: the watch says it was sent to the iPhone and does not ask again.
-• “Ask for help” shows your friend's name.
+Screens
+• New things you have not opened are marked in yellow until you open them.
+• Nutrition has four tabs; quality and trends are in Analysis.
+• The panda no longer hides. Choose its opacity in Settings.
 
-Still to check from the previous version
-• GPS on foot, 20 minutes or more.
-• At the gym: QR, Ask for help (also from the Apple Watch with the iPhone locked), arrival notice and Do not disturb.
+At the gym
+• It stays on until you turn it off, also with the phone locked.
+• “I need your help” keeps trying for 20 seconds and tells you if it arrived.
+
+GPS
+• A walk of 20 minutes or more.

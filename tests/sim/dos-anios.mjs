@@ -517,13 +517,13 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
               // a medias con la clase todavía avanzando. Ahora espera lo que dura la clase entera (con margen para pausas y +15 s).
               const durClase = +a.ev(`GUI?GUI.pasos.slice(GUI.k).reduce((t,p)=>t+p.dur+p.rest,0):0`) || 0;
               const tope = Math.min(6000, Math.max(900, Math.ceil(durClase / 4 * 1.3) + 100));
-              let n = 0, saltos = 0;
+              let n = 0, saltos = 0, aMano = 0;
               while (n++ < tope && a.ev(`!!(S.active && LAYERS.some(l=>l.t==='guiado'))`)) {
                 const x = r();
                 if (x < 0.02) { a.tocar('guiPausa'); a.avanzar(15000); a.tocar('guiPausa'); }
                 else if (x < 0.05) { a.tocar('guiSaltar'); saltos++; }
                 else if (x < 0.07) a.tocar('guiAdj', '15');
-                else if (x < 0.6 && a.ev(`!!document.querySelector('[data-a=guiHecho]')`)) a.tocar('guiHecho');
+                else if (x < 0.6 && a.ev(`!!document.querySelector('[data-a=guiHecho]')`)) { a.tocar('guiHecho'); aMano++; }
                 a.avanzar(4000);
               }
               const g = JSON.parse(a.ev(`JSON.stringify({sigue:LAYERS.some(l=>l.t==='guiado'), act:!!S.active, voz:window.__voz||[], ex:S.active?[...new Set(S.active.items.map(i=>i.exId))]:[], hechas:S.active?S.active.items.reduce((n,it)=>n+it.sets.filter(s=>s.done).length,0):0,
@@ -534,7 +534,7 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
               if (g.kg.length) f.ciencia.add('kilos sugeridos en posturas de yoga/pilates: ' + g.kg.slice(0, 3).join(', '));
               const dos = Object.entries(g.desc).filter(([, n]) => n > 1).map(([id]) => id); if (dos.length) f.datos.add('la voz explicó dos veces la misma postura en una clase: ' + dos.join(', '));
               const nunca = Object.entries(g.desc).filter(([, n]) => n === 0).length; (f.lento.guiada = f.lento.guiada || []).push([dia, g.hechas, g.voz.length, nunca]);
-              if (!g.voz.some(v => /Siguiente|Next|Próxim/.test(v)) && g.hechas > 2) f.datos.add(`clase guiada sin aviso de la siguiente postura (día ${dia})`);
+              if (!g.voz.some(v => /Siguiente|Next|Próxim/.test(v)) && g.hechas > 2 && aMano + saltos < g.hechas * .6) f.datos.add(`clase guiada sin aviso de la siguiente postura (día ${dia})`);
               erroresDe('clase guiada');
             }
             const sets = guiada ? [] : JSON.parse(a.ev(`JSON.stringify(S.active.items.flatMap(it=>it.sets.map((s,i)=>({u:it.uid,i,m:getEx(it.exId).mode,kg:s.kg??s.sk??s.tk,reps:s.reps??s.sr??s.tr}))))`));

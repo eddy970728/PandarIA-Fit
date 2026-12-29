@@ -452,7 +452,7 @@ html.letra-g .shead{font-size:calc(9px * var(--navf6,1));letter-spacing:0}
 .suptag{font-size:12px;color:var(--act);font-weight:800;letter-spacing:.8px;margin-bottom:6px}
 .minibar{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + 10px + var(--safe-b));z-index:25;max-width:536px;margin:0 auto;background:var(--ac);color:#1a0d02;border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:10px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav) + 22px + var(--safe-b));transform:translateX(-50%);z-index:80;background:var(--card2);color:var(--tx);padding:12px 18px;border-radius:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:up .2s;width:max-content;max-width:min(calc(90vw / var(--zt,1)),520px);overflow-wrap:anywhere;box-sizing:border-box;text-align:center;border:1px solid var(--line)}
-.in-layer .toast.baja{top:auto;bottom:calc(96px + var(--safe-b))}
+.in-layer .toast.baja{top:auto;bottom:calc(168px + var(--safe-b))}
 .in-layer .toast{bottom:auto;top:calc(74px + var(--safe-t))}
 /* 29 dic · lo nuevo sin tocar, en amarillo y con la palabra */
 [data-nv]{position:relative;background-image:linear-gradient(rgba(255,200,61,.17),rgba(255,200,61,.17));box-shadow:inset 0 0 0 1.5px rgba(255,200,61,.75)}
@@ -16786,8 +16786,10 @@ function bubTapa(b){ if (!b||b.hidden||b.classList.contains('drag')) return;
   const raiz=MODALS.length?null:LAYERS.length?document.querySelector('#layers .layer:last-child'):document.getElementById('view'); if (!raiz) return;
   const R=[...raiz.querySelectorAll('button,input,select,a,[data-a],.toggle')].filter(el=>el!==b&&!b.contains(el)).map(el=>({r:el.getBoundingClientRect(),ancho:el.tagName!=='BUTTON'})).filter(({r})=>r.width>=4&&r.height>=4&&r.bottom>q.top-170&&r.top<q.bottom+170);
   // las filas y tarjetas anchas cuentan solo en su borde (donde van ▶, ›, +15): si no, no habría hueco en ninguna lista
-  const tapa=dy=>R.some(({r})=>{ const ix=Math.min(r.right,q.right)-Math.max(r.left,q.left), iy=Math.min(r.bottom,q.bottom+dy)-Math.max(r.top,q.top+dy); return ix>4&&iy>4&&!(r.width>innerWidth*0.6&&r.height>64); });
+  const cubre=dy=>R.reduce((n,{r})=>{ const ix=Math.min(r.right,q.right)-Math.max(r.left,q.left), iy=Math.min(r.bottom,q.bottom+dy)-Math.max(r.top,q.top+dy); return ix>4&&iy>4&&!(r.width>innerWidth*0.6&&r.height>64)?n+ix*iy/Math.min(r.width*r.height,(q.right-q.left)*(q.bottom-q.top)):n; },0), tapa=dy=>cubre(dy)>0;
   let d=0; if (tapa(0)) for (let k=8;k<=160&&!d;k+=8) for (const s of [-1,1]) if (!d&&q.top+s*k>64&&q.bottom+s*k<innerHeight-96&&!tapa(s*k)) d=s*k;
+  // sin ningún hueco (letra grande, tarjetas de dos en dos): donde menos tape
+  if (!d&&tapa(0)){ let m=cubre(0)-.15; for (let k=8;k<=160;k+=8) for (const s of [-1,1]) if (q.top+s*k>64&&q.bottom+s*k<innerHeight-96){ const c=cubre(s*k); if (c<m-.05){ m=c; d=s*k; } } }
   b.style.setProperty('--dy',(d/z1)+'px'); }
 { const r0=render; render=function(){ const o=r0.apply(this,arguments); try{ bubSync(); }catch(e){} return o; }; }
 /* ============ 1.11 · Música de PandarIA (canciones propias por temporada) ============

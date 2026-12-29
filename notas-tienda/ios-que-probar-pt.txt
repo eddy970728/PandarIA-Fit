@@ -1,14 +1,17 @@
 O que testar nesta versão 2.0:
 
-Receitas da comunidade (Nutrição › Receitas)
-• Toque em «Buscar novas»: já há receitas publicadas.
-• As novas chegam sozinhas, em silêncio, a cada hora com o app aberto.
-• O que você enviou continua aparecendo como seu mesmo que o nome seja corrigido na revisão.
+Treino
+• Responda que chegou cansado: o PandarIA propõe aliviar e você decide.
+• Os pesos baixam se você ficou longe do mínimo e sobem mais se sobrou.
 
-Apple Watch
-• Termine um treino com o iPhone bloqueado: o relógio diz que foi enviado ao iPhone e não pergunta de novo.
-• «Pedir ajuda a» mostra o nome do seu amigo.
+Telas
+• O que é novo e você não abriu fica em amarelo até você abrir.
+• Nutrição tem quatro abas; a qualidade e as tendências estão em Análise.
+• O panda não se esconde. A opacidade dele se escolhe em Ajustes.
 
-Ainda pendente da versão anterior
-• GPS a pé, de 20 minutos ou mais.
-• Na academia: QR, Pedir ajuda (também pelo Apple Watch com o iPhone bloqueado), aviso de chegada e Não perturbe.
+Na academia
+• Fica ligada até você desligar, também com o celular bloqueado.
+• «Preciso da sua ajuda» insiste por 20 segundos e diz se chegou.
+
+GPS
+• Uma caminhada de 20 minutos ou mais.
