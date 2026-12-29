@@ -1,0 +1,2 @@
+burbuja
+ERROR androidDevice.shell: Device is closed
