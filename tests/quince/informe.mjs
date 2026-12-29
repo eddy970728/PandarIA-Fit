@@ -1,0 +1,18 @@
+// Junta lo que dejaron las 50 personas. node informe.mjs <carpeta con una subcarpeta por persona/tramo> [salida.md]
+import fs from 'node:fs'; import path from 'node:path'; import { PERSONAS } from './personas.mjs';
+const R = process.argv[2], OUT = process.argv[3] || 'informe.md', leo = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+const jl = f => leo(f).split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean);
+const DIRS = []; const anda = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) { const p = path.join(d, e.name); if (fs.existsSync(path.join(p, 'persona.json'))) DIRS.push(p); else if (!/^dia-/.test(e.name)) anda(p); } }; anda(R);
+const PP = {}; for (const d of DIRS) { const p = JSON.parse(leo(path.join(d, 'persona.json'))); const x = PP[p.n] = PP[p.n] || { p: PERSONAS[p.n - 1], hall: [], ia: [], cta: [], nov: [], dias: new Set(), pasos: 0, dirs: [] }; x.dirs.push(d);
+  for (const f of fs.readdirSync(d)) { if (/^hallazgos-/.test(f)) x.hall.push(...JSON.parse(leo(path.join(d, f)))); if (/^diario-\d/.test(f)) { const D = JSON.parse(leo(path.join(d, f))); x.dias.add(+f.match(/\d+/)[0]); x.pasos += (Array.isArray(D) ? D : D.log || D.pasos || []).length; } }
+  x.ia.push(...jl(path.join(d, 'ia.jsonl'))); x.cta.push(...jl(path.join(d, 'cuentas.jsonl'))); x.nov.push(...jl(path.join(d, 'novedades.jsonl'))); }
+const md = ['# 50 personas, 15 días', '', '| | Persona | Días | Pasos | Fallos | Cuentas mal |', '|---|---|---|---|---|---|']; const G = {};
+const norma = s => String(s).replace(/\d+([.,]\d+)*/g, '#').slice(0, 140);
+for (const n of Object.keys(PP).map(Number).sort((a, b) => a - b)) { const x = PP[n], mal = x.cta.filter(c => c.mia && c.app && Object.keys(c.mia).some(k => typeof c.mia[k] === 'number' && Math.abs(c.mia[k] - c.app[k]) > Math.max(3, c.mia[k] * .02))); md.push(`| P${String(n).padStart(2, '0')} | ${x.p.d}${x.p.prem ? '' : ' (gratis)'} | ${x.dias.size} | ${x.pasos} | ${x.hall.length} | ${mal.length} |`);
+  for (const h of x.hall) { const k = h.que + ' · ' + norma(h.det || h.detalle || ''); const g = G[k] = G[k] || { n: 0, per: new Set(), ej: h, de: n }; g.n += h.veces || 1; g.per.add(n); } }
+const faltan = PERSONAS.filter(p => !PP[p.n]).map(p => p.id); if (faltan.length) md.push('', 'Sin datos: ' + faltan.join(', '));
+const lista = (t, f) => { md.push('', '## ' + t, ''); for (const [k, g] of Object.entries(G).filter(([k]) => f(k)).sort((a, b) => b[1].per.size - a[1].per.size || b[1].n - a[1].n)) md.push(`- **${g.per.size} personas, ${g.n} veces** · ${k} · ej.: P${g.de} día ${g.ej.dia} \`${g.ej.foto || ''}\``); };
+lista('Lo que falla en la app', k => !/^GUION/.test(k)); lista('Fallos del guion (no de la app)', k => /^GUION/.test(k));
+const V = {}; for (const [n, x] of Object.entries(PP)) for (const v of x.nov) { const k = v.tipo + ' · ' + (v.donde || '') + ' · ' + norma(v.texto || v.que || '').slice(0, 90); (V[k] = V[k] || { per: new Set(), dias: new Set() }).per.add(n); V[k].dias.add(v.dia); }
+md.push('', '## Lo que fue apareciendo', '', ...Object.entries(V).sort((a, b) => b[1].per.size - a[1].per.size).slice(0, 150).map(([k, v]) => `- ${k} · ${v.per.size} personas, días ${[...v.dias].sort((a, b) => a - b).join(',')}`));
+fs.writeFileSync(OUT, md.join('\n')); fs.writeFileSync(OUT.replace(/md$/, 'json'), JSON.stringify(Object.fromEntries(Object.entries(PP).map(([n, x]) => [n, { ia: x.ia, cta: x.cta, hall: x.hall, nov: x.nov }])))); console.log(Object.keys(PP).length, 'personas ·', Object.keys(G).length, 'fallos distintos');

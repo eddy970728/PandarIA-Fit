@@ -14,7 +14,7 @@ export const PERSONAS = [
   F({ d: 'App en inglés', lang: 'en', pais: 'Estados Unidos', emu: 1 }),
   // gratis
   H({ d: 'Gratis: entrena 3 días', prem: 0, obj: 'musculo' }), F({ d: 'Gratis: solo comida y agua', prem: 0, ent: () => '', ay: 'no' }), F({ d: 'Gratis: solo ayuno', prem: 0, ent: () => '', ay: '16:8', com: .3 }),
-  H({ d: 'Gratis: sin equipo en casa', prem: 0, eq: 0, nivel: 'principiante' }), F({ d: 'Gratis en portugués', prem: 0, lang: 'pt', pais: 'Brasil' }), H({ d: 'Gratis: 3 entrenos al día', prem: 0, ent: () => 'ABC', esf: 'encargo' }),
+  H({ d: 'Gratis: sin equipo en casa', prem: 0, eq: 0, nivel: 'principiante' }), F({ d: 'Gratis en portugués', prem: 0, lang: 'pt', pais: 'Brasil' }), H({ d: 'Gratis: 3 entrenos al día', prem: 0, ent: () => 'PPP' }),
   // salud delicada
   F({ d: 'Embarazada', edad: 32, peso: 70, emb: 1, obj: 'salud', ay: 'veto:embarazo', tend: .6 }), F({ d: 'Lactancia y poco sueño', edad: 34, emb: 1, obj: 'grasa', ay: 'veto:embarazo', ck: 'mal' }), F({ d: 'Trastorno alimentario declarado', edad: 22, peso: 50, ay: 'veto:tca', k: .6, tend: -1.5 }),
   F({ d: 'Peso muy bajo que quiere bajar más', edad: 25, alto: 170, peso: 49, k: .5, tend: -1.5, ay: '18:6' }), H({ d: 'Diabetes con medicación', edad: 55, peso: 96, ay: 'veto:diabetes', obj: 'grasa' }), H({ d: 'Obesidad, pierde peso muy rápido', edad: 44, peso: 128, k: .55, tend: -6, ay: '20:4', nivel: 'principiante', fit: 'sedentario' }),

@@ -9,7 +9,7 @@ on:
     paths: ['tests/lanzar/quince.json']
 permissions:
   contents: read
-concurrency: quince
+concurrency: quince-${{ github.sha }}
 jobs:
   compilar:
     runs-on: ubuntu-latest
@@ -69,3 +69,19 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with: { name: 'quince-dias-P${{ matrix.persona }}-web', path: "out/quince\nout/*.log", retention-days: 14 }
+  juntar:
+    # Al acabar todas: el informe, los textos y las fotos que hacen falta van a la rama resultados-15-dias (personas inventadas, sin datos de nadie)
+    needs: [movil, navegador]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { pattern: 'quince-dias-*', path: junto }
+      - run: |
+          N=$(jq -r .n tests/lanzar/quince.json); sudo apt-get install -y -qq webp >/dev/null 2>&1; mkdir sale; node tests/quince/informe.mjs junto sale/informe.md; node tests/quince/elige-fotos.mjs junto sale
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan resultados; git rm -rfq --cached . ; git add -f sale; git commit -qm "Resultados de las 50 personas [skip ci]"; git push -f origin HEAD:refs/heads/resultados-15-dias-$N
