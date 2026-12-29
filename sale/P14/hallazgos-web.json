@@ -1,0 +1,56 @@
+[
+ {
+  "k": "botón tapado|«Budín inglés Argentina · Uruguay · 1 h 52 min · 393 kcal por ración» por pfsug-t",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Budín inglés Argentina · Uruguay · 1 h 52 min · 393 kcal por ración» por pfsug-t",
+  "veces": 1,
+  "foto": "2130-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Licuado de banana con leche Uruguay · Argentina · 9 min · 298 kcal por ración» por pfsug-m",
+  "dia": 9,
+  "que": "botón tapado",
+  "det": "«Licuado de banana con leche Uruguay · Argentina · 9 min · 298 kcal por ración» por pfsug-m",
+  "veces": 1,
+  "foto": "2772-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por pfSug",
+  "dia": 9,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por pfSug",
+  "veces": 2,
+  "foto": "2843-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Cuerpo completo en casa 7 ejercicios · ~51 min · Hoy» por pfsug-if",
+  "dia": 10,
+  "que": "botón tapado",
+  "det": "«Cuerpo completo en casa 7 ejercicios · ~51 min · Hoy» por pfsug-if",
+  "veces": 1,
+  "foto": "3123-pregunto-polvo",
+  "donde": "nutricion › consulta › consultaQ"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por pfsug-t",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por pfsug-t",
+  "veces": 3,
+  "foto": "4398-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Cuerpo completo en casa 7 ejercicios · ~51 min · Hoy» por pfsug-t",
+  "dia": 15,
+  "que": "botón tapado",
+  "det": "«Cuerpo completo en casa 7 ejercicios · ~51 min · Hoy» por pfsug-t",
+  "veces": 1,
+  "foto": "4673-pregunto-pesocambio",
+  "donde": "nutricion › consulta › consultaQ"
+ }
+]

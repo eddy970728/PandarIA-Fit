@@ -1,0 +1,29 @@
+[
+ {
+  "k": "botón tapado|«Añadir a Cena» por pfsug-t",
+  "dia": 2,
+  "que": "botón tapado",
+  "det": "«Añadir a Cena» por pfsug-t",
+  "veces": 1,
+  "foto": "0481-pregunto-bajerendimiento",
+  "donde": "nutricion › consulta › consultaQ"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por pfsug-t",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por pfsug-t",
+  "veces": 4,
+  "foto": "1198-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Pizza uruguaya de asadera Uruguay · Italia · 1 h 31 min · 370 kcal por ración» por pfsug-t",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Pizza uruguaya de asadera Uruguay · Italia · 1 h 31 min · 370 kcal por ración» por pfsug-t",
+  "veces": 1,
+  "foto": "1922-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ }
+]

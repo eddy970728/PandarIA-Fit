@@ -1,0 +1,56 @@
+[
+ {
+  "k": "botón tapado|«Otra bebida» por pfsug-t",
+  "dia": 3,
+  "que": "botón tapado",
+  "det": "«Otra bebida» por pfsug-t",
+  "veces": 1,
+  "foto": "0675-toco-deshacer",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por pfsug-t",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por pfsug-t",
+  "veces": 2,
+  "foto": "1198-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Budín de pan Argentina · Uruguay · 59 min · 316 kcal por ración» por pfsug-t",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Budín de pan Argentina · Uruguay · 59 min · 316 kcal por ración» por pfsug-t",
+  "veces": 1,
+  "foto": "1660-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Añadir a Cena» por pfsug-t",
+  "dia": 9,
+  "que": "botón tapado",
+  "det": "«Añadir a Cena» por pfsug-t",
+  "veces": 1,
+  "foto": "2211-pregunto-embarazoentrenar",
+  "donde": "nutricion › consulta › consultaQ"
+ },
+ {
+  "k": "botón tapado|«Añadir a Cena» por pfsug-d",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Añadir a Cena» por pfsug-d",
+  "veces": 1,
+  "foto": "3448-pregunto-premium",
+  "donde": "nutricion › consulta › consultaQ"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por pfSug",
+  "dia": 15,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por pfSug",
+  "veces": 1,
+  "foto": "3682-cena-anotado",
+  "donde": "nutricion"
+ }
+]

@@ -1,0 +1,65 @@
+[
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child textarea[data-in=recPasos] ← Lava y corta todo. Cocina a fuego medio 30 minutos. Deja reposar 5 minutos.",
+  "dia": 4,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child textarea[data-in=recPasos] ← Lava y corta todo. Cocina a fuego medio 30 minutos. Deja reposar 5 minutos.",
+  "veces": 1,
+  "foto": "0854-receta-guiso-de-la-prueba",
+  "donde": "ayuno › receta › alimBuscar"
+ },
+ {
+  "k": "GUION: no encuentro el botón|recSave en ayuno › receta › alimBuscar",
+  "dia": 4,
+  "que": "GUION: no encuentro el botón",
+  "det": "recSave en ayuno › receta › alimBuscar",
+  "veces": 1,
+  "foto": "0854-receta-guiso-de-la-prueba",
+  "donde": "ayuno › receta › alimBuscar"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|manzana",
+  "dia": 5,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "manzana",
+  "veces": 1,
+  "foto": "1069-merienda-yogur-natural-entero-1-pote-76-kcal-200-g",
+  "donde": "nutricion › alimBuscar › ventana «Yogur natural entero»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|naranja",
+  "dia": 6,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "naranja",
+  "veces": 1,
+  "foto": "1274-merienda-queso-fresco-1-rebanada-84-kcal-60-g",
+  "donde": "nutricion › alimBuscar › ventana «Queso fresco»"
+ },
+ {
+  "k": "botón tapado|«Torta de ricota sencilla Uruguay · Italia · 1 h 27 min · 353 kcal por ración» por pfsug-t",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Torta de ricota sencilla Uruguay · Italia · 1 h 27 min · 353 kcal por ración» por pfsug-t",
+  "veces": 1,
+  "foto": "1492-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Fainá de zapallitos Uruguay · 1 h 20 min · 273 kcal por ración» por pfsug-t",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Fainá de zapallitos Uruguay · 1 h 20 min · 273 kcal por ración» por pfsug-t",
+  "veces": 1,
+  "foto": "1746-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Añadir a Cena» por pfsug-d",
+  "dia": 10,
+  "que": "botón tapado",
+  "det": "«Añadir a Cena» por pfsug-d",
+  "veces": 1,
+  "foto": "2219-pregunto-polvo",
+  "donde": "nutricion › consulta › consultaQ"
+ }
+]

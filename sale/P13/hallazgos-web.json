@@ -1,0 +1,56 @@
+[
+ {
+  "k": "botón tapado|«Añadir a Cena» por pfsug-t",
+  "dia": 2,
+  "que": "botón tapado",
+  "det": "«Añadir a Cena» por pfsug-t",
+  "veces": 1,
+  "foto": "0488-pregunto-bajerendimiento",
+  "donde": "nutricion › consulta › consultaQ"
+ },
+ {
+  "k": "botón tapado|«Torta de maíz Brasil · 2 h 4 min · 306 kcal por ración» por pfsug-m",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Torta de maíz Brasil · 2 h 4 min · 306 kcal por ración» por pfsug-m",
+  "veces": 1,
+  "foto": "1636-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Tapioca de queijo Brasil · 14 min · 299 kcal por ración» por pfsug-t",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Tapioca de queijo Brasil · 14 min · 299 kcal por ración» por pfsug-t",
+  "veces": 1,
+  "foto": "1930-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Vitamina de abacate Brasil · 9 min · 340 kcal por ración» por pfsug-t",
+  "dia": 9,
+  "que": "botón tapado",
+  "det": "«Vitamina de abacate Brasil · 9 min · 340 kcal por ración» por pfsug-t",
+  "veces": 1,
+  "foto": "2176-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por pfSug",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por pfSug",
+  "veces": 1,
+  "foto": "3457-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por pfsug-t",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por pfsug-t",
+  "veces": 1,
+  "foto": "3457-cena-anotado",
+  "donde": "nutricion"
+ }
+]

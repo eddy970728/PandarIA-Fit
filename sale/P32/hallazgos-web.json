@@ -1,0 +1,20 @@
+[
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child textarea[data-in=recPasos] ← Lava y corta todo. Cocina a fuego medio 30 minutos. Deja reposar 5 minutos.",
+  "dia": 4,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child textarea[data-in=recPasos] ← Lava y corta todo. Cocina a fuego medio 30 minutos. Deja reposar 5 minutos.",
+  "veces": 1,
+  "foto": "0938-receta-guiso-de-la-prueba",
+  "donde": "ayuno › receta › alimBuscar"
+ },
+ {
+  "k": "GUION: no encuentro el botón|recSave en ayuno › receta › alimBuscar",
+  "dia": 4,
+  "que": "GUION: no encuentro el botón",
+  "det": "recSave en ayuno › receta › alimBuscar",
+  "veces": 1,
+  "foto": "0938-receta-guiso-de-la-prueba",
+  "donde": "ayuno › receta › alimBuscar"
+ }
+]

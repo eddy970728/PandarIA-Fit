@@ -1,0 +1,29 @@
+[
+ {
+  "k": "botón tapado|«Botella 500 ml» por pfSug",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por pfSug",
+  "veces": 2,
+  "foto": "1084-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Pan de banana Uruguay · 1 h 45 min · 146 kcal por ración» por pfsug-m",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Pan de banana Uruguay · 1 h 45 min · 146 kcal por ración» por pfsug-m",
+  "veces": 1,
+  "foto": "1733-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por pfsug-t",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por pfsug-t",
+  "veces": 2,
+  "foto": "1760-cena-anotado",
+  "donde": "nutricion"
+ }
+]

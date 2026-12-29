@@ -1,0 +1,29 @@
+[
+ {
+  "k": "el buscador de alimentos no encuentra|frutilla",
+  "dia": 2,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "frutilla",
+  "veces": 5,
+  "foto": "0420-desayuno-yogur-griego-natural-1-pote-200-g",
+  "donde": "nutricion › alimBuscar › ventana «Yogur griego natural»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|leche entera",
+  "dia": 3,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "leche entera",
+  "veces": 4,
+  "foto": "0663-desayuno-avena-1-2-taza-60-g",
+  "donde": "nutricion › alimBuscar › ventana «Avena»"
+ },
+ {
+  "k": "el buscador de alimentos no encuentra|pan integral",
+  "dia": 4,
+  "que": "el buscador de alimentos no encuentra",
+  "det": "pan integral",
+  "veces": 3,
+  "foto": "0899-desayuno-huevo-1-unidad-120-g",
+  "donde": "nutricion › alimBuscar › ventana «Huevo»"
+ }
+]
