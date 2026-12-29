@@ -37,8 +37,7 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -camera-back none
           script: |
-            bash tests/quince/prepara.sh
-            PERSONA=${{ inputs.persona }} MODO=android DIAS=${{ inputs.dias || '1-5' }} OUT=out/quince PARTE=1-5 BASE=$(jq -r .base tests/lanzar/quince.json) DIA_FIN=tests/quince/dia-fin.sh PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 19800 node tests/quince/quince.mjs > out/quince-1-5.log 2>&1; echo "exit $?" >> out/quince-1-5.log; tail -n 150 out/quince-1-5.log
+            bash tests/quince/vive.sh ${{ inputs.persona }} $(echo ${{ inputs.dias || '1-5' }} | tr '-' ' ')
       - name: Guardar el estado para el tramo siguiente
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -77,8 +76,7 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -camera-back none
           script: |
-            bash tests/quince/prepara.sh
-            PERSONA=${{ inputs.persona }} MODO=android DIAS=6-10 OUT=out/quince PARTE=6-10 BASE=$(jq -r .base tests/lanzar/quince.json) DIA_FIN=tests/quince/dia-fin.sh PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 19800 node tests/quince/quince.mjs > out/quince-6-10.log 2>&1; echo "exit $?" >> out/quince-6-10.log; tail -n 150 out/quince-6-10.log
+            bash tests/quince/vive.sh ${{ inputs.persona }} 6 10
       - name: Guardar el estado para el tramo siguiente
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -117,8 +115,7 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -camera-back none
           script: |
-            bash tests/quince/prepara.sh
-            PERSONA=${{ inputs.persona }} MODO=android DIAS=11-15 OUT=out/quince PARTE=11-15 BASE=$(jq -r .base tests/lanzar/quince.json) DIA_FIN=tests/quince/dia-fin.sh PW=$GITHUB_WORKSPACE/node_modules/playwright timeout 19800 node tests/quince/quince.mjs > out/quince-11-15.log 2>&1; echo "exit $?" >> out/quince-11-15.log; tail -n 150 out/quince-11-15.log
+            bash tests/quince/vive.sh ${{ inputs.persona }} 11 15
       - name: Guardar el estado para el tramo siguiente
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
