@@ -54,6 +54,7 @@ for (const L of ['es', 'en', 'pt']) {
       } catch (e) { ok(`[${L}] op ${op} sin error`, false, e.message); }
       a.avanzar(100);
     }
+    limpiar();   // 30 dic: el aviso de «Eso es mucha agua» puede quedar abierto y no es el que hay que aceptar
     const antes = foto(), txt = ev('datosCompletosJSON()');
     ok(`[${L}] ${i}: la copia es JSON válido`, (() => { try { JSON.parse(txt); return true; } catch (e) { return false; } })());
     // otro estado, luego importar: tiene que volver igual
