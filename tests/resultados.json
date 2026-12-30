@@ -6724,8 +6724,8 @@
    "Chips de mandioca"
   ],
   "pollo": [
-   "Pechuga de pollo cruda",
    "Pechuga de pollo a la plancha",
+   "Pechuga de pollo cruda",
    "Pollo frito",
    "Pollo desmenuzado",
    "Pollo entero asado"
@@ -7028,14 +7028,14 @@
   ],
   "suave": [
    {
-    "kg": 27.5,
-    "reps": 8,
+    "kg": 25,
+    "reps": 12,
     "time": null,
     "why": "Hoy llegas con poco descanso: 10 % menos de carga"
    },
    {
     "kg": null,
-    "reps": 12,
+    "reps": 11,
     "time": null,
     "why": "Hoy llegas con poco descanso: 10 % menos de carga"
    }
