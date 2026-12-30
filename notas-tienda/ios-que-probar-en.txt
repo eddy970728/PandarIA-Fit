@@ -1,17 +1,18 @@
 What to test in this 2.0 version:
 
+Large text
+• With “Very large” text, drag the panda and open the menus: nothing leaves the screen.
+• Rotate the phone during a rest: the buttons are always visible.
+
 Workout
-• Answer that you arrive tired: PandarIA suggests easing off and you decide.
-• Weights go down if you fell far short of the minimum and go up more if you had plenty left.
+• The state of the day gives no number until you answer the check-in.
+• With an injury marked, the plan also avoids variants of that exercise.
 
-Screens
-• New things you have not opened are marked in yellow until you open them.
-• Nutrition has four tabs; quality and trends are in Analysis.
-• The panda no longer hides. Choose its opacity in Settings.
+Nutrition
+• With an allergy or diet marked, each dish says what is swapped.
 
-At the gym
-• It stays on until you turn it off, also with the phone locked.
-• “I need your help” keeps trying for 20 seconds and tells you if it arrived.
+Ask PandarIA
+• Ask about supplements: with pregnancy, medication or an illness marked, it gives no doses.
 
 GPS
-• A walk of 20 minutes or more.
+• An outing of 20 minutes or more.

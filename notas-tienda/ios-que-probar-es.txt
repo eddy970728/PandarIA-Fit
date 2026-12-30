@@ -1,17 +1,18 @@
 Qué probar en esta versión 2.0:
 
+Texto grande
+• Con texto «Muy grande», arrastra el panda y abre los menús: nada se sale de la pantalla.
+• Gira el teléfono en un descanso: los botones se ven siempre.
+
 Entreno
-• Contesta que llegas cansado: PandarIA propone aligerar y decides tú.
-• Los pesos bajan si te quedaste lejos del mínimo y suben más si te sobró.
+• El estado del día no da un número hasta que contestes el check-in.
+• Con una lesión marcada, el plan evita también las variantes de ese ejercicio.
 
-Pantallas
-• Lo nuevo sin tocar sale en amarillo hasta que lo abras.
-• Nutrición tiene cuatro pestañas; la calidad y las tendencias están en Análisis.
-• El panda no se esconde. Su opacidad se elige en Ajustes.
+Nutrición
+• Con alergia o dieta marcada, cada plato dice qué se cambia.
 
-En el gym
-• Sigue encendida hasta que la apagues, también con el teléfono bloqueado.
-• «Necesito tu ayuda» insiste 20 segundos y dice si llegó.
+Consulta
+• Pregunta por suplementos: con embarazo, medicación o una enfermedad marcada no da dosis.
 
 GPS
-• Un paseo de 20 minutos o más.
+• Una salida de 20 minutos o más.

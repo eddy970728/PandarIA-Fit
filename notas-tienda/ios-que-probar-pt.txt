@@ -1,17 +1,18 @@
 O que testar nesta versão 2.0:
 
+Texto grande
+• Com o texto “Muito grande”, arraste o panda e abra os menus: nada sai da tela.
+• Gire o celular durante um descanso: os botões ficam sempre visíveis.
+
 Treino
-• Responda que chegou cansado: o PandarIA propõe aliviar e você decide.
-• Os pesos baixam se você ficou longe do mínimo e sobem mais se sobrou.
+• O estado do dia não mostra número até você responder ao check-in.
+• Com uma lesão marcada, o plano evita também as variantes desse exercício.
 
-Telas
-• O que é novo e você não abriu fica em amarelo até você abrir.
-• Nutrição tem quatro abas; a qualidade e as tendências estão em Análise.
-• O panda não se esconde. A opacidade dele se escolhe em Ajustes.
+Nutrição
+• Com alergia ou dieta marcada, cada prato diz o que é trocado.
 
-Na academia
-• Fica ligada até você desligar, também com o celular bloqueado.
-• «Preciso da sua ajuda» insiste por 20 segundos e diz se chegou.
+Consulta
+• Pergunte sobre suplementos: com gravidez, medicação ou uma doença marcada, ele não dá doses.
 
 GPS
-• Uma caminhada de 20 minutos ou mais.
+• Uma saída de 20 minutos ou mais.
