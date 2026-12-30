@@ -31,7 +31,7 @@
     const nav = document.getElementById('nav'); if (!nav || !nav.querySelector('button')) return false;
     if (typeof LAYERS !== 'undefined' && LAYERS.length) return false;
     if (typeof MODALS !== 'undefined' && MODALS.length) return false;
-    const r = nav.getBoundingClientRect(); if (!r.width || !r.height) return false;
+    const r = window.PF_zVista ? window.PF_zVista(nav) : nav.getBoundingClientRect(); if (!r.width || !r.height) return false;
     if (getComputedStyle(nav).display === 'none') return false;
     if (document.elementFromPoint){ const el = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(20, r.height / 2)); if (el && !nav.contains(el) && !(el.closest && el.closest('.pfpop'))) return false; }   // 2.0: las ventanitas no tapan la barra (antes la escondían y volvía a salir: parpadeo)
     return true;
@@ -96,7 +96,7 @@
     // 1.13 · dónde tocó el dedo por última vez (el botón): los menús nativos salen pegados a él, como en las apps de Apple
     let toque = null;
     document.addEventListener('pointerdown', e => { const b = e.target && e.target.closest && e.target.closest('button,[data-a],.srow'); if (!b) return;
-      const r = b.getBoundingClientRect(); toque = {x: r.left, y: r.top, w: r.width, h: r.height, t: Date.now()}; }, true);
+      const r = window.PF_zVista ? window.PF_zVista(b) : b.getBoundingClientRect(); toque = {x: r.left, y: r.top, w: r.width, h: r.height, t: Date.now()}; }, true);
     const ancla = () => toque && Date.now() - toque.t < 2500 && toque.w > 0 ? {x: toque.x, y: toque.y, w: toque.w, h: toque.h} : null;
     window.sheet = function(title, items){
       const L = (items || []).filter(it => !it.sep);

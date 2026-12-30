@@ -7585,10 +7585,21 @@ window.addEventListener('popstate',e=>{
   // cierra de una en una solo lo que esté por encima de la profundidad de esa entrada (nunca de más)
   for (let g=0; LAYERS.length+MODALS.length>quiere && g<30; g++){ if (!handleBack(true)) break; }
 });
+// 30 dic · Letra grande: la app usa «zoom» en el body. Los navegadores nuevos devuelven las cajas ya aumentadas; los de antes (Chrome 127 y anteriores, y algunos iPhone), sin aumentar.
+// zMide() dice cuál de los dos es este teléfono. zCaja(): medidas para usar en left/top/width (px de la app). zVista(): medidas tal como se ven en la pantalla (dedo, barra nativa).
+const ZM={z:0,m:1};
+function zApp(){ return parseFloat(document.body.style.zoom)||1; }
+function zMide(){ const z=zApp(); if (z===1) return 1;
+  if (ZM.z!==z){ let m=z; try{ const e=document.createElement('div'); e.style.cssText='position:fixed;left:0;top:0;width:100px;height:1px;visibility:hidden;pointer-events:none'; document.body.appendChild(e); const w=e.getBoundingClientRect().width; e.remove(); if (w) m=Math.abs(w/100-1)<Math.abs(w/100-z)?1:z; }catch(e){} ZM.z=z; ZM.m=m; }
+  return ZM.m; }
+function zPor(el,k){ const r=el.getBoundingClientRect(); return k===1?r:{left:r.left*k,top:r.top*k,right:r.right*k,bottom:r.bottom*k,width:r.width*k,height:r.height*k}; }
+function zCaja(el){ return zPor(el,1/zMide()); }
+function zVista(el){ return zPor(el,zApp()/zMide()); }
+window.PF_zVista=zVista;
 // 2.0 · ventanita del botón «Más» (Historial y Ajustes, y lo que venga)
 function masPopAbrir(){
   const b=document.querySelector('#nav button[data-v="mas"]'), nav=document.getElementById('nav'); if (!b||!nav) return;
-  const rb=b.getBoundingClientRect(), rn=nav.getBoundingClientRect(), W=window.innerWidth||390, H=window.innerHeight||844;
+  const z=zApp(), rb=zCaja(b), rn=zCaja(nav), W=(window.innerWidth||390)/z, H=(window.innerHeight||844)/z;
   const it=[['historial','history',tx('Historial','History',{pt:'Histórico'})],['ajustes','settings',tx('Ajustes','Settings',{pt:'Ajustes'})]];
   popCerrar(); const d=document.createElement('div'); d.id='masPop'; d.className='pfpop'; d.setAttribute('role','menu'); d.setAttribute('aria-label',tx('Más','More',{pt:'Mais'}));
   d.innerHTML=it.map(([k,ic,l],i)=>(i?'<div class="sep"></div>':'')+`<button class="mi${TAB===k?' on':''}" role="menuitem" data-a="masIr" data-v="${k}"${TAB===k?' aria-current="page"':''}><span class="ic">${I(ic,18)}</span><span class="grow">${l}</span>${TAB===k?`<span style="color:var(--act)">${I('check',18)}</span>`:''}</button>`).join('')+'<span class="cola"></span>';
@@ -7621,7 +7632,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
 function popAncla(a){ if (a&&a.getBoundingClientRect&&a.isConnected) return a; if (TAP&&Date.now()-TAP.t<3000&&TAP.el&&TAP.el.isConnected&&!TAP.el.closest('#modals')) return TAP.el; return null; }
 function popMenu(title, items, ancla){
   const a=popAncla(ancla); if (!a) return sheet(title, items);
-  const r=a.getBoundingClientRect(); if (!(r.width>0&&r.height>0)) return sheet(title, items);
+  const z=zApp(), r=zCaja(a); if (!(r.width>0&&r.height>0)) return sheet(title, items);
   masPopCerrar(); popCerrar();
   const act=S.active&&S.active.start;
   const L=(items||[]).filter(Boolean);
@@ -7635,12 +7646,12 @@ function popMenu(title, items, ancla){
     h+=`<button class="mi${it.danger?' danger':''}${it.on?' on':''}${it.apag?' apag':''}" role="menuitem" data-a="popSel" data-v="${i}"${it.on?' aria-current="true"':''}><span class="ic">${I(it.icon||'right',18)}</span><span class="grow" style="text-align:left">${esc(it.label)}${it.desc?`<span class="d">${esc(it.desc)}</span>`:''}</span>${it.right?`<span class="der">${it.right}</span>`:it.on?`<span class="der">${I('check',18)}</span>`:''}</button>`;
   });
   d.innerHTML=h+'<span class="cola"></span>';
-  const W=window.innerWidth||390, H=window.innerHeight||844;
+  const W=(window.innerWidth||390)/z, H=(window.innerHeight||844)/z;
   d.style.visibility='hidden'; d.style.left='8px'; d.style.top='0px';
   d.style.width=(L.some(it=>it.desc)?Math.min(290,W-16):Math.min(250,W-16))+'px';
   document.body.appendChild(d);
-  const nav=document.getElementById('nav'), nr=nav?nav.getBoundingClientRect():null;
-  const st=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-t'))||0;
+  const nav=document.getElementById('nav'), nr=nav?zCaja(nav):null;
+  const st=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-t'))/z||0;
   const piso=Math.min(H-8,(nr&&nr.top>0&&nr.height>0?nr.top:H)-8), techo=Math.max(8,st+8);
   const w=d.offsetWidth||250; let hh=d.offsetHeight||100;
   const abajo=piso-r.bottom-12, arriba=r.top-12-techo; const vaAbajo=abajo>=hh||abajo>=arriba;
@@ -7823,7 +7834,7 @@ const CONT_ANILLO='.nring,.fring', CONT_NUM='.nring .rgin>b,.mascnum>b';
 function contOK(){ try{ return ANIM_ON() && !window.__pfSinSalida && !document.hidden && typeof Element.prototype.animate==='function'; }catch(e){ return false; } }
 function contFoto(root){
   if (!root || !contOK()) return null;
-  const filas=new Map(); root.querySelectorAll('[data-fk]').forEach(el=>{ const r=el.getBoundingClientRect(); if (r.height) filas.set(el.dataset.fk,{r,el}); });
+  const filas=new Map(); root.querySelectorAll('[data-fk]').forEach(el=>{ const r=zCaja(el); if (r.height) filas.set(el.dataset.fk,{r,el}); });
   const anillos=[...root.querySelectorAll(CONT_ANILLO)].map(el=>parseFloat(el.style.getPropertyValue('--p')));
   const nums=[...root.querySelectorAll(CONT_NUM)].map(el=>el.textContent);
   return {filas,anillos,nums};
@@ -7833,7 +7844,7 @@ function contNum(t){ const m=String(t).match(/\d[\d.,\u00a0\u202f ]*\d|\d/); if 
   const v=parseFloat(limpio.join('.')); if (!Number.isFinite(v)) return null; return {tok, v, d:limpio[1]?limpio[1].length:0}; }
 function contAplicar(root,antes){
   if (!contOK()) return;
-  const vh=VPT.h||innerHeight, ease='cubic-bezier(.2,.8,.2,1)';
+  const vh=(VPT.h||innerHeight)/zApp(), ease='cubic-bezier(.2,.8,.2,1)';
   // filas
   const ahora=new Map(); root.querySelectorAll('[data-fk]').forEach(el=>ahora.set(el.dataset.fk,el));
   let nuevas=0, idas=0; ahora.forEach((el,k)=>{ if (!antes.filas.has(k)) nuevas++; }); antes.filas.forEach((a,k)=>{ if (!ahora.has(k)) idas++; });
@@ -7841,7 +7852,7 @@ function contAplicar(root,antes){
     const pocas=nuevas<=3 && idas<=3;
     ahora.forEach((el,k)=>{ const a=antes.filas.get(k);
       if (!a){ if (pocas && antes.filas.size) el.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:220,easing:ease}); return; }
-      const r=el.getBoundingClientRect(); if (r.bottom<-40||r.top>vh+40) return;
+      const r=zCaja(el); if (r.bottom<-40||r.top>vh+40) return;
       const dy=a.r.top-r.top; if (Math.abs(dy)>1 && Math.abs(dy)<320) el.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:240,easing:ease}); });
     if (pocas) antes.filas.forEach((a,k)=>{ if (ahora.has(k) || a.r.bottom<0 || a.r.top>vh) return;
       // la fila borrada se pliega en su sitio (una copia quieta encima, sin acciones, que se va en 0,2 s)
@@ -7923,8 +7934,8 @@ function renderModals(){
       if (g.k==='hoja'){ g.sc=g.el.closest('.scrim'); g.h=Math.max(200,g.el.offsetHeight); if (g.sc) g.sc.classList.add('arrastre'); }
     }
     e.preventDefault();
-    if (g.k==='hoja'){ g.d=Math.max(0,dy); g.el.style.transform=`translateY(${g.d}px)`; if (g.sc) g.sc.style.setProperty('--sa',Math.max(0,1-g.d/g.h).toFixed(3)); }   // 2.0: el fondo se aclara con el dedo
-    else { const w=innerWidth; g.d=Math.max(0,dx); g.el.style.transform=`translateX(${g.d}px)`;
+    if (g.k==='hoja'){ g.d=Math.max(0,dy); g.el.style.transform=`translateY(${g.d/zApp()}px)`; if (g.sc) g.sc.style.setProperty('--sa',Math.max(0,1-g.d/zApp()/g.h).toFixed(3)); }   // 2.0: el fondo se aclara con el dedo
+    else { const w=innerWidth; g.d=Math.max(0,dx); g.el.style.transform=`translateX(${g.d/zApp()}px)`;
       if (g.deb){ const f=Math.min(1,g.d/w); g.deb.style.transform=`translateX(${-24*(1-f)}%)`; g.deb.style.setProperty('--dim',(.18*(1-f)).toFixed(3)); } }
   },{passive:false});
   const fin=()=>{
@@ -16470,7 +16481,7 @@ function bubVisible(){ if (S.settings.burbuja===false || !S.settings.onboarded) 
 // una pantalla obligaba al teléfono a recalcularla entera antes de tiempo (unos 30 ms en cada cambio de pestaña)
 const VPT={w:0,h:0}; function vpMedir(){ VPT.w=innerWidth; VPT.h=innerHeight; }
 addEventListener('resize',vpMedir); addEventListener('orientationchange',vpMedir);
-function bubPos(b){ if (!VPT.w) vpMedir(); const P=S.settings.bubPos||{l:0,y:.62}; const H=VPT.h, W=Math.min(VPT.w,9999), innerWidth=VPT.w;
+function bubPos(b){ if (!VPT.w) vpMedir(); const P=S.settings.bubPos||{l:0,y:.62}; const z=zApp(), H=VPT.h/z, W=Math.min(VPT.w,9999), innerWidth=VPT.w/z;   // 30 dic: con letra grande, en px de la app (se salía por abajo)
   const y=Math.max(70,Math.min(H-150,P.y*H)), k=y+'|'+P.l+'|'+innerWidth; if (b.dataset.pos===k) return; b.dataset.pos=k; // 1.10.1: sin tocar el estilo si no cambió (cada pantalla lo llamaba)
   const m=(window.matchMedia&&matchMedia('(orientation:landscape) and (max-height:560px)').matches)?0:Math.max(0,Math.round((innerWidth-560)/2));   /* 1.13: en horizontal la app ocupa todo el ancho */ /* margen de la columna de la app (#app mide 560 como máximo), sin leer el diseño, que al girar el móvil aún puede ser el anterior */ b.style.top=y+'px'; b.style.left=P.l?(m+6)+'px':''; b.style.right=P.l?'':(m+6)+'px'; b.classList.toggle('izq',!!P.l); void W; }
 // 29 dic (Eddy) · el panda no se esconde nunca: a medias transparente y, si tiene algo, opaco y latiendo hasta que lo toquen
@@ -16768,12 +16779,12 @@ function pandaHubHtml(){ const I0=pandaItems(), P=PANDA(); if (!I0.prop.length &
 /* 1.13 · el gesto de volver deslizando desde el borde está en un solo sitio (ver «Gestos» más arriba). Aquí había otro
    detector de la 1.7: con los dos, un deslizamiento cerraba dos pantallas y acababas en Rutinas. */
 function bubArrastre(b){ let st=null;
-  b.addEventListener('pointerdown',e=>{ st={x:e.clientX,y:e.clientY,t0:b.offsetTop+(parseFloat(b.style.getPropertyValue('--dy'))||0),mov:false}; try{ b.setPointerCapture(e.pointerId); }catch(_){} });
+  b.addEventListener('pointerdown',e=>{ st={x:e.clientX,y:e.clientY,t0:b.offsetTop+(parseFloat(b.style.getPropertyValue('--dy'))||0),z:zApp(),mov:false}; try{ b.setPointerCapture(e.pointerId); }catch(_){} });
   b.addEventListener('pointermove',e=>{ if (!st) return; const dx=e.clientX-st.x, dy=e.clientY-st.y; if (!st.mov && Math.hypot(dx,dy)<8) return;
-    st.mov=true; b.style.setProperty('--dy','0px'); delete b.dataset.pos; b.classList.add('drag'); b.style.top=Math.max(50,Math.min(innerHeight-90,st.t0+dy))+'px'; b.style.left=(e.clientX-21)+'px'; b.style.right=''; });
+    st.mov=true; b.style.setProperty('--dy','0px'); delete b.dataset.pos; b.classList.add('drag'); b.style.top=Math.max(50,Math.min(innerHeight/st.z-90,st.t0+dy/st.z))+'px'; b.style.left=(e.clientX/st.z-21)+'px'; b.style.right=''; });
   const fin=e=>{ if (!st) return; const s0=st; st=null; b.classList.remove('drag');
     if (!s0.mov) return; b.dataset.arr=Date.now();
-    S.settings.bubPos={l:e.clientX<innerWidth/2?1:0, y:Math.round(b.offsetTop/innerHeight*1000)/1000}; save(); bubPos(b); };
+    S.settings.bubPos={l:e.clientX<innerWidth/2?1:0, y:Math.round(b.offsetTop/(innerHeight/s0.z)*1000)/1000}; save(); bubPos(b); };
   b.addEventListener('pointerup',fin);
   b.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); if (Date.now()-(+b.dataset.arr||0)<400) return; A.guiaAbrir(); }); b.addEventListener('pointercancel',()=>{ st=null; b.classList.remove('drag'); bubPos(b); });
   addEventListener('resize',()=>{ if (!b.hidden) bubPos(b); }); }
@@ -16784,12 +16795,13 @@ function bubTapa(b){ if (!b||b.hidden||b.classList.contains('drag')) return;
   // se mide con la posición de diseño. Con letra grande la app usa zoom, y offsetLeft no está escalado como getBoundingClientRect: se escala igual (z1); se mide en la barra, porque el panda puede estar latiendo
   const nv=document.getElementById('nav'), z1=(nv&&nv.offsetHeight?nv.getBoundingClientRect().height/nv.offsetHeight:1)||1, q={left:b.offsetLeft*z1,top:b.offsetTop*z1,right:(b.offsetLeft+b.offsetWidth)*z1,bottom:(b.offsetTop+b.offsetHeight)*z1}; if (!(q.right>q.left)) return;
   const raiz=MODALS.length?null:LAYERS.length?document.querySelector('#layers .layer:last-child'):document.getElementById('view'); if (!raiz) return;
+  const alto=innerHeight*z1/zApp(), anch=innerWidth*z1/zApp();
   const R=[...raiz.querySelectorAll('button,input,select,a,[data-a],.toggle')].filter(el=>el!==b&&!b.contains(el)).map(el=>({r:el.getBoundingClientRect(),ancho:el.tagName!=='BUTTON'})).filter(({r})=>r.width>=4&&r.height>=4&&r.bottom>q.top-170&&r.top<q.bottom+170);
   // las filas y tarjetas anchas cuentan solo en su borde (donde van ▶, ›, +15): si no, no habría hueco en ninguna lista
-  const cubre=dy=>R.reduce((n,{r})=>{ const ix=Math.min(r.right,q.right)-Math.max(r.left,q.left), iy=Math.min(r.bottom,q.bottom+dy)-Math.max(r.top,q.top+dy); return ix>4&&iy>4&&!(r.width>innerWidth*0.6&&r.height>64)?n+ix*iy/Math.min(r.width*r.height,(q.right-q.left)*(q.bottom-q.top)):n; },0), tapa=dy=>cubre(dy)>0;
-  let d=0; if (tapa(0)) for (let k=8;k<=160&&!d;k+=8) for (const s of [-1,1]) if (!d&&q.top+s*k>64&&q.bottom+s*k<innerHeight-96&&!tapa(s*k)) d=s*k;
+  const cubre=dy=>R.reduce((n,{r})=>{ const ix=Math.min(r.right,q.right)-Math.max(r.left,q.left), iy=Math.min(r.bottom,q.bottom+dy)-Math.max(r.top,q.top+dy); return ix>4&&iy>4&&!(r.width>anch*0.6&&r.height>64)?n+ix*iy/Math.min(r.width*r.height,(q.right-q.left)*(q.bottom-q.top)):n; },0), tapa=dy=>cubre(dy)>0;
+  let d=0; if (tapa(0)) for (let k=8;k<=160&&!d;k+=8) for (const s of [-1,1]) if (!d&&q.top+s*k>64&&q.bottom+s*k<alto-96&&!tapa(s*k)) d=s*k;
   // sin ningún hueco (letra grande, tarjetas de dos en dos): donde menos tape
-  if (!d&&tapa(0)){ let m=cubre(0)-.15; for (let k=8;k<=160;k+=8) for (const s of [-1,1]) if (q.top+s*k>64&&q.bottom+s*k<innerHeight-96){ const c=cubre(s*k); if (c<m-.05){ m=c; d=s*k; } } }
+  if (!d&&tapa(0)){ let m=cubre(0)-.15; for (let k=8;k<=160;k+=8) for (const s of [-1,1]) if (q.top+s*k>64&&q.bottom+s*k<alto-96){ const c=cubre(s*k); if (c<m-.05){ m=c; d=s*k; } } }
   b.style.setProperty('--dy',(d/z1)+'px'); }
 { const r0=render; render=function(){ const o=r0.apply(this,arguments); try{ bubSync(); }catch(e){} return o; }; }
 /* ============ 1.11 · Música de PandarIA (canciones propias por temporada) ============
@@ -16978,7 +16990,7 @@ function musPintar(){
   const ver=!!slot && (slot.dataset.mus==='preg' || enEntreno);
   if (!b){ b=document.createElement('button'); b.id='pfMus'; b.innerHTML=`<img src="${GUIA_IC}" alt="">`; b.addEventListener('click',e=>{ e.preventDefault(); musTocar(); }); document.body.appendChild(b); }
   b.hidden=!ver; if (!ver){ musVentana(false); return; }
-  const r=slot.getBoundingClientRect(), z=parseFloat(document.body.style.zoom)||1; b.style.left=Math.round(r.left/z)+'px'; b.style.top=Math.round(r.top/z)+'px';   // 26 dic: con letra grande la app usa zoom y el panda caía encima del reloj
+  const r=zCaja(slot); b.style.left=Math.round(r.left)+'px'; b.style.top=Math.round(r.top)+'px';   // 26 dic: con letra grande la app usa zoom y el panda caía encima del reloj
   const late = slot.dataset.mus==='preg' || MUS.on;
   b.className=(late?'late ':'')+'g-'+MUS.g+(MUS.on?' suena':'');
   b.setAttribute('aria-label', slot.dataset.mus==='preg'?tx('Música de PandarIA para esta rutina','PandarIA music for this routine',{pt:'Música do PandarIA para esta rotina'}):MUS.on?tx('Música: sonando. Abrir reproductor','Music playing. Open player',{pt:'Música tocando. Abrir player'}):tx('Música en pausa. Abrir reproductor','Music paused. Open player',{pt:'Música em pausa. Abrir player'}));
@@ -17006,8 +17018,8 @@ function musVentana(ver, r){ let w=document.getElementById('pfMusWin');
       <button class="ibtn" data-mus-a="sig" aria-label="${tx('Siguiente canción','Next song',{pt:'Próxima música'})}" ${lista.length>1?'':'disabled'}>${I('next',24)}</button>
       <div class="seg mw-seg">${MUS_G.map(([g,n])=>`<button class="${MUS.g===g?'on':''}" data-mus-a="g" data-mus-v="${g}">${n}</button>`).join('')}</div></div>${falta.length?`<div class="xs mut" style="margin:10px 0 8px;line-height:1.45">${MUSD.corre?musProg():tx('Se descargan una vez y después suenan sin internet.','They download once and then play offline.',{pt:'Baixam uma vez e depois tocam sem internet.'})}</div>${MUSD.corre?'':`<button class="btn wide" data-mus-a="baja">${I('download',18)} ${esc(tx(`Descargar ${musN(falta.length)} · ${musMB(falta)}`,`Download ${musN(falta.length)} · ${musMB(falta)}`,{pt:`Baixar ${musN(falta.length)} · ${musMB(falta)}`}))}</button>`}`:''}`;
   if (w.dataset.h!==h){ w.innerHTML=h; w.dataset.h=h; }
-  w.hidden=false; const z=parseFloat(document.body.style.zoom)||1, aw=innerWidth/z, W=Math.min(340,aw-24); w.style.width=W+'px';
-  w.style.left=Math.round(Math.max(12,Math.min(aw-W-12,(r?r.left/z:12)-8)))+'px'; w.style.top=Math.round((r?r.bottom/z:60)+8)+'px'; }
+  w.hidden=false; const aw=innerWidth/zApp(), W=Math.min(340,aw-24); w.style.width=W+'px';
+  w.style.left=Math.round(Math.max(12,Math.min(aw-W-12,(r?r.left:12)-8)))+'px'; w.style.top=Math.round((r?r.bottom:60)+8)+'px'; }
 document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-mus-a]'); if (!t) { const w=document.getElementById('pfMusWin'); if (MUS.win && w && !w.hidden && !w.contains(e.target) && !(e.target.closest&&e.target.closest('#pfMus'))){ MUS.win=false; musSync(); } return; }
   e.preventDefault(); e.stopPropagation(); const a=t.dataset.musA;
   if (a==='cerrar') MUS.win=false; else if (a==='pausa') musPausa(); else if (a==='play'){ musToco(); musPlay(); } else if (a==='sig') musSiguiente(); else if (a==='baja'){ musToco(); MUSD.espera=MUS.g; musBajar(musFaltan(MUS.g,true),true); }
@@ -18524,7 +18536,7 @@ function fotoEditor(src,pos){ const D=260;
       if (pos&&pos.cx!=null){ E.x=D/2-pos.cx*E.w*s; E.y=D/2-pos.cy*E.h*s; } else { E.x=(D-E.w*s)/2; E.y=(D-E.h*s)/2; } fija(); };
     if (im.complete&&im.naturalWidth) listo(); else im.onload=listo;
     st.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,ox:E.x,oy:E.y}; try{ st.setPointerCapture(e.pointerId); }catch(_){} });
-    st.addEventListener('pointermove',e=>{ if (!drag) return; E.x=drag.ox+e.clientX-drag.x; E.y=drag.oy+e.clientY-drag.y; fija(); });
+    st.addEventListener('pointermove',e=>{ if (!drag) return; const z=zApp(); E.x=drag.ox+(e.clientX-drag.x)/z; E.y=drag.oy+(e.clientY-drag.y)/z; fija(); });
     const fin=()=>{ drag=null; }; st.addEventListener('pointerup',fin); st.addEventListener('pointercancel',fin);
     zr.addEventListener('input',()=>{ const s1=esc_(), cx=(D/2-E.x)/s1, cy=(D/2-E.y)/s1; E.z=+zr.value; const s2=esc_(); E.x=D/2-cx*s2; E.y=D/2-cy*s2; fija(); });
     ok.addEventListener('click',()=>{ const c=document.createElement('canvas'), k=256/D, s=esc_(); c.width=c.height=256; const g=c.getContext('2d'); g.fillStyle='#000'; g.fillRect(0,0,256,256);
