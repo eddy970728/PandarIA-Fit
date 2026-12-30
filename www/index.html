@@ -11526,6 +11526,7 @@ function viewNutricion(){
     return h;
   }
   if (NSEG!=='agua'){
+  h+=riesgoCard(); // Eddy, 30 dic: comer muy poco varios días o peso demasiado bajo sale también a la vista en Hoy, además de en la campanita
   h+=diarioCard();
   h+=qcCard(dayKeyOf()); // 2.0 (ronda 1): también en modo hábitos, sin cifras
   h+=nutHoyExtras(dayKeyOf());
