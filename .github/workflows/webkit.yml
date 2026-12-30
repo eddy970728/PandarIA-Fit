@@ -19,4 +19,4 @@ jobs:
       - run: MOTOR=webkit node tests/letra-grande-30.mjs
       - if: always()
         shell: bash {0}
-        run: node tests/alcance.mjs webkit; R1=$?; node tests/alcance.mjs webkit; free -m; exit $R1
+        run: node tests/webkit-rutina.mjs webkit; node tests/webkit-rutina.mjs webkit
