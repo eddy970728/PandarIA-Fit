@@ -1,0 +1,38 @@
+[
+ {
+  "k": "GUION: no encuentro el botón|nsub en nutricion › ventana «¡Intervalos completados!»",
+  "dia": 9,
+  "que": "GUION: no encuentro el botón",
+  "det": "nsub en nutricion › ventana «¡Intervalos completados!»",
+  "veces": 1,
+  "foto": "1477-recorrido-nutricion-analisis",
+  "donde": "nutricion › ventana «¡Intervalos completados!»"
+ },
+ {
+  "k": "botón tapado|«Marcar serie hecha» por btn ovb pri",
+  "dia": 9,
+  "que": "botón tapado",
+  "det": "«Marcar serie hecha» por btn ovb pri",
+  "veces": 4,
+  "foto": "1663-toco-empezar-serie",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«2» por btn ovb pri",
+  "dia": 9,
+  "que": "botón tapado",
+  "det": "«2» por btn ovb pri",
+  "veces": 12,
+  "foto": "1663-toco-empezar-serie",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«Saltar» por btn ovb pri",
+  "dia": 9,
+  "que": "botón tapado",
+  "det": "«Saltar» por btn ovb pri",
+  "veces": 9,
+  "foto": "1665-sentadilla-goblet-3-series-18-kg-11",
+  "donde": "rutinas › workout"
+ }
+]

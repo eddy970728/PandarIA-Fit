@@ -1,0 +1,29 @@
+[
+ {
+  "k": "error en la consola|{message: Request review failed}",
+  "dia": 7,
+  "que": "error en la consola",
+  "det": "{message: Request review failed}",
+  "veces": 1,
+  "foto": "2409-toco-botella-500-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "error en la consola|{message: Request review task Failed}",
+  "dia": 7,
+  "que": "error en la consola",
+  "det": "{message: Request review task Failed}",
+  "veces": 1,
+  "foto": "2409-toco-botella-500-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«2» por btn ovb pri",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«2» por btn ovb pri",
+  "veces": 2,
+  "foto": "2511-entreno-rest-pause-rest-pause",
+  "donde": "rutinas › workout"
+ }
+]
