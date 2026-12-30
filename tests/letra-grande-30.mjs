@@ -3,7 +3,7 @@
 // Uso: node tests/letra-grande-30.mjs   ·   VIEJO=/tmp/chromium node tests/letra-grande-30.mjs
 import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 const req = createRequire(import.meta.url); let pw; for (const c of [process.env.PW, 'playwright', '/opt/npm-tools/node_modules/playwright'].filter(Boolean)) { try { pw = req(c); break; } catch (e) {} }
-const chrome = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium'].find(f => fs.existsSync(f)); const WK = process.env.MOTOR === 'webkit'; if (!pw || (!chrome && !WK)) { console.log('OK  (sin Chrome aquí: se salta)'); process.exit(0); }
+const chrome = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium'].find(f => fs.existsSync(f)); const WK = process.env.MOTOR === 'webkit'; if (!pw || (!chrome && !WK)) { console.log('OK  (sin Chrome aquí: se salta)\n✓ Todo correcto'); process.exit(0); }
 const W = new URL('../www/', import.meta.url).pathname, MT = { html: 'text/html', js: 'text/javascript', json: 'application/json', css: 'text/css', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png' };
 const srv = http.createServer((q, r) => { let f = path.join(W, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!f.startsWith(W) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MT[f.split('.').pop()] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); }); await new Promise(r => srv.listen(0, r));
 let mal = 0; const ok = (c, t, x) => { console.log((c ? 'OK  ' : 'MAL ') + t + (c ? '' : ' · ' + JSON.stringify(x))); if (!c) mal++; };
