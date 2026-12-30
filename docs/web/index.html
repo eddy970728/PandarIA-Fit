@@ -132,9 +132,10 @@ html.kb .pfguia{max-height:calc(var(--vvh,100vh) - 16px);margin-bottom:8px}
 html.letra-g .mtile{grid-column:span 3} html.letra-g .mtile:first-child{grid-column:span 6} /* 26 dic: con letra grande, dos por fila: el «+» tapaba el texto */
 .mtile .ma::before{content:'';position:absolute;inset:-3px} /* zona táctil de 36 px */
 body:has(.t1) #pfBub{display:none}
-.t1{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:calc(env(safe-area-inset-top,0px) + 20px) 22px calc(env(safe-area-inset-bottom,0px) + 22px);position:relative;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--act) 22%,transparent),transparent 70%)}
+.t1{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:calc(env(safe-area-inset-top,0px) + 20px) 22px calc(env(safe-area-inset-bottom,0px) + 22px);position:relative;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--act) 22%,transparent),transparent 70%)}
 .t1x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:36px;height:36px;border-radius:18px;background:var(--card2);display:grid;place-items:center;color:var(--tx)}
-.t1c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px 4px}
+.t1c{flex:1 1 0;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:14px 4px}
+.t1c>*{flex:0 0 auto} .t1c::before,.t1c::after{content:'';margin:auto}   /* 30 dic: los botones de abajo se ven siempre; si el texto no cabe (letra muy grande, teléfono girado), se desliza él */
 .t1ic{width:72px;height:72px;border-radius:24px;background:color-mix(in srgb,var(--act) 18%,transparent);color:var(--act);display:grid;place-items:center}
 .t1ic.big{width:96px;height:96px;border-radius:32px}
 .t1k{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--act)}
@@ -144,6 +145,7 @@ body:has(.t1) #pfBub{display:none}
 .t1dots{display:flex;justify-content:center;gap:min(6px,1.2vw)}
 .t1dots span{flex:0 1 7px;min-width:3px;height:7px;border-radius:4px;background:var(--line)}
 .t1dots span.on{flex:0 0 20px;background:var(--act)}
+@media (max-height:520px){.t1{gap:10px;padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)} .t1c{gap:6px;padding:0 44px} .t1ic,.t1ic.big{width:48px;height:48px;border-radius:16px} .t1ic svg{width:26px;height:26px} .t1h{font-size:21px} .t1p.fuerte{font-size:16px}}
 .pfpop{position:fixed;z-index:60;width:212px;max-width:calc(100vw - 16px);overflow:auto;background:var(--card);border:1px solid var(--line2,var(--line));border-radius:18px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.45);transform-origin:calc(100% - 30px) calc(100% + 10px);animation:masIn .18s cubic-bezier(.2,.9,.3,1.2)}
 .pfpop.fuera{animation:masOut .12s ease-in forwards}
 .pfpop .mi{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:12px;text-align:left;font-size:15px;color:var(--tx)}
@@ -573,6 +575,8 @@ button.ibtn[data-nv]::after{top:auto!important;bottom:-6px!important;right:50%!i
 .intrun .ovb.pri{color:#c2410c}
 /* 26 dic: en un teléfono pequeño o con letra grande nada se monta ni se corta: el reloj se encoge, los botones pasan a otra línea y, si aun así no cabe, se desliza */
 @media (orientation:portrait){ .intrun{justify-content:safe center;overflow-y:auto} .intrun>*{flex-shrink:0;max-width:100%} .intrun .row{flex-wrap:wrap} .intrun .ovb{min-width:0!important;white-space:nowrap;padding:0 10px!important} .intrun .rt{font-size:min(17vw,9.6vh,68px)} }
+@media (orientation:portrait){ #restov{justify-content:safe center;overflow-y:auto} #restov>*{flex-shrink:0;max-width:100%} #restov .ovb{min-width:min(84px,calc(24vw / var(--zt,1)));padding-left:min(16px,calc(3vw / var(--zt,1)));padding-right:min(16px,calc(3vw / var(--zt,1)));white-space:nowrap} }   /* 30 dic: con letra muy grande en un teléfono pequeño, el anillo se iba por arriba y los botones por los lados */
+@media (orientation:portrait) and (max-height:680px){ #restov{gap:16px;padding-top:calc(60px + var(--safe-t))} #restov .rt{font-size:min(17vw,9.6vh,68px)} }
 .intrun .ovtit{flex:1 1 auto;min-width:0;text-align:center;padding:0 6px;overflow-wrap:anywhere;line-height:1.2}
 html.letra-g .intrun{gap:12px} html.letra-g .intrun .ovanim{width:60px;max-width:60px} html.letra-g .intrun .ovtit{font-size:14px;letter-spacing:0!important}
 /* 1.11: móvil girado (poca altura): el aro a la izquierda y el resto a la derecha, sin que nada se corte */
