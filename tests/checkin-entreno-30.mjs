@@ -11,4 +11,8 @@ r = c({ sleep: 0, energy: 0, sore: 0, mood: null }, null, true); ok(r.c.sleep ==
 r = c({ sleep: 0, energy: 1, sore: 1, mood: 1 }, { sleep: 2, energy: 2, sore: 2, mood: 2 }, true); ok(r.c.sleep === 2, 'Si después corriges el check-in del día, manda el del día', r);
 r = c(null, { mood: 1 }, false); ok(r.c.mood === 1 && r.c.sleep === null && /check-in/.test(r.t || 'check-in'), 'Solo el ánimo: falta lo demás', r);
 r = c(null, null, true); ok(r.c === null, 'Sin responder: nada', r);
+// 30 dic (Eddy, Checklist): sin check-in ni datos de Salud, el estado del día no enseña número
+const v = (ck, d) => ev(`(()=>{ __caso(${JSON.stringify(ck)},${JSON.stringify(d)},true); return [estadoLinea(),SCREENS.estadoDia({}),JSON.stringify(CQ.find(x=>x.id==='estado')?CQ.find(x=>x.id==='estado').f():'')]; })()`), SIN = v(null, null), CON = v({ sleep: 1, energy: 2, sore: 2, mood: 2 }, null);
+ok(!/<b>\d+<\/b>/.test(SIN[0]) && /Normal/.test(SIN[0]), 'Sin check-in: la línea de Rutinas dice «Normal» sin número', SIN[0]); ok(!/<b>\d+<\/b>/.test(SIN[1].slice(0, 900)) && /Hacer el check-in de hoy/.test(SIN[1]) && !/−\d/.test(SIN[1]), 'y su pantalla también, con el botón del check-in', SIN[1].slice(0, 700)); ok(!/Hoy: \d/.test(SIN[2]), 'y la consulta', SIN[2].slice(0, 300));
+ok(/<b>\d+<\/b>/.test(CON[0]) && /<b>\d+<\/b>/.test(CON[1]), 'Con el check-in, vuelve el número', CON[0]);
 console.log(mal ? `✗ ${mal} mal` : '✓ Todo correcto'); process.exit(mal ? 1 : 0);
