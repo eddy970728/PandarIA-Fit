@@ -16521,7 +16521,9 @@ function v3Checkin(){ const c=S.checkinDia&&S.checkinDia.day===dayKey()?S.checki
   const a=S.active&&S.active.checkin&&new Date(S.active.start).toDateString()===new Date().toDateString()?S.active.checkin:null;
   // 1.13.2: el último entreno de hoy con check-in, aunque después se hayan añadido otros (Salud, reloj…); antes solo miraba los 2 últimos
   const hoyS=new Date().toDateString(); let t=null; for (let i=S.sessions.length-1, j=0; i>=0&&j<40; i--, j++){ const s=S.sessions[i]; if (s&&s.checkin&&new Date(s.start).toDateString()===hoyS){ t=s.checkin; break; } }
-  const x=a||c||t; if (!x || ['sleep','energy','sore','mood'].every(k=>x[k]==null)) return null; const mood=x.mood!=null?x.mood:(c&&c.mood!=null?c.mood:null); return {sleep:x.sleep, energy:x.energy, sore:x.sore, mood}; }
+  // 30 dic (50 personas, P24): cada respuesta por separado. Al contestar también el ánimo antes de entrenar, lo del día quedaba solo con el ánimo y, al terminar, tapaba el sueño, la energía y las molestias del entreno
+  const g=k=>{ for (const z of [a,c,t]) if (z&&z[k]!=null) return z[k]; return null; }, x={sleep:g('sleep'),energy:g('energy'),sore:g('sore'),mood:g('mood')};
+  return ['sleep','energy','sore','mood'].every(k=>x[k]==null)?null:x; }
 // ----- rendimiento de una sesión: su fuerza estimada frente a tu mejor marca de las 6 semanas anteriores en cada ejercicio -----
 let PERF_C={k:'',m:null};
 function perfMapa(){ const k=S.sessions.length+'|'+((S.sessions[S.sessions.length-1]||{}).end||0); if (PERF_C.k===k) return PERF_C.m;

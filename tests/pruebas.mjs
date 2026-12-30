@@ -1137,6 +1137,7 @@ if (fs.existsSync(COPIA07)) {
     ['diario-flujo-24.mjs', '2.0 (ronda 45): diario de comidas como flujo de uso: buscar, elegir, ración y comida, añadir, corregir, copiar el día anterior, comida guardada, quitar y deshacer, es/en/pt en navegador, Android e iPhone'],
     ['pesos-29.mjs', '2.0 (29 dic): si sobra el peso sube, si no se llega baja, y el día cansado se propone y lo decide la persona'],
     ['consulta-nuevos-30.mjs', '2.0 (30 dic): respuestas de quien lleva una o dos semanas, sin dividir entre un mes'],
+    ['checkin-entreno-30.mjs', '2.0 (30 dic): el check-in de antes de entrenar cuenta también al terminar'],
     ['letra-grande-30.mjs', '2.0 (30 dic): con letra grande, los menús, «Más» y el panda quedan en su sitio y dentro de la pantalla'],
     ['tanda9-29.mjs', '2.0 (29 dic): avisos de varios días, «Aprendiendo ahora», buscador, ayuno con diabetes y panda'],
     ['version-anterior-29.mjs', '2.0 (29 dic): la app recuerda qué versión tenía cada persona'],
