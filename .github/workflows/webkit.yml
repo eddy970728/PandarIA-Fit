@@ -1,0 +1,21 @@
+name: Pantallas en WebKit (motor del iPhone)
+
+# 30 dic 2026: lo que se mide y se ve en el motor del iPhone sin gastar un Mac. Se lanza cambiando tests/lanzar/webkit.json en v2.0. No firma ni publica.
+on:
+  push:
+    branches: [v2.0]
+    paths: ['tests/lanzar/webkit.json']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - run: npm install --no-save --ignore-scripts playwright@1.61.0; npx playwright install --with-deps webkit; npx playwright --version
+      - run: MOTOR=webkit node tests/letra-grande-30.mjs
+      - if: always()
+        run: node tests/alcance.mjs webkit
