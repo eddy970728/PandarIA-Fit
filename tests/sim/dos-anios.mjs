@@ -595,7 +595,12 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             erroresDe('entreno');
             if (p.dolorCada && dia % p.dolorCada < 3 && !a.ev(`!!S.active`)) { // le dolió un ejercicio: 7 de 10 (rojo)
               const ex = a.ev(`(()=>{ const s=S.sessions[S.sessions.length-1]; const it=s&&(s.items||[]).find(it=>!it.warm&&!it.cool&&(it.sets||[]).some(x=>x.done&&+x.kg>0)); return it?it.exId:''; })()`);
-              if (ex) { a.ev(`dolorGuardar('${ex}', 7)`); a.avanzar(300); limpiar(); (f.cuenta.dolor = f.cuenta.dolor || []).push(ex); erroresDe('dolor'); }
+              if (ex) { a.ev(`dolorGuardar('${ex}', 7)`); a.avanzar(300); limpiar();
+                // 30 dic (Eddy): dice qué le duele (cada vez una zona) y lo que se le propone no puede ser el mismo ejercicio ni cargar esa zona; con zona marcada tampoco puede salir en «Alternativas»
+                if (a.ev(`typeof DOLOR_ZONAS!=='undefined'`)) { const zs = JSON.parse(a.ev(`JSON.stringify(Object.keys(DOLOR_ZONAS))`)), z = zs[Math.floor(r() * zs.length)];
+                  const R = JSON.parse(a.ev(`(()=>{ const x=dolorAlternativa('${ex}','${z}'), id=x&&(x.id||x); return JSON.stringify({id:id||'', carga:!!(id&&dolorCarga('${z}',id,'${ex}'))}); })()`));
+                  if (R.id === ex || R.carga) f.reglas.add(`dolor de ${z} en ${ex}: propone ${R.id}, que carga esa zona (día ${dia})`);
+                  a.ev(`dolorPideZona('${ex}',()=>{})`); a.avanzar(300); if (!a.ev(`!!document.querySelector('#modals .scrim')`)) f.datos.add(`dolor rojo: no salió la pregunta de la zona (día ${dia})`); a.ev(`(b=>b&&b.click())([...document.querySelectorAll('#modals .scrim:last-child .chip, #modals .scrim:last-child .btn')][${Math.floor(r() * 8)}])`); a.avanzar(600); limpiar(); (f.cuenta.zona = f.cuenta.zona || []).push(z); } (f.cuenta.dolor = f.cuenta.dolor || []).push(ex); erroresDe('dolor'); }
             }
             if (p.codigos && dia % 30 === 7) { // compartir una rutina por código y abrirla (como otra persona)
               const rr = a.ev(`(()=>{ try{ const r=S.routines.find(r=>!r.archived); if(!r) return ''; const c=encodeRoutine(r).code; const d=decodeRoutine(c); const va=r.items.filter(it=>{ const e=getEx(it.exId); return e&&CODE_IDS.indexOf(e.base||it.exId)>=0; }); return JSON.stringify({a:va.map(it=>{ const e=getEx(it.exId); return (e.base||it.exId)+'x'+Math.max(1,Math.min(8,it.sets.filter(s=>s.t!=='c').length)); }).join(), b:d&&d.items?d.items.map(it=>it.exId+'x'+(it.sets||[]).filter(s=>s.t!=='c').length).join():'(no se pudo abrir)'}); }catch(e){ return JSON.stringify({a:'x', b:'error '+e.message}); } })()`);
