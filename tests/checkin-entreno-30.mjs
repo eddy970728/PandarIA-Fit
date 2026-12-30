@@ -1,7 +1,7 @@
 // 30 dic 2026 (50 personas, P24): el check-in que se contesta al empezar un entreno sigue contando después de terminarlo, también si se marcó el ánimo.
 import { abrirApp } from './sim/app.mjs';
 let mal = 0; const ok = (c, t, x) => { console.log((c ? 'OK  ' : 'MAL ') + t + (c ? '' : ' · ' + JSON.stringify(x))); if (!c) mal++; };
-const a = await abrirApp({ t0: Date.parse('2026-12-30T15:00:00Z') }), W = a.w || a.win || a.window, ev = s => W.eval(s);
+const a = await abrirApp({ t0: Date.parse('2026-12-30T12:00:00Z') }), W = a.w || a.win || a.window, ev = s => W.eval(s);
 ev(`S.settings.onboarded=true; window.isPremium=()=>true; S.profile=Object.assign(S.profile||{},{name:'X',age:30,height:176,weight:80,sex:'h',injuries:[]});
  window.__caso=(ck,dia,terminado)=>{ EST_C={k:'',v:null}; S.checkinDia=dia?Object.assign({day:dayKey()},dia):null; S.sessions=[]; S.active=null; const ini=Date.now()-36e5; if (terminado) S.sessions=[{id:'s1',routineId:'r',routineName:'A',start:ini,end:Date.now()-6e4,intensity:5,checkin:ck,items:[],prs:[]}]; else S.active={routineId:'r',name:'A',start:ini,items:[],checkin:ck,rec:{}}; const E=estadoDia(); return {c:v3Checkin(),s:E&&E.score,t:E&&E.cambio}; };`);
 const c = (ck, d, t) => ev(`__caso(${JSON.stringify(ck)},${JSON.stringify(d)},${t})`), MAL = { sleep: 0, energy: 0, sore: 0, mood: 0 };

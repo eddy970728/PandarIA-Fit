@@ -7224,7 +7224,10 @@ function cuadCalcular(c){ const out={}, ahora=Date.now(), K=kb('fuerza.e1rm'), d
   // 12 · comidas que suele saltarse y ayunos que corta antes (no con TCA, menores ni IMC bajo)
   if (!cuadSeguro()){ const n=S.nutri&&typeof S.nutri==='object'?S.nutri:{}, Dd=n.diario&&typeof n.diario==='object'?n.diario:{};
     { const k='comidas', dias=Object.keys(Dd).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Array.isArray(Dd[d])&&Dd[d].length&&Date.parse(d+'T12:00:00')>desde(k)&&ahora-Date.parse(d+'T12:00:00')<56*DAY);
-      if (dias.length>=CUAD_MIN.comidas){ const fr=['desayuno','almuerzo','merienda','cena'].map(m=>({m,p:dias.filter(d=>Dd[d].some(x=>x&&x.m===m)).length/dias.length})).filter(x=>x.p>=0.1&&x.p<=0.6).sort((a,b)=>a.p-b.p);
+      if (dias.length>=CUAD_MIN.comidas){
+        // 30 dic: si no la apunta nunca, solo se cree que no la come cuando el resto del día ya cubre lo que gasta (si no, será que no la anota)
+        let come=false; try{ const c=calcNutrition(), md=dias.reduce((s,d)=>s+Dd[d].reduce((x,e)=>x+(+(e&&e.k)||0),0),0)/dias.length; come=!!c&&md>=.75*(c.adapt&&c.adapt.ok?c.adapt.tdee:c.tdee); }catch(e){}
+        const fr=['desayuno','almuerzo','merienda','cena'].map(m=>({m,p:dias.filter(d=>Dd[d].some(x=>x&&x.m===m)).length/dias.length})).filter(x=>x.p<=0.6&&(x.p>=0.1||come)).sort((a,b)=>a.p-b.p);
         if (fr.length) pon(k,'comidas',{m:fr[0].m,pct:Math.round((1-fr[0].p)*100)},dias.length,Date.parse(dias.sort().slice(-1)[0]+'T12:00:00')); } }
     { const k='ayuno', h=(n.fast&&Array.isArray(n.fast.history)?n.fast.history:[]).filter(x=>x&&+x.start>desde(k)&&+x.end>+x.start&&+x.goalH>0&&ahora-+x.start<56*DAY);
       if (h.length>=CUAD_MIN.ayuno){ const corta=h.filter(x=>(+x.end-+x.start)<+x.goalH*3600000*0.9).length/h.length; if (corta>=0.3) pon(k,'ayuno',{pct:Math.round(corta*100)},h.length,Math.max(...h.map(x=>+x.end))); } } }

@@ -1,7 +1,7 @@
 // 30 dic 2026 (Eddy: «tiene q ser una app q pueda con todos»): quien se equivoca al anotar, exagera, se rinde, está enfermo o está mal. La app no lo empeora y le ayuda.
 import { abrirApp } from './sim/app.mjs';
 let mal = 0, n = 0; const ok = (c, t, x) => { n++; if (!c) { mal++; console.log('MAL ' + t + ' · ' + JSON.stringify(x ?? '').slice(0, 500)); } };
-const a = await abrirApp({ t0: Date.parse('2026-12-30T15:00:00Z') }), ev = c => a.ev(c), J = c => JSON.parse(ev(`JSON.stringify(${c})`) ?? 'null');
+const a = await abrirApp({ t0: Date.parse('2026-12-30T12:00:00Z') }), ev = c => a.ev(c), J = c => JSON.parse(ev(`JSON.stringify(${c})`) ?? 'null');
 ev(`S.settings.onboarded=true; window.isPremium=()=>false; S.profile=Object.assign(S.profile||{},{name:'X',age:30,height:176,weight:80,sex:'h',injuries:[]});`);
 // 1 · lo que se escribe en la consulta
 const av = q => J(`(()=>{ const v=cqAviso(${JSON.stringify(q)}); return v?{t:(v.h.match(/<b[^>]*>([^<]*)/)||[])[1]||'',ids:v.ids||null,h:v.h}:null; })()`);
