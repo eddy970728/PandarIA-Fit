@@ -1,0 +1,50 @@
+name: Ensayo · emulador que no se caiga
+
+# 30 dic 2026: el emulador de GitHub se cierra solo (fallo gráfico) y las personas de Android pierden días. Prueba varias configuraciones con el día 1
+# de una persona. Usa la APK de las 50 personas. No firma ni publica. Se lanza cambiando tests/lanzar/emu.json en v2.0.
+on:
+  push:
+    branches: [v2.0]
+    paths: ['tests/lanzar/emu.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ensayo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: sin-vulkan, api: 34, emu: '-gpu swiftshader_indirect -feature -Vulkan' }
+          - { n: swangle, api: 34, emu: '-gpu swangle_indirect' }
+          - { n: guest, api: 34, emu: '-gpu guest' }
+          - { n: api33, api: 33, emu: '-gpu swiftshader_indirect' }
+    name: ${{ matrix.n }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
+        with: { node-version: 22 }
+      - name: APK
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh run download $(jq -r .run tests/lanzar/emu.json) -R "$GITHUB_REPOSITORY" -n quince-apk -D apk; ls -la apk
+      - name: Preparar
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get install -y -qq webp >/dev/null 2>&1 || true; npm install --no-save --ignore-scripts playwright@1.49.1; mkdir -p out/quince
+      - name: Emulador
+        env: { EMU: '${{ matrix.emu }}' }
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2 (fijada: nadie puede cambiarla por detrás)
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -memory 4096 -noaudio -no-boot-anim -camera-back none
+          script: bash tests/quince/vive.sh 5 1 2
+      - name: Caídas
+        if: always()
+        run: grep -h "#####\|salida\|hecho en\|Segmentation" out/quince-*.log || true; grep -c "#####" out/quince-*.log || true
