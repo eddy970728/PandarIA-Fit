@@ -1,0 +1,18 @@
+// 30 dic 2026 (50 personas, P15): suplementos y esfuerzo en la consulta cuando hay embarazo, riñón, corazón, presión alta, medicación o menos de 18 años.
+import { abrirApp } from './sim/app.mjs';
+let mal = 0; const ok = (c, t, x) => { console.log((c ? 'OK  ' : 'MAL ') + t + (c ? '' : ' · ' + JSON.stringify(x))); if (!c) mal++; };
+const a = await abrirApp({ t0: Date.parse('2026-12-30T15:00:00Z') }), W = a.w || a.win || a.window, ev = s => W.eval(s);
+ev(`S.settings.onboarded=true; window.isPremium=()=>true; window.__p=(o,salud)=>{ S.profile=Object.assign({name:'X',age:32,height:164,weight:70,sex:'m',injuries:[]},o); nd(); S.nutri=S.nutri||{}; S.nutri.salud={}; S.nutri.fast&&(S.nutri.fast.motivos=[]); if (salud) S.profile.salud=salud; S.measures=[{id:'m',date:Date.now(),peso:o.weight||70}]; }; window.__q=id=>{ const r=CQ.find(x=>x.id===id).f({}); return [r.corta,...(r.caso||[]),...(r.exp||[]),...(r.ej||[]),...(r.hacer||[])].join(' / '); };`);
+const SUP = ['cafeina', 'creatina', 'creatinaMemoria', 'otrosSuplementos'];
+for (const [n, o, s, rx] of [['embarazada', { embarazo: true }, null, /embarazo/], ['17 años', { age: 17 }, null, /menos de 18/], ['riñón', {}, { rinon: true }, /riñón/], ['corazón', {}, { corazon: true }, /corazón/], ['presión alta', {}, { presion: true }, /presión alta/], ['medicación', {}, { medicacion: true }, /medicación/]]) {
+  ev(`__p(${JSON.stringify(o)},${JSON.stringify(s)})`); const r = SUP.map(id => ev(`__q('${id}')`)); ok(r.every(t => rx.test(t) && /tu médico/.test(t)), `${n}: los 4 mandan al médico`, r.map(t => t.slice(0, 120))); ok(r.every(t => !/\d+[–-]\d+ (mg|g)|unos \d+ g/.test(t)), `${n}: sin dosis`, r); }
+ev(`__p({embarazo:true},null)`); let t = ev(`__q('cafeina')`); ok(/200 mg en total/.test(t) && !/400/.test(t), 'Embarazada: su límite, 200 mg en total', t); ok(/3 o más repeticiones en reserva/.test(ev(`__q('cercaFallo')`)), 'Embarazada: lejos del fallo', '');
+ev(`__p({weight:82,sex:'h'},null)`); t = ev(`__q('cafeina')`); ok(/Para ti: 200–400 mg/.test(t), 'Sin nada de eso: su rango, sin contradecir los 200 mg por toma', t); ok(/3–5 g al día/.test(ev(`__q('creatina')`)) && /entre 0 y 3/.test(ev(`__q('cercaFallo')`)), 'y lo demás, como siempre', '');
+for (const l of ['en', 'pt']) { ev(`S.settings.lang='${l}'; __p({embarazo:true},null)`); t = ev(`__q('cafeina')`); ok(l === 'en' ? /checking with your doctor/.test(t) : /falar antes com seu médico/.test(t), 'En ' + l, t); }
+// contenido del día
+ev(`S.settings.lang='es'`); const dia = () => ev(`(()=>MP_CONT.filter(x=>x.ty==='cur').map(x=>{ const y=mpCont(x.d); return [x.d,x.t[0],y.t[0],y.d]; }))()`), SE = /ayun|16:8|ramad/i, SU = /cafeína|creatina/i;
+ev(`__p({weight:82,sex:'h'},null)`); let c = dia(); ok(c.every(x => x[1] === x[2]), 'Contenido del día: sin nada delicado, las tarjetas de siempre', '');
+ev(`__p({embarazo:true},null)`); c = dia(); ok(c.every(x => !SE.test(x[2]) && !SU.test(x[2]) && x[0] === x[3]), 'Embarazada: ninguna tarjeta de ayuno, cafeína ni creatina', c.filter(x => SE.test(x[2]) || SU.test(x[2]))); ok(c.filter(x => x[1] !== x[2]).length >= 4, 'y se cambian solo las que tocan', c.filter(x => x[1] !== x[2]).map(x => x.slice(1, 3)));
+ev(`__p({},{tca:true})`); c = dia(); ok(c.every(x => !SE.test(x[2]) && !/calorías/i.test(x[2])), 'Trastorno alimentario: ni ayuno ni calorías', c.filter(x => SE.test(x[2]) || /calorías/i.test(x[2])));
+ev(`__p({},{rinon:true})`); c = dia(); ok(c.every(x => !SU.test(x[2])) && c.some(x => SE.test(x[2])), 'Riñón: solo se quitan los suplementos', '');
+console.log(mal ? `✗ ${mal} mal` : '✓ Todo correcto'); process.exit(mal ? 1 : 0);
