@@ -1142,6 +1142,7 @@ if (fs.existsSync(COPIA07)) {
     ['plan-sustitutos-30.mjs', '2.0 (30 dic): el plan de comidas dice qué se cambia por la alergia o la dieta'],
     ['consulta-salud-30.mjs', '2.0 (30 dic): suplementos, esfuerzo y contenido del día con embarazo, riñón, corazón, presión alta, medicación, TCA o menos de 18 años'],
     ['usuarios-dificiles-30.mjs', '2.0 (30 dic): quien se equivoca al anotar, exagera, está enfermo o está mal: la app no lo empeora y le ayuda'],
+    ['consulta-corrientes-30.mjs', '2.0 (30 dic): la consulta con gente corriente: proteína por comidas, quien no ayuna, quien entrena con su peso y planes propios'],
     ['letra-grande-30.mjs', '2.0 (30 dic): con letra grande, los menús, «Más» y el panda quedan en su sitio y dentro de la pantalla'],
     ['tanda9-29.mjs', '2.0 (29 dic): avisos de varios días, «Aprendiendo ahora», buscador, ayuno con diabetes y panda'],
     ['version-anterior-29.mjs', '2.0 (29 dic): la app recuerda qué versión tenía cada persona'],
