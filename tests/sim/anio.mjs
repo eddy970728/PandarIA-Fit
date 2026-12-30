@@ -40,7 +40,7 @@ const PERFILES = [
   { id: 'P16', d: 'Mujer · ganar músculo · todo menos ayuno · Premium · inglés', prem: true, en: 1, e: { meta: 'musculo', dias: 4, eq: 'gym' }, a: 1, c: { goal: 'ganar', r: 1, p: 1, g: 1 }, ck: 1, med: 1, sigue: 1, sexo: 'm', edad: 31, alto: 165, peso: 58, tdee: 2050 },
 ];
 // gemelos: la misma persona (misma vida, mismo cuerpo, mismas rutinas de partida) sin Premium ni guía de PandarIA
-for (const [id, base] of [['P17', 'P01'], ['P18', 'P16'], ['P19', 'P08'], ['P20', 'P15']]) {
+for (const [id, base] of [['P17', 'P01'], ['P18', 'P16'], ['P19', 'P08'], ['P20', 'P15'], ['P21', 'P06'], ['P22', 'P11'], ['P23', 'P13'], ['P24', 'P10'], ['P25', 'P14'], ['P26', 'P04']]) {
   const B = PERFILES.find(x => x.id === base);
   PERFILES.push(Object.assign({}, B, { id, base, gemelo: 1, sigue: 0, d: `Gemelo de ${base} sin Premium ni guía` }));
 }
@@ -73,7 +73,7 @@ for (const P of PERFILES) {
   a.ev(`S=DEF(); S.settings.onboarded=true; S.settings.cloudAsked=true; S.settings.ui='${P.mini ? 'mini' : 'completa'}'; S.settings.lang='${P.en ? 'en' : 'es'}'; S.settings.checkin=${!!P.ck};
     S.settings.equip=${P.e && P.e.eq === 'casa' ? '["pc","bar","ban","man"]' : 'EQUIP_GYM.slice()'};
     S.profile={name:'${P.id}',age:${P.edad},height:${P.alto},weight:${P.peso},sex:'${P.sexo}',fitness:'activo',injuries:[]};
-    S.measures.push({id:'m0',date:Date.now()-2*DAY,peso:${P.peso}}); window.isPremium=()=>window.__PREM; window.__PREM=${!!P.prem}; save(true); LAYERS.length=0; renderLayers(); MODALS.length=0; renderModals(); render();`);
+    S.measures.push({id:'m0',date:Date.now()-2*DAY,peso:${P.peso}}); window.isPremium=()=>window.__PREM; window.__PREM=${!!P.prem}; ${process.env.SINAPR ? 'cuadS().pausa=true;' : ''} save(true); LAYERS.length=0; renderLayers(); MODALS.length=0; renderModals(); render();`);
 
   // ---- entreno: plan con PandarIA (Premium) o tres rutinas de Explorar (gratis) ----
   if (P.e) {
@@ -288,6 +288,8 @@ for (const P of PERFILES) {
         if (x.rid) {
           a.tocar(suave ? 'startSoft' : 'startWorkout', x.rid); a.avanzar(300);
           const emp = qa('#modals .btn.pri[data-a="cbm"]').find(b => /^(Empezar|Start)/.test(b.textContent.trim())); if (emp) { emp.click(); a.avanzar(300); }
+          // 29 dic: si llega cansado, PandarIA pregunta; quien sigue al panda aligera y quien no, sigue normal
+          if (!a.ev('!!S.active')) { const c = qa('#modals button').find(b => (P.sigue ? /^(Aligerar hoy|Ease off today)/ : /^(Seguir normal|Carry on as normal)/).test(b.textContent.trim())); if (c) { c.click(); a.avanzar(400); L.cansado = (L.cansado || 0) + 1; } }
           if (!a.ev('!!S.active')) L.datos.push(`día ${dia}: el entreno no empezó`);
           else {
             const items = JSON.parse(a.ev(`JSON.stringify(S.active.items.map(it=>({u:it.uid,ex:it.exId,mode:getEx(it.exId).mode,lastre:!!getEx(it.exId).lastre,sets:it.sets.map((s,i)=>({i,t:s.t,sk:s.sk,sr:s.sr,st:s.st,tk:s.tk,tr:s.tr,tt:s.tt,why:s.why||''}))})))`));
@@ -395,6 +397,7 @@ for (const P of PERFILES) {
 
   if (process.env.SNAP) { a.purgar(); global.gc(); const v8 = await import('node:v8'); console.log('snapshot', v8.writeHeapSnapshot(process.env.SNAP)); }
   // ---- reapertura: la app se cierra y se vuelve a abrir con el año de datos ----
+  const cuaderno = JSON.parse(a.ev(`JSON.stringify({pausa:cuadS().pausa,L:cuadLista().map(x=>{ const {t,ult,g,...o}=x; return o; }),uso:(CUADU.h=null,cuadUso())})`));
   const guardado = {}; for (let i = 0; i < a.w.localStorage.length; i++) { const k = a.w.localStorage.key(i); guardado[k] = a.w.localStorage.getItem(k); }
   const finalApp = JSON.parse(a.ev(`JSON.stringify({ses:S.sessions.length, ayunos:nut().fast.history.length, aguaDias:Object.keys(nut().water||{}).length, diarioDias:Object.keys((S.nutri&&S.nutri.diario)||{}).length, medidas:S.measures.length, alim:nd().alim.length, recetas:nd().recetas.length})`));
   a.cerrar();
@@ -409,11 +412,11 @@ for (const P of PERFILES) {
 
   const fuerza = Object.fromEntries(Object.keys(M).map(pt => [pt, { pct: Math.round((M[pt] - 1) * 1000) / 10, ejercicios: Object.keys(PAT).filter(e => PAT[e] === pt) }]));
   const efectivas = L.series.filter(x => x.rir <= 3).length;
-  const out = { id: P.id, d: P.d, perfil: P, fuerza, peso: { ini: P.peso, fin: Math.round(peso * 10) / 10 }, final: finalApp, reabrirMs: msRe, comidas: comidasHechas,
+  const out = { cuaderno, id: P.id, d: P.d, perfil: P, fuerza, peso: { ini: P.peso, fin: Math.round(peso * 10) / 10 }, final: finalApp, reabrirMs: msRe, comidas: comidasHechas,
     errores: [...L.errores], raros: [...L.raros], datos: L.datos, avisos: L.avisos, ia: L.ia, meses: L.meses, fuzz: L.fuzz, propuestas: [...L.propuestas].sort((x, y) => y[1] - x[1]),
     aplicadas: L.aplicadas, efectivas, porque: [...L.porque].sort((x, y) => y[1] - x[1]).slice(0, 25), series: L.series, suaves: L.suaves, ui: { ok: L.ui.ok, fallo: [...L.ui.fallo] }, lento: L.lento, dias: L.dias, seg: Math.round((Date.now() - tP) / 1000) };
   salida.push(out);
-  fs.writeFileSync(new URL(`./resultado-anio-${P.id}${process.env.NOFUZZ ? '-limpio' : ''}.json`, import.meta.url), JSON.stringify(out, null, 1));
+  fs.writeFileSync(new URL(`./resultado-anio-${process.env.ETI||""}${P.id}${process.env.NOFUZZ ? '-limpio' : ''}.json`, import.meta.url), JSON.stringify(out, null, 1));
   const fz = Object.values(fuerza); const fm = fz.length ? (fz.reduce((s, x) => s + x.pct, 0) / fz.length).toFixed(1) : '—';
   console.log(`${P.id} ${P.d}: ${L.errores.size} errores · ${L.raros.size} textos raros · ${L.datos.length} datos · ${L.ui.fallo.size} fallos de botones · ${finalApp.ses} entrenos · fuerza ${fm} % · peso ${P.peso}→${out.peso.fin} · ${out.seg} s`);
 }

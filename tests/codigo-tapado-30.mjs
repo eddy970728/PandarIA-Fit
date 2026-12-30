@@ -1,0 +1,7 @@
+// 30 dic 2026: un comentario «//» en medio de una línea larga tapa el código que sigue y nada falla a la vista (pasó con los consejos del panda, 22 dic, y con la despensa, 30 dic).
+import fs from 'node:fs'; let mal = 0, n = 0; const W = new URL('../www/', import.meta.url);
+const COD = /(?:^|[\s.):?!])((?:if ?\(|const [\w${[]|let [\w${[]|return[ ;]|for ?\(|try ?\{|[A-Za-z_$][\w$]*\.[\w$.]+(?:\[[^\]]*\])? ?[+-]?= ?[^=> ]|[A-Za-z_$][\w$]*\([^)]*\);)[\s\S]*)$/;
+for (const f of ['index.html', ...fs.readdirSync(W).filter(x => /\.m?js$/.test(x))]) fs.readFileSync(new URL(f, W), 'utf8').split('\n').forEach((l, i) => { if (l.length > 200000) return; n++; const k = l.search(/[;{},)] *\/\/ /); if (k < 0 || /^\s*(\/\/|\*)/.test(l)) return; const c = l.slice(l.indexOf('// ', k) + 3), m = c.match(COD); if (m && /;/.test(m[1]) && !/^[^;]*;?\s*$/.test(m[1].replace(/`[^`]*`/g, ''))) { mal++; console.log(`MAL ${f}:${i + 1} · …${c.slice(0, 70)} ⟶ ${m[1].slice(0, 160)}`); } });
+// la prueba reconoce los dos casos que pasaron
+for (const x of ["a();   // Batería 5: el cuaderno mira si le funcionó const P=PANDA(); P.no[k]=Date.now(); if (!x){ save(); return; }", "let b=1;   // 30 dic: no se propone si hay otra cosa if (d) b+=2; b=3;"]) { const c = x.slice(x.indexOf('// ') + 3); if (!COD.test(c)) { mal++; console.log('MAL no reconoce: ' + x); } }
+console.log(mal ? `✗ ${mal}` : `✓ Todo correcto · ningún comentario tapa código · ${n} líneas`); process.exit(mal ? 1 : 0);

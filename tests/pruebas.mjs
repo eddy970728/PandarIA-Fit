@@ -1143,6 +1143,8 @@ if (fs.existsSync(COPIA07)) {
     ['consulta-salud-30.mjs', '2.0 (30 dic): suplementos, esfuerzo y contenido del día con embarazo, riñón, corazón, presión alta, medicación, TCA o menos de 18 años'],
     ['usuarios-dificiles-30.mjs', '2.0 (30 dic): quien se equivoca al anotar, exagera, está enfermo o está mal: la app no lo empeora y le ayuda'],
     ['consulta-corrientes-30.mjs', '2.0 (30 dic): la consulta con gente corriente: proteína por comidas, quien no ayuna, quien entrena con su peso y planes propios'],
+    ['aprende-30.mjs', '2.0 (30 dic): lo aprendido decide (proporción, comidas que se salta, ayunos, consejos) y las 146 reglas se usan'],
+    ['codigo-tapado-30.mjs', '2.0 (30 dic): ningún comentario tapa el código que sigue en la misma línea'],
     ['letra-grande-30.mjs', '2.0 (30 dic): con letra grande, los menús, «Más» y el panda quedan en su sitio y dentro de la pantalla'],
     ['tanda9-29.mjs', '2.0 (29 dic): avisos de varios días, «Aprendiendo ahora», buscador, ayuno con diabetes y panda'],
     ['version-anterior-29.mjs', '2.0 (29 dic): la app recuerda qué versión tenía cada persona'],
