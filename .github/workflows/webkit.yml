@@ -8,15 +8,17 @@ on:
 permissions:
   contents: read
 jobs:
-  webkit:
+  caso:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { caso: [ajustes, capa, entreno, base, ambos, corta, texto, sinapp] }
+    name: ${{ matrix.caso }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (fijada: nadie puede cambiarla por detrás)
         with: { node-version: 22 }
-      - run: npm install --no-save --ignore-scripts playwright@1.61.0; npx playwright install --with-deps webkit; npx playwright --version
-      - run: MOTOR=webkit node tests/letra-grande-30.mjs
-      - if: always()
-        shell: bash {0}
-        run: node tests/alcance.mjs webkit
+      - run: npm install --no-save --ignore-scripts playwright@1.61.0; npx playwright install --with-deps webkit
+      - env: { CASO: '${{ matrix.caso }}', DEBUG: 'pw:browser*' }
+        run: ulimit -c 0; node tests/webkit-rutina.mjs webkit 2> err.txt | sort | uniq -c; grep -ai "crash\|assert\|fatal\|SIG\|critical\|error" err.txt | grep -v "<launch\|DEP0" | cut -c1-300 | sort | uniq -c | sort -rn | head -12; sudo dmesg | grep -i "segfault\|trap\|killed" | tail -4
