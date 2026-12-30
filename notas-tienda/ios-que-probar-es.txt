@@ -1,10 +1,14 @@
 Qué probar en esta versión 2.0:
 
+Fotos
+• Abre las recetas Congrí, Asado de tira o Lechón asado, o el alimento Huevo: sale su foto. Sin internet se ve la que ya abriste.
+
 Texto grande
 • Con texto «Muy grande», arrastra el panda y abre los menús: nada se sale de la pantalla.
 • Gira el teléfono en un descanso: los botones se ven siempre.
 
 Entreno
+• Marca dolor rojo en un ejercicio y toca cambiarlo: pregunta qué te duele y no propone nada que cargue esa zona.
 • El estado del día no da un número hasta que contestes el check-in.
 • Si no puedes con un peso, escribe 0 repeticiones: ofrece bajarlo.
 • Con una lesión marcada, el plan evita también las variantes de ese ejercicio.

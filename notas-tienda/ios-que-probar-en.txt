@@ -1,10 +1,14 @@
 What to test in this 2.0 version:
 
+Photos
+• Open the recipes Congrí, Asado de tira or Lechón asado, or the food Egg: the photo appears. Offline you see the ones you already opened.
+
 Large text
 • With “Very large” text, drag the panda and open the menus: nothing leaves the screen.
 • Rotate the phone during a rest: the buttons are always visible.
 
 Workout
+• Mark red pain in an exercise and tap to swap it: it asks what hurts and suggests nothing that loads that area.
 • The state of the day gives no number until you answer the check-in.
 • If you cannot lift a weight, enter 0 reps: it offers to lower it.
 • With an injury marked, the plan also avoids variants of that exercise.
