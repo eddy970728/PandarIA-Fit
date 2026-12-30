@@ -6,6 +6,7 @@ Large text
 
 Workout
 • The state of the day gives no number until you answer the check-in.
+• If you cannot lift a weight, enter 0 reps: it offers to lower it.
 • With an injury marked, the plan also avoids variants of that exercise.
 
 Nutrition
@@ -13,6 +14,7 @@ Nutrition
 
 Ask PandarIA
 • Ask about supplements: with pregnancy, medication or an illness marked, it gives no doses.
+• Type “I see no results” or “fever” and check the answer.
 
 GPS
 • An outing of 20 minutes or more.

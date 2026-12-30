@@ -6,6 +6,7 @@ Texto grande
 
 Treino
 • O estado do dia não mostra número até você responder ao check-in.
+• Se não conseguir com um peso, escreva 0 repetições: ele oferece baixar.
 • Com uma lesão marcada, o plano evita também as variantes desse exercício.
 
 Nutrição
@@ -13,6 +14,7 @@ Nutrição
 
 Consulta
 • Pergunte sobre suplementos: com gravidez, medicação ou uma doença marcada, ele não dá doses.
+• Escreva “não vejo resultados” ou “febre” e veja a resposta.
 
 GPS
 • Uma saída de 20 minutos ou mais.
