@@ -1,0 +1,29 @@
+[
+ {
+  "k": "GUION: no encuentro el botón|wOther en agua › ventana «Eres un usuario importante: eres fundador»",
+  "dia": 4,
+  "que": "GUION: no encuentro el botón",
+  "det": "wOther en agua › ventana «Eres un usuario importante: eres fundador»",
+  "veces": 1,
+  "foto": "0647-toco-deshacer",
+  "donde": "agua › ventana «Eres un usuario importante: eres fundador»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← leche",
+  "dia": 4,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← leche",
+  "veces": 1,
+  "foto": "0647-toco-deshacer",
+  "donde": "agua › ventana «Eres un usuario importante: eres fundador»"
+ },
+ {
+  "k": "no encuentra la bebida|leche",
+  "dia": 4,
+  "que": "no encuentra la bebida",
+  "det": "leche",
+  "veces": 1,
+  "foto": "0647-toco-deshacer",
+  "donde": "agua › ventana «Eres un usuario importante: eres fundador»"
+ }
+]
