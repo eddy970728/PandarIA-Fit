@@ -1,0 +1,182 @@
+[
+ {
+  "k": "botón tapado|«Cuerpo» por BUTTON",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Cuerpo» por BUTTON",
+  "veces": 1,
+  "foto": "0615-avisos-del-telefono",
+  "donde": "rutinas"
+ },
+ {
+  "k": "botón tapado|«Guardar» por LABEL",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Guardar» por LABEL",
+  "veces": 1,
+  "foto": "0618-peso-81-5-kg",
+  "donde": "historial › measure"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por xs mut",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por xs mut",
+  "veces": 6,
+  "foto": "0622-toco-vaso-250-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Deshacer» por wc",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Deshacer» por wc",
+  "veces": 1,
+  "foto": "0623-toco-botella-500-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Otra bebida» por xs mut",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Otra bebida» por xs mut",
+  "veces": 1,
+  "foto": "0624-toco-deshacer",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Añadir» por chip ",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Añadir» por chip ",
+  "veces": 12,
+  "foto": "0626-otra-bebida-batido",
+  "donde": "agua › alimBuscar › ventana «Batido espeso de vainilla»"
+ },
+ {
+  "k": "botón tapado|«Terminar ayuno» por fetapa",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Terminar ayuno» por fetapa",
+  "veces": 1,
+  "foto": "0630-ayuno-antes-de-terminar",
+  "donde": "ayuno"
+ },
+ {
+  "k": "botón tapado|«Añadir a Desayuno» por xs mut",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Añadir a Desayuno» por xs mut",
+  "veces": 3,
+  "foto": "0634-una-ventana-me-interrumpe",
+  "donde": "nutricion › ventana «¿Cómo te sentiste?»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por xs mut",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Gramos» por xs mut",
+  "veces": 5,
+  "foto": "0635-desayuno-yogur-griego-natural-1-pote-165-kcal-200-g",
+  "donde": "nutricion › alimBuscar › ventana «Yogur griego natural»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por chip on",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Gramos» por chip on",
+  "veces": 1,
+  "foto": "0636-desayuno-frutilla-1-unidad-grande-6-kcal-150-g",
+  "donde": "nutricion › alimBuscar › ventana «Frutilla»"
+ },
+ {
+  "k": "botón tapado|«Añadir a Almuerzo» por mt",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Añadir a Almuerzo» por mt",
+  "veces": 3,
+  "foto": "0638-desayuno-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "error en la consola|{message: Request review failed}",
+  "dia": 8,
+  "que": "error en la consola",
+  "det": "{message: Request review failed}",
+  "veces": 1,
+  "foto": "0641-almuerzo-huevo-1-unidad-72-kcal-60-g",
+  "donde": "nutricion › alimBuscar › ventana «Huevo»"
+ },
+ {
+  "k": "error en la consola|{message: Request review task Failed}",
+  "dia": 8,
+  "que": "error en la consola",
+  "det": "{message: Request review task Failed}",
+  "veces": 1,
+  "foto": "0641-almuerzo-huevo-1-unidad-72-kcal-60-g",
+  "donde": "nutricion › alimBuscar › ventana «Huevo»"
+ },
+ {
+  "k": "botón tapado|«Corvina al horno con morrones Italia · Uruguay · 51 min · 429 kcal por ración» por xs mut",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Corvina al horno con morrones Italia · Uruguay · 51 min · 429 kcal por ración» por xs mut",
+  "veces": 1,
+  "foto": "0642-almuerzo-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Modo cocina» por sm",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Modo cocina» por sm",
+  "veces": 1,
+  "foto": "0644-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Milanesa napolitana Uruguay · Argentina · 31 min · 427 kcal por ración» por xs mut",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Milanesa napolitana Uruguay · Argentina · 31 min · 427 kcal por ración» por xs mut",
+  "veces": 1,
+  "foto": "0645-toco-modo-cocina",
+  "donde": "nutricion › rdReceta › rdCocina"
+ },
+ {
+  "k": "botón tapado|«Bife a la plancha con ensalada Uruguay · Argentina · 40 min · 471 kcal por ració» por xs mut",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Bife a la plancha con ensalada Uruguay · Argentina · 40 min · 471 kcal por ració» por xs mut",
+  "veces": 1,
+  "foto": "0647-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Añadir a Merienda» por mt",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Añadir a Merienda» por mt",
+  "veces": 2,
+  "foto": "0649-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Añadir a Cena» por mt",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Añadir a Cena» por mt",
+  "veces": 3,
+  "foto": "0676-pregunto-pesocambio",
+  "donde": "nutricion › consulta › consultaQ"
+ },
+ {
+  "k": "botón tapado|«Empezar ayuno ahora» por DIV",
+  "dia": 8,
+  "que": "botón tapado",
+  "det": "«Empezar ayuno ahora» por DIV",
+  "veces": 1,
+  "foto": "0684-toco-mascotas",
+  "donde": "agua › ventana «Mascotas»"
+ }
+]

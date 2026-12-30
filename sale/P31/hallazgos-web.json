@@ -1,0 +1,20 @@
+[
+ {
+  "k": "GUION: no encuentro el botón|nsub en nutricion",
+  "dia": 1,
+  "que": "GUION: no encuentro el botón",
+  "det": "nsub en nutricion",
+  "veces": 105,
+  "foto": "0091-recorrido-nutricion-despensa-frutas",
+  "donde": "nutricion"
+ },
+ {
+  "k": "no salen recetas|",
+  "dia": 8,
+  "que": "no salen recetas",
+  "det": "",
+  "veces": 1,
+  "foto": "2024-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ }
+]

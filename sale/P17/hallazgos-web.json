@@ -1,0 +1,128 @@
+[
+ {
+  "k": "GUION: no encuentro el botón|nsub en nutricion",
+  "dia": 2,
+  "que": "GUION: no encuentro el botón",
+  "det": "nsub en nutricion",
+  "veces": 98,
+  "foto": "0323-recorrido-nutricion-despensa-frutas",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1353,\"p\":80},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "dia": 2,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1353,\"p\":80},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "veces": 1,
+  "foto": "0507-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1231,\"p\":86},\"app\":{\"k\":null,\"p\":null},\"n\":13}",
+  "dia": 3,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1231,\"p\":86},\"app\":{\"k\":null,\"p\":null},\"n\":13}",
+  "veces": 2,
+  "foto": "0731-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1071,\"p\":75},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "dia": 4,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1071,\"p\":75},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "veces": 1,
+  "foto": "0993-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1385,\"p\":86},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "dia": 5,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1385,\"p\":86},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "veces": 1,
+  "foto": "1221-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":2767,\"p\":173},\"app\":{\"k\":null,\"p\":null},\"n\":27}",
+  "dia": 6,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":2767,\"p\":173},\"app\":{\"k\":null,\"p\":null},\"n\":27}",
+  "veces": 1,
+  "foto": "1453-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1124,\"p\":74},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "dia": 7,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1124,\"p\":74},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "veces": 1,
+  "foto": "1726-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1385,\"p\":78},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "dia": 8,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1385,\"p\":78},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "veces": 1,
+  "foto": "1991-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1399,\"p\":91},\"app\":{\"k\":null,\"p\":null},\"n\":13}",
+  "dia": 9,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1399,\"p\":91},\"app\":{\"k\":null,\"p\":null},\"n\":13}",
+  "veces": 1,
+  "foto": "2264-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1066,\"p\":75},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "dia": 10,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1066,\"p\":75},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "veces": 1,
+  "foto": "2495-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1238,\"p\":79},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "dia": 11,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1238,\"p\":79},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "veces": 1,
+  "foto": "2754-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1343,\"p\":86},\"app\":{\"k\":null,\"p\":null},\"n\":13}",
+  "dia": 12,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1343,\"p\":86},\"app\":{\"k\":null,\"p\":null},\"n\":13}",
+  "veces": 1,
+  "foto": "2994-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1376,\"p\":86},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "dia": 13,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1376,\"p\":86},\"app\":{\"k\":null,\"p\":null},\"n\":12}",
+  "veces": 1,
+  "foto": "3229-cena-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "las calorías no cuadran|{\"mia\":{\"k\":1238,\"p\":78},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "dia": 14,
+  "que": "las calorías no cuadran",
+  "det": "{\"mia\":{\"k\":1238,\"p\":78},\"app\":{\"k\":null,\"p\":null},\"n\":14}",
+  "veces": 1,
+  "foto": "3487-cena-anotado",
+  "donde": "nutricion"
+ }
+]

@@ -1,0 +1,119 @@
+[
+ {
+  "k": "botón tapado|«Botella 500 ml» por xs mut",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por xs mut",
+  "veces": 6,
+  "foto": "1196-toco-vaso-250-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Deshacer» por wc",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Deshacer» por wc",
+  "veces": 1,
+  "foto": "1197-toco-botella-500-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Otra bebida» por xs mut",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Otra bebida» por xs mut",
+  "veces": 1,
+  "foto": "1198-toco-deshacer",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Añadir» por chip ",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Añadir» por chip ",
+  "veces": 13,
+  "foto": "1200-otra-bebida-te",
+  "donde": "agua › alimBuscar › ventana «Té»"
+ },
+ {
+  "k": "botón tapado|«Terminar ayuno» por fetapa",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Terminar ayuno» por fetapa",
+  "veces": 1,
+  "foto": "1206-ayuno-antes-de-terminar",
+  "donde": "ayuno"
+ },
+ {
+  "k": "botón tapado|«Añadir a Desayuno» por xs mut",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Añadir a Desayuno» por xs mut",
+  "veces": 3,
+  "foto": "1210-una-ventana-me-interrumpe",
+  "donde": "nutricion › ventana «¿Cómo te sentiste?»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por xs mut",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Gramos» por xs mut",
+  "veces": 7,
+  "foto": "1210-una-ventana-me-interrumpe",
+  "donde": "nutricion › ventana «¿Cómo te sentiste?»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por chip on",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Gramos» por chip on",
+  "veces": 1,
+  "foto": "1212-desayuno-pan-integral-1-rebanada-81-kcal-70-g",
+  "donde": "nutricion › alimBuscar › ventana «Pan integral»"
+ },
+ {
+  "k": "botón tapado|«Añadir a Almuerzo» por mt",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Añadir a Almuerzo» por mt",
+  "veces": 3,
+  "foto": "1214-desayuno-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Gramos» por H3",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Gramos» por H3",
+  "veces": 1,
+  "foto": "1215-almuerzo-carne-picada-100-g-176-kcal-170-g",
+  "donde": "nutricion › alimBuscar › ventana «Carne picada magra»"
+ },
+ {
+  "k": "botón tapado|«Añadir a Merienda» por mt",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Añadir a Merienda» por mt",
+  "veces": 2,
+  "foto": "1218-almuerzo-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Añadir a Cena» por mt",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Añadir a Cena» por mt",
+  "veces": 4,
+  "foto": "1236-pregunto-embarazoentrenar",
+  "donde": "nutricion › consulta › consultaQ"
+ },
+ {
+  "k": "botón tapado|«Empezar ayuno ahora» por DIV",
+  "dia": 13,
+  "que": "botón tapado",
+  "det": "«Empezar ayuno ahora» por DIV",
+  "veces": 1,
+  "foto": "1245-toco-mascotas",
+  "donde": "agua › ventana «Mascotas»"
+ }
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "k": "botón tapado|«Botella 500 ml» por xs mut",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por xs mut",
+  "veces": 6,
+  "foto": "0423-toco-vaso-250-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Deshacer» por wc",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Deshacer» por wc",
+  "veces": 1,
+  "foto": "0424-toco-botella-500-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Otra bebida» por xs mut",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Otra bebida» por xs mut",
+  "veces": 1,
+  "foto": "0425-toco-deshacer",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Añadir» por chip ",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Añadir» por chip ",
+  "veces": 12,
+  "foto": "0427-otra-bebida-jugo-de-tomate",
+  "donde": "agua › alimBuscar › ventana «Jugo de tomate»"
+ },
+ {
+  "k": "botón tapado|«Terminar ayuno» por fetapa",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Terminar ayuno» por fetapa",
+  "veces": 1,
+  "foto": "0430-ayuno-antes-de-terminar",
+  "donde": "ayuno"
+ },
+ {
+  "k": "botón tapado|«Añadir a Desayuno» por xs mut",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Añadir a Desayuno» por xs mut",
+  "veces": 3,
+  "foto": "0434-una-ventana-me-interrumpe",
+  "donde": "nutricion › ventana «¿Cómo te sentiste?»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por xs mut",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Gramos» por xs mut",
+  "veces": 5,
+  "foto": "0435-desayuno-yogur-griego-natural-1-pote-165-kcal-200-g",
+  "donde": "nutricion › alimBuscar › ventana «Yogur griego natural»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por chip on",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Gramos» por chip on",
+  "veces": 1,
+  "foto": "0436-desayuno-frutilla-1-unidad-grande-6-kcal-150-g",
+  "donde": "nutricion › alimBuscar › ventana «Frutilla»"
+ },
+ {
+  "k": "botón tapado|«Añadir a Almuerzo» por mt",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Añadir a Almuerzo» por mt",
+  "veces": 3,
+  "foto": "0438-desayuno-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Lo más usado en tu país» por xs mut",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Lo más usado en tu país» por xs mut",
+  "veces": 1,
+  "foto": "0443-toco-despensa",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Añadir a Merienda» por mt",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Añadir a Merienda» por mt",
+  "veces": 2,
+  "foto": "0447-marco-lo-que-tengo",
+  "donde": "nutricion › dsLista"
+ },
+ {
+  "k": "botón tapado|«Añadir a Cena» por mt",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Añadir a Cena» por mt",
+  "veces": 3,
+  "foto": "0466-pregunto-estado",
+  "donde": "nutricion › consulta › consultaQ"
+ },
+ {
+  "k": "botón tapado|«16:8 El más popular.» por b",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«16:8 El más popular.» por b",
+  "veces": 1,
+  "foto": "0476-toco-plan-12-12-ideal-para-empezar-cambiar",
+  "donde": "ayuno › ventana «Plan de ayuno»"
+ },
+ {
+  "k": "botón tapado|«Empezar ayuno ahora» por DIV",
+  "dia": 5,
+  "que": "botón tapado",
+  "det": "«Empezar ayuno ahora» por DIV",
+  "veces": 1,
+  "foto": "0477-toco-16-8-el-mas-popular",
+  "donde": "ayuno"
+ }
+]

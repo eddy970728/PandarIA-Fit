@@ -1,0 +1,299 @@
+[
+ {
+  "k": "botón tapado|«Terminar ayuno» por fetapa",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Terminar ayuno» por fetapa",
+  "veces": 1,
+  "foto": "0498-ayuno-antes-de-terminar",
+  "donde": "ayuno"
+ },
+ {
+  "k": "botón tapado|«Añadir a Desayuno» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Añadir a Desayuno» por xs mut",
+  "veces": 3,
+  "foto": "0501-confirmo-que-termino",
+  "donde": "ayuno › ventana «¿Terminar el ayuno?»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Gramos» por xs mut",
+  "veces": 7,
+  "foto": "0501-confirmo-que-termino",
+  "donde": "ayuno › ventana «¿Terminar el ayuno?»"
+ },
+ {
+  "k": "botón tapado|«Añadir» por chip ",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Añadir» por chip ",
+  "veces": 13,
+  "foto": "0502-desayuno-huevo-1-unidad-72-kcal-120-g",
+  "donde": "nutricion › alimBuscar › ventana «Huevo»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por chip on",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Gramos» por chip on",
+  "veces": 1,
+  "foto": "0503-desayuno-pan-integral-1-rebanada-81-kcal-70-g",
+  "donde": "nutricion › alimBuscar › ventana «Pan integral»"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por xs mut",
+  "veces": 7,
+  "foto": "0506-toco-vaso-250-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Deshacer» por wc",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Deshacer» por wc",
+  "veces": 1,
+  "foto": "0507-toco-botella-500-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Otra bebida» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Otra bebida» por xs mut",
+  "veces": 1,
+  "foto": "0508-toco-deshacer",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Añadir a Almuerzo» por mt",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Añadir a Almuerzo» por mt",
+  "veces": 3,
+  "foto": "0512-mi-pandaria-al-final-del-dia",
+  "donde": "mipandaria"
+ },
+ {
+  "k": "botón tapado|«Gramos» por H3",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Gramos» por H3",
+  "veces": 1,
+  "foto": "0514-almuerzo-carne-picada-100-g-176-kcal-170-g",
+  "donde": "nutricion › alimBuscar › ventana «Carne picada magra»"
+ },
+ {
+  "k": "botón tapado|«Abadejo al pil pil con espinacas gratinadas Uruguay · 33 min · 450 kcal por raci» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Abadejo al pil pil con espinacas gratinadas Uruguay · 33 min · 450 kcal por raci» por xs mut",
+  "veces": 1,
+  "foto": "0517-almuerzo-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Modo cocina» por sm",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Modo cocina» por sm",
+  "veces": 1,
+  "foto": "0519-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Costillitas de cerdo con manzana verde Uruguay · 1 h 14 min · 508 kcal por ració» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Costillitas de cerdo con manzana verde Uruguay · 1 h 14 min · 508 kcal por ració» por xs mut",
+  "veces": 1,
+  "foto": "0520-toco-modo-cocina",
+  "donde": "nutricion › rdReceta › rdCocina"
+ },
+ {
+  "k": "botón tapado|«Pamplona de ternero Uruguay · 7 h 30 min · 507 kcal por ración» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Pamplona de ternero Uruguay · 7 h 30 min · 507 kcal por ración» por xs mut",
+  "veces": 1,
+  "foto": "0522-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Tomates rellenos de carne Italia · Uruguay · 1 h 4 min · 449 kcal por ración» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Tomates rellenos de carne Italia · Uruguay · 1 h 4 min · 449 kcal por ración» por xs mut",
+  "veces": 1,
+  "foto": "0524-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Vacío a la parrilla Uruguay · Argentina · 1 h 33 min · 521 kcal por ración» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Vacío a la parrilla Uruguay · Argentina · 1 h 33 min · 521 kcal por ración» por xs mut",
+  "veces": 1,
+  "foto": "0526-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Pollo al disco Uruguay · Argentina · 1 h 15 min · 437 kcal por ración» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Pollo al disco Uruguay · Argentina · 1 h 15 min · 437 kcal por ración» por xs mut",
+  "veces": 1,
+  "foto": "0528-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Estofado de carne con papas Uruguay · Argentina · 1 h 51 min · 436 kcal por raci» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Estofado de carne con papas Uruguay · Argentina · 1 h 51 min · 436 kcal por raci» por xs mut",
+  "veces": 1,
+  "foto": "0530-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Bastones crocantes de pescado con semillas Uruguay · 59 min · 523 kcal por ració» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Bastones crocantes de pescado con semillas Uruguay · 59 min · 523 kcal por ració» por xs mut",
+  "veces": 1,
+  "foto": "0532-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Corvina al horno con morrones Italia · Uruguay · 51 min · 429 kcal por ración» por xs mut",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Corvina al horno con morrones Italia · Uruguay · 51 min · 429 kcal por ración» por xs mut",
+  "veces": 1,
+  "foto": "0534-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Milanesa napolitana Uruguay · Argentina · 31 min · 427 kcal por ración» por rdcard",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Milanesa napolitana Uruguay · Argentina · 31 min · 427 kcal por ración» por rdcard",
+  "veces": 1,
+  "foto": "0536-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Pierna A ~49 min · Nunca» por b ell",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Pierna A ~49 min · Nunca» por b ell",
+  "veces": 1,
+  "foto": "0538-ficha-de-receta",
+  "donde": "nutricion › rdReceta"
+ },
+ {
+  "k": "botón tapado|«Alta» por BUTTON",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Alta» por BUTTON",
+  "veces": 1,
+  "foto": "0541-toco-empezar",
+  "donde": "rutinas › ventana «¿Cómo llegas hoy?»"
+ },
+ {
+  "k": "botón tapado|«Algunas» por BUTTON",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Algunas» por BUTTON",
+  "veces": 1,
+  "foto": "0541-toco-empezar",
+  "donde": "rutinas › ventana «¿Cómo llegas hoy?»"
+ },
+ {
+  "k": "botón tapado|«Bien» por on",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Bien» por on",
+  "veces": 1,
+  "foto": "0541-toco-empezar",
+  "donde": "rutinas › ventana «¿Cómo llegas hoy?»"
+ },
+ {
+  "k": "botón tapado|«Marcar serie hecha» por rirrow",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Marcar serie hecha» por rirrow",
+  "veces": 5,
+  "foto": "0551-sentadilla-con-barra-2-series-42-5-kg-15",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«4+» por DIV",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«4+» por DIV",
+  "veces": 2,
+  "foto": "0552-peso-muerto-rumano-2-series-52-5-kg-15",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«4+» por xs",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«4+» por xs",
+  "veces": 2,
+  "foto": "0552-peso-muerto-rumano-2-series-52-5-kg-15",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«TERMINAR» por clock tick-clock",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«TERMINAR» por clock tick-clock",
+  "veces": 1,
+  "foto": "0557-todas-las-series-hechas",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«Actualizar rutina Guarda en la rutina los pesos, series y ejercicios que cambias» por card int-wrap",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Actualizar rutina Guarda en la rutina los pesos, series y ejercicios que cambias» por card int-wrap",
+  "veces": 1,
+  "foto": "0560-pongo-el-esfuerzo-en-2-de-10",
+  "donde": "rutinas › workout › ventana «Terminar rutina»"
+ },
+ {
+  "k": "botón tapado|«Añadir a Merienda» por mt",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Añadir a Merienda» por mt",
+  "veces": 2,
+  "foto": "0562-resumen-de-pierna-a",
+  "donde": "rutinas › summary"
+ },
+ {
+  "k": "botón tapado|«Añadir a Cena» por mt",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Añadir a Cena» por mt",
+  "veces": 4,
+  "foto": "0584-pregunto-cardioodescanso",
+  "donde": "nutricion › consulta › consultaQ"
+ },
+ {
+  "k": "botón tapado|«Empezar ayuno ahora» por DIV",
+  "dia": 7,
+  "que": "botón tapado",
+  "det": "«Empezar ayuno ahora» por DIV",
+  "veces": 1,
+  "foto": "0593-toco-mascotas",
+  "donde": "agua › ventana «Mascotas»"
+ }
+]

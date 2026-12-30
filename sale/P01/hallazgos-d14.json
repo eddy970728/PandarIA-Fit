@@ -1,0 +1,488 @@
+[
+ {
+  "k": "botón tapado|«Água 0 / 2,7 L +10» por b sm",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Água 0 / 2,7 L +10» por b sm",
+  "veces": 1,
+  "foto": "1116-recorrido-mipandaria-de-hoje",
+  "donde": "mipandaria › mpDia"
+ },
+ {
+  "k": "botón tapado|«Seu jejum Conclua hoje +10» por b sm",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Seu jejum Conclua hoje +10» por b sm",
+  "veces": 1,
+  "foto": "1117-recorrido-mipandaria-agua-l",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Fazer» por sec row",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Fazer» por sec row",
+  "veces": 1,
+  "foto": "1119-recorrido-mipandaria-seu-jejum-conclua-hoje",
+  "donde": "ayuno"
+ },
+ {
+  "k": "botón tapado|«Fazer» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Fazer» por xs mut",
+  "veces": 1,
+  "foto": "1121-recorrido-mipandaria-fazer",
+  "donde": "mipandaria › intRun › ventana «Baixar a música?»"
+ },
+ {
+  "k": "botón tapado|«CURIOSIDADE +5 Quanta proteína para ganhar músculo Para saber quanta proteína é » por sec",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«CURIOSIDADE +5 Quanta proteína para ganhar músculo Para saber quanta proteína é » por sec",
+  "veces": 1,
+  "foto": "1122-recorrido-mipandaria-fazer",
+  "donde": "mipandaria › intRun"
+ },
+ {
+  "k": "botón tapado|«Leve» por sm mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Leve» por sm mut",
+  "veces": 1,
+  "foto": "1124-recorrido-rutinas",
+  "donde": "rutinas"
+ },
+ {
+  "k": "botón tapado|«Superiores A 7 exercícios · ~41 min · Há 1 sem. PandarIA» por sec row",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Superiores A 7 exercícios · ~41 min · Há 1 sem. PandarIA» por sec row",
+  "veces": 1,
+  "foto": "1126-recorrido-rutinas-leve",
+  "donde": "rutinas › ventana «Como você chega hoje?»"
+ },
+ {
+  "k": "botón tapado|«Sem novidades» por H1",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Sem novidades» por H1",
+  "veces": 5,
+  "foto": "1129-recorrido-nutricion",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Análise» por BUTTON",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Análise» por BUTTON",
+  "veces": 10,
+  "foto": "1137-recorrido-nutricion-despensa",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Meus alimentos Repita o de sempre com um toque» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Meus alimentos Repita o de sempre com um toque» por xs mut",
+  "veces": 1,
+  "foto": "1143-recorrido-nutricion-o-que-eu-como-hoje",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Café da manhã» por rdQ",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Café da manhã» por rdQ",
+  "veces": 1,
+  "foto": "1155-recorrido-nutricion-recetas-analise",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Almoço» por rdQ",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Almoço» por rdQ",
+  "veces": 1,
+  "foto": "1155-recorrido-nutricion-recetas-analise",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Lanche da tarde» por rdQ",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Lanche da tarde» por rdQ",
+  "veces": 1,
+  "foto": "1155-recorrido-nutricion-recetas-analise",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Análise» por on",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Análise» por on",
+  "veces": 1,
+  "foto": "1163-recorrido-nutricion-despensa-despensa",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Básicos da despensa» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Básicos da despensa» por xs mut",
+  "veces": 1,
+  "foto": "1165-recorrido-nutricion-despensa-analise",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Hortaliças e ervas» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Hortaliças e ervas» por xs mut",
+  "veces": 1,
+  "foto": "1167-recorrido-nutricion-despensa-basicos-da-despensa",
+  "donde": "nutricion › dsLista"
+ },
+ {
+  "k": "botón tapado|«Frutas» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Frutas» por xs mut",
+  "veces": 1,
+  "foto": "1169-recorrido-nutricion-despensa-hortalicas-e-ervas",
+  "donde": "nutricion › dsLista"
+ },
+ {
+  "k": "botón tapado|«Como é calculado» por SPAN",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Como é calculado» por SPAN",
+  "veces": 1,
+  "foto": "1182-recorrido-nutricion-analisis-analise",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Como sua meta é calculada» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Como sua meta é calculada» por xs mut",
+  "veces": 1,
+  "foto": "1189-recorrido-agua-por-que-meio-litro",
+  "donde": "agua › ventana «Água extra com calor ou suor»"
+ },
+ {
+  "k": "botón tapado|«Registro de água hoje Sem registros ainda» por srow",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Registro de água hoje Sem registros ainda» por srow",
+  "veces": 1,
+  "foto": "1191-recorrido-agua-como-sua-meta-e-calculada",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«1» por H1",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«1» por H1",
+  "veces": 1,
+  "foto": "1195-recorrido-ayuno",
+  "donde": "ayuno"
+ },
+ {
+  "k": "botón tapado|«Últimos jejuns 2 seguidos ✓ · o último: 179:50 h» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Últimos jejuns 2 seguidos ✓ · o último: 179:50 h» por xs mut",
+  "veces": 1,
+  "foto": "1197-recorrido-ayuno",
+  "donde": "ayuno › novedades"
+ },
+ {
+  "k": "botón tapado|«Corpo» por on",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Corpo» por on",
+  "veces": 4,
+  "foto": "1206-recorrido-historial-progresso",
+  "donde": "historial"
+ },
+ {
+  "k": "botón tapado|«Conquistas» por on",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Conquistas» por on",
+  "veces": 4,
+  "foto": "1208-recorrido-historial-corpo",
+  "donde": "historial"
+ },
+ {
+  "k": "botón tapado|«Conquistas» por BUTTON",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Conquistas» por BUTTON",
+  "veces": 7,
+  "foto": "1216-recorrido-historial-progreso-corpo",
+  "donde": "historial"
+ },
+ {
+  "k": "botón tapado|«Corpo» por BUTTON",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Corpo» por BUTTON",
+  "veces": 6,
+  "foto": "1225-recorrido-historial-cuerpo-resumo",
+  "donde": "historial"
+ },
+ {
+  "k": "botón tapado|«Como é calculado» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Como é calculado» por xs mut",
+  "veces": 1,
+  "foto": "1231-recorrido-historial-cuerpo-conquistas",
+  "donde": "historial"
+ },
+ {
+  "k": "botón tapado|«Nutrição e jejum Objetivo nutricional e jejum ›» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Nutrição e jejum Objetivo nutricional e jejum ›» por xs mut",
+  "veces": 1,
+  "foto": "1248-recorrido-ajustes-treino-equipamentos-nivel-plano-semana",
+  "donde": "ajustes › ajGrupo"
+ },
+ {
+  "k": "botón tapado|«Avisos e som Notificações, som, vibração e voz ›» por b",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Avisos e som Notificações, som, vibração e voz ›» por b",
+  "veces": 1,
+  "foto": "1250-recorrido-ajustes-nutricao-e-jejum-objetivo-nutricional-e",
+  "donde": "ajustes › ajGrupo"
+ },
+ {
+  "k": "botón tapado|«Modo intervalos Tabata, HIIT, EMOM o AMRAP con temporizador automático, avisos y» por opt ",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Modo intervalos Tabata, HIIT, EMOM o AMRAP con temporizador automático, avisos y» por opt ",
+  "veces": 1,
+  "foto": "1327-toco-nueva-rutina",
+  "donde": "rutinas › ventana «»"
+ },
+ {
+  "k": "botón tapado|«Empezar» por grow b ell",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Empezar» por grow b ell",
+  "veces": 1,
+  "foto": "1329-toco-hiit",
+  "donde": "rutinas › intervals"
+ },
+ {
+  "k": "botón tapado|«Terminar ayuno» por fetapa",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Terminar ayuno» por fetapa",
+  "veces": 1,
+  "foto": "1344-ayuno-antes-de-terminar",
+  "donde": "ayuno"
+ },
+ {
+  "k": "botón tapado|«Añadir a Desayuno» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Añadir a Desayuno» por xs mut",
+  "veces": 3,
+  "foto": "1347-confirmo-que-termino",
+  "donde": "ayuno › ventana «¿Terminar el ayuno?»"
+ },
+ {
+  "k": "botón tapado|«Añadir» por chip ",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Añadir» por chip ",
+  "veces": 6,
+  "foto": "1348-desayuno-yogur-griego-natural-1-pote-165-kcal-200-g",
+  "donde": "nutricion › alimBuscar › ventana «Yogur griego natural»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Gramos» por xs mut",
+  "veces": 3,
+  "foto": "1349-sale-sola-una-ventana",
+  "donde": "nutricion › ventana «¿Cómo te sentiste?»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por chip on",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Gramos» por chip on",
+  "veces": 1,
+  "foto": "1350-desayuno-frutilla-1-unidad-grande-6-kcal-150-g",
+  "donde": "nutricion › alimBuscar › ventana «Frutilla»"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por xs mut",
+  "veces": 7,
+  "foto": "1353-toco-vaso-250-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Deshacer» por wc",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Deshacer» por wc",
+  "veces": 1,
+  "foto": "1354-toco-botella-500-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Otra bebida» por xs mut",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Otra bebida» por xs mut",
+  "veces": 1,
+  "foto": "1355-toco-deshacer",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Añadir a Almuerzo» por mt",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Añadir a Almuerzo» por mt",
+  "veces": 1,
+  "foto": "1360-mi-pandaria-al-final-del-dia",
+  "donde": "mipandaria"
+ },
+ {
+  "k": "GUION: no existe la rutina|Fuerza prueba",
+  "dia": 14,
+  "que": "GUION: no existe la rutina",
+  "det": "Fuerza prueba",
+  "veces": 1,
+  "foto": "1365-almuerzo-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Torso A 7 ejercicios · ~41 min · Hace 1 sem. PandarIA» por sec row",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Torso A 7 ejercicios · ~41 min · Hace 1 sem. PandarIA» por sec row",
+  "veces": 1,
+  "foto": "1383-pregunto-cardioodescanso",
+  "donde": "rutinas › consulta › consultaQ"
+ },
+ {
+  "k": "botón tapado|«Empezar Torso A» por sec row",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Empezar Torso A» por sec row",
+  "veces": 1,
+  "foto": "1385-toco-torso-a-7-ejercicios-41-min-hace-1-sem-pandaria",
+  "donde": "rutinas › routine"
+ },
+ {
+  "k": "botón tapado|«Normal» por BUTTON",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Normal» por BUTTON",
+  "veces": 1,
+  "foto": "1388-toco-empezar-torso-a",
+  "donde": "rutinas › ventana «¿Cómo llegas hoy?»"
+ },
+ {
+  "k": "botón tapado|«Algunas» por on",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Algunas» por on",
+  "veces": 1,
+  "foto": "1388-toco-empezar-torso-a",
+  "donde": "rutinas › ventana «¿Cómo llegas hoy?»"
+ },
+ {
+  "k": "botón tapado|«Bien» por on",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Bien» por on",
+  "veces": 1,
+  "foto": "1388-toco-empezar-torso-a",
+  "donde": "rutinas › ventana «¿Cómo llegas hoy?»"
+ },
+ {
+  "k": "botón tapado|«Marcar serie hecha» por rirrow",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Marcar serie hecha» por rirrow",
+  "veces": 10,
+  "foto": "1398-press-de-banca-con-barra-3-series-37-5-kg-12",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«2» por DIV",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«2» por DIV",
+  "veces": 2,
+  "foto": "1399-pullover-con-mancuerna-3-series-6-kg-13",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«2» por xs",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«2» por xs",
+  "veces": 4,
+  "foto": "1399-pullover-con-mancuerna-3-series-6-kg-13",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«TERMINAR» por clock tick-clock",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«TERMINAR» por clock tick-clock",
+  "veces": 1,
+  "foto": "1404-todas-las-series-hechas",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«Actualizar rutina Guarda en la rutina los pesos, series y ejercicios que cambias» por card int-wrap",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Actualizar rutina Guarda en la rutina los pesos, series y ejercicios que cambias» por card int-wrap",
+  "veces": 1,
+  "foto": "1407-pongo-el-esfuerzo-en-5-de-10",
+  "donde": "rutinas › workout › ventana «Terminar rutina»"
+ },
+ {
+  "k": "botón tapado|«Añadir a Cena» por mt",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Añadir a Cena» por mt",
+  "veces": 1,
+  "foto": "1409-resumen-de-torso-a",
+  "donde": "rutinas › summary"
+ },
+ {
+  "k": "botón tapado|«16:8 El más popular.» por b",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«16:8 El más popular.» por b",
+  "veces": 1,
+  "foto": "1417-toco-plan-14-10-paso-siguiente-facil-de-sostener-cambiar",
+  "donde": "ayuno › ventana «Plan de ayuno»"
+ },
+ {
+  "k": "botón tapado|«Empezar ayuno ahora» por DIV",
+  "dia": 14,
+  "que": "botón tapado",
+  "det": "«Empezar ayuno ahora» por DIV",
+  "veces": 1,
+  "foto": "1418-toco-16-8-el-mas-popular",
+  "donde": "ayuno"
+ }
+]

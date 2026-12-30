@@ -1,0 +1,479 @@
+[
+ {
+  "k": "botón tapado|«Cuerpo» por BUTTON",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Cuerpo» por BUTTON",
+  "veces": 7,
+  "foto": "0048-avisos-del-telefono",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Guardar» por LABEL",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Guardar» por LABEL",
+  "veces": 1,
+  "foto": "0051-peso-82-kg",
+  "donde": "historial › measure"
+ },
+ {
+  "k": "botón tapado|«Ir a mis rutinas» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Ir a mis rutinas» por xs mut",
+  "veces": 1,
+  "foto": "0055-recorrido-mipandaria",
+  "donde": "mipandaria"
+ },
+ {
+  "k": "botón tapado|«Torso A ~41 min · Nunca» por sec row",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Torso A ~41 min · Nunca» por sec row",
+  "veces": 1,
+  "foto": "0058-recorrido-rutinas",
+  "donde": "rutinas"
+ },
+ {
+  "k": "botón tapado|«Pierna A ~49 min · Nunca» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Pierna A ~49 min · Nunca» por xs mut",
+  "veces": 1,
+  "foto": "0059-recorrido-rutinas-torso-a-min-nunca",
+  "donde": "rutinas › routine"
+ },
+ {
+  "k": "botón tapado|«1» por H1",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«1» por H1",
+  "veces": 4,
+  "foto": "0063-recorrido-nutricion",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Análisis» por BUTTON",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Análisis» por BUTTON",
+  "veces": 10,
+  "foto": "0070-recorrido-nutricion-despensa",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«¿Qué como hoy? Desayuno: Sándwich caliente» por row",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«¿Qué como hoy? Desayuno: Sándwich caliente» por row",
+  "veces": 1,
+  "foto": "0074-recorrido-nutricion-diario-de-comidas",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Mis alimentos Repite lo de siempre con un toque» por btn sm grow",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Mis alimentos Repite lo de siempre con un toque» por btn sm grow",
+  "veces": 1,
+  "foto": "0075-recorrido-nutricion-que-como-hoy-desayuno-sandwich-calien",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Desayuno» por rdQ",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Desayuno» por rdQ",
+  "veces": 1,
+  "foto": "0090-recorrido-nutricion-recetas-analisis",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Almuerzo» por rdQ",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Almuerzo» por rdQ",
+  "veces": 1,
+  "foto": "0090-recorrido-nutricion-recetas-analisis",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Merienda» por rdQ",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Merienda» por rdQ",
+  "veces": 1,
+  "foto": "0090-recorrido-nutricion-recetas-analisis",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Sándwich caliente Uruguay · 17 min · 396 kcal por ración» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Sándwich caliente Uruguay · 17 min · 396 kcal por ración» por xs mut",
+  "veces": 1,
+  "foto": "0090-recorrido-nutricion-recetas-analisis",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Análisis» por on",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Análisis» por on",
+  "veces": 1,
+  "foto": "0100-recorrido-nutricion-despensa-despensa",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Básicos de despensa» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Básicos de despensa» por xs mut",
+  "veces": 1,
+  "foto": "0102-recorrido-nutricion-despensa-analisis",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Verdulería» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Verdulería» por xs mut",
+  "veces": 1,
+  "foto": "0104-recorrido-nutricion-despensa-basicos-de-despensa",
+  "donde": "nutricion › dsLista"
+ },
+ {
+  "k": "botón tapado|«Frutas» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Frutas» por xs mut",
+  "veces": 1,
+  "foto": "0106-recorrido-nutricion-despensa-verduleria",
+  "donde": "nutricion › dsLista"
+ },
+ {
+  "k": "botón tapado|«Cómo se calcula» por SPAN",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Cómo se calcula» por SPAN",
+  "veces": 1,
+  "foto": "0120-recorrido-nutricion-analisis-analisis",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Sin novedades» por H1",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Sin novedades» por H1",
+  "veces": 2,
+  "foto": "0124-recorrido-agua",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Cómo se calcula tu meta» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Cómo se calcula tu meta» por xs mut",
+  "veces": 1,
+  "foto": "0127-recorrido-agua-por-que-medio-litro",
+  "donde": "agua › ventana «Agua extra con calor o sudor»"
+ },
+ {
+  "k": "botón tapado|«Registro de agua hoy Sin registros todavía» por srow",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Registro de agua hoy Sin registros todavía» por srow",
+  "veces": 1,
+  "foto": "0129-recorrido-agua-como-se-calcula-tu-meta",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Cuerpo» por on",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Cuerpo» por on",
+  "veces": 4,
+  "foto": "0139-recorrido-historial-progreso",
+  "donde": "historial"
+ },
+ {
+  "k": "botón tapado|«Logros» por on",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Logros» por on",
+  "veces": 4,
+  "foto": "0140-recorrido-historial-cuerpo",
+  "donde": "historial"
+ },
+ {
+  "k": "botón tapado|«Logros» por BUTTON",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Logros» por BUTTON",
+  "veces": 7,
+  "foto": "0147-recorrido-historial-progreso-cuerpo",
+  "donde": "historial"
+ },
+ {
+  "k": "botón tapado|«Fuente» por mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Fuente» por mut",
+  "veces": 1,
+  "foto": "0159-recorrido-historial-cuerpo-logros",
+  "donde": "historial"
+ },
+ {
+  "k": "botón tapado|«Nutrición y ayuno Objetivo nutricional y ayuno ›» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Nutrición y ayuno Objetivo nutricional y ayuno ›» por xs mut",
+  "veces": 1,
+  "foto": "0176-recorrido-ajustes-entrenamiento-equipos-nivel-plan-seman",
+  "donde": "ajustes › ajGrupo"
+ },
+ {
+  "k": "botón tapado|«Avisos y sonido Notificaciones, sonido, vibración y voz ›» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Avisos y sonido Notificaciones, sonido, vibración y voz ›» por xs mut",
+  "veces": 1,
+  "foto": "0178-recorrido-ajustes-nutricion-y-ayuno-objetivo-nutricional-y",
+  "donde": "ajustes › ajGrupo"
+ },
+ {
+  "k": "botón tapado|«Añadir a Desayuno» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Añadir a Desayuno» por xs mut",
+  "veces": 3,
+  "foto": "0249-recorrido-burbuja-en-ajustes",
+  "donde": "ajustes › ventana «»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Gramos» por xs mut",
+  "veces": 7,
+  "foto": "0249-recorrido-burbuja-en-ajustes",
+  "donde": "ajustes › ventana «»"
+ },
+ {
+  "k": "botón tapado|«Añadir» por chip ",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Añadir» por chip ",
+  "veces": 13,
+  "foto": "0250-desayuno-huevo-1-unidad-72-kcal-120-g",
+  "donde": "nutricion › alimBuscar › ventana «Huevo»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por chip on",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Gramos» por chip on",
+  "veces": 1,
+  "foto": "0251-desayuno-pan-integral-1-rebanada-81-kcal-70-g",
+  "donde": "nutricion › alimBuscar › ventana «Pan integral»"
+ },
+ {
+  "k": "botón tapado|«Botella 500 ml» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por xs mut",
+  "veces": 6,
+  "foto": "0254-toco-vaso-250-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Deshacer» por wc",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Deshacer» por wc",
+  "veces": 1,
+  "foto": "0255-toco-botella-500-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Otra bebida» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Otra bebida» por xs mut",
+  "veces": 1,
+  "foto": "0256-toco-deshacer",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Añadir a Almuerzo» por mt",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Añadir a Almuerzo» por mt",
+  "veces": 3,
+  "foto": "0260-mi-pandaria-al-final-del-dia",
+  "donde": "mipandaria"
+ },
+ {
+  "k": "botón tapado|«Gramos» por H3",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Gramos» por H3",
+  "veces": 1,
+  "foto": "0262-almuerzo-carne-picada-100-g-176-kcal-170-g",
+  "donde": "nutricion › alimBuscar › ventana «Carne picada magra»"
+ },
+ {
+  "k": "botón tapado|«Añadir a Merienda» por mt",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Añadir a Merienda» por mt",
+  "veces": 2,
+  "foto": "0265-almuerzo-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Recuperación y sueño 16 preguntas» por card",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Recuperación y sueño 16 preguntas» por card",
+  "veces": 1,
+  "foto": "0268-merienda-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Nutrición y proteína 12 preguntas» por card",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Nutrición y proteína 12 preguntas» por card",
+  "veces": 1,
+  "foto": "0268-merienda-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Peso y cuerpo 7 preguntas» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Peso y cuerpo 7 preguntas» por xs mut",
+  "veces": 1,
+  "foto": "0268-merienda-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Ayuno 7 preguntas» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Ayuno 7 preguntas» por xs mut",
+  "veces": 1,
+  "foto": "0268-merienda-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Agua 5 preguntas» por card",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Agua 5 preguntas» por card",
+  "veces": 1,
+  "foto": "0268-merienda-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Molestias y seguridad 16 preguntas» por card",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Molestias y seguridad 16 preguntas» por card",
+  "veces": 1,
+  "foto": "0268-merienda-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Suplementos 5 preguntas» por card",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Suplementos 5 preguntas» por card",
+  "veces": 1,
+  "foto": "0268-merienda-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Recetas y despensa 7 preguntas» por card",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Recetas y despensa 7 preguntas» por card",
+  "veces": 1,
+  "foto": "0268-merienda-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Mitos 19 preguntas» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Mitos 19 preguntas» por xs mut",
+  "veces": 1,
+  "foto": "0268-merienda-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Mi PandarIA 3 preguntas» por xs mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Mi PandarIA 3 preguntas» por xs mut",
+  "veces": 1,
+  "foto": "0268-merienda-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Cómo funciona la app 6 preguntas» por b sm",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Cómo funciona la app 6 preguntas» por b sm",
+  "veces": 1,
+  "foto": "0268-merienda-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Añadir a Cena» por mt",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Añadir a Cena» por mt",
+  "veces": 4,
+  "foto": "0292-pregunto-pesocambio",
+  "donde": "nutricion › consulta › consultaQ"
+ },
+ {
+  "k": "botón tapado|«Configurar ayuno» por sm mut",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Configurar ayuno» por sm mut",
+  "veces": 1,
+  "foto": "0301-toco-mascotas",
+  "donde": "agua › ventana «Mascotas»"
+ },
+ {
+  "k": "botón tapado|«Continuar» por grow sm",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Continuar» por grow sm",
+  "veces": 1,
+  "foto": "0303-toco-configurar-ayuno",
+  "donde": "ayuno › ventana «Antes de empezar»"
+ },
+ {
+  "k": "botón tapado|«12:12 Ideal para empezar.» por opt ",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«12:12 Ideal para empezar.» por opt ",
+  "veces": 1,
+  "foto": "0305-toco-plan-14-10-paso-siguiente-facil-de-sostener-cambiar",
+  "donde": "ayuno › ventana «Plan de ayuno»"
+ },
+ {
+  "k": "botón tapado|«Empezar ayuno ahora» por DIV",
+  "dia": 1,
+  "que": "botón tapado",
+  "det": "«Empezar ayuno ahora» por DIV",
+  "veces": 1,
+  "foto": "0306-toco-12-12-ideal-para-empezar",
+  "donde": "ayuno"
+ }
+]

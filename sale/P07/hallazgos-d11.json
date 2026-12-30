@@ -1,0 +1,209 @@
+[
+ {
+  "k": "botón tapado|«Botella 500 ml» por xs mut",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Botella 500 ml» por xs mut",
+  "veces": 7,
+  "foto": "1096-toco-vaso-250-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Deshacer» por wc",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Deshacer» por wc",
+  "veces": 1,
+  "foto": "1097-toco-botella-500-ml",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Otra bebida» por xs mut",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Otra bebida» por xs mut",
+  "veces": 1,
+  "foto": "1098-toco-deshacer",
+  "donde": "agua"
+ },
+ {
+  "k": "botón tapado|«Añadir» por chip ",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Añadir» por chip ",
+  "veces": 12,
+  "foto": "1100-otra-bebida-mate",
+  "donde": "agua › alimBuscar › ventana «Mate (infusión de yerba)»"
+ },
+ {
+  "k": "botón tapado|«Terminar ayuno» por fetapa",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Terminar ayuno» por fetapa",
+  "veces": 1,
+  "foto": "1106-ayuno-antes-de-terminar",
+  "donde": "ayuno"
+ },
+ {
+  "k": "botón tapado|«Añadir a Desayuno» por xs mut",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Añadir a Desayuno» por xs mut",
+  "veces": 3,
+  "foto": "1110-una-ventana-me-interrumpe",
+  "donde": "nutricion › ventana «¿Cómo te sentiste?»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por xs mut",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Gramos» por xs mut",
+  "veces": 5,
+  "foto": "1111-desayuno-yogur-griego-natural-1-pote-165-kcal-200-g",
+  "donde": "nutricion › alimBuscar › ventana «Yogur griego natural»"
+ },
+ {
+  "k": "botón tapado|«Gramos» por chip on",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Gramos» por chip on",
+  "veces": 1,
+  "foto": "1112-desayuno-frutilla-1-unidad-grande-6-kcal-150-g",
+  "donde": "nutricion › alimBuscar › ventana «Frutilla»"
+ },
+ {
+  "k": "botón tapado|«Añadir a Almuerzo» por mt",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Añadir a Almuerzo» por mt",
+  "veces": 3,
+  "foto": "1114-desayuno-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Pierna B ~49 min · Nunca» por srow",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Pierna B ~49 min · Nunca» por srow",
+  "veces": 1,
+  "foto": "1118-almuerzo-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "botón tapado|«Empezar» por srow",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Empezar» por srow",
+  "veces": 1,
+  "foto": "1119-toco-pierna-b-49-min-nunca",
+  "donde": "rutinas › routine"
+ },
+ {
+  "k": "botón tapado|«Normal» por BUTTON",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Normal» por BUTTON",
+  "veces": 1,
+  "foto": "1121-toco-empezar",
+  "donde": "rutinas › ventana «¿Cómo llegas hoy?»"
+ },
+ {
+  "k": "botón tapado|«Algunas» por on",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Algunas» por on",
+  "veces": 1,
+  "foto": "1121-toco-empezar",
+  "donde": "rutinas › ventana «¿Cómo llegas hoy?»"
+ },
+ {
+  "k": "botón tapado|«Bien» por on",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Bien» por on",
+  "veces": 1,
+  "foto": "1121-toco-empezar",
+  "donde": "rutinas › ventana «¿Cómo llegas hoy?»"
+ },
+ {
+  "k": "botón tapado|«Marcar serie hecha» por rirrow",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Marcar serie hecha» por rirrow",
+  "veces": 5,
+  "foto": "1131-prensa-de-piernas-2-series-85-kg-15",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«4+» por DIV",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«4+» por DIV",
+  "veces": 2,
+  "foto": "1132-peso-muerto-2-series-52-5-kg-15",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«4+» por xs",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«4+» por xs",
+  "veces": 2,
+  "foto": "1132-peso-muerto-2-series-52-5-kg-15",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«Marcar serie hecha» por exh",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Marcar serie hecha» por exh",
+  "veces": 1,
+  "foto": "1135-curl-femoral-en-polea-de-pie-2-series-12-5-kg-17",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«TERMINAR» por clock tick-clock",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«TERMINAR» por clock tick-clock",
+  "veces": 1,
+  "foto": "1137-todas-las-series-hechas",
+  "donde": "rutinas › workout"
+ },
+ {
+  "k": "botón tapado|«Actualizar rutina Guarda en la rutina los pesos, series y ejercicios que cambias» por card int-wrap",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Actualizar rutina Guarda en la rutina los pesos, series y ejercicios que cambias» por card int-wrap",
+  "veces": 1,
+  "foto": "1140-pongo-el-esfuerzo-en-2-de-10",
+  "donde": "rutinas › workout › ventana «Terminar rutina»"
+ },
+ {
+  "k": "botón tapado|«Añadir a Merienda» por mt",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Añadir a Merienda» por mt",
+  "veces": 2,
+  "foto": "1142-resumen-de-pierna-b",
+  "donde": "rutinas › summary"
+ },
+ {
+  "k": "botón tapado|«Añadir a Cena» por mt",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Añadir a Cena» por mt",
+  "veces": 3,
+  "foto": "1163-pregunto-bebidasdeportivas",
+  "donde": "nutricion › consulta › consultaQ"
+ },
+ {
+  "k": "botón tapado|«Empezar ayuno ahora» por DIV",
+  "dia": 11,
+  "que": "botón tapado",
+  "det": "«Empezar ayuno ahora» por DIV",
+  "veces": 1,
+  "foto": "1170-toco-mascotas",
+  "donde": "agua › ventana «Mascotas»"
+ }
+]
