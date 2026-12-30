@@ -5,7 +5,7 @@ export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}; ADB=$ANDROID_HO
 guarda() { rm -rf $OK; mkdir -p $OK; cp $O/*.json $O/*.jsonl $O/datos.tgz $OK/ 2>/dev/null; }
 vuelve() { rm -f $O/*.json $O/*.jsonl $O/datos.tgz; cp $OK/* $O/ 2>/dev/null; rm -rf $O/dia-$(printf %02d $1); }
 enciende() { timeout 20 $ADB emu kill >/dev/null 2>&1; sleep 4; pkill -9 -f qemu-system >/dev/null 2>&1; pkill -9 -f 'emulator.*-avd' >/dev/null 2>&1; rm -f ~/.android/avd/test.avd/*.lock; $ADB kill-server; $ADB start-server >/dev/null 2>&1
-  nohup $ANDROID_HOME/emulator/emulator -avd test -port 5554 -wipe-data -no-snapshot -no-window ${EMU:--gpu swiftshader_indirect} -memory 4096 -noaudio -no-boot-anim -camera-back none > out/emulador.txt 2>&1 &
+  nohup $ANDROID_HOME/emulator/emulator -avd test -port 5554 -wipe-data -no-snapshot -no-window ${EMU:--gpu swangle_indirect} -memory 4096 -noaudio -no-boot-anim -camera-back none > out/emulador.txt 2>&1 &
   timeout 300 $ADB wait-for-device || return 1; for i in $(seq 100); do [ "$($ADB shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; [ "$($ADB shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] || return 1; sleep 10
   $ADB shell "wm size 720x1600; wm density 280; input keyevent 82" >/dev/null 2>&1; timeout 240 bash tests/quince/prepara.sh; }
 guarda
