@@ -84,7 +84,21 @@ async function api(metodo, ruta, {cuerpo, binario, tipo, subida, query = ''} = {
   TK = await token();
   const E = `/edits/${(await api('POST', '/edits', {cuerpo: {}})).id}`;
   try {
-    const antes = new Set(((await api('GET', `${E}/listings`)).listings || []).map(x => x.language));
+    const vivas = (await api('GET', `${E}/listings`)).listings || [], antes = new Set(vivas.map(x => x.language));
+    // 30 dic · FICHA_SOLO=larga: solo la descripción larga y solo si lo publicado es igual a lo de aquí salvo las líneas de FICHA_LINEA (así nunca se pisa algo cambiado a mano)
+    if (process.env.FICHA_SOLO === 'larga') {
+      const re = new RegExp(process.env.FICHA_LINEA || '^$'), lim = t => String(t || '').replace(/\r/g, '').trim().split('\n').map(x => x.trimEnd()), cambios = [];
+      for (const v of vivas) {
+        if (!F[v.language]) { console.log(`${v.language}: publicada y sin archivo aquí; no se toca`); continue; }
+        const A = lim(v.fullDescription), B = lim(F[v.language].fullDescription), dif = [];
+        for (let i = 0; i < Math.max(A.length, B.length); i++) if (A[i] !== B[i]) dif.push([A[i] || '', B[i] || '']);
+        dif.forEach(([x, y]) => console.log(`${v.language}: «${x}» → «${y}»`));
+        if (dif.some(([x, y]) => !re.test(x) || !re.test(y))) throw new Error(`${v.language}: lo publicado es distinto en algo más; no se cambia nada`);
+        if (dif.length) cambios.push(v.language); else console.log(`${v.language}: ya está igual`);
+      }
+      if (process.env.FICHA_MIRAR || !cambios.length) { await api('DELETE', E); console.log(`Solo mirar: cambiarían ${cambios.length}`); return; }
+      for (const l of cambios) await api('PATCH', `${E}/listings/${l}`, {cuerpo: {language: l, fullDescription: F[l].fullDescription}});
+    } else
     for (const l of IDIOMAS) {
       const f = F[l];
       // la ficha que ya existe se cambia (PATCH, sin tocar lo demás); la de un idioma nuevo se crea (PUT)

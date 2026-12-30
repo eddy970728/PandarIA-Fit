@@ -8,7 +8,7 @@ on:
       play:
         description: 'Subir a Google Play: el AAB a prueba interna/cerrada (nunca a producción) o solo la ficha (textos y capturas)'
         type: choice
-        options: ['no', interna, interna-y-cerrada, interna-borrador, ficha]
+        options: ['no', interna, interna-y-cerrada, interna-borrador, ficha, ficha-mirar, ficha-larga]
         default: 'no'
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
   # 1.13 · Solo la ficha de Play (textos y capturas en es-419, en-US y pt-BR, de tienda/play/), sin compilar.
   # Aprobado por Eddy el 6 dic. Lista cerrada en scripts/tiendas-lista.mjs (permitidaFicha).
   ficha:
-    if: github.event_name == 'workflow_dispatch' && inputs.play == 'ficha'
+    if: github.event_name == 'workflow_dispatch' && startsWith(inputs.play, 'ficha')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
@@ -30,10 +30,13 @@ jobs:
       - name: Subir la ficha a Google Play
         env:
           PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          FICHA_SOLO: ${{ inputs.play != 'ficha' && 'larga' || '' }}
+          FICHA_MIRAR: ${{ inputs.play == 'ficha-mirar' && '1' || '' }}
+          FICHA_LINEA: 'Premium.*[37][ -](días|dias|day)'
         run: node scripts/ficha-play.mjs
 
   apk:
-    if: github.event_name != 'workflow_dispatch' || inputs.play != 'ficha'
+    if: github.event_name != 'workflow_dispatch' || !startsWith(inputs.play, 'ficha')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (fijada: nadie puede cambiarla por detrás)
