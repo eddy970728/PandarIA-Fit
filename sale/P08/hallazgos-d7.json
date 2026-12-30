@@ -1,0 +1,20 @@
+[
+ {
+  "k": "error en la consola|{message: Request review failed}",
+  "dia": 7,
+  "que": "error en la consola",
+  "det": "{message: Request review failed}",
+  "veces": 1,
+  "foto": "1082-desayuno-anotado",
+  "donde": "nutricion"
+ },
+ {
+  "k": "error en la consola|{message: Request review task Failed}",
+  "dia": 7,
+  "que": "error en la consola",
+  "det": "{message: Request review task Failed}",
+  "veces": 1,
+  "foto": "1082-desayuno-anotado",
+  "donde": "nutricion"
+ }
+]

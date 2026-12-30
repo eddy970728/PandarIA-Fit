@@ -1,0 +1,20 @@
+[
+ {
+  "k": "error en la consola|{message: Request review failed}",
+  "dia": 7,
+  "que": "error en la consola",
+  "det": "{message: Request review failed}",
+  "veces": 1,
+  "foto": "1057-desayuno-almendras-1-punado-162-kcal-35-g",
+  "donde": "nutricion › alimBuscar › ventana «Almendras»"
+ },
+ {
+  "k": "error en la consola|{message: Request review task Failed}",
+  "dia": 7,
+  "que": "error en la consola",
+  "det": "{message: Request review task Failed}",
+  "veces": 1,
+  "foto": "1057-desayuno-almendras-1-punado-162-kcal-35-g",
+  "donde": "nutricion › alimBuscar › ventana «Almendras»"
+ }
+]

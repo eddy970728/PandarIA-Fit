@@ -1,0 +1,38 @@
+[
+ {
+  "k": "GUION: no encuentro el botón|wOther en agua › ventana «Eres un usuario importante: eres fundador»",
+  "dia": 4,
+  "que": "GUION: no encuentro el botón",
+  "det": "wOther en agua › ventana «Eres un usuario importante: eres fundador»",
+  "veces": 1,
+  "foto": "0628-toco-deshacer",
+  "donde": "agua › ventana «Eres un usuario importante: eres fundador»"
+ },
+ {
+  "k": "GUION: no pude escribir|#layers .layer:last-child input[data-in=alQ] ← limonada",
+  "dia": 4,
+  "que": "GUION: no pude escribir",
+  "det": "#layers .layer:last-child input[data-in=alQ] ← limonada",
+  "veces": 1,
+  "foto": "0628-toco-deshacer",
+  "donde": "agua › ventana «Eres un usuario importante: eres fundador»"
+ },
+ {
+  "k": "no encuentra la bebida|limonada",
+  "dia": 4,
+  "que": "no encuentra la bebida",
+  "det": "limonada",
+  "veces": 1,
+  "foto": "0628-toco-deshacer",
+  "donde": "agua › ventana «Eres un usuario importante: eres fundador»"
+ },
+ {
+  "k": "botón tapado|«0» por btn ovb",
+  "dia": 4,
+  "que": "botón tapado",
+  "det": "«0» por btn ovb",
+  "veces": 1,
+  "foto": "0675-toco-empezar-serie",
+  "donde": "rutinas › workout"
+ }
+]

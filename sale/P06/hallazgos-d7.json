@@ -1,0 +1,20 @@
+[
+ {
+  "k": "error en la consola|{message: Request review failed}",
+  "dia": 7,
+  "que": "error en la consola",
+  "det": "{message: Request review failed}",
+  "veces": 1,
+  "foto": "1059-desayuno-leche-entera-1-vaso-149-kcal-200-g",
+  "donde": "nutricion › alimBuscar › ventana «Leche entera»"
+ },
+ {
+  "k": "error en la consola|{message: Request review task Failed}",
+  "dia": 7,
+  "que": "error en la consola",
+  "det": "{message: Request review task Failed}",
+  "veces": 1,
+  "foto": "1059-desayuno-leche-entera-1-vaso-149-kcal-200-g",
+  "donde": "nutricion › alimBuscar › ventana «Leche entera»"
+ }
+]
