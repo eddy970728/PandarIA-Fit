@@ -60,6 +60,8 @@ for (const prem of [true, false]) { const a = await nueva({ prem });
   ok(r.kg === 45 && /Te dolía/.test(r.why), `${prem ? 'Premium' : 'gratis'} · rutina sin PandarIA: con dolor rojo baja de 60 a 45 kg (${r.kg})`);
   ok(/Bajar la carga un 25 %/.test(r.html) && /Cambiar por otro ejercicio/.test(r.html) === prem && /Hoy no (sigas con él|continúes)/.test(r.html), `${prem ? 'Premium: el aviso ofrece las dos opciones' : 'gratis: el aviso baja la carga y no promete un cambio que no hace'}`);
   a.ev(`(document.querySelector('#modals .scrim:last-child .btn:not(.pri)')||{click(){}}).click()`); a.avanzar(400);
+  // 30 dic: con Premium, antes de cambiarlo pregunta qué duele y propone el cambio
+  if (prem) { a.avanzar(800); a.ev(`[...document.querySelectorAll('#modals .chip')].find(b=>b.textContent.trim()==='Rodilla').click()`); a.avanzar(800); a.ev(`document.querySelector('#modals .scrim:last-child .btn.pri').click()`); a.avanzar(800); }
   const ids = JSON.parse(a.ev(`JSON.stringify(S.routines[0].items.map(x=>x.exId))`));
   ok(ids.length === 1 && ids.includes('press_banca') === !prem, prem ? `Premium: «Cambiar por otro ejercicio» lo cambia en la rutina (${ids})` : `gratis: «Cerrar» deja la rutina como estaba (${ids})`); }
 
