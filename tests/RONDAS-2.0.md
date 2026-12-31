@@ -689,3 +689,10 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
   - «navigation not implemented», «faltan N entrenos por rutina eliminada (con aviso)» y avisos de Filesystem de iOS simulador: ya aceptados.
 - Siguiente ronda: Rutinas, editor y entreno en curso.
 - Tanda lanzada: auditoria.yml 52466400970 (bloque 90, semilla 73, 365 días). No lanzar otra hasta que termine.
+
+## Ronda 92 · 31 dic 2026 · Rutinas, editor y entreno en curso + informe de la tanda del bloque 90
+- Repasadas en Android e iPhone con reloj (20): bilbo-pausa-24, checkin-entreno-30, clima-25, dolor-zona-30, editor-24, entreno-curso-23, entrenos-detalle-24, gps-26, gym-nucleo-26, gym-pantallas-26, hiit-clase-24, lesiones-variantes-30, nombres-rutinas, pesos-29, plan-sustitutos-30, punto-partida-24, rutina-archivar, rutinas-20, rutinas-azar-24, rutinas-datos-20. SIN HALLAZGOS en la app.
+- Falsos positivos corregidos en 5 pruebas: como app instalada la simulación arranca en inglés (checkin-entreno, dolor-zona, lesiones-variantes leían español); con GLASS=1 los avisos son del sistema (pesos, dolor-zona, gym-pantallas); dolor-zona cambiaba de idioma sin `applyLang()`; gym-pantallas arma su propio Capacitor.
+- Tanda 52466400970 (bloque 90, semilla 73, 365 días): «bateria» falló solo por ETIMEDOUT en la prueba de la copia de iCloud (tiempo del servidor); emulador-b sin el módulo playwright (entorno del flujo); correcciones-b1 #62 (ya corregido en 2.0.361), correcciones-t2/t3 (pruebas desactualizadas), 92 «navigation not implemented» y 25 «por rutina eliminada»: ya aceptados. nutricion-casos: 48 cifras distintas a las guardadas, 0 reglas incumplidas. SIN HALLAZGOS nuevos.
+- Siguiente ronda: Nutrición › Hoy, Recetas, Despensa y diario.
+- Tanda lanzada: auditoria.yml (bloque 93, semilla 74, 730 días). No lanzar otra hasta que termine.

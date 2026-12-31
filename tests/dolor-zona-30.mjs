@@ -1,8 +1,10 @@
 // 30 dic 2026 (Eddy): al marcar dolor rojo se pregunta qué duele antes de proponer otro ejercicio, y el que se propone no carga esa zona. Antes prometía «sin cargar esa zona» sin saber cuál (press de banca → inclinado con barra).
-import { abrirApp } from './sim/app.mjs';
+process.env.GLASS = ''; // con Liquid Glass los avisos son del sistema y esta prueba lee las ventanas de la app
+const { abrirApp } = await import('./sim/app.mjs');
 let mal = 0, n = 0; const ok = (t, c, x = '') => { n++; if (!c) { mal++; console.log('✗ ' + t + ' → ' + JSON.stringify(x).slice(0, 400)); } };
 const a = await abrirApp({ t0: Date.UTC(2026, 11, 30, 15), seed: 30 }), ev = a.ev, modal = () => ev(`(document.getElementById('modals')||{}).textContent||''`), errs = () => a.errores.length;
-const base = l => ev(`while(MODALS.length)closeModal(); S.settings.onboarded=true; S.settings.t1Visto=1; S.settings.lang='${l}'; S.settings.equip=EQUIP_GYM.slice(); S.settings.dolor={}; S.settings.avoid={}; S.settings.dolorMarca={}; S.profile={name:'A',age:30,sex:'h',height:178,weight:80,fitness:'activo',injuries:[]}; S.routines=[newRoutine({name:'R',items:[buildItem('press_banca','musculo',1),buildItem('peso_muerto','musculo',1)]})]; window.isPremium=()=>true; save()`);
+ev("S.settings.lang='es'"); // como app instalada arranca en el idioma del teléfono (en inglés); la prueba lee textos en español
+const base = l => ev(`while(MODALS.length)closeModal(); S.settings.onboarded=true; S.settings.t1Visto=1; S.settings.lang='${l}'; applyLang(); S.settings.equip=EQUIP_GYM.slice(); S.settings.dolor={}; S.settings.avoid={}; S.settings.dolorMarca={}; S.profile={name:'A',age:30,sex:'h',height:178,weight:80,fitness:'activo',injuries:[]}; S.routines=[newRoutine({name:'R',items:[buildItem('press_banca','musculo',1),buildItem('peso_muerto','musculo',1)]})]; window.isPremium=()=>true; save()`);
 const toca = t => { ev(`(()=>{ const b=[...document.querySelectorAll('#modals button')].find(x=>x.textContent.trim()===${JSON.stringify(t)}); if(!b) throw new Error('sin botón '+${JSON.stringify(t)}+' en '+document.getElementById('modals').textContent.slice(0,300)); b.click(); })()`); a.avanzar(900); };
 base('es');
 // todas las propuestas posibles, de los 396 ejercicios y con las 8 zonas

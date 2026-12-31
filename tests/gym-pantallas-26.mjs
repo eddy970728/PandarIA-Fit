@@ -1,5 +1,6 @@
 // 2.0 · «En el gym» (26 dic): dos teléfonos con la app entera y otros con solo el núcleo, unidos por una radio simulada. Apagado de entrada, permisos, amigos, ranking, ayuda, privacidad, idiomas y daños. Uso: node tests/gym-pantallas-26.mjs
-import fs from 'fs'; import vm from 'vm'; import crypto from 'crypto'; import { abrirApp } from './sim/app.mjs';
+import fs from 'fs'; import vm from 'vm'; import crypto from 'crypto'; process.env.NATIVO = process.env.GLASS = ''; // esta prueba arma su propio Capacitor y lee las ventanas de la app
+const { abrirApp } = await import('./sim/app.mjs');
 let n = 0, mal = 0; const ok = (t, c, d = '') => { n++; if (!c) { mal++; console.log('MAL ' + t + ' · ' + String(d).slice(0, 500)); } }, W = f => fs.readFileSync(new URL('../www/' + f, import.meta.url), 'utf8');
 const T0 = Date.UTC(2026, 11, 28, 15), PAZ = () => new Promise(r => setTimeout(r, 2)), AIRE = [];
 const D = s => Buffer.from(s, 'base64'), aes = (o, c) => { const K = D(o.k), N = D(o.n), A = D(o.a), X = D(o.d); if (c) { const z = crypto.createCipheriv('aes-256-gcm', K, N); z.setAAD(A); return { d: Buffer.concat([z.update(X), z.final(), z.getAuthTag()]).toString('base64') }; } const z = crypto.createDecipheriv('aes-256-gcm', K, N); z.setAAD(A); z.setAuthTag(X.subarray(-16)); return { d: Buffer.concat([z.update(X.subarray(0, -16)), z.final()]).toString('base64') }; };

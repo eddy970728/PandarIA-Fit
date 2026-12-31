@@ -2,6 +2,7 @@
 import { abrirApp } from './sim/app.mjs';
 let mal = 0; const ok = (c, t, x) => { console.log((c ? 'OK  ' : 'MAL ') + t + (c ? '' : ' · ' + JSON.stringify(x))); if (!c) mal++; };
 const a = await abrirApp({ t0: Date.parse('2026-12-30T15:00:00Z') }), W = a.w || a.win || a.window, ev = s => W.eval(s);
+ev("S.settings.lang='es'"); // como app instalada arranca en el idioma del teléfono (en inglés); la prueba lee textos en español
 const falta = ev(`(()=>{ const H={press_hombro_maq:['press_hombro_discos'],elev_laterales:['laterales_maq','elev_laterales_polea'],elev_frontales:['frontal_polea','frontal_disco'],fondos_maquina_asistidos:['fondos_sentado_maq'],flexiones:['flexiones_rodillas','flexiones_inclinadas'],handstand_pushup:['pino_pared'],fondos_triceps:['fondos_sentado_maq','fondos_maquina_asistidos']}, o=[]; Object.entries(INJURIES).forEach(([z,v])=>{ if (!['hombro','muneca','codo','cuello'].includes(z)) return; Object.entries(H).forEach(([m,L])=>{ if (v.ex.includes(m) && !(z==='codo' && m==='handstand_pushup')) L.forEach(x=>{ if (!v.ex.includes(x)) o.push(z+': '+x); }); }); v.ex.forEach(x=>{ if (!EX[x]) o.push(z+' no existe '+x); }); }); return o; })()`);
 ok(!falta.length, 'Ninguna variante se queda fuera, y todas existen', falta);
 ev(`S.settings.onboarded=true; window.isPremium=()=>true; S.profile=Object.assign(S.profile||{},{name:'X',age:34,height:176,weight:82,sex:'h',injuries:[]});`);
