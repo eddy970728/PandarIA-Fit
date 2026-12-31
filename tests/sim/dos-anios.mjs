@@ -578,9 +578,16 @@ for (const p of P.filter(p => LISTA ? LISTA.includes(p.i) : p.i >= DESDE && p.i 
             // 1.14 (prueba de Eddy): en modo viaje se intenta siempre «Actualizar rutina»; la rutina de gimnasio no puede cambiar
             const vjAntes = st.viaje && a.ev(`!!(S.active&&S.active.viaje)`) ? a.ev(`JSON.stringify((findR(S.active.routineId)||{items:[]}).items.map(x=>x.exId))`) : '';
             const vjRid = vjAntes ? a.ev(`S.active.routineId`) : '';
+            // 31 dic (Eddy: tras la descarga una rutina se quedó con menos series): a veces se reemplaza un ejercicio en pleno entreno desde su menú ⋯,
+            // y al «Guardar y actualizar rutina» ningún ejercicio puede acabar con menos series de trabajo de las que tenía la rutina.
+            const cambia = !guiada && !vjAntes && (dia * 7 + p.i) % 9 === 0, serRid = a.ev(`S.active?S.active.routineId:''`), serie = `JSON.stringify((findR('${serRid}')||{items:[]}).items.map(x=>[x.uid,x.exId,x.sets.filter(s=>s.t!=='c').length]))`;
+            const serAntes = JSON.parse(a.ev(serie)), serFase = a.ev(`S.active?S.active.fase||'':''`); let serCambio = '';
+            if (cambia) { serCambio = a.ev(`(()=>{ const it=S.active&&S.active.items.find(x=>!x.warm&&!x.cool&&x.sets.filter(s=>s.t!=='c').length>=2); if (!it) return ''; const n=alternatives(it.exId, S.active.items.map(x=>x.exId))[0]; if (!n) return ''; const de=it.exId; const sh0=sheet, op0=openLayer; let L=null, P=null; try{ sheet=(x,l)=>{ L=l; }; openLayer=(x,p)=>{ P=p; }; A.wkMenu(it.uid); const b=(L||[]).find(x=>x&&x.icon==='swap'&&x.label==='Reemplazar ejercicio'); if (b) b.fn(); }finally{ sheet=sh0; openLayer=op0; } if (!P||!P.onPick) return '?'+(L?'picker':'menu'); P.onPick(n); return de+' → '+n; })()`); a.avanzar(500);
+              if (serCambio.startsWith('?')) f.datos.add(`prueba de reemplazar: no encontró ${serCambio.slice(1)}`); else if (serCambio) { (f.cuenta.reemplaza = f.cuenta.reemplaza || []).push([dia, serFase]); a.ev(`S.active.items.forEach(it=>it.sets.forEach(s=>{ if (!s.done&&Math.random()<0.95){ if (s.kg==null&&s.sk!=null) s.kg=s.sk; if (s.reps==null&&s.sr!=null) s.reps=s.sr; if (s.time==null&&s.st!=null) s.time=s.st; s.done=true; } }))`); } }
             a.tocar('wkFinish'); a.avanzar(200);
             if (vjAntes && a.ev(`/data-v="update"/.test((document.getElementById('modals')||{}).innerHTML||'')`)) f.datos.add(`modo viaje: al terminar se ofrece «Actualizar rutina» (día ${dia})`);
-            a.tocar('finDo', vjAntes || r() < 0.15 ? 'update' : 'keep'); a.avanzar(1500);
+            const actualiza = vjAntes || r() < 0.15 || !!serCambio; a.tocar('finDo', actualiza ? 'update' : 'keep'); a.avanzar(1500);
+            if (actualiza && !vjAntes && !a.ev(`!!S.active`)) { const D = new Map(JSON.parse(a.ev(serie)).map(x => [x[0], x])); for (const [u, ex, n] of serAntes) { const d = D.get(u); if (d && d[2] < n) f.datos.add(`al actualizar la rutina, ${ex}${d[1] !== ex ? ' → ' + d[1] : ''} pasó de ${n} a ${d[2]} series${serFase === 'descarga' ? ' en semana de descarga' : ''}`); } }
             if (vjAntes) { (f.cuenta.viajeFin = f.cuenta.viajeFin || []).push(dia);
               const vjDesp = a.ev(`JSON.stringify((findR('${vjRid}')||{items:[]}).items.map(x=>x.exId))`);
               if (vjDesp !== vjAntes && !a.ev(`!!S.active`)) f.datos.add(`modo viaje: la rutina de gimnasio cambió al terminar (día ${dia})`); }
