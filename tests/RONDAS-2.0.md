@@ -696,3 +696,9 @@ Una ronda por ejecución de la tarea programada (cada 2 h, 19–23 dic 2026). Or
 - Tanda 52466400970 (bloque 90, semilla 73, 365 días): «bateria» falló solo por ETIMEDOUT en la prueba de la copia de iCloud (tiempo del servidor); emulador-b sin el módulo playwright (entorno del flujo); correcciones-b1 #62 (ya corregido en 2.0.361), correcciones-t2/t3 (pruebas desactualizadas), 92 «navigation not implemented» y 25 «por rutina eliminada»: ya aceptados. nutricion-casos: 48 cifras distintas a las guardadas, 0 reglas incumplidas. SIN HALLAZGOS nuevos.
 - Siguiente ronda: Nutrición › Hoy, Recetas, Despensa y diario.
 - Tanda lanzada: auditoria.yml (bloque 93, semilla 74, 730 días). No lanzar otra hasta que termine.
+
+## Ronda 93 · 1 ene 2027 · Nutrición › Hoy, Recetas, Despensa y diario + informe de la tanda del bloque 93
+- Repasadas en Android e iPhone con reloj y Glass (15): alimentos-propios-24, despensa-datos-23, despensa-paridad, diario-flujo-24, mayores-deficit, medianoche-24, misrecetas-25, numeros-region, nutricion-20, nutricion-24, nutricion-azar-24, nutricion-datos-20, nutricion-pestanas-25, quecomo-25, recetario-20. SIN HALLAZGOS en Nutrición. `recetario-20` corregida (con la app instalada arrancaba en inglés).
+- Tanda 52915037329 (bloque 93, semilla 74, 730 días): «salto de peso» 9 → 63,5 kg → REAL, apuntado en «Correcciones» (por debajo de 10 kg no se detecta una cifra de más). Resto: «navigation not implemented», «por rutina eliminada» y pruebas ya conocidas. En observación: «el botón atrás no cerró la pantalla abierta» (emulador) y panda sobre «g de grasas» en Nutrición (captura).
+- Siguiente ronda: Agua y mascotas.
+- Tanda lanzada: auditoria.yml 53098759807 (bloque 96, semilla 75, 1095 días). No lanzar otra hasta que termine.

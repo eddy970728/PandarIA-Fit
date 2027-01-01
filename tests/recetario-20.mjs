@@ -7,7 +7,7 @@ const MAL = []; const ok = (c, m) => { if (!c) MAL.push(m); };
 const T0 = Date.parse('2026-12-21T15:00:00-03:00');
 async function nueva(prep) {
   const app = await abrirApp({ t0: T0 });
-  app.ev(`closeAllLayers(); S.settings.onboarded=true; S.profile=Object.assign(S.profile||{},{sex:'m',age:32,height:176,weight:78}); save(true); rdCargar();`);
+  app.ev(`closeAllLayers(); S.settings.lang='es'; applyLang(); S.settings.onboarded=true; S.profile=Object.assign(S.profile||{},{sex:'m',age:32,height:176,weight:78}); save(true); rdCargar();`);
   for (let i = 0; i < 60 && !app.ev('!!RD'); i++) { await espera(20); app.avanzar(100); }
   if (prep) app.ev(prep);
   return app;
@@ -162,7 +162,7 @@ console.log(`Cálculo de recetas (mediana en el simulador): ${ms} ms · carga de
 
 // ---------- 6. Sin internet ----------
 { process.env.PF_SIN_DATOS = '1'; const a2 = await abrirApp({ t0: T0 });
-  a2.ev(`closeAllLayers(); S.settings.onboarded=true; A.tab('nutricion'); NSEG='comida'; A.nsub('recetas');`); for (let i = 0; i < 10; i++) { await espera(20); a2.avanzar(200); }
+  a2.ev(`closeAllLayers(); S.settings.lang='es'; applyLang(); S.settings.onboarded=true; A.tab('nutricion'); NSEG='comida'; A.nsub('recetas');`); for (let i = 0; i < 10; i++) { await espera(20); a2.avanzar(200); }
   // los consejos de los libros también avisan sin datos, sin pedirlos una y otra vez
   a2.ev(`A.openConsejos();`); for (let i = 0; i < 6; i++) { await espera(20); a2.avanzar(200); }
   ok(/No se pudieron abrir los consejos/.test(a2.ev('$("#layers .layer:last-child").textContent')) && a2.ev('CS_ERR') === 1, `sin datos: los consejos no avisan o se piden de nuevo (${a2.ev('CS_ERR')})`);
