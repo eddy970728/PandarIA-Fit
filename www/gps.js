@@ -108,8 +108,10 @@ function cierraPara(E,t){ const u=E.paradas[E.paradas.length-1]; if (u&&!u.s) u.
 const C_MIN=5;
 // pasos (y metros, si el teléfono los da) desde que empezó la salida, según su propio sensor. t: hora del último paso contado
 function pasos(E,t,n,m){ if (E.fin||!(n>=0)||!isFinite(t)) return; const z=E.z; if (!z){ E.z={n:+n,m:+m||0,u:n>0?t:0}; E.zP=[0,0]; return; } if (n>z.n){ z.n=+n; z.u=Math.max(z.u,t); } if (m>z.m) z.m=+m; }
+// 2 ene 2027 (propuesta 7) · pasos y metros del Apple Watch, acumulados. Solo se guardan para compararlos: no cambian la distancia. Lo andado en una pausa a mano no cuenta
+function reloj(E,t,n,m){ if (E.fin||!(n>=0)||!isFinite(t)) return; const r=E.rj||(E.rj={n:0,m:0,n1:0,m1:0,corte:0}); m=+m||0; if (n<r.n1) return; if (r.corte){ r.corte=0; } else { r.n+=n-r.n1; r.m+=Math.max(0,m-r.m1); } r.n1=+n; r.m1=Math.max(r.m1,m); }
 function pausar(E,t){ if (E.man||E.fin) return; if (E.para) cierraPara(E,t); E.man=t; }
-function seguir(E,t){ if (!E.man) return; E.manT=(E.manT||0)+Math.max(0,t-E.man); E.man=0; E.nuevo=1; E.t=Math.max(E.t,E.man); E.sep=[]; }
+function seguir(E,t){ if (!E.man) return; if (E.rj) E.rj.corte=1; E.manT=(E.manT||0)+Math.max(0,t-E.man); E.man=0; E.nuevo=1; E.t=Math.max(E.t,E.man); E.sep=[]; }
 function ritmo(E){ return E.vv>.3?1000/E.vv:null; } // segundos por km, ahora mismo
 function resumen(E,t){ t=t||E.t; const tot=Math.max(0,t-E.ini-(E.manT||0)-(E.man?t-E.man:0)); return {m:E.d, est:E.est, mov:Math.round(E.mov/1000), total:Math.round(tot/1000), todo:Math.round(Math.max(0,t-E.ini)/1000), medio:E.d>50?E.mov/E.d:null, kmh:E.mov?E.d/E.mov*3600:0, km:E.km.slice(), resto:E.d%E.u, u:E.u, restoS:Math.round((E.mov-E.kmM0)/1000), paradas:E.paradas.filter(x=>x.s>=C_MIN||!x.s).map(x=>Object.assign({},x)), sub:E.srcAlt?Math.round(E.sub):null, baj:E.srcAlt?Math.round(E.baj):null, alt:E.srcAlt}; }
 // 2 ene 2027 (Eddy) · desde cuándo está sin avanzar (0 si avanza): parada, pausa a mano o sin señal y sin pasos
@@ -150,5 +152,5 @@ function resume(p,n){ if (p.length<=n) return p.slice(); const c=Math.cos(p[0][1
 const AB='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
 function comprime(E,n){ const p=resume(E.p,n||260); if (!p.length) return ''; let o='', u=[Math.floor(E.ini/1000),0,0,0,0,0]; p.forEach(q=>{ const w=[Math.round(q[0]/1000),Math.round(q[1]*1e5),Math.round(q[2]*1e5),q[3],q[4]==null?-99999:Math.round(q[4]),q[5]||0]; w.forEach((x,i)=>{ let z=x-u[i]; z=z<0?-z*2-1:z*2; do { const r=z%32; z=Math.floor(z/32); o+=AB[r+(z?32:0)]; } while (z); }); u=w; }); return '1'+o; }
 function abre(s,ini){ if (typeof s!=='string'||s[0]!=='1') return []; const N=[]; let z=0,m=1; for (let i=1;i<s.length;i++){ const c=AB.indexOf(s[i]); if (c<0) return []; z+=(c%32)*m; if (c>=32) m*=32; else { N.push(z%2?-(z+1)/2:z/2); z=0; m=1; } } const P=[]; let u=[Math.floor(ini/1000),0,0,0,0,0]; for (let i=0;i+5<N.length;i+=6){ u=u.map((x,k)=>x+N[i+k]); P.push([u[0]*1000,u[1]/1e5,u[2]/1e5,u[3],u[4]<=-99999?null:u[4],u[5]]); } return P; }
-G.PFGps={CU,ACT,K,comprime,abre,nueva,punto,pasos,pausar,seguir,ritmo,resumen,parado,acabar,bambu};
+G.PFGps={CU,ACT,K,comprime,abre,nueva,punto,pasos,reloj,pausar,seguir,ritmo,resumen,parado,acabar,bambu};
 })(typeof window!=='undefined'?window:globalThis);

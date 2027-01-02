@@ -20,6 +20,12 @@ final class Conexion: NSObject, WCSessionDelegate {
 
     // Cada orden lleva su hora: el iPhone no ejecuta las que llegan con más de 30 s de retraso (p. ej. un «empezar» que se
     // quedó en cola con la app del iPhone cerrada y arrancaba un entreno solo, más tarde)
+    /// Solo si el iPhone está a mano, sin cola: para datos acumulados que se repiten solos
+    func enviarSuelto(_ o: [String: Any]) {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated, WCSession.default.isReachable,
+              let d = try? JSONSerialization.data(withJSONObject: o), let txt = String(data: d, encoding: .utf8) else { return }
+        WCSession.default.sendMessage(["m": txt], replyHandler: nil, errorHandler: { _ in })
+    }
     func enviar(_ o0: [String: Any]) {
         var o = o0; o["t"] = Date().timeIntervalSince1970
         guard WCSession.isSupported(), WCSession.default.activationState == .activated,

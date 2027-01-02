@@ -60,7 +60,13 @@ final class Tienda: ObservableObject {
     private var salPendiente: (pausa: Bool, hasta: Date)?
     /// 2 ene (Eddy): «guardar» o «descartar» ya mandado al iPhone al terminar una salida o unos intervalos (fase, qué se pidió y esfuerzo)
     @Published var finMandado: (fase: String, orden: String, esf: Int?)?
-    @Published var fasesVivo: FasesIPhone?       // 1.13: intervalos o clase guiada que se hacen en el iPhone
+    let pasosReloj = PasosReloj()
+    @Published var fasesVivo: FasesIPhone? {     // 1.13: intervalos o clase guiada que se hacen en el iPhone
+        didSet {
+            let f = fasesVivo, pie = f?.gps != nil && f?.clase.hasSuffix(":bici") != true && !esDemo
+            pasosReloj.sigue(pie ? f?.id : nil, desde: Date(timeIntervalSince1970: f?.inicio ?? Date().timeIntervalSince1970)) { [weak self] o in self?.conexion.enviarSuelto(o) }
+        }
+    }
     private var ivNombre = "", ivInicio = Date()
     private var vigilar: AnyCancellable?
     private var repetidor: Timer?

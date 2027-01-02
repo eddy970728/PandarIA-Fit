@@ -168,6 +168,10 @@ public class PFWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
 
     private func recibir(_ m: [String: Any]) {
         guard let txt = m["m"] as? String else { return }
+        // 2 ene 2027: pasos y metros del reloj en una salida. Los apunta el GPS del iPhone en su archivo; la parte web no hace falta
+        if txt.contains("\"salPasos\""), let d = txt.data(using: .utf8), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], o["c"] as? String == "salPasos" {
+            NotificationCenter.default.post(name: Notification.Name("PFSalidaReloj"), object: nil, userInfo: o); return
+        }
         if let k = Self.clave(txt) { _ = Self.cola { L in if !L.contains(where: { $0["k"] == k }) { L.append(["k": k, "m": txt]) } } }
         // 27 dic (Eddy): pausar y terminar la salida no pueden esperar a que despierte la parte web: el GPS del iPhone los cumple en el acto
         if let d = txt.data(using: .utf8), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], let c = o["c"] as? String, c == "salPausa" || c == "salFin", let s = o["sal"] as? String {

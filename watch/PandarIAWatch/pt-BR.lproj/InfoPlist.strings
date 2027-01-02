@@ -1,3 +1,4 @@
 /* PandarIA Fit · Apple Watch · textos de los permisos de Salud */
 "NSHealthShareUsageDescription" = "O PandarIA Fit lê sua frequência cardíaca e suas calorias durante o treino para mostrá-las ao vivo. Os dados ficam nos seus dispositivos.";
 "NSHealthUpdateUsageDescription" = "O PandarIA Fit salva seus treinos no Saúde e no Fitness, com a frequência cardíaca e as calorias, para que contem nos seus anéis.";
+"NSMotionUsageDescription" = "O PandarIA Fit conta seus passos durante uma saída a pé para medir melhor a distância. Ficam nos seus dispositivos.";

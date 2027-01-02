@@ -33,6 +33,13 @@ public class PFGpsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate
             guard let s = self, let u = n.userInfo, s.viva, let id = u["sal"] as? String, id == "sal-\(Int64(s.d.double(forKey: "pfgps.ini")))" else { return }
             s.ponPausa(u["pausa"] as? Bool ?? true)
         }
+        // línea «#W,hora ms,pasos,metros»: lo que mide el Apple Watch desde que empezó la salida, para comparar
+        NotificationCenter.default.addObserver(forName: Notification.Name("PFSalidaReloj"), object: nil, queue: .main) { [weak self] n in
+            guard let s = self, let u = n.userInfo, s.viva, !s.d.bool(forKey: "pfgps.pausa"), let id = u["sal"] as? String, id == "sal-\(Int64(s.d.double(forKey: "pfgps.ini")))",
+                  let p = (u["n"] as? NSNumber)?.intValue, p >= 0 else { return }
+            let h = (u["h"] as? NSNumber)?.doubleValue ?? Date().timeIntervalSince1970, m = (u["m"] as? NSNumber)?.doubleValue ?? 0
+            s.escribir("#W,\(Int64(h * 1000)),\(p),\(s.num(m, 1))")
+        }
     }
     // 2 ene 2027 (Eddy) · 5 minutos sin avanzar: un aviso «¿Terminaste?», también con el iPhone bloqueado (y de ahí pasa al reloj). Uno por parada.
     // Avanza si se aleja de donde estaba o si da pasos de verdad; en pausa a mano cuenta el tiempo de la pausa.

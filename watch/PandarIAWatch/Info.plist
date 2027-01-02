@@ -6,6 +6,8 @@
 	<array>
 		<string>workout-processing</string>
 	</array>
+	<key>NSMotionUsageDescription</key>
+	<string>PandarIA Fit cuenta tus pasos durante una salida a pie para medir mejor la distancia. Se quedan en tus dispositivos.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>PandarIA Fit lee tu pulso y tus calorías durante el entreno para mostrártelos en vivo. Los datos se quedan en tus dispositivos.</string>
 	<key>NSHealthUpdateUsageDescription</key>

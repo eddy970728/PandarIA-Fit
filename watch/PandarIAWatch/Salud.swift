@@ -1,6 +1,7 @@
 import Foundation
 import HealthKit
 import WatchKit
+import CoreMotion
 
 // Sesión de entreno del reloj: pulso y calorías en vivo con el sistema de medición de Apple
 // (usa tu edad, peso, sexo y el pulso en tiempo real) y, al terminar, el entreno se guarda en Salud y en Fitness
@@ -127,6 +128,28 @@ final class Salud: NSObject, ObservableObject, HKWorkoutSessionDelegate, HKLiveW
                 DispatchQueue.main.async { self.pulso = Int(v.rounded()); self.pulsos.append(v); self.procesarPulso(v) }
             } else if q == HKQuantityType(.activeEnergyBurned), let v = st.sumQuantity()?.doubleValue(for: .kilocalorie()) {
                 DispatchQueue.main.async { self.kcal = Int(v.rounded()) }
+            }
+        }
+    }
+}
+
+// 2 ene 2027 (Eddy, propuesta 7) · Pasos y metros que mide el propio reloj durante una salida a pie. El iPhone los apunta junto a los suyos
+// para compararlos; de momento no cambian la distancia. Van acumulados: si un envío se pierde, el siguiente lo cubre.
+final class PasosReloj {
+    private let pod = CMPedometer()
+    private var sal: String?
+    private var ultimo = Date.distantPast
+    func sigue(_ id: String?, desde: Date, manda: @escaping ([String: Any]) -> Void) {
+        guard id != sal else { return }
+        if sal != nil { pod.stopUpdates() }
+        sal = id; ultimo = .distantPast
+        guard let id, CMPedometer.isStepCountingAvailable() else { return }
+        pod.startUpdates(from: desde) { [weak self] x, _ in
+            guard let x else { return }
+            DispatchQueue.main.async {
+                guard let s = self, s.sal == id, Date().timeIntervalSince(s.ultimo) >= 10 else { return }
+                s.ultimo = Date()
+                manda(["c": "salPasos", "sal": id, "h": x.endDate.timeIntervalSince1970, "n": x.numberOfSteps.intValue, "m": x.distance?.doubleValue ?? 0])
             }
         }
     }
