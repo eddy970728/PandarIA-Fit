@@ -1135,6 +1135,7 @@ if (fs.existsSync(COPIA07)) {
   // 1.13 · nombres de rutinas traducidos enteros y todo lo que recibe el reloj, en inglés y portugués
   for (const [f, n] of [['agua-flujo-24.mjs', '2.0 (ronda 46): Agua y mascotas como flujo de uso: anotar, otra bebida, deshacer, meta cumplida, mascotas gratis, Premium y por reto, ventanitas sin apilar, es/en/pt en navegador, Android e iPhone'],
     ['diario-flujo-24.mjs', '2.0 (ronda 45): diario de comidas como flujo de uso: buscar, elegir, ración y comida, añadir, corregir, copiar el día anterior, comida guardada, quitar y deshacer, es/en/pt en navegador, Android e iPhone'],
+    ['salidas-02ene.mjs', '2 ene: caminatas con tiempo activo y total, «¿Terminaste?» a los 5 minutos, GPS de entrada, intensidad y calorías según el ritmo, y sin permiso o solo tiempo'],
     ['musculos-02ene.mjs', '2 ene: un músculo que falta ofrece varias formas de arreglarlo con vista previa y deshacer, sin pasar de 20 series, sin alargar la sesión y nunca con dolor, lesión o descarga'],
     ['correcciones-02ene.mjs', '2 ene: las series vuelven tras la descarga aunque se cambie un ejercicio, el peso sube un solo paso, una cifra de más con pesos ligeros no se usa y la primera Bilbo parte de lo último'],
     ['pesos-29.mjs', '2.0 (29 dic): si sobra el peso sube, si no se llega baja, y el día cansado se propone y lo decide la persona'],

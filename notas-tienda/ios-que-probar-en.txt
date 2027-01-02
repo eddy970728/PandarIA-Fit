@@ -1,5 +1,11 @@
 What to test in this 2.0 version:
 
+Walk, run and bike
+• Start without choosing intensity: GPS is on. You will see “Active time”, which stops with you, and “Total time”, which does not.
+• Stop for 5 minutes with the phone locked: the “Are you done?” notice arrives, with “Finish” and “Keep going” in the app and on the watch.
+• When you finish, the intensity is filled in from your pace.
+• Remove the location permission: the app explains it and opens settings.
+
 Watch
 • Walk or run with the iPhone locked and save from the watch: it should say “Sent to iPhone” and close, without repeating.
 

@@ -2,6 +2,7 @@ import Foundation
 import UIKit
 import CoreLocation
 import CoreMotion
+import UserNotifications
 import Capacitor
 
 // PandarIA Fit · Ronda 3 (26 dic 2026): salidas con GPS en el iPhone, también con la pantalla bloqueada.
@@ -33,7 +34,26 @@ public class PFGpsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate
             s.ponPausa(u["pausa"] as? Bool ?? true)
         }
     }
-    private func ponPausa(_ p: Bool) { if d.bool(forKey: "pfgps.pausa") != p { d.set(p, forKey: "pfgps.pausa"); marca(p ? "P" : "S") } }
+    // 2 ene 2027 (Eddy) · 5 minutos sin avanzar: un aviso «¿Terminaste?», también con el iPhone bloqueado (y de ahí pasa al reloj). Uno por parada.
+    // Avanza si se aleja de donde estaba o si da pasos de verdad; en pausa a mano cuenta el tiempo de la pausa.
+    private var ancla: CLLocation?
+    private var anclaT = Date(), anclaPasos = 0, avisado = false
+    private var reloj: Timer?
+    private func avanza(_ l: CLLocation?) { if let l = l { ancla = l }; anclaT = Date(); anclaPasos = max(0, pasosU); avisado = false }
+    private func miraSitio(_ l: CLLocation) {
+        guard l.horizontalAccuracy <= 40 else { return }
+        guard let a = ancla else { ancla = l; return }
+        if l.distance(from: a) > max(30, 2 * l.horizontalAccuracy) { avanza(l) }
+    }
+    private func vigila() {
+        guard viva, !avisado, Date().timeIntervalSince(anclaT) >= 300 else { return }
+        avisado = true
+        guard UIApplication.shared.applicationState != .active, let t = d.string(forKey: "pfgps.parT"), !t.isEmpty else { return }
+        let c = UNMutableNotificationContent(); c.title = t; c.body = d.string(forKey: "pfgps.parX") ?? ""; c.sound = .default; c.threadIdentifier = "pf-salida"
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "pf-salida-parada", content: c, trigger: nil))
+    }
+    private func quitaAviso() { UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ["pf-salida-parada"]) }
+    private func ponPausa(_ p: Bool) { if d.bool(forKey: "pfgps.pausa") != p { d.set(p, forKey: "pfgps.pausa"); marca(p ? "P" : "S"); ancla = nil; avanza(nil) } }
 
     // fuera de la copia de iCloud: la ruta solo se copia si la persona lo activa en la app
     private var url: URL {
@@ -93,6 +113,7 @@ public class PFGpsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate
         f = try? FileHandle(forWritingTo: u); _ = try? f?.seekToEnd()
         viva = true; n = 0
         if !nueva { n = ((try? String(contentsOf: u, encoding: .utf8)) ?? "").split(separator: "\n", omittingEmptySubsequences: true).count; marca("R") }
+        ancla = nil; avanza(nil); reloj?.invalidate(); reloj = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in self?.vigila() }
         let g = gestor()
         g.allowsBackgroundLocationUpdates = true
         g.showsBackgroundLocationIndicator = true
@@ -114,13 +135,15 @@ public class PFGpsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate
                 guard let s = self, s.viva else { return }
                 let p = s.pasos0 + x.numberOfSteps.intValue, m = s.metros0 + (x.distance?.doubleValue ?? 0)
                 if p == s.pasosU { return }
-                s.pasosU = p; s.d.set(p, forKey: "pfgps.pasos"); s.d.set(m, forKey: "pfgps.metros")
+                s.pasosU = p; if !s.d.bool(forKey: "pfgps.pausa"), p - s.anclaPasos >= 20 { s.avanza(nil) }
+                s.d.set(p, forKey: "pfgps.pasos"); s.d.set(m, forKey: "pfgps.metros")
                 s.escribir("#T,\(Int64(x.endDate.timeIntervalSince1970 * 1000)),\(p),\(s.num(m, 1))")
             }
         }
     }
     private func detener() {
         viva = false
+        reloj?.invalidate(); reloj = nil; quitaAviso()
         pod.stopUpdates()
         lm?.stopUpdatingLocation(); lm?.allowsBackgroundLocationUpdates = false
         alt.stopRelativeAltitudeUpdates(); altura = nil
@@ -131,7 +154,9 @@ public class PFGpsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate
             guard self.perm() == "si" else { call.reject("permiso"); return }
             if self.viva { self.detener() }
             self.d.set(true, forKey: "pfgps.activa"); self.d.set(false, forKey: "pfgps.pausa"); self.d.set(Double(self.ms()), forKey: "pfgps.ini")
-            self.d.set(call.getString("id") ?? "", forKey: "pfgps.id"); for k in ["alt", "pasos", "metros"] { self.d.removeObject(forKey: "pfgps." + k) }
+            self.d.set(call.getString("id") ?? "", forKey: "pfgps.id")
+            let tx = call.getObject("textos"); self.d.set(tx?["paradoT"] as? String ?? "", forKey: "pfgps.parT"); self.d.set(tx?["paradoX"] as? String ?? "", forKey: "pfgps.parX")
+            for k in ["alt", "pasos", "metros"] { self.d.removeObject(forKey: "pfgps." + k) }
             self.arrancar(nueva: true); call.resolve(self.est())
         }
     }
@@ -160,14 +185,16 @@ public class PFGpsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate
     }
     @objc func parar(_ call: CAPPluginCall) { enMain { self.d.set(false, forKey: "pfgps.activa"); self.detener(); call.resolve() } }
     @objc func borrar(_ call: CAPPluginCall) {
-        enMain { if !self.viva { try? FileManager.default.removeItem(at: self.url); for k in ["activa", "pausa", "ini", "id", "alt", "pasos", "metros"] { self.d.removeObject(forKey: "pfgps." + k) } }; call.resolve() }
+        enMain { if !self.viva { try? FileManager.default.removeItem(at: self.url); for k in ["activa", "pausa", "ini", "id", "alt", "pasos", "metros", "parT", "parX"] { self.d.removeObject(forKey: "pfgps." + k) } }; call.resolve() }
     }
     @objc func ajustes(_ call: CAPPluginCall) { enMain { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }; call.resolve() } }
 
     // línea: hora ms, latitud, longitud, precisión, rapidez (−1 si no hay), altitud, precisión de la altitud, altura del barómetro
     public func locationManager(_ manager: CLLocationManager, didUpdateLocations L: [CLLocation]) {
+        vigila()
         guard viva, !d.bool(forKey: "pfgps.pausa") else { return }
         for l in L where l.horizontalAccuracy >= 0 && abs(l.timestamp.timeIntervalSinceNow) < 10 {
+            miraSitio(l)
             let v = l.speed >= 0 && !(l.speedAccuracy > 1.5) ? num(l.speed, 2) : "-1"
             let b = altura.map { num($0, 2) } ?? ""
             escribir("\(Int64(l.timestamp.timeIntervalSince1970 * 1000)),\(num(l.coordinate.latitude, 7)),\(num(l.coordinate.longitude, 7)),\(num(l.horizontalAccuracy, 1)),\(v),\(l.verticalAccuracy > 0 ? num(l.altitude, 1) : ""),\(l.verticalAccuracy > 0 ? num(l.verticalAccuracy, 1) : ""),\(b)")

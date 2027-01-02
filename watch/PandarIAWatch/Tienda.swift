@@ -702,6 +702,11 @@ final class Tienda: ObservableObject {
         let iv = f.tipo == "intervalos"
         var o: [String: Any] = ["t": Date().timeIntervalSince1970, "id": f.id]
         switch c {
+        case "salSigo" where f.gps != nil:
+            o["sal"] = f.id; o["id"] = UUID().uuidString; o["c"] = "salSigo"
+            var g = f; g.gps?.preg = false; fasesVivo = g
+            conexion.enviarSegura(o); WKInterfaceDevice.current().play(.click)
+            return
         case "pausa" where f.gps != nil, "salFin" where f.gps != nil:
             // 27 dic (Eddy): se guarda y se repite hasta que el iPhone la confirma, y aquí se ve en el acto
             o["sal"] = f.id; o["id"] = UUID().uuidString; o["c"] = c == "pausa" ? "salPausa" : "salFin"

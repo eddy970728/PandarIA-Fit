@@ -27,7 +27,11 @@ import java.nio.charset.StandardCharsets;
     @Permission(alias = "pasos", strings = { "android.permission.ACTIVITY_RECOGNITION" }) })
 public class PandaGpsPlugin extends Plugin {
     private static WeakReference<PandaGpsPlugin> yo = new WeakReference<>(null);
-    @Override public void load() { yo = new WeakReference<>(this); }
+    static volatile boolean visible = false;   // con la app delante, la pregunta de los 5 minutos la hace ella
+    @Override public void load() { yo = new WeakReference<>(this); visible = true; }
+    @Override protected void handleOnResume() { super.handleOnResume(); visible = true; }
+    @Override protected void handleOnPause() { visible = false; super.handleOnPause(); }
+    @Override protected void handleOnDestroy() { visible = false; super.handleOnDestroy(); }
 
     static void punto(String s, int i) { PandaGpsPlugin p = yo.get(); if (p == null) return; JSObject d = new JSObject(); d.put("l", s); d.put("i", i); p.notifyListeners("punto", d, false); }
 

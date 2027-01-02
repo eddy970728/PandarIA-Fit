@@ -75,8 +75,8 @@ public class SalidaService extends Service implements LocationListener, SensorEv
         pausa = p.getBoolean("pausa", false); pausado = p.getLong("pausado", 0); pausaDesde = p.getLong("pausaDesde", 0);
         if (!primerPlano()) { fin(); return START_NOT_STICKY; }
         if (!arrancada) arrancar(ACT_EMPEZAR.equals(a));
-        if (ACT_PAUSA.equals(a) && !pausa) { pausa = true; pausaDesde = System.currentTimeMillis(); marca("P"); guardarPausa(); }
-        else if (ACT_SEGUIR.equals(a) && pausa) { pausa = false; pausado += Math.max(0, System.currentTimeMillis() - pausaDesde); pausaDesde = 0; marca("S"); guardarPausa(); }
+        if (ACT_PAUSA.equals(a) && !pausa) { pausa = true; pausaDesde = System.currentTimeMillis(); marca("P"); guardarPausa(); ancla = null; avanza(null); }
+        else if (ACT_SEGUIR.equals(a) && pausa) { pausa = false; pausado += Math.max(0, System.currentTimeMillis() - pausaDesde); pausaDesde = 0; marca("S"); guardarPausa(); ancla = null; avanza(null); }
         else if (ACT_TEXTO.equals(a)) { }
         avisar();
         return START_STICKY;
@@ -110,19 +110,37 @@ public class SalidaService extends Service implements LocationListener, SensorEv
             Sensor c = sm.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
             if (c != null) { cuenta0 = -1; pasosU = pasos; try { if (sm.registerListener(this, c, SensorManager.SENSOR_DELAY_NORMAL, 0)) escribir("#T," + System.currentTimeMillis() + "," + pasos + ",0"); } catch (Exception ignored) { } }
         }
-        h.removeCallbacks(vigila); h.postDelayed(vigila, 15000);
+        ancla = null; avanza(null); h.removeCallbacks(vigila); h.postDelayed(vigila, 15000);
+    }
+    // 2 ene 2027 (Eddy) · 5 minutos sin avanzar: un aviso «¿Terminaste?», también con la pantalla apagada. Uno por parada.
+    // Avanza si se aleja de donde estaba o si da pasos de verdad; en pausa a mano cuenta el tiempo de la pausa.
+    static final String CANAL_P = "pf_salida_parada"; static final int NID_P = 2113;
+    private Location ancla = null; private long anclaT = 0; private int anclaPasos = 0; private boolean avisado = false;
+    private void avanza(Location l) { if (l != null) ancla = l; anclaT = SystemClock.elapsedRealtime(); anclaPasos = pasos; if (avisado) { avisado = false; quitaParada(); } }
+    private void quitaParada() { NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE); if (nm != null) try { nm.cancel(NID_P); } catch (Exception ignored) { } }
+    private void miraParada() {
+        if (!arrancada || avisado || anclaT == 0 || SystemClock.elapsedRealtime() - anclaT < 300000L) return;
+        avisado = true; String t = cfg.optString("paradoT", ""); NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        if (t.isEmpty() || nm == null || PandaGpsPlugin.visible) return;   // con la app delante lo pregunta ella
+        try {
+            if (Build.VERSION.SDK_INT >= 26) { NotificationChannel c = new NotificationChannel(CANAL_P, t, NotificationManager.IMPORTANCE_HIGH); c.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC); nm.createNotificationChannel(c); }
+            int f = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0), ic = getResources().getIdentifier("ic_stat_pandaria", "drawable", getPackageName());
+            Intent abrir = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("pandariafit://salida"), this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            nm.notify(NID_P, new NotificationCompat.Builder(this, CANAL_P).setSmallIcon(ic != 0 ? ic : getApplicationInfo().icon).setContentTitle(t).setContentText(cfg.optString("paradoX", "")).setStyle(new NotificationCompat.BigTextStyle().bigText(cfg.optString("paradoX", "")))
+                .setContentIntent(PendingIntent.getActivity(this, 2113, abrir, f)).setAutoCancel(true).setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).setVisibility(NotificationCompat.VISIBILITY_PUBLIC).build());
+        } catch (Exception ignored) { }
     }
     private int pasos = 0, pasosU = 0; private float cuenta0 = -1; private long pasoT = 0;
     // línea «#T,hora ms,pasos,0»: acumulado desde que empezó la salida, como mucho una por segundo. El sensor cuenta desde que se encendió el teléfono
     private void paso(SensorEvent e) {
         float c = e.values[0]; if (cuenta0 < 0 || c < cuenta0) { cuenta0 = c; return; }
-        pasos += Math.round(c - cuenta0); cuenta0 = c; if (pasos == pasosU) return;
+        pasos += Math.round(c - cuenta0); cuenta0 = c; if (pasos == pasosU) return; if (!pausa && pasos - anclaPasos >= 20) avanza(null);
         long t = System.currentTimeMillis() - Math.max(0, Math.min(15000, (SystemClock.elapsedRealtimeNanos() - e.timestamp) / 1000000L));
         if (t - pasoT < 1000) return;
         pasoT = t; pasosU = pasos; prefs(this).edit().putInt("pasos", pasos).apply(); escribir("#T," + t + "," + pasos + ",0");
     }
 
-    private final Runnable vigila = new Runnable() { @Override public void run() { vaciar(); if (arrancada) h.postDelayed(this, 15000); } };
+    private final Runnable vigila = new Runnable() { @Override public void run() { vaciar(); miraParada(); if (arrancada) h.postDelayed(this, 15000); } };
 
     @Override
     public void onSensorChanged(SensorEvent e) {
@@ -139,7 +157,8 @@ public class SalidaService extends Service implements LocationListener, SensorEv
     public void onLocationChanged(Location l) {
         if (pausa || l == null) return;
         long edad = (SystemClock.elapsedRealtimeNanos() - l.getElapsedRealtimeNanos()) / 1000000L; if (edad > 10000) return;   // un punto viejo guardado por el teléfono no vale
-        long t = System.currentTimeMillis() - Math.max(0, edad);
+        long t = System.currentTimeMillis() - Math.max(0, edad); float pr = l.hasAccuracy() ? l.getAccuracy() : 25f;
+        if (pr <= 40) { if (ancla == null) ancla = l; else if (l.distanceTo(ancla) > Math.max(30f, 2 * pr)) avanza(l); }
         String v = l.hasSpeed() && !(Build.VERSION.SDK_INT >= 26 && l.hasSpeedAccuracy() && l.getSpeedAccuracyMetersPerSecond() > 1.5f) ? String.format(Locale.US, "%.2f", l.getSpeed()) : "-1";
         String va = Build.VERSION.SDK_INT >= 26 && l.hasVerticalAccuracy() ? String.format(Locale.US, "%.1f", l.getVerticalAccuracyMeters()) : "";
         String s = String.format(Locale.US, "%d,%.7f,%.7f,%.1f,%s,%s,%s,%s", t, l.getLatitude(), l.getLongitude(), l.hasAccuracy() ? l.getAccuracy() : 25f, v,
@@ -176,7 +195,7 @@ public class SalidaService extends Service implements LocationListener, SensorEv
     private void avisar() { NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE); if (nm != null && arrancada) try { nm.notify(NID, nota()); } catch (Exception ignored) { } }
 
     private void fin() {
-        arrancada = false; viva = false; h.removeCallbacks(vigila);
+        arrancada = false; viva = false; h.removeCallbacks(vigila); quitaParada();
         try { if (lm != null) lm.removeUpdates(this); } catch (Exception ignored) { }
         try { if (sm != null) sm.unregisterListener(this); } catch (Exception ignored) { }
         try { if (out != null) out.close(); } catch (Exception ignored) { } out = null;

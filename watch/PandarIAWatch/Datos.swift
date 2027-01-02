@@ -227,6 +227,8 @@ struct FasesIPhone: Decodable, Equatable {
         let vuelta: Int       // kilómetros o millas enteros
         let mov: Double       // segundos en movimiento…
         let t: Double         // …a esta hora
+        var tot: Double?      // 2 ene: segundos desde que empezó, sin pararse nunca
+        var preg: Bool?       // 5 minutos sin avanzar: «¿Terminaste?»
         var corre: Bool       // en marcha y con señal
         let medio: String
         let medioU: String

@@ -70,7 +70,7 @@
      «rechazos» con el motivo, y el reloj lo enseña. */
   const rechazos = () => (S.watchRech = (Array.isArray(S.watchRech) ? S.watchRech : []).filter(x => x && Date.now() - x.t < 864e5).slice(-8));
   const rechazar = (id, txt) => { if (!id){ avisoReloj(txt); return; } if (yaHecho(id)) return; marcar(id); rechazos().push({id, txt, t: Date.now()}); };
-  const DURAS = ['agua', 'aguaDeshacer', 'comida', 'comidaDeshacer', 'diaCalor', 'ayunoEmpezar', 'ayunoTerminar', 'ayunoPlan', 'mpExtraHecho', 'comidaVoz', 'salPausa', 'salFin', 'ivGuardar', 'ivDescartar'];
+  const DURAS = ['agua', 'aguaDeshacer', 'comida', 'comidaDeshacer', 'diaCalor', 'ayunoEmpezar', 'ayunoTerminar', 'ayunoPlan', 'mpExtraHecho', 'comidaVoz', 'salPausa', 'salFin', 'salSigo', 'ivGuardar', 'ivDescartar'];
   // 2 ene: guardar o descartar al terminar (salida con GPS, intervalos) también se confirma; los relojes de antes las mandan sin «fin»
   const claveOrden = o => o && /^sal/.test(o.c) && !o.sal || o && /^iv(Guardar|Descartar)$/.test(o.c) && !o.fin ? null : o && DURAS.includes(o.c) && o.id ? String(o.id) : o && o.c === 'sesionReloj' && o.s && o.s.id ? 's:' + o.s.id : null;
   function aguaReloj(){
@@ -470,6 +470,7 @@
       // 1.13 · intervalos y clases guiadas desde el reloj (para todos: es el mando del iPhone)
       case 'ivPausa': if (typeof INT !== 'undefined' && INT && (o.pausa == null || !!o.pausa !== !!INT.paused)) A.intPause(); break;
       case 'salPausa': if (window.PF_salida) PF_salida.orden('pausa', o.sal || o.id, o.pausa); break;
+      case 'salSigo': if (window.PF_salida) PF_salida.orden('sigo', o.sal || o.id); break;
       case 'salFin': if (window.PF_salida) PF_salida.orden('fin', o.sal || o.id); break;
       case 'gymAyuda': if (window.PF_gimnasio) PF_gimnasio.pideReloj(o.cod || ''); break;   // 28 dic (Eddy): pedir ayuda a un amigo desde el reloj
       case 'ivSaltar': if (typeof INT !== 'undefined' && INT && (o.id == null || o.id === INT.start + '-' + INT.i)) A.intSkip(); break;

@@ -1,5 +1,11 @@
 O que testar nesta versão 2.0:
 
+Caminhar, correr e bicicleta
+• Comece sem escolher a intensidade: o GPS vai ligado. Você verá «Tempo ativo», que para com você, e «Tempo total», que não.
+• Pare 5 minutos com o telefone bloqueado: chega o aviso «Você terminou?», com «Terminar» e «Continuo» no app e no relógio.
+• Ao terminar, a intensidade vem preenchida conforme seu ritmo.
+• Tire a permissão de localização: o app explica e abre os ajustes.
+
 Relógio
 • Caminhe ou corra com o iPhone bloqueado e salve pelo relógio: deve dizer «Enviado ao iPhone» e fechar, sem repetir.
 

@@ -291,12 +291,19 @@ struct SalidaVivoView: View {
                     }
                 }
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(g.km).font(.system(size: 46, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                    Text(g.km).font(.system(size: g.tot == nil ? 46 : 38, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
                     Text(g.uni).font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.pfGris)
                 }
                 .opacity(aod ? 0.7 : 1)
+                // 2 ene (Eddy): el activo se para contigo; el total no se para nunca
+                if let tot = g.tot {
+                    HStack(spacing: 8) {
+                        dato(textoReloj(g.mov + mas), L("Activo", "Active", "Ativo"))
+                        dato(textoReloj(tot + min(20, max(0, ctx.date.timeIntervalSince1970 - g.t))), L("Total", "Total", "Total"))
+                    }
+                }
                 HStack(spacing: 8) {
-                    dato(textoReloj(g.mov + mas), L("Tiempo", "Time", "Tempo"))
+                    if g.tot == nil { dato(textoReloj(g.mov + mas), L("Tiempo", "Time", "Tempo")) }
                     dato(g.medio, L("Media", "Average", "Média") + " " + g.medioU)
                     if let a = g.ahora { dato(a, L("Ahora", "Now", "Agora")) }
                 }
@@ -314,10 +321,22 @@ struct SalidaVivoView: View {
             .padding(.horizontal, 6)
         }
         .background(Color.black.ignoresSafeArea())
+        .overlay { if g.preg == true && tienda.salTermina == nil { pregunta } }
+        .onChange(of: g.preg) { _, p in if p == true { WKInterfaceDevice.current().play(.notification) } }
         .confirmationDialog(L("¿Terminar la salida?", "Finish the outing?", "Terminar a saída?"), isPresented: $terminando, titleVisibility: .visible) {
             Button(L("Terminar", "Finish", "Terminar")) { tienda.ordenFases("salFin") }
             Button(L("Seguir", "Keep going", "Continuar"), role: .cancel) {}
         }
+    }
+    // 5 minutos sin avanzar: la misma pregunta que en el iPhone
+    private var pregunta: some View {
+        VStack(spacing: 8) {
+            Text(L("¿Terminaste?", "Are you done?", "Você terminou?")).font(.system(size: 17, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+            Text(L("Llevas 5 minutos sin avanzar", "You have not moved for 5 minutes", "Você está há 5 minutos sem avançar")).font(.system(size: 13)).foregroundStyle(Color.pfGris).multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.7)
+            Button(L("Terminar", "Finish", "Terminar")) { tienda.ordenFases("salFin") }.buttonStyle(.borderedProminent).tint(.pfNaranja)
+            Button(L("Sigo", "Keep going", "Continuo")) { tienda.ordenFases("salSigo") }.buttonStyle(.bordered)
+        }
+        .padding(.horizontal, 6).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.black.ignoresSafeArea())
     }
     private func cabeza(_ d: Date) -> String {
         if let t = tienda.salTermina { return d.timeIntervalSince(t) < 12 ? L("Terminando", "Finishing", "Terminando") : L("Ábrela en el iPhone para guardar", "Open it on iPhone to save", "Abra no iPhone para salvar") }

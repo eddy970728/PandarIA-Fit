@@ -145,7 +145,7 @@ public class PFWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
     // la había cerrado iOS, y se perdía. Ahora se guarda antes de avisar y solo se borra cuando la app confirma que la aplicó.
     private static let claveCola = "pfReloj.cola"
     private static let candado = NSLock()
-    private static let duras: Set<String> = ["agua", "aguaDeshacer", "comida", "comidaDeshacer", "diaCalor", "ayunoEmpezar", "ayunoTerminar", "ayunoPlan", "mpExtraHecho", "salPausa", "salFin", "ivGuardar", "ivDescartar"]
+    private static let duras: Set<String> = ["agua", "aguaDeshacer", "comida", "comidaDeshacer", "diaCalor", "ayunoEmpezar", "ayunoTerminar", "ayunoPlan", "mpExtraHecho", "salPausa", "salFin", "salSigo", "ivGuardar", "ivDescartar"]
     private static func clave(_ txt: String) -> String? {
         guard let d = txt.data(using: .utf8), let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], let c = o["c"] as? String else { return nil }
         if c == "sesionReloj" { return ((o["s"] as? [String: Any])?["id"] as? String).map { "s:" + $0 } }
