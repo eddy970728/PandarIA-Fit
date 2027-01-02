@@ -1,24 +1,16 @@
 What to test in this 2.0 version:
 
-Photos
-• Open the recipes Congrí, Asado de tira or Lechón asado, or the food Egg: the photo appears. Offline you see the ones you already opened.
+Watch
+• Walk or run with the iPhone locked and save from the watch: it should say “Sent to iPhone” and close, without repeating.
 
-Large text
-• With “Very large” text, drag the panda and open the menus: nothing leaves the screen.
-• Rotate the phone during a rest: the buttons are always visible.
+Routines
+• In “Muscles pending this week”, tap “See how to fix it”: you get several options and what would change before accepting. Then try “Undo”.
+• If a routine was left with fewer sets after a deload, PandarIA offers to bring them back.
+• In a deload week, swap an exercise mid-workout: when the week ends, your sets and weight come back.
 
 Workout
-• Mark red pain in an exercise and tap to swap it: it asks what hurts and suggests nothing that loads that area.
-• The state of the day gives no number until you answer the check-in.
-• If you cannot lift a weight, enter 0 reps: it offers to lower it.
-• With an injury marked, the plan also avoids variants of that exercise.
+• Type an extra digit in a light exercise (for example 60 instead of 6): it asks before saving.
+• The first Bilbo set after a break starts from the last weight you lifted.
 
-Nutrition
-• With an allergy or diet marked, each dish says what is swapped.
-
-Ask PandarIA
-• Ask about supplements: with pregnancy, medication or an illness marked, it gives no doses.
-• Type “I see no results” or “fever” and check the answer.
-
-GPS
-• An outing of 20 minutes or more.
+Settings
+• “What PandarIA learned”: each item says what it is used for and what is missing for more confidence. Is it clear?

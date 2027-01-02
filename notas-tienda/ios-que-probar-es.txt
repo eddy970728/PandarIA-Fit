@@ -1,24 +1,16 @@
 Qué probar en esta versión 2.0:
 
-Fotos
-• Abre las recetas Congrí, Asado de tira o Lechón asado, o el alimento Huevo: sale su foto. Sin internet se ve la que ya abriste.
+Reloj
+• Camina o corre con el iPhone bloqueado y guarda desde el reloj: debe decir «Enviado al iPhone» y cerrarse, sin repetirse.
 
-Texto grande
-• Con texto «Muy grande», arrastra el panda y abre los menús: nada se sale de la pantalla.
-• Gira el teléfono en un descanso: los botones se ven siempre.
+Rutinas
+• En «Músculos pendientes esta semana», toca «Ver cómo solucionarlo»: salen varias opciones y lo que cambiaría antes de aceptar. Después, prueba «Deshacer».
+• Si una rutina se quedó con menos series tras una descarga, PandarIA te ofrece devolverlas.
+• En semana de descarga, cambia un ejercicio a mitad del entreno: al terminar la semana vuelven tus series y tu peso.
 
 Entreno
-• Marca dolor rojo en un ejercicio y toca cambiarlo: pregunta qué te duele y no propone nada que cargue esa zona.
-• El estado del día no da un número hasta que contestes el check-in.
-• Si no puedes con un peso, escribe 0 repeticiones: ofrece bajarlo.
-• Con una lesión marcada, el plan evita también las variantes de ese ejercicio.
+• Escribe una cifra de más en un ejercicio ligero (por ejemplo 60 en vez de 6): pregunta antes de guardarla.
+• La primera serie Bilbo tras una pausa parte de lo último que levantaste.
 
-Nutrición
-• Con alergia o dieta marcada, cada plato dice qué se cambia.
-
-Consulta
-• Pregunta por suplementos: con embarazo, medicación o una enfermedad marcada no da dosis.
-• Escribe «no veo resultados» o «tengo fiebre» y mira la respuesta.
-
-GPS
-• Una salida de 20 minutos o más.
+Ajustes
+• «Qué aprendió PandarIA»: cada cosa dice para qué se usa y cuánto falta para más confianza. ¿Se entiende?

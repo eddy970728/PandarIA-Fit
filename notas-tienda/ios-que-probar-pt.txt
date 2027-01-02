@@ -1,24 +1,16 @@
 O que testar nesta versão 2.0:
 
-Fotos
-• Abra as receitas Congrí, Asado de tira ou Lechón asado, ou o alimento Ovo: a foto aparece. Sem internet você vê as que já abriu.
+Relógio
+• Caminhe ou corra com o iPhone bloqueado e salve pelo relógio: deve dizer «Enviado ao iPhone» e fechar, sem repetir.
 
-Texto grande
-• Com o texto “Muito grande”, arraste o panda e abra os menus: nada sai da tela.
-• Gire o celular durante um descanso: os botões ficam sempre visíveis.
+Rotinas
+• Em «Músculos pendentes nesta semana», toque em «Ver como resolver»: aparecem várias opções e o que mudaria antes de aceitar. Depois, teste «Desfazer».
+• Se uma rotina ficou com menos séries depois de um deload, o PandarIA oferece devolvê-las.
+• Na semana de deload, troque um exercício no meio do treino: ao terminar a semana, voltam suas séries e seu peso.
 
 Treino
-• Marque dor vermelha em um exercício e toque para trocar: ele pergunta o que dói e não propõe nada que carregue essa região.
-• O estado do dia não mostra número até você responder ao check-in.
-• Se não conseguir com um peso, escreva 0 repetições: ele oferece baixar.
-• Com uma lesão marcada, o plano evita também as variantes desse exercício.
+• Digite um número a mais em um exercício leve (por exemplo 60 em vez de 6): pergunta antes de salvar.
+• A primeira série Bilbo depois de uma pausa parte do último peso que você levantou.
 
-Nutrição
-• Com alergia ou dieta marcada, cada prato diz o que é trocado.
-
-Consulta
-• Pergunte sobre suplementos: com gravidez, medicação ou uma doença marcada, ele não dá doses.
-• Escreva “não vejo resultados” ou “febre” e veja a resposta.
-
-GPS
-• Uma saída de 20 minutos ou mais.
+Ajustes
+• «O que o PandarIA aprendeu»: cada item diz para que serve e quanto falta para mais confiança. Dá para entender?
