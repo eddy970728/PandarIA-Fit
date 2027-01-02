@@ -58,6 +58,8 @@ final class Tienda: ObservableObject {
     @Published var intervalos: SesionIntervalos? // actividad de Mi PandarIA hecha en el reloj (Premium)
     @Published var salTermina: Date?             // se pidió terminar la salida desde el reloj
     private var salPendiente: (pausa: Bool, hasta: Date)?
+    /// 2 ene (Eddy): «guardar» o «descartar» ya mandado al iPhone al terminar una salida o unos intervalos (fase, qué se pidió y esfuerzo)
+    @Published var finMandado: (fase: String, orden: String, esf: Int?)?
     @Published var fasesVivo: FasesIPhone?       // 1.13: intervalos o clase guiada que se hacen en el iPhone
     private var ivNombre = "", ivInicio = Date()
     private var vigilar: AnyCancellable?
@@ -668,7 +670,8 @@ final class Tienda: ObservableObject {
     }
     // El iPhone manda la fase actual: el reloj la enseña, vibra al cambiar y empieza la sesión de Salud
     func aplicarFases(_ f: FasesIPhone?) {
-        guard var f else { if fasesVivo != nil { fasesVivo = nil }; salPendiente = nil; salTermina = nil; return }
+        guard var f else { if fasesVivo != nil { fasesVivo = nil }; salPendiente = nil; salTermina = nil; finMandado = nil; return }
+        if f.id != finMandado?.fase { finMandado = nil }
         // lo que acabas de tocar manda unos segundos: un estado viejo del iPhone no lo deshace
         if f.gps == nil { salPendiente = nil; salTermina = nil }
         else if let p = salPendiente { if (f.pausa != nil) == p.pausa || Date() > p.hasta { salPendiente = nil } else { f.pausa = p.pausa ? 0 : nil; f.gps?.corre = !p.pausa } }
@@ -713,8 +716,13 @@ final class Tienda: ObservableObject {
         case "ronda": o["c"] = "ivRonda"
         case "hecho": o["c"] = "guiHecho"
         // 2.0 (Eddy, 21 dic): al terminar unos intervalos se guarda o descarta también desde el reloj (antes se quedaba esperando al iPhone)
-        case "guardar": o["c"] = "ivGuardar"; if let esf { o["esf"] = esf }
-        case "descartar": o["c"] = "ivDescartar"
+        // 2 ene (Eddy): con el iPhone bloqueado se perdía y volvía a preguntar. Ahora se repite hasta que el iPhone lo confirma y aquí se dice «Enviado»
+        case "guardar", "descartar":
+            o["c"] = c == "guardar" ? "ivGuardar" : "ivDescartar"; o["fin"] = f.id; o["id"] = UUID().uuidString
+            if c == "guardar", let esf { o["esf"] = esf }
+            finMandado = (f.id, c, esf)
+            conexion.enviarSegura(o); WKInterfaceDevice.current().play(.click)
+            return
         default: return
         }
         conexion.enviar(o)

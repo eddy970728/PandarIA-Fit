@@ -2381,7 +2381,7 @@ function suggestSet0(routine, item, idx){
   let hist=(normal.length?normal:hist0).slice(0,3);
   // 30 dic (usuarios difíciles): un peso muy lejos de lo suyo (675 en vez de 67,5, o 6 en vez de 60) no es la referencia: se sigue desde la sesión anterior. Si lo repite, era de verdad y se toma
   let atip=0;
-  if (ex.mode==='p' && !ex.lastre && hist.length>1){ const tk=h=>Math.max(0,...h.sets.filter(x=>!x.m).map(x=>+x.kg||0)), [k0,k1,k2]=hist.map(tk), KA=kb('carga.atipica'), raro=(a,b)=>b>=10&&(a>=b*KA.sube||(b>=20&&a>0&&a<=b*KA.baja));
+  if (ex.mode==='p' && !ex.lastre && hist.length>1){ const tk=h=>Math.max(0,...h.sets.filter(x=>!x.m).map(x=>+x.kg||0)), [k0,k1,k2]=hist.map(tk), KA=kb('carga.atipica'), raro=(a,b)=>(b>=10||(b>0&&a>=b+10))&&(a>=b*KA.sube||(b>=20&&a>0&&a<=b*KA.baja));
     if (raro(k0,k1) && !(k2>0&&raro(k1,k2)) && !(k0>k1&&hist[1].intensity<=4&&k0<k1*3) && (k0>k1||hist[0].sets.every(x=>x.m||(+x.reps||0)>=range[0]))){ atip=k0; hist=hist.slice(1); } }
   const res={kg:set.kg, reps:set.reps, time:set.time, why:''};
   // partes de un método especial: mismo peso que la serie principal (−20 % en cada bajada)
@@ -2396,6 +2396,10 @@ function suggestSet0(routine, item, idx){
   }
   if (set.m==='bilbo'){ const K=kb('metodo.bilbo'), base=metKg(item,30)||set.kg;
     const lastB=hist0.map(h=>h.sets.find(x=>x.m==='bilbo')).find(Boolean);
+    // 2 ene: la primera serie Bilbo también parte de lo último que levantaste y de la pausa, no solo del peso escrito en la rutina
+    if (!lastB && routine && routine.pandaria && hist0[0]){ const dv=kb('fuerza.e1rm').div, L0=hist0[0].sets.filter(x=>x&&x.t!=='c'&&+x.kg>0&&+x.reps>0), q=+(set.kg||base)||0;
+      if (L0.length && q>0){ const pz=pausaFac(hist0[0].date), st=incFor(ex), tope=Math.min(Math.max(...L0.map(x=>+x.kg)), Math.max(...L0.map(x=>+x.kg*(1+ +x.reps/dv)))/(1+K.min/dv)), k=Math.max(Math.min(st,q),Math.min(q,Math.floor(Math.min(q,tope)*pz.f/st+1e-6)*st));
+        if (k<q-1e-6) return {kg:k, reps:K.min, time:null, why:pz.f<1?`Volviste tras ${Math.round(pz.days)} días: ajustamos el peso`:'Serie Bilbo: todas las repeticiones que puedas (mínimo 15), parando 1 a 3 antes del fallo'}; } }
     if (!lastB) return {kg:set.kg||base, reps:K.min, time:null, why:'Serie Bilbo: todas las repeticiones que puedas (mínimo 15), parando 1 a 3 antes del fallo'};
     if (!routine||!routine.pandaria) return {kg:lastB.kg, reps:K.min, time:null, why:'Lo de la última vez'};
     // 2.0 (ronda 52): tras una pausa larga rige «Volver tras una pausa» y el salto nunca pasa del 10 % (o un disco), como en los demás ejercicios
@@ -2500,7 +2504,7 @@ function suggestSet0(routine, item, idx){
       if (nuevo>kg){ kg=nuevo; res.why='Te sobraron muchas repeticiones: sube el peso'; } }
     // 26 dic: si en la semana de recuperación rendiste más de lo que tocaba (más repeticiones con menos peso), se sigue desde ahí
     { const D=hist0.filter(h=>h.fase==='descarga'&&!h.aj&&h.date>last.date&&!normal.includes(h)); if (D.length && kg>0 && !twoFails){ const div=kb('fuerza.e1rm').div, mx=Math.max(0,...D.flatMap(h=>h.sets.filter(x=>!x.m&&+x.kg>0&&+x.reps>0&&+x.reps<=20).map(x=>+x.kg*(1+(+x.reps+Math.min(3,+x.rir||0))/div)))), rp=Math.floor((mx/kg-1)*div+1e-6);
-      if (rp>reps){ const k1=subeA(kg,incFor(ex),incFor(ex)); if (rp>range[1] && k1>kg && mx/(1+range[0]/div)>=k1-1e-6){ kg=k1; reps=range[0]; } else reps=Math.max(reps,Math.min(rp,range[1])); res.why=tx('En tu semana de descarga rendiste más: seguimos desde ahí','You did more in your deload week: we carry on from there',{pt:'Na sua semana de deload você rendeu mais: seguimos daí'}); } } }
+      if (rp>reps){ const k1=subeA(kg,incFor(ex),incFor(ex)); if (rp>range[1] && k1>kg && !(kg>(+ref.kg||0)+1e-6) && mx/(1+range[0]/div)>=k1-1e-6){ kg=k1; reps=range[0]; } else reps=Math.max(reps,Math.min(rp,range[1])); res.why=tx('En tu semana de descarga rendiste más: seguimos desde ahí','You did more in your deload week: we carry on from there',{pt:'Na sua semana de deload você rendeu mais: seguimos daí'}); } } }
     const base0=kg; // peso que tocaría sin ajustes de pausa, cansancio ni descarga (para el tope)
     const KP=kb('regreso.pausa'), PD=(+(S.profile||{}).age||0)>=KP.edadMayor?KP.diasMayor:KP.dias; if (days>=PD[0]){ const f=days>=PD[2]?KP.f[2]:days>=PD[1]?KP.f[1]:KP.f[0]; if (kg>0) kg=roundTo(kg*f,incFor(ex)); if (+ref.kg>0 && kg>+ref.kg) kg=+ref.kg; /* auditoría 3: con pesos muy ligeros el redondeo no puede subir tras una pausa */ res.why=`Volviste tras ${Math.round(days)} días: ajustamos el peso`; }
     const AJ=wkAjuste(routine);
@@ -2824,6 +2828,25 @@ function weekKey(ts){ if (typeof ts==='number'){ const c=WK_C.get(ts); if (c!==u
 function weekShift(k,n){ const d=new Date(k); d.setDate(d.getDate()+7*n); return weekKey(d.getTime()); }
 function hasSugg(r, kind, itemUid){ return (r.sugg||[]).some(x=>x.kind===kind && (!itemUid||x.uid===itemUid)); }
 function setsFromSuggest(r,it){ return sinDesc(()=>it.sets.map((s,i)=>{ const g=suggestSet(r,it,i); return Object.assign({},s,{kg:g.kg??s.kg, reps:g.reps??s.reps, time:g.time??s.time}); })); }
+// 2 ene (Eddy): series que «Guardar y actualizar rutina» se llevó en una semana de descarga. Se busca en el historial: antes de la descarga se hacía una más (2 entrenos seguidos),
+// en la descarga una menos y desde entonces ninguna vez más. Solo se propone; la persona decide y, si dice que no, no se repite
+function serPerdidas(r){
+  if (!premOK() || !r || !r.pandaria || r.archived || enDescarga(r)) return [];
+  const L=S.sessions.filter(s=>s&&s.end&&s.routineId===r.id&&!s.viaje).sort((a,b)=>a.start-b.start), no=S.settings.serNo||{}, out=[], used=new Set();
+  const nS=(s,k)=>{ const x=(s.items||[])[k]; return x?(x.sets||[]).filter(z=>z.done&&z.t!=='c').length:0; }, pos=(s,id)=>(s.items||[]).findIndex(x=>x.exId===id);
+  r.items.forEach(it=>{ if (it.warm||it.cool||no[r.id+'|'+it.exId]) return; const cur=it.sets.filter(x=>x.t!=='c').length; if (cur<kb('descarga').quitaSerie-1) return;
+    for (let d=L.length-1; d>=2; d--){ const D=L[d]; if (faseDe(D,D.start)!=='descarga') continue; const k=pos(D,it.exId); if (k<0||nS(D,k)!==cur) continue;
+      const A=L.slice(0,d).filter(s=>faseDe(s,s.start)!=='descarga'&&!s.ajuste).slice(-2); if (A.length<2) return;
+      // el mismo ejercicio o, si se reemplazó esa semana, el que estaba en su sitio
+      const antes=A.map(s=>{ let j=pos(s,it.exId); if (j<0 && (s.items||[]).length===(D.items||[]).length && pos(D,s.items[k].exId)<0) j=k; return j<0?0:nS(s,j); });
+      if (antes.every(n=>n===cur+1) && L.slice(d+1).every(s=>{ const j=pos(s,it.exId); return j<0||nS(s,j)<=cur; })) out.push(it.uid);
+      return; } });
+  return out; }
+function serProponer(){ let n=0; (S.routines||[]).forEach(r=>{ const u=serPerdidas(r), ya=(r.sugg||[]).find(x=>x.kind==='devolver'); if (ya){ if (!u.length){ r.sugg=r.sugg.filter(x=>x!==ya); n++; } return; } if (!u.length) return;
+    const nom=u.map(x=>getEx(r.items.find(i=>i.uid===x).exId).n);
+    (r.sugg=r.sugg||[]).push({id:uid(),created:Date.now(),kind:'devolver',data:{uids:u},title:tx('Devolver las series de antes de la descarga','Restore the sets from before your deload',{pt:'Devolver as séries de antes do deload'}),
+      text:tx(`Tras una semana de descarga, ${u.length===1?'este ejercicio se quedó':'estos ejercicios se quedaron'} con una serie menos: ${nom.join(', ')}. ¿La devuelvo, con tu peso normal?`,`After a deload week, ${u.length===1?'this exercise was':'these exercises were'} left with one set less: ${nom.map(trS).join(', ')}. Shall I restore it, with your normal weight?`,{pt:`Depois de uma semana de deload, ${u.length===1?'este exercício ficou':'estes exercícios ficaram'} com uma série a menos: ${nom.map(trS).join(', ')}. Devolvo, com o seu peso normal?`})}); n++; });
+  if (n) save(); return n; }
 function afterSession(session){
   const r=S.routines.find(x=>x.id===session.routineId);
   const created=[];
@@ -2951,6 +2974,7 @@ function applySuggestion(r, s){
     case 'cambiar': if (it){ const to=getEx(s.data.to), rng=it.range||[8,12]; it.exId=to.id; it.range=to.mode==='t'?null:rng; const kg=to.mode==='p'?estimateKg(to.id,rng[0]):null; it.sets=it.sets.map(x=>({t:x.t,kg,reps:to.mode==='t'?null:rng[0],time:to.mode==='t'?(x.time||30):null})); } break;
     case 'renovar': r.prevEx=r.items.map(x=>x.exId); r.items=s.data.items; break;
     case 'descarga': deloadPon(); break;
+    case 'devolver': (s.data.uids||[]).forEach(u=>{ const x=r.items.find(i=>i.uid===u); if (!x) return; const w=x.sets.filter(z=>z.t!=='c'); if (!w.length) return; x.sets.push(Object.assign({},w[w.length-1])); x.sets=setsFromSuggest(r,x); }); break;
   }
   r.sugg=r.sugg.filter(x=>x.id!==s.id);
   S.applied=(S.applied||0)+1;
@@ -7268,14 +7292,16 @@ function cuadCalcular(c){ const out={}, ahora=Date.now(), K=kb('fuerza.e1rm'), d
     if (!cuadSeguro()){ const H=pasosMapa(P.h), L=D('pasosMeta').filter(x=>+H[x.k]>0); if (L.length>=CUAD_MIN.pasosMeta) pon('pasosMeta','pasosMeta',{pct:r5(L.filter(x=>x.n>=+H[x.k]).length/L.length*100)},L.length,T(L[0].k)); } }catch(e){}
   return out; }
 // 29 dic · qué está aprendiendo y cuánto le falta: antes la pantalla pasaba unos 10 días vacía
-function cuadAvance(){ const c=cuadS(); if (c.pausa) return []; const ya=new Set(cuadLista().map(x=>x.tipo)), hoy=Date.now(), K=kb('fuerza.e1rm'), R=[], F={}, C={}; let sr=0, pf=0;
+function cuadAvance(){ const c=cuadS(); if (c.pausa) return []; const ya=new Set(cuadLista().map(x=>x.tipo)), hoy=Date.now(), K=kb('fuerza.e1rm'), R=[], F={}, C={}, FR={}; let sr=0, pf=0;
   const SS=(S.sessions||[]).filter(s=>s&&Array.isArray(s.items)&&(+s.end||+s.start)>(+c.todo||0)&&hoy-(+s.end||+s.start)<182*DAY);
-  for (const s of SS){ const aj=s.ajuste&&+s.ajuste.f<1; let p=null; try{ p=perfDe(s); }catch(e){} if (p!=null) pf++;
+  for (const s of SS){ const aj=s.ajuste&&+s.ajuste.f<1; let p=null; try{ p=perfDe(s); }catch(e){} if (p!=null){ pf++; const h=new Date(+s.start||+s.end).getHours(), b=h<12?'m':h<18?'t':'n'; FR[b]=(FR[b]||0)+1; }
     for (const it of s.items){ if (!it||!it.exId) continue; const w=(it.sets||[]).filter(x=>x&&x.done&&x.t!=='c'&&+x.kg>0&&+x.reps>0); if (!aj&&!it.dolorAj&&w.some(x=>+x.reps<=K.mejorReps)) F[it.exId]=(F[it.exId]||0)+1; if (w.length>=3&&+w[0].kg===+w[w.length-1].kg) C[it.exId]=(C[it.exId]||0)+1; sr+=w.filter(x=>+x.sr>0).length; } }
   const mx=o=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0]||['',0], pon=(t,n,tot,txt)=>{ if (!ya.has(t)&&tot>0) R.push({t,n:Math.min(n,tot),tot,txt}); };
   { const [id,n]=mx(F); pon('fuerza',n,CUAD_MIN.fuerza,id?tx(`Tu fuerza en ${getEx(id).n}`,`Your strength in ${trS(getEx(id).n)}`,{pt:`Sua força em ${trS(getEx(id).n)}`}):tx('Tu fuerza en cada ejercicio','Your strength in each exercise',{pt:'Sua força em cada exercício'})); }
   pon('cansancio',mx(C)[1],CUAD_MIN.cansancio,tx('Cuánto te cansas entre series','How much you tire between sets',{pt:'Quanto você cansa entre as séries'}));
-  pon('franja',pf,CUAD_MIN.franja,tx('A qué hora rindes mejor','What time you perform best',{pt:'Em que horário você rende melhor'}));
+  // 2 ene: con 12 entrenos siempre a la misma hora desaparecía sin haber aprendido nada: se dice que hace falta comparar con otros momentos del día
+  { const nf=Object.values(FR).filter(n=>n>=2).length; if (pf>=CUAD_MIN.franja&&nf<3) pon('franja',nf,3,tx('A qué hora rindes mejor: falta comparar con entrenos por la mañana, la tarde y la noche','What time you perform best: morning, afternoon and evening workouts are needed to compare',{pt:'Em que horário você rende melhor: falta comparar treinos de manhã, à tarde e à noite'}));
+    else pon('franja',pf,CUAD_MIN.franja,tx('A qué hora rindes mejor','What time you perform best',{pt:'Em que horário você rende melhor'})); }
   { const q=cansSabe(); if (q.n>0&&q.r==null) R.push({t:'cansado',n:q.n,tot:kb('recuperacion.ajuste').dias,txt:tx('Cómo rindes cuando llegas cansado','How you perform when you arrive tired',{pt:'Como você rende quando chega cansado'})}); }
   if (!cuadSeguro()){ const D=(S.nutri&&S.nutri.diario)||{}; pon('comidas',Object.keys(D).filter(k=>Array.isArray(D[k])&&D[k].length&&hoy-Date.parse(k+'T12:00:00')<56*DAY).length,CUAD_MIN.comidas,tx('Qué comidas sueles saltarte','Which meals you usually skip',{pt:'Quais refeições você costuma pular'})); }
   return R.filter(x=>x.n<x.tot).sort((a,b)=>b.n/b.tot-a.n/a.tot).slice(0,5); }
@@ -7294,7 +7320,7 @@ function cuadAprender(){ try{ const c=cuadS(); if (c.pausa) return false; const 
     CUAD_DIA=dayKey(); if (JSON.stringify(I)===antes && c.h) return false;
     c.items=I; c.t=ahora; cuadSellar(c); return true; }catch(e){ try{ almDiag('cuaderno: '+(e&&e.message)); }catch(_){} return false; } }
 let CUAD_DIA='';
-function cuadTalVez(){ try{ if (!S||!S.settings||!S.settings.onboarded) return; const c=S.cuaderno; if (c&&c.pausa) return; if (cuadAprender()) save(); }catch(e){} }
+function cuadTalVez(){ try{ if (S&&S.settings&&S.settings.onboarded) serProponer(); }catch(e){} try{ if (!S||!S.settings||!S.settings.onboarded) return; const c=S.cuaderno; if (c&&c.pausa) return; if (cuadAprender()) save(); }catch(e){} }
 // Al abrir: comprueba la huella; dañado → la copia sana más nueva; sin ninguna → se rehace desde el historial (sin avisar)
 async function cuadComprobar(){ const c=S.cuaderno; if (!c||typeof c!=='object') return; if (c.h && almSuma(cuadContenido(c))===c.h) return;
   const B=almFondo(); let mejor=null;
@@ -8479,7 +8505,7 @@ SCREENS.routine = p => {
     <button class="btn ghost wide" style="margin-top:6px;height:40px" data-a="editRoutine" data-v="${r.id}">${I('edit',18)} Editar rutina</button></div>`;
 };
 A.applySugg=v=>{ if (!premOK()) return window.pfPay&&pfPay('pandaria'); const [rid,sid]=v.split('|'); const r=findR(rid), s=r&&(r.sugg||[]).find(x=>x.id===sid); if(!s) return; applySuggestion(r,s); save(); refreshTop(); toast('Sugerencia aplicada'); checkAch(); };
-A.ignoreSugg=v=>{ const [rid,sid]=v.split('|'); const r=findR(rid); r.sugg=(r.sugg||[]).filter(x=>x.id!==sid); save(); refreshTop(); };
+A.ignoreSugg=v=>{ const [rid,sid]=v.split('|'); const r=findR(rid), q=(r.sugg||[]).find(x=>x.id===sid); if (q&&q.kind==='devolver'){ const N=S.settings.serNo=S.settings.serNo||{}; (q.data.uids||[]).forEach(u=>{ const x=r.items.find(i=>i.uid===u); if (x) N[rid+'|'+x.exId]=Date.now(); }); } r.sugg=(r.sugg||[]).filter(x=>x.id!==sid); save(); refreshTop(); };
 // 1.14 (auditoría de 1000, semilla 16): un menú viejo de una rutina ya borrada daba error al tocar «Editar»
 A.editRoutine=id=>{ const r=findR(id); if (!r){ toast(tx('Esa rutina ya no existe','That routine no longer exists',{pt:'Essa rotina não existe mais'})); return; } openEditor(clone(r),false); };
 A.routineMenu=(id,el)=>{ const r=findR(id); if (!r) return; popMenu(r.name,[
@@ -9313,7 +9339,7 @@ function serieRara(it, s, ex){
   const kgTxt=v=>fmtKg(v);
   if (ex.mode==='p' && kg!=null){
     if (kg>500) return tx(`Anotaste <b>${kgTxt(kg)}</b>. Es más de lo que levantan los récords mundiales en casi todos los ejercicios.`,`You entered <b>${kgTxt(kg)}</b>. That is more than world records in almost every exercise.`,{pt:`Você anotou <b>${kgTxt(kg)}</b>. É mais do que levantam os recordes mundiais em quase todos os exercícios.`});
-    if (maxKg>=10 && kg>maxKg*1.5+2.5) return tx(`Anotaste <b>${kgTxt(kg)}</b> y tu máximo en este ejercicio es ${kgTxt(maxKg)}. ¿Seguro que no sobra un número?`,`You entered <b>${kgTxt(kg)}</b> and your best in this exercise is ${kgTxt(maxKg)}. Sure there is no extra digit?`,{pt:`Você anotou <b>${kgTxt(kg)}</b> e seu máximo neste exercício é ${kgTxt(maxKg)}. Tem certeza de que não sobra um número?`}); }
+    if (maxKg>=10 ? kg>maxKg*1.5+2.5 : maxKg>0 && kg>maxKg*2+5) return tx(`Anotaste <b>${kgTxt(kg)}</b> y tu máximo en este ejercicio es ${kgTxt(maxKg)}. ¿Seguro que no sobra un número?`,`You entered <b>${kgTxt(kg)}</b> and your best in this exercise is ${kgTxt(maxKg)}. Sure there is no extra digit?`,{pt:`Você anotou <b>${kgTxt(kg)}</b> e seu máximo neste exercício é ${kgTxt(maxKg)}. Tem certeza de que não sobra um número?`}); }
   // 30 dic: y muy por debajo de la última vez (6 en vez de 60)
   if (ex.mode==='p' && +kg>0 && s.t!=='c' && !s.m && h.length){ const u=Math.max(0,...h[0].sets.filter(x=>x.t!=='c'&&!x.m).map(x=>+x.kg||0)); if (u>=20 && kg<=u*kb('carga.atipica').baja) return tx(`Anotaste <b>${kgTxt(kg)}</b> y la última vez hiciste ${kgTxt(u)}. ¿Seguro que no falta un número?`,`You entered <b>${kgTxt(kg)}</b> and last time you did ${kgTxt(u)}. Sure no digit is missing?`,{pt:`Você anotou <b>${kgTxt(kg)}</b> e da última vez fez ${kgTxt(u)}. Tem certeza de que não falta um número?`}); }
   if (ex.mode!=='t' && reps!=null){
@@ -9592,8 +9618,10 @@ A.wkMenu=u=>{
       if (!S.active || !S.active.items.includes(it)) return;
       gustoCambio(it.exId,id);
       const r=findR(S.active.routineId)||{pandaria:true}; const nb=buildItem(id,r.goal||'musculo',userLevel());
-      nb.sets=it.sets.filter(s=>s.t!=='c').map(()=>Object.assign({},nb.sets[0])); if(!nb.sets.length) nb.sets=[buildItem(id,'musculo',1).sets[0]];
-      const na=activeItemFrom(nb,r); na.uid=it.uid; na.rest=it.rest; na.superset=it.superset; na.sticky='';
+      // 2 ene: en semana de descarga el entreno lleva una serie menos; el ejercicio nuevo parte de las que tenía la rutina (se quedaba con una menos para siempre).
+      // Y manda la fase con la que empezó el entreno, aunque la descarga empiece mientras está abierto
+      const s0=nb.sets[0]||buildItem(id,'musculo',1).sets[0], nS=Math.max(1,it.sets.filter(s=>s.t!=='c').length+(it.quita&&it.quita.s?1:0)); nb.sets=Array.from({length:nS},()=>Object.assign({},s0));
+      const na=S.active.fase!=='descarga'&&enDescarga(r)?sinDesc(()=>activeItemFrom(nb,r)):activeItemFrom(nb,r); na.uid=it.uid; na.rest=it.rest; na.superset=it.superset; na.sticky='';
       S.active.items[S.active.items.indexOf(it)]=na; if(!S.active.rec[id]){ const rc=records()[id]; if(rc) S.active.rec[id]=rc; } save(); }})},
     it.superset?{icon:'link',label:'Quitar de la superserie',fn:()=>{ const g=it.superset; it.superset=null; const left=S.active.items.filter(x=>x.superset===g); if(left.length<2) left.forEach(x=>x.superset=null); save(); refreshTop(); }}
       :{icon:'link',label:'Crear superserie con el siguiente',fn:()=>{ const n=S.active.items[idx+1]; if(!n){toast('Añade otro ejercicio debajo');return;} const g=n.superset||uid(); it.superset=g; n.superset=g; save(); refreshTop(); }},
@@ -9722,7 +9750,8 @@ function finishWorkout(mode,endAt){
     // 26 dic: en la semana de recuperación o en un día aligerado, lo que PandarIA bajó no pasa a la rutina: vuelven su peso y la serie que se quitó.
     // Si la persona hizo más de lo que tenía escrito, eso sí se guarda
     if (a.fase==='descarga'||(a.ajuste&&a.ajuste.f<1)) a.items.forEach(it=>{ (it.sets||[]).forEach(s=>{ if (s.t==='c') return; const L=[['kg','tk','sk'],['reps','tr','sr'],['time','tt','st']], sube=s.done&&+s.kg>0&&+s.tk>0&&+s.kg>+s.tk; if (sube) return; L.forEach(([k,tp])=>{ if (s[tp]!=null) s['_'+k]=s[tp]; }); });
-      if (it.quita&&it.quita.s) it._mas=it.quita; });
+    });
+    a.items.forEach(it=>{ if (it.quita&&it.quita.s) it._mas=it.quita; }); // 2 ene: la serie que quitó la descarga vuelve siempre, sea cual sea la fase del entreno
     r.items=a.items.map(it=>({uid:it.uid, exId:it.exId, rest:it.rest, superset:it.superset||null, note:'', sticky:it.sticky||'', range:it.range||null, warm:it.warm, cool:it.cool,
       sets:(L=>{ if (it._mas) L.splice(Math.min(it._mas.i,L.length),0,it._mas.s); return L; })(it.sets.map(s=>{ const o={t:s.t, kg:s._kg??(s.done?s.kg:(s.kg??s.tk??null)), reps:s._reps??(s.done?s.reps:(s.reps??s.tr??null)), time:s._time??(s.done?s.time:(s.time??s.tt??null))}; if(s.rest!=null&&!s.rsug) o.rest=+s.rest; return o; }))}));
     const uids=new Set(r.items.map(x=>x.uid)); r.sugg=(r.sugg||[]).filter(s=>!s.uid||uids.has(s.uid));
@@ -24516,7 +24545,7 @@ CQ.push(
 {id:'mpLiga',s:'mp',t:'yo',q:['¿Cómo voy en la Liga?','How am I doing in the League?'],alias:'liga media semana puntos mi pandaria competir',kb:'habito.66',f:()=>{
   if (!mpAbierta()) return {corta:T('Mi PandarIA todavía no está abierta.','Mi PandarIA is not open yet.','O Mi PandarIA ainda não está aberto.'),caso:[],exp:[],ej:[],hacer:[],acciones:[['tab','mipandaria',T('Ver lo que falta','See what is left','Ver o que falta')]]};
   const C=mpCalc(), w=C.semanas[C.semanas.length-1]||{pts:0,media:null}, pct=w.media?Math.round((w.pts/w.media-1)*100):null;
-  return {corta:pct==null?T(`Llevas ${w.pts} puntos: tu primera semana marca tu media.`,`You have ${w.pts} points: your first week sets your average.`,`Você tem ${w.pts} pontos: sua primeira semana define sua média.`):pct>5?T(`Vas un ${pct} % por encima de tu media.`,`You are ${pct} % above your average.`,`Você está ${pct} % acima da sua média.`):pct>=-5?T('Vas en tu media.','You are at your average.','Você está na sua média.'):T('Por ahora, semana de recuperación.','So far, a recovery week.','Por enquanto, semana de recuperação.'),
+  return {corta:pct==null?T(`Llevas ${w.pts} puntos: tu primera semana marca tu media.`,`You have ${w.pts} points: your first week sets your average.`,`Você tem ${w.pts} pontos: sua primeira semana define sua média.`):pct>=100?T('Vas por más del doble de tu media.','You are at more than double your average.','Você está com mais do dobro da sua média.'):pct>5?T(`Vas un ${pct} % por encima de tu media.`,`You are ${pct} % above your average.`,`Você está ${pct} % acima da sua média.`):pct>=-5?T('Vas en tu media.','You are at your average.','Você está na sua média.'):T('Por ahora, semana de recuperación.','So far, a recovery week.','Por enquanto, semana de recuperação.'),
     caso:[T(`Esta semana: ${w.pts} puntos${w.media!=null?`; tu media: ${w.media}`:''}.`,`This week: ${w.pts} points${w.media!=null?`; your average: ${w.media}`:''}.`,`Esta semana: ${w.pts} pontos${w.media!=null?`; sua média: ${w.media}`:''}.`)],
     exp:[T('En la Liga compites contra ti: tu semana frente a tu media de las 4 anteriores. Por encima de tu media ganas 40 puntos el lunes; en tu media, 20. Una semana tranquila nunca es «perder»: descansar también es entrenar.','In the League you compete with yourself: your week against your average of the previous 4. Above your average you get 40 points on Monday; at your average, 20. A slow week is never "losing": resting is training too.','Na Liga você compete com você mesmo: sua semana contra sua média das 4 anteriores. Acima da média você ganha 40 pontos na segunda; na média, 20. Uma semana fraca nunca é «perder»: descansar também é treinar.')],ej:[],hacer:[],acciones:[['mpLiga','',T('Ver la Liga','See the League','Ver a Liga')]]};
 }},

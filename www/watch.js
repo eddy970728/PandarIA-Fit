@@ -70,8 +70,9 @@
      «rechazos» con el motivo, y el reloj lo enseña. */
   const rechazos = () => (S.watchRech = (Array.isArray(S.watchRech) ? S.watchRech : []).filter(x => x && Date.now() - x.t < 864e5).slice(-8));
   const rechazar = (id, txt) => { if (!id){ avisoReloj(txt); return; } if (yaHecho(id)) return; marcar(id); rechazos().push({id, txt, t: Date.now()}); };
-  const DURAS = ['agua', 'aguaDeshacer', 'comida', 'comidaDeshacer', 'diaCalor', 'ayunoEmpezar', 'ayunoTerminar', 'ayunoPlan', 'mpExtraHecho', 'comidaVoz', 'salPausa', 'salFin'];
-  const claveOrden = o => o && /^sal/.test(o.c) && !o.sal ? null : o && DURAS.includes(o.c) && o.id ? String(o.id) : o && o.c === 'sesionReloj' && o.s && o.s.id ? 's:' + o.s.id : null;
+  const DURAS = ['agua', 'aguaDeshacer', 'comida', 'comidaDeshacer', 'diaCalor', 'ayunoEmpezar', 'ayunoTerminar', 'ayunoPlan', 'mpExtraHecho', 'comidaVoz', 'salPausa', 'salFin', 'ivGuardar', 'ivDescartar'];
+  // 2 ene: guardar o descartar al terminar (salida con GPS, intervalos) también se confirma; los relojes de antes las mandan sin «fin»
+  const claveOrden = o => o && /^sal/.test(o.c) && !o.sal || o && /^iv(Guardar|Descartar)$/.test(o.c) && !o.fin ? null : o && DURAS.includes(o.c) && o.id ? String(o.id) : o && o.c === 'sesionReloj' && o.s && o.s.id ? 's:' + o.s.id : null;
   function aguaReloj(){
     const n = nut(), k = dayKey(), V = (typeof vasos === 'function' ? vasos() : [{n: 'Vaso', ml: 250}]);
     let ml = 0, meta = 2000; try{ ml = Math.round(waterToday(k)); meta = Math.round(waterGoal()); }catch(e){}
@@ -435,6 +436,8 @@
   }
   // Las que guardó el iPhone con la app cerrada o dormida: se aplican al abrir y al volver, en orden y una sola vez
   function pendientesNativas(){ safe(() => { const p = W.pendientes && W.pendientes(); return p && p.then ? p.then(r => { ((r && r.ordenes) || []).forEach(orden); ayunoPendiente(); }) : null; }); }
+  // una orden de guardar que llegó tarde y es de una sesión anterior no toca la que espera ahora
+  const deOtra = o => !!(o.fin && o.t && S.intPend && S.intPend.session && +S.intPend.session.end > o.t * 1000 + 60000);
   function orden0(o){
     // 1.13 · las órdenes que llegan tarde (se quedaron en cola con la app del iPhone cerrada) no se ejecutan: antes, un
     // «empezar» viejo podía arrancar un entreno solo, horas después. Las sesiones hechas en el reloj sí llegan siempre.
@@ -483,9 +486,9 @@
       // 1.13 · entreno hecho solo con el reloj (sin el iPhone cerca): llega después y se guarda una sola vez
       case 'sesionReloj': guardarSesionReloj(o.s); break;
       // 2.0 (Eddy, 21 dic) · intervalos terminados: se guardan o descartan también desde el reloj, con el esfuerzo elegido ahí
-      case 'ivGuardar': if (S.intPend && S.intPend.session){ const ses = S.intPend.session; if (+o.esf >= 1 && +o.esf <= 10) ses.intensity = Math.round(+o.esf);
+      case 'ivGuardar': if (S.intPend && S.intPend.session && !deOtra(o)){ const ses = S.intPend.session; if (+o.esf >= 1 && +o.esf <= 10) ses.intensity = Math.round(+o.esf);
         const habia = MODALS.length; while (MODALS.length) closeModal(); const g = () => saveIntSession(ses); if (habia && typeof trasAtras === 'function') trasAtras(g); else g(); } break;
-      case 'ivDescartar': if (S.intPend){ delete S.intPend; save(true); while (MODALS.length) closeModal(); toast(T('No se guardó', 'Not saved', 'Não foi salvo'));
+      case 'ivDescartar': if (S.intPend && !deOtra(o)){ delete S.intPend; save(true); while (MODALS.length) closeModal(); toast(T('No se guardó', 'Not saved', 'Não foi salvo'));
         setTimeout(() => { if (LAYERS.length && LAYERS[LAYERS.length - 1].t === 'intRun') closeLayer(); }, 500); } break;   // 2.0: se cierra la pantalla (y con ella la música de la sesión) sin esperar a abrir la app
       case 'empezar': {
         const r = findR(o.rid); if (!r) break;

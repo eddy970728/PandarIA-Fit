@@ -78,7 +78,7 @@
     },
     async token(force){
       if (!force && tok && Date.now() - tokAt < 45 * 60000) return tok;
-      if (!IOS) return tokAndroid();
+      if (!IOS) return tokAndroid(force);
       try{
         await slReady();
         if (force || !tok) { try{ await SL.refresh({provider: 'google', options: {scopes: [DRIVE_SCOPE]}}); }catch(e){} }
@@ -95,7 +95,16 @@
   // 1.10.1 · Android pedía volver a entrar en Google cada cierto tiempo: el plugin, al pedirle el token con el ID de Google
   // ya caducado (dura 1 hora), cierra la sesión. Ahora primero se renueva en silencio (refresh no hace nada si todo sigue vigente)
   // y solo después se pide el token. Si la renovación falla por la red, la sesión se conserva y se reintenta más tarde.
-  async function tokAndroid(){
+  // 2 ene (Eddy): un par de veces al día salía la ventana de elegir cuenta. Con la app instalada el permiso se renueva por detrás y nunca abre nada;
+  // si Google pide volver a entrar, lo dice el botón «Volver a iniciar sesión» de la copia en la nube
+  async function tokAndroid(force){
+    const PN = P('PandaNative');
+    if (PN && PN.tokenDrive){
+      let r = null; const c = (S.settings && S.settings.cloud) || {};
+      try{ r = await PN.tokenDrive({email: c.email || '', viejo: force && tok ? tok : ''}); }
+      catch(e){ if (!/not implemented|unimplemented/i.test(String((e && (e.code || '')) + ' ' + ((e && e.message) || e)))) throw new Error('network'); }
+      if (r && (r.token || r.ui)){ if (r.token){ tok = r.token; tokAt = Date.now(); return tok; } tok = null; return null; }
+    }
     await slReady();
     let fuera = false, ok = false;
     for (let i = 0; i < 2 && !ok && !fuera; i++){

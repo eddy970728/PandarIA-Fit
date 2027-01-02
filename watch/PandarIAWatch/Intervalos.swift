@@ -135,10 +135,32 @@ struct IntervalosView: View {
 // 1.13 · Intervalos y clases guiadas que se hacen en el iPhone: el reloj enseña la fase, la cuenta atrás, el ejercicio
 // o la postura y lo que viene; vibra al cambiar de fase y hace de mando (pausa, saltar, +1 ronda, «Hecho»). Para todos.
 // 2.0 (Eddy, 21 dic): con la app del iPhone congelada en segundo plano, el reloj pasa de fase solo con la cola que mandó
+// 2 ene (Eddy) · con el iPhone bloqueado la orden queda en cola: se dice así y no se vuelve a preguntar
+struct FasesEnviadoView: View {
+    @EnvironmentObject var tienda: Tienda
+    let orden: String
+    let esf: Int?
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 6) {
+                Image(systemName: "iphone.gen3").font(.system(size: 28)).foregroundStyle(Color.pfNaranja)
+                Text(orden == "descartar" ? L("Descartado", "Discarded", "Descartado") : L("Enviado al iPhone", "Sent to iPhone", "Enviado ao iPhone"))
+                    .font(.headline).multilineTextAlignment(.center)
+                Text(L("Si esta pantalla no se cierra, abre PandarIA en el iPhone.", "If this screen stays open, open PandarIA on your iPhone.", "Se esta tela não fechar, abra o PandarIA no iPhone."))
+                    .font(.system(size: 12)).foregroundStyle(Color.pfGris).multilineTextAlignment(.center)
+                Button(L("Enviar otra vez", "Send again", "Enviar de novo")) { tienda.ordenFases(orden, esf: esf) }.buttonStyle(.bordered)
+            }
+        }
+    }
+}
+
 struct FasesVivoView: View {
+    @EnvironmentObject var tienda: Tienda
     let f: FasesIPhone
     var body: some View {
-        if let g = f.gps { SalidaVivoView(f: f, g: g) } else { fases }
+        if let g = f.gps { SalidaVivoView(f: f, g: g) }
+        else if f.fase == "fin", let m = tienda.finMandado, m.fase == f.id { FasesEnviadoView(orden: m.orden, esf: m.esf) }
+        else { fases }
     }
     private var fases: some View {
         TimelineView(.periodic(from: .now, by: 0.5)) { ctx in

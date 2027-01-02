@@ -14,7 +14,7 @@ async function run(nombre, escenario){
     getAuthorizationCode:async()=>{ G.llamadas.push('getAuth'); if(!G.logueado) throw new Error('User is not logged in'); if(!G.idOk){ G.logueado=false; throw new Error('User is not logged in'); } return {jwt:'j',accessToken:G.accOk?'A2':null}; },
     logout:async()=>{ G.logueado=false; } };
   const plug=new Proxy({},{get:(t,k)=>k==='then'?undefined:(...a)=>Promise.resolve(k==='addListener'?{remove(){}}:{})});
-  w.Capacitor={ isNativePlatform:()=>true, getPlatform:()=>'android', Plugins:new Proxy({},{get:(t,k)=>k==='SocialLogin'?SL:plug}), registerPlugin:k=>k==='SocialLogin'?SL:plug };
+  w.Capacitor={ isNativePlatform:()=>true, getPlatform:()=>'android', Plugins:new Proxy({},{get:(t,k)=>k==='SocialLogin'?SL:k==='PandaNative'&&G.PN?G.PN:plug}), registerPlugin:k=>k==='SocialLogin'?SL:k==='PandaNative'&&G.PN?G.PN:plug };
   try{ w.eval(nat); }catch(e){ errs.push('eval '+e.message); }
   const out=await escenario(w,G).catch(e=>'ERR '+e.message);
   return {nombre,out,llamadas:G.llamadas.join(','),sigueDentro:G.logueado,errs:errs.slice(0,3)};
@@ -24,5 +24,11 @@ r.push(await run('token caducado tras 1 h (el caso del fallo)', async(w,G)=>{ aw
 r.push(await run('al abrir la app (sin token en memoria) con el ID caducado', async(w,G)=>{ G.idOk=false; return await w.PFCloud.token(false); }));
 r.push(await run('sin red: no se cierra la sesión', async(w,G)=>{ G.idOk=false; G.red=false; try{ return await w.PFCloud.token(false); }catch(e){ return 'lanza '+e.message; } }));
 r.push(await run('nunca entró: pide entrar', async(w,G)=>{ G.logueado=false; return await w.PFCloud.token(false); }));
+// 2 ene: con la app nueva el permiso se renueva por detrás y nunca se llama a refresh (abría la ventana de cuentas)
+const nat2=f=>async(w,G)=>{ G.PN={tokenDrive:async o=>{ G.llamadas.push('tokenDrive'+(o.viejo?':viejo':'')); return f(o); }}; try{ return await w.PFCloud.token(!!f.forzar); }catch(e){ return 'lanza '+e.message; } };
+r.push(await run('por detrás: da el permiso', nat2(()=>({token:'N1'}))));
+r.push(await run('por detrás: Google pide entrar', nat2(()=>({ui:true}))));
+r.push(await run('por detrás: sin red', nat2(()=>{ throw new Error('network'); })));
+const mal=r.slice(-3).filter((x,i)=>x.out!==['N1',null,'lanza network'][i]||/refresh/.test(x.llamadas)); if (mal.length){ console.log('MAL', JSON.stringify(mal)); process.exitCode=1; }
 console.log(JSON.stringify(r,null,1));
-process.exit(0);
+process.exit(process.exitCode||0);
